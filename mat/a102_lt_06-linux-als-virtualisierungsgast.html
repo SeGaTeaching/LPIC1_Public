@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-4)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linux als Virtualisierungsgast · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_102.html">Bereich 102</a><span>›</span>Linux als Virtualisierungsgast</nav><p class="auftakt-etikett">Lerntext · Bereich 102</p><h1 class="auftakt-titel">Linux als Virtualisierungsgast</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>102.6 Linux als Virtualisierungsgast (Virtuelle Maschine · Linux-Container · Anwendungscontainer · Gasttreiber · SSH-Host-Keys · D-Bus-Machine-ID · cloud-init)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>1</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>11 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 102: Installation und Paketverwaltung</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 102</div><a href="../Bereich_102.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_lt_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="a102_lt_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_lt_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_lt_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_lt_06-linux-als-virtualisierungsgast.html" class="hier">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ka_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="a102_ka_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_ka_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ka_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ka_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ka_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ue_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen<span class="merker-erg" title="Ergänzung">Ergänzung</span></a><a href="a102_ue_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_ue_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ue_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ue_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ue_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a102_mu_01-festplattenaufteilung-planen-level1.html">Festplattenaufteilung planen – Level 1</a><a href="a102_mu_01-festplattenaufteilung-planen-level2.html">Festplattenaufteilung planen – Level 2</a><a href="a102_mu_02-einen-bootmanager-installieren-level1.html">Einen Bootmanager installieren – Level 1</a><a href="a102_mu_02-einen-bootmanager-installieren-level2.html">Einen Bootmanager installieren – Level 2</a><a href="a102_mu_03-shared-libraries-verwalten-level1.html">Shared Libraries verwalten – Level 1</a><a href="a102_mu_03-shared-libraries-verwalten-level2.html">Shared Libraries verwalten – Level 2</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level1.html">Debian-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level2.html">Debian-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level1.html">RPM- und YUM-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level2.html">RPM- und YUM-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level1.html">Linux als Virtualisierungsgast – Level 1</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level2.html">Linux als Virtualisierungsgast – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: vom Abbild zur laufenden Instanz</a></li><li><a href="#vm">Virtuelle Maschinen und Hypervisor</a></li><li><a href="#container">Container</a></li><li><a href="#gasttreiber">Gasttreiber</a></li><li><a href="#klonen">Abbilder, Vorlagen und Klone</a></li><li><a href="#cloud">Die Cloud: IaaS und cloud-init</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Viele Linux-Systeme laufen heute nicht mehr allein auf einem eigenen Rechner. Sie laufen als <strong>Gast</strong> auf fremder Hardware: als virtuelle Maschine in einem Rechenzentrum, als Instanz in einer Cloud oder als Container. Oft entstehen sie nicht durch eine Installation, sondern als Kopie einer Vorlage. Dieser Text erklärt die Begriffe und zeigt, was an einer Kopie geändert werden muss, damit sie ein eigenständiges System wird.</p>
+<p>Das Bild für den ganzen Text ist ein <strong>Hotel</strong>; die Übersicht <a href="#wer-ist-wer">Wer ist wer</a> ordnet jedem Begriff sein Gegenstück zu.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>virtuelle Maschinen und Container unterscheiden und einordnen — <a href="#gesamtbild">Gesamtbild</a>, <a href="#vm">VM</a>, <a href="#container">Container</a></li>
+<li>erklären, was Gasttreiber leisten — <a href="#gasttreiber">Gasttreiber</a></li>
+<li>sagen, was beim Klonen neu muss: Machine-ID und SSH-Host-Keys — <a href="#klonen">Klonen</a></li>
+<li>die Bausteine einer IaaS-Cloud und cloud-init nennen — <a href="#cloud">Cloud</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit Debian 13 als Gast. Die Terminal-Kästen stammen aus der Labormaschine <code>lpic-deb-x86</code>; sie ist selbst ein Gast, nämlich ein Systemcontainer in OrbStack auf einem Mac. Die Labor-Gänge — einen Klon reparieren, Gasttreiber in der VMware-Maschine <code>lpic-vm</code> ansehen, eine Maschine mit cloud-init anlegen — stehen in den <a href="a102_ue_06-linux-als-virtualisierungsgast.html">Übungen</a>.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: was im Labor anders aussieht</summary>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Art des Gasts</td>
+<td>virtuelle Maschine mit Debian 13 auf einem PC</td>
+<td>Systemcontainer <code>lpic-deb-x86</code> in OrbStack; die Container teilen sich den Kernel einer kleinen VM auf dem Mac</td>
+</tr>
+<tr>
+<td><code>vmx</code>/<code>svm</code> in <code>/proc/cpuinfo</code></td>
+<td>auf einem PC mit Intel oder AMD vorhanden</td>
+<td>fehlt: der Mac hat eine ARM-CPU</td>
+</tr>
+<tr>
+<td>Gasttreiber</td>
+<td><code>open-vm-tools</code>, virtio …</td>
+<td>im Container keine; in der VMware-Maschine <code>lpic-vm</code> <code>open-vm-tools</code></td>
+</tr>
+<tr>
+<td>Klonen</td>
+<td>Hypervisor kopiert eine VM</td>
+<td><code>orb clone</code> kopiert eine Maschine</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern. Plus-Zeilen sind farbig hinterlegt. Abfragen: <a href="a102_ka_06-linux-als-virtualisierungsgast.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Begriffe · Was steht wo · Welcher Befehl wofür · Fallen</summary>
+<p><strong>Begriffe</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>heißt</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wirt (host) · Gast (guest)</td>
+<td>der echte Rechner · das System, das darauf läuft</td>
+<td><a href="#vm">VM</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Hypervisor Typ 1</td>
+<td>läuft direkt auf der Hardware: Xen, VMware ESXi, Hyper-V, KVM</td>
+<td><a href="#vm">VM</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Hypervisor Typ 2</td>
+<td>läuft als Programm auf einem Betriebssystem: VirtualBox, VMware Workstation/Fusion</td>
+<td><a href="#vm">VM</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Vollvirtualisierung</td>
+<td>Gast merkt nichts; CPU hilft mit Intel VT-x bzw. AMD-V</td>
+<td><a href="#vm">VM</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Paravirtualisierung</td>
+<td>Gast weiß Bescheid, spricht über eigene Treiber mit dem Hypervisor; schneller</td>
+<td><a href="#vm">VM</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>voll virtualisiert, mit paravirtualisierten Treibern für Platte und Netz</td>
+<td><a href="#vm">VM</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Container</td>
+<td>teilt den Kernel des Wirts; abgeschottet durch Namensräume, begrenzt durch cgroups</td>
+<td><a href="#container">Container</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Linux-Container · Anwendungscontainer</td>
+<td>ganzes System mit init (LXC) · eine Anwendung (Docker, Podman)</td>
+<td><a href="#container">Container</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Gasttreiber</td>
+<td>Treiber und Dienste im Gast für den Hypervisor: virtio und <code>qemu-guest-agent</code> (KVM), <code>open-vm-tools</code> (VMware), Guest Additions (VirtualBox), <code>hv_*</code> (Hyper-V)</td>
+<td><a href="#gasttreiber">Gasttreiber</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Abbild · Vorlage</td>
+<td>Plattenabbild, aus dem Gäste entstehen · fertig eingerichtetes System zum Kopieren</td>
+<td><a href="#klonen">Klonen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>beim Klonen neu</td>
+<td>Hostname, MAC- und feste IP-Adresse, Machine-ID, SSH-Host-Keys</td>
+<td><a href="#klonen">Klonen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>IaaS</td>
+<td>Recheninstanz, Blockspeicher, Netzwerk</td>
+<td><a href="#cloud">Cloud</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>cloud-init</td>
+<td>richtet eine Instanz beim ersten Start ein (<code>#cloud-config</code>, YAML; Schlüssel <code>hostname</code>, <code>users</code>, <code>ssh_authorized_keys</code>, <code>packages</code>)</td>
+<td><a href="#cloud">Cloud</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>qcow2 · raw</td>
+<td>Abbild wächst mit (thin) · volle Größe sofort (thick)</td>
+<td><a href="#vm">VM</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Migration</td>
+<td>VM auf einen anderen Wirt verschieben, auch im laufenden Betrieb</td>
+<td><a href="#vm">VM</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/machine-id</code></td>
+<td>die Machine-ID, 32 Hexziffern</td>
+<td><a href="#machine-id">Machine-ID</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/var/lib/dbus/machine-id</code></td>
+<td>Link auf <code>/etc/machine-id</code> (D-Bus)</td>
+<td><a href="#machine-id">Machine-ID</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/ssh/ssh_host_*_key</code>, <code>….pub</code></td>
+<td>die SSH-Host-Keys des Rechners</td>
+<td><a href="#host-keys">Host-Keys</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>~/.ssh/authorized_keys</code></td>
+<td>Benutzerschlüssel, die sich anmelden dürfen</td>
+<td><a href="#host-keys">Host-Keys</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>wofür</span></div><div class="legende-zeile"><div class="legende-ding"><code>sudo ssh-keygen -A</code></div><div class="legende-text">fehlende Host-Keys neu erzeugen (Debian auch <code>dpkg-reconfigure openssh-server</code>), danach SSH-Dienst neu starten</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>sudo systemd-machine-id-setup</code> · <code>dbus-uuidgen --ensure=/etc/machine-id</code></div><div class="legende-text">eine fehlende Machine-ID neu erzeugen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>dbus-uuidgen --get</code></div><div class="legende-text">die Machine-ID zeigen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>grep -c -E 'vmx|svm' /proc/cpuinfo</code></div><div class="legende-text">Hardwarehilfe für VMs vorhanden? (<code>vmx</code> Intel, <code>svm</code> AMD) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>lsmod</code></div><div class="legende-text">Gasttreiber als Module sehen (<code>virtio_*</code>, <code>vmw_*</code>) <span class="merker-plus">Plus</span></div></div></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong>Klon nicht angepasst</strong> — gleiche Machine-ID, gleiche Host-Keys: Dienste und SSH-Clients verwechseln die Rechner.</li>
+<li><strong>Host-Key und Benutzerschlüssel</strong> — der Host-Key weist den Rechner aus, der Benutzerschlüssel die Person.</li>
+<li><strong>Container und VM</strong> — ein Container hat keinen eigenen Kernel.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Die Machine-ID lenkt Ressourcen des Hypervisors zum richtigen Gast.</td>
+<td>Sie kennzeichnet die Installation für Dienste im Gast (D-Bus, Journal); der Hypervisor nutzt sie nicht.</td>
+<td><a href="#machine-id">Machine-ID</a></td>
+</tr>
+<tr>
+<td>VirtualBox nennt seine Gasttreiber „Guest Extensions“.</td>
+<td>Sie heißen Guest Additions.</td>
+<td><a href="#gasttreiber">Gasttreiber</a></td>
+</tr>
+<tr>
+<td><code>dbus-uuidgen --ensure</code> prüft nur, ob eine ID da ist.</td>
+<td>Es legt sie an, wenn sie fehlt.</td>
+<td><a href="#machine-id">Machine-ID</a></td>
+</tr>
+<tr>
+<td>Paravirtualisierung braucht immer einen veränderten Kernel.</td>
+<td>Das galt für das alte Xen; heute stecken paravirtualisierte Treiber (virtio) im normalen Kernel.</td>
+<td><a href="#vm">VM</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: vom Abbild zur laufenden Instanz</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab die zwei Arten von Gästen und den Weg einer Kopie zum eigenständigen System; jedes Kapitel danach nennt seinen Schritt.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 330" role="img" aria-label="Links zwei Stapel. Virtuelle Maschinen: unten die Hardware des Wirts, darüber der Hypervisor, darauf zwei VMs, jede mit eigenem Kernel und eigenen Programmen. Container: unten die Hardware, darüber das Linux des Wirts mit seinem Kernel, darauf zwei Container ohne eigenen Kernel, nur mit Programmen. Rechts der Weg einer Kopie in fünf Schritten: 1 Abbild oder Vorlage, 2 klonen, 3 einmalige Merkmale neu: Machine-ID, SSH-Host-Keys, Hostname, MAC, 4 erster Start mit cloud-init, 5 Betrieb mit Gasttreibern.">
+<defs><marker id="pfeil1026" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" font-weight="700" fill="#E8EDF5">
+<text x="20" y="22">virtuelle Maschinen</text>
+<text x="215" y="22">Container</text>
+<text x="420" y="22">Weg einer Kopie</text>
+</g>
+<g fill="none" stroke-width="1.5">
+<rect x="20" y="40" width="80" height="70" rx="4" stroke="#7FC8A9"/>
+<rect x="105" y="40" width="80" height="70" rx="4" stroke="#7FC8A9"/>
+<rect x="20" y="118" width="165" height="32" rx="4" stroke="#C9A24B"/>
+<rect x="20" y="158" width="165" height="32" rx="4" stroke="#5E6A80"/>
+<rect x="215" y="62" width="80" height="48" rx="4" stroke="#7FC8A9"/>
+<rect x="300" y="62" width="80" height="48" rx="4" stroke="#7FC8A9"/>
+<rect x="215" y="118" width="165" height="32" rx="4" stroke="#C9A24B"/>
+<rect x="215" y="158" width="165" height="32" rx="4" stroke="#5E6A80"/>
+</g>
+<g font-family="sans-serif" font-size="10" text-anchor="middle" fill="#E8EDF5">
+<text x="60" y="62">Programme</text><text x="60" y="78">eigener</text><text x="60" y="92">Kernel</text>
+<text x="145" y="62">Programme</text><text x="145" y="78">eigener</text><text x="145" y="92">Kernel</text>
+<text x="102" y="138">Hypervisor</text><text x="102" y="178">Hardware des Wirts</text>
+<text x="255" y="82">Programme</text><text x="255" y="96">(init oder App)</text>
+<text x="340" y="82">Programme</text><text x="340" y="96">(init oder App)</text>
+<text x="297" y="138">Linux des Wirts: ein Kernel</text><text x="297" y="178">Hardware des Wirts</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#E8EDF5">
+<rect x="420" y="40" width="240" height="30" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="430" y="60">1 Abbild, Vorlage</text>
+<rect x="420" y="82" width="240" height="30" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="430" y="102">2 klonen</text>
+<rect x="420" y="124" width="240" height="44" rx="4" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="430" y="142">3 Einmaliges neu (du/erster Start):</text><text x="430" y="158">Machine-ID, Host-Keys, Name, MAC</text>
+<rect x="420" y="180" width="240" height="30" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="430" y="200">4 erster Start: cloud-init</text>
+<rect x="420" y="222" width="240" height="30" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="430" y="242">5 Betrieb mit Gasttreibern</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1026)">
+<line x1="540" y1="70" x2="540" y2="80"/><line x1="540" y1="112" x2="540" y2="122"/><line x1="540" y1="168" x2="540" y2="178"/><line x1="540" y1="210" x2="540" y2="220"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="20" y="216">VM: eigener Kernel, Hypervisor dazwischen.</text>
+<text x="20" y="232">Container: teilt den Kernel des Wirts.</text>
+<text x="20" y="300">gelb: verteilt die Hardware · grün: Gast bzw. hier änderst du · orange: Vorgang · grau: Grundlage</text>
+</g>
+</svg>
+<figcaption>Links: Eine VM bringt ihren eigenen Kernel mit, ein Container nutzt den des Wirts. Rechts: Aus einer Vorlage wird ein eigenständiges System erst, wenn die einmaligen Merkmale neu sind.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Die Übersicht ordnet die Begriffe und setzt das Bild des Hotels fort.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Wirt (host), Gast (guest)<span class="steckbrief-art">Rollen</span></p><p class="steckbrief-text">Der echte Rechner · das System, das darauf läuft</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>PC mit KVM · Debian-VM</dd></div><div><dt>Im Bild</dt><dd>das Gebäude · der Gast</dd></div><div><dt>Mehr in</dt><dd><a href="#vm">VM</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Hypervisor<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Software, die Rechenzeit, Speicher, Platten und Netz an Gäste verteilt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>KVM, Xen, VirtualBox</dd></div><div><dt>Im Bild</dt><dd>die Hotelleitung</dd></div><div><dt>Mehr in</dt><dd><a href="#vm">VM</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Typ 1, Typ 2</p><p class="steckbrief-text"><strong>Eigenschaft</strong> eines Hypervisors: direkt auf der Hardware · als Programm auf einem Betriebssystem</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>KVM · VirtualBox</dd></div><div><dt>Im Bild</dt><dd>Hotelleitung im eigenen Haus · zur Untermiete</dd></div><div><dt>Mehr in</dt><dd><a href="#vm">VM</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">virtuelle Maschine (VM)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Nachgebildeter Rechner mit eigener Firmware und eigenem Kernel</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Debian unter VMware</dd></div><div><dt>Im Bild</dt><dd>eine Suite mit eigener Küche (Küche = Kernel)</dd></div><div><dt>Mehr in</dt><dd><a href="#vm">VM</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Container<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Abgeschotteter Bereich, der den Kernel des Wirts teilt; Linux-Container mit ganzem System, Anwendungscontainer mit einer Anwendung</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>LXC · Docker</dd></div><div><dt>Im Bild</dt><dd>ein Zimmer mit Gemeinschaftsküche</dd></div><div><dt>Mehr in</dt><dd><a href="#container">Container</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Gasttreiber (guest drivers)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Treiber und Dienste im Gast für die Zusammenarbeit mit dem Hypervisor</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>open-vm-tools</code>, virtio</dd></div><div><dt>Im Bild</dt><dd>das Haustelefon zur Hotelleitung</dd></div><div><dt>Mehr in</dt><dd><a href="#gasttreiber">Gasttreiber</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Abbild (image), Vorlage (template)<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Fertig eingerichtete Platte, aus der neue Gäste entstehen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>debian-13.qcow2</code></dd></div><div><dt>Im Bild</dt><dd>das Musterzimmer</dd></div><div><dt>Mehr in</dt><dd><a href="#klonen">Klonen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Machine-ID</p><p class="steckbrief-text"><strong>Kennung</strong> der Installation, <code>/etc/machine-id</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>32 Hexziffern</dd></div><div><dt>Im Bild</dt><dd>die Zimmernummer</dd></div><div><dt>Mehr in</dt><dd><a href="#machine-id">Machine-ID</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">SSH-Host-Key<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Schlüssel, mit dem sich der Rechner bei SSH-Clients ausweist</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/etc/ssh/ssh_host_ed25519_key</code></dd></div><div><dt>Im Bild</dt><dd>das Türschloss</dd></div><div><dt>Mehr in</dt><dd><a href="#host-keys">Host-Keys</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">IaaS (Infrastructure as a Service)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Gemietete Rechner, Platten und Netze aus der Cloud</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>eine Instanz beim Cloud-Anbieter</dd></div><div><dt>Im Bild</dt><dd>eine Hotelkette, die Zimmer vermietet</dd></div><div><dt>Mehr in</dt><dd><a href="#cloud">Cloud</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">cloud-init<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Richtet eine Instanz beim ersten Start ein</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>#cloud-config</code></dd></div><div><dt>Im Bild</dt><dd>der Check-in-Dienst</dd></div><div><dt>Mehr in</dt><dd><a href="#cloud">Cloud</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Benutzerschlüssel<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Schlüsselpaar einer Person in <code>~/.ssh/</code>, zum Anmelden</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>~/.ssh/id_ed25519</code></dd></div><div><dt>Im Bild</dt><dd>der Zimmerschlüssel des Gasts</dd></div><div><dt>Mehr in</dt><dd><a href="#host-keys">Host-Keys</a></dd></div></dl></section></div>
+<p>Leicht gleichgesetzt werden VM und Container: Die VM hat einen eigenen Kernel, der Container nicht. Ebenso SSH-Host-Key und Benutzerschlüssel: Der eine weist den Rechner aus, der andere die Person.</p>
+<h3 id="ablauf">Der Ablauf: vom Abbild zum eigenständigen Gast</h3>
+<p>Die Übersicht ordnet den Weg einer Kopie in fünf Schritte:</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">1</span><div class="staffel-inhalt"><p class="staffel-wer">Hersteller oder du</p><p class="staffel-text">Ein Abbild oder eine Vorlage liegt bereit</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Cloud-Abbild von Debian</dd></div><div><dt>Mehr in</dt><dd><a href="#klonen">Klonen</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">2</span><div class="staffel-inhalt"><p class="staffel-wer">Hypervisor, Cloud</p><p class="staffel-text">Kopiert es für einen neuen Gast</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>neue VM aus der Vorlage</dd></div><div><dt>Mehr in</dt><dd><a href="#klonen">Klonen</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer">du oder der erste Start</p><p class="staffel-text">Macht die einmaligen Merkmale neu</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>neue Machine-ID, neue Host-Keys</dd></div><div><dt>Mehr in</dt><dd><a href="#machine-id">Machine-ID</a>, <a href="#host-keys">Host-Keys</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">4</span><div class="staffel-inhalt"><p class="staffel-wer">cloud-init</p><p class="staffel-text">Stellt beim ersten Start ein: Name, Benutzer, Schlüssel, Pakete</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>hostname: web01</code></dd></div><div><dt>Mehr in</dt><dd><a href="#cloud">Cloud</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">5</span><div class="staffel-inhalt"><p class="staffel-wer">Gasttreiber</p><p class="staffel-text">Verbinden den Gast im Betrieb mit dem Hypervisor</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>open-vm-tools</code></dd></div><div><dt>Mehr in</dt><dd><a href="#gasttreiber">Gasttreiber</a></dd></div></dl></div></li></ol>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VM und Container</td>
+<td>eigener Kernel, eigene Firmware</td>
+<td>teilt den Kernel des Wirts</td>
+</tr>
+<tr>
+<td>Linux-Container und Anwendungscontainer</td>
+<td>ganzes System mit init und Diensten</td>
+<td>eine einzelne Anwendung</td>
+</tr>
+<tr>
+<td>Hypervisor Typ 1 und Typ 2</td>
+<td>direkt auf der Hardware</td>
+<td>als Programm auf einem Betriebssystem</td>
+</tr>
+<tr>
+<td>Vollvirtualisierung und Paravirtualisierung</td>
+<td>Gast merkt nichts</td>
+<td>Gast arbeitet mit eigenen Treibern mit</td>
+</tr>
+<tr>
+<td>SSH-Host-Key und Benutzerschlüssel</td>
+<td><code>/etc/ssh/ssh_host_*</code>: der Rechner</td>
+<td><code>~/.ssh/</code>: die Person</td>
+</tr>
+<tr>
+<td>Machine-ID und SSH-Host-Key</td>
+<td>Kennung der Installation für Dienste im Gast</td>
+<td>Ausweis des SSH-Servers gegenüber Clients</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>VM = eigener Kernel, Container = geteilter Kernel. Kopie → Machine-ID und Host-Keys neu → cloud-init beim ersten Start → Gasttreiber im Betrieb.</p>
+</blockquote>
+<h2 id="vm" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Virtuelle Maschinen und Hypervisor</span></h2>
+<p><strong>Wo wir stehen.</strong> Der linke Stapel im <a href="#gesamtbild">Gesamtbild</a>: was ein Gast mit eigenem Kernel ist.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>virtuelle Maschine (VM)</strong> ist ein nachgebildeter Rechner mit eigener Firmware, eigenem Kernel und virtuellen Geräten. Der echte Rechner heißt <strong>Wirt (host)</strong>, die VM <strong>Gast (guest)</strong>. Ein <strong>Hypervisor</strong> verteilt Rechenzeit, Speicher, Platten und Netz an die Gäste.</p>
+</blockquote>
+<p>Hypervisoren gibt es in zwei Arten:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>läuft</th>
+<th>Beispiele</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typ 1 (bare metal)</td>
+<td>direkt auf der Hardware, ohne Betriebssystem darunter</td>
+<td>Xen, VMware ESXi, Microsoft Hyper-V; KVM macht den Linux-Kernel selbst zum Hypervisor</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Typ 2 (hosted)</td>
+<td>als Programm auf einem Betriebssystem</td>
+<td>VirtualBox, VMware Workstation und Fusion</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p>Auch wie der Gast virtualisiert wird, unterscheidet man:</p>
+<div class="legende"><div class="legende-kopf"><span>Art</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">Vollvirtualisierung (full virtualization)</div><div class="legende-text">Der Gast merkt nichts; er läuft unverändert. Heutige Hypervisoren nutzen dafür Hardwarehilfe der CPU: <strong>Intel VT-x</strong> bzw. <strong>AMD-V</strong> (ARM-CPUs haben eigene); ohne sie bliebe nur langsame Nachbildung in Software</div></div><div class="legende-zeile"><div class="legende-ding">Paravirtualisierung (paravirtualization)</div><div class="legende-text">Der Gast weiß, dass er Gast ist, und spricht über eigene Treiber direkt mit dem Hypervisor — schneller, weil nichts nachgebildet wird</div></div><div class="legende-zeile"><div class="legende-ding">Hybrid</div><div class="legende-text">voll virtualisiert, aber mit paravirtualisierten Treibern für Platte und Netz — der heutige Normalfall</div></div></div>
+<p>Ob eine CPU die Hilfe anbietet, steht in <code>/proc/cpuinfo</code> (<a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html#proc">101.1 › /proc</a>): Intel meldet das Merkmal <code>vmx</code>, AMD <code>svm</code> (Plus). <code>grep</code> sucht danach (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>):</p>
+<div class="legende"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>-c</code></div><div class="legende-text">nur zählen, wie viele Zeilen passen</div></div><div class="legende-zeile"><div class="legende-ding"><code>-E 'vmx|svm'</code></div><div class="legende-text">Zeilen mit <code>vmx</code> oder <code>svm</code>; der senkrechte Strich heißt „oder“</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -c -E 'vmx|svm' /proc/cpuinfo</span></span>
+<span class="t-zeile t-aus">0</span></code></pre></div>
+<p>Auf einem PC mit Intel oder AMD, der VMs betreiben kann, steht hier die Zahl der logischen Prozessoren — je Prozessor eine Zeile in <code>/proc/cpuinfo</code>. Im Labor steht <code>0</code>: Der Mac hat eine ARM-CPU, und <code>vmx</code> und <code>svm</code> gibt es nur bei Intel und AMD. Auch ein Gast, dessen Hypervisor die Hilfe nicht weiterreicht, sähe hier <code>0</code>.</p>
+<p>Zwei weitere Begriffe (Plus):</p>
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>heißt</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding">Abbildformat <code>qcow2</code> · <code>raw</code></div><div class="legende-text">Plattenabbild, das erst mit dem Inhalt wächst (thin provisioning) · das sofort seine volle Größe belegt (thick) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">Migration, Live-Migration</div><div class="legende-text">eine VM auf einen anderen Wirt verschieben, auch während sie läuft <span class="merker-plus">Plus</span></div></div></div>
+<section class="erg-stoff erg-abschnitt"><h3 id="virtuelle-maschinen-ergaenzung">Virtuelle Maschinen <span class="merker-erg">Ergänzung</span></h3>
+<p>KVM wird mal als Typ 1, mal als Typ 2 eingeordnet, weil es ein vollständiges Linux als Unterbau hat. Verwaltet wird KVM meist mit libvirt: <code>virsh</code> und <code>virt-manager</code>; die Beschreibungen der VMs liegen in <code>/etc/libvirt/qemu/</code>, die Abbilder in <code>/var/lib/libvirt/images/</code>. Weitere Abbildformate: VMDK (VMware), VDI (VirtualBox), VHDX (Hyper-V). <code>systemd-detect-virt</code> zeigt, unter welchem Hypervisor oder Container ein System läuft.</p>
+</section><h2 id="container" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Container</span></h2>
+<p><strong>Wo wir stehen.</strong> Der mittlere Stapel im <a href="#gesamtbild">Gesamtbild</a>: Gäste ohne eigenen Kernel.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>Container</strong> ist ein abgeschotteter Bereich, in dem Programme laufen. Er hat keinen eigenen Kernel: Alle Container teilen sich den Kernel des Wirts.</p>
+</blockquote>
+<p>Zwei Techniken des Kernels machen das möglich:</p>
+<div class="legende"><div class="legende-kopf"><span>Technik</span><span>wirkt</span></div><div class="legende-zeile"><div class="legende-ding">Namensräume (namespaces)</div><div class="legende-text">jeder Container sieht nur seine eigenen Prozesse, Dateien und Netzwerke</div></div><div class="legende-zeile"><div class="legende-ding">cgroups (control groups)</div><div class="legende-text">begrenzen, wie viel Rechenzeit und Speicher ein Container verbraucht</div></div></div>
+<p>Weil kein Kernel startet, ist ein Container in Sekunden da und braucht wenig Speicher. Dafür läuft darin nur, was zum Kernel des Wirts passt: Linux auf Linux. Es gibt zwei Arten:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Art</th>
+<th>enthält</th>
+<th>Beispiele</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux-Container (Systemcontainer)</td>
+<td>ein ganzes System mit init und Diensten — fühlt sich an wie eine VM</td>
+<td>LXC, Incus/LXD</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Anwendungscontainer</td>
+<td>eine einzelne Anwendung mit ihren Bibliotheken, meist ein Prozess</td>
+<td>Docker, Podman</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Labormaschine ist ein Systemcontainer in OrbStack. Prozess 1 ist ein ganzes init (<a href="a101_lt_02-das-system-starten.html#init">101.2 › init</a>), und der Kernel ist der des Wirts. <code>cat</code> gibt eine Datei aus; <code>/proc/1/comm</code> enthält den Namen von Prozess 1, <code>uname -r</code> die Kernelversion (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#optionen">103.1 › uname</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /proc/1/comm</span></span>
+<span class="t-zeile t-aus">systemd</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname -r</span></span>
+<span class="t-zeile t-aus">7.2.12-orbstack-00394-gbecdd6130068</span></code></pre></div>
+<p>Prozess 1 heißt <code>systemd</code> — ein eigenes System mit init. Die Kernelversion trägt den Zusatz <code>orbstack</code>: Es ist der Kernel der kleinen VM, in der OrbStack alle Maschinen betreibt, nicht ein eigener. In einem Anwendungscontainer wäre Prozess 1 die Anwendung selbst.</p>
+<section class="erg-stoff erg-abschnitt"><h3 id="container-ergaenzung">Container <span class="merker-erg">Ergänzung</span></h3>
+<p>Container entstehen aus Container-Abbildern (images), die in Schichten (layers) aufgebaut sind und aus einer Registry geladen werden (<code>docker pull</code>). Viele Container verteilt und ersetzt eine Orchestrierung wie Kubernetes.</p>
+</section><h2 id="gasttreiber" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Gasttreiber</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 5 im <a href="#gesamtbild">Gesamtbild</a>: Die Treiber stecken meist schon in der Vorlage (Schritt 1) und arbeiten im Betrieb.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>Gasttreiber (guest drivers)</strong> sind Treiber und Hilfsdienste, die im Gast installiert werden, damit er mit seinem Hypervisor zusammenarbeitet — die Linux-Erweiterungen, die das Lernziel „integrate Linux with a virtualization product“ nennt.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Hypervisor</th>
+<th>Treiber im Kernel</th>
+<th>Dienste im Gast</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KVM, QEMU</td>
+<td><code>virtio_*</code></td>
+<td><code>qemu-guest-agent</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>VMware</td>
+<td><code>vmw_*</code>, <code>vmxnet3</code>, <code>vmwgfx</code></td>
+<td><code>open-vm-tools</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>VirtualBox</td>
+<td><code>vboxguest</code> u. a.</td>
+<td>Guest Additions (Treiber und Dienste in einem Paket)</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Hyper-V</td>
+<td><code>hv_*</code></td>
+<td>Hyper-V-Dienste (<code>hyperv-daemons</code>)</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p>Was sie bringen:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Leistung</th>
+<th>ohne Gasttreiber</th>
+<th>mit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Platte und Netz</td>
+<td>nachgebildete, langsame Geräte</td>
+<td>schnelle paravirtualisierte Geräte</td>
+</tr>
+<tr>
+<td>Maus und Bildschirm</td>
+<td>Maus bleibt hängen, feste Auflösung</td>
+<td>Maus wechselt frei, Fenstergröße passt sich an</td>
+</tr>
+<tr>
+<td>Uhrzeit</td>
+<td>läuft nach einer Pause falsch</td>
+<td>wird mit dem Wirt abgeglichen</td>
+</tr>
+<tr>
+<td>Gemeinsame Ordner, Zwischenablage</td>
+<td>nicht vorhanden</td>
+<td>Ordner des Wirts im Gast</td>
+</tr>
+<tr>
+<td>Herunterfahren</td>
+<td>Hypervisor schaltet hart ab</td>
+<td>Gast fährt sauber herunter</td>
+</tr>
+</tbody>
+</table></div>
+<p>Geladene Gasttreiber zeigt <code>lsmod</code> (<a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html#lsmod">101.1 › lsmod</a>) als Module <code>virtio_*</code> oder <code>vmw_*</code> (Plus). Ein Container braucht keine Gasttreiber: Er benutzt die Treiber des Wirts.</p>
+<h2 id="klonen" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Abbilder, Vorlagen und Klone</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte 1 bis 3 im <a href="#gesamtbild">Gesamtbild</a>: vom Musterzimmer zur eigenen Suite.</p>
+<p><strong>Kurz vorweg.</strong> Neue Gäste entstehen meist als Kopie: aus einer <strong>Vorlage (template)</strong>, einem fertig eingerichteten System, oder aus einem <strong>Abbild (image)</strong> des Herstellers. VMs und Cloud-Instanzen starten von Plattenabbildern, Container von Container-Abbildern. Die Kopie ist bis aufs letzte Byte gleich — auch dort, wo jeder Rechner etwas Eigenes braucht. Das musst du neu machen:</p>
+<div class="legende"><div class="legende-kopf"><span>Merkmal</span><span>warum einmalig</span></div><div class="legende-zeile"><div class="legende-ding">Hostname</div><div class="legende-text">Rechner im Netz unterscheiden</div></div><div class="legende-zeile"><div class="legende-ding">MAC-Adresse, feste IP-Adresse</div><div class="legende-text">zwei gleiche Adressen stören das Netz; Hypervisoren vergeben neue MACs meist selbst</div></div><div class="legende-zeile"><div class="legende-ding">D-Bus-Machine-ID</div><div class="legende-text">Dienste im Gast erkennen die Installation daran</div></div><div class="legende-zeile"><div class="legende-ding">SSH-Host-Keys</div><div class="legende-text">SSH-Clients erkennen den Rechner daran</div></div></div>
+<h3 id="machine-id">Die Machine-ID</h3>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Die <strong>Machine-ID</strong> (D-Bus machine ID) ist eine Kennung aus 32 Hexziffern, die eine Installation eindeutig kennzeichnet — die Zimmernummer. Sie steht in <code>/etc/machine-id</code>; <code>/var/lib/dbus/machine-id</code> ist ein symbolischer Link darauf (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6 › Symbolische Links</a>).</p>
+</blockquote>
+<p>Benutzt wird sie von D-Bus, dem Nachrichtensystem, über das Programme im System miteinander sprechen (<a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html#dbus">101.1 › D-Bus</a>), vom Journal, den Protokollen von systemd (<a href="a108_lt_02-systemprotokollierung.html">Lernziel 108.2</a>), das seine Dateien unter dieser ID ablegt, und von Netzwerkdiensten, die den Rechner daran wiedererkennen.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/machine-id</span></span>
+<span class="t-zeile t-aus">c8343d3fc7064809a134d295c8e0538c</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /var/lib/dbus/machine-id</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 15 Nov 28 17:56 /var/lib/dbus/machine-id -&gt; /etc/machine-id</span></code></pre></div>
+<p>Die erste Zeile ist die ID selbst. Die zweite zeigt den Link: Debian liest die ID für D-Bus aus derselben Datei. Dasselbe zeigt <code>dbus-uuidgen --get</code> (Plus):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dbus-uuidgen --get</span></span>
+<span class="t-zeile t-aus">c8343d3fc7064809a134d295c8e0538c</span></code></pre></div>
+<p>Haben zwei Klone dieselbe ID, verwechseln Dienste die Rechner. Neu erzeugt wird sie, indem man die alte Datei löscht und eine neue anlegen lässt (Plus) — gleich nach dem Klonen, bevor der Klon ans Netz geht:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Machine-ID im Klon neu erzeugen — Lehrbuch-Rechner</span></div><pre><code class="language-bash">sudo rm /etc/machine-id
+sudo systemd-machine-id-setup
+</code></pre></div>
+<p><code>systemd-machine-id-setup</code> schreibt eine neue, zufällige ID; <code>cat /etc/machine-id</code> zeigt sie. Ohne systemd tut dasselbe <code>dbus-uuidgen --ensure=/etc/machine-id</code>; <code>--ensure</code> legt die Datei an, wenn sie fehlt. Danach den Klon neu starten, damit alle Dienste die neue ID benutzen.</p>
+<h3 id="host-keys">Die SSH-Host-Keys</h3>
+<p>Mit SSH meldet man sich über das Netz an einem Rechner an (ausführlich Lernziel 110.3). Damit ein Client weiß, dass er wirklich mit dem richtigen Rechner spricht, weist sich jeder SSH-Server mit einem eigenen Schlüsselpaar aus, dem <strong>SSH-Host-Key</strong>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc/ssh/ssh_host_*</span></span>
+<span class="t-zeile t-aus">/etc/ssh/ssh_host_ecdsa_key</span>
+<span class="t-zeile t-aus">/etc/ssh/ssh_host_ecdsa_key.pub</span>
+<span class="t-zeile t-aus">/etc/ssh/ssh_host_ed25519_key</span>
+<span class="t-zeile t-aus">/etc/ssh/ssh_host_ed25519_key.pub</span>
+<span class="t-zeile t-aus">/etc/ssh/ssh_host_rsa_key</span>
+<span class="t-zeile t-aus">/etc/ssh/ssh_host_rsa_key.pub</span></code></pre></div>
+<p>Je Verfahren gibt es ein Paar: den geheimen Schlüssel <code>…_key</code> und den öffentlichen <code>…_key.pub</code>. Der Client merkt sich den öffentlichen Schlüssel in <code>~/.ssh/known_hosts</code>. Haben zwei Klone dieselben Host-Keys, kann der Client sie nicht unterscheiden. Schlimmer: Wer die Vorlage hat, besitzt auch den geheimen Schlüssel und könnte sich als jeder Klon ausgeben.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>SSH-Host-Keys</strong> sind die Schlüsselpaare in <code>/etc/ssh/ssh_host_*_key</code>, mit denen sich ein SSH-Server gegenüber Clients ausweist — das Türschloss. Jeder Klon braucht eigene.</p>
+</blockquote>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Host-Keys im Klon neu erzeugen — Lehrbuch-Rechner</span></div><pre><code class="language-bash">sudo rm /etc/ssh/ssh_host_*
+sudo ssh-keygen -A
+</code></pre></div>
+<p><code>ssh-keygen -A</code> erzeugt alle fehlenden Host-Keys. Der laufende SSH-Dienst benutzt sie erst nach einem Neustart: <code>sudo systemctl restart ssh</code> (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#dienste">101.3 › Dienste</a>) oder ein Neustart des Klons. Meldet sich danach ein Client an, der den alten Schlüssel kennt, warnt er laut — das ist hier erwartet; der alte Eintrag in <code>~/.ssh/known_hosts</code> muss weg. Der Labor-Gang mit einem echten Klon steht in den <a href="a102_ue_06-linux-als-virtualisierungsgast.html">Übungen</a>.</p>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian erzeugt die Host-Keys beim Installieren von <code>openssh-server</code>; nach dem Löschen geht es auch mit <code>sudo dpkg-reconfigure openssh-server</code> (<a href="a102_lt_04-debian-paketverwaltung-verwenden.html#reconfigure">102.4 › dpkg-reconfigure</a>). Red Hat erzeugt fehlende Keys beim Start des Dienstes <code>sshd</code> von selbst (<code>sshd-keygen</code>). Der Dienst heißt bei Debian <code>ssh</code>, bei Red Hat <code>sshd</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Host-Key und Benutzerschlüssel sind verschiedene Dinge. Für die Anmeldung an einer Cloud-Instanz erzeugt der <strong>Benutzer</strong> ein eigenes Paar mit <code>ssh-keygen</code> in <code>~/.ssh/</code>; <code>ssh-copy-id</code> legt den öffentlichen Teil auf dem Server in <code>~/.ssh/authorized_keys</code> ab (Plus). Das berührt die Host-Keys nicht.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="klonen-ergaenzung">Klonen <span class="merker-erg">Ergänzung</span></h3>
+<p>Statt Merkmale im Klon zu reparieren, bereitet man die Vorlage vor: <code>/etc/machine-id</code> leer lassen (der erste Start erzeugt dann eine neue) und die Host-Keys löschen (Red Hat und cloud-init erzeugen sie beim ersten Start; Debian braucht <code>ssh-keygen -A</code>). Werkzeuge wie <code>virt-sysprep</code> erledigen das samt Zufalls-Seed (<code>/var/lib/systemd/random-seed</code>) und alten Netzwerkeinstellungen. Ist <code>/var/lib/dbus/machine-id</code> eine eigene Datei statt eines Links, muss sie mit gelöscht werden.</p>
+</section><h2 id="cloud" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Die Cloud: IaaS und cloud-init</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte 1, 2 und 4 im <a href="#gesamtbild">Gesamtbild</a> beim Cloud-Anbieter.</p>
+<p><strong>IaaS (Infrastructure as a Service)</strong> heißt: Ein Anbieter vermietet Rechner, Platten und Netze, die man per Webseite oder Programm bestellt. Drei Bausteine:</p>
+<div class="legende"><div class="legende-kopf"><span>Baustein</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">Recheninstanz (computing instance)</div><div class="legende-text">eine VM mit gewählter Zahl an CPUs und Speicher, abgerechnet nach Laufzeit</div></div><div class="legende-zeile"><div class="legende-ding">Blockspeicher (block storage)</div><div class="legende-text">virtuelle Platten, die man an Instanzen hängt; Zusatzplatten bleiben bestehen, wenn die Instanz gelöscht wird</div></div><div class="legende-zeile"><div class="legende-ding">Netzwerk (networking)</div><div class="legende-text">virtuelle Netze, private und öffentliche IP-Adressen, Firewall-Regeln</div></div></div>
+<p>Instanzen starten von Abbildern des Anbieters. Diese Abbilder sind vorbereitet: Der erste Start erzeugt eine neue Machine-ID und neue Host-Keys von selbst ⚠️ vor Einsatz verifizieren: Host-Keys durch cloud-init (Stand 28.11.2026). Den Rest richtet beim ersten Start <strong>cloud-init</strong> ein.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>cloud-init</strong> ist ein Programm, das eine Instanz beim ersten Start einrichtet. Es liest <strong>Benutzerdaten (user data)</strong>, meist im YAML-Format mit der Kopfzeile <code>#cloud-config</code>, und setzt Hostname, Benutzer, SSH-Schlüssel, Pakete und Dateien.</p>
+</blockquote>
+<p>YAML ist ein Textformat: Einrückung mit Leerzeichen (nie mit Tabulator) zeigt, was wozu gehört; ein <code>-</code> beginnt einen Listeneintrag. Ein Beispiel:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">user-data.yml — Benutzerdaten für cloud-init, Beispiel (Schlüssel gekürzt)</span></div><pre><code class="language-bash">#cloud-config
+hostname: web01
+users:
+  - name: anna
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAA… anna@laptop
+packages:
+  - nginx
+</code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Schlüssel</span><span>wirkt</span></div><div class="legende-zeile"><div class="legende-ding"><code>#cloud-config</code></div><div class="legende-text">erste Zeile: Datei im cloud-config-Format</div></div><div class="legende-zeile"><div class="legende-ding"><code>hostname:</code></div><div class="legende-text">Name der Instanz</div></div><div class="legende-zeile"><div class="legende-ding"><code>users:</code></div><div class="legende-text">Benutzer anlegen, hier <code>anna</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>sudo:</code></div><div class="legende-text">anna darf als root arbeiten, ohne Passwort — üblich, weil sie sich nur mit Schlüssel anmeldet</div></div><div class="legende-zeile"><div class="legende-ding"><code>ssh_authorized_keys:</code></div><div class="legende-text">öffentlicher Schlüssel, mit dem sich anna anmelden darf</div></div><div class="legende-zeile"><div class="legende-ding"><code>packages:</code></div><div class="legende-text">Pakete installieren</div></div></div>
+<p>Beim ersten Start entsteht so ein Rechner mit Namen, Benutzer, Schlüssel und Webserver, ohne dass jemand etwas eintippt. Dieselben Benutzerdaten funktionieren bei vielen Anbietern und Hypervisoren. Wie man eine Labormaschine mit cloud-init anlegt, zeigen die <a href="a102_ue_06-linux-als-virtualisierungsgast.html">Übungen</a>.</p>
+<section class="erg-stoff erg-abschnitt"><h3 id="cloud-init-ergaenzung">cloud-init <span class="merker-erg">Ergänzung</span></h3>
+<p><code>cloud-init status</code> zeigt, ob die Einrichtung durch ist; Einstellungen liegen in <code>/etc/cloud/</code>, der Zustand in <code>/var/lib/cloud/</code>. Woher die Benutzerdaten kommen, legt die Datenquelle fest: ein Metadatendienst des Anbieters oder eine kleine Datei-Platte (NoCloud). <code>package_update: true</code> lädt vorher die Paketlisten neu, <code>package_upgrade: true</code> aktualisiert die installierten Pakete; ältere Fassungen nannten den ersten Schlüssel <code>apt_update</code> ⚠️ vor Einsatz verifizieren (cloud-init-Dokumentation, Stand 28.11.2026).</p>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Klon ohne neue Machine-ID.</strong> — Dienste und Protokollsammler verwechseln die Rechner.</li>
+<li><strong>Klon mit alten Host-Keys.</strong> — SSH-Clients können die Rechner nicht unterscheiden.</li>
+<li><strong>Host-Keys und Benutzerschlüssel verwechseln.</strong> — <code>/etc/ssh/ssh_host_*</code> gegen <code>~/.ssh/</code>.</li>
+<li><strong>Im Container einen eigenen Kernel erwarten.</strong> — Container teilen den Kernel des Wirts.</li>
+<li><strong>VirtualBox als Typ-1-Hypervisor einordnen.</strong> — Es läuft als Programm: Typ 2.</li>
+<li><strong>Ohne VT-x/AMD-V schnelle Vollvirtualisierung erwarten.</strong> — Ohne Hardwarehilfe bleibt nur langsame Nachbildung.</li>
+<li><strong>Neue Host-Keys erzeugen, SSH-Dienst nicht neu starten.</strong> — Er benutzt weiter die alten.</li>
+<li><strong>Gasttreiber im Container installieren.</strong> — Container benutzen die Treiber des Wirts.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu ein Satz: Die Prüfung fragt Begriffe ab — Typ 1/Typ 2, voll/para, VM/Container, was beim Klonen neu muss.</p>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">RPM- und YUM-Paketverwaltung verwenden</div></a><a class="blatt blatt--weiter" href="a102_ka_01-festplattenaufteilung-planen.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Festplattenaufteilung planen</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: vom Abbild zur laufenden Instanz</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: vom Abbild zum eigenständigen Gast</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#vm">Virtuelle Maschinen und Hypervisor</a><a href="#container">Container</a><a href="#gasttreiber">Gasttreiber</a><a href="#klonen">Abbilder, Vorlagen und Klone</a><a href="#machine-id" class="stufe3">Die Machine-ID</a><a href="#host-keys" class="stufe3">Die SSH-Host-Keys</a><a href="#cloud">Die Cloud: IaaS und cloud-init</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>VM</b><span>eigener Kernel; der Hypervisor (Typ 1 auf der Hardware, Typ 2 auf einem System) verteilt die Hardware.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Container</b><span>teilt den Kernel des Wirts; Linux-Container mit init, Anwendungscontainer mit einer Anwendung.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Gasttreiber</b><span>virtio, <code>open-vm-tools</code>, Guest Additions: schneller und besser eingebunden.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Klonen</b><span>Machine-ID (<code>/etc/machine-id</code>) und SSH-Host-Keys (<code>ssh-keygen -A</code>) neu, dazu Hostname und MAC.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Cloud</b><span>IaaS: Instanz, Blockspeicher, Netzwerk; cloud-init richtet beim ersten Start ein.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">virtuelle Maschine</div><div class="legende-text">„virtual machine", „guest", „host"</div></div><div class="legende-zeile"><div class="legende-ding">Hypervisor</div><div class="legende-text">„type 1", „bare metal", „type 2", „hosted"</div></div><div class="legende-zeile"><div class="legende-ding">Container</div><div class="legende-text">„Linux container", „application container"</div></div><div class="legende-zeile"><div class="legende-ding">Gasttreiber</div><div class="legende-text">„guest drivers", „guest additions", „virtio"</div></div><div class="legende-zeile"><div class="legende-ding">Kennung der Installation</div><div class="legende-text">„D-Bus machine id", „/etc/machine-id"</div></div><div class="legende-zeile"><div class="legende-ding">Schlüssel des Rechners</div><div class="legende-text">„SSH host keys"</div></div><div class="legende-zeile"><div class="legende-ding">Cloud</div><div class="legende-text">„IaaS", „computing instance", „block storage", „networking"</div></div><div class="legende-zeile"><div class="legende-ding">Ersteinrichtung</div><div class="legende-text">„cloud-init"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

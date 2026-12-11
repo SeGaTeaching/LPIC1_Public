@@ -1,0 +1,1714 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-5)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Textdateien mit regulären Ausdrücken durchsuchen · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_103.html">Bereich 103</a><span>›</span>Textdateien mit regulären Ausdrücken durchsuchen</nav><p class="auftakt-etikett">Lerntext · Bereich 103</p><h1 class="auftakt-titel">Textdateien mit regulären Ausdrücken durchsuchen</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>103.7 Textdateien mit regulären Ausdrücken durchsuchen (grep · egrep · fgrep · sed · regex(7) · BRE und ERE)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>3</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>11 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 103: GNU- und Unix-Befehle</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 103</div><a href="../Bereich_103.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_lt_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_lt_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_lt_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html" class="hier">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_lt_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ka_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ka_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ka_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ka_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ka_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ka_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ka_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ka_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ue_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ue_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ue_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ue_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ue_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">16</span></summary><div class="nav-gruppe-inhalt"><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level1.html">Auf der Kommandozeile arbeiten – Level 1</a><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level2.html">Auf der Kommandozeile arbeiten – Level 2</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level1.html">Textströme mit Filtern verarbeiten – Level 1</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level2.html">Textströme mit Filtern verarbeiten – Level 2</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level1.html">Grundlegende Dateiverwaltung – Level 1</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level2.html">Grundlegende Dateiverwaltung – Level 2</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level1.html">Streams, Pipes und Umleitungen – Level 1</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level2.html">Streams, Pipes und Umleitungen – Level 2</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level1.html">Prozesse erzeugen, überwachen und beenden – Level 1</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level2.html">Prozesse erzeugen, überwachen und beenden – Level 2</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level1.html">Prozess-Prioritäten ändern – Level 1</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level2.html">Prozess-Prioritäten ändern – Level 2</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level1.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 1</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level2.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 2</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level1.html">Grundlegende Dateibearbeitung – Level 1</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level2.html">Grundlegende Dateibearbeitung – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#grep">grep: Zeilen finden</a></li><li><a href="#bausteine">Bausteine: Zeichen, Klassen und Anker</a></li><li><a href="#wiederholungen">Wiederholungen und die zwei Schreibweisen</a></li><li><a href="#gruppen">Gruppen, Alternativen und Rückverweise</a></li><li><a href="#find-und-less">Muster in find und less</a></li><li><a href="#sed">sed: mit Mustern löschen, ändern, ersetzen</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>In einer Kontaktliste steht „Meier", aber auch „Maier", „Mayer" und „Meyer". Ein Protokoll hat Tausende Zeilen, du suchst nur die Fehler. Mit einem festen Suchwort kommst du hier nicht weit. Ein <strong>regulärer Ausdruck</strong> beschreibt stattdessen die Form des gesuchten Texts: <code>grep</code> findet damit Zeilen, <code>sed</code> verändert sie.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>mit <code>grep</code> Zeilen in Dateien und ganzen Verzeichnissen finden — <a href="#grep">grep</a>, <a href="#rekursiv">Verzeichnisse</a>, <a href="#grep-optionen">Optionen</a></li>
+<li>Muster aus Punkt, Klammerausdrücken, POSIX-Klassen und Ankern bauen — <a href="#bausteine">Bausteine</a></li>
+<li>Quantoren setzen, BRE von ERE unterscheiden, <code>egrep</code> und <code>fgrep</code> einordnen — <a href="#wiederholungen">Wiederholungen</a>, <a href="#egrep-fgrep">egrep, fgrep</a></li>
+<li>Gruppen, Alternativen und Rückverweise lesen und schreiben — <a href="#gruppen">Gruppen</a></li>
+<li>Pfade mit <code>find -regex</code> auswählen und in <code>less</code> mit Mustern suchen — <a href="#find-und-less">find und less</a></li>
+<li>mit <code>sed</code> Zeilen löschen, Zeilen austauschen und Treffer ersetzen — <a href="#sed">sed</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit einem gewöhnlichen Konto <code>BENUTZER</code>. Die Beispiele durchsuchen kleine Dateien: die Kontaktliste <code>kontakte.txt</code>, das Protokoll <code>server.log</code>, <code>text.txt</code> und das Verzeichnis <code>konfig/</code> mit drei Konfigurationsdateien. Die Terminal-Kästen zeigen echte Ausgaben einer kleinen <strong>Laborumgebung</strong>.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<p>Gemeint ist immer dasselbe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>eine Distribution mit GNU grep, GNU sed und GNU findutils</td>
+<td>eine kleine Ubuntu-Umgebung mit GNU grep 3.7, GNU sed 4.8 und findutils 4.8; die Übungen laufen auf der Debian-Maschine <code>lpic-deb</code></td>
+</tr>
+<tr>
+<td>Konto</td>
+<td><code>BENUTZER</code></td>
+<td><code>anna</code></td>
+</tr>
+<tr>
+<td>Arbeitsverzeichnis</td>
+<td>beliebig</td>
+<td><code>~/lerntext107</code>, in den Übungen <code>~/labor107</code>; der Name gehört zu 103.7, nicht zu Bereich 107</td>
+</tr>
+<tr>
+<td>Dateien zum Durchsuchen</td>
+<td>die kleinen Beispieldateien <code>kontakte.txt</code>, <code>server.log</code>, <code>text.txt</code> und <code>konfig/</code>; im Alltag Protokolle unter <code>/var/log</code> und Konfigurationsdateien unter <code>/etc</code></td>
+<td>dieselben, angelegt von <code>labor-setup.sh 103.7</code> oder vom Block am Anfang der Übungen; <code>farbe.txt</code> legt ein Kasten selbst an</td>
+</tr>
+<tr>
+<td>Datei, die zufällig zu einem Muster passt</td>
+<td>liegt zufällig im Verzeichnis</td>
+<td><code>touch Maier</code> legt sie absichtlich an</td>
+</tr>
+<tr>
+<td>Datei mit <code>sed -i</code> ändern</td>
+<td>die echte Datei</td>
+<td>die Kopie <code>s.conf</code>, damit <code>konfig/sshd.conf</code> für die weiteren Beispiele gleich bleibt</td>
+</tr>
+<tr>
+<td>Skriptdatei für <code>sed -f</code></td>
+<td>mit einem Texteditor geschrieben, etwa <code>vi</code> (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#vi">103.8 › vi</a>)</td>
+<td><code>echo -e '…' &gt; bereinigen.sed</code>, damit alles in einem Kasten steht</td>
+</tr>
+<tr>
+<td>lange Ausgaben</td>
+<td>ganz ansehen</td>
+<td><code>| head -n 3</code> kürzt sie</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> stehen in den <a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Übungen</a>: Namensvarianten finden, Kommentare ausblenden, eine IP-Adresse genau treffen, BRE und ERE vergleichen, Optionen kombinieren, doppelte Wörter finden, Daten mit <code>sed</code> umformen, die Shell beim Globbing ertappen. Ihr Anfang legt alle Beispieldateien an.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, eine Option oder ein Muster tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a103_ka_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zeichen im Muster · Tasten in less · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Ausgabe oder Datei</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ausgabe von <code>grep 'muster' datei</code></td>
+<td>jede Zeile, in der das Muster vorkommt, ganz; kein Treffer, keine Ausgabe</td>
+<td><a href="#grep">grep</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Ausgabe von <code>grep -r</code></td>
+<td>vor jeder Trefferzeile Dateiname und Doppelpunkt: <code>konfig/sshd.conf:Port 22</code></td>
+<td><a href="#rekursiv">Verzeichnisse</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Ausgabe von <code>find … -exec grep 'muster' {} \;</code></td>
+<td>ohne Dateinamen, weil jedes <code>grep</code> nur eine Datei bekommt; <code>-H</code> erzwingt ihn</td>
+<td><a href="#rekursiv">Verzeichnisse</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Ausgabe von <code>grep -n -C 1</code></td>
+<td>Trefferzeile mit <code>:</code> hinter der Nummer, Kontextzeilen mit <code>-</code></td>
+<td><a href="#grep-optionen">Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Ausgabe von <code>grep -c</code></td>
+<td>eine Zahl: passende <strong>Zeilen</strong>, nicht Treffer</td>
+<td><a href="#grep-optionen">Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Ausgabe von <code>grep -o</code></td>
+<td>jeder Treffer allein auf einer Zeile</td>
+<td><a href="#grep-optionen">Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Handbuchseite regex(7), <code>man 7 regex</code></td>
+<td>die Regeln für BRE und ERE</td>
+<td><a href="#bausteine">Bausteine</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Pfad, den <code>find -regex</code> prüft</td>
+<td>der ganze Pfad, wie <code>find</code> ihn ausgibt: <code>konfig/web/nginx.conf</code></td>
+<td><a href="#find-regex">find -regex</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Skriptdatei für <code>sed -f</code></td>
+<td>ein <code>sed</code>-Befehl je Zeile</td>
+<td><a href="#sed-optionen">sed-Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>datei.bak</code> nach <code>sed -i.bak</code></td>
+<td>die alte Fassung der Datei</td>
+<td><a href="#sed-optionen">sed-Optionen</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grep 'muster' datei</code></td>
+<td>passende Zeilen ausgeben; ohne Datei aus der Standardeingabe</td>
+<td><a href="#grep">grep</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>grep -E</code> · <code>egrep</code></td>
+<td>Muster als ERE lesen</td>
+<td><a href="#egrep-fgrep">egrep, fgrep</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>grep -F</code> · <code>fgrep</code></td>
+<td>Muster als feste Zeichenkette lesen, ohne Metazeichen</td>
+<td><a href="#egrep-fgrep">egrep, fgrep</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>grep -r</code> · <code>grep -R</code></td>
+<td>Verzeichnis samt Unterverzeichnissen durchsuchen · ebenso, folgt symbolischen Links</td>
+<td><a href="#rekursiv">Verzeichnisse</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>find verzeichnis … -exec grep 'muster' {} +</code></td>
+<td>Dateien mit <code>find</code> auswählen, dann mit einem <code>grep</code> durchsuchen</td>
+<td><a href="#rekursiv">Verzeichnisse</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>grep -H</code></td>
+<td>Dateinamen immer voranstellen</td>
+<td><a href="#rekursiv">Verzeichnisse</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>grep -i</code> · <code>-v</code> · <code>-n</code></td>
+<td>Groß/Klein ignorieren · nicht passende Zeilen · Zeilennummer voranstellen</td>
+<td><a href="#grep-optionen">Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>grep -c</code> · <code>-o</code> · <code>-C n</code></td>
+<td>passende Zeilen zählen · nur den Treffer · <code>n</code> Zeilen Kontext davor und danach</td>
+<td><a href="#grep-optionen">Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>find -regex 'muster'</code></td>
+<td>Pfade per regulärem Ausdruck auswählen</td>
+<td><a href="#find-regex">find -regex</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>find -iregex 'muster'</code></td>
+<td>ebenso, ohne Unterschied zwischen Groß- und Kleinschreibung</td>
+<td><a href="#find-regex">find -regex</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>find -regextype posix-extended</code> · <code>-regextype egrep</code></td>
+<td>ERE für <code>-regex</code>; steht davor</td>
+<td><a href="#find-regex">find -regex</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>sed '/muster/d'</code></td>
+<td>passende Zeilen löschen</td>
+<td><a href="#sed-d">Zeilen löschen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>sed '/muster/c text'</code></td>
+<td>passende Zeilen gegen <code>text</code> austauschen (ändern, <em>change</em>)</td>
+<td><a href="#sed-c">Zeilen ändern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>sed 's/muster/ersatz/'</code> · <code>…/g</code></td>
+<td>ersten · alle Treffer je Zeile ersetzen</td>
+<td><a href="#sed-s">Ersetzen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>sed 's/muster//'</code></td>
+<td>Treffer löschen</td>
+<td><a href="#sed-s">Ersetzen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>sed -E</code> · <code>sed -r</code></td>
+<td>Muster als ERE lesen</td>
+<td><a href="#sed">sed</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sed -E 's/(…)-(…)/\2.\1/'</code></td>
+<td>Teile umstellen: <code>\1</code> … <code>\9</code> im Ersatz</td>
+<td><a href="#teile-umstellen-rueckverweise-im-ersatz">Teile umstellen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sed -n '/muster/p'</code></td>
+<td>nur ausgewählte Zeilen ausgeben</td>
+<td><a href="#sed-optionen">sed-Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sed '3d'</code> · <code>sed '1,6d'</code></td>
+<td>Adresse als Zeilennummer · als Bereich</td>
+<td><a href="#sed-optionen">sed-Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sed -e '…' -e '…'</code> · <code>sed -f datei</code></td>
+<td>mehrere Befehle in einem Aufruf · Befehle aus einer Skriptdatei</td>
+<td><a href="#sed-optionen">sed-Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sed -i</code> · <code>sed -i.bak</code></td>
+<td>in die Datei schreiben · vorher als <code>datei.bak</code> sichern</td>
+<td><a href="#sed-optionen">sed-Optionen</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zeichen im Muster</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Zeichen</th>
+<th>passt auf</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code> · <code>\.</code> oder <code>[.]</code></td>
+<td>ein beliebiges Zeichen · ein echter Punkt (maskiert)</td>
+<td><a href="#punkt">Punkt</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>^</code> · <code>$</code> · <code>^$</code></td>
+<td>Zeilenanfang · Zeilenende · leere Zeile</td>
+<td><a href="#anker-anfang-und-ende-der-zeile">Anker</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>[abc]</code> · <code>[a-z]</code> · <code>[^abc]</code></td>
+<td>eines der Zeichen · eines aus dem Bereich · keines davon</td>
+<td><a href="#klammern-eines-aus-einer-auswahl">Klammern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>[[:alnum:]]</code> · <code>[[:alpha:]]</code> · <code>[[:digit:]]</code></td>
+<td>Buchstabe oder Ziffer · Buchstabe · Ziffer</td>
+<td><a href="#posix-klassen-benannte-auswahlen">POSIX-Klassen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>[[:upper:]]</code> · <code>[[:lower:]]</code></td>
+<td>Großbuchstabe · Kleinbuchstabe</td>
+<td><a href="#posix-klassen-benannte-auswahlen">POSIX-Klassen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>[[:space:]]</code> · <code>[[:blank:]]</code></td>
+<td>Leerraum samt Zeilenumbruch · nur Leerzeichen und Tabulator</td>
+<td><a href="#posix-klassen-benannte-auswahlen">POSIX-Klassen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>[[:punct:]]</code> · <code>[[:xdigit:]]</code> · <code>[[:cntrl:]]</code></td>
+<td>Satzzeichen · Hexadezimalziffer · Steuerzeichen</td>
+<td><a href="#posix-klassen-benannte-auswahlen">POSIX-Klassen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>[[:print:]]</code> · <code>[[:graph:]]</code></td>
+<td>druckbares Zeichen mit · ohne Leerzeichen</td>
+<td><a href="#posix-klassen-benannte-auswahlen">POSIX-Klassen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>\&lt;</code> · <code>\&gt;</code> · <code>\b</code></td>
+<td>Wortanfang · Wortende · Wortgrenze</td>
+<td><a href="#wortgrenzen">Wortgrenzen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>*</code> · <code>.*</code></td>
+<td>Baustein davor 0-mal oder öfter · irgendetwas</td>
+<td><a href="#stern">Stern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>+</code> · <code>?</code>, in BRE <code>\+</code> · <code>\?</code></td>
+<td>1-mal oder öfter · 0- oder 1-mal</td>
+<td><a href="#quantoren">Quantoren</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>{3}</code> · <code>{2,}</code> · <code>{1,3}</code>, in BRE <code>\{3\}</code> …</td>
+<td>genau 3-mal · mindestens 2-mal · 1- bis 3-mal</td>
+<td><a href="#quantoren">Quantoren</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>( )</code>, in BRE <code>\( \)</code></td>
+<td>Gruppe: mehrere Zeichen als ein Baustein</td>
+<td><a href="#gruppen-einheit">Gruppen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>a|b</code>, in BRE <code>a\|b</code></td>
+<td>a oder b</td>
+<td><a href="#alternative">Alternative</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>\1</code> … <code>\9</code></td>
+<td>Text der Gruppe 1 … 9, im Muster und im Ersatz</td>
+<td><a href="#rueckverweis">Rückverweis</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tasten in <code>less</code></strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>wirkt</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td><code>/muster</code> Enter · <code>?muster</code> Enter</td>
+<td>vorwärts · rückwärts suchen; das Muster ist ein regulärer Ausdruck (ERE)</td>
+<td><a href="#suchen-in-less">less</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>n</code> · <code>N</code></td>
+<td>nächster Treffer · Treffer in der Gegenrichtung</td>
+<td><a href="#suchen-in-less">less</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Literal steht für sich selbst, Metazeichen haben Sonderbedeutung</td>
+<td>ein Backslash maskiert: <code>\.</code> ist ein echter Punkt</td>
+<td><a href="#punkt">Punkt</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Muster in einfache Anführungszeichen</td>
+<td>sonst löst die Shell <code>M[ae]ier</code> als Glob-Muster auf</td>
+<td><a href="#muster-immer-in-einfache-anfuehrungszeichen">Anführungszeichen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>BRE ist die Vorgabe von <code>grep</code> und <code>sed</code></td>
+<td>ERE mit <code>-E</code></td>
+<td><a href="#zwei-schreibweisen-bre-und-ere">BRE und ERE</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>sieben Zeichen brauchen in BRE einen Backslash</td>
+<td><code>+ ? { } ( ) |</code>; in ERE ohne</td>
+<td><a href="#zwei-schreibweisen-bre-und-ere">BRE und ERE</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>ein Quantor gilt für den Baustein davor</td>
+<td><code>ha{2,}</code> trifft „haa", <code>(ha){2,}</code> trifft „haha"</td>
+<td><a href="#gruppen-einheit">Gruppen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>*</code> im regulären Ausdruck ist nicht <code>*</code> beim Globbing</td>
+<td>„irgendetwas" heißt <code>.*</code></td>
+<td><a href="#stern">Stern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>^</code> im Klammerausdruck heißt „nicht"</td>
+<td><code>[^0-9]</code> keine Ziffer, <code>^[0-9]</code> Ziffer am Zeilenanfang</td>
+<td><a href="#klammern-eines-aus-einer-auswahl">Klammern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>POSIX-Klassen nur in eckigen Klammern</td>
+<td><code>[[:digit:]]</code></td>
+<td><a href="#posix-klassen-benannte-auswahlen">POSIX-Klassen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>find -regex</code> prüft den ganzen Pfad</td>
+<td><code>'.*/nginx\.conf'</code>, nicht <code>'nginx\.conf'</code></td>
+<td><a href="#find-regex">find -regex</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>find</code> ohne <code>-regextype</code></td>
+<td>eigene Vorgabe-Schreibweise (<code>findutils-default</code>, wie Emacs), weder BRE noch ERE</td>
+<td><a href="#find-regex">find -regex</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Gruppen zählen nach der öffnenden runden Klammer</td>
+<td>von links: <code>\1</code>, <code>\2</code>, <code>\3</code></td>
+<td><a href="#gruppen-zaehlen">Gruppen zählen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Quantoren sind gierig</td>
+<td><code>&lt;.*&gt;</code> reicht bis zum letzten <code>&gt;</code></td>
+<td><a href="#quantoren">Quantoren</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>im Ersatz gelten die Metazeichen des Musters nicht</td>
+<td>in <code>\3.\2.\1</code> ist der Punkt ein Punkt</td>
+<td><a href="#teile-umstellen-rueckverweise-im-ersatz">Teile umstellen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-i</code> je Befehl</td>
+<td><code>grep</code> Groß/Klein ignorieren · <code>sed</code> in die Datei schreiben</td>
+<td><a href="#grep-optionen">Optionen</a>, <a href="#sed-optionen">sed-Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>-r</code> je Befehl</td>
+<td><code>grep</code> Verzeichnisse durchsuchen · <code>sed</code> ERE wie <code>-E</code></td>
+<td><a href="#rekursiv">Verzeichnisse</a>, <a href="#sed">sed</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-n</code> je Befehl</td>
+<td><code>grep</code> Zeilennummer · <code>sed</code> keine Zeile von selbst ausgeben</td>
+<td><a href="#grep-optionen">Optionen</a>, <a href="#sed-optionen">sed-Optionen</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong>Muster ohne Anführungszeichen</strong> — das Ergebnis hängt davon ab, welche Dateien im Verzeichnis liegen.</li>
+<li><strong><code>grep 'ERROR|WARN'</code> ohne <code>-E</code></strong> — sucht den Strich wörtlich; Ergebnis: nichts.</li>
+<li><strong><code>a*</code> für „mindestens ein a"</strong> — <code>*</code> erlaubt null Vorkommen und passt auf jede Zeile.</li>
+<li><strong>Punkt nicht maskiert</strong> — <code>192.168.1.10</code> trifft auch <code>192-168-1-10</code>.</li>
+<li><strong><code>c</code> gegen <code>s</code></strong> — <code>c</code> tauscht die ganze Zeile aus, <code>s</code> nur den Treffer.</li>
+<li><strong>Gruppen in <code>sed</code> ohne <code>-E</code></strong> — <code>(</code> und <code>)</code> sind dann wörtlich; steht <code>\1</code> im Ersatz, bricht <code>sed</code> mit einem Fehler ab.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[:ascii:]</code> gehört zu den POSIX-Klassen.</td>
+<td>GNU <code>grep</code> und <code>sed</code> kennen sie nicht: <code>Invalid character class name</code>.</td>
+<td><a href="#bausteine-sonderfaelle-ergaenzung">Sonderfälle (Ergänzung)</a></td>
+</tr>
+<tr>
+<td>Ein <code>\{</code> ohne folgende Ziffer ist ein wörtliches Zeichen.</td>
+<td>In BRE meldet GNU <code>grep</code> einen Fehler (<code>Unmatched \{</code>); wörtlich ist <code>{</code> ohne Zahl nur in ERE.</td>
+<td><a href="#quantoren-sonderfaelle-ergaenzung">Sonderfälle (Ergänzung)</a></td>
+</tr>
+<tr>
+<td><code>*</code> am Anfang eines Ausdrucks ist in BRE und ERE wörtlich.</td>
+<td>Nur in BRE. In ERE legt der Standard es nicht fest; GNU <code>grep -E</code> übergeht den Stern.</td>
+<td><a href="#quantoren-sonderfaelle-ergaenzung">Sonderfälle (Ergänzung)</a></td>
+</tr>
+<tr>
+<td><code>egrep ".org$|.com$"</code> listet nur <code>.org</code>- und <code>.com</code>-Domains.</td>
+<td>Der Punkt passt auf jedes Zeichen, auch <code>beispiel-xorg</code> erscheint. Richtig: <code>grep -E '\.(org|com)$'</code>.</td>
+<td><a href="#punkt">Punkt</a></td>
+</tr>
+<tr>
+<td><code>grep -c</code> zeigt, wie oft ein Treffer vorkommt.</td>
+<td><code>-c</code> zählt passende Zeilen. Treffer zählt <code>grep -o … | wc -l</code>.</td>
+<td><a href="#grep-optionen">Optionen</a></td>
+</tr>
+<tr>
+<td><code>grep -z</code> behandelt die Eingabe als Folge von Zeilen.</td>
+<td>Umgekehrt: Datensätze enden mit einem Nullbyte statt mit einem Zeilenumbruch, passend zu <code>find -print0</code>.</td>
+<td><a href="#weitere-grep-optionen-ergaenzung">Weitere Optionen (Ergänzung)</a></td>
+</tr>
+<tr>
+<td>Ohne <code>-f</code> und <code>-e</code> nimmt <code>sed</code> das erste Argument als Skriptdatei.</td>
+<td>Es nimmt das Argument selbst als <code>sed</code>-Befehl. Eine Skriptdatei braucht <code>-f</code>.</td>
+<td><a href="#weitere-sed-befehle-ergaenzung">Weitere sed-Befehle (Ergänzung)</a></td>
+</tr>
+<tr>
+<td>Mehrere <code>sed</code>-Befehle mit <code>;</code> gehören in runde Klammern.</td>
+<td>Sie gehören in Anführungszeichen: <code>sed '1,7d;11d'</code>.</td>
+<td><a href="#sed-d">Zeilen löschen</a></td>
+</tr>
+<tr>
+<td><code>w datei</code> hängt die Zeilen an die Datei an.</td>
+<td><code>sed</code> leert die Zieldatei beim Start; nur innerhalb eines Laufs wird angehängt.</td>
+<td><a href="#weitere-sed-befehle-ergaenzung">Weitere sed-Befehle (Ergänzung)</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="grep" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text"><code>grep</code>: Zeilen finden</span></h2>
+<p><strong><code>grep</code></strong> liest eine Datei Zeile für Zeile. Jede Zeile, in der das Suchmuster vorkommt, gibt es aus; alle anderen lässt es weg. Der Name kommt aus einem alten Editorbefehl: <em>global regular expression print</em>. Die Grundform lautet <code>grep 'muster' datei</code>. Zuerst die beiden Beispieldateien, ganz ausgegeben mit <code>cat</code> (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#cat-dateien-ausgeben">103.2 › cat</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat kontakte.txt</span></span>
+<span class="t-zeile t-aus">Anna Meier;anna.meier@example.com;030 1234567;10115 Berlin</span>
+<span class="t-zeile t-aus">Bernd Mayer;b.mayer@example.org;089-765432;80331 München</span>
+<span class="t-zeile t-aus">Clara Maier;clara@beispiel.de;0221 998877;50667 Köln</span>
+<span class="t-zeile t-aus">David Meyer;david.meyer@example.com;040/112233;20095 Hamburg</span>
+<span class="t-zeile t-aus">Emil Schmidt;emil@schmidt;keine Angabe;01067 Dresden</span>
+<span class="t-zeile t-aus">frank müller;frank.mueller@example.net;0711 445566;70173 Stuttgart</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat server.log</span></span>
+<span class="t-zeile t-aus">2026-11-18 08:00:01 INFO  Dienst gestartet auf 192.168.1.10</span>
+<span class="t-zeile t-aus">2026-11-18 08:05:12 WARN  Festplatte zu 85 % voll</span>
+<span class="t-zeile t-aus">2026-11-18 08:07:45 ERROR Verbindung zu 10.0.0.5 abgelehnt</span>
+<span class="t-zeile t-aus">2026-11-18 08:10:00 INFO  Anmeldung von anna</span>
+<span class="t-zeile t-aus">2026-11-18 08:12:30 error Zeitüberschreitung bei 192.168.1.100</span>
+<span class="t-zeile t-aus">2026-11-18 08:15:00 INFO  Anmeldung von bernd</span>
+<span class="t-zeile t-aus">2026-11-18 08:20:09 ERROR Datei /var/data/x.db nicht gefunden</span>
+<span class="t-zeile t-aus">2026-11-18 08:25:00 INFO  Seriennummer 192-168-1-10 registriert</span></code></pre></div>
+<p>Jetzt drei Suchen in <code>kontakte.txt</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep Meier kontakte.txt</span></span>
+<span class="t-zeile t-aus">Anna Meier;anna.meier@example.com;030 1234567;10115 Berlin</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep meier kontakte.txt</span></span>
+<span class="t-zeile t-aus">Anna Meier;anna.meier@example.com;030 1234567;10115 Berlin</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep Müller kontakte.txt</span></span></code></pre></div>
+<ul>
+<li><strong>Der Treffer darf irgendwo in der Zeile stehen.</strong> „meier" steckt in Annas E-Mail-Adresse.</li>
+<li><strong>Groß- und Kleinschreibung zählt.</strong> In der Datei steht „frank müller", klein; „Müller" findet nichts.</li>
+<li><strong>Kein Treffer, keine Ausgabe.</strong> Nach dem dritten Befehl folgt sofort die nächste Eingabezeile.</li>
+</ul>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><code>grep 'muster' datei</code> gibt jede Zeile der Datei aus, in der das <strong>Muster (pattern)</strong> vorkommt. Die Stelle, an der es passt, heißt <strong>Treffer (match)</strong>.</p>
+</blockquote>
+<p>Ohne Dateinamen liest <code>grep</code> von der Standardeingabe, etwa am Ende einer Pipe (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#pipe">103.4 › Pipes</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Port 22 und Port 80' | grep Port</span></span>
+<span class="t-zeile t-aus">Port 22 und Port 80</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Port 22 und Port 80' | grep SSH</span></span></code></pre></div>
+<p>Das Muster gehört in <strong>einfache Anführungszeichen</strong>. Bei einem einfachen Wort ändert das nichts; warum es bei Sonderzeichen zählt, zeigt <a href="#muster-immer-in-einfache-anfuehrungszeichen">Muster immer in einfache Anführungszeichen</a>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>grep</code> ohne Dateinamen und ohne Pipe wartet auf Eingabe von der Tastatur — es scheint zu hängen. Strg+C bricht ab.</p>
+</blockquote>
+<h3 id="rekursiv">Ganze Verzeichnisse durchsuchen</h3>
+<p><strong>Kurz vorweg.</strong> Das Lernziel verlangt, auch durch ein Dateisystem zu suchen. Dafür gibt es zwei Wege; du tippst fast immer <code>grep -r</code>:</p>
+<div class="legende"><div class="legende-kopf"><span>Form</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>grep -r 'muster' verzeichnis</code></div><div class="legende-text">Verzeichnis samt allen Unterverzeichnissen durchsuchen (<em>recursive</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>grep -R 'muster' verzeichnis</code></div><div class="legende-text">wie <code>-r</code>, folgt aber zusätzlich symbolischen Links, also Verweisen auf andere Dateien (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6 › Symbolische Links</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>find … -exec grep 'muster' {} +</code></div><div class="legende-text">Dateien vorher nach Name, Alter oder Größe auswählen (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#find-aktionen">103.3 › Aktionen</a>)</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-H</code></div><div class="legende-text">Dateinamen immer voranstellen; nötig bei <code>-exec grep … \;</code> <span class="merker-plus">Plus</span></div></div></div>
+<p>Im Verzeichnis <code>konfig</code> liegen drei Dateien; <code>find</code> listet sie auf (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#find">103.3 › find</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find konfig -type f</span></span>
+<span class="t-zeile t-aus">konfig/sshd.conf</span>
+<span class="t-zeile t-aus">konfig/web/nginx.conf</span>
+<span class="t-zeile t-aus">konfig/web/notizen.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -r 'Port' konfig</span></span>
+<span class="t-zeile t-aus">konfig/sshd.conf:Port 22</span>
+<span class="t-zeile t-aus">konfig/sshd.conf:#Port 2222</span>
+<span class="t-zeile t-aus">konfig/web/notizen.txt:Port 22 ist der Standard.</span></code></pre></div>
+<p>Weil die Treffer aus verschiedenen Dateien kommen, steht vor jeder Zeile der Dateiname und ein Doppelpunkt. „# port 8080" in <code>nginx.conf</code> fehlt — kleines p.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find konfig -type f -exec grep 'Port' {} \;</span></span>
+<span class="t-zeile t-aus">Port 22</span>
+<span class="t-zeile t-aus">#Port 2222</span>
+<span class="t-zeile t-aus">Port 22 ist der Standard.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find konfig -type f -exec grep -H 'Port' {} \;</span></span>
+<span class="t-zeile t-aus">konfig/sshd.conf:Port 22</span>
+<span class="t-zeile t-aus">konfig/sshd.conf:#Port 2222</span>
+<span class="t-zeile t-aus">konfig/web/notizen.txt:Port 22 ist der Standard.</span></code></pre></div>
+<p>Beim ersten Befehl fehlt der Dateiname. Mit <code>\;</code> startet <code>find</code> für jede Datei ein eigenes <code>grep</code>, und bei nur einer Datei lässt <code>grep</code> den Namen weg; <code>-H</code> erzwingt ihn. Mit <code>{} +</code> übergibt <code>find</code> alle Namen an ein einziges <code>grep</code>, und die Namen erscheinen von selbst:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find konfig -type f -exec grep 'Port' {} +</span></span>
+<span class="t-zeile t-aus">konfig/sshd.conf:Port 22</span>
+<span class="t-zeile t-aus">konfig/sshd.conf:#Port 2222</span>
+<span class="t-zeile t-aus">konfig/web/notizen.txt:Port 22 ist der Standard.</span></code></pre></div>
+<h3 id="grep-optionen">Die wichtigsten Optionen</h3>
+<p>Jeder Befehl im Kasten zeigt eine Option:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -i 'error' server.log</span></span>
+<span class="t-zeile t-aus">2026-11-18 08:07:45 ERROR Verbindung zu 10.0.0.5 abgelehnt</span>
+<span class="t-zeile t-aus">2026-11-18 08:12:30 error Zeitüberschreitung bei 192.168.1.100</span>
+<span class="t-zeile t-aus">2026-11-18 08:20:09 ERROR Datei /var/data/x.db nicht gefunden</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -v 'INFO' server.log</span></span>
+<span class="t-zeile t-aus">2026-11-18 08:05:12 WARN  Festplatte zu 85 % voll</span>
+<span class="t-zeile t-aus">2026-11-18 08:07:45 ERROR Verbindung zu 10.0.0.5 abgelehnt</span>
+<span class="t-zeile t-aus">2026-11-18 08:12:30 error Zeitüberschreitung bei 192.168.1.100</span>
+<span class="t-zeile t-aus">2026-11-18 08:20:09 ERROR Datei /var/data/x.db nicht gefunden</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -n 'ERROR' server.log</span></span>
+<span class="t-zeile t-aus">3:2026-11-18 08:07:45 ERROR Verbindung zu 10.0.0.5 abgelehnt</span>
+<span class="t-zeile t-aus">7:2026-11-18 08:20:09 ERROR Datei /var/data/x.db nicht gefunden</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -c 'ERROR' server.log</span></span>
+<span class="t-zeile t-aus">2</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-i</code></div><div class="legende-text">Groß- und Kleinschreibung ignorieren (<em>ignore case</em>): „ERROR" und „error" passen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-v</code></div><div class="legende-text">Zeilen ausgeben, die <strong>nicht</strong> passen (<em>invert</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-n</code></div><div class="legende-text">Zeilennummer voranstellen (<em>number</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-c</code></div><div class="legende-text">nur die Anzahl der passenden <strong>Zeilen</strong> (<em>count</em>) <span class="merker-plus">Plus</span></div></div></div>
+<p>Optionen lassen sich bündeln (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#optionen">103.1 › Optionen</a>): <code>grep -ic 'error' server.log</code> zählt „ERROR" und „error" zusammen. <strong><code>-c</code> zählt Zeilen, nicht Treffer.</strong> Jeden Treffer zeigt <code>-o</code> (<em>only matching</em>), je einen auf einer eigenen Zeile:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Port 22 und Port 80' | grep -c 'Port'</span></span>
+<span class="t-zeile t-aus">1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Port 22 und Port 80' | grep -o 'Port'</span></span>
+<span class="t-zeile t-aus">Port</span>
+<span class="t-zeile t-aus">Port</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Port 22 und Port 80' | grep -o 'Port' | wc -l</span></span>
+<span class="t-zeile t-aus">2</span></code></pre></div>
+<p>Die Zeile enthält zweimal „Port", <code>-c</code> meldet trotzdem 1. <code>grep -o</code> schreibt jeden Treffer auf eine eigene Zeile, <code>wc -l</code> zählt diese Zeilen (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#wc">103.2 › wc</a>). <code>-C</code> zeigt zusätzlich Zeilen davor und danach, den <strong>Kontext</strong>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -n -C 1 'WARN' server.log</span></span>
+<span class="t-zeile t-aus">1-2026-11-18 08:00:01 INFO  Dienst gestartet auf 192.168.1.10</span>
+<span class="t-zeile t-aus">2:2026-11-18 08:05:12 WARN  Festplatte zu 85 % voll</span>
+<span class="t-zeile t-aus">3-2026-11-18 08:07:45 ERROR Verbindung zu 10.0.0.5 abgelehnt</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-o</code></div><div class="legende-text">nur die passenden Stücke, je eines pro Zeile <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-C n</code></div><div class="legende-text"><code>n</code> Zeilen Kontext davor und danach; mit <code>-n</code> steht hinter der Nummer einer Trefferzeile <code>:</code>, hinter einer Kontextzeile <code>-</code> <span class="merker-plus">Plus</span></div></div></div>
+<p>Labor-Gang: <a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Übung 103.7.06</a>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>grep 'muster' datei</code> gibt die passenden Zeilen aus. <code>-i</code> ignoriert Groß/Klein, <code>-v</code> kehrt um, <code>-c</code> zählt Zeilen, <code>-o</code> zeigt nur den Treffer, <code>-r</code> durchsucht Verzeichnisse.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-grep-optionen-ergaenzung">Weitere <code>grep</code>-Optionen <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-f datei</code></div><div class="legende-text">Muster zeilenweise aus einer Datei lesen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-z</code></div><div class="legende-text">Datensätze enden mit einem Nullbyte statt mit einem Zeilenumbruch; passend zu <code>find -print0</code> (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#print0">103.4 › -print0</a>) <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-1</code> statt <code>-C 1</code>; Langformen wie <code>--ignore-case</code>, <code>--count</code>; Option hinter dem Muster (<code>grep 'x' datei -c</code>)</div><div class="legende-text">gleichwertige andere Schreibweisen <span class="merker-erg">Ergänzung</span></div></div></div>
+</section><h2 id="bausteine" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Bausteine: Zeichen, Klassen und Anker</span></h2>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>regulärer Ausdruck (regular expression, kurz regex)</strong> ist ein Muster aus <strong>Literalen</strong> — Zeichen, die für sich selbst stehen — und <strong>Metazeichen (metacharacters)</strong> — Zeichen mit Sonderbedeutung, etwa <code>.</code>. <code>grep</code> prüft für jede Zeile, ob der Ausdruck irgendwo in ihr passt.</p>
+</blockquote>
+<p>Die Regeln stehen in der Handbuchseite <strong>regex(7)</strong>: <code>man 7 regex</code>. Sektion 7 enthält Formate und Konventionen (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#man">103.1 › man</a>).</p>
+<h3 id="punkt">Der Punkt: ein beliebiges Zeichen</h3>
+<p>Ein <code>.</code> steht für <strong>genau ein</strong> beliebiges Zeichen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep 'M..er' kontakte.txt</span></span>
+<span class="t-zeile t-aus">Anna Meier;anna.meier@example.com;030 1234567;10115 Berlin</span>
+<span class="t-zeile t-aus">Bernd Mayer;b.mayer@example.org;089-765432;80331 München</span>
+<span class="t-zeile t-aus">Clara Maier;clara@beispiel.de;0221 998877;50667 Köln</span>
+<span class="t-zeile t-aus">David Meyer;david.meyer@example.com;040/112233;20095 Hamburg</span></code></pre></div>
+<p>„M, zwei beliebige Zeichen, er" passt auf alle vier Namen — und auch auf „Mauer". Soll ein Punkt ein echter Punkt sein, setzt man einen Backslash davor. Das heißt <strong>maskieren</strong>: Aus dem Metazeichen wird wieder ein Literal.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Version 1.0 und 1x0' | grep -o '1.0'</span></span>
+<span class="t-zeile t-aus">1.0</span>
+<span class="t-zeile t-aus">1x0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Version 1.0 und 1x0' | grep -o '1\.0'</span></span>
+<span class="t-zeile t-aus">1.0</span></code></pre></div>
+<p>Ohne Backslash passt <code>1.0</code> auch auf „1x0", mit <code>\.</code> nur auf den echten Punkt.</p>
+<h3 id="anker-anfang-und-ende-der-zeile">Anker: Anfang und Ende der Zeile</h3>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>Anker (anchor)</strong> passt nicht auf ein Zeichen, sondern auf eine Stelle: <code>^</code> auf den Zeilenanfang, <code>$</code> auf das Zeilenende. <code>^$</code> heißt „Anfang, dann sofort Ende" — eine leere Zeile.</p>
+</blockquote>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat konfig/sshd.conf</span></span>
+<span class="t-zeile t-aus"># SSH-Dienst</span>
+<span class="t-zeile t-aus">Port 22</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">#Port 2222</span>
+<span class="t-zeile t-aus">PermitRootLogin no</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep '^#' konfig/sshd.conf</span></span>
+<span class="t-zeile t-aus"># SSH-Dienst</span>
+<span class="t-zeile t-aus">#Port 2222</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep 'no$' konfig/sshd.conf</span></span>
+<span class="t-zeile t-aus">PermitRootLogin no</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -c '^$' konfig/sshd.conf</span></span>
+<span class="t-zeile t-aus">1</span></code></pre></div>
+<p><code>^#</code> findet die zwei Kommentarzeilen, <code>no$</code> die Zeile, die auf „no" endet; <code>^$</code> zählt eine leere Zeile. Zwei <code>grep -v</code> hintereinander zeigen eine Konfigurationsdatei ohne Kommentare und ohne Leerzeilen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -v '^#' konfig/sshd.conf | grep -v '^$'</span></span>
+<span class="t-zeile t-aus">Port 22</span>
+<span class="t-zeile t-aus">PermitRootLogin no</span></code></pre></div>
+<p>Labor-Gang: <a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Übung 103.7.02</a>.</p>
+<h3 id="klammern-eines-aus-einer-auswahl">Eckige Klammern: eines aus einer Auswahl</h3>
+<p>Ein <strong>Klammerausdruck (bracket expression)</strong> <code>[…]</code> steht für <strong>ein</strong> Zeichen aus einer Auswahl: <code>[ae]</code> heißt „a oder e". Manche Bücher sagen dazu Zeichenklasse (<em>character class</em>); hier heißt „Klasse" nur eine benannte <a href="#posix-klassen-benannte-auswahlen">POSIX-Klasse</a> wie <code>[[:digit:]]</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep 'M[ae][iy]er' kontakte.txt</span></span>
+<span class="t-zeile t-aus">Anna Meier;anna.meier@example.com;030 1234567;10115 Berlin</span>
+<span class="t-zeile t-aus">Bernd Mayer;b.mayer@example.org;089-765432;80331 München</span>
+<span class="t-zeile t-aus">Clara Maier;clara@beispiel.de;0221 998877;50667 Köln</span>
+<span class="t-zeile t-aus">David Meyer;david.meyer@example.com;040/112233;20095 Hamburg</span></code></pre></div>
+<p>„M, a oder e, i oder y, er" — genau die vier Varianten. Ein Bindestrich bildet einen <strong>Bereich</strong>: <code>[0-9]</code> ist eine Ziffer, <code>[a-z]</code> ein Kleinbuchstabe. Ein <code>^</code> direkt nach <code>[</code> kehrt die Auswahl um: <code>[^0-9]</code> ist ein Zeichen, das <strong>keine</strong> Ziffer ist.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep '^[^A-Z]' kontakte.txt</span></span>
+<span class="t-zeile t-aus">frank müller;frank.mueller@example.net;0711 445566;70173 Stuttgart</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>^</code></div><div class="legende-text">Zeilenanfang (Anker)</div></div><div class="legende-zeile"><div class="legende-ding"><code>[^A-Z]</code></div><div class="legende-text">ein Zeichen, das kein Großbuchstabe ist</div></div></div>
+<p>Nur Frank hat seinen Namen kleingeschrieben. Im Klammerausdruck verlieren die meisten Metazeichen ihre Bedeutung: <code>[.]</code> ist ein echter Punkt, <code>[*]</code> ein echter Stern.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>[^0-9]</code> und <code>^[0-9]</code> sind grundverschieden. <strong>Im</strong> Klammerausdruck heißt <code>^</code> „nicht", <strong>außerhalb</strong> „Zeilenanfang".</p>
+</blockquote>
+<h3 id="muster-immer-in-einfache-anfuehrungszeichen">Muster immer in einfache Anführungszeichen</h3>
+<p><strong>Kurz vorweg.</strong> Jede Befehlszeile liest zuerst die Shell, erst danach <code>grep</code>. Viele Metazeichen sind auch Sonderzeichen der Shell, etwa <code>*</code>, <code>?</code>, <code>[ ]</code> und <code>$</code>. Ohne Anführungszeichen löst die Shell ein Muster wie <code>M[ae]ier</code> als <strong>Glob-Muster</strong> (<em>glob pattern</em>) in Dateinamen auf (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#globbing">103.3 › Globbing</a>) — aber nur, wenn eine passende Datei existiert. Du tippst das Muster deshalb immer in einfachen Anführungszeichen.</p>
+<p>Im Kasten legt <code>touch Maier</code> eine solche Datei an (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#anlegen">103.3 › touch</a>):</p>
+<!--lab rm -f Maier-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep M[ae]ier kontakte.txt</span></span>
+<span class="t-zeile t-aus">Anna Meier;anna.meier@example.com;030 1234567;10115 Berlin</span>
+<span class="t-zeile t-aus">Clara Maier;clara@beispiel.de;0221 998877;50667 Köln</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch Maier</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep M[ae]ier kontakte.txt</span></span>
+<span class="t-zeile t-aus">Clara Maier;clara@beispiel.de;0221 998877;50667 Köln</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep 'M[ae]ier' kontakte.txt</span></span>
+<span class="t-zeile t-aus">Anna Meier;anna.meier@example.com;030 1234567;10115 Berlin</span>
+<span class="t-zeile t-aus">Clara Maier;clara@beispiel.de;0221 998877;50667 Köln</span></code></pre></div>
+<!--lab rm -f Maier-->
+
+<p>Ohne die Datei <code>Maier</code> kommt das Muster unverändert bei <code>grep</code> an. Mit ihr ersetzt die Shell <code>M[ae]ier</code> durch „Maier", und Anna Meier fehlt. In einfachen Anführungszeichen kommt das Muster immer unverändert an:</p>
+<figure class="schema">
+<svg viewBox="0 0 680 246" role="img" aria-label="Zwei Bahnen nebeneinander. Oben ohne Anführungszeichen: Du tippst grep M[ae]ier kontakte.txt. Die Shell liest die Zeile zuerst, findet im Verzeichnis die Datei Maier, auf die das Muster passt, und ersetzt das Muster durch diesen Namen. grep bekommt als Muster nur Maier und findet nur Clara Maier, Anna Meier fehlt. Unten mit einfachen Anführungszeichen: Du tippst grep 'M[ae]ier' kontakte.txt. Die Shell gibt das Muster unverändert weiter. grep bekommt M[ae]ier und findet Anna Meier und Clara Maier.">
+<defs><marker id="pfeil1037quote" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9" text-anchor="middle">
+<text x="93" y="18">du tippst</text>
+<text x="288" y="18">die Shell liest zuerst</text>
+<text x="458" y="18">grep bekommt</text>
+<text x="610" y="18">Ergebnis</text>
+</g>
+<rect x="8" y="28" width="170" height="68" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="208" y="28" width="160" height="68" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="388" y="28" width="140" height="68" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<rect x="548" y="28" width="124" height="68" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="228" y="116" width="120" height="30" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="8" y="166" width="170" height="68" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="208" y="166" width="160" height="68" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="388" y="166" width="140" height="68" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<rect x="548" y="166" width="124" height="68" rx="6" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<g font-family="monospace" font-size="12" fill="#E8EDF5" text-anchor="middle">
+<text x="93" y="50">grep M[ae]ier</text>
+<text x="93" y="68">kontakte.txt</text>
+<text x="458" y="50" font-size="13">grep</text>
+<text x="458" y="86">Maier</text>
+<text x="288" y="136">Maier</text>
+<text x="39" y="188" text-anchor="start">grep <tspan fill="#7FC8A9">'M[ae]ier'</tspan></text>
+<text x="93" y="206">kontakte.txt</text>
+<text x="458" y="188" font-size="13">grep</text>
+<text x="458" y="224">M[ae]ier</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9" text-anchor="middle">
+<text x="93" y="86">ohne Anführungszeichen</text>
+<text x="288" y="50" font-size="13" fill="#E8EDF5">Shell</text>
+<text x="288" y="68">findet die Datei Maier</text>
+<text x="288" y="84">und ersetzt das Muster</text>
+<text x="458" y="68">als Muster:</text>
+<text x="610" y="56" fill="#E8EDF5">nur Clara Maier</text>
+<text x="610" y="74">Anna Meier fehlt</text>
+<text x="93" y="224">mit Anführungszeichen</text>
+<text x="288" y="188" font-size="13" fill="#E8EDF5">Shell</text>
+<text x="288" y="206">gibt das Muster</text>
+<text x="288" y="222">unverändert weiter</text>
+<text x="458" y="206">als Muster:</text>
+<text x="610" y="194" fill="#E8EDF5">Anna Meier und</text>
+<text x="610" y="212" fill="#E8EDF5">Clara Maier</text>
+</g>
+<text x="358" y="135" font-family="sans-serif" font-size="11" fill="#C4CAD9">Datei im Verzeichnis, passt auf M[ae]ier</text>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none">
+<line x1="288" y1="96" x2="288" y2="116" stroke-dasharray="4 3"/>
+<g marker-end="url(#pfeil1037quote)">
+<line x1="178" y1="62" x2="206" y2="62"/>
+<line x1="368" y1="62" x2="386" y2="62"/>
+<line x1="528" y1="62" x2="546" y2="62"/>
+<line x1="178" y1="200" x2="206" y2="200"/>
+<line x1="368" y1="200" x2="386" y2="200"/>
+<line x1="528" y1="200" x2="546" y2="200"/>
+</g>
+</g>
+</svg>
+<figcaption>Erst liest die Shell, dann grep. Ohne Anführungszeichen entscheidet der Inhalt des Verzeichnisses, was bei grep ankommt. Grün: hier tippst du. Rot: der Befehl, den du aufrufst. Grau: arbeitet von selbst oder liegt nur da. Gold: das richtige Ergebnis.</figcaption>
+</figure>
+
+<p>Labor-Gang: <a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Übung 103.7.10</a>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Doppelte Anführungszeichen schützen nicht vollständig: Die Shell wertet darin <code>$</code>, <code>`</code> und <code>\</code> weiter aus. Für reguläre Ausdrücke sind <strong>einfache</strong> Anführungszeichen die sichere Wahl.</p>
+</blockquote>
+<h3 id="posix-klassen-benannte-auswahlen">POSIX-Klassen: benannte Auswahlen</h3>
+<p>Für häufige Auswahlen gibt es Namen. Eine <strong>POSIX-Klasse</strong> (<em>POSIX character class</em>) steht in <code>[:</code> und <code>:]</code> und gilt nur <strong>innerhalb</strong> eines Klammerausdrucks. Daher die doppelten Klammern: <code>[[:digit:]]</code> ist „eine Ziffer".</p>
+<div class="legende"><div class="legende-kopf"><span>Klasse</span><span>ein Zeichen aus</span></div><div class="legende-zeile"><div class="legende-ding"><code>[[:digit:]]</code></div><div class="legende-text">Ziffern, wie <code>[0-9]</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>[[:alpha:]]</code></div><div class="legende-text">Buchstaben, bei UTF-8 auch ä, ö, ü</div></div><div class="legende-zeile"><div class="legende-ding"><code>[[:alnum:]]</code></div><div class="legende-text">Buchstaben und Ziffern (alphanumerisch)</div></div><div class="legende-zeile"><div class="legende-ding"><code>[[:upper:]]</code> · <code>[[:lower:]]</code></div><div class="legende-text">Großbuchstaben · Kleinbuchstaben</div></div><div class="legende-zeile"><div class="legende-ding"><code>[[:space:]]</code></div><div class="legende-text">Leerraum: Leerzeichen, Tabulator, Zeilenumbruch und weitere</div></div><div class="legende-zeile"><div class="legende-ding"><code>[[:blank:]]</code></div><div class="legende-text">nur Leerzeichen und Tabulator</div></div><div class="legende-zeile"><div class="legende-ding"><code>[[:punct:]]</code></div><div class="legende-text">Satzzeichen</div></div><div class="legende-zeile"><div class="legende-ding"><code>[[:xdigit:]]</code></div><div class="legende-text">Hexadezimalziffern, wie <code>[0-9A-Fa-f]</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>[[:cntrl:]]</code></div><div class="legende-text">Steuerzeichen, etwa Tabulator</div></div><div class="legende-zeile"><div class="legende-ding"><code>[[:print:]]</code></div><div class="legende-text">druckbare Zeichen <strong>mit</strong> Leerzeichen</div></div><div class="legende-zeile"><div class="legende-ding"><code>[[:graph:]]</code></div><div class="legende-text">druckbare Zeichen <strong>ohne</strong> Leerzeichen</div></div></div>
+<p>Auch eine Klasse steht für genau <strong>ein</strong> Zeichen. <code>-o</code> zeigt jeden Treffer auf einer eigenen Zeile:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Raum B12, Tel. 4711' | grep -o '[[:digit:]]'</span></span>
+<span class="t-zeile t-aus">1</span>
+<span class="t-zeile t-aus">2</span>
+<span class="t-zeile t-aus">4</span>
+<span class="t-zeile t-aus">7</span>
+<span class="t-zeile t-aus">1</span>
+<span class="t-zeile t-aus">1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Raum B12, Tel. 4711' | grep -o '[[:punct:]]'</span></span>
+<span class="t-zeile t-aus">,</span>
+<span class="t-zeile t-aus">.</span></code></pre></div>
+<p><code>[0-9]</code> und <code>[[:digit:]]</code> meinen dasselbe; du tippst das kürzere <code>[0-9]</code>, die Klasse musst du lesen können. Bei Buchstaben nimmst du die Klasse: <code>[[:lower:]]</code> kennt bei UTF-8 auch Umlaute, was <code>[a-z]</code> umfasst, hängt von der Spracheinstellung ab (<a href="#bausteine-sonderfaelle-ergaenzung">Sonderfälle</a>).</p>
+<h3 id="wortgrenzen">Wortgrenzen</h3>
+<p>Ohne Grenze passt ein Muster auch als Teil eines längeren Worts: <code>192\.168\.1\.10</code> passt auch in „192.168.1.100". Die GNU-Zeichen <code>\&lt;</code> (Wortanfang), <code>\&gt;</code> (Wortende) und <code>\b</code> (Wortgrenze, Anfang oder Ende) verhindern das:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep '192\.168\.1\.10' server.log</span></span>
+<span class="t-zeile t-aus">2026-11-18 08:00:01 INFO  Dienst gestartet auf 192.168.1.10</span>
+<span class="t-zeile t-aus">2026-11-18 08:12:30 error Zeitüberschreitung bei 192.168.1.100</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep '192\.168\.1\.10\&gt;' server.log</span></span>
+<span class="t-zeile t-aus">2026-11-18 08:00:01 INFO  Dienst gestartet auf 192.168.1.10</span></code></pre></div>
+<p>Mit <code>\&gt;</code> muss nach „10" das Wort enden; in „192.168.1.100" folgt noch eine Null. Ein ganzes Wort schreibst du <code>\&lt;22\&gt;</code> oder <code>\b22\b</code>: Beide meinen dasselbe, die Prüfung kennt beide. Labor-Gang: <a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Übung 103.7.03</a>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>.</code> = ein beliebiges Zeichen, <code>[…]</code> = eines aus der Auswahl, <code>[^…]</code> = keines davon, <code>^</code> und <code>$</code> = Anfang und Ende. Muster stehen in einfachen Anführungszeichen.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="bausteine-sonderfaelle-ergaenzung">Bausteine: Sonderfälle <span class="merker-erg">Ergänzung</span></h3>
+<p><strong>Bereiche hängen von der Spracheinstellung ab.</strong> Welche Zeichen „zwischen a und z" liegen, entscheidet die Spracheinstellung (Locale, <a href="a107_lt_03-lokalisierung-und-internationalisierung.html#kategorien">107.3 › Kategorien</a>). <code>LC_ALL=…</code> vor einem Befehl setzt sie nur für diesen Aufruf:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Bär' | LC_ALL=C.UTF-8 grep 'B[a-z]r'</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Bär' | LC_ALL=en_US.UTF-8 grep 'B[a-z]r'</span></span>
+<span class="t-zeile t-aus">Bär</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Bär' | LC_ALL=C.UTF-8 grep 'B[[:lower:]]r'</span></span>
+<span class="t-zeile t-aus">Bär</span></code></pre></div>
+<p>Mit <code>C.UTF-8</code> liegt „ä" nicht im Bereich, mit <code>en_US.UTF-8</code> schon; <code>[[:lower:]]</code> trifft immer.</p>
+<p><strong><code>[[:ascii:]]</code> gibt es in GNU nicht</strong>, auch wenn manche Lehrbücher die Klasse aufführen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep '[[:ascii:]]' kontakte.txt</span></span>
+<span class="t-zeile t-aus">grep: Invalid character class name</span></code></pre></div>
+<p><strong>Eine Klasse ist keine Bereichsgrenze:</strong> <code>[[:digit:]-9]</code> meldet <code>Invalid range end</code>.</p>
+</section><h2 id="wiederholungen" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Wiederholungen und die zwei Schreibweisen</span></h2>
+<h3 id="stern">Der Stern: beliebig oft</h3>
+<p>Ein <strong>Quantor (quantifier)</strong> steht <strong>hinter</strong> einem Baustein und sagt, wie oft dieser vorkommen darf. Ein <strong>Baustein</strong> ist ein Zeichen, ein Punkt, ein Klammerausdruck oder eine <a href="#gruppen-einheit">Gruppe</a>. Der Stern <code>*</code> heißt „der Baustein davor null-mal, einmal oder öfter".</p>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Manche Lehrbücher nennen einen Baustein <strong>Atom</strong> (<em>atom</em>).</p>
+<p>Der Kasten legt zuerst eine kleine Datei an. <code>echo -e</code> deutet <code>\n</code> als Zeilenumbruch (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#echo">103.1 › echo</a>), <code>&gt;</code> schreibt in die Datei (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#umleiten">103.4 › Umleiten</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'color\ncolour\ncolouur' &gt; farbe.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep 'colou*r' farbe.txt</span></span>
+<span class="t-zeile t-aus">color</span>
+<span class="t-zeile t-aus">colour</span>
+<span class="t-zeile t-aus">colouur</span></code></pre></div>
+<p><code>u*</code> heißt „kein, ein oder mehrere u" — alle drei Zeilen passen. Die wichtigste Verbindung ist <strong><code>.*</code></strong>: „ein beliebiges Zeichen, beliebig oft", also „irgendetwas":</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep 'Datei.*gefunden' server.log</span></span>
+<span class="t-zeile t-aus">2026-11-18 08:20:09 ERROR Datei /var/data/x.db nicht gefunden</span></code></pre></div>
+<p>„Datei", dann irgendetwas, dann „gefunden".</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Der Stern im regulären Ausdruck ist <strong>nicht</strong> der Stern beim Globbing. Beim Globbing heißt <code>*</code> „irgendetwas", im regulären Ausdruck „der Baustein davor beliebig oft".</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Zeichen</th>
+<th>beim Globbing (Dateinamen)</th>
+<th>im regulären Ausdruck</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*</code></td>
+<td>beliebig viele beliebige Zeichen</td>
+<td>der Baustein <strong>davor</strong> 0-mal oder öfter</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>genau ein beliebiges Zeichen</td>
+<td>der Baustein davor 0- oder 1-mal (mit <code>-E</code>, <a href="#zwei-schreibweisen-bre-und-ere">nächster Abschnitt</a>)</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>ein Punkt</td>
+<td>ein beliebiges Zeichen</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>„irgendetwas"</td>
+<td><code>*</code></td>
+<td><code>.*</code></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="zwei-schreibweisen-bre-und-ere">Zwei Schreibweisen: BRE und ERE</h3>
+<p><strong>Kurz vorweg.</strong> Für sieben Zeichen gibt es zwei Schreibweisen: <code>+ ? { } ( ) |</code>. In der einfachen Schreibweise (BRE) wirken sie nur mit Backslash davor als Metazeichen, in der erweiterten (ERE) ohne. Alle anderen Zeichen schreibst du in beiden gleich. Du tippst ERE: <code>grep -E</code> und <code>sed -E</code>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>Einfache reguläre Ausdrücke (basic regular expressions, BRE)</strong> sind die Vorgabe von <code>grep</code> und <code>sed</code>. Dort sind <code>+ ? { } ( ) |</code> gewöhnliche Zeichen; als Metazeichen wirken sie erst mit Backslash davor: <code>\+</code>. In <strong>erweiterten regulären Ausdrücken (extended regular expressions, ERE)</strong> wirken sie ohne Backslash. ERE schaltet man mit <code>grep -E</code> und <code>sed -E</code> ein.</p>
+</blockquote>
+<p><strong>Ein Schalter, mehrere Namen.</strong> <code>grep -E</code> = <code>egrep</code> und <code>sed -E</code> = <code>sed -r</code>; du tippst <code>grep -E</code> und <code>sed -E</code>. <code>find</code> braucht für ERE <code>-regextype posix-extended</code> (<a href="#find-regex">find -regex</a>), <code>less</code> versteht ERE von selbst (<a href="#suchen-in-less">Suchen in less</a>).</p>
+<p>Derselbe Quantor <code>+</code> („einmal oder öfter") in beiden Schreibweisen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'aaab' | grep 'a+b'</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'a+b' | grep 'a+b'</span></span>
+<span class="t-zeile t-aus">a+b</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'aaab' | grep 'a\+b'</span></span>
+<span class="t-zeile t-aus">aaab</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'aaab' | grep -E 'a+b'</span></span>
+<span class="t-zeile t-aus">aaab</span></code></pre></div>
+<ol>
+<li>Ohne <code>-E</code> ist <code>+</code> ein gewöhnliches Zeichen. Gesucht wird der Text „a+b" — keine Ausgabe.</li>
+<li>Deshalb passt dasselbe Muster auf den Text „a+b".</li>
+<li>In BRE macht der Backslash <code>+</code> zum Quantor: „ein oder mehrere a, dann b".</li>
+<li>In ERE ist <code>+</code> ohne Backslash der Quantor.</li>
+</ol>
+<p>Ab hier stehen solche Muster in ERE, die BRE-Form danach als Zeile „In BRE: …". Übersetzen kannst du auch selbst: Vor jedes der sieben Zeichen kommt ein Backslash.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Bedeutung</th>
+<th>BRE (<code>grep</code>, <code>sed</code>)</th>
+<th>ERE (<code>grep -E</code>, <code>sed -E</code>)</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code>, <code>[ ]</code>, <code>*</code>, <code>^</code>, <code>$</code></td>
+<td>gleich</td>
+<td>gleich</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>einmal oder öfter</td>
+<td><code>\+</code></td>
+<td><code>+</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>null- oder einmal</td>
+<td><code>\?</code></td>
+<td><code>?</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Anzahl</td>
+<td><code>\{2,4\}</code></td>
+<td><code>{2,4}</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Gruppe</td>
+<td><code>\( \)</code></td>
+<td><code>( )</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Alternative</td>
+<td><code>\|</code></td>
+<td><code>|</code></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Rückverweis</td>
+<td><code>\1</code></td>
+<td><code>\1</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Labor-Gang: <a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Übung 103.7.04</a>.</p>
+<h3 id="quantoren">Die Quantoren im Überblick</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>ERE</th>
+<th>BRE</th>
+<th>Bedeutung</th>
+<th>Beispiel (ERE)</th>
+<th>passt auf</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*</code></td>
+<td><code>*</code></td>
+<td>0-mal oder öfter</td>
+<td><code>colou*r</code></td>
+<td>color, colour, colouur</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td><code>\+</code></td>
+<td>1-mal oder öfter</td>
+<td><code>colou+r</code></td>
+<td>colour, colouur</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td><code>\?</code></td>
+<td>0- oder 1-mal</td>
+<td><code>colou?r</code></td>
+<td>color, colour</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>{3}</code></td>
+<td><code>\{3\}</code></td>
+<td>genau 3-mal</td>
+<td><code>[0-9]{3}</code></td>
+<td>030, 089</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>{2,}</code></td>
+<td><code>\{2,\}</code></td>
+<td>mindestens 2-mal</td>
+<td><code>[0-9]{2,}</code></td>
+<td>22, 2222</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>{1,3}</code></td>
+<td><code>\{1,3\}</code></td>
+<td>1- bis 3-mal</td>
+<td><code>[0-9]{1,3}</code></td>
+<td>5, 10, 192</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -E 'colou?r' farbe.txt</span></span>
+<span class="t-zeile t-aus">color</span>
+<span class="t-zeile t-aus">colour</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -E 'colou+r' farbe.txt</span></span>
+<span class="t-zeile t-aus">colour</span>
+<span class="t-zeile t-aus">colouur</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -oE '[0-9]{5} [[:alpha:]]+' kontakte.txt</span></span>
+<span class="t-zeile t-aus">10115 Berlin</span>
+<span class="t-zeile t-aus">80331 München</span>
+<span class="t-zeile t-aus">50667 Köln</span>
+<span class="t-zeile t-aus">20095 Hamburg</span>
+<span class="t-zeile t-aus">01067 Dresden</span>
+<span class="t-zeile t-aus">70173 Stuttgart</span></code></pre></div>
+<p><code>u?</code> erlaubt höchstens ein u, deshalb fehlt „colouur". <code>u+</code> verlangt mindestens eins, deshalb fehlt „color". Den dritten Ausdruck Stück für Stück:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>bedeutet</th>
+<th>trifft in Annas Zeile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[0-9]{5}</code></td>
+<td>genau fünf Ziffern</td>
+<td><code>10115</code></td>
+</tr>
+<tr>
+<td><code></code></td>
+<td>ein Leerzeichen</td>
+<td><code></code></td>
+</tr>
+<tr>
+<td><code>[[:alpha:]]+</code></td>
+<td>ein oder mehrere Buchstaben</td>
+<td><code>Berlin</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>„München" und „Köln" werden dank <code>[[:alpha:]]</code> vollständig erfasst. In BRE: <code>colou\?r</code>, <code>colou\+r</code> und <code>[0-9]\{5\} [[:alpha:]]\+</code>.</p>
+<p><strong>Quantoren sind gierig (greedy):</strong> Sie nehmen so viel Text wie möglich, solange das Muster insgesamt noch passt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo '&lt;b&gt;fett&lt;/b&gt; und &lt;i&gt;kursiv&lt;/i&gt;' | grep -o '&lt;.*&gt;'</span></span>
+<span class="t-zeile t-aus">&lt;b&gt;fett&lt;/b&gt; und &lt;i&gt;kursiv&lt;/i&gt;</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo '&lt;b&gt;fett&lt;/b&gt; und &lt;i&gt;kursiv&lt;/i&gt;' | grep -o '&lt;[^&gt;]*&gt;'</span></span>
+<span class="t-zeile t-aus">&lt;b&gt;</span>
+<span class="t-zeile t-aus">&lt;/b&gt;</span>
+<span class="t-zeile t-aus">&lt;i&gt;</span>
+<span class="t-zeile t-aus">&lt;/i&gt;</span></code></pre></div>
+<p><code>&lt;.*&gt;</code> reicht vom ersten <code>&lt;</code> bis zum <strong>letzten</strong> <code>&gt;</code>. <code>[^&gt;]*</code> heißt „beliebig viele Zeichen außer <code>&gt;</code>" und endet deshalb am nächsten <code>&gt;</code>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>grep 'a*'</code> passt auf <strong>jede</strong> Zeile — null a sind auch erlaubt. „Mindestens ein a" heißt <code>a+</code> mit <code>-E</code> oder <code>aa*</code>.</p>
+</blockquote>
+<h3 id="egrep-fgrep"><code>egrep</code> und <code>fgrep</code></h3>
+<p><strong>Kurz vorweg.</strong> <code>grep</code> liest ein Muster auf drei Arten: als BRE (Vorgabe), als ERE (<code>-E</code>) oder als feste Zeichenkette (<code>-F</code>). Die Lernziele nennen dafür alte Befehlsnamen: <code>egrep</code> = <code>grep -E</code>, <code>fgrep</code> = <code>grep -F</code>. Du tippst <code>grep -E</code> und <code>grep -F</code>; die alten Namen musst du erkennen.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>entspricht</th>
+<th>Wirkung</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grep</code></td>
+<td>—</td>
+<td>einfache reguläre Ausdrücke (BRE), die Vorgabe</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>egrep</code></td>
+<td><code>grep -E</code></td>
+<td>erweiterte reguläre Ausdrücke (ERE)</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>fgrep</code></td>
+<td><code>grep -F</code></td>
+<td><strong>feste</strong> Zeichenkette (<em>fixed string</em>): kein Zeichen hat eine Sonderbedeutung</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">egrep 'colou?r' farbe.txt</span></span>
+<span class="t-zeile t-aus">color</span>
+<span class="t-zeile t-aus">colour</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep '192.168.1.10' server.log</span></span>
+<span class="t-zeile t-aus">2026-11-18 08:00:01 INFO  Dienst gestartet auf 192.168.1.10</span>
+<span class="t-zeile t-aus">2026-11-18 08:12:30 error Zeitüberschreitung bei 192.168.1.100</span>
+<span class="t-zeile t-aus">2026-11-18 08:25:00 INFO  Seriennummer 192-168-1-10 registriert</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">fgrep '192.168.1.10' server.log</span></span>
+<span class="t-zeile t-aus">2026-11-18 08:00:01 INFO  Dienst gestartet auf 192.168.1.10</span>
+<span class="t-zeile t-aus">2026-11-18 08:12:30 error Zeitüberschreitung bei 192.168.1.100</span></code></pre></div>
+<p>Ohne <code>-F</code> ist jeder Punkt ein Metazeichen. Deshalb passt <code>grep '192.168.1.10'</code> auch auf die Seriennummer „192-168-1-10". <code>fgrep</code> nimmt jeden Punkt wörtlich, ganz ohne Backslashes.</p>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Neuere Versionen von GNU grep schreiben bei <code>egrep</code> und <code>fgrep</code> zusätzlich eine Warnzeile; mehr in der Box „So machen es Debian und Red Hat" am Kapitelende.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>*</code> null oder mehr, <code>+</code> eins oder mehr, <code>?</code> null oder eins, <code>{n,m}</code> zwischen n und m — immer für den Baustein davor. Ohne <code>-E</code> brauchen <code>+ ? { } ( ) |</code> einen Backslash. <code>egrep</code> = <code>grep -E</code>, <code>fgrep</code> = <code>grep -F</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="quantoren-sonderfaelle-ergaenzung">Quantoren und Schreibweisen: Sonderfälle <span class="merker-erg">Ergänzung</span></h3>
+<p><strong><code>*</code> am Anfang.</strong> Ganz am Anfang einer BRE hat <code>*</code> keinen Baustein vor sich und steht für sich selbst. In ERE legt der Standard das nicht fest; GNU <code>grep -E</code> übergeht den Stern:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo '*wichtig* bitte lesen' | grep -o '*wichtig'</span></span>
+<span class="t-zeile t-aus">*wichtig</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo '*wichtig* bitte lesen' | grep -oE '*wichtig'</span></span>
+<span class="t-zeile t-aus">wichtig</span></code></pre></div>
+<p><strong><code>\{</code> ohne Zahl</strong> ist in GNU-BRE ein Fehler (<code>grep 'a\{b'</code> meldet <code>Unmatched \{</code>); in ERE ist <code>{</code> ohne Zahl wörtlich.</p>
+<p><strong>Anker mitten im Muster.</strong> In BRE ist <code>^</code> nur am Anfang des Musters ein Anker (bei GNU auch direkt nach <code>\(</code> oder <code>\|</code>), <code>$</code> nur am Ende. Anderswo stehen beide für sich selbst. In ERE bleiben sie überall Anker:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Rechnung: 2^10 kostet 3$ mehr' | grep -o '2^10'</span></span>
+<span class="t-zeile t-aus">2^10</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Rechnung: 2^10 kostet 3$ mehr' | grep -oE '2^10'</span></span></code></pre></div>
+<p>Mit <code>-E</code> verlangt <code>^</code> einen Zeilenanfang zwischen <code>2</code> und <code>10</code> — den gibt es nicht.</p>
+<p><strong><code>\s</code> und <code>\S</code> (GNU)</strong> stehen ohne eckige Klammern für ein Leerraumzeichen und für jedes andere Zeichen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -oE '\S+\.db' server.log</span></span>
+<span class="t-zeile t-aus">/var/data/x.db</span></code></pre></div>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Beide Familien verwenden GNU grep. <code>egrep</code> und <code>fgrep</code> gelten dort als veraltet; ab GNU grep 3.8 geben sie bei jedem Aufruf eine Warnung aus (<code>egrep: warning: egrep is obsolescent; using grep -E</code>), funktionieren aber weiter. Debian 12 und 13 haben eine solche Version, Rocky Linux 9 eine ältere ohne Warnung. In Skripten deshalb <code>grep -E</code> und <code>grep -F</code> schreiben. ⚠️ vor Einsatz verifizieren: <code>egrep -V</code> auf <code>lpic-deb</code> und <code>lpic-rocky</code> (Stand 18.11.2026).</p>
+</blockquote>
+</section><h2 id="gruppen" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Gruppen, Alternativen und Rückverweise</span></h2>
+<h3 id="alternative">Alternative: das eine oder das andere</h3>
+<p>Der senkrechte Strich <code>|</code> trennt Möglichkeiten: <code>ERROR|WARN</code> heißt „ERROR oder WARN". In ERE steht er ohne, in BRE mit Backslash:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -E 'ERROR|WARN' server.log</span></span>
+<span class="t-zeile t-aus">2026-11-18 08:05:12 WARN  Festplatte zu 85 % voll</span>
+<span class="t-zeile t-aus">2026-11-18 08:07:45 ERROR Verbindung zu 10.0.0.5 abgelehnt</span>
+<span class="t-zeile t-aus">2026-11-18 08:20:09 ERROR Datei /var/data/x.db nicht gefunden</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep 'ERROR\|WARN' server.log</span></span>
+<span class="t-zeile t-aus">2026-11-18 08:05:12 WARN  Festplatte zu 85 % voll</span>
+<span class="t-zeile t-aus">2026-11-18 08:07:45 ERROR Verbindung zu 10.0.0.5 abgelehnt</span>
+<span class="t-zeile t-aus">2026-11-18 08:20:09 ERROR Datei /var/data/x.db nicht gefunden</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep 'ERROR|WARN' server.log</span></span></code></pre></div>
+<p>Der dritte Befehl gibt nichts aus: Ohne <code>-E</code> und ohne Backslash sucht <code>grep</code> den Text „ERROR|WARN" mit Strich.</p>
+<h3 id="gruppen-einheit">Gruppen: mehrere Zeichen als Einheit</h3>
+<p>Ein Quantor gilt nur für den Baustein direkt davor. Runde Klammern machen aus mehreren Zeichen <strong>einen</strong> Baustein, eine <strong>Gruppe (group)</strong>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'hahaha ha' | grep -oE 'ha{2,}'</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'hahaha ha' | grep -oE '(ha){2,}'</span></span>
+<span class="t-zeile t-aus">hahaha</span></code></pre></div>
+<p><code>ha{2,}</code> heißt „h, dann mindestens zwei a" — das kommt nicht vor. <code>(ha){2,}</code> heißt „ha, mindestens zweimal" und trifft „hahaha". In BRE: <code>ha\{2,\}</code> und <code>\(ha\)\{2,\}</code>.</p>
+<p>Gruppe und Alternative zusammen blenden Kommentare und Leerzeilen in einem einzigen Aufruf aus:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -Ev '^(#|$)' konfig/sshd.conf</span></span>
+<span class="t-zeile t-aus">Port 22</span>
+<span class="t-zeile t-aus">PermitRootLogin no</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>-E</code></div><div class="legende-text">erweiterte Schreibweise</div></div><div class="legende-zeile"><div class="legende-ding"><code>-v</code></div><div class="legende-text">Zeilen ausgeben, die <strong>nicht</strong> passen</div></div><div class="legende-zeile"><div class="legende-ding"><code>^</code></div><div class="legende-text">Zeilenanfang</div></div><div class="legende-zeile"><div class="legende-ding"><code>(#|$)</code></div><div class="legende-text">entweder <code>#</code> oder sofort das Zeilenende</div></div></div>
+<p>Das Ergebnis gleicht den zwei <code>grep -v</code> hintereinander aus <a href="#anker-anfang-und-ende-der-zeile">Anker</a>. In BRE: <code>^\(#\|$\)</code>. Alle IPv4-Adressen aus dem Protokoll:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' server.log</span></span>
+<span class="t-zeile t-aus">192.168.1.10</span>
+<span class="t-zeile t-aus">10.0.0.5</span>
+<span class="t-zeile t-aus">192.168.1.100</span></code></pre></div>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>bedeutet</th>
+<th>trifft in 192.168.1.10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[0-9]{1,3}</code></td>
+<td>ein bis drei Ziffern</td>
+<td><code>192</code></td>
+</tr>
+<tr>
+<td><code>\.</code></td>
+<td>ein echter Punkt</td>
+<td><code>.</code></td>
+</tr>
+<tr>
+<td><code>( … ){3}</code></td>
+<td>die Gruppe davor genau dreimal</td>
+<td><code>192.168.1.</code></td>
+</tr>
+<tr>
+<td><code>[0-9]{1,3}</code></td>
+<td>noch einmal ein bis drei Ziffern</td>
+<td><code>10</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Seriennummer „192-168-1-10" fehlt: Dort stehen Bindestriche statt Punkte. In BRE: <code>\([0-9]\{1,3\}\.\)\{3\}[0-9]\{1,3\}</code>.</p>
+<h3 id="gruppen-zaehlen">Wie Gruppen gezählt werden</h3>
+<p><code>grep</code> und <code>sed</code> nummerieren die Gruppen eines Ausdrucks nach ihren <strong>öffnenden</strong> runden Klammern, von links nach rechts:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Ausdruck</th>
+<th>Gruppe 1</th>
+<th>Gruppe 2</th>
+<th>Gruppe 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>([a-z]+) ([0-9]+)</code></td>
+<td><code>([a-z]+)</code></td>
+<td><code>([0-9]+)</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>([0-9]{4})-([0-9]{2})-([0-9]{2})</code></td>
+<td><code>([0-9]{4})</code></td>
+<td>erste <code>([0-9]{2})</code></td>
+<td>zweite <code>([0-9]{2})</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rueckverweis">Rückverweis: dasselbe noch einmal</h3>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>Rückverweis (back-reference)</strong> <code>\1</code> steht für genau den Text, den Gruppe 1 getroffen hat, <code>\2</code> für Gruppe 2 und so weiter bis <code>\9</code>. Auch in ERE schreibt man ihn mit Backslash.</p>
+</blockquote>
+<p>Damit lassen sich doppelte Wörter finden:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat text.txt</span></span>
+<span class="t-zeile t-aus">Das ist ist ein Test.</span>
+<span class="t-zeile t-aus">Der der Hund bellt.</span>
+<span class="t-zeile t-aus">Alles gut hier.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -E '\b([a-z]+) \1\b' text.txt</span></span>
+<span class="t-zeile t-aus">Das ist ist ein Test.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -iE '\b([a-z]+) \1\b' text.txt</span></span>
+<span class="t-zeile t-aus">Das ist ist ein Test.</span>
+<span class="t-zeile t-aus">Der der Hund bellt.</span></code></pre></div>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>bedeutet</th>
+<th>trifft in „Das ist ist ein Test."</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\b</code></td>
+<td>Wortgrenze</td>
+<td>vor „ist"</td>
+</tr>
+<tr>
+<td><code>([a-z]+)</code></td>
+<td>Gruppe 1: ein Wort aus Kleinbuchstaben</td>
+<td><code>ist</code></td>
+</tr>
+<tr>
+<td><code></code></td>
+<td>ein Leerzeichen</td>
+<td><code></code></td>
+</tr>
+<tr>
+<td><code>\1</code></td>
+<td><strong>genau derselbe Text</strong> wie Gruppe 1</td>
+<td><code>ist</code></td>
+</tr>
+<tr>
+<td><code>\b</code></td>
+<td>Wortgrenze</td>
+<td>nach dem zweiten „ist"</td>
+</tr>
+</tbody>
+</table></div>
+<p>„Der der" findet erst der letzte <code>grep</code>: Mit <code>-i</code> gelten „Der" und „der" als gleich. In BRE: <code>\b\([a-z]\+\) \1\b</code>. Im Ersatz von <code>sed</code> stellt der Rückverweis Teile eines Treffers um (<a href="#teile-umstellen-rueckverweise-im-ersatz">Teile umstellen</a>). Labor-Gang: <a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Übung 103.7.07</a>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>|</code> heißt „oder", <code>( )</code> macht eine Gruppe, ein Quantor hinter der schließenden runden Klammer gilt für die ganze Gruppe. Gruppen zählen nach der öffnenden runden Klammer; <code>\1</code> ist der Text von Gruppe 1.</p>
+</blockquote>
+<h2 id="find-und-less" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Muster in <code>find</code> und <code>less</code></span></h2>
+<p>Reguläre Ausdrücke verstehen auch <code>find</code> und der Pager <code>less</code>, ebenso die Suche in <code>vi</code> (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#vi">103.8 › vi</a>).</p>
+<h3 id="find-regex"><code>find -regex</code>: Pfade auswählen</h3>
+<p><strong>Kurz vorweg.</strong> <code>find</code> wählt Pfade auf zwei Arten aus. <code>-name</code> nimmt ein Glob-Muster und prüft nur den Dateinamen (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#find-name">103.3 › Nach Name</a>). <code>-regex</code> nimmt einen regulären Ausdruck und prüft den <strong>ganzen Pfad</strong>, so wie <code>find</code> ihn ausgibt.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 196" role="img" aria-label="Der Pfad konfig/web/nginx.conf, so wie find ihn ausgibt. Oben spannt eine Klammer über den ganzen Pfad: -regex '.*/nginx\.conf' muss alles decken. Darin deckt .*/ den Teil konfig/web/ und nginx\.conf den Dateinamen. Unten steht eine Klammer nur unter nginx.conf: -name 'nginx.conf' prüft nur den Dateinamen, mit einem Glob-Muster. -regex 'nginx\.conf' allein findet nichts, weil konfig/web/ ungedeckt bleibt.">
+<g font-family="sans-serif" font-size="12" fill="#E8EDF5" text-anchor="start">
+<text x="175" y="20"><tspan font-family="monospace" fill="#7FC8A9">-regex '.*/nginx\.conf'</tspan> muss den ganzen Pfad decken</text>
+<text x="219" y="146"><tspan font-family="monospace" fill="#7FC8A9">-name 'nginx.conf'</tspan> prüft nur den Dateinamen (Glob-Muster)</text>
+<text x="106" y="182" fill="#C4CAD9"><tspan font-family="monospace">-regex 'nginx\.conf'</tspan> allein: kein Treffer, weil konfig/web/ ungedeckt bleibt</text>
+</g>
+<g font-family="monospace" font-size="13" fill="#7FC8A9" text-anchor="middle">
+<text x="285" y="60">.*/</text>
+<text x="399" y="60">nginx\.conf</text>
+</g>
+<rect x="214" y="80" width="252" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<g font-family="monospace" font-size="18" fill="#E8EDF5">
+<text x="226" y="102" textLength="119" lengthAdjust="spacingAndGlyphs">konfig/web/</text>
+<text x="345" y="102" textLength="108" lengthAdjust="spacingAndGlyphs">nginx.conf</text>
+</g>
+<text x="204" y="101" font-family="sans-serif" font-size="11" fill="#C4CAD9" text-anchor="end">so gibt find den Pfad aus</text>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none">
+<path d="M226,44 V36 H453 V44"/>
+<path d="M228,72 V66 H343 V72"/>
+<path d="M347,72 V66 H451 V72"/>
+<path d="M347,118 V124 H451 V118"/>
+</g>
+</svg>
+<figcaption>Beide Tests sehen denselben Pfad. -name prüft nur das letzte Stück, -regex muss vom ersten bis zum letzten Zeichen passen. Grün: was du tippst. Grau: was find ausgibt.</figcaption>
+</figure>
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find konfig -regex '.*\.conf'</span></span>
+<span class="t-zeile t-aus">konfig/sshd.conf</span>
+<span class="t-zeile t-aus">konfig/web/nginx.conf</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find konfig -regex 'nginx\.conf'</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find konfig -regex '.*/nginx\.conf'</span></span>
+<span class="t-zeile t-aus">konfig/web/nginx.conf</span></code></pre></div>
+<ol>
+<li>„irgendetwas, dann <code>.conf</code>" — beide <code>.conf</code>-Dateien.</li>
+<li>Nichts: Der Pfad lautet <code>konfig/web/nginx.conf</code>, nicht <code>nginx.conf</code>.</li>
+<li><code>.*/</code> deckt den Verzeichnisteil ab — jetzt passt es.</li>
+</ol>
+<p>Ohne weitere Angabe versteht <code>find</code> weder BRE noch ERE, sondern eine eigene Vorgabe-Schreibweise (<code>findutils-default</code>, angelehnt an den Editor Emacs). Du tippst deshalb <code>-regextype posix-extended</code> vor <code>-regex</code>; dann gilt ERE:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find konfig -regextype posix-extended -regex '.*/n[a-z]+\.(conf|txt)'</span></span>
+<span class="t-zeile t-aus">konfig/web/nginx.conf</span>
+<span class="t-zeile t-aus">konfig/web/notizen.txt</span></code></pre></div>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>bedeutet</th>
+<th>trifft in <code>konfig/web/notizen.txt</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.*/</code></td>
+<td>irgendetwas bis zu einem Schrägstrich</td>
+<td><code>konfig/web/</code></td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td>ein n</td>
+<td><code>n</code></td>
+</tr>
+<tr>
+<td><code>[a-z]+</code></td>
+<td>ein oder mehrere Kleinbuchstaben</td>
+<td><code>otizen</code></td>
+</tr>
+<tr>
+<td><code>\.</code></td>
+<td>ein echter Punkt</td>
+<td><code>.</code></td>
+</tr>
+<tr>
+<td><code>(conf|txt)</code></td>
+<td>conf oder txt</td>
+<td><code>txt</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="legende"><div class="legende-kopf"><span>Test</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>-name 'glob'</code></div><div class="legende-text">Glob-Muster; prüft nur den Dateinamen</div></div><div class="legende-zeile"><div class="legende-ding"><code>-regex 'muster'</code></div><div class="legende-text">regulärer Ausdruck; der ganze Pfad muss passen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-iregex 'muster'</code></div><div class="legende-text">wie <code>-regex</code>, ohne Unterschied zwischen Groß- und Kleinschreibung <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-regextype posix-extended</code></div><div class="legende-text">ERE einschalten, gleichwertig <code>-regextype egrep</code>; steht <strong>vor</strong> <code>-regex</code> <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>find -regex 'nginx\.conf'</code> findet nichts. Das Muster prüft den ganzen Pfad: <code>'.*/nginx\.conf'</code>.</p>
+</blockquote>
+<h3 id="suchen-in-less">Suchen in <code>less</code></h3>
+<p>Im Pager <code>less</code> sucht <code>/muster</code> vorwärts und <code>?muster</code> rückwärts; <code>n</code> und <code>N</code> springen zum nächsten und vorigen Treffer (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#less">103.2 › less</a>). Das Muster darf ein regulärer Ausdruck in erweiterter Schreibweise sein. Ein Beispiel: <code>less server.log</code>, dann <code>/ERROR|WARN</code> und Enter springt zur ersten Zeile mit ERROR oder WARN, <code>n</code> zur nächsten. Dasselbe gilt in Handbuchseiten, denn <code>man</code> zeigt sie mit <code>less</code> an.</p>
+<div class="legende"><div class="legende-kopf"><span>Eingabe in less</span><span>Wirkung</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>/muster</code> Enter</div><div class="legende-text">vorwärts zur nächsten passenden Zeile <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>?muster</code> Enter</div><div class="legende-text">rückwärts suchen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>n</code> · <code>N</code></div><div class="legende-text">nächster Treffer in derselben · in der Gegenrichtung <span class="merker-plus">Plus</span></div></div></div>
+<section class="erg-stoff erg-abschnitt"><h3 id="filtern-in-less-ergaenzung">Filtern in <code>less</code> <span class="merker-erg">Ergänzung</span></h3>
+<p><code>&amp;muster</code> und Enter zeigt nur noch die passenden Zeilen; <code>&amp;</code> mit leerem Muster hebt den Filter auf. Nach <code>less server.log</code> und <code>&amp;ERROR|WARN</code>:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">2026-11-18 08:05:12 WARN  Festplatte zu 85 % voll
+2026-11-18 08:07:45 ERROR Verbindung zu 10.0.0.5 abgelehnt
+2026-11-18 08:20:09 ERROR Datei /var/data/x.db nicht gefunden
+~
+~
+~
+&amp; (END)
+</pre></div>
+<p>Das <code>&amp;</code> vor <code>(END)</code> zeigt den aktiven Filter; die Tilden <code>~</code> sind leere Bildschirmzeilen. Strg+K direkt nach <code>/</code> markiert die Treffer nur, ohne zu springen.</p>
+</section><h2 id="sed" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text"><code>sed</code>: mit Mustern löschen, ändern, ersetzen</span></h2>
+<p><strong>Kurz vorweg.</strong> <code>sed</code>, den Stream-Editor, kennst du aus <a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#sed">103.2 › sed</a>: <code>s/alt/neu/</code> ersetzt den ersten Treffer je Zeile, <code>s/alt/neu/g</code> alle. Neu ist: An zwei Stellen darf ein regulärer Ausdruck stehen — in der <strong>Adresse</strong> <code>/muster/</code>, die Zeilen auswählt, und im Muster des <code>s</code>-Befehls. Wie bei <code>grep</code> gilt BRE als Vorgabe; <code>sed -E</code> schaltet ERE ein, <code>sed -r</code> ist ein zweiter Name dafür. Zum Löschen, Ändern und Ersetzen, wie das Lernziel es verlangt, dienen die <code>sed</code>-Befehle <code>d</code> (<em>delete</em>), <code>c</code> (<em>change</em>) und <code>s</code> (<em>substitute</em>).</p>
+<figure class="schema">
+<svg viewBox="0 0 680 410" role="img" aria-label="sed liest die Datei Zeile für Zeile. Jede Zeile kommt zuerst an die Adresse /muster/. Passt sie nicht, geht die Zeile unverändert zur Ausgabe. Passt sie, wirkt der sed-Befehl: d löscht die Zeile, sie fällt weg und erscheint nicht in der Ausgabe; c text tauscht die ganze Zeile gegen neuen Text aus; s/muster/ersatz/ ersetzt nur den Treffer, der Rest der Zeile bleibt. Das Ergebnis erscheint auf dem Bildschirm, die Datei selbst bleibt unverändert. Erst mit -i.bak geht das Ergebnis statt auf den Bildschirm zurück in die Datei, und die alte Fassung bleibt als datei.bak.">
+<defs><marker id="pfeil1037sed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<rect x="40" y="10" width="180" height="46" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="20" y="70" width="640" height="178" rx="8" fill="none" stroke="#E9AE93" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="40" y="86" width="180" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="55" y="168" width="150" height="58" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="225" y="168" width="150" height="58" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="395" y="168" width="170" height="58" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="225" y="268" width="400" height="46" rx="6" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<rect x="225" y="352" width="400" height="48" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<g font-family="monospace" font-size="13" fill="#E8EDF5" text-anchor="middle">
+<text x="130" y="30">datei</text>
+<text x="130" y="107">/muster/</text>
+<text x="130" y="188">d</text>
+<text x="300" y="188">c text</text>
+<text x="480" y="188" font-size="12">s/muster/ersatz/</text>
+</g>
+<text x="652" y="62" font-family="monospace" font-size="12" fill="#E9AE93" text-anchor="end">sed -E '…' datei</text>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9" text-anchor="middle">
+<text x="130" y="47">liefert jede Zeile einzeln</text>
+<text x="130" y="125">Adresse: passt die Zeile?</text>
+<text x="410" y="104">nein: die Zeile bleibt, wie sie ist</text>
+<text x="130" y="205">Zeile löschen:</text>
+<text x="130" y="219">sie fällt weg</text>
+<text x="300" y="205">Zeile austauschen</text>
+<text x="300" y="219">gegen neuen Text</text>
+<text x="480" y="205">Treffer ersetzen,</text>
+<text x="480" y="219">der Rest der Zeile bleibt</text>
+<text x="130" y="242" font-size="10">keine Ausgabe</text>
+<text x="425" y="288" font-size="12" fill="#E8EDF5">Ausgabe auf dem Bildschirm</text>
+<text x="425" y="305">die Datei selbst bleibt unverändert</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9" text-anchor="start">
+<text x="351" y="372" font-size="12" fill="#E8EDF5">Ergebnis zurück in <tspan font-family="monospace">datei</tspan></text>
+<text x="320" y="390">die alte Fassung bleibt als <tspan font-family="monospace">datei.bak</tspan></text>
+</g>
+<text x="138" y="148" font-family="sans-serif" font-size="11" fill="#C4CAD9">ja</text>
+<text x="435" y="337" font-family="sans-serif" font-size="11" fill="#C4CAD9">erst nach dem Probelauf: mit <tspan font-family="monospace">-i.bak</tspan></text>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none">
+<path d="M130,136 V152 H480"/>
+<g marker-end="url(#pfeil1037sed)">
+<line x1="130" y1="56" x2="130" y2="84"/>
+<path d="M220,111 H600 V266"/>
+<line x1="130" y1="152" x2="130" y2="166"/>
+<line x1="300" y1="152" x2="300" y2="166"/>
+<line x1="480" y1="152" x2="480" y2="166"/>
+<line x1="300" y1="226" x2="300" y2="266"/>
+<line x1="480" y1="226" x2="480" y2="266"/>
+<line x1="425" y1="314" x2="425" y2="350" stroke-dasharray="4 3"/>
+</g>
+</g>
+</svg>
+<figcaption>Jede Zeile durchläuft dieselbe Weiche. Ohne Adresse geht jede Zeile den Weg „ja“. Grün: was du schreibst. Rot gestrichelt: sed, das du aufrufst. Grau: wird gelesen oder erzeugt. Gold: das Ergebnis.</figcaption>
+</figure>
+
+<p><strong>Zeile oder Treffer.</strong> Jeder <code>sed</code>-Befehl wirkt auf die ganze Zeile oder nur auf den Treffer darin. Die Namen in diesem Text stehen fest:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>was passiert</th>
+<th>mit der ganzen Zeile</th>
+<th>nur mit dem Treffer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>löschen</td>
+<td><code>/muster/d</code> — Zeile löschen</td>
+<td><code>s/muster//</code> — Treffer löschen</td>
+</tr>
+<tr>
+<td>neuer Text</td>
+<td><code>/muster/c text</code> — Zeile austauschen</td>
+<td><code>s/muster/ersatz/</code> — Treffer ersetzen</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Handgriffe im Alltag:</strong></p>
+<ol>
+<li><code>sed -E '…' datei</code> ohne <code>-i</code> aufrufen und die Ausgabe prüfen; die Datei bleibt unverändert.</li>
+<li>Dieselbe Zeile mit <code>-i.bak</code> wiederholen. Jetzt schreibt <code>sed</code> in die Datei; die alte Fassung bleibt als <code>datei.bak</code>.</li>
+<li>Mit <code>grep</code> nachsehen, ob die Änderung in der Datei steht.</li>
+</ol>
+<h3 id="sed-d">Zeilen löschen: <code>/muster/d</code></h3>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed '/^#/d' konfig/sshd.conf</span></span>
+<span class="t-zeile t-aus">Port 22</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">PermitRootLogin no</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed '/^#/d; /^$/d' konfig/sshd.conf</span></span>
+<span class="t-zeile t-aus">Port 22</span>
+<span class="t-zeile t-aus">PermitRootLogin no</span></code></pre></div>
+<p><code>/^#/d</code> löscht jede Zeile, die mit <code>#</code> beginnt — wie <code>grep -v '^#'</code>. Mehrere <code>sed</code>-Befehle trennt ein Semikolon <strong>innerhalb</strong> der Anführungszeichen; die Anführungszeichen geben es unverändert an <code>sed</code> weiter. Gleichwertig sind zwei <code>-e</code>, eines vor jedem <code>sed</code>-Befehl.</p>
+<h3 id="sed-c">Ganze Zeilen ändern: <code>/muster/c</code></h3>
+<p><code>c</code> tauscht die <strong>ganze</strong> Zeile, auf die die Adresse passt, gegen neuen Text aus:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed '/^PermitRootLogin/c PermitRootLogin prohibit-password' konfig/sshd.conf</span></span>
+<span class="t-zeile t-aus"># SSH-Dienst</span>
+<span class="t-zeile t-aus">Port 22</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">#Port 2222</span>
+<span class="t-zeile t-aus">PermitRootLogin prohibit-password</span></code></pre></div>
+<p>Aus <code>PermitRootLogin no</code> wird die neue Zeile; alle anderen Zeilen bleiben, wie sie sind.</p>
+<h3 id="sed-s">Ersetzen mit Mustern: <code>s/muster/ersatz/</code></h3>
+<p>Im <code>s</code>-Befehl darf das Muster ein regulärer Ausdruck sein. Ist der Ersatz leer, wird der Treffer <strong>gelöscht</strong>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed -E 's/ [0-9:]{8}//' server.log | head -n 3</span></span>
+<span class="t-zeile t-aus">2026-11-18 INFO  Dienst gestartet auf 192.168.1.10</span>
+<span class="t-zeile t-aus">2026-11-18 WARN  Festplatte zu 85 % voll</span>
+<span class="t-zeile t-aus">2026-11-18 ERROR Verbindung zu 10.0.0.5 abgelehnt</span></code></pre></div>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>bedeutet</th>
+<th>trifft in „2026-11-18 08:00:01 INFO …"</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code></code></td>
+<td>ein Leerzeichen</td>
+<td>das Leerzeichen vor der Uhrzeit</td>
+</tr>
+<tr>
+<td><code>[0-9:]{8}</code></td>
+<td>acht Zeichen, jedes eine Ziffer oder ein Doppelpunkt</td>
+<td><code>08:00:01</code></td>
+</tr>
+<tr>
+<td><code>//</code></td>
+<td>Ersatz ist leer</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Uhrzeit verschwindet; <code>head -n 3</code> kürzt nur die Ausgabe (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#head-tail">103.2 › head</a>). In BRE: <code>s/ [0-9:]\{8\}//</code>. Anker wirken auch hier: <code>no$</code> trifft nur ein „no" am Zeilenende.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed 's/no$/yes/' konfig/sshd.conf</span></span>
+<span class="t-zeile t-aus"># SSH-Dienst</span>
+<span class="t-zeile t-aus">Port 22</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">#Port 2222</span>
+<span class="t-zeile t-aus">PermitRootLogin yes</span></code></pre></div>
+<h3 id="teile-umstellen-rueckverweise-im-ersatz">Teile umstellen: Rückverweise im Ersatz</h3>
+<p>Aus 2026-11-18 soll 18.11.2026 werden. Gruppen im Muster fangen die Teile, Rückverweise im Ersatz setzen sie neu zusammen. Der Befehl entsteht in drei Handgriffen.</p>
+<p><strong>Handgriff 1 — im Muster die drei Teile in Gruppen fangen.</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil des Musters</th>
+<th>bedeutet</th>
+<th>trifft in <code>2026-11-18</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>([0-9]{4})</code></td>
+<td>Gruppe 1: vier Ziffern</td>
+<td><code>2026</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>ein Bindestrich</td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td><code>([0-9]{2})</code></td>
+<td>Gruppe 2: zwei Ziffern</td>
+<td><code>11</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>ein Bindestrich</td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td><code>([0-9]{2})</code></td>
+<td>Gruppe 3: zwei Ziffern</td>
+<td><code>18</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Handgriff 2 — im Ersatz die Gruppen neu zusammensetzen.</strong> <code>\3.\2.\1</code> liest sich: „Text von Gruppe 3, ein Punkt, Text von Gruppe 2, ein Punkt, Text von Gruppe 1".</p>
+<figure class="schema">
+<svg viewBox="0 0 600 210" role="img" aria-label="Die drei Gruppen 2026, 11 und 18 werden in der Reihenfolge Gruppe 3, Gruppe 2, Gruppe 1 mit Punkten zu 18.11.2026 zusammengesetzt">
+<g font-family="monospace" font-size="18" text-anchor="middle">
+<text x="105" y="30" fill="#7FC8A9" font-size="13">Gruppe 1</text>
+<text x="220" y="30" fill="#E9AE93" font-size="13">Gruppe 2</text>
+<text x="320" y="30" fill="#C9A24B" font-size="13">Gruppe 3</text>
+<rect x="60" y="40" width="90" height="36" rx="4" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="105" y="64" fill="#E8EDF5">2026</text>
+<text x="170" y="64" fill="#8D96AC">-</text>
+<rect x="190" y="40" width="60" height="36" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="220" y="64" fill="#E8EDF5">11</text>
+<text x="270" y="64" fill="#8D96AC">-</text>
+<rect x="290" y="40" width="60" height="36" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="320" y="64" fill="#E8EDF5">18</text>
+<line x1="320" y1="78" x2="92" y2="134" stroke="#C9A24B" stroke-width="2"/>
+<line x1="220" y1="78" x2="182" y2="134" stroke="#E9AE93" stroke-width="2"/>
+<line x1="105" y1="78" x2="284" y2="134" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="62" y="136" width="60" height="36" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="92" y="160" fill="#E8EDF5">18</text>
+<text x="137" y="160" fill="#E8EDF5">.</text>
+<rect x="152" y="136" width="60" height="36" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="182" y="160" fill="#E8EDF5">11</text>
+<text x="227" y="160" fill="#E8EDF5">.</text>
+<rect x="239" y="136" width="90" height="36" rx="4" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="284" y="160" fill="#E8EDF5">2026</text>
+<text x="92" y="196" fill="#C9A24B" font-size="15">\3</text>
+<text x="182" y="196" fill="#E9AE93" font-size="15">\2</text>
+<text x="284" y="196" fill="#7FC8A9" font-size="15">\1</text>
+</g>
+<g font-family="sans-serif" font-size="14" fill="#C4CAD9">
+<text x="390" y="64">Treffer im Muster</text>
+<text x="390" y="160">Ersatz \3.\2.\1</text>
+</g>
+</svg>
+<figcaption>Das Muster fängt drei Gruppen, der Ersatz setzt sie in neuer Reihenfolge wieder ein.</figcaption>
+</figure>
+
+<p><strong>Handgriff 3 — Muster und Ersatz in den Befehl setzen.</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo '2026-11-18' | sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})/\3.\2.\1/'</span></span>
+<span class="t-zeile t-aus">18.11.2026</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed -E 's/^([0-9]{4})-([0-9]{2})-([0-9]{2})/\3.\2.\1/' server.log | head -n 2</span></span>
+<span class="t-zeile t-aus">18.11.2026 08:00:01 INFO  Dienst gestartet auf 192.168.1.10</span>
+<span class="t-zeile t-aus">18.11.2026 08:05:12 WARN  Festplatte zu 85 % voll</span></code></pre></div>
+<p>Im zweiten Befehl sorgt <code>^</code> dafür, dass nur ein Datum am Zeilenanfang umgebaut wird. Zwei Dinge sind wichtig. <strong>Im Ersatz ist der Punkt ein gewöhnlicher Punkt:</strong> Die Metazeichen des Musters gelten dort nicht. <strong>Was im Treffer, aber in keiner Gruppe steht, fällt weg:</strong> Die Bindestriche fehlen im Ergebnis.</p>
+<p><strong>Dasselbe in BRE.</strong> Ohne <code>-E</code> bekommt jede runde und jede geschweifte Klammer einen Backslash; der Ersatz <code>\3.\2.\1</code> bleibt gleich:</p>
+<div class="legende"><div class="legende-kopf"><span>ERE (sed -E)</span><span>BRE (sed)</span></div><div class="legende-zeile"><div class="legende-ding"><code>([0-9]{4})</code></div><div class="legende-text"><code>\([0-9]\{4\}\)</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>([0-9]{2})</code></div><div class="legende-text"><code>\([0-9]\{2\}\)</code></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo '2026-11-18' | sed 's/\([0-9]\{4\}\)-\([0-9]\{2\}\)-\([0-9]\{2\}\)/\3.\2.\1/'</span></span>
+<span class="t-zeile t-aus">18.11.2026</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo '2026-11-18' | sed -r 's/([0-9]{4})-([0-9]{2})-([0-9]{2})/\3.\2.\1/'</span></span>
+<span class="t-zeile t-aus">18.11.2026</span></code></pre></div>
+<p>Der erste Befehl schreibt BRE, der zweite ERE mit <code>-r</code>; beide liefern dasselbe wie <code>sed -E</code>. Labor-Gang: <a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Übung 103.7.08</a>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Ohne <code>-E</code> sucht <code>sed 's/([0-9]+)/…/'</code> buchstäblich nach <code>(</code>, einer Ziffer, <code>+</code> und <code>)</code>. In einer gewöhnlichen Zeile findet es nichts — kein Fehler, nur keine Änderung. Steht im Ersatz <code>\1</code>, bricht <code>sed</code> dagegen ab (<code>invalid reference \1 on `s' command's RHS</code>), denn es gibt keine Gruppe 1.</p>
+</blockquote>
+<h3 id="sed-optionen">Optionen und Formen im Überblick</h3>
+<div class="legende"><div class="legende-kopf"><span>Form</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>sed '/muster/d'</code></div><div class="legende-text">passende Zeilen löschen</div></div><div class="legende-zeile"><div class="legende-ding"><code>sed '/muster/c text'</code></div><div class="legende-text">passende Zeilen gegen <code>text</code> austauschen</div></div><div class="legende-zeile"><div class="legende-ding"><code>s/muster/ersatz/</code>, mit <code>/g</code></div><div class="legende-text">ersten · alle Treffer je Zeile ersetzen</div></div><div class="legende-zeile"><div class="legende-ding"><code>s/muster//</code></div><div class="legende-text">Treffer löschen</div></div><div class="legende-zeile"><div class="legende-ding"><code>-E</code>, <code>-r</code></div><div class="legende-text">erweiterte Schreibweise (ERE)</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>\1</code> … <code>\9</code> im Ersatz</div><div class="legende-text">Text der Gruppen 1 bis 9 <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-n</code> mit <code>p</code></div><div class="legende-text">nur ausgewählte Zeilen ausgeben, wie <code>grep</code>: <code>sed -n '/muster/p'</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>3d</code>, <code>1,6d</code></div><div class="legende-text">Zeilennummer oder Bereich als Adresse <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-e befehl</code></div><div class="legende-text">mehrere Befehle in einem Aufruf <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-f datei</code></div><div class="legende-text">Befehle aus einer Skriptdatei lesen, einer je Zeile <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-i</code>, <code>-i.bak</code></div><div class="legende-text">in die Datei schreiben; mit <code>.bak</code> vorher eine Sicherung <span class="merker-plus">Plus</span></div></div></div>
+<p><code>-i</code>, <code>-r</code> und <code>-n</code> gibt es auch bei <code>grep</code>, dort mit anderer Wirkung; die Gegenüberstellung steht in der <a href="#pruefungsspur">Prüfungsspur</a> unter „Zahlen und Regeln". Der Kasten zu <code>-i.bak</code> arbeitet auf einer Kopie <code>s.conf</code> (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#cp-mv">103.3 › cp</a>), damit <code>konfig/sshd.conf</code> für die weiteren Beispiele gleich bleibt:</p>
+<!--lab rm -f s.conf s.conf.bak bereinigen.sed-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp konfig/sshd.conf s.conf</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed -i.bak 's/no$/yes/' s.conf</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep 'Permit' s.conf s.conf.bak</span></span>
+<span class="t-zeile t-aus">s.conf:PermitRootLogin yes</span>
+<span class="t-zeile t-aus">s.conf.bak:PermitRootLogin no</span></code></pre></div>
+<p><code>sed -i.bak</code> gibt nichts aus. Es schreibt in <code>s.conf</code> und legt vorher <code>s.conf.bak</code> an. Bekommt <code>grep</code> zwei Dateien, stellt es jeder Zeile den Dateinamen voran: geändert in <code>s.conf</code>, unverändert in der Sicherung.</p>
+<p>Längere Befehlsfolgen gehören in eine <strong>Skriptdatei</strong>, die <code>sed -f</code> liest, einen <code>sed</code>-Befehl je Zeile. Im Kasten entsteht sie mit <code>echo -e</code>; jedes <code>\n</code> beginnt eine neue Zeile:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e '/^#/d\n/^$/d\ns/no$/yes/' &gt; bereinigen.sed</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat bereinigen.sed</span></span>
+<span class="t-zeile t-aus">/^#/d</span>
+<span class="t-zeile t-aus">/^$/d</span>
+<span class="t-zeile t-aus">s/no$/yes/</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed -f bereinigen.sed konfig/sshd.conf</span></span>
+<span class="t-zeile t-aus">Port 22</span>
+<span class="t-zeile t-aus">PermitRootLogin yes</span></code></pre></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>In <code>sed</code> wählt <code>/muster/</code> Zeilen aus (<code>d</code> löscht die Zeile, <code>c</code> tauscht die ganze Zeile aus), <code>s/muster/ersatz/</code> ersetzt den Treffer. Im Ersatz ist <code>\1</code> der Text der ersten Gruppe. <code>-E</code> macht das Muster lesbar.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-sed-befehle-ergaenzung">Weitere <code>sed</code>-Befehle <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Form</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>/muster/a text</code></div><div class="legende-text"><code>text</code> als neue Zeile <strong>hinter</strong> jeder passenden einfügen (<em>append</em>) <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>/muster/r datei</code></div><div class="legende-text">Inhalt von <code>datei</code> hinter jeder passenden Zeile einfügen (<em>read</em>) <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>/muster/w datei</code></div><div class="legende-text">passende Zeilen in <code>datei</code> schreiben (<em>write</em>); leert die Datei beim Start <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>\n</code> im Ersatz</div><div class="legende-text">Zeilenumbruch (GNU) <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding">Schalter <code>e</code> hinter <code>s///</code></div><div class="legende-text">Ergebnis als Befehl ausführen und dessen Ausgabe einsetzen (GNU) <span class="merker-erg">Ergänzung</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed '/^Port 22$/a ListenAddress 127.0.0.1' konfig/sshd.conf</span></span>
+<span class="t-zeile t-aus"># SSH-Dienst</span>
+<span class="t-zeile t-aus">Port 22</span>
+<span class="t-zeile t-aus">ListenAddress 127.0.0.1</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">#Port 2222</span>
+<span class="t-zeile t-aus">PermitRootLogin no</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Port 22 und Port 80' | sed -E 's/[0-9]+/[&amp;]/g'</span></span>
+<span class="t-zeile t-aus">Port [22] und Port [80]</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Anna;Berlin;030' | sed 's/;/\n/g'</span></span>
+<span class="t-zeile t-aus">Anna</span>
+<span class="t-zeile t-aus">Berlin</span>
+<span class="t-zeile t-aus">030</span></code></pre></div>
+<p><code>a</code> fügt hinter der passenden Zeile eine neue ein, <code>&amp;</code> steht für den ganzen Treffer, <code>\n</code> macht aus jedem Semikolon einen Zeilenumbruch.</p>
+<p>Ohne <code>-e</code> und <code>-f</code> nimmt <code>sed</code> das erste Argument <strong>selbst</strong> als Befehl, nicht als Namen einer Skriptdatei:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed bereinigen.sed konfig/sshd.conf</span></span>
+<span class="t-zeile t-aus">sed: can't find label for jump to `ereinigen.sed'</span></code></pre></div>
+<p><code>b</code> ist der Sprungbefehl (<em>branch</em>); der Rest des Namens galt als Sprungziel.</p>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Muster ohne Anführungszeichen.</strong> — Die Shell löst <code>*</code>, <code>?</code> und <code>[…]</code> als Glob-Muster auf, sobald eine passende Datei existiert.</li>
+<li><strong>Globbing-<code>*</code> mit Regex-<code>*</code> verwechseln.</strong> — Im regulären Ausdruck heißt <code>*</code> „der Baustein davor beliebig oft"; „irgendetwas" ist <code>.*</code>.</li>
+<li><strong>Punkt nicht maskiert.</strong> — <code>192.168.1.10</code> passt auch auf <code>192-168-1-10</code>; richtig ist <code>192\.168\.1\.10</code> oder <code>grep -F</code>.</li>
+<li><strong>ERE-Zeichen ohne <code>-E</code>.</strong> — <code>grep 'a+b'</code> und <code>grep 'ERROR|WARN'</code> suchen <code>+</code> und <code>|</code> wörtlich; Ergebnis: nichts.</li>
+<li><strong><code>^</code> im und außerhalb des Klammerausdrucks verwechseln.</strong> — <code>[^0-9]</code> ist keine Ziffer, <code>^[0-9]</code> eine Ziffer am Zeilenanfang.</li>
+<li><strong>Teiltreffer übersehen.</strong> — <code>grep 22</code> trifft auch <code>2222</code> und <code>122</code>; Wortgrenzen <code>\&lt;22\&gt;</code> setzen.</li>
+<li><strong><code>a*</code> für „mindestens ein a" halten.</strong> — <code>*</code> erlaubt null Vorkommen und passt damit überall.</li>
+<li><strong>Gieriges <code>.*</code>.</strong> — <code>&lt;.*&gt;</code> reicht bis zum letzten <code>&gt;</code>; <code>[^&gt;]*</code> begrenzt.</li>
+<li><strong><code>grep -c</code> für die Zahl der Treffer halten.</strong> — Es zählt passende Zeilen.</li>
+<li><strong><code>find -regex</code> nur auf den Dateinamen schreiben.</strong> — Das Muster muss den ganzen Pfad treffen: <code>'.*/nginx\.conf'</code>.</li>
+<li><strong><code>c</code> und <code>s</code> verwechseln.</strong> — <code>c</code> tauscht die ganze Zeile aus, <code>s</code> nur den Treffer.</li>
+<li><strong>Gruppen ohne <code>-E</code> ohne Backslash.</strong> — <code>sed 's/([0-9]+)/…/'</code> ändert nichts; in BRE heißt es <code>\([0-9]\+\)</code>.</li>
+<li><strong><code>sed -i</code> ohne Probelauf.</strong> — Erst ohne <code>-i</code> prüfen oder mit <code>-i.bak</code> sichern.</li>
+<li class="erg-stoff erg-punkt"><strong><code>[a-z]</code> für „Kleinbuchstabe" halten.</strong> — Ob Umlaute dazugehören, hängt von der Spracheinstellung ab; <code>[[:lower:]]</code> ist eindeutig. <span class="merker-erg">Ergänzung</span></li>
+<li class="erg-stoff erg-punkt"><strong><code>sed -n '/x/w datei'</code> auf eine Datei mit wertvollem Inhalt.</strong> — <code>w</code> leert die Zieldatei beim Start. <span class="merker-erg">Ergänzung</span></li>
+<li class="erg-stoff erg-punkt"><strong>Den Namen einer Skriptdatei ohne <code>-f</code> angeben.</strong> — <code>sed datei.sed eingabe</code> liest den Dateinamen als Befehl. <span class="merker-erg">Ergänzung</span></li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, die Fallen auch unter <a href="#typische-fehler">Typische Fehler</a>. Dazu zwei Sätze:</p>
+<ul>
+<li><strong>BRE gegen ERE:</strong> In BRE brauchen <code>+ ? { } ( ) |</code> einen Backslash; <code>grep -E</code>, <code>egrep</code>, <code>sed -E</code> und <code>sed -r</code> schalten ERE ein.</li>
+<li><strong>Gleiche Buchstaben, andere Wirkung:</strong> <code>-i</code>, <code>-r</code> und <code>-n</code> heißen bei <code>grep</code> und <code>sed</code> Verschiedenes; die Übersicht steht unter „Zahlen und Regeln" in der Spur.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a103_lt_06-prozess-prioritaeten-aendern.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Prozess-Prioritäten ändern</div></a><a class="blatt blatt--weiter" href="a103_lt_08-grundlegende-dateibearbeitung.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Grundlegende Dateibearbeitung</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#grep">grep: Zeilen finden</a><a href="#rekursiv" class="stufe3">Ganze Verzeichnisse durchsuchen</a><a href="#grep-optionen" class="stufe3">Die wichtigsten Optionen</a><a href="#bausteine">Bausteine: Zeichen, Klassen und Anker</a><a href="#punkt" class="stufe3">Der Punkt: ein beliebiges Zeichen</a><a href="#anker-anfang-und-ende-der-zeile" class="stufe3">Anker: Anfang und Ende der Zeile</a><a href="#klammern-eines-aus-einer-auswahl" class="stufe3">Eckige Klammern: eines aus einer Auswahl</a><a href="#muster-immer-in-einfache-anfuehrungszeichen" class="stufe3">Muster immer in einfache Anführungszeichen</a><a href="#posix-klassen-benannte-auswahlen" class="stufe3">POSIX-Klassen: benannte Auswahlen</a><a href="#wortgrenzen" class="stufe3">Wortgrenzen</a><a href="#wiederholungen">Wiederholungen und die zwei Schreibweisen</a><a href="#stern" class="stufe3">Der Stern: beliebig oft</a><a href="#zwei-schreibweisen-bre-und-ere" class="stufe3">Zwei Schreibweisen: BRE und ERE</a><a href="#quantoren" class="stufe3">Die Quantoren im Überblick</a><a href="#egrep-fgrep" class="stufe3">egrep und fgrep</a><a href="#gruppen">Gruppen, Alternativen und Rückverweise</a><a href="#alternative" class="stufe3">Alternative: das eine oder das andere</a><a href="#gruppen-einheit" class="stufe3">Gruppen: mehrere Zeichen als Einheit</a><a href="#gruppen-zaehlen" class="stufe3">Wie Gruppen gezählt werden</a><a href="#rueckverweis" class="stufe3">Rückverweis: dasselbe noch einmal</a><a href="#find-und-less">Muster in find und less</a><a href="#find-regex" class="stufe3">find -regex: Pfade auswählen</a><a href="#suchen-in-less" class="stufe3">Suchen in less</a><a href="#sed">sed: mit Mustern löschen, ändern, ersetzen</a><a href="#sed-d" class="stufe3">Zeilen löschen: /muster/d</a><a href="#sed-c" class="stufe3">Ganze Zeilen ändern: /muster/c</a><a href="#sed-s" class="stufe3">Ersetzen mit Mustern: s/muster/ersatz/</a><a href="#teile-umstellen-rueckverweise-im-ersatz" class="stufe3">Teile umstellen: Rückverweise im Ersatz</a><a href="#sed-optionen" class="stufe3">Optionen und Formen im Überblick</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Form statt Wortlaut</b><span>Ein regulärer Ausdruck beschreibt die Form des gesuchten Texts aus Literalen und Metazeichen.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>grep findet</b><span>Es gibt passende Zeilen aus; Optionen steuern, was als Treffer gilt und was erscheint, <code>-r</code> durchsucht ganze Verzeichnisse.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Bausteine</b><span>Zeichen und Klassen, Anker, Quantoren, Gruppen mit Alternativen und Rückverweisen.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Zwei Schreibweisen</b><span>BRE braucht Backslashes vor <code>+ ? { } ( ) |</code>, ERE mit <code>-E</code> nicht.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>sed verändert</b><span>dieselben Muster als Adresse für <code>d</code> und <code>c</code> und in <code>s///</code>, mit <code>\1</code> im Ersatz.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Schutz vor der Shell</b><span>Muster stehen in einfachen Anführungszeichen.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding"><code>.</code></div><div class="legende-text">„genau ein beliebiges Zeichen"</div></div><div class="legende-zeile"><div class="legende-ding"><code>*</code></div><div class="legende-text">„das vorige Zeichen null- oder mehrmals" (gemeint: der Baustein davor)</div></div><div class="legende-zeile"><div class="legende-ding"><code>^</code> / <code>$</code></div><div class="legende-text">„Zeilenanfang / Zeilenende"</div></div><div class="legende-zeile"><div class="legende-ding"><code>[^…]</code></div><div class="legende-text">„keines der Zeichen"</div></div><div class="legende-zeile"><div class="legende-ding"><code>[[:digit:]]</code></div><div class="legende-text">„POSIX-Zeichenklasse"</div></div><div class="legende-zeile"><div class="legende-ding">BRE / ERE</div><div class="legende-text">„basic / extended regular expressions"</div></div><div class="legende-zeile"><div class="legende-ding"><code>grep -E</code> / <code>egrep</code></div><div class="legende-text">„erweiterte reguläre Ausdrücke"</div></div><div class="legende-zeile"><div class="legende-ding"><code>grep -F</code> / <code>fgrep</code></div><div class="legende-text">„feste Zeichenkette, keine Metazeichen"</div></div><div class="legende-zeile"><div class="legende-ding"><code>grep -v</code></div><div class="legende-text">„Zeilen, die nicht passen"</div></div><div class="legende-zeile"><div class="legende-ding"><code>grep -c</code></div><div class="legende-text">„Anzahl der passenden Zeilen"</div></div><div class="legende-zeile"><div class="legende-ding"><code>grep -r</code></div><div class="legende-text">„rekursiv durch Verzeichnisse"</div></div><div class="legende-zeile"><div class="legende-ding"><code>find -regex</code></div><div class="legende-text">„regulärer Ausdruck auf den ganzen Pfad"</div></div><div class="legende-zeile"><div class="legende-ding"><code>\1</code></div><div class="legende-text">„Rückverweis auf die erste Gruppe"</div></div><div class="legende-zeile"><div class="legende-ding"><code>sed '/x/c text'</code></div><div class="legende-text">„passende Zeile gegen neuen Text austauschen (change)"</div></div><div class="legende-zeile"><div class="legende-ding"><code>sed -E</code></div><div class="legende-text">„erweiterte reguläre Ausdrücke in sed"</div></div><div class="legende-zeile"><div class="legende-ding">regex(7)</div><div class="legende-text">„Handbuchseite zu regulären Ausdrücken"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

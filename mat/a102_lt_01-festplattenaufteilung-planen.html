@@ -1,0 +1,1429 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-4)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Festplattenaufteilung planen · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_102.html">Bereich 102</a><span>›</span>Festplattenaufteilung planen</nav><p class="auftakt-etikett">Lerntext · Bereich 102</p><h1 class="auftakt-titel">Festplattenaufteilung planen</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>102.1 Festplattenaufteilung planen (/ · /var · /home · /boot · EFI-Systempartition · Swap · Einhängepunkte · Partitionen · LVM-Grundlagen)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>2</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>13 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 102: Installation und Paketverwaltung</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 102</div><a href="../Bereich_102.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_lt_01-festplattenaufteilung-planen.html" class="hier">Festplattenaufteilung planen</a><a href="a102_lt_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_lt_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_lt_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_lt_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ka_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="a102_ka_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_ka_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ka_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ka_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ka_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ue_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen<span class="merker-erg" title="Ergänzung">Ergänzung</span></a><a href="a102_ue_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_ue_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ue_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ue_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ue_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a102_mu_01-festplattenaufteilung-planen-level1.html">Festplattenaufteilung planen – Level 1</a><a href="a102_mu_01-festplattenaufteilung-planen-level2.html">Festplattenaufteilung planen – Level 2</a><a href="a102_mu_02-einen-bootmanager-installieren-level1.html">Einen Bootmanager installieren – Level 1</a><a href="a102_mu_02-einen-bootmanager-installieren-level2.html">Einen Bootmanager installieren – Level 2</a><a href="a102_mu_03-shared-libraries-verwalten-level1.html">Shared Libraries verwalten – Level 1</a><a href="a102_mu_03-shared-libraries-verwalten-level2.html">Shared Libraries verwalten – Level 2</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level1.html">Debian-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level2.html">Debian-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level1.html">RPM- und YUM-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level2.html">RPM- und YUM-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level1.html">Linux als Virtualisierungsgast – Level 1</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level2.html">Linux als Virtualisierungsgast – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#gesamtbild">Das Gesamtbild: vom Einschalten bis zum Login</a></li><li><a href="#einhaengepunkte">Ein Baum, mehrere Dateisysteme</a></li><li><a href="#hardware">BIOS oder UEFI: was die Firmware auf der Platte braucht</a></li><li><a href="#boot">/boot: Kernel und Bootloader</a></li><li><a href="#bereiche">Eigene Partitionen für /home, /var und Swap</a></li><li><a href="#einsatzzweck">Nach Einsatzzweck planen</a></li><li><a href="#lvm">LVM: Bereiche, die wachsen können</a></li><li><a href="#nicht-verwechseln">Nicht verwechseln</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Bevor Linux auf eine Platte kommt, steht ein Plan fest: welche Bereiche eine eigene <strong>Partition</strong> bekommen, wofür und wie groß. Später umzubauen ist mühsam, denn eine Partition hat feste Grenzen. Wie man Partitionen anlegt, zeigt <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mbr-gpt">104.1</a>, wie man einhängt, <a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3</a>. Dieser Text fragt nur: Was kommt auf die Platte, und warum?</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>erklären, welche Partition welcher Schritt beim Start braucht — <a href="#gesamtbild">Gesamtbild</a></li>
+<li>erklären, wie mehrere Partitionen einen Verzeichnisbaum bilden — <a href="#einhaengepunkte">Einhängepunkte</a></li>
+<li>sagen, was BIOS und UEFI auf der Platte verlangen: Zylinder 1024, BIOS-Boot-Partition, ESP — <a href="#hardware">BIOS oder UEFI</a></li>
+<li>begründen, wann <code>/boot</code> eine eigene Partition braucht und wie groß sie wird — <a href="#boot">/boot</a></li>
+<li>begründen, wann <code>/home</code>, <code>/var</code> und Swap eigene Partitionen bekommen und wie groß — <a href="#bereiche">Eigene Partitionen</a></li>
+<li>einen Plan an den Einsatz des Rechners anpassen — <a href="#einsatzzweck">Einsatzzweck</a></li>
+<li>die Grundbegriffe von LVM erklären: PV, VG, LV, Extents — <a href="#lvm">LVM</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Der Lehrbuch-Rechner.</strong> Erklärt wird an einem <strong>Lehrbuch-PC</strong>, wie ihn die Prüfung kennt; denselben benutzen 101.2 und 102.2: x86_64-Prozessor, UEFI als Firmware, Debian und eine Platte <code>/dev/sda</code>; x86_64 heißt bei Debian auch amd64, bei UEFI x64. Darauf liegen drei Partitionen: die ESP <code>sda1</code> unter <code>/boot/efi</code>, <code>/boot</code> auf <code>sda2</code> und <code>/</code> auf <code>sda3</code>. Mit LVM wird <code>sda3</code> zum Unterbau der Volumengruppe <code>vg0</code> (<a href="#lvm">LVM</a>).</p>
+<p>Du arbeitest mit einem normalen Konto. <code>sudo</code> vor einem Befehl führt ihn als root aus, dem Verwalterkonto (Lernziel 110.1).</p>
+<p>Die Terminal-Kästen zeigen einen zweiten Rechner: eine <strong>virtuelle Maschine</strong> (VM) mit Debian 13 auf einem arm64-Prozessor, dieselbe wie in <a href="a101_lt_02-das-system-starten.html">101.2</a> und <a href="a102_lt_02-einen-bootmanager-installieren.html">102.2</a>. Sie startet nur per UEFI. Ihre Systemplatte heißt <code>/dev/nvme0n1</code> und trägt vier Partitionen; Partition 1 ist ungenutzt und gehört nicht zum Plan. <code>/</code>, Swap und <code>/home</code> liegen bei ihr in logischen Volumes (<a href="#lvm">LVM</a>).</p>
+<p>Wo der PC <code>amd64</code> oder <code>x64</code> im Namen trägt, steht bei der VM <code>arm64</code> oder <code>aa64</code>, etwa <code>vmlinuz-…-arm64</code> und <code>grubaa64.efi</code>. Wo der Lehrbuch-PC anders aussieht, steht es unter dem Kasten. Versionen, Namen, Zeiten und Zahlen weichen bei dir ab; Aufbau und Bedeutung sind gleich.</p>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Das Gesamtbild: vom Einschalten bis zum Login</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, welche Partition beim Start wann gebraucht wird und wer sie liest; jedes Kapitel sagt, welche der Schritte ①–⑦ aus der Grafik unten es zeigt.</p>
+<p>Eine Platte wird in <strong>Partitionen</strong> geteilt, feste Abschnitte mit je einem eigenen Dateisystem. Beim Start brauchen nicht alle Programme dieselben. Die UEFI-<strong>Firmware</strong> liest nur die ESP, der Bootloader <strong>GRUB</strong> nur <code>/boot</code>. Erst der <strong>Kernel</strong> hängt mit Hilfe des Startabbilds <code>/</code> ein, und erst <strong>systemd</strong> hängt laut <code>/etc/fstab</code> die übrigen Partitionen ein.</p>
+<p>Daraus ergeben sich die Fragen der Planung: Was muss die Firmware lesen können, was GRUB, und was darf später kommen? Wer die Schritte kennt, weiß, welche Bedingung jede Partition erfüllen muss.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 340" role="img" aria-label="Oben die vier Programme des Starts: Firmware, GRUB, Kernel, systemd. Unten die Platte sda des Lehrbuch-PCs: sda1 ist die ESP unter /boot/efi, sda2 ist /boot, sda3 ist /, rechts gestrichelt je nach Plan /home, /var und Swap. Schritt 1: die Firmware prüft die Hardware. Schritt 2: sie findet über das NVRAM die ESP. Schritt 3: aus der ESP startet GRUB. Schritt 4: GRUB liest seine Konfiguration aus /boot. Schritt 5: GRUB lädt Kernel und Startabbild aus /boot. Schritt 6: der Kernel hängt / ein und startet systemd. Schritt 7: systemd hängt laut /etc/fstab /boot, /boot/efi und den Rest ein und schaltet Swap ein.">
+<defs><marker id="pf1021g" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="20" width="140" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="90.0" y="48.0" font-family="monospace">Firmware</text>
+<text x="90.0" y="64.0" font-size="10" fill="#C4CAD9">① prüft Hardware</text>
+<rect x="190" y="20" width="130" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="255.0" y="48.0" font-family="monospace">GRUB</text>
+<text x="255.0" y="64.0" font-size="10" fill="#C4CAD9">Menü</text>
+<rect x="350" y="20" width="130" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="415.0" y="48.0" font-family="monospace">Kernel</text>
+<text x="415.0" y="64.0" font-size="10" fill="#C4CAD9">+ Startabbild</text>
+<rect x="510" y="20" width="150" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="585.0" y="48.0" font-family="monospace">systemd</text>
+<text x="585.0" y="64.0" font-size="10" fill="#C4CAD9">liest /etc/fstab</text>
+<rect x="20" y="240" width="150" height="56" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="95.0" y="265.0" font-family="monospace">sda1: ESP</text>
+<text x="95.0" y="281.0" font-size="10" fill="#C4CAD9">FAT · /boot/efi</text>
+<rect x="180" y="240" width="130" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="245.0" y="265.0" font-family="monospace">sda2: /boot</text>
+<text x="245.0" y="281.0" font-size="10" fill="#C4CAD9">grub/, vmlinuz</text>
+<rect x="320" y="240" width="140" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="390.0" y="265.0" font-family="monospace">sda3: /</text>
+<text x="390.0" y="281.0" font-size="10" fill="#C4CAD9">ext4</text>
+<rect x="470" y="240" width="190" height="56" rx="6" fill="none" stroke="#5E6A80" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="565.0" y="265.0">je nach Plan</text>
+<text x="565.0" y="281.0" font-size="10" fill="#C4CAD9">/home · /var · Swap</text>
+<text x="62" y="160">②</text>
+<text x="62" y="176" font-size="10" fill="#C4CAD9">NVRAM</text>
+<text x="172" y="150">③</text>
+<text x="254" y="200">④</text>
+<text x="366" y="168">⑤</text>
+<text x="424" y="168">⑥</text>
+<text x="493" y="36">⑥</text>
+<text x="598" y="160">⑦</text>
+<text x="612" y="176" font-size="10" fill="#C4CAD9">fstab</text>
+<text x="565" y="222" font-size="10" fill="#C4CAD9">⑦ hängt auch /boot und /boot/efi ein</text>
+<text x="340" y="326" font-size="11" fill="#C4CAD9">grau Programme · orange liest die Firmware · grün benutzt Linux · gestrichelt je nach Plan</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="80" y1="82" x2="85" y2="238" stroke="#C4CAD9" marker-end="url(#pf1021g)"/>
+<line x1="130" y1="238" x2="215" y2="84" stroke="#C4CAD9" marker-end="url(#pf1021g)"/>
+<line x1="230" y1="238" x2="250" y2="84" stroke="#C4CAD9" marker-end="url(#pf1021g)"/>
+<line x1="290" y1="238" x2="390" y2="84" stroke="#C4CAD9" marker-end="url(#pf1021g)"/>
+<line x1="415" y1="82" x2="395" y2="238" stroke="#C4CAD9" marker-end="url(#pf1021g)"/>
+<line x1="480" y1="51" x2="508" y2="51" stroke="#C4CAD9" marker-end="url(#pf1021g)"/>
+<line x1="585" y1="82" x2="565" y2="238" stroke="#C4CAD9" marker-end="url(#pf1021g)"/>
+</g>
+</svg>
+<figcaption>Der Start auf dem Lehrbuch-PC, Schritte ①–⑦: Die Firmware findet über das NVRAM die ESP (②) und startet daraus GRUB (③). GRUB liest seine Konfiguration (④), Kernel und Startabbild (⑤) aus /boot. Der Kernel hängt / ein und startet systemd (⑥). systemd hängt laut fstab den Rest ein und schaltet Swap ein (⑦). Die Farben gelten für alle Grafiken dieses Textes: grau die Programme des Starts, orange eine Partition, die die Firmware selbst liest, grün ein Bereich, den Linux benutzt, gelb die Schichten von LVM, dunkelgrau gestrichelt, was je nach Plan, frei oder ungenutzt ist. Hellgrau stehen auch die Verzeichnisse des Baums, dunkelgrau durchgezogen Teile der Platte ohne Dateisystem und Teile, die sich nicht ändern.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen einen <strong>Ort</strong>, andere eine <strong>Gattung</strong>, ein <strong>bestimmtes Programm</strong>, eine <strong>Datei</strong> oder eine <strong>Technik</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Partition (partition)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Ein fest abgegrenzter Abschnitt der Platte; die Partitionstabelle (MBR oder GPT) verzeichnet ihn</p></section><section class="steckbrief"><p class="steckbrief-titel">Dateisystem (filesystem)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Die Ordnung der Dateien in einer Partition, etwa ext4; <code>mkfs</code> legt es an (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mkfs">104.1 › mkfs</a>)</p></section><section class="steckbrief"><p class="steckbrief-titel">Einhängepunkt (mount point)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Verzeichnis, an dem ein Dateisystem im Baum erscheint</p></section><section class="steckbrief"><p class="steckbrief-titel">Wurzeldateisystem (root filesystem)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Das Dateisystem unter <code>/</code>; enthält alles ohne eigenen Einhängepunkt</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/fstab</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Welches Dateisystem beim Start an welchen Einhängepunkt kommt</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>/home</code> · <code>/var</code><span class="steckbrief-art">Orte</span></p><p class="steckbrief-text">Persönliche Verzeichnisse der Benutzer · veränderliche Daten wie Protokolle</p></section><section class="steckbrief"><p class="steckbrief-titel">Swap (swap space)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Auslagerungsspeicher auf der Platte, als Partition oder Datei, ohne Dateisystem</p></section><section class="steckbrief"><p class="steckbrief-titel">Firmware: BIOS, UEFI<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Startsoftware der Hauptplatine; läuft als Erstes, prüft die Hardware, startet den Bootloader. BIOS ist die alte Art, UEFI die neue</p></section><section class="steckbrief"><p class="steckbrief-titel">NVRAM (non-volatile RAM)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Speicher der Hauptplatine, der ohne Strom erhalten bleibt; hält die Booteinträge der UEFI-Firmware (<a href="a102_lt_02-einen-bootmanager-installieren.html#start-uefi">102.2 › UEFI</a>)</p></section><section class="steckbrief"><p class="steckbrief-titel">EFI-Systempartition (EFI System Partition, ESP)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Kleine FAT-Partition mit den Startprogrammen (<code>.efi</code>) für UEFI</p></section><section class="steckbrief"><p class="steckbrief-titel">BIOS-Boot-Partition (BIOS boot partition)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Winzige Partition ohne Dateisystem für ein Stück von GRUB; nur bei BIOS mit GPT</p></section><section class="steckbrief"><p class="steckbrief-titel">Bootloader (boot loader), GRUB</p><p class="steckbrief-text"><strong>Gattung</strong> und <strong>bestimmtes Programm:</strong> lädt Kernel und Startabbild; unter Linux fast immer GRUB</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>/boot</code><span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Partition oder Verzeichnis mit Kernel, Startabbild und den Dateien von GRUB</p></section><section class="steckbrief"><p class="steckbrief-titel">Kernel · Startabbild (initrd)<span class="steckbrief-art">Dateien</span></p><p class="steckbrief-text">Der Kern von Linux · kleines Dateisystem mit Treibern, damit der Kernel <code>/</code> findet</p></section><section class="steckbrief"><p class="steckbrief-titel">systemd<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Das erste Programm, das der Kernel startet; es startet alles Weitere (<a href="a101_lt_02-das-system-starten.html#init">101.2 › init</a>)</p></section><section class="steckbrief"><p class="steckbrief-titel">LVM (Logical Volume Manager)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Schicht zwischen Partition und Dateisystem; Bereiche lassen sich später vergrößern</p></section></div>
+<p>Zwei Paare setzt man leicht gleich. <strong><code>/boot/efi</code> und <code>/boot</code>:</strong> Die ESP unter <code>/boot/efi</code> liest die Firmware (②③), <code>/boot</code> liest GRUB (④⑤). <strong>ESP und BIOS-Boot-Partition:</strong> Die ESP gehört zu UEFI und trägt FAT, die BIOS-Boot-Partition gehört zu BIOS mit GPT und trägt kein Dateisystem.</p>
+<h3 id="ablauf">Der Ablauf beim Einschalten</h3>
+<p>Die Übersicht ordnet die sieben Schritte aus der Grafik. Schritte sind die Stationen des Starts (①–⑦ wie in der Grafik), Kapitel sind die Abschnitte dieses Textes; die Beispiele tragen die Namen des Lehrbuch-PCs.</p>
+<p>Dieselben Schritte stehen in <a href="a102_lt_02-einen-bootmanager-installieren.html#ablauf">102.2 › Ablauf</a>; alle sieben im Einzelnen zeigt <a href="a101_lt_02-das-system-starten.html#gesamtbild">101.2 › Das Gesamtbild</a>. Es sind die Startschritte, nicht die Plattenschritte aus <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#ablauf">104.1</a>. Dieser Text schaut darauf, welche Partition jeder Schritt braucht.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">①</span><div class="staffel-inhalt"><p class="staffel-wer">Firmware</p><p class="staffel-text">Prüft die Hardware</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>UEFI des PCs</dd></div><div><dt>Mehr in</dt><dd><a href="#hardware">BIOS oder UEFI</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">②</span><div class="staffel-inhalt"><p class="staffel-wer">Firmware</p><p class="staffel-text"><strong>UEFI:</strong> liest den Booteintrag im NVRAM und findet die ESP · <strong>BIOS:</strong> lädt den Bootcode aus dem ersten Sektor</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Eintrag „debian“ → ESP <code>sda1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#esp">ESP</a>, <a href="#bios-boot">BIOS-Boot-Partition</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">③</span><div class="staffel-inhalt"><p class="staffel-wer">Firmware → GRUB</p><p class="staffel-text"><strong>UEFI:</strong> startet GRUB aus der ESP · <strong>BIOS:</strong> der Bootcode lädt den GRUB-Kern aus der Lücke (MBR) bzw. der BIOS-Boot-Partition (GPT)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>EFI/debian/grubx64.efi</code></dd></div><div><dt>Mehr in</dt><dd><a href="#esp">ESP</a>, <a href="#bios-boot">BIOS-Boot-Partition</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">④</span><div class="staffel-inhalt"><p class="staffel-wer">GRUB</p><p class="staffel-text">Liest seine Konfiguration aus <code>/boot</code>, zeigt das Menü</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/boot/grub/grub.cfg</code> auf <code>sda2</code></dd></div><div><dt>Mehr in</dt><dd><a href="#boot">/boot</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑤</span><div class="staffel-inhalt"><p class="staffel-wer">GRUB → Kernel</p><p class="staffel-text">Lädt Kernel und Startabbild aus <code>/boot</code>, nennt dem Kernel mit <code>root=</code> das Wurzeldateisystem</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>vmlinuz-…</code>, <code>root=/dev/sda3</code></dd></div><div><dt>Mehr in</dt><dd><a href="#boot">/boot</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑥</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Hängt <code>/</code> ein, startet systemd</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/dev/sda3</code></dd></div><div><dt>Mehr in</dt><dd><a href="#einhaengepunkte">Einhängepunkte</a>, <a href="#lvm">LVM</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑦</span><div class="staffel-inhalt"><p class="staffel-wer">systemd</p><p class="staffel-text">Hängt laut <code>/etc/fstab</code> den Rest ein, schaltet Swap ein, startet die Dienste</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/boot</code>, <code>/boot/efi</code>, <code>/home</code>, Swap</dd></div><div><dt>Mehr in</dt><dd><a href="#einhaengepunkte">Einhängepunkte</a>, <a href="#bereiche">Eigene Partitionen</a></dd></div></dl></div></li></ol>
+<p><strong>Was daraus folgt.</strong> Bis einschließlich ⑤ läuft kein Linux. Firmware und GRUB müssen ESP und <code>/boot</code> deshalb selbst lesen: Die ESP trägt FAT, <code>/boot</code> ein Dateisystem, das GRUB kennt. Einhängepunkte gibt es erst ab ⑥. In ⑦ hängt systemd <code>/boot</code> und die ESP trotzdem ein — damit ein Kernel-Update dort schreiben kann. Die Planungsfragen ordnen sich so:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Planungsfrage</th>
+<th>Schritt</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP? Nur bei UEFI. BIOS-Boot-Partition? Nur bei BIOS mit GPT</td>
+<td>②③</td>
+<td><a href="#hardware">BIOS oder UEFI</a></td>
+</tr>
+<tr>
+<td>Bekommt <code>/boot</code> eine eigene Partition?</td>
+<td>④⑤</td>
+<td><a href="#boot">/boot</a></td>
+</tr>
+<tr>
+<td>Wo liegt <code>/</code>, mit oder ohne LVM?</td>
+<td>⑥</td>
+<td><a href="#einhaengepunkte">Einhängepunkte</a>, <a href="#lvm">LVM</a></td>
+</tr>
+<tr>
+<td>Bekommen <code>/home</code> und <code>/var</code> eigene Partitionen? Wie groß wird Swap?</td>
+<td>⑦</td>
+<td><a href="#bereiche">Eigene Partitionen</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Kapitel folgen den Schritten, mit zwei Ausnahmen. Zuerst kommen die Grundbegriffe Partition, Einhängepunkt und Wurzeldateisystem (⑥⑦), weil jedes Kapitel sie braucht. LVM (⑥) steht am Schluss: Es kann jede Partition außer den Startpartitionen (ESP bzw. BIOS-Boot-Partition) und meist <code>/boot</code> ersetzen und baut auf den Bereichen der Kapitel davor auf.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Firmware → ESP → GRUB → <code>/boot</code> → Kernel → <code>/</code> → fstab. Bis der Kernel läuft, gibt es kein Linux — ESP und <code>/boot</code> müssen ohne Linux lesbar sein.</p>
+</blockquote>
+<h2 id="einhaengepunkte" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Ein Baum, mehrere Dateisysteme</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ⑥ und ⑦ im <a href="#gesamtbild">Gesamtbild</a>: Erst wenn der Kernel läuft, gibt es Einhängepunkte. Die Begriffe dieses Kapitels brauchen alle weiteren; deshalb steht es vor den Schritten ①–⑤. Zum Üben: <a href="a102_ue_01-festplattenaufteilung-planen.html">Übungen 102.1.01 und 102.1.02</a>.</p>
+<p>Unter Windows bekommt jede Partition einen Laufwerksbuchstaben wie <code>C:</code> oder <code>D:</code>. Linux kennt keine Laufwerksbuchstaben, und trotzdem liegen auch hier mehrere Partitionen auf einer Platte.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 270" role="img" aria-label="Links der Verzeichnisbaum: / ganz oben, darunter /boot, darunter /boot/efi, dazu /etc, /var und /home ohne eigenen Einhängepunkt. Rechts die Partitionen des Lehrbuch-PCs: sda3 erscheint an /, sda2 an /boot, die ESP sda1 an /boot/efi. Eine Swap-Partition, falls geplant, hat keinen Einhängepunkt; in der fstab steht none.">
+<defs><marker id="pf1021e" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="30" width="90" height="34" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="65.0" y="51.0" font-family="monospace">/</text>
+<rect x="80" y="90" width="100" height="34" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="130.0" y="111.0" font-family="monospace">/boot</text>
+<rect x="170" y="150" width="120" height="34" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="230.0" y="171.0" font-family="monospace">/boot/efi</text>
+<rect x="80" y="210" width="200" height="34" rx="6" fill="none" stroke="#5E6A80" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="180.0" y="231.0" font-family="monospace">/etc · /var · /home …</text>
+<text x="180" y="262" font-size="10" fill="#C4CAD9">ohne eigenen Einhängepunkt: liegen in /</text>
+<rect x="480" y="30" width="180" height="34" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="570.0" y="51.0" font-family="monospace">sda3 (ext4)</text>
+<rect x="480" y="90" width="180" height="34" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="570.0" y="111.0" font-family="monospace">sda2 (ext4)</text>
+<rect x="480" y="150" width="180" height="34" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="570.0" y="171.0" font-family="monospace">sda1: ESP (FAT)</text>
+<rect x="480" y="210" width="180" height="40" rx="6" fill="none" stroke="#5E6A80" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="570.0" y="227.0" font-family="monospace">Swap-Partition</text>
+<text x="570.0" y="243.0" font-size="10" fill="#C4CAD9">je nach Plan</text>
+<text x="380" y="40" font-size="10" fill="#C4CAD9">hängt der Kernel ein (⑥)</text>
+<text x="380" y="100" font-size="10" fill="#C4CAD9">hängt systemd ein (⑦)</text>
+<text x="385" y="160" font-size="10" fill="#C4CAD9">hängt systemd ein (⑦)</text>
+<text x="385" y="236" font-family="monospace" font-size="11" fill="#C4CAD9">fstab: none</text>
+</g>
+<g stroke-width="2" fill="none">
+<path d="M40 64 L40 227 L80 227" stroke="#5E6A80"/>
+<path d="M40 107 L80 107" stroke="#5E6A80"/>
+<path d="M110 124 L110 167 L170 167" stroke="#5E6A80"/>
+<line x1="478" y1="47" x2="112" y2="47" stroke="#C4CAD9" marker-end="url(#pf1021e)"/>
+<line x1="478" y1="107" x2="182" y2="107" stroke="#C4CAD9" marker-end="url(#pf1021e)"/>
+<line x1="478" y1="167" x2="292" y2="167" stroke="#C4CAD9" marker-end="url(#pf1021e)"/>
+</g>
+</svg>
+<figcaption>Ein Baum, mehrere Dateisysteme (⑥⑦), Farben wie im Gesamtbild: Jede Partition mit Dateisystem erscheint an einem Verzeichnis, ihrem Einhängepunkt. <code>/etc</code>, <code>/var</code> und <code>/home</code> haben auf dem Lehrbuch-PC keinen eigenen und liegen deshalb in <code>/</code>. Eine Swap-Partition, falls geplant, wird nicht eingehängt.</figcaption>
+</figure>
+
+<p>Linux hat einen einzigen <strong>Verzeichnisbaum</strong> ab <code>/</code> (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#fhs">104.7 › FHS</a>). Jede Partition erscheint darin an einem Verzeichnis, ihrem <strong>Einhängepunkt</strong>.</p>
+<p>Das Dateisystem unter <code>/</code> heißt <strong>Wurzeldateisystem</strong>; alles ohne eigenen Einhängepunkt liegt darin. Welche Partition an welches Verzeichnis kommt, steht in der Datei <code>/etc/fstab</code>. Beim Start liest systemd sie und hängt die Partitionen ein (⑦). Den Plan in der fstab schreibst du einmal, meist schon das Installationsprogramm; das Einhängen passiert danach bei jedem Start von selbst. Wie man von Hand einhängt, zeigt <a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3 › mount</a>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>Partition (partition)</strong> ist ein fest abgegrenzter Abschnitt einer Platte; die Partitionstabelle am Plattenanfang verzeichnet sie. Ein <strong>Einhängepunkt (mount point)</strong> ist das Verzeichnis, an dem ein Dateisystem im Baum erscheint. Es muss vorher existieren; was darin lag, ist verdeckt, solange etwas eingehängt ist.</p>
+</blockquote>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Wie sehe ich, welche Partition wo eingehängt ist? — <a href="#lsblk-plan">lsblk</a></li>
+<li>Wo steht der Plan für den Start? — <a href="#fstab-plan">fstab</a></li>
+<li>Was liegt im Wurzeldateisystem? — <a href="#wurzel">Wurzeldateisystem</a></li>
+<li>Wohin kommen Wechseldatenträger? — <a href="#wechseldatentraeger">Wechseldatenträger</a></li>
+</ul>
+<h3 id="lsblk-plan">Wie sehe ich, welche Partition wo eingehängt ist?</h3>
+<p>In der Grafik oben sind das die Pfeile von den Partitionen zu den Verzeichnissen.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lsblk PLATTE</code></span></div><div class="befehl-text">Platten und Partitionen als Baum, mit Einhängepunkten in der Spalte <code>MOUNTPOINTS</code> (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#lsblk">104.1 › lsblk</a>); etwa <code>lsblk /dev/sda</code></div></div></div>
+<p>Die Systemplatte der VM:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk /dev/nvme0n1</span></span>
+<span class="t-zeile t-aus">NAME                    MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS</span>
+<span class="t-zeile t-aus">nvme0n1                 259:0    0   25G  0 disk</span>
+<span class="t-zeile t-aus">├─nvme0n1p1             259:1    0   16M  0 part</span>
+<span class="t-zeile t-aus">├─nvme0n1p2             259:2    0  977M  0 part /boot/efi</span>
+<span class="t-zeile t-aus">├─nvme0n1p3             259:3    0  977M  0 part /boot</span>
+<span class="t-zeile t-aus">└─nvme0n1p4             259:4    0 23.1G  0 part</span>
+<span class="t-zeile t-aus">  ├─lpic--vm--vg-root   254:0    0  7.7G  0 lvm  /</span>
+<span class="t-zeile t-aus">  ├─lpic--vm--vg-swap_1 254:1    0  1.2G  0 lvm  [SWAP]</span>
+<span class="t-zeile t-aus">  └─lpic--vm--vg-home   254:2    0 14.1G  0 lvm  /home</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>nvme0n1</code></div><div class="legende-text">die ganze Platte (Lehrbuch: <code>sda</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>nvme0n1p2</code> unter <code>/boot/efi</code></div><div class="legende-text">die ESP (Lehrbuch: <code>sda1</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>nvme0n1p3</code> unter <code>/boot</code></div><div class="legende-text">Kernel und GRUB-Dateien (Lehrbuch: <code>sda2</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>nvme0n1p4</code>, darunter TYPE <code>lvm</code></div><div class="legende-text">logische Volumes für <code>/</code>, Swap (<code>[SWAP]</code>) und <code>/home</code> (<a href="#lvm">LVM</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>nvme0n1p1</code></div><div class="legende-text">ungenutzt, ohne Einhängepunkt</div></div></div>
+<p>Swap hat keinen Einhängepunkt: Er wird nicht eingehängt, der Kernel benutzt ihn direkt (<a href="#swap">Swap</a>).</p>
+<h3 id="fstab-plan">Wo steht der Plan für den Start?</h3>
+<p>In der Grafik oben ist das die Zuordnung selbst: Sie steht in <code>/etc/fstab</code>.</p>
+<p>Welches Dateisystem beim Start an welchen Einhängepunkt kommt, steht in <code>/etc/fstab</code>, eine Zeile je Dateisystem. Aufbau und alle Spalten erklärt <a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#fstab">104.3 › fstab</a>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>grep -v '^#' /etc/fstab</code></span></div><div class="befehl-text">die fstab ohne Kommentarzeilen zeigen: <code>-v</code> zeigt die Zeilen, die <em>nicht</em> passen, <code>'^#'</code> passt auf Zeilen, die mit <code>#</code> beginnen (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>)</div></div></div>
+<p>Die fstab der VM:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -v '^#' /etc/fstab</span></span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-root /               ext4    errors=remount-ro 0       1</span>
+<span class="t-zeile t-aus">UUID=cce6c3d9-fa6d-4606-bdf8-452a26118c42 /boot           ext4    defaults        0       2</span>
+<span class="t-zeile t-aus">UUID=D4C8-F3D2  /boot/efi       vfat    umask=0077      0       1</span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-home /home           ext4    defaults        0       2</span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-swap_1 none            swap    sw              0       0</span>
+<span class="t-zeile t-aus">/dev/sr0        /media/cdrom0   udf,iso9660 user,noauto     0       0</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Für die Planung zählen die ersten zwei Spalten, Gerät und Einhängepunkt</div><div class="legende-kopf"><span>Eintrag</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>/dev/mapper/lpic--vm--vg-…</code></div><div class="legende-text">logische Volumes (<a href="#lvm">LVM</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>UUID=…</code></div><div class="legende-text">ein Dateisystem über seine Kennnummer (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#uuid-label">104.3 › UUID</a>); hier <code>/boot</code> und die ESP</div></div><div class="legende-zeile"><div class="legende-ding"><code>none</code></div><div class="legende-text">Swap: kein Einhängepunkt</div></div><div class="legende-zeile"><div class="legende-ding"><code>/dev/sr0</code></div><div class="legende-text">DVD-Laufwerk, nur bei Bedarf eingehängt</div></div></div>
+<p><strong>Erst <code>/boot</code>, dann <code>/boot/efi</code>.</strong> Die ESP erscheint an <code>/boot/efi</code>, also in einem Verzeichnis, das auf der <code>/boot</code>-Partition liegt. Deshalb muss <code>/boot</code> zuerst eingehängt sein; sonst würde <code>/boot</code> die eben eingehängte ESP verdecken. In der fstab steht <code>/boot</code> deshalb vor <code>/boot/efi</code>; systemd achtet beim Start selbst auf diese Reihenfolge.</p>
+<h3 id="wurzel">Was liegt im Wurzeldateisystem?</h3>
+<p>In der Grafik oben ist das der Kasten <code>/</code> mit allem, was keinen eigenen Pfeil hat.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Das <strong>Wurzeldateisystem (root filesystem)</strong> ist das Dateisystem unter <code>/</code>. Es gibt es immer. Es muss alles enthalten, was der Start braucht, bis die übrigen Dateisysteme eingehängt sind.</p>
+</blockquote>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>df -h VERZEICHNIS …</code></span></div><div class="befehl-text">zeigt, in welchem Dateisystem ein Verzeichnis liegt (Spalte <code>Mounted on</code>), Größen lesbar (<code>-h</code>, human-readable) (<a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html#df">104.2 › df</a>)</div></div></div>
+<p>Ob <code>/home</code> und <code>/var</code> in der VM eigene Einhängepunkte haben:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">df -h /home /var</span></span>
+<span class="t-zeile t-aus">Filesystem                     Size  Used Avail Use% Mounted on</span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-home   14G  207M   13G   2% /home</span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-root  7.6G  4.1G  3.1G  58% /</span></code></pre></div>
+<ul>
+<li><strong><code>/home</code>:</strong> hat ein eigenes Dateisystem, das logische Volume <code>home</code>.</li>
+<li><strong><code>/var</code> mit <code>Mounted on /</code>:</strong> kein eigener Einhängepunkt; es teilt sich den Platz mit allem anderen in <code>/</code>.</li>
+</ul>
+<p>Daraus folgt für die Planung:</p>
+<div class="legende"><div class="legende-kopf"><span>Verzeichnis</span><span>eigene Partition?</span></div><div class="legende-zeile"><div class="legende-ding"><code>/etc</code></div><div class="legende-text">nein: Darin liegt <code>/etc/fstab</code> selbst</div></div><div class="legende-zeile"><div class="legende-ding"><code>/bin</code>, <code>/sbin</code>, <code>/lib</code></div><div class="legende-text">nein: Programme und Bibliotheken für den Start, etwa <code>mount</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>/home</code>, <code>/var</code>, <code>/boot</code></div><div class="legende-text">je nach Plan: <a href="#boot">/boot</a>, <a href="#bereiche">Eigene Partitionen</a></div></div></div>
+<h3 id="wechseldatentraeger">Wohin kommen Wechseldatenträger?</h3>
+<p>In der Grafik oben fehlen sie: Diese Einhängepunkte entstehen erst, wenn ein Stick oder eine DVD eingelegt wird.</p>
+<p>USB-Sticks und DVDs hängt die Desktop-Umgebung automatisch unter <code>/media/BENUTZER/LABEL</code> ein (Red Hat: <code>/run/media/BENUTZER/LABEL</code>). Was der Administrator von Hand einhängt, kommt nach <code>/mnt</code> (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#media">104.3 › /media</a>).</p>
+<p>Feste Einträge in der fstab, etwa <code>/media/cdrom0</code> für das DVD-Laufwerk der VM, legt das Installationsprogramm oder der Administrator selbst an.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Ein Baum, viele Dateisysteme. Jede Partition erscheint an ihrem Einhängepunkt. Was keinen eigenen hat, liegt in <code>/</code>.</p>
+</blockquote>
+<h2 id="hardware" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">BIOS oder UEFI: was die Firmware auf der Platte braucht</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ①–③ im <a href="#gesamtbild">Gesamtbild</a>: Die Firmware prüft die Hardware und startet den Bootloader, lange bevor eine Partition eingehängt ist (<a href="#einhaengepunkte">Einhängepunkte</a>). Wo der Bootloader auf der Platte liegen muss, hängt von der Firmware ab. Zum Üben: <a href="a102_ue_01-festplattenaufteilung-planen.html">Übung 102.1.04</a>.</p>
+<p>Ein neuer PC startet mit UEFI, ein alter mit BIOS. Wer die Platte für die falsche Firmware plant, bekommt einen Rechner, der keinen Bootloader findet.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 312" role="img" aria-label="Drei Startplatten nebeneinander. Oben BIOS mit MBR: Sektor 0 mit Bootcode, dahinter eine Lücke mit dem GRUB-Kern, dann früher /boot als kleine erste Partition vor Zylinder 1024, dann /. Mitte BIOS mit GPT: GPT-Kopf, dann sda1 als BIOS-Boot-Partition, Typ EF02, ohne Dateisystem, dann /boot und /. Unten UEFI mit GPT: GPT-Kopf, dann sda1 als ESP, FAT, Typ EF00, eingehängt unter /boot/efi, dann /boot und /.">
+<defs><marker id="pf1021h" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="80" y="52" font-weight="700">BIOS + MBR</text>
+<text x="80" y="70" font-size="10" fill="#C4CAD9">② Sektor 0 · ③ Lücke</text>
+<text x="80" y="142" font-weight="700">BIOS + GPT</text>
+<text x="80" y="160" font-size="10" fill="#C4CAD9">② Sektor 0 · ③ EF02</text>
+<text x="80" y="232" font-weight="700">UEFI + GPT</text>
+<text x="80" y="250" font-size="10" fill="#C4CAD9">② NVRAM · ③ ESP</text>
+<rect x="160" y="30" width="70" height="50" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="195.0" y="52.0" font-family="monospace">MBR</text>
+<text x="195.0" y="68.0" font-size="10" fill="#C4CAD9">Bootcode</text>
+<rect x="236" y="30" width="90" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="281.0" y="52.0">Lücke</text>
+<text x="281.0" y="68.0" font-size="10" fill="#C4CAD9">GRUB-Kern</text>
+<rect x="332" y="30" width="120" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="392.0" y="52.0" font-family="monospace">/boot</text>
+<text x="392.0" y="68.0" font-size="10" fill="#C4CAD9">früher vor Zyl. 1024</text>
+<rect x="458" y="30" width="202" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="559.0" y="59.0" font-family="monospace">/</text>
+<rect x="160" y="120" width="70" height="50" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="195.0" y="142.0">Sektor 0</text>
+<text x="195.0" y="158.0" font-size="10" fill="#C4CAD9">Bootcode, GPT</text>
+<rect x="236" y="120" width="90" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="281.0" y="142.0" font-family="monospace">sda1</text>
+<text x="281.0" y="158.0" font-size="10" fill="#C4CAD9">EF02, ~1 MiB</text>
+<rect x="332" y="120" width="120" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="392.0" y="149.0" font-family="monospace">sda2: /boot</text>
+<rect x="458" y="120" width="202" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="559.0" y="149.0" font-family="monospace">sda3: /</text>
+<rect x="160" y="210" width="70" height="50" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="195.0" y="232.0" font-family="monospace">GPT</text>
+<text x="195.0" y="248.0" font-size="10" fill="#C4CAD9">Kopf</text>
+<rect x="236" y="210" width="90" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="281.0" y="232.0" font-family="monospace">sda1: ESP</text>
+<text x="281.0" y="248.0" font-size="10" fill="#C4CAD9">EF00, FAT</text>
+<rect x="332" y="210" width="120" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="392.0" y="239.0" font-family="monospace">sda2: /boot</text>
+<rect x="458" y="210" width="202" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="559.0" y="239.0" font-family="monospace">sda3: /</text>
+<text x="281" y="278" font-family="monospace" font-size="11" fill="#C4CAD9">/boot/efi</text>
+<text x="410" y="304" font-size="10" fill="#C4CAD9">orange: liest die Firmware oder der Bootcode aus Sektor 0 · grün: benutzt Linux</text>
+</g>
+<g stroke-width="2" fill="none">
+</g>
+</svg>
+<figcaption>Was die Firmware auf der Platte braucht (②③), Farben wie im Gesamtbild; orange hier auch, was der Bootcode aus Sektor 0 liest. BIOS mit MBR: keine eigene Partition, der GRUB-Kern liegt in der Lücke hinter Sektor 0. BIOS mit GPT: eine BIOS-Boot-Partition (<code>EF02</code>). UEFI: eine ESP (<code>EF00</code>, FAT, unter <code>/boot/efi</code>).</figcaption>
+</figure>
+
+<p>Die <strong>Firmware</strong> ist die Startsoftware der Hauptplatine. Was sie auf der Platte erwartet, hängt von ihrer Art und von der Partitionstabelle ab, MBR oder GPT (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mbr-gpt">104.1 › MBR und GPT</a>).</p>
+<p>Die Lernziele verlangen, dass die Aufteilung zum Start der Hardware passt. Es gibt zwei Arten von Firmware:</p>
+<ul>
+<li><strong>BIOS</strong> (<em>Basic Input/Output System</em>): die alte Art. Es startet den winzigen Bootcode im ersten Sektor der Platte, dem MBR (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mbr">104.1 › MBR</a>).</li>
+<li><strong>UEFI</strong> (<em>Unified Extensible Firmware Interface</em>): die neue Art, auf fast allen Rechnern seit etwa 2012. Sie liest selbst ein FAT-Dateisystem und startet daraus ein Programm.</li>
+</ul>
+<p>Was zusätzlich auf die Platte muss:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Firmware</th>
+<th>Partitionstabelle</th>
+<th>zusätzlich auf der Platte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BIOS</td>
+<td>MBR</td>
+<td>keine eigene Partition; früher <code>/boot</code> vor Zylinder 1024</td>
+</tr>
+<tr>
+<td>BIOS</td>
+<td>GPT</td>
+<td>eine <strong>BIOS-Boot-Partition</strong></td>
+</tr>
+<tr>
+<td>UEFI</td>
+<td>GPT (MBR geht auch)</td>
+<td>eine <strong>EFI-Systempartition</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Die nötige Partition legt meist das Installationsprogramm an. Du entscheidest beim Planen, welche Art die Firmware braucht, und prüfst später mit <code>gdisk</code> oder <code>fdisk</code>, ob sie da ist (<a href="#esp">ESP</a>).</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Warum lag <code>/boot</code> früher am Plattenanfang? — <a href="#zylinder-1024">Zylinder 1024</a></li>
+<li>Was braucht BIOS mit GPT? — <a href="#bios-boot">BIOS-Boot-Partition</a></li>
+<li>Was braucht UEFI? — <a href="#esp">ESP</a></li>
+</ul>
+<h3 id="zylinder-1024">Warum lag <code>/boot</code> früher am Plattenanfang?</h3>
+<p>In der Grafik oben ist das die obere Platte: BIOS mit MBR.</p>
+<p><strong>Theorie</strong> (in der VM nicht vorführbar): Die VM startet nur per UEFI; Angaben nach GRUB-Handbuch und den Lernzielen (Stand 25.11.2026).</p>
+<p>Alte BIOS fanden Daten über eine Adresse aus <strong>Zylinder, Kopf und Sektor</strong> (<em>cylinder, head, sector</em>, kurz <strong>CHS</strong>). Für den Zylinder gab es nur die Nummern 0 bis 1023. Der Bootloader lud den Kernel über das BIOS; der Kernel musste also vor Zylinder 1024 liegen. Daher die alte Regel: <code>/boot</code> als kleine, erste Partition am Anfang der Platte.</p>
+<p>Seit <strong>LBA</strong> (<em>Logical Block Addressing</em>) zählen BIOS und Platten die Sektoren einfach durch; die Grenze spielt keine Rolle mehr. Die Regel steht trotzdem noch in vielen Anleitungen.</p>
+<h3 id="bios-boot">Was braucht BIOS mit GPT?</h3>
+<p>In der Grafik oben ist das die mittlere Platte: die kleine orange Partition <code>sda1</code>.</p>
+<p><strong>Theorie</strong> (in der VM nicht vorführbar): Die VM startet nur per UEFI; Angaben nach GRUB-Handbuch (Stand 25.11.2026).</p>
+<p>Beim Start mit BIOS passt in den MBR nur ein winziger <strong>Bootcode</strong>. Das nächste Stück heißt <strong>GRUB-Kern</strong> (<code>core.img</code>); es gehört zu GRUB und ist nicht der Linux-Kernel. Bei einer MBR-Tabelle liegt es in der Lücke vor der ersten Partition (<a href="a102_lt_02-einen-bootmanager-installieren.html#start-bios">102.2 › Start mit BIOS</a>). Bei GPT liegen dort GPT-Kopf und Tabelle (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#gpt">104.1 › GPT</a>); auch der Bootcode steht weiter in Sektor 0. Der Platz dahinter ist bei GPT für keinen Bootcode vorgesehen.</p>
+<p>GRUB verlangt deshalb eine eigene kleine Partition, die <strong>BIOS-Boot-Partition</strong>:</p>
+<div class="legende"><div class="legende-kopf"><span>Merkmal</span><span>Wert</span></div><div class="legende-zeile"><div class="legende-ding">Größe</div><div class="legende-text">rund 1 MiB</div></div><div class="legende-zeile"><div class="legende-ding">Dateisystem, Einhängepunkt</div><div class="legende-text">keins; GRUB schreibt direkt hinein</div></div><div class="legende-zeile"><div class="legende-ding">Typ in <code>gdisk</code> (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#gdisk">104.1 › gdisk</a>)</div><div class="legende-text"><code>EF02</code></div></div></div>
+<p>Fehlt sie, bricht die Installation von GRUB auf einer GPT-Platte im BIOS-Modus ab.</p>
+<h3 id="esp">Was braucht UEFI?</h3>
+<p>In der Grafik oben ist das die untere Platte: die ESP <code>sda1</code>, eingehängt unter <code>/boot/efi</code>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Die <strong>EFI-Systempartition (EFI System Partition, ESP)</strong> ist die Partition, aus der eine UEFI-Firmware den Bootloader startet. Er ist eine Datei mit der Endung <code>.efi</code>; die Firmware liest dazu selbst das FAT-Dateisystem der ESP.</p>
+</blockquote>
+<p>Drei Merkmale sind fest; Einhängepunkt und Größe sind üblich:</p>
+<div class="legende"><div class="legende-kopf"><span>Merkmal</span><span>Wert</span></div><div class="legende-zeile"><div class="legende-ding">Typ</div><div class="legende-text">GPT: <code>EF00</code> in <code>gdisk</code>, <code>EFI System</code> in <code>fdisk</code>, gespeichert als Typ-GUID <code>C12A7328-F81F-11D2-BA4B-00A0C93EC93B</code>; MBR: <code>ef</code> (<code>0xEF</code>)</div></div><div class="legende-zeile"><div class="legende-ding">Dateisystem</div><div class="legende-text">FAT, unter Linux <code>vfat</code>; nach UEFI-Spezifikation FAT32</div></div><div class="legende-zeile"><div class="legende-ding">Einhängepunkt</div><div class="legende-text"><code>/boot/efi</code> (mit GRUB üblich)</div></div><div class="legende-zeile"><div class="legende-ding">Inhalt</div><div class="legende-text">je Betriebssystem ein Ordner unter <code>EFI/</code> mit seinen <code>.efi</code>-Programmen, etwa <code>EFI/debian/grubx64.efi</code>; kein Kernel, der liegt in <code>/boot</code></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">Größe</div><div class="legende-text">100 MiB bis 1 GiB <span class="merker-plus">Plus</span></div></div></div>
+<p><code>EF00</code>, <code>EFI System</code>, die Typ-GUID und <code>ef</code> meinen denselben Typ. Die Typ-GUID ist für jede ESP der Welt gleich; daran erkennt die Firmware die Partition.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>gdisk -l PLATTE</code></span></div><div class="befehl-text">Partitionstabelle nur anzeigen (<code>-l</code>, list; ändert nichts), mit Typ-Kürzeln wie <code>EF00</code>; als root, etwa <code>sudo gdisk -l /dev/sda</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>fdisk -l PLATTE</code></span></div><div class="befehl-text">dieselbe Tabelle nur anzeigen, mit Typ-Namen wie <code>EFI System</code>; als root, etwa <code>sudo fdisk -l /dev/sda</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lsblk -f PARTITION</code></span></div><div class="befehl-text">Dateisystem (<code>-f</code>, filesystems), UUID und Einhängepunkt einer Partition</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo ls /boot/efi/EFI</code></span></div><div class="befehl-text">Inhalt der ESP; nur root darf ihn lesen</div></div></div>
+<p>Die VM zeigt alle Merkmale. <code>gdisk -l</code> nennt die Typ-Kürzel (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#gdisk">104.1 › gdisk</a>), hier nur die Tabelle:</p>
+<!--kurz -5-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo gdisk -l /dev/nvme0n1</span></span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-aus">Number  Start (sector)    End (sector)  Size       Code  Name</span>
+<span class="t-zeile t-aus">   1            2048           34815   16.0 MiB    8300</span>
+<span class="t-zeile t-aus">   2           34816         2035711   977.0 MiB   EF00</span>
+<span class="t-zeile t-aus">   3         2035712         4036607   977.0 MiB   8300</span>
+<span class="t-zeile t-aus">   4         4036608        52426751   23.1 GiB    8E00</span></code></pre></div>
+<p>Partition 2 ist die ESP (<code>EF00</code>); <code>8300</code> heißt Linux-Dateisystem, <code>8E00</code> Linux LVM (<a href="#lvm">LVM</a>). <code>fdisk -l</code> schreibt Namen statt Kürzel (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#fdisk">104.1 › fdisk</a>):</p>
+<!--kurz -5-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo fdisk -l /dev/nvme0n1</span></span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-aus">Device           Start      End  Sectors  Size Type</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p1    2048    34815    32768   16M Linux filesystem</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p2   34816  2035711  2000896  977M EFI System</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p3 2035712  4036607  2000896  977M Linux filesystem</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p4 4036608 52426751 48390144 23.1G Linux LVM</span></code></pre></div>
+<p><code>lsblk -f</code> zeigt das Dateisystem, <code>ls</code> den Inhalt; nur root darf ihn lesen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk -f /dev/nvme0n1p2</span></span>
+<span class="t-zeile t-aus">NAME      FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS</span>
+<span class="t-zeile t-aus">nvme0n1p2 vfat   FAT16       D4C8-F3D2                             967.1M     1% /boot/efi</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ls /boot/efi/EFI /boot/efi/EFI/debian</span></span>
+<span class="t-zeile t-aus">/boot/efi/EFI:</span>
+<span class="t-zeile t-aus">BOOT</span>
+<span class="t-zeile t-aus">debian</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">/boot/efi/EFI/debian:</span>
+<span class="t-zeile t-aus">BOOTAA64.CSV</span>
+<span class="t-zeile t-aus">fbaa64.efi</span>
+<span class="t-zeile t-aus">grub.cfg</span>
+<span class="t-zeile t-aus">grubaa64.efi</span>
+<span class="t-zeile t-aus">mmaa64.efi</span>
+<span class="t-zeile t-aus">shimaa64.efi</span></code></pre></div>
+<p>Die VM trägt FAT16 statt FAT32; die meisten Firmwares lesen beides. Für eine neue ESP nimmst du FAT32 (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#vfat">104.1 › VFAT</a>). GRUB heißt dort <code>grubaa64.efi</code>; was die übrigen Dateien und der Ordner <code>BOOT</code> tun, zeigt <a href="a102_lt_02-einen-bootmanager-installieren.html#start-uefi">102.2 › Start mit UEFI</a>.</p>
+<p><strong>Eine ESP für alle.</strong> Mit Windows und Linux auf einem Rechner reicht eine ESP: <code>EFI/Microsoft</code> und <code>EFI/debian</code> liegen nebeneinander. Wer Linux neben Windows installiert, hängt die vorhandene ESP unter <code>/boot/efi</code> ein, statt eine zweite anzulegen.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>BIOS mit MBR: keine Extrapartition, früher <code>/boot</code> vor Zylinder 1024. BIOS mit GPT: BIOS-Boot-Partition (<code>EF02</code>). UEFI: ESP (FAT, <code>EF00</code>, <code>/boot/efi</code>).</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="hardware-ergaenzung">BIOS oder UEFI <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>CHS genau:</strong> Die BIOS-Schnittstelle erlaubte 1024 Zylinder, 255 Köpfe und 63 Sektoren zu 512 Byte — zusammen rund 8,4 GB. Mit alten IDE-Platten (16 Köpfe) waren es nur 1024 × 16 × 63 × 512 Byte = 528 MB, das sind 504 MiB.</li>
+<li><strong>BIOS-Boot-Partition:</strong> In <code>parted</code> heißt ihr Kennzeichen <code>bios_grub</code>. Ihre Typ-GUID <code>21686148-6449-6E6F-744E-656564454649</code> liest sich als Text „Hah!IdontNeedEFI“.</li>
+<li><strong>systemd-boot</strong> und <strong>UKI</strong> (<em>Unified Kernel Image</em>): Andere Bootloader legen den Kernel selbst in die ESP. Dann ist die ESP oft unter <code>/efi</code> oder <code>/boot</code> eingehängt und muss größer sein.</li>
+<li><strong>BIOS oder UEFI erkennen:</strong> Ob ein laufendes Linux per UEFI gestartet wurde, zeigt das Verzeichnis <code>/sys/firmware/efi</code>: Gibt es es, war es UEFI.</li>
+</ul>
+</section><h2 id="boot" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text"><code>/boot</code>: Kernel und Bootloader</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ④ und ⑤ im <a href="#gesamtbild">Gesamtbild</a>: Die Firmware hat GRUB gestartet (<a href="#hardware">BIOS oder UEFI</a>). Jetzt holt GRUB den Kernel in den Arbeitsspeicher, bevor irgendetwas eingehängt ist. Zum Üben: <a href="a102_ue_01-festplattenaufteilung-planen.html">Übung 102.1.04</a>.</p>
+<p>Der Kernel liegt als Datei auf der Platte. Linux kann ihn nicht selbst laden, denn Linux läuft ja noch nicht.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 280" role="img" aria-label="Oben GRUB und der Kernel. Links unten die Partition sda2 mit /boot: vmlinuz, initrd.img und grub/. GRUB liest sie in den Schritten 4 und 5 und lädt den Kernel. Rechts unten sda3 mit /: Ist es verschlüsselt, liegt es in einer Schicht, die GRUB nicht kennt, oder trägt es ein unbekanntes Dateisystem, kann GRUB es nicht lesen. Dann braucht /boot eine eigene Partition.">
+<defs><marker id="pf1021b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="200" y="20" width="140" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="270.0" y="42.0" font-family="monospace">GRUB</text>
+<text x="270.0" y="58.0" font-size="10" fill="#C4CAD9">④ liest · ⑤ lädt</text>
+<rect x="420" y="20" width="140" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="490.0" y="49.0" font-family="monospace">Kernel</text>
+<text x="379" y="38" font-size="11">⑤</text>
+<rect x="40" y="140" width="250" height="110" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="165" y="164" font-family="monospace">sda2: /boot</text>
+<text x="165" y="196" font-family="monospace" font-size="11">vmlinuz-VERSION</text>
+<text x="165" y="214" font-family="monospace" font-size="11">initrd.img-VERSION</text>
+<text x="165" y="232" font-family="monospace" font-size="11">grub/  (grub.cfg, Module)</text>
+<rect x="390" y="140" width="250" height="110" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="515" y="164" font-family="monospace">sda3: /</text>
+<text x="515" y="196" font-size="11" fill="#C4CAD9">verschlüsselt,</text>
+<text x="515" y="214" font-size="11" fill="#C4CAD9">in einer fremden Schicht oder</text>
+<text x="515" y="232" font-size="11" fill="#C4CAD9">mit unbekanntem Dateisystem</text>
+<text x="186" y="110" font-size="11">④⑤</text>
+<text x="460" y="100" font-size="10" fill="#C4CAD9">kann GRUB nicht lesen</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="340" y1="45" x2="418" y2="45" stroke="#C4CAD9" marker-end="url(#pf1021b)"/>
+<line x1="165" y1="138" x2="250" y2="72" stroke="#C4CAD9" marker-end="url(#pf1021b)"/>
+<line x1="300" y1="72" x2="470" y2="138" stroke="#C4CAD9" stroke-dasharray="5 4" marker-end="url(#pf1021b)"/>
+<path d="M380 100 L390 110 M390 100 L380 110" stroke="#C4CAD9"/>
+</g>
+</svg>
+<figcaption>Warum <code>/boot</code> eine eigene Partition bekommen kann (④⑤), Farben wie im Gesamtbild: GRUB liest Kernel, Startabbild und seine Dateien aus <code>/boot</code> (<code>sda2</code>). Kann er <code>/</code> (<code>sda3</code>) nicht lesen, müssen diese Dateien außerhalb liegen.</figcaption>
+</figure>
+
+<p>In <strong><code>/boot</code></strong> liegen Kernel, Startabbild und die Dateien des Bootloaders GRUB. GRUB liest sie in ④ und ⑤ selbst, ganz ohne Linux.</p>
+<p>GRUB kennt viele Dateisysteme, aber nicht alle. Die Planungsfrage lautet deshalb: Kann GRUB <code>/</code> lesen? Dann genügt <code>/boot</code> als Verzeichnis in <code>/</code>. Sonst bekommt <code>/boot</code> eine eigene Partition. Du legst nur die Partition fest; Kernel und Startabbild schreibt die Paketverwaltung bei jedem Kernel-Update von selbst hinein.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Der <strong>Bootloader (boot loader)</strong> ist das Programm, das die Firmware nach dem Einschalten startet; er lädt den Kernel aus <code>/boot</code>. Unter Linux ist das fast immer <strong>GRUB</strong> (<em>GRand Unified Bootloader</em>), heute GRUB 2, früher GRUB Legacy. Seine Dateien liegen in <code>/boot/grub</code>. Einstellen und installieren zeigt <a href="a102_lt_02-einen-bootmanager-installieren.html#bootloader">102.2</a>.</p>
+</blockquote>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Was liegt in <code>/boot</code>? — <a href="#boot-dateien">Inhalt</a></li>
+<li>Wann braucht <code>/boot</code> eine eigene Partition? — <a href="#boot-eigen">eigene Partition</a></li>
+<li>Wie groß wird <code>/boot</code>? — <a href="#boot-groesse">Größe</a></li>
+</ul>
+<h3 id="boot-dateien">Was liegt in <code>/boot</code>?</h3>
+<p>In der Grafik oben ist das der Inhalt der linken Partition <code>sda2</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls /boot</code></span></div><div class="befehl-text">Inhalt von <code>/boot</code> auflisten (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › ls</a>)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>df -h /boot</code></span></div><div class="befehl-text">zeigt, ob <code>/boot</code> eine eigene Partition ist, und wie groß</div></div></div>
+<p>Die VM listet ihr <code>/boot</code> und zeigt seine Größe; auf dem Lehrbuch-PC enden die Namen auf <code>amd64</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /boot</span></span>
+<span class="t-zeile t-aus">System.map-6.12.107+deb13-arm64</span>
+<span class="t-zeile t-aus">System.map-6.12.117+deb13-arm64</span>
+<span class="t-zeile t-aus">config-6.12.107+deb13-arm64</span>
+<span class="t-zeile t-aus">config-6.12.117+deb13-arm64</span>
+<span class="t-zeile t-aus">efi</span>
+<span class="t-zeile t-aus">grub</span>
+<span class="t-zeile t-aus">initrd.img</span>
+<span class="t-zeile t-aus">initrd.img-6.12.107+deb13-arm64</span>
+<span class="t-zeile t-aus">initrd.img-6.12.117+deb13-arm64</span>
+<span class="t-zeile t-aus">initrd.img.old</span>
+<span class="t-zeile t-aus">lost+found</span>
+<span class="t-zeile t-aus">vmlinuz</span>
+<span class="t-zeile t-aus">vmlinuz-6.12.107+deb13-arm64</span>
+<span class="t-zeile t-aus">vmlinuz-6.12.117+deb13-arm64</span>
+<span class="t-zeile t-aus">vmlinuz.old</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">df -h /boot</span></span>
+<span class="t-zeile t-aus">Filesystem      Size  Used Avail Use% Mounted on</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p3  944M  190M  690M  22% /boot</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Eintrag</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>vmlinuz-VERSION</code></div><div class="legende-text">der Kernel, meist komprimiert (daher das <code>z</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>initrd.img-VERSION</code></div><div class="legende-text">das Startabbild (initial RAM disk): ein kleines Dateisystem mit Treibern, mit dem der Kernel <code>/</code> findet</div></div><div class="legende-zeile"><div class="legende-ding"><code>grub/</code></div><div class="legende-text">Dateien von GRUB: Konfiguration und Module (<a href="a102_lt_02-einen-bootmanager-installieren.html#boot-inhalt">102.2 › /boot/grub</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>efi/</code></div><div class="legende-text">Einhängepunkt der ESP (<a href="#esp">ESP</a>)</div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>config-…</code>, <code>System.map-…</code></div><div class="legende-text">Kernel-Einstellungen und Symboltabelle <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding">je zwei Versionen, <code>vmlinuz.old</code></div><div class="legende-text">Debian behält den vorigen Kernel, falls der neue nicht startet (<a href="a102_lt_02-einen-bootmanager-installieren.html#ausweichen">102.2 › Ausweichen</a>) <span class="merker-erg">Ergänzung</span></div></div></div>
+<p><code>df</code> zeigt: In der VM ist <code>/boot</code> eine eigene Partition, knapp 1 GiB groß.</p>
+<h3 id="boot-eigen">Wann braucht <code>/boot</code> eine eigene Partition?</h3>
+<p>In der Grafik oben ist das der durchgestrichene Pfeil von GRUB zu <code>/</code>.</p>
+<p>Nicht immer. GRUB 2 liest viele Dateisysteme selbst; liegt <code>/boot</code> als Verzeichnis in <code>/</code>, findet er den Kernel auch dort. <strong>Nötig</strong> ist eine eigene <code>/boot</code>-Partition, wenn der Bootloader <code>/</code> nicht lesen kann:</p>
+<div class="legende"><div class="legende-kopf"><span>Fall</span><span>warum</span></div><div class="legende-zeile"><div class="legende-ding"><code>/</code> ist verschlüsselt</div><div class="legende-text">Ein Bootloader öffnet eine verschlüsselte Partition meist nicht; <code>/boot</code> bleibt unverschlüsselt</div></div><div class="legende-zeile"><div class="legende-ding"><code>/</code> hat ein Dateisystem, das der Bootloader nicht kennt</div><div class="legende-text">Er findet <code>vmlinuz</code> dort nicht</div></div><div class="legende-zeile"><div class="legende-ding"><code>/</code> liegt in einer Schicht, die er nicht versteht</div><div class="legende-text">Ältere Bootloader kannten LVM nicht; Red Hat verlangt <code>/boot</code> bis heute außerhalb von LVM</div></div></div>
+<p>Ein weiterer Grund ist Ausfallsicherheit: Mit intaktem <code>/boot</code> startet oft noch ein Kernel, wenn <code>/</code> beschädigt ist.</p>
+<p>Die VM hat ein eigenes <code>/boot</code>, obwohl GRUB 2 ihr LVM lesen könnte: Der Debian-Installer legt <code>/boot</code> beim geführten Partitionieren mit LVM außerhalb von LVM an.</p>
+<h3 id="boot-groesse">Wie groß wird <code>/boot</code>?</h3>
+<p>In der Grafik oben sind das die Dateien <code>vmlinuz-…</code> und <code>initrd.img-…</code>; je Kernel-Version liegt ein Paar da.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls -lh DATEI …</code></span></div><div class="befehl-text">Dateien mit Größe auflisten, lesbar in K, M, G (<code>-h</code>)</div></div></div>
+<p>Kernel und Startabbild sind heute groß; <code>ls -lh</code> zeigt die Größen lesbar:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -lh /boot/vmlinuz-6.12.117+deb13-arm64 /boot/initrd.img-6.12.117+deb13-arm64</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 root root 52M Nov 24 18:43 /boot/initrd.img-6.12.117+deb13-arm64</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 root root 36M Nov 12 10:30 /boot/vmlinuz-6.12.117+deb13-arm64</span></code></pre></div>
+<p>Zusammen fast 90 MiB je Version, und meist liegen zwei Versionen da. Üblich sind deshalb 0,5 bis 1 GiB; Red Hat empfiehlt 1 GiB. Die alte Angabe von rund 300 MB ist zu knapp.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>/boot</code> enthält Kernel, Startabbild und GRUB-Dateien. Eine eigene Partition ist nötig, wenn der Bootloader <code>/</code> nicht lesen kann — etwa bei Verschlüsselung. Heute 0,5 bis 1 GiB.</p>
+</blockquote>
+<h2 id="bereiche" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Eigene Partitionen für <code>/home</code>, <code>/var</code> und Swap</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ⑦ im <a href="#gesamtbild">Gesamtbild</a>: systemd hängt laut fstab die übrigen Partitionen ein und schaltet Swap ein. ESP und <code>/boot</code> sind geplant (<a href="#hardware">BIOS oder UEFI</a>, <a href="#boot">/boot</a>); jetzt geht es um den Rest. Zum Üben: <a href="a102_ue_01-festplattenaufteilung-planen.html">Übungen 102.1.02 und 102.1.03</a>.</p>
+<p>Ein Webserver schreibt seine Protokolle voll, und plötzlich scheitern Dienste und Anmeldungen. Ob das passiert, entscheidet die Aufteilung der Platte.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 270" role="img" aria-label="Oben eine Platte mit allem in einer Partition /: /etc, /usr, /home und /var teilen sich den Platz. /var läuft voll, damit ist / voll, und überall scheitert das Schreiben. Unten dieselbe Platte mit eigenen Partitionen für /, /home, /var und Swap: /var läuft voll, nur /var ist betroffen, / und /home schreiben weiter.">
+<defs><marker id="pf1021r" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="20" y="30" font-weight="700" text-anchor="start">alles in einer Partition</text>
+<rect x="20" y="42" width="160" height="56" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="100.0" y="74.0" font-family="monospace">ESP</text>
+<rect x="190" y="42" width="470" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="520" y="44" width="138" height="52" rx="6" fill="#7FC8A9" fill-opacity="0.35" stroke="none"/>
+<text x="350" y="68" font-family="monospace">/  (/etc · /usr · /home)</text>
+<text x="590" y="68" font-family="monospace">/var: voll</text>
+<text x="425" y="116" font-size="11" fill="#C4CAD9">/var voll → / voll → überall „No space left on device“</text>
+<text x="20" y="160" font-weight="700" text-anchor="start">eigene Partitionen</text>
+<rect x="20" y="172" width="70" height="56" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="55.0" y="204.0" font-family="monospace">ESP</text>
+<rect x="96" y="172" width="70" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="131.0" y="204.0" font-family="monospace">/boot</text>
+<rect x="172" y="172" width="150" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="247.0" y="197.0" font-family="monospace">/</text>
+<text x="247.0" y="213.0" font-size="10" fill="#C4CAD9">schreibt weiter</text>
+<rect x="328" y="172" width="130" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="393.0" y="197.0" font-family="monospace">/home</text>
+<text x="393.0" y="213.0" font-size="10" fill="#C4CAD9">schreibt weiter</text>
+<rect x="466" y="174" width="116" height="52" rx="6" fill="#7FC8A9" fill-opacity="0.35" stroke="none"/>
+<rect x="464" y="172" width="120" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="524.0" y="197.0" font-family="monospace">/var</text>
+<text x="524.0" y="213.0" font-size="10" fill="#C4CAD9">voll</text>
+<rect x="590" y="172" width="70" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="625.0" y="204.0" font-family="monospace">Swap</text>
+<text x="340" y="256" font-size="11" fill="#C4CAD9">nur /var ist voll; Dienste, die nach /var schreiben, scheitern</text>
+</g>
+<g stroke-width="2" fill="none">
+</g>
+</svg>
+<figcaption>Eigene Partitionen begrenzen das Volllaufen (⑦), Farben wie im Gesamtbild; dunkler gefüllt der volle Bereich. Oben teilen sich alle Verzeichnisse den Platz von <code>/</code>, unten hat jeder Bereich seine eigene feste Größe.</figcaption>
+</figure>
+
+<p>Technisch reicht <strong>eine Partition</strong> für <code>/</code>, bei UEFI dazu die ESP. Eigene Partitionen für einzelne Verzeichnisse haben trotzdem gute Gründe:</p>
+<div class="legende"><div class="legende-kopf"><span>Grund</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">Volllaufen begrenzen</div><div class="legende-text">Ist ein Dateisystem voll, scheitert nur dort das Schreiben; typisch für <code>/var</code> und <code>/home</code></div></div><div class="legende-zeile"><div class="legende-ding">Neuinstallation ohne Datenverlust</div><div class="legende-text"><code>/</code> wird neu angelegt, eine eigene <code>/home</code>-Partition bleibt</div></div><div class="legende-zeile"><div class="legende-ding">eigene Einhängeoptionen</div><div class="legende-text">etwa <code>noexec</code>: Nichts darf dort als Programm laufen (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#optionen">104.3 › Optionen</a>)</div></div><div class="legende-zeile"><div class="legende-ding">anderes Dateisystem</div><div class="legende-text">jede Partition mit eigenem Typ, etwa XFS für große Dateien</div></div><div class="legende-zeile"><div class="legende-ding">schnelle oder große Platte</div><div class="legende-text"><code>/</code> auf einer schnellen SSD, <code>/home</code> und <code>/var</code> auf einer großen, billigen Festplatte</div></div><div class="legende-zeile"><div class="legende-ding">getrennt sichern</div><div class="legende-text">eine Sicherung je Dateisystem</div></div></div>
+<p>Der Preis: Jede Partition hat eine feste Größe. Ist <code>/var</code> voll, hilft freier Platz in <code>/home</code> nichts. Das löst <a href="#lvm">LVM</a>, das letzte Kapitel.</p>
+<p>Du legst die Partitionen bei der Installation an; die Zeilen in der fstab schreibt das Installationsprogramm. Danach hängt systemd sie bei jedem Start von selbst ein. Wie man nachträglich eine Partition anlegt, zeigt <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mbr-gpt">104.1</a>.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wozu ein eigenes <code>/home</code>? — <a href="#home">/home</a></li>
+<li>Wozu ein eigenes <code>/var</code>? — <a href="#var">/var</a></li>
+<li>Wie wird Swap geplant? — <a href="#swap">Swap</a></li>
+</ul>
+<h3 id="home">Wozu ein eigenes <code>/home</code>?</h3>
+<p>In der Grafik oben ist das die Partition <code>/home</code> unten, die weiterschreibt.</p>
+<p>In <code>/home</code> liegen die persönlichen Verzeichnisse der Benutzer, etwa <code>/home/anna</code>; nur root hat seines unter <code>/root</code>. Eine eigene Partition hat zwei Vorteile:</p>
+<ul>
+<li><strong>Neuinstallation ohne Datenverlust.</strong> Man hängt die alte Partition wieder unter <code>/home</code> ein und <strong>formatiert sie nicht</strong>; alle Daten sind wieder da.</li>
+<li><strong>Volle Benutzerdaten legen das System nicht lahm.</strong> Nur <code>/home</code> ist voll; das System schreibt weiter.</li>
+</ul>
+<p>Eine feste Regel für die Größe gibt es nicht. Sie hängt von der Zahl der Benutzer und ihrer Arbeit ab: Briefe brauchen wenig, Videos viel, ein Server ohne Anmeldungen kaum etwas.</p>
+<h3 id="var">Wozu ein eigenes <code>/var</code>?</h3>
+<p>In der Grafik oben ist das die volle Partition <code>/var</code>: Oben reißt sie <code>/</code> mit, unten bleibt sie für sich.</p>
+<p>In <code>/var</code> (<em>variable</em>) schreibt das System im laufenden Betrieb (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#var">104.7 › /var</a>):</p>
+<div class="legende"><div class="legende-kopf"><span>Verzeichnis</span><span>was dort wächst</span></div><div class="legende-zeile"><div class="legende-ding"><code>/var/log</code></div><div class="legende-text">Protokolle (Logs) der Dienste</div></div><div class="legende-zeile"><div class="legende-ding"><code>/var/cache</code></div><div class="legende-text">Zwischenspeicher, etwa heruntergeladene Pakete</div></div><div class="legende-zeile"><div class="legende-ding"><code>/var/lib</code></div><div class="legende-text">Zustandsdaten und Datenbanken, etwa <code>/var/lib/mysql</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>/var/spool</code></div><div class="legende-text">Warteschlangen für Mail und Druck</div></div><div class="legende-zeile"><div class="legende-ding"><code>/var/www</code></div><div class="legende-text">Webseiten eines Webservers</div></div></div>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>du -sh VERZEICHNIS …</code></span></div><div class="befehl-text">belegten Platz je Verzeichnis, zusammengefasst (<code>-s</code>, summarize) und lesbar (<code>-h</code>) (<a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html#du">104.2 › du</a>)</div></div></div>
+<p>Was in der VM unter <code>/var</code> liegt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo du -sh /var/log /var/cache /var/lib</span></span>
+<span class="t-zeile t-aus">50M /var/log</span>
+<span class="t-zeile t-aus">105M    /var/cache</span>
+<span class="t-zeile t-aus">236M    /var/lib</span></code></pre></div>
+<p>Auf der VM sind das wenige hundert MiB. Auf einem Mail-, Datenbank- oder Webserver ist <code>/var</code> dagegen der größte Bereich.</p>
+<p>Schreibt dort ein fehlerhafter Dienst sein Protokoll voll und liegt <code>/var</code> in <code>/</code>, ist <code>/</code> voll. Dann scheitert überall das Schreiben mit <code>No space left on device</code>: Dienste brechen ab, Anmeldungen können scheitern. Deshalb bekommt <code>/var</code> auf Servern eine eigene Partition, gern auf einer eigenen Platte. Auf Arbeitsplätzen und kleinen VMs bleibt es meist in <code>/</code>, so wie in der VM.</p>
+<h3 id="swap">Wie wird Swap geplant?</h3>
+<p>In der Grafik oben ist das der Kasten Swap ganz rechts; dass Swap keinen Einhängepunkt hat, zeigt die Grafik in <a href="#einhaengepunkte">Einhängepunkte</a>.</p>
+<p>Swap ist Auslagerungsspeicher auf der Platte. Wird der Arbeitsspeicher knapp, lagert der Kernel selten benutzte Speicherseiten (pages) von Programmen dorthin aus (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#swap">104.1 › Swap</a>). In der Aufteilung ist Swap ein Sonderfall:</p>
+<div class="legende"><div class="legende-kopf"><span>Merkmal</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">kein Dateisystem</div><div class="legende-text"><code>mkswap</code> schreibt eine Swap-Kennung, nicht <code>mkfs</code></div></div><div class="legende-zeile"><div class="legende-ding">kein Einhängepunkt</div><div class="legende-text">in der fstab <code>none</code>, in <code>lsblk</code> <code>[SWAP]</code></div></div><div class="legende-zeile"><div class="legende-ding">Typ <code>82</code> (MBR), <code>8200</code> (GPT)</div><div class="legende-text">nur ein Etikett; <code>swapon</code> prüft die Kennung, nicht den Typ</div></div><div class="legende-zeile"><div class="legende-ding">Partition oder Datei</div><div class="legende-text">eine eigene Swap-Partition oder eine Swap-Datei in einem vorhandenen Dateisystem</div></div></div>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>swapon --show</code></span></div><div class="befehl-text">aktive Swap-Bereiche (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#swap">104.1 › Swap</a>)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>free -h</code></span></div><div class="befehl-text">Arbeitsspeicher und Swap nebeneinander (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#uptime-free-watch">103.5 › free</a>)</div></div></div>
+<p>Swap und Arbeitsspeicher der VM:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo swapon --show</span></span>
+<span class="t-zeile t-aus">NAME      TYPE      SIZE USED PRIO</span>
+<span class="t-zeile t-aus">/dev/dm-1 partition 1.2G   0B   -2</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">free -h</span></span>
+<span class="t-zeile t-aus">               total        used        free      shared  buff/cache   available</span>
+<span class="t-zeile t-aus">Mem:           3.8Gi       607Mi       2.7Gi       6.6Mi       678Mi       3.2Gi</span>
+<span class="t-zeile t-aus">Swap:          1.2Gi          0B       1.2Gi</span></code></pre></div>
+<p>Die VM hat 3,8 GiB Arbeitsspeicher und 1,2 GiB Swap, nichts davon benutzt. <code>/dev/dm-1</code> ist der Kernel-Name ihres logischen Volumes <code>swap_1</code> (<a href="#lvm">LVM</a>).</p>
+<p><strong>Wie groß?</strong> Die alte Regel „Swap = doppelter Arbeitsspeicher“ stammt aus Zeiten mit wenig RAM; sie gilt nicht mehr pauschal. Heute zählen zwei Fragen: Wie viel Arbeitsspeicher hat der Rechner, und soll er in den <strong>Ruhezustand (hibernation)</strong> gehen? Dafür schreibt er den belegten Arbeitsspeicher in den Swap und braucht mehr davon. Red Hat empfiehlt diese Swap-Tabelle:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Arbeitsspeicher</th>
+<th>Swap</th>
+<th>Swap mit Ruhezustand</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td>bis 2 GB</td>
+<td>doppelt so viel</td>
+<td>dreimal so viel</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>2 bis 8 GB</td>
+<td>gleich viel</td>
+<td>doppelt so viel</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>8 bis 64 GB</td>
+<td>mindestens 4 GB</td>
+<td>1,5-mal so viel</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>über 64 GB</td>
+<td>mindestens 4 GB, je nach Last</td>
+<td>nicht empfohlen</td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Für Dienste wie große Datenbanken nennen die Hersteller eigene Werte.</p>
+<p><strong>Swap-Datei.</strong> Reicht der Swap später nicht, kommt schnell eine Swap-Datei dazu, ohne neue Partition (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#swap">104.1 › Swap</a>). Mehrere Swap-Bereiche zugleich sind erlaubt.</p>
+<section class="erg-stoff erg-abschnitt"><h3 id="eigene-raeume-ergaenzung">Eigene Partitionen <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Weitere eigene Partitionen:</strong> <code>/tmp</code> (mit <code>noexec</code>, oder als tmpfs im Arbeitsspeicher, wie bei Debian 13), <code>/usr</code> (oft nur lesbar eingehängt; das Startabbild muss sie dann einhängen, weil <code>/bin</code> und <code>/lib</code> heute Verweise nach <code>/usr</code> sind), <code>/opt</code> (Zusatzsoftware), <code>/srv</code> (Daten von Diensten), <code>/var/log</code> (Protokolle getrennt vom übrigen <code>/var</code>).</li>
+<li><strong><code>/home</code> im Netz:</strong> In Firmen und Schulen liegt <code>/home</code> oft auf einem Server und wird über NFS eingehängt.</li>
+<li><strong>Ausfallsicherheit:</strong> Gegen den Ausfall einer Platte hilft Spiegelung auf zwei Platten (RAID 1, unter Linux <code>mdadm</code>), keine eigene Partition. Liegt <code>/var</code> auf einer zweiten Platte, braucht das System beide.</li>
+<li><strong>5 % Reserve:</strong> ext4 hält in der Vorgabe 5 % für root zurück (<a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html#df">104.2 › df</a>). Ein Dienst, der als root schreibt, verbraucht auch sie; ein eigenes <code>/var</code> ersetzt das nicht.</li>
+<li><strong>Ruhezustand:</strong> Swap muss mindestens so groß sein wie der belegte Arbeitsspeicher. Beim Aufwachen liest der Kernel ihn aus dem Swap, den der Kernelparameter <code>resume=</code> nennt.</li>
+<li><strong>Swap ist kein Arbeitsspeicher:</strong> Lagert ein Rechner ständig aus, wird er sehr langsam. Swap fängt Spitzen ab.</li>
+<li><strong>Verschlüsselung</strong> der Partitionen mit LUKS (<code>cryptsetup</code>); <code>/boot</code> und ESP bleiben unverschlüsselt.</li>
+<li><strong>Merkhilfe:</strong> Wer Kandidaten für eigene Partitionen sucht, geht <code>/var</code>, <code>/tmp</code>, <code>/usr</code>, <code>/home</code>, <code>/opt</code> und <code>/boot</code> durch. Die Anfangsbuchstaben V, T, U, H, O, B passen zum Volllaufen: „<strong>V</strong>olle <strong>T</strong>onnen <strong>u</strong>fern <strong>h</strong>ier <strong>o</strong>ft <strong>b</strong>öse aus“.</li>
+</ul>
+</section><h2 id="einsatzzweck" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Nach Einsatzzweck planen</span></h2>
+<p><strong>Wo wir stehen.</strong> Alle Schritte ①–⑦ im <a href="#gesamtbild">Gesamtbild</a>: Die Bausteine der Kapitel davor werden zu einem Plan zusammengesetzt. LVM, das die Bereiche beweglich macht, folgt im <a href="#lvm">letzten Kapitel</a>. Planungsaufgaben: <a href="a102_ue_01-festplattenaufteilung-planen.html">Übungen 102.1.05 bis 102.1.07</a>.</p>
+<p>Ein Laptop, ein Webserver und ein Schulrechner haben verschiedene Sorgen. Eine Aufteilung für alle gibt es nicht.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 260" role="img" aria-label="Vier typische Aufteilungen als Balken. Arbeitsplatz: ESP, / mit 30 bis 50 GiB, /home mit dem Rest, Swap. Server: ESP, /boot, / klein, /var groß, /home klein, Swap. Mehrbenutzersystem: ESP, /, /home groß, Swap. Kleine VM: ESP und eine Partition für / mit Swap-Datei. Der Bereich, der groß wird, ist dicker umrandet.">
+<defs><marker id="pf1021z" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="20" y="47" font-weight="700" text-anchor="start">Arbeitsplatz</text>
+<rect x="170" y="20" width="36" height="40" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="188.0" y="45" font-family="monospace" font-size="11">ESP</text>
+<rect x="210" y="20" width="126" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="273.0" y="45" font-family="monospace" font-size="11">/</text>
+<rect x="340" y="20" width="236" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="3"/>
+<text x="458.0" y="45" font-family="monospace" font-size="11">/home</text>
+<rect x="580" y="20" width="56" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="608.0" y="45" font-family="monospace" font-size="11">Swap</text>
+<text x="20" y="107" font-weight="700" text-anchor="start">Server</text>
+<rect x="170" y="80" width="36" height="40" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="188.0" y="105" font-family="monospace" font-size="11">ESP</text>
+<rect x="210" y="80" width="52" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="236.0" y="105" font-family="monospace" font-size="11">/boot</text>
+<rect x="266" y="80" width="66" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="299.0" y="105" font-family="monospace" font-size="11">/</text>
+<rect x="336" y="80" width="196" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="3"/>
+<text x="434.0" y="105" font-family="monospace" font-size="11">/var</text>
+<rect x="536" y="80" width="52" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="562.0" y="105" font-family="monospace" font-size="11">/home</text>
+<rect x="592" y="80" width="44" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="614.0" y="105" font-family="monospace" font-size="11">Swap</text>
+<text x="20" y="167" font-weight="700" text-anchor="start">Mehrbenutzer</text>
+<rect x="170" y="140" width="36" height="40" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="188.0" y="165" font-family="monospace" font-size="11">ESP</text>
+<rect x="210" y="140" width="106" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="263.0" y="165" font-family="monospace" font-size="11">/</text>
+<rect x="320" y="140" width="266" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="3"/>
+<text x="453.0" y="165" font-family="monospace" font-size="11">/home</text>
+<rect x="590" y="140" width="46" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="613.0" y="165" font-family="monospace" font-size="11">Swap</text>
+<text x="20" y="227" font-weight="700" text-anchor="start">kleine VM</text>
+<rect x="170" y="200" width="36" height="40" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="188.0" y="225" font-family="monospace" font-size="11">ESP</text>
+<rect x="210" y="200" width="426" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="423.0" y="225" font-family="monospace" font-size="11">/  mit Swap-Datei</text>
+</g>
+<g stroke-width="2" fill="none">
+</g>
+</svg>
+<figcaption>Typische Aufteilungen nach Einsatzzweck (alle Schritte), Farben wie im Gesamtbild; dick umrandet der Bereich, der groß wird. Die Breiten zeigen ungefähre Anteile, keine Maße.</figcaption>
+</figure>
+
+<p>Ein <strong>Plan</strong> entsteht aus wenigen Fragen. Ihre Antworten bestimmen, welche Bereiche eigene Partitionen bekommen und wie groß sie werden:</p>
+<ul>
+<li>Wer benutzt den Rechner?</li>
+<li>Was wächst — Benutzerdaten oder Protokolle, Mails, Datenbanken?</li>
+<li>Wie viel Arbeitsspeicher, mit Ruhezustand?</li>
+<li>BIOS oder UEFI?</li>
+<li>Ändert sich der Bedarf? Dann <a href="#lvm">LVM</a> einplanen.</li>
+</ul>
+<p>Das Kapitel beantwortet eine Frage:</p>
+<ul>
+<li>Welche Aufteilung passt zu welchem Rechner? — <a href="#aufteilungen">Aufteilungen</a></li>
+</ul>
+<h3 id="aufteilungen">Welche Aufteilung passt zu welchem Rechner?</h3>
+<p>In der Grafik oben ist das je ein Balken; dick umrandet ist der Bereich, der groß wird.</p>
+<p>Aus den Antworten ergeben sich typische Aufteilungen:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Einsatz</th>
+<th>Aufteilung</th>
+<th>warum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Arbeitsplatz</strong>, ein Benutzer</td>
+<td>ESP · <code>/</code> 30 bis 50 GiB · <code>/home</code> mit dem Rest · Swap etwa wie der Arbeitsspeicher, mit Ruhezustand mehr</td>
+<td>Neuinstallation ohne Datenverlust; Laptops brauchen den Ruhezustand</td>
+</tr>
+<tr>
+<td><strong>Server</strong> für Web, Mail oder Datenbank</td>
+<td>ESP · <code>/boot</code> · <code>/</code> eher klein · <strong><code>/var</code> groß, gern auf eigener Platte</strong> · <code>/home</code> klein · Swap nach Angabe des Herstellers</td>
+<td>ein volles <code>/var</code> darf <code>/</code> nicht treffen; <code>/boot</code> eigen, weil Server oft LVM oder Verschlüsselung nutzen (<a href="#boot-eigen">/boot</a>)</td>
+</tr>
+<tr>
+<td><strong>Mehrbenutzersystem</strong>, etwa in einer Schule</td>
+<td>ESP · <code>/</code> · <strong><code>/home</code> groß</strong>, eigene Partition oder Platte · Swap</td>
+<td>viele Benutzer, viele Daten</td>
+</tr>
+<tr>
+<td><strong>Kleines System</strong>, VM</td>
+<td>ESP · eine Partition für <code>/</code> · Swap-Datei statt Partition</td>
+<td>wenig Platz; die Swap-Datei lässt sich leicht anpassen</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ein Beispiel: ein Laptop mit 500 GB Platte und 16 GB Arbeitsspeicher, der in den Ruhezustand gehen soll. Plan: ESP 512 MiB · <code>/</code> 50 GiB · Swap 24 GiB (1,5-mal 16 GB, <a href="#swap">Swap-Tabelle</a>) · <code>/home</code> mit dem Rest, rund 425 GiB.</p>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian legt in der Vorgabe ext4 an, Red Hat XFS. Der Installer von Red Hat und Rocky (Anaconda) schlägt LVM vor, dazu eine ESP und ein eigenes <code>/boot</code> außerhalb von LVM; in LVM liegen <code>/</code>, Swap und auf großen Platten <code>/home</code>.</p>
+<p>openSUSE nutzt für <code>/</code> Btrfs und trennt Bereiche mit Subvolumes statt Partitionen (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#subvolume">104.1 › Btrfs</a>). Die Dateien von GRUB liegen bei Debian in <code>/boot/grub</code>, bei Red Hat, Rocky und openSUSE in <code>/boot/grub2</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="einsatzzweck-ergaenzung">Nach Einsatzzweck planen <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Platte ohne Partition:</strong> Ein Dateisystem oder ein PV kann direkt auf der ganzen Platte liegen, ohne Partitionstabelle (<code>mkfs.ext4 /dev/sdb</code>). Für Datenplatten geht das, für die Startplatte nicht: Dort braucht die Firmware eine Partitionstabelle.</li>
+<li><strong>Partitionen ohne Dateisystem</strong> gibt es mehrere: Swap, die erweiterte Partition bei MBR, die BIOS-Boot-Partition und PVs.</li>
+<li><strong>Vorschläge des Debian-Installers:</strong> Beim geführten Partitionieren bietet er drei Aufteilungen an: alles in einer Partition, ein eigenes <code>/home</code>, oder eigene Partitionen für <code>/home</code>, <code>/var</code> und <code>/tmp</code> — jeweils wahlweise mit LVM und mit Verschlüsselung. Die VM hat den zweiten mit LVM: ESP, <code>/boot</code>, dann LVM mit <code>/</code>, Swap und <code>/home</code>, ohne eigenes <code>/var</code>.</li>
+</ul>
+</section><h2 id="lvm" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">LVM: Bereiche, die wachsen können</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ⑥ im <a href="#gesamtbild">Gesamtbild</a>: Liegt <code>/</code> in LVM, schaltet das Startabbild die Volumengruppe ein, dann hängt der Kernel <code>/</code> aus einem logischen Volume ein; in ⑦ folgen die übrigen. LVM steht am Schluss, weil es jede der geplanten Partitionen ersetzen kann außer den Startpartitionen (ESP bzw. BIOS-Boot-Partition) und meist <code>/boot</code>. Rechenaufgabe: <a href="a102_ue_01-festplattenaufteilung-planen.html">Übung 102.1.09</a>.</p>
+<p>Partitionen haben feste Grenzen. Eine Partition wächst nur, wenn direkt dahinter Platz frei ist (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#vergroessern">104.1 › Vergrößern</a>); sonst müssen Daten umziehen.</p>
+<figure class="schema">
+<svg viewBox="0 0 660 330" role="img" aria-label="Unten zwei physische Volumes, eine Partition auf Platte 1 und eine ganze Platte 2. Beide fließen in eine Volumengruppe, dargestellt als Reihe gleich großer Extents. Aus der Volumengruppe entstehen drei logische Volumes für Wurzeldateisystem, Swap und /var; einige Extents bleiben frei.">
+<g font-family="sans-serif" font-size="12" fill="#C4CAD9">
+<text x="12" y="44">LV</text>
+<text x="12" y="164">VG</text>
+<text x="12" y="284">PV</text>
+</g>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="60" y="20" width="170" height="44" rx="4" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="145" y="40">LV root</text><text x="145" y="56" font-size="10" fill="#C4CAD9">ext4, eingehängt auf /</text>
+<rect x="245" y="20" width="110" height="44" rx="4" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="300" y="40">LV swap</text><text x="300" y="56" font-size="10" fill="#C4CAD9">Swap</text>
+<rect x="370" y="20" width="170" height="44" rx="4" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="455" y="40">LV var</text><text x="455" y="56" font-size="10" fill="#C4CAD9">ext4, auf /var</text>
+<text x="594" y="136" font-size="11" fill="#C4CAD9">frei</text>
+<line x1="145" y1="64" x2="145" y2="140" stroke="#7FC8A9" stroke-width="1.5"/>
+<line x1="300" y1="64" x2="300" y2="140" stroke="#7FC8A9" stroke-width="1.5"/>
+<line x1="455" y1="64" x2="455" y2="140" stroke="#7FC8A9" stroke-width="1.5"/>
+<rect x="56" y="104" width="590" height="96" rx="4" fill="none" stroke="#C9A24B" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="351" y="122" font-size="11" fill="#C9A24B">Volumengruppe: ein Vorrat aus gleich großen Extents (Vorgabe 4 MiB)</text>
+</g>
+<g stroke="#7FC8A9" stroke-width="1.5" fill="none">
+<rect x="66" y="140" width="16" height="16"/><rect x="86" y="140" width="16" height="16"/><rect x="106" y="140" width="16" height="16"/><rect x="126" y="140" width="16" height="16"/><rect x="146" y="140" width="16" height="16"/><rect x="166" y="140" width="16" height="16"/><rect x="186" y="140" width="16" height="16"/><rect x="206" y="140" width="16" height="16"/>
+<rect x="250" y="140" width="16" height="16"/><rect x="270" y="140" width="16" height="16"/><rect x="290" y="140" width="16" height="16"/><rect x="310" y="140" width="16" height="16"/>
+<rect x="378" y="140" width="16" height="16"/><rect x="398" y="140" width="16" height="16"/><rect x="418" y="140" width="16" height="16"/><rect x="438" y="140" width="16" height="16"/><rect x="458" y="140" width="16" height="16"/><rect x="478" y="140" width="16" height="16"/><rect x="498" y="140" width="16" height="16"/><rect x="518" y="140" width="16" height="16"/>
+</g>
+<g stroke="#5E6A80" stroke-width="1.5" fill="none" stroke-dasharray="3 2">
+<rect x="566" y="140" width="16" height="16"/><rect x="586" y="140" width="16" height="16"/><rect x="606" y="140" width="16" height="16"/>
+</g>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="351" y="186" font-size="10" fill="#C4CAD9">jedes Kästchen = ein Extent · LV-Größe = Zahl der Extents × Extent-Größe</text>
+<line x1="190" y1="200" x2="190" y2="256" stroke="#C9A24B" stroke-width="1.5"/>
+<line x1="470" y1="200" x2="470" y2="256" stroke="#C9A24B" stroke-width="1.5"/>
+<rect x="60" y="256" width="260" height="48" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="190" y="276">PV: Partition sda3</text><text x="190" y="294" font-size="10" fill="#C4CAD9">Typ 8e / 8E00</text>
+<rect x="340" y="256" width="260" height="48" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="470" y="276">PV: ganze Platte sdb</text><text x="470" y="294" font-size="10" fill="#C4CAD9">ohne Partitionstabelle</text>
+</g>
+</svg>
+<figcaption>LVM in drei Schichten (⑥), Farben wie im Gesamtbild: gelb die PVs, gelb gestrichelt die Volumengruppe, grün die LVs, die Linux benutzt. Von unten nach oben: Partitionen oder ganze Platten werden physische Volumes, die Volumengruppe fasst ihren Platz zu gleich großen Extents zusammen (Mitte), logische Volumes bekommen eine Zahl von Extents und werden wie Partitionen benutzt (oben). Freie Extents können später jedes LV vergrößern.</figcaption>
+</figure>
+
+<p>Der <strong>Logical Volume Manager (LVM)</strong> löst das. Er legt drei Schichten übereinander. Unten stehen Partitionen oder ganze Platten, in der Mitte ein gemeinsamer Vorrat, oben die Bereiche, die man benutzt. Jeder Bereich bekommt aus dem Vorrat so viel, wie er braucht, gemessen in gleich großen Stücken, den Extents.</p>
+<p>Du richtest LVM einmal ein, meist im Installationsprogramm. Danach benutzt du ein logisches Volume wie eine Partition: formatieren, einhängen, in die fstab eintragen. Platz aus dem Vorrat nimmst du dir nur, wenn ein Bereich wachsen soll. Die Lernziele verlangen die Begriffe; die Befehle stehen in der <a href="#lvm-ergaenzung">Ergänzung</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Schicht</th>
+<th>was ist das?</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>physisches Volume, PV (physical volume)</td>
+<td><strong>Gerät:</strong> eine Partition oder ganze Platte, die LVM gehört</td>
+<td><code>/dev/sda3</code></td>
+</tr>
+<tr>
+<td>Volumengruppe, VG (volume group)</td>
+<td><strong>Vorrat:</strong> der Platz aus einem oder mehreren PVs</td>
+<td><code>vg0</code></td>
+</tr>
+<tr>
+<td>logisches Volume, LV (logical volume)</td>
+<td><strong>Gerät:</strong> ein Stück aus der VG; man formatiert es und hängt es ein wie eine Partition</td>
+<td><code>root</code>, <code>swap</code>, <code>var</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Wie groß ist ein logisches Volume? — <a href="#extents">Extents</a></li>
+<li>Wie sehe ich die Schichten? — <a href="#lvm-schichten">Schichten</a></li>
+<li>Wie heißt ein logisches Volume? — <a href="#lvm-namen">Gerätenamen</a></li>
+<li>Was tun, wenn die Volumengruppe voll ist? — <a href="#vg-voll">VG voll</a></li>
+</ul>
+<h3 id="extents">Wie groß ist ein logisches Volume?</h3>
+<p>In der Grafik oben sind das die Kästchen in der Volumengruppe.</p>
+<p><strong>Extents.</strong> Die VG teilt jedes PV in gleich große Stücke, die <strong>physischen Extents (PE)</strong>; in der Vorgabe ist eines 4 MiB groß. Ein LV besteht aus <strong>logischen Extents (LE)</strong>, und jedes LE liegt auf einem PE. Ein Extent ist die kleinste Einheit, die LVM vergibt. Daraus folgt:</p>
+<blockquote>
+<p>Größe eines LV = Zahl seiner Extents × Größe eines Extents</p>
+</blockquote>
+<p>Ein LV aus 256 Extents zu 4 MiB ist also 1 GiB groß. In der VM hat das LV <code>root</code> 1 979 Extents: 1 979 × 4 MiB = 7 916 MiB ≈ 7,7 GiB; <code>lvdisplay</code> zeigt die Zahl in der <a href="#lvm-ergaenzung">Ergänzung</a>.</p>
+<h3 id="lvm-schichten">Wie sehe ich die Schichten?</h3>
+<p>In der Grafik oben sind das die drei Ebenen PV, VG und LV. <code>lsblk -f</code> (<a href="#esp">ESP</a>) auf das PV der VM:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk -f /dev/nvme0n1p4</span></span>
+<span class="t-zeile t-aus">NAME                  FSTYPE      FSVER    LABEL UUID                                   FSAVAIL FSUSE% MOUNTPOINTS</span>
+<span class="t-zeile t-aus">nvme0n1p4             LVM2_member LVM2 001       kkG3YK-oe1J-CeU9-DMKS-3V5r-5mOV-TayGhd</span>
+<span class="t-zeile t-aus">├─lpic--vm--vg-root   ext4        1.0            99efda73-0b6f-4243-a85a-828bcd78206a        3G    54% /</span>
+<span class="t-zeile t-aus">├─lpic--vm--vg-swap_1 swap        1              bf97f9a7-9345-4792-907b-fabfff772bee                  [SWAP]</span>
+<span class="t-zeile t-aus">└─lpic--vm--vg-home   ext4        1.0            7ee63c91-a48c-494b-bbbd-d3ed95c71580     12.9G     1% /home</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>nvme0n1p4</code> mit <code>LVM2_member</code></div><div class="legende-text">das PV: Diese Partition gehört LVM; kein gewöhnliches Dateisystem liegt darauf</div></div><div class="legende-zeile"><div class="legende-ding">die eingerückten Zeilen</div><div class="legende-text">die LVs, jedes mit eigenem Dateisystem oder Swap</div></div><div class="legende-zeile"><div class="legende-ding"><code>lpic--vm--vg-root</code></div><div class="legende-text">VG <code>lpic-vm-vg</code>, LV <code>root</code>: Die VG erscheint nur im Namen; die doppelten Bindestriche erklärt <a href="#lvm-namen">Gerätenamen</a></div></div></div>
+<p>In der Partitionstabelle trägt ein PV den Typ <strong>Linux LVM</strong>: <code>8e</code> bei MBR, <code>8E00</code> bei GPT. Wie bei Swap ist das nur ein Etikett.</p>
+<h3 id="lvm-namen">Wie heißt ein logisches Volume?</h3>
+<p>In der Grafik oben ist das ein LV wie <code>root</code>, von außen gesehen.</p>
+<p>Ein LV hat drei Schreibweisen. Alle meinen dasselbe Gerät; du tippst <code>/dev/VG/LV</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Schreibweise</th>
+<th>Beispiel</th>
+<th>wann du sie brauchst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/dev/VG/LV</code></td>
+<td><code>/dev/vg0/root</code></td>
+<td>zum Tippen, etwa bei <code>mkfs</code> und <code>mount</code></td>
+</tr>
+<tr>
+<td><code>/dev/mapper/VG-LV</code></td>
+<td><code>/dev/mapper/vg0-root</code></td>
+<td>in der fstab, bei <code>df</code>; <code>lsblk</code> zeigt den Teil hinter <code>/dev/mapper/</code></td>
+</tr>
+<tr>
+<td><code>/dev/dm-N</code></td>
+<td><code>/dev/dm-0</code></td>
+<td>interner Name des Kernels (<code>dm</code> = device mapper), etwa bei <code>swapon --show</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls -l VERZEICHNIS …</code></span></div><div class="befehl-text">zeigt symbolische Links mit ihrem Ziel hinter <code>-&gt;</code></div></div></div>
+<p>Die ersten beiden sind symbolische Links auf die dritte; <code>ls -l</code> zeigt sie mit einem Pfeil (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6 › symbolische Links</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /dev/lpic-vm-vg/ /dev/mapper/</span></span>
+<span class="t-zeile t-aus">/dev/lpic-vm-vg/:</span>
+<span class="t-zeile t-aus">total 0</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 7 Nov 25 13:07 home -&gt; ../dm-2</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 7 Nov 25 13:07 root -&gt; ../dm-0</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 7 Nov 25 13:07 swap_1 -&gt; ../dm-1</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">/dev/mapper/:</span>
+<span class="t-zeile t-aus">total 0</span>
+<span class="t-zeile t-aus">crw------- 1 root root 10, 236 Nov 25 13:07 control</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root       7 Nov 25 13:07 lpic--vm--vg-home -&gt; ../dm-2</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root       7 Nov 25 13:07 lpic--vm--vg-root -&gt; ../dm-0</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root       7 Nov 25 13:07 lpic--vm--vg-swap_1 -&gt; ../dm-1</span></code></pre></div>
+<p>Im <code>/dev/mapper</code>-Namen trennt ein einfacher Bindestrich VG und LV. Ein Bindestrich im Namen selbst wird deshalb verdoppelt: Aus VG <code>lpic-vm-vg</code> und LV <code>root</code> wird <code>lpic--vm--vg-root</code>. <code>control</code> ist eine Steuerdatei, kein Volume.</p>
+<h3 id="vg-voll">Was tun, wenn die Volumengruppe voll ist?</h3>
+<p>In der Grafik oben sind das die freien Extents rechts in der Volumengruppe; dort ist <code>sdb</code> schon als zweites PV dabei. Die Grafik unten zeigt, wie es dazu kommt.</p>
+<p><strong>Was LVM möglich macht:</strong></p>
+<div class="legende"><div class="legende-kopf"><span>Möglichkeit</span><span>wie</span></div><div class="legende-zeile"><div class="legende-ding">LV vergrößern</div><div class="legende-text">freie Extents der VG dazunehmen, danach das Dateisystem darin vergrößern, bei ext4 mit <code>resize2fs</code> (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#vergroessern">104.1 › Vergrößern</a>); es wächst nicht von selbst mit</div></div><div class="legende-zeile"><div class="legende-ding">über mehrere Platten</div><div class="legende-text">eine VG aus mehreren PVs; ein LV kann auf mehreren Platten liegen</div></div><div class="legende-zeile"><div class="legende-ding">Platz nachrüsten</div><div class="legende-text">eine neue Platte als PV zur VG hinzufügen</div></div><div class="legende-zeile"><div class="legende-ding">LV verkleinern</div><div class="legende-text">erst das Dateisystem verkleinern, dann Extents abgeben; umgekehrt werden Daten abgeschnitten. XFS lässt sich gar nicht verkleinern</div></div></div>
+<p>Ein Beispiel: ein Server nach dem Plan des Lehrbuch-PCs, aber mit LVM: ESP auf <code>sda1</code>, <code>/boot</code> auf <code>sda2</code>, und <code>sda3</code> ist das einzige PV der VG <code>vg0</code>. Darin liegen <code>root</code>, <code>swap</code> und <code>var</code>.</p>
+<p><code>var</code> läuft voll, und kein Extent der VG ist frei. Auf <code>sda</code> ist auch kein Platz mehr; mehr Platz bringt nur ein weiteres PV, meist eine neue Platte. Ein PV kann die ganze Platte sein (<code>/dev/sdb</code>, ohne Partitionstabelle) oder eine Partition darauf (Typ <code>8e</code> bzw. <code>8E00</code>).</p>
+<figure class="schema">
+<svg viewBox="0 0 680 362" role="img" aria-label="Vorher: Platte 1 mit sda1 bis sda3; sda3 ist das einzige PV der Volumengruppe vg0, die mit root, swap und var voll ist. Nachher: Die neue Platte sdb wird als ganze Platte ein zweites PV derselben Volumengruppe; das logische Volume var wächst auf den neuen Platz, ein Rest bleibt frei.">
+<defs><marker id="pfeilvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="13" fill="#E8EDF5">
+<text x="40" y="28">Vorher: Volumengruppe voll (VFree 0)</text>
+<text x="40" y="160">Nachher: neue Platte als zweites PV in dieselbe VG</text>
+</g>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="40" y="42" width="220" height="80" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="150" y="58" fill="#C4CAD9">Platte 1 · sda</text>
+<rect x="52" y="70" width="60" height="40" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="82" y="94">1, 2</text>
+<rect x="120" y="70" width="128" height="40" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="184" y="94">sda3 = PV</text>
+<rect x="300" y="42" width="340" height="80" rx="6" fill="none" stroke="#C9A24B" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="470" y="58" fill="#C9A24B">VG vg0 · kein Extent frei</text>
+<rect x="312" y="70" width="90" height="40" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="357" y="94">root</text>
+<rect x="410" y="70" width="60" height="40" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="440" y="94">swap</text>
+<rect x="478" y="70" width="150" height="40" rx="4" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="553" y="94">var · voll</text>
+<rect x="40" y="174" width="220" height="80" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="150" y="190" fill="#C4CAD9">Platte 1 · sda</text>
+<rect x="52" y="202" width="60" height="40" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="82" y="226">1, 2</text>
+<rect x="120" y="202" width="128" height="40" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="184" y="226">sda3 = PV</text>
+<rect x="40" y="266" width="220" height="66" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="150" y="282" fill="#C4CAD9">Platte 2 · sdb (neu)</text>
+<rect x="52" y="292" width="196" height="30" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="150" y="311">ganze Platte = PV</text>
+<rect x="300" y="174" width="340" height="158" rx="6" fill="none" stroke="#C9A24B" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="470" y="190" fill="#C9A24B">VG vg0 · jetzt aus 2 PVs</text>
+<rect x="312" y="202" width="80" height="40" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="352" y="226">root</text>
+<rect x="400" y="202" width="50" height="40" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="425" y="226">swap</text>
+<rect x="458" y="202" width="170" height="40" rx="4" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="543" y="226">var · alter Teil</text>
+<rect x="312" y="280" width="200" height="40" rx="4" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="412" y="304">var · neuer Teil</text>
+<rect x="520" y="280" width="108" height="40" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="3 2"/>
+<text x="574" y="304" fill="#C4CAD9">noch frei</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" marker-end="url(#pfeilvg)">
+<line x1="250" y1="90" x2="298" y2="90"/>
+<line x1="250" y1="222" x2="298" y2="222"/>
+<line x1="250" y1="307" x2="298" y2="307"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="40" y="354">gelb = PV · gelb gestrichelt = Volumengruppe · grün = das LV var, das wächst · dunkelgrau = bleibt gleich</text>
+</g>
+</svg>
+<figcaption>Wenn die Volumengruppe voll ist, Farben wie im Gesamtbild. Vorher steckt der ganze Platz von sda3 in der VG, var ist voll; der Kasten „1, 2“ steht für sda1 und sda2 (ESP, /boot). Nachher ist die neue Platte sdb ein zweites PV derselben VG; var bekommt Extents von ihr und liegt nun auf beiden Platten.</figcaption>
+</figure>
+
+<p>Die Handgriffe, in dieser Reihenfolge:</p>
+<ol>
+<li>die neue Platte zum PV machen;</li>
+<li>das PV in die VG <code>vg0</code> aufnehmen — die VG hat wieder freie Extents;</li>
+<li>das LV <code>var</code> vergrößern, dann das Dateisystem darin.</li>
+</ol>
+<p><code>var</code> bleibt ein einziges LV, auch auf zwei Platten. Nichts zieht um, und das Dateisystem bleibt eingehängt. Die Befehle dazu stehen in der <a href="#lvm-ergaenzung">Ergänzung</a>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>LVM: PV → VG → LV. Ein LV ist so groß wie seine Extents mal Extent-Größe (Vorgabe 4 MiB). VG voll: neue Platte als PV dazu, LV vergrößern, dann das Dateisystem.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="lvm-ergaenzung">LVM von Hand <span class="merker-erg">Ergänzung</span></h3>
+<p>Die Lernziele verlangen nur die Begriffe; die Befehle machen sie sichtbar. In LVM-Befehlen heißt ein LV kurz <code>VG/LV</code>, etwa <code>vg0/var</code>. Die drei Handgriffe von oben:</p>
+<div class="legende"><div class="legende-kopf"><span>Handgriff</span><span>Befehl</span></div><div class="legende-zeile"><div class="legende-ding">neue Platte zum PV machen</div><div class="legende-text"><code>pvcreate /dev/sdb</code></div></div><div class="legende-zeile"><div class="legende-ding">PV in die VG aufnehmen</div><div class="legende-text"><code>vgextend vg0 /dev/sdb</code></div></div><div class="legende-zeile"><div class="legende-ding">LV und Dateisystem vergrößern</div><div class="legende-text"><code>lvextend -r -L +20G vg0/var</code> (<code>-r</code> = resize filesystem; ohne <code>-r</code> danach <code>resize2fs</code>)</div></div></div>
+<p><strong>Anzeigen.</strong> <code>pvs</code>, <code>vgs</code> und <code>lvs</code> listen PVs, VGs und LVs als kurze Tabellen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo pvs</span></span>
+<span class="t-zeile t-aus">  PV             VG         Fmt  Attr PSize  PFree</span>
+<span class="t-zeile t-aus">  /dev/nvme0n1p4 lpic-vm-vg lvm2 a--  23.07g    0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo vgs</span></span>
+<span class="t-zeile t-aus">  VG         #PV #LV #SN Attr   VSize  VFree</span>
+<span class="t-zeile t-aus">  lpic-vm-vg   1   3   0 wz--n- 23.07g    0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo lvs</span></span>
+<span class="t-zeile t-aus">  LV     VG         Attr       LSize  Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert</span>
+<span class="t-zeile t-aus">  home   lpic-vm-vg -wi-ao---- 14.12g</span>
+<span class="t-zeile t-aus">  root   lpic-vm-vg -wi-ao----  7.73g</span>
+<span class="t-zeile t-aus">  swap_1 lpic-vm-vg -wi-ao----  1.21g</span></code></pre></div>
+<p><code>PFree</code> und <code>VFree</code> sind <code>0</code>: Alle Extents sind verteilt. <code>vgdisplay</code> zeigt die Extents einer VG:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo vgdisplay lpic-vm-vg</span></span>
+<span class="t-zeile t-aus">  --- Volume group ---</span>
+<span class="t-zeile t-aus">  VG Name               lpic-vm-vg</span>
+<span class="t-zeile t-aus">  System ID</span>
+<span class="t-zeile t-aus">  Format                lvm2</span>
+<span class="t-zeile t-aus">  Metadata Areas        1</span>
+<span class="t-zeile t-aus">  Metadata Sequence No  4</span>
+<span class="t-zeile t-aus">  VG Access             read/write</span>
+<span class="t-zeile t-aus">  VG Status             resizable</span>
+<span class="t-zeile t-aus">  MAX LV                0</span>
+<span class="t-zeile t-aus">  Cur LV                3</span>
+<span class="t-zeile t-aus">  Open LV               3</span>
+<span class="t-zeile t-aus">  Max PV                0</span>
+<span class="t-zeile t-aus">  Cur PV                1</span>
+<span class="t-zeile t-aus">  Act PV                1</span>
+<span class="t-zeile t-aus">  VG Size               23.07 GiB</span>
+<span class="t-zeile t-aus">  PE Size               4.00 MiB</span>
+<span class="t-zeile t-aus">  Total PE              5906</span>
+<span class="t-zeile t-aus">  Alloc PE / Size       5906 / 23.07 GiB</span>
+<span class="t-zeile t-aus">  Free  PE / Size       0 / 0</span>
+<span class="t-zeile t-aus">  VG UUID               S4lvsP-5bpE-4sC6-c1fK-vYl3-9waG-4ja3AM</span></code></pre></div>
+<p><code>PE Size</code> ist die Extent-Größe, <code>Total PE</code> die Zahl aller Extents: 5 906 × 4 MiB = 23,07 GiB. <code>lvdisplay</code> nennt unter <code>Current LE</code> die Extents eines LV — für <code>root</code> die 1 979 aus der Rechnung oben:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo lvdisplay lpic-vm-vg/root</span></span>
+<span class="t-zeile t-aus">  --- Logical volume ---</span>
+<span class="t-zeile t-aus">  LV Path                /dev/lpic-vm-vg/root</span>
+<span class="t-zeile t-aus">  LV Name                root</span>
+<span class="t-zeile t-aus">  VG Name                lpic-vm-vg</span>
+<span class="t-zeile t-aus">  LV UUID                RJKpMJ-9gNe-Qp6a-jpAH-RssI-279X-OJaqsI</span>
+<span class="t-zeile t-aus">  LV Write Access        read/write</span>
+<span class="t-zeile t-aus">  LV Creation host, time lpic-vm, 2026-11-16 17:20:44 +0100</span>
+<span class="t-zeile t-aus">  LV Status              available</span>
+<span class="t-zeile t-aus">  # open                 1</span>
+<span class="t-zeile t-aus">  LV Size                7.73 GiB</span>
+<span class="t-zeile t-aus">  Current LE             1979</span>
+<span class="t-zeile t-aus">  Segments               1</span>
+<span class="t-zeile t-aus">  Allocation             inherit</span>
+<span class="t-zeile t-aus">  Read ahead sectors     auto</span>
+<span class="t-zeile t-aus">  - currently set to     256</span>
+<span class="t-zeile t-aus">  Block device           254:0</span></code></pre></div>
+<p><strong>Selbst aufbauen</strong> (zum Üben: <a href="a102_ue_01-festplattenaufteilung-planen.html">Übung 102.1.08</a>). Die VM hat neben ihrer Systemplatte <code>nvme0n1</code> zwei leere Platten <code>sda</code> und <code>sdb</code> (je 5 GiB); daraus wird die VG <code>uebung</code>. Auf dem Lehrbuch-PC wären es zwei neue Platten neben <code>sda</code>, etwa <code>sdb</code> und <code>sdc</code>. Steht auf einer Platte noch eine Partitionstabelle, lehnt <code>pvcreate</code> ab; <code>wipefs -a</code> löscht sie.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk /dev/sda /dev/sdb</span></span>
+<span class="t-zeile t-aus">NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sda    8:0    0   5G  0 disk</span>
+<span class="t-zeile t-aus">sdb    8:16   0   5G  0 disk</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo pvcreate /dev/sda /dev/sdb</span></span>
+<span class="t-zeile t-aus">  Physical volume &quot;/dev/sda&quot; successfully created.</span>
+<span class="t-zeile t-aus">  Physical volume &quot;/dev/sdb&quot; successfully created.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo vgcreate uebung /dev/sda /dev/sdb</span></span>
+<span class="t-zeile t-aus">  Volume group &quot;uebung&quot; successfully created</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo vgs uebung</span></span>
+<span class="t-zeile t-aus">  VG     #PV #LV #SN Attr   VSize VFree</span>
+<span class="t-zeile t-aus">  uebung   2   0   0 wz--n- 9.99g 9.99g</span></code></pre></div>
+<p><code>lvcreate -n NAME -L GRÖSSE VG</code> nimmt ein LV aus der VG. 6 GiB passen auf keine der Platten allein; <code>lsblk</code> zeigt das LV deshalb unter beiden:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo lvcreate -n daten -L 6G uebung</span></span>
+<span class="t-zeile t-aus">  Logical volume &quot;daten&quot; created.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk /dev/sda /dev/sdb</span></span>
+<span class="t-zeile t-aus">NAME           MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sda              8:0    0   5G  0 disk</span>
+<span class="t-zeile t-aus">└─uebung-daten 254:3    0   6G  0 lvm</span>
+<span class="t-zeile t-aus">sdb              8:16   0   5G  0 disk</span>
+<span class="t-zeile t-aus">└─uebung-daten 254:3    0   6G  0 lvm</span></code></pre></div>
+<p>Ab jetzt ist das LV ein gewöhnliches Blockgerät (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mkfs">104.1 › mkfs</a>, <a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3 › mount</a>):</p>
+<!--kurz 2-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.ext4 /dev/uebung/daten</span></span>
+<span class="t-zeile t-aus">mke2fs 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">Creating filesystem with 1572864 4k blocks and 393216 inodes</span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkdir /mnt/lvdaten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount /dev/uebung/daten /mnt/lvdaten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">df -h /mnt/lvdaten</span></span>
+<span class="t-zeile t-aus">Filesystem                Size  Used Avail Use% Mounted on</span>
+<span class="t-zeile t-aus">/dev/mapper/uebung-daten  5.9G  1.6M  5.6G   1% /mnt/lvdaten</span></code></pre></div>
+<p><code>lvextend -r</code> vergrößert LV und Dateisystem im laufenden Betrieb: von 1 536 auf 2 048 Extents.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo lvextend -r -L +2G uebung/daten</span></span>
+<span class="t-zeile t-aus">  File system ext4 found on uebung/daten mounted at /mnt/lvdaten.</span>
+<span class="t-zeile t-aus">  Size of logical volume uebung/daten changed from 6.00 GiB (1536 extents) to 8.00 GiB (2048 extents).</span>
+<span class="t-zeile t-aus">  Extending file system ext4 to 8.00 GiB (8589934592 bytes) on uebung/daten...</span>
+<span class="t-zeile t-aus">resize2fs /dev/uebung/daten</span>
+<span class="t-zeile t-aus">resize2fs 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">Filesystem at /dev/uebung/daten is mounted on /mnt/lvdaten; on-line resizing required</span>
+<span class="t-zeile t-aus">old_desc_blocks = 1, new_desc_blocks = 1</span>
+<span class="t-zeile t-aus">The filesystem on /dev/uebung/daten is now 2097152 (4k) blocks long.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">resize2fs done</span>
+<span class="t-zeile t-aus">  Extended file system ext4 on uebung/daten.</span>
+<span class="t-zeile t-aus">  Logical volume uebung/daten successfully resized.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">df -h /mnt/lvdaten</span></span>
+<span class="t-zeile t-aus">Filesystem                Size  Used Avail Use% Mounted on</span>
+<span class="t-zeile t-aus">/dev/mapper/uebung-daten  7.8G  1.6M  7.4G   1% /mnt/lvdaten</span></code></pre></div>
+<p>Abbauen geht umgekehrt: aushängen, LV, VG und PVs entfernen.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo umount /mnt/lvdaten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo lvremove -y uebung/daten</span></span>
+<span class="t-zeile t-aus">  Logical volume &quot;daten&quot; successfully removed.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo vgremove uebung</span></span>
+<span class="t-zeile t-aus">  Volume group &quot;uebung&quot; successfully removed</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo pvremove /dev/sda /dev/sdb</span></span>
+<span class="t-zeile t-aus">  Labels on physical volume &quot;/dev/sda&quot; successfully wiped.</span>
+<span class="t-zeile t-aus">  Labels on physical volume &quot;/dev/sdb&quot; successfully wiped.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo rmdir /mnt/lvdaten</span></span></code></pre></div>
+<p>Weitere Möglichkeiten: <strong>Snapshots</strong> (<code>lvcreate -s</code>) frieren den Stand eines LV ein; <strong>Thin Provisioning</strong> verspricht mehr Platz, als die VG hat; <strong>Striping</strong> verteilt ein LV abwechselnd über mehrere PVs, <strong>Spiegelung</strong> legt jedes LE auf zwei PEs; <strong><code>pvmove</code></strong> zieht Extents auf andere PVs, so tauscht man eine Platte im Betrieb; ein PV kann auch ein RAID-Verbund sein (<code>/dev/md0</code>).</p>
+</section><h2 id="nicht-verwechseln" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Nicht verwechseln</span></h2>
+<p>Diese Paare aus den Kapiteln verwechselt man leicht. Die zwei wichtigsten — <code>/boot/efi</code> gegen <code>/boot</code> und ESP gegen BIOS-Boot-Partition — stehen schon im Gesamtbild.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Swap und Dateisystem</td>
+<td>eingerichtet mit <code>mkswap</code> (<a href="#swap">Swap</a>), kein Einhängepunkt, fstab <code>none</code></td>
+<td>angelegt mit <code>mkfs</code>, hat einen Einhängepunkt</td>
+</tr>
+<tr>
+<td>Partition und logisches Volume</td>
+<td>feste Grenzen in der Partitionstabelle</td>
+<td>Stück aus der Volumengruppe; wächst, auch über Platten</td>
+</tr>
+<tr>
+<td>Bootloader und GRUB</td>
+<td>Gattung: Programm, das den Kernel lädt</td>
+<td>ein bestimmter Bootloader, unter Linux fast immer; wie Browser und Firefox</td>
+</tr>
+<tr>
+<td>Firmware und UEFI</td>
+<td>Gattung: Startsoftware der Hauptplatine</td>
+<td>eine Art Firmware, die neue; die alte heißt BIOS</td>
+</tr>
+<tr>
+<td>PE und LE</td>
+<td>Extent auf dem PV</td>
+<td>Extent im LV; jedes LE liegt auf einem PE</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, Pfad oder Eintrag tippst. Kern verlangt das Lernziel, Plus gehört zum Alltag und wird ebenso gelernt; Plus-Zeilen sind farbig hinterlegt. Jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a102_ka_01-festplattenaufteilung-planen.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Was bekommt eine eigene Partition · Woran du es erkennst · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Ort</th>
+<th>was dort liegt</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code> (Wurzeldateisystem, root filesystem)</td>
+<td>alles ohne eigenen Einhängepunkt; dazu alles, was der Start vor dem Einhängen braucht: <code>/etc</code> mit <code>/etc/fstab</code>, <code>/bin</code>, <code>/sbin</code>, <code>/lib</code></td>
+<td><a href="#einhaengepunkte">Einhängepunkte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/fstab</code></td>
+<td>welches Dateisystem beim Start an welchen Einhängepunkt kommt; Swap mit <code>none</code></td>
+<td><a href="#einhaengepunkte">Einhängepunkte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/boot</code></td>
+<td>Kernel <code>vmlinuz-…</code>, Startabbild <code>initrd.img-…</code>, Dateien von GRUB in <code>/boot/grub</code></td>
+<td><a href="#boot">/boot</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/boot/efi</code></td>
+<td>Einhängepunkt der ESP; darin je System ein Ordner mit <code>.efi</code>-Programmen, etwa <code>EFI/debian/grubx64.efi</code>; kein Kernel</td>
+<td><a href="#esp">ESP</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/home</code></td>
+<td>persönliche Verzeichnisse der Benutzer, etwa <code>/home/anna</code>; root hat <code>/root</code></td>
+<td><a href="#home">/home</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/var</code></td>
+<td>veränderliche Daten: <code>/var/log</code>, <code>/var/cache</code>, <code>/var/lib</code> (etwa <code>/var/lib/mysql</code>), <code>/var/spool</code>, <code>/var/www</code></td>
+<td><a href="#var">/var</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Swap</td>
+<td>eigene Partition ohne Dateisystem und ohne Einhängepunkt, oder Swap-Datei</td>
+<td><a href="#swap">Swap</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/media/BENUTZER/LABEL</code></td>
+<td>Wechseldatenträger, automatisch eingehängt</td>
+<td><a href="#einhaengepunkte">Einhängepunkte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/mnt</code></td>
+<td>was der Administrator von Hand einhängt</td>
+<td><a href="#einhaengepunkte">Einhängepunkte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/dev/VG/LV</code>, <code>/dev/mapper/VG-LV</code></td>
+<td>Gerätenamen eines logischen Volumes; beide verweisen auf <code>/dev/dm-N</code></td>
+<td><a href="#lvm">LVM</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Was bekommt eine eigene Partition?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>eigene Partition, weil …</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>allgemein</td>
+<td>Volllaufen begrenzen · Neuinstallation ohne Datenverlust · eigene Einhängeoptionen (<code>noexec</code>) · anderes Dateisystem · <code>/</code> auf schneller SSD, <code>/home</code> und <code>/var</code> auf großer Festplatte · getrennt sichern</td>
+<td><a href="#bereiche">Eigene Partitionen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/home</code></td>
+<td>Neuinstallation ohne Datenverlust (nur einhängen, nicht formatieren); ein volles <code>/home</code> trifft <code>/</code> nicht; Größe nach Zahl der Benutzer und Nutzung</td>
+<td><a href="#home">/home</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/var</code></td>
+<td>auf Servern: Logs, Mail, Datenbanken wachsen; ein volles <code>/var</code> trifft <code>/</code> nicht; gern auf eigener Platte</td>
+<td><a href="#var">/var</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/boot</code></td>
+<td>nötig, wenn der Bootloader <code>/</code> nicht lesen kann: verschlüsselt, unbekanntes Dateisystem, eine Schicht wie LVM; dazu Ausfallsicherheit</td>
+<td><a href="#boot">/boot</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>ESP</td>
+<td>bei UEFI immer</td>
+<td><a href="#esp">ESP</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>BIOS-Boot-Partition</td>
+<td>bei BIOS mit GPT (GRUB)</td>
+<td><a href="#bios-boot">BIOS-Boot-Partition</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>nach Einsatzzweck</td>
+<td>Arbeitsplatz: <code>/home</code> eigen · Server: <code>/var</code> groß, eigene Platte, <code>/home</code> klein · Mehrbenutzersystem: <code>/home</code> groß · kleine VM: eine Partition und Swap-Datei</td>
+<td><a href="#einsatzzweck">Einsatzzweck</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Woran du es erkennst</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Ausgabe</th>
+<th>zeigt</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lsblk</code></td>
+<td>Einhängepunkte in <code>MOUNTPOINTS</code>; Swap als <code>[SWAP]</code>; logische Volumes mit TYPE <code>lvm</code></td>
+<td><a href="#einhaengepunkte">Einhängepunkte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>lsblk -f</code></td>
+<td>ESP: <code>vfat</code>; PV: <code>LVM2_member</code></td>
+<td><a href="#esp">ESP</a>, <a href="#lvm">LVM</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>df -h /var</code></td>
+<td><code>Mounted on /</code>: <code>/var</code> hat keine eigene Partition</td>
+<td><a href="#einhaengepunkte">Einhängepunkte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>gdisk -l</code> · <code>fdisk -l</code></td>
+<td>ESP: <code>EF00</code> · <code>EFI System</code></td>
+<td><a href="#esp">ESP</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>gdisk -l</code> · <code>fdisk -l</code></td>
+<td>PV: <code>8E00</code> · <code>Linux LVM</code></td>
+<td><a href="#lvm">LVM</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ein Verzeichnisbaum; jedes Dateisystem erscheint an einem Einhängepunkt, der vorher existieren muss; dessen alter Inhalt ist verdeckt</td>
+<td><code>/home</code></td>
+<td><a href="#einhaengepunkte">Einhängepunkte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>ESP: FAT (<code>vfat</code>, nach UEFI-Spezifikation FAT32), Einhängepunkt <code>/boot/efi</code></td>
+<td>—</td>
+<td><a href="#esp">ESP</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Typ der ESP: GPT <code>EF00</code> = Typ-GUID <code>C12A7328-F81F-11D2-BA4B-00A0C93EC93B</code>; MBR <code>ef</code> (<code>0xEF</code>)</td>
+<td>—</td>
+<td><a href="#esp">ESP</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>eine ESP reicht für alle Systeme</td>
+<td><code>EFI/Microsoft</code>, <code>EFI/debian</code></td>
+<td><a href="#esp">ESP</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/boot/efi</code> liegt im Baum unter <code>/boot</code>: erst <code>/boot</code> einhängen; in der fstab steht <code>/boot</code> davor</td>
+<td>—</td>
+<td><a href="#fstab-plan">fstab</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>BIOS-Boot-Partition: BIOS + GPT, rund 1 MiB, kein Dateisystem, <code>gdisk</code>-Typ <code>EF02</code></td>
+<td>—</td>
+<td><a href="#bios-boot">BIOS-Boot-Partition</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Zylinder 1024: alte BIOS (CHS) lasen nur bis dorthin; deshalb lag <code>/boot</code> früher klein am Plattenanfang; seit LBA bedeutungslos</td>
+<td>—</td>
+<td><a href="#zylinder-1024">Zylinder 1024</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Größe <code>/boot</code> heute 0,5 bis 1 GiB; ESP 100 MiB bis 1 GiB</td>
+<td>—</td>
+<td><a href="#boot">/boot</a>, <a href="#esp">ESP</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Swap: nach Arbeitsspeicher und Ruhezustand; „doppelter Arbeitsspeicher“ gilt nicht mehr pauschal</td>
+<td>—</td>
+<td><a href="#swap">Swap</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Swap-Tabelle (Red Hat): bis 2 GB → 2× (mit Ruhezustand 3×) · 2–8 GB → 1× (2×) · 8–64 GB → mindestens 4 GB (1,5×) · über 64 GB → mindestens 4 GB (nicht empfohlen)</td>
+<td>8 GB RAM, Laptop: 16 GB</td>
+<td><a href="#swap">Swap</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Swap-Datei: schnell mehr Swap ohne neue Partition</td>
+<td>—</td>
+<td><a href="#swap">Swap</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>LVM: PV → VG → LV</td>
+<td><code>sda3</code> → <code>vg0</code> → <code>root</code></td>
+<td><a href="#lvm">LVM</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>PV = Partition oder ganze Platte</td>
+<td><code>/dev/sda3</code>, <code>/dev/sdb</code></td>
+<td><a href="#lvm">LVM</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Partitionstyp eines PV: Linux LVM, MBR <code>8e</code>, GPT <code>8E00</code></td>
+<td>—</td>
+<td><a href="#lvm">LVM</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Extent: kleinste Einheit; PE auf dem PV, LE im LV; Vorgabe 4 MiB</td>
+<td>—</td>
+<td><a href="#lvm">LVM</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>LV-Größe = Zahl der Extents × Extent-Größe</td>
+<td>256 × 4 MiB = 1 GiB</td>
+<td><a href="#lvm">LVM</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>vergrößern: Extents dazu, dann das Dateisystem; VG voll → neue Platte als PV dazu</td>
+<td>—</td>
+<td><a href="#lvm">LVM</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>verkleinern: erst das Dateisystem, dann das LV; XFS gar nicht</td>
+<td>—</td>
+<td><a href="#lvm">LVM</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/dev/mapper</code>: Bindestrich im Namen verdoppelt</td>
+<td>VG <code>daten-vg</code>, LV <code>web</code> → <code>/dev/mapper/daten--vg-web</code></td>
+<td><a href="#lvm">LVM</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong>„<code>/boot</code> braucht rund 300 MB“</strong> — zu knapp; heute 0,5 bis 1 GiB. (<a href="#boot-groesse">Größe</a>)</li>
+<li><strong>„Die Grenze lag bei 528 MB, weil 1024 Zylinder × 256 Köpfe × 63 Sektoren“</strong> — die Rechnung stimmt nicht (das wären rund 8,4 GB). Merken: <code>/boot</code> endete früher vor Zylinder 1024. (<a href="#zylinder-1024">Zylinder 1024</a>)</li>
+<li><strong>„GRUB liegt immer in <code>/boot/grub</code>“</strong> — bei Debian; Red Hat, Rocky und openSUSE: <code>/boot/grub2</code>. (<a href="#einsatzzweck">Einsatzzweck</a>)</li>
+<li><strong>„Jede Platte muss partitioniert sein, jede Partition trägt ein Dateisystem“</strong> — falsch: ein PV oder Dateisystem kann direkt auf der Platte liegen; Swap, PV und BIOS-Boot-Partition tragen kein Dateisystem. (<a href="#einsatzzweck-ergaenzung">Einsatzzweck (Ergänzung)</a>)</li>
+<li><strong>„<code>C12A7328-…</code> ist die eindeutige Kennung einer ESP“</strong> — es ist die Typ-GUID, gleich für jede ESP. Und eine Platte wird partitioniert, nicht „mit MBR formatiert“. (<a href="#esp">ESP</a>)</li>
+<li><strong>„In der ESP liegen die Kernel“</strong> — mit GRUB nicht; die Kernel liegen in <code>/boot</code>. (<a href="#esp">ESP</a>)</li>
+<li><strong>„Eine Swap-Partition braucht einen bestimmten Typ“</strong> — <code>swapon</code> prüft nur die Kennung von <code>mkswap</code>; Typ <code>82</code>/<code>8200</code> ist ein Etikett. (<a href="#swap">Swap</a>)</li>
+<li><strong>„Swap lagert Speicherseiten des Kernels aus“</strong> — falsch: Seiten von Programmen. (<a href="#swap">Swap</a>)</li>
+<li><strong>„Ein volles <code>/var</code> in <code>/</code> löst eine Kernel Panic aus“</strong> — überzogen: Schreiben scheitert mit <code>No space left on device</code>, Dienste fallen aus. (<a href="#var">/var</a>)</li>
+<li><strong>„<code>/var</code> auf eigener Platte schützt vor Plattenausfall“</strong> — falsch: Das System braucht dann beide Platten; dagegen hilft Spiegelung. (<a href="#eigene-raeume-ergaenzung">Ergänzung</a>)</li>
+<li><strong>„Ein LV heißt nur <code>/dev/VGNAME/LVNAME</code>“</strong> — dazu <code>/dev/mapper/VG-LV</code>; beide verweisen auf <code>/dev/dm-N</code>. (<a href="#lvm-namen">Gerätenamen</a>)</li>
+<li><strong>„Ein LV verkleinert man, indem man Extents entfernt“</strong> — erst das Dateisystem verkleinern, sonst sind Daten weg. (<a href="#vg-voll">VG voll</a>)</li>
+<li><strong>ESP und BIOS-Boot-Partition verwechseln</strong> — UEFI: ESP, FAT, <code>EF00</code>, <code>/boot/efi</code>. BIOS + GPT: <code>EF02</code>, ohne Dateisystem. (<a href="#hardware">BIOS oder UEFI</a>)</li>
+<li><strong>Swap einhängen</strong> — Swap hat keinen Einhängepunkt: fstab <code>none</code>. (<a href="#swap">Swap</a>)</li>
+</ul>
+</details>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Server mit allem in einer Partition.</strong> — Ein Dienst schreibt <code>/var</code> voll, damit ist <code>/</code> voll.</li>
+<li><strong><code>/boot</code> dorthin legen, wo der Bootloader nicht lesen kann.</strong> — Etwa in ein verschlüsseltes <code>/</code>: Der Rechner startet nicht.</li>
+<li><strong>ESP vergessen oder mit ext4 formatieren.</strong> — Die UEFI-Firmware findet keinen Bootloader.</li>
+<li><strong>BIOS, GPT und keine BIOS-Boot-Partition.</strong> — GRUB lässt sich nicht installieren.</li>
+<li><strong>Swap mit <code>mkfs</code> formatieren oder einhängen.</strong> — Swap bekommt <code>mkswap</code> und in der fstab <code>none</code>.</li>
+<li><strong>„Swap = doppelter Arbeitsspeicher“ blind anwenden.</strong> — Bei 64 GB RAM wären das 128 GB.</li>
+<li><strong>Den Kernel in der ESP suchen.</strong> — Mit GRUB liegt er in <code>/boot</code>.</li>
+<li><strong><code>/etc</code> auf eine eigene Partition legen.</strong> — Beim Start fehlt <code>/etc/fstab</code>.</li>
+<li><strong>Bei der Neuinstallation <code>/home</code> formatieren.</strong> — Die Daten sind weg; nur wieder einhängen.</li>
+<li><strong>LV vergrößern, Dateisystem nicht.</strong> — <code>df</code> zeigt weiter die alte Größe.</li>
+<li><strong>LV vor dem Dateisystem verkleinern.</strong> — Daten am Ende werden abgeschnitten.</li>
+<li><strong><code>/dev/mapper/lpic-vm-vg-root</code> schreiben.</strong> — Bindestriche im Namen werden verdoppelt: <code>lpic--vm--vg-root</code>.</li>
+<li class="erg-stoff erg-punkt"><strong><code>pvcreate</code> auf eine Platte mit Partitionstabelle.</strong> — <code>pvcreate</code> lehnt ab. <span class="merker-erg">Ergänzung</span></li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen samt Fallen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, Irrtümer aus dem Alltag unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Merkpunkte:</p>
+<ul>
+<li><strong>ESP in drei Wörtern:</strong> FAT, <code>EF00</code>, <code>/boot/efi</code>.</li>
+<li><strong>Kleinste Einheit in LVM</strong> ist das Extent: LV-Größe = Zahl der Extents × Extent-Größe (Vorgabe 4 MiB).</li>
+<li><strong>Swap ohne Einhängepunkt:</strong> in der fstab <code>none</code>, eingerichtet mit <code>mkswap</code>, nicht mit <code>mkfs</code>.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="../Bereich_102.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Bereich 102: Installation und Paketverwaltung</div></a><a class="blatt blatt--weiter" href="a102_lt_02-einen-bootmanager-installieren.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Einen Bootmanager installieren</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#gesamtbild">Das Gesamtbild: vom Einschalten bis zum Login</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf beim Einschalten</a><a href="#einhaengepunkte">Ein Baum, mehrere Dateisysteme</a><a href="#lsblk-plan" class="stufe3">Wie sehe ich, welche Partition wo eingehängt ist?</a><a href="#fstab-plan" class="stufe3">Wo steht der Plan für den Start?</a><a href="#wurzel" class="stufe3">Was liegt im Wurzeldateisystem?</a><a href="#wechseldatentraeger" class="stufe3">Wohin kommen Wechseldatenträger?</a><a href="#hardware">BIOS oder UEFI: was die Firmware auf der Platte braucht</a><a href="#zylinder-1024" class="stufe3">Warum lag /boot früher am Plattenanfang?</a><a href="#bios-boot" class="stufe3">Was braucht BIOS mit GPT?</a><a href="#esp" class="stufe3">Was braucht UEFI?</a><a href="#boot">/boot: Kernel und Bootloader</a><a href="#boot-dateien" class="stufe3">Was liegt in /boot?</a><a href="#boot-eigen" class="stufe3">Wann braucht /boot eine eigene Partition?</a><a href="#boot-groesse" class="stufe3">Wie groß wird /boot?</a><a href="#bereiche">Eigene Partitionen für /home, /var und Swap</a><a href="#home" class="stufe3">Wozu ein eigenes /home?</a><a href="#var" class="stufe3">Wozu ein eigenes /var?</a><a href="#swap" class="stufe3">Wie wird Swap geplant?</a><a href="#einsatzzweck">Nach Einsatzzweck planen</a><a href="#aufteilungen" class="stufe3">Welche Aufteilung passt zu welchem Rechner?</a><a href="#lvm">LVM: Bereiche, die wachsen können</a><a href="#extents" class="stufe3">Wie groß ist ein logisches Volume?</a><a href="#lvm-schichten" class="stufe3">Wie sehe ich die Schichten?</a><a href="#lvm-namen" class="stufe3">Wie heißt ein logisches Volume?</a><a href="#vg-voll" class="stufe3">Was tun, wenn die Volumengruppe voll ist?</a><a href="#nicht-verwechseln">Nicht verwechseln</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Ein Baum</b><span>Jede Partition erscheint an einem Einhängepunkt; was keinen eigenen hat, liegt in <code>/</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Eigene Partitionen</b><span><code>/home</code> für Benutzerdaten und Neuinstallation, <code>/var</code> gegen Volllaufen auf Servern.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Swap</b><span>Partition oder Datei, ohne Dateisystem; Größe nach Arbeitsspeicher und Ruhezustand.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>/boot</b><span>Kernel, Startabbild, GRUB; eigene Partition, wenn der Bootloader <code>/</code> nicht lesen kann.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Firmware entscheidet</b><span>UEFI braucht eine ESP (FAT, <code>EF00</code>, <code>/boot/efi</code>), BIOS mit GPT eine BIOS-Boot-Partition.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>LVM</b><span>PV → VG → LV aus Extents; Bereiche wachsen, auch über Platten.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Schreibweise in der Prüfung</span></div><div class="legende-zeile"><div class="legende-ding">Einhängepunkt</div><div class="legende-text">„mount point"</div></div><div class="legende-zeile"><div class="legende-ding">Wurzeldateisystem</div><div class="legende-text">„root filesystem", „/ (root) filesystem"</div></div><div class="legende-zeile"><div class="legende-ding">eigene Partition</div><div class="legende-text">„separate partition", „allocate filesystems … to separate partitions or disks"</div></div><div class="legende-zeile"><div class="legende-ding">Swap</div><div class="legende-text">„swap space", „swap partition", „swap file"</div></div><div class="legende-zeile"><div class="legende-ding">Ruhezustand</div><div class="legende-text">„hibernation", „suspend to disk"</div></div><div class="legende-zeile"><div class="legende-ding">EFI-Systempartition</div><div class="legende-text">„EFI System Partition (ESP)"</div></div><div class="legende-zeile"><div class="legende-ding">BIOS-Boot-Partition</div><div class="legende-text">„BIOS boot partition"</div></div><div class="legende-zeile"><div class="legende-ding">Zylinder-1024-Grenze</div><div class="legende-text">„1024 cylinder limit", „CHS", „LBA"</div></div><div class="legende-zeile"><div class="legende-ding">LVM</div><div class="legende-text">„Logical Volume Manager"</div></div><div class="legende-zeile"><div class="legende-ding">physisches Volume, Volumengruppe, logisches Volume</div><div class="legende-text">„physical volume (PV)", „volume group (VG)", „logical volume (LV)"</div></div><div class="legende-zeile"><div class="legende-ding">Extent</div><div class="legende-text">„physical extent (PE)", „logical extent (LE)"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

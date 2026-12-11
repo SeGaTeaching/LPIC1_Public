@@ -1,0 +1,1259 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-3)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hardware-Einstellungen ermitteln und konfigurieren · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_101.html">Bereich 101</a><span>›</span>Hardware-Einstellungen ermitteln und konfigurieren</nav><p class="auftakt-etikett">Lerntext · Bereich 101</p><h1 class="auftakt-titel">Hardware-Einstellungen ermitteln und konfigurieren</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>101.1 Hardware-Einstellungen ermitteln und konfigurieren (/sys · /proc · /dev · modprobe · lsmod · lspci · lsusb · sysfs · udev · dbus)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>2</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>15 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 101: Systemarchitektur</summary><div class="nav-wechsler-liste"><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 101</div><a href="../Bereich_101.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html" class="hier">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="a101_lt_02-das-system-starten.html">Das System starten</a><a href="a101_lt_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a101_ka_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="a101_ka_02-das-system-starten.html">Das System starten</a><a href="a101_ka_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a101_ue_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="a101_ue_02-das-system-starten.html">Das System starten</a><a href="a101_ue_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a101_mu_01-hardware-ermitteln-und-konfigurieren-level1.html">Hardware-Einstellungen ermitteln und konfigurieren – Level 1</a><a href="a101_mu_01-hardware-ermitteln-und-konfigurieren-level2.html">Hardware-Einstellungen ermitteln und konfigurieren – Level 2</a><a href="a101_mu_02-das-system-starten-level1.html">Das System starten – Level 1</a><a href="a101_mu_02-das-system-starten-level2.html">Das System starten – Level 2</a><a href="a101_mu_03-runlevel-und-ziele-wechseln-level1.html">Runlevel und Ziele wechseln, herunterfahren – Level 1</a><a href="a101_mu_03-runlevel-und-ziele-wechseln-level2.html">Runlevel und Ziele wechseln, herunterfahren – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#gesamtbild">Das Gesamtbild: vom Gerät bis zur Gerätedatei</a></li><li><a href="#firmware">Geräte im Firmware-Setup ein- und ausschalten</a></li><li><a href="#lspci">Was im Rechner steckt: lspci und lsusb</a></li><li><a href="#proc-sys">/proc und /sys: der Kernel zeigt, was er weiß</a></li><li><a href="#module">Kernelmodule: Treiber zum Nachladen</a></li><li><a href="#dev">Gerätedateien und Massenspeicher: /dev</a></li><li><a href="#udev">udev, Hotplug und D-Bus</a></li><li><a href="#usb">USB-Geräte handhaben</a></li><li><a href="#nicht-verwechseln">Nicht verwechseln</a></li><li><a href="#fehlersuche">Wenn ein Gerät nicht geht</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Ein Rechner besteht aus vielen Geräten: Netzwerkchip, Soundchip, Platten, USB-Anschlüsse, dazu alles, was man ansteckt. Linux muss jedes Gerät erkennen, den passenden Treiber laden und es für Programme benutzbar machen. Meist geschieht das von selbst. Als Administrator musst du aber nachsehen können, was im Rechner steckt, welcher Treiber ein Gerät bedient und wie man ein Gerät abschaltet.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>erklären, was vom Anstecken eines Geräts bis zu seiner Gerätedatei passiert — <a href="#gesamtbild">Gesamtbild</a></li>
+<li>Geräte auf der Hauptplatine im Firmware-Setup ein- und ausschalten — <a href="#firmware">Firmware-Setup</a></li>
+<li>auflisten, was an PCI und USB hängt — <a href="#lspci">lspci und lsusb</a></li>
+<li>Hardware-Ressourcen in <code>/proc</code> und Geräte in <code>/sys</code> finden — <a href="#proc-sys">/proc und /sys</a></li>
+<li>Treiber mit <code>lsmod</code>, <code>modinfo</code> und <code>modprobe</code> anzeigen, laden, entladen und sperren — <a href="#module">Kernelmodule</a></li>
+<li>Massenspeicher an ihren Gerätenamen in <code>/dev</code> unterscheiden — <a href="#dev">/dev</a></li>
+<li>erklären, was udev und D-Bus tun, und USB-Geräte handhaben — <a href="#udev">udev und D-Bus</a>, <a href="#usb">USB</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Der Lehrbuch-Rechner.</strong> Erklärt wird an einem <strong>Lehrbuch-PC</strong>, denselben benutzen 102.1 und 102.2: x86_64-Prozessor, UEFI als Firmware (<a href="#firmware">Firmware-Setup</a>), Debian, eine SATA-Platte <code>/dev/sda</code> (zu den Namen: <a href="#massenspeicher">Massenspeicher</a>) und ein DVD-Laufwerk; ein USB-Stick erscheint als <code>/dev/sdb</code>. Du arbeitest mit einem normalen Benutzerkonto.</p>
+<p>Die Terminal-Kästen zeigen einen zweiten Rechner: eine <strong>virtuelle Maschine</strong> (VM) mit Debian 13 auf einem arm64-Prozessor. Ihre Geräte baut die Virtualisierung VMware nach; in <code>lspci</code> steht deshalb oft „VMware“. Die meisten Treiber sind dieselben wie auf einem PC, etwa <code>nvme</code>, <code>e1000e</code>, <code>xhci_hcd</code>. Die VM hat die Systemplatte <code>/dev/nvme0n1</code> und zwei SATA-Platten <code>sda</code> und <code>sdb</code>.</p>
+<p>Wo der Lehrbuch-PC anders aussieht, steht es unter dem Kasten. Versionen, Namen, Zeiten und Zahlen weichen bei dir ab; Aufbau und Bedeutung sind gleich.</p>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Das Gesamtbild: vom Gerät bis zur Gerätedatei</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, wie die Teile zusammenspielen, wenn Linux ein Gerät in Betrieb nimmt — am Beispiel eines USB-Sticks —, und wo du jeden Schritt siehst oder beeinflusst; jedes Kapitel sagt, welche der Schritte ①–⑥ aus der Grafik unten es zeigt.</p>
+<p>Der Vergleich durch den ganzen Text ist das <strong>Haus</strong> aus <a href="a101_lt_02-das-system-starten.html#wer-ist-wer">101.2</a>, hier mit fünf Rollen. Der Rechner ist ein Haus, die Geräte sind seine Einrichtung, die Busse seine Leitungen. Ob ein eingebautes Gerät überhaupt eingeschaltet ist, entscheidet der <strong>Pförtner</strong> (die Firmware) an seinem Schaltpult, noch bevor Linux startet. Im Betrieb führt der <strong>Hausverwalter</strong> (der Kernel) das Haus: Er bemerkt jedes neue Gerät und trägt es in sein Inventarbuch ein.</p>
+<p>Bedienen kann der Hausverwalter ein Gerät nur mit der passenden <strong>Fachkraft</strong> (dem Treiber, meist als Modul nachgeladen). Wen er holt, entscheidet der <strong>Haustechniker</strong> (udev) nach seinen Regeln. Die Anschlussdose (die Gerätedatei) setzt der Hausverwalter, der Haustechniker beschriftet sie und regelt, wer sie benutzen darf. Zuletzt sagt die <strong>Hausdurchsage</strong> (D-Bus) allen Programmen Bescheid.</p>
+<p>Der Haustechniker ist nicht der Hausmeister aus 101.2 (init, also systemd): Der Hausmeister startet morgens alle Dienste, darunter den Haustechniker; der Haustechniker kümmert sich danach nur um Geräte. Der Vergleich endet bei den Hardware-Ressourcen IRQ, E/A-Port und DMA: Für sie hat das Haus kein Gegenstück.</p>
+<figure class="schema">
+<svg viewBox="0 20 680 300" role="img" aria-label="Sechs Schritte nebeneinander, gelb die Hardware, grün udev mit seinen Regeln, grau was von selbst läuft: 1 Gerät am Bus, 2 Kernel erkennt und trägt es in /sys ein, 3 udev lädt das Modul, 4 Treiber übernimmt und die Gerätedatei /dev/sdb entsteht, 5 udev setzt Rechte und Links, 6 D-Bus meldet es den Programmen. Darüber, wo man den Schritt sieht oder beeinflusst, orange die Befehle, grün das Firmware-Setup und die Orte mit Einstellungen, grau was man nur liest: Firmware-Setup und lspci, lsusb bei Schritt 1; /sys und /proc bei Schritt 2; lsmod, modprobe und /etc/modprobe.d bei Schritt 3; ls -l /dev bei Schritt 4; /etc/udev/rules.d bei Schritt 5.">
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#C4CAD9">
+<text x="61" y="44" fill="#7FC8A9">Firmware-Setup</text><text x="61" y="60" font-family="monospace" fill="#E9AE93">lspci lsusb</text>
+<text x="168" y="60" font-family="monospace" fill="#C4CAD9">/sys /proc</text>
+<text x="275" y="44" font-family="monospace" fill="#E9AE93">lsmod modprobe</text><text x="275" y="60" font-family="monospace" fill="#7FC8A9">/etc/modprobe.d</text>
+<text x="382" y="60" font-family="monospace" fill="#E9AE93">ls -l /dev</text>
+<text x="489" y="60" font-family="monospace" fill="#7FC8A9">/etc/udev/rules.d</text>
+<text x="596" y="60">Dateimanager</text>
+</g>
+<g stroke="#5E6A80" stroke-width="1" stroke-dasharray="3 3">
+<line x1="61" y1="68" x2="61" y2="118"/><line x1="168" y1="68" x2="168" y2="118"/><line x1="275" y1="68" x2="275" y2="118"/><line x1="382" y1="68" x2="382" y2="118"/><line x1="489" y1="68" x2="489" y2="118"/><line x1="596" y1="68" x2="596" y2="118"/>
+</g>
+<defs><marker id="pfeil1011" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="14" y="120" width="94" height="80" rx="6" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="61" y="140" font-size="14">①</text><text x="61" y="160">Gerät</text><text x="61" y="176">am Bus</text><text x="61" y="192" fill="#C4CAD9" font-size="10">USB, PCI</text>
+<rect x="121" y="120" width="94" height="80" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="168" y="140" font-size="14">②</text><text x="168" y="160">Kernel</text><text x="168" y="176">erkennt</text><text x="168" y="192" fill="#C4CAD9" font-size="10">meldet udev</text>
+<rect x="228" y="120" width="94" height="80" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="275" y="140" font-size="14">③</text><text x="275" y="160">udev lädt</text><text x="275" y="176">das Modul</text><text x="275" y="192" fill="#C4CAD9" font-size="10">usb_storage</text>
+<rect x="335" y="120" width="94" height="80" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="382" y="140" font-size="14">④</text><text x="382" y="160">Treiber</text><text x="382" y="176">übernimmt</text><text x="382" y="192" fill="#C4CAD9" font-size="10" font-family="monospace">/dev/sdb</text>
+<rect x="442" y="120" width="94" height="80" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="489" y="140" font-size="14">⑤</text><text x="489" y="160">udev setzt</text><text x="489" y="176">Rechte, Links</text><text x="489" y="192" fill="#C4CAD9" font-size="10">nach Regeln</text>
+<rect x="549" y="120" width="94" height="80" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="596" y="140" font-size="14">⑥</text><text x="596" y="160">D-Bus</text><text x="596" y="176">meldet es</text><text x="596" y="192" fill="#C4CAD9" font-size="10">den Programmen</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" marker-end="url(#pfeil1011)">
+<line x1="108" y1="160" x2="119" y2="160"/><line x1="215" y1="160" x2="226" y2="160"/><line x1="322" y1="160" x2="333" y2="160"/><line x1="429" y1="160" x2="440" y2="160"/><line x1="536" y1="160" x2="547" y2="160"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="14" y="240">gelb: Hardware · grün: Regeln und Einstellungen, hier greifst du ein · grau: läuft von selbst · orange: Befehl</text>
+<text x="14" y="262">Beim Start (Coldplug) laufen die Schritte ②–⑥ für jedes Gerät, das schon steckt.</text>
+<text x="14" y="284">Im Betrieb (Hotplug) laufen sie für jedes Gerät, das man ansteckt.</text>
+</g>
+</svg>
+<figcaption>Vom Gerät zur Gerätedatei, am Beispiel eines USB-Sticks. Darüber: wo man den Schritt sieht oder beeinflusst.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Gattung</strong>, andere ein <strong>bestimmtes Programm</strong>, einen <strong>Ort</strong>, eine <strong>Datei</strong>, eine <strong>Einstellung</strong>, eine <strong>Technik</strong> oder einen <strong>Zustand</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Peripherie (peripheral devices)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Geräte am Rechner; „integriert“ heißt: auf der Hauptplatine eingebaut</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Einrichtung des Hauses</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Firmware: BIOS, UEFI<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Startsoftware der Hauptplatine; läuft, bevor Linux startet</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Pförtner</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Firmware-Setup (BIOS/UEFI setup)<span class="steckbrief-art">Einstellung</span></p><p class="steckbrief-text">Menü der Firmware beim Einschalten; schaltet Geräte der Hauptplatine ein und aus</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>das Schaltpult des Pförtners</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Bus: PCI, PCI Express, USB<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Verbindung, an der Geräte hängen und über die sie mit dem Prozessor sprechen</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Leitungen im Haus</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Kernel<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Der Kern von Linux; erkennt Geräte und steuert sie über Treiber</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Hausverwalter</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Treiber (driver), Kernelmodul (kernel module)</p><p class="steckbrief-text"><strong>Programmteil</strong> des Kernels, der eine Geräteart bedient; als Modul bei Bedarf nachladbar</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Fachkraft für ein Gerät</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/modprobe.d/</code><span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Einstellungen für Module: Parameter, Sperren</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Dienstanweisungen für die Fachkräfte</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/proc</code><span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Virtuelles Dateisystem mit Werten des Kernels und der Prozesse</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Anzeigetafel des Hausverwalters</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/sys</code>, sysfs<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Virtuelles Dateisystem; Geräte, Busse und Treiber als Baum</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>das Inventarbuch des Hausverwalters</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Gerätedatei (device file) in <code>/dev</code></p><p class="steckbrief-text"><strong>Datei,</strong> über die Programme ein Gerät ansprechen</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Anschlussdose mit Namensschild</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">udev</p><p class="steckbrief-text"><strong>bestimmtes Programm</strong> (ein Dienst), der Gerätemanager (device manager): reagiert nach Regeln auf die Meldungen des Kernels</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Haustechniker</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Hotplug, Coldplug<span class="steckbrief-art">Zustand</span></p><p class="steckbrief-text">Gerät im Betrieb angesteckt · Gerät bei ausgeschaltetem Rechner angeschlossen, beim Start erkannt</p></section><section class="steckbrief"><p class="steckbrief-titel">D-Bus<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Nachrichtenbus (message bus), über den Programme einander Ereignisse melden</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Hausdurchsage</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">IRQ, E/A-Port, DMA</p><p class="steckbrief-text"><strong>Nummern und Adressen,</strong> über die ein Gerät mit dem Prozessor verkehrt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>— (hier endet der Vergleich)</dd></div></dl></section></div>
+<p>Zwei Paare setzt man leicht gleich. <strong>Gerät und Treiber:</strong> <code>lspci</code> zeigt das Gerät, <code>lsmod</code> den Treiber — ein Gerät ohne Treiber ist trotzdem da. <strong><code>/proc</code> und <code>/sys</code>:</strong> beide virtuell; <code>/proc</code> ist die ältere Sammelstelle für Kernel- und Prozesswerte, <code>/sys</code> der geordnete Baum der Geräte.</p>
+<h3 id="ablauf">Der Ablauf: ein Gerät kommt dazu</h3>
+<p>Die Übersicht ordnet die sechs Schritte aus der Grafik. Schritte sind die Stationen, die ein Gerät durchläuft (①–⑥ wie in der Grafik), Kapitel sind die Abschnitte dieses Textes. Mit den Startschritten ①–⑦ aus 102.1, 102.2 und <a href="a101_lt_02-das-system-starten.html#gesamtbild">101.2</a> haben diese Schritte nichts zu tun.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">①</span><div class="staffel-inhalt"><p class="staffel-wer">Hardware</p><p class="staffel-text">Das Gerät hängt an einem Bus; den Anschluss dafür hat die Firmware eingeschaltet</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Stick am USB-Anschluss</dd></div><div><dt>Mehr in</dt><dd><a href="#firmware">Firmware-Setup</a>, <a href="#lspci">lspci und lsusb</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">②</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Erkennt das Gerät, trägt es in <code>/sys</code> ein, meldet es an udev</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>neues USB-Gerät</dd></div><div><dt>Mehr in</dt><dd><a href="#proc-sys">/proc und /sys</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">③</span><div class="staffel-inhalt"><p class="staffel-wer">udev</p><p class="staffel-text">Lädt nach seinen Regeln das passende Modul</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>usb_storage</code></dd></div><div><dt>Mehr in</dt><dd><a href="#module">Kernelmodule</a>, <a href="#udev">udev</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">④</span><div class="staffel-inhalt"><p class="staffel-wer">Treiber, Kernel</p><p class="staffel-text">Der Treiber übernimmt das Gerät; der Kernel legt die Gerätedatei an</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/dev/sdb</code></dd></div><div><dt>Mehr in</dt><dd><a href="#dev">/dev</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑤</span><div class="staffel-inhalt"><p class="staffel-wer">udev</p><p class="staffel-text">Setzt Rechte und Eigentümer, legt symbolische Links an (zweite Namen, die auf die Gerätedatei zeigen, <a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6</a>)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Gruppe <code>disk</code></dd></div><div><dt>Mehr in</dt><dd><a href="#udev">udev</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑥</span><div class="staffel-inhalt"><p class="staffel-wer">D-Bus</p><p class="staffel-text">Meldet das neue Gerät den Programmen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Dateimanager zeigt den Stick</dd></div><div><dt>Mehr in</dt><dd><a href="#dbus">D-Bus</a></dd></div></dl></div></li></ol>
+<p>Alle sechs Schritte laufen von selbst. Dauerhaft greifst du nur an drei Stellen ein: im Firmware-Setup (①), in <code>/etc/modprobe.d</code> (③) und in <code>/etc/udev/rules.d</code> (⑤). Von Hand lädst und entlädst du Module mit <code>modprobe</code> (③); alles andere siehst du nur nach.</p>
+<p>Geht ein Gerät nicht, gehst du dieselben Schritte durch; die Übersicht dazu steht nach den Kapiteln unter <a href="#fehlersuche">Wenn ein Gerät nicht geht</a>.</p>
+<p>Die Kapitel folgen den Schritten: ① das Firmware-Setup, ① und ② <code>lspci</code> und <code>lsusb</code>, ② <code>/proc</code> und <code>/sys</code>, ③ die Kernelmodule, ④ die Gerätedateien in <code>/dev</code>. udev und D-Bus kommen danach, obwohl udev schon in ③ das Modul lädt: Ihr Kapitel erklärt vor allem ⑤ und ⑥ und braucht dafür die Gerätedateien aus ④. Zuletzt wendet das Kapitel über USB alle Schritte an.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Gerät am Bus → Kernel erkennt (<code>/sys</code>) → udev lädt das Modul → Gerätedatei in <code>/dev</code> → udev setzt Rechte → D-Bus sagt es den Programmen.</p>
+</blockquote>
+<h2 id="firmware" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Geräte im Firmware-Setup ein- und ausschalten</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ① im <a href="#gesamtbild">Gesamtbild</a>: Ob ein Gerät überhaupt am Bus erscheint, entscheidet die Firmware, bevor Linux startet.</p>
+<p>Der Soundchip auf der Hauptplatine wird nie gebraucht, oder ein eingebautes Gerät stört. Linux soll es gar nicht erst zu sehen bekommen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 230" role="img" aria-label="Schritt 1: Im Firmware-Setup, erreichbar mit Entf oder F2 beim Einschalten, steht Onboard Audio auf Disabled und Onboard LAN auf Enabled. Auf der Hauptplatine ist der Soundchip damit aus, Netzwerkchip und USB-Controller bleiben an. Linux sieht in lspci nur, was eingeschaltet ist: Netzwerk und USB. Ein abgeschaltetes Gerät fehlt auch in lspci, anders als bei einer Sperre in /etc/modprobe.d.">
+<defs><marker id="pf1011a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="22" font-size="11" fill="#C4CAD9">Was die Firmware abschaltet, sieht Linux nicht</text>
+<rect x="20" y="45" width="200" height="120" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="120" y="68" font-weight="700">① Firmware-Setup</text>
+<text x="120" y="88" font-size="11" fill="#C4CAD9">Taste Entf oder F2</text>
+<text x="120" y="116" font-family="monospace" font-size="10.5">Onboard Audio: Disabled</text>
+<text x="120" y="138" font-family="monospace" font-size="10.5">Onboard LAN: Enabled</text>
+<rect x="250" y="40" width="190" height="130" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="345" y="60" font-weight="700">Hauptplatine</text>
+<rect x="262" y="74" width="80" height="34" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="302" y="96" font-size="11" fill="#C4CAD9">Sound: aus</text>
+<rect x="350" y="74" width="80" height="34" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="390" y="96" font-size="11">LAN</text>
+<rect x="262" y="120" width="168" height="34" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="346" y="142" font-size="11">USB-Controller</text>
+<rect x="470" y="60" width="190" height="90" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="565" y="84" font-weight="700">Linux</text>
+<text x="565" y="106" font-family="monospace" fill="#E9AE93">lspci</text>
+<text x="565" y="128" font-size="11" fill="#C4CAD9">zeigt LAN und USB</text>
+<text x="340" y="205" font-size="10.5" fill="#C4CAD9">Abgeschaltet fehlt ein Gerät auch in lspci, gesperrt in /etc/modprobe.d steht es dort noch</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="220" y1="105" x2="246" y2="105" stroke="#7FC8A9" marker-end="url(#pf1011a)"/>
+<line x1="440" y1="105" x2="466" y2="105" stroke="#C4CAD9" marker-end="url(#pf1011a)"/>
+</g>
+</svg>
+<figcaption>Das Firmware-Setup (Schritt ①): grün wie im Gesamtbild die Einstellung, gelb die Hardware, orange der Befehl.</figcaption>
+</figure>
+
+<p>Die Firmware ist die Startsoftware der Hauptplatine, BIOS (alt) oder UEFI (neu). Sie hat ein eigenes Menü, das <strong>Firmware-Setup</strong> — im Vergleich das Schaltpult des Pförtners.</p>
+<p>Was die Firmware beim Start tut, zeigt <a href="a101_lt_02-das-system-starten.html#firmware">101.2 › Firmware</a>. Das Setup erreichst du mit einer Taste kurz nach dem Einschalten, oft Entf oder F2; welche, steht beim Start auf dem Bildschirm oder im Handbuch der Hauptplatine. Dort schaltest du Geräte der Hauptplatine ein und aus, bevor Linux startet. Was eingeschaltet ist, nimmt Linux danach von selbst in Betrieb.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Welche Geräte lassen sich dort schalten? — <a href="#peripherie">integrierte Peripherie</a></li>
+<li>Wie schalte ich ein Gerät ab, und was sieht Linux dann? — <a href="#firmware-abschalten">abschalten</a></li>
+</ul>
+<h3 id="peripherie">Welche Geräte lassen sich dort schalten?</h3>
+<p>In der Grafik oben sind das die gelben Geräte auf der Hauptplatine.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>Integrierte Peripherie (integrated peripherals)</strong> sind Geräte, die fest auf der Hauptplatine sitzen: Sound, Netzwerk, USB-Anschlüsse, serielle Schnittstelle, Kartenleser. Im Firmware-Setup lassen sich die meisten einzeln ein- und ausschalten; was genau, hängt von der Hauptplatine ab.</p>
+</blockquote>
+<h3 id="firmware-abschalten">Wie schalte ich ein Gerät ab, und was sieht Linux dann?</h3>
+<p>In der Grafik oben ist das der Schalter <code>Onboard Audio: Disabled</code> am Schaltpult.</p>
+<p>Typische Einstellungen im Setup:</p>
+<div class="legende"><div class="legende-kopf"><span>Einstellung</span><span>wirkt</span></div><div class="legende-zeile"><div class="legende-ding">Onboard Audio, Onboard LAN, USB Controller: Enabled/Disabled</div><div class="legende-text">schaltet das eingebaute Gerät ein oder aus</div></div><div class="legende-zeile"><div class="legende-ding">Boot Order</div><div class="legende-text">Reihenfolge, in der die Firmware Startgeräte probiert (<a href="a101_lt_02-das-system-starten.html#gesamtbild">101.2</a>)</div></div><div class="legende-zeile"><div class="legende-ding">Virtualisierung der CPU (Intel VT-x, AMD-V)</div><div class="legende-text">erlaubt virtuelle Maschinen</div></div></div>
+<p>Ein abgeschaltetes Gerät ist für Linux nicht da. Es fehlt in <code>lspci</code>, und kein Treiber wird geladen. Das ist der Unterschied zu einer Sperre in Linux selbst (<a href="#modprobe-d">modprobe.d</a>): Dort bleibt das Gerät sichtbar, nur sein Treiber lädt nicht.</p>
+<p>Ältere BIOS-Setups boten außerdem an, die Hardware-Ressourcen einzelner Geräte von Hand einzustellen: IRQ und DMA-Kanal (<a href="#ressourcen">Ressourcen</a>). Heute verteilen Firmware und Kernel sie selbst.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Fehlt ein eingebautes Gerät in <code>lspci</code>, liegt es nicht am Treiber. Erst im Firmware-Setup nachsehen, ob es abgeschaltet ist.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="firmware-setup-ergaenzung">Firmware-Setup <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>Ältere BIOS-Rechner halten beim Start an, wenn keine Tastatur steckt. Eine Einstellung wie „Halt on: No Errors“ schaltet das ab — wichtig für Server ohne Tastatur.</li>
+</ul>
+</section><h2 id="lspci" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Was im Rechner steckt: lspci und lsusb</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ① und ② im <a href="#gesamtbild">Gesamtbild</a>: Welche Geräte hängen an welchem Bus, und hat der Kernel sie erkannt?</p>
+<p>Du willst wissen, welche Netzwerkkarte im Rechner steckt oder ob der angesteckte Stick überhaupt erkannt wurde.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 270" role="img" aria-label="Schritte 1 und 2: Zwei Busse, zwei Befehle. lspci listet die Geräte an PCI und PCI Express, etwa Netzwerkchip, Sound, SATA- und NVMe-Controller, jedes mit einer Adresse Bus:Gerät.Funktion. lsusb listet die Geräte am USB, etwa Maus, Tastatur, Stick und Hubs, jedes mit Bus, Gerätenummer und ID Hersteller:Produkt. Mit lspci -k bzw. lsusb -t kommt zu jedem Gerät der Treiber dazu.">
+<defs><marker id="pf1011b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="110" y="30" width="120" height="36" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="170" y="53" font-family="monospace" font-weight="700">lspci</text>
+<rect x="450" y="30" width="120" height="36" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="510" y="53" font-family="monospace" font-weight="700">lsusb</text>
+<rect x="20" y="96" width="300" height="104" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="170" y="118" font-weight="700">PCI, PCI Express</text>
+<text x="170" y="142" font-size="11">Netzwerk · Sound · SATA · NVMe</text>
+<text x="170" y="164" font-family="monospace" font-size="11">02:00.0</text>
+<text x="170" y="186" font-size="10.5" fill="#C4CAD9">Adresse Bus:Gerät.Funktion</text>
+<rect x="360" y="96" width="300" height="104" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="510" y="118" font-weight="700">USB</text>
+<text x="510" y="142" font-size="11">Maus · Tastatur · Stick · Hubs</text>
+<text x="510" y="164" font-family="monospace" font-size="11">Bus 001 Device 002</text>
+<text x="510" y="186" font-size="10.5" fill="#C4CAD9">ID Hersteller:Produkt</text>
+<rect x="20" y="220" width="640" height="36" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="340" y="243" font-family="monospace" font-size="11" fill="#E9AE93">lspci -k · lsusb -t: dazu der Treiber jedes Geräts</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="170" y1="66" x2="170" y2="92" stroke="#E9AE93" marker-end="url(#pf1011b)"/>
+<line x1="510" y1="66" x2="510" y2="92" stroke="#E9AE93" marker-end="url(#pf1011b)"/>
+</g>
+</svg>
+<figcaption>Zwei Busse, zwei Befehle (Schritte ① und ②): gelb wie im Gesamtbild die Hardware, orange die Befehle, gestrichelt die Optionen für die Treiber.</figcaption>
+</figure>
+
+<p>Geräte hängen an einem <strong>Bus</strong>, einer gemeinsamen Verbindung zum Prozessor — im Vergleich den Leitungen im Haus. Im Rechner sind es vor allem zwei: <strong>PCI</strong> bzw. sein Nachfolger <strong>PCI Express</strong> für eingebaute Geräte und Steckkarten, <strong>USB</strong> für Geräte zum Anstecken.</p>
+<p>Für jeden Bus gibt es einen Befehl, der auflistet, was daran hängt: <code>lspci</code> und <code>lsusb</code>. Beide lesen nur und laufen ohne die Rechte des Administrators root. Du tippst sie, wenn du nachsehen willst; eingerichtet wird dabei nichts.</p>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Welche Geräte hängen am PCI-Bus? — <a href="#lspci-befehl">lspci</a></li>
+<li>Welcher Treiber bedient ein PCI-Gerät? — <a href="#lspci-treiber">lspci -k</a></li>
+<li>Welche Geräte hängen am USB? — <a href="#lsusb">lsusb</a></li>
+<li>Wie hängen die USB-Geräte zusammen? — <a href="#lsusb-baum">lsusb -t</a></li>
+</ul>
+<h3 id="lspci-befehl">Welche Geräte hängen am PCI-Bus?</h3>
+<p>In der Grafik oben ist das der linke Befehl, <code>lspci</code>, mit den Geräten an PCI und PCI Express.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lspci</code></span></div><div class="befehl-text">Geräte am PCI-Bus (auch PCI Express) auflisten</div></div></div>
+<p>Ohne Option zeigt <code>lspci</code> jedes Gerät mit einer Zeile:</p>
+<!--kurz -7-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lspci</span></span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-aus">01:00.0 USB controller: VMware USB1.1 UHCI Controller</span>
+<span class="t-zeile t-aus">01:01.0 Audio device: VMware HD Audio Controller (rev 09)</span>
+<span class="t-zeile t-aus">01:02.0 USB controller: VMware USB2 EHCI Controller</span>
+<span class="t-zeile t-aus">01:03.0 SATA controller: VMware SATA AHCI controller</span>
+<span class="t-zeile t-aus">02:00.0 Ethernet controller: Intel Corporation 82574L Gigabit Network Connection</span>
+<span class="t-zeile t-aus">0a:00.0 USB controller: VMware Device 077a</span>
+<span class="t-zeile t-aus">12:00.0 Non-Volatile memory controller: VMware NVMe SSD Controller</span></code></pre></div>
+<p>Abgedruckt sind die letzten Zeilen; davor stehen über 30 Brücken (<code>PCI bridge</code>), über die die Geräte angebunden sind. So liest du eine Zeile:</p>
+<div class="legende"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">Adresse am Anfang, etwa <code>02:00.0</code></div><div class="legende-text">Ort am PCI-Bus, hexadezimal (Ziffern 0–9 und a–f): Bus <code>02</code>, Gerät <code>00</code>, Funktion <code>0</code></div></div><div class="legende-zeile"><div class="legende-ding">Text nach der Adresse bis zum nächsten Doppelpunkt</div><div class="legende-text">Geräteklasse, etwa <code>Ethernet controller</code>, <code>USB controller</code>, <code>SATA controller</code></div></div><div class="legende-zeile"><div class="legende-ding">Rest der Zeile</div><div class="legende-text">Hersteller und Modell</div></div></div>
+<p>Die Liste sieht aus wie bei einem PC: Sound, Netzwerk, SATA, NVMe, drei USB-Controller. Nur die Herstellernamen lauten meist „VMware“, weil die VM ihre Geräte nachbaut.</p>
+<h3 id="lspci-treiber">Welcher Treiber bedient ein PCI-Gerät?</h3>
+<p>In der Grafik oben ist das die gestrichelte Zeile unten, mit <code>lspci -k</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lspci -k</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">(<em>kernel</em>) zu jedem Gerät der Treiber in Gebrauch und die möglichen Module</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lspci -v</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">ausführlich: zusätzlich IRQ, Speicherbereiche, Fähigkeiten (<a href="#ressourcen">Ressourcen</a>); vollständig nur für root; zum Nachschlagen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lspci -s 02:00.0</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">nur das Gerät mit dieser Adresse; zum Nachschlagen</div></div></div>
+<p>Welcher Treiber ein Gerät bedient, zeigt <code>-k</code> (<em>kernel</em>):</p>
+<!--kurz -12-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lspci -k</span></span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-aus">02:00.0 Ethernet controller: Intel Corporation 82574L Gigabit Network Connection</span>
+<span class="t-zeile t-aus">    Subsystem: VMware Device 07d0</span>
+<span class="t-zeile t-aus">    Kernel driver in use: e1000e</span>
+<span class="t-zeile t-aus">    Kernel modules: e1000e</span>
+<span class="t-zeile t-aus">0a:00.0 USB controller: VMware Device 077a</span>
+<span class="t-zeile t-aus">    Subsystem: VMware Device 077a</span>
+<span class="t-zeile t-aus">    Kernel driver in use: xhci_hcd</span>
+<span class="t-zeile t-aus">    Kernel modules: xhci_pci</span>
+<span class="t-zeile t-aus">12:00.0 Non-Volatile memory controller: VMware NVMe SSD Controller</span>
+<span class="t-zeile t-aus">    Subsystem: VMware NVMe SSD Controller</span>
+<span class="t-zeile t-aus">    Kernel driver in use: nvme</span>
+<span class="t-zeile t-aus">    Kernel modules: nvme</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Unter einem Gerät stehen bis zu drei eingerückte Zeilen</div><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Subsystem:</code></div><div class="legende-text">Hersteller der Baugruppe, in der der Chip steckt</div></div><div class="legende-zeile"><div class="legende-ding"><code>Kernel driver in use:</code></div><div class="legende-text">der Treiber, der das Gerät gerade bedient; fehlt, wenn es keinen hat</div></div><div class="legende-zeile"><div class="legende-ding"><code>Kernel modules:</code></div><div class="legende-text">die Module, die dieses Gerät bedienen könnten; fehlt, wenn der Treiber fest im Kernel steckt</div></div></div>
+<p>Ein Treiber ist ein Stück des Kernels; die meisten lassen sich als <strong>Modul</strong> nachladen (<a href="#module">Kernelmodule</a>). Treiber und Modul können verschieden heißen: Der USB-Controller <code>0a:00.0</code> wird vom Treiber <code>xhci_hcd</code> bedient, der im Modul <code>xhci_pci</code> steckt. Den Brücken weiter oben fehlt die Zeile <code>Kernel modules:</code>, weil ihr Treiber <code>pcieport</code> fest im Kernel steckt.</p>
+<h3 id="lsusb">Welche Geräte hängen am USB?</h3>
+<p>In der Grafik oben ist das der rechte Befehl, <code>lsusb</code>, mit den Geräten am USB.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lsusb</code></span></div><div class="befehl-text">Geräte am USB auflisten</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lsusb -v</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">alle Angaben zu jedem Gerät; zum Nachschlagen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lsusb -d 1d6b:0002</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">nur Geräte mit dieser ID (Hersteller:Produkt); zum Nachschlagen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lsusb -s 001:002</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">nur das Gerät mit dieser Bus- und Gerätenummer; zum Nachschlagen</div></div></div>
+<p>Ohne Option zeigt <code>lsusb</code> jedes Gerät mit Bus, Gerätenummer und Kennung:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsusb</span></span>
+<span class="t-zeile t-aus">Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub</span>
+<span class="t-zeile t-aus">Bus 001 Device 002: ID 0e0f:0003 VMware, Inc. Virtual Mouse</span>
+<span class="t-zeile t-aus">Bus 001 Device 003: ID 0e0f:0002 VMware, Inc. Virtual USB Hub</span>
+<span class="t-zeile t-aus">Bus 001 Device 004: ID 0e0f:0002 VMware, Inc. Virtual USB Hub</span>
+<span class="t-zeile t-aus">Bus 001 Device 006: ID 0e0f:0006 VMware, Inc. Virtual Keyboard</span>
+<span class="t-zeile t-aus">Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub</span>
+<span class="t-zeile t-aus">Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Bus 001</code></div><div class="legende-text">Nummer des USB-Busses; jeder USB-Controller bringt einen oder zwei mit</div></div><div class="legende-zeile"><div class="legende-ding"><code>Device 001</code>, <code>Device 002</code> …</div><div class="legende-text">Nummer des Geräts an diesem Bus; <code>001</code> ist immer der Root-Hub, jedes Anstecken bekommt eine neue</div></div><div class="legende-zeile"><div class="legende-ding"><code>ID 1d6b:0002</code></div><div class="legende-text">Hersteller und Produkt, hexadezimal; <code>1d6b</code> ist die Linux Foundation</div></div><div class="legende-zeile"><div class="legende-ding"><code>root hub</code></div><div class="legende-text">der Verteiler im Controller selbst; jeder Bus hat einen</div></div></div>
+<h3 id="lsusb-baum">Wie hängen die USB-Geräte zusammen?</h3>
+<p>In der Grafik oben ist das ebenfalls die gestrichelte Zeile unten, hier mit <code>lsusb -t</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lsusb -t</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">(<em>tree</em>) Baum der Geräte mit Treiber und Geschwindigkeit</div></div></div>
+<p>Den Aufbau als Baum zeigt <code>-t</code> (<em>tree</em>), mit dem Treiber jedes Geräts und der Geschwindigkeit:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsusb -t</span></span>
+<span class="t-zeile t-aus">/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/4p, 480M</span>
+<span class="t-zeile t-aus">    |__ Port 001: Dev 006, If 0, Class=Human Interface Device, Driver=usbhid, 12M</span>
+<span class="t-zeile t-aus">    |__ Port 002: Dev 002, If 0, Class=Human Interface Device, Driver=usbhid, 12M</span>
+<span class="t-zeile t-aus">    |__ Port 002: Dev 002, If 1, Class=Human Interface Device, Driver=usbhid, 12M</span>
+<span class="t-zeile t-aus">    |__ Port 003: Dev 003, If 0, Class=Hub, Driver=hub/7p, 12M</span>
+<span class="t-zeile t-aus">    |__ Port 004: Dev 004, If 0, Class=Hub, Driver=hub/7p, 480M</span>
+<span class="t-zeile t-aus">/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/4p, 20000M/x2</span>
+<span class="t-zeile t-aus">/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=ehci-pci/6p, 480M</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>/:</code></div><div class="legende-text">ein Root-Hub, oben im Baum</div></div><div class="legende-zeile"><div class="legende-ding"><code>|__</code></div><div class="legende-text">ein Gerät, das am Hub darüber hängt</div></div><div class="legende-zeile"><div class="legende-ding"><code>Port 002</code></div><div class="legende-text">der Anschluss am Hub</div></div><div class="legende-zeile"><div class="legende-ding"><code>Dev</code></div><div class="legende-text">die Gerätenummer wie in <code>lsusb</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>If 0</code>, <code>If 1</code></div><div class="legende-text">Schnittstelle (interface) des Geräts; die virtuelle Maus hat zwei</div></div><div class="legende-zeile"><div class="legende-ding"><code>Class=</code></div><div class="legende-text">die Geräteart, etwa <code>root_hub</code>, <code>Hub</code>, <code>Human Interface Device</code> (Maus, Tastatur), <code>Mass Storage</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>Driver=</code></div><div class="legende-text">der Treiber; bei Hubs mit der Zahl der Anschlüsse, etwa <code>/4p</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>12M</code>, <code>480M</code> …</div><div class="legende-text">Geschwindigkeit in Megabit pro Sekunde</div></div></div>
+<p>Ein USB-Stick stünde hier mit <code>Driver=usb-storage</code> (das Modul dazu heißt <code>usb_storage</code>), eine Maus oder Tastatur mit <code>Driver=usbhid</code>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>lspci</code> = eingebaut und gesteckt (PCI, PCI Express), <code>lsusb</code> = angesteckt (USB). Beide zeigen Geräte, nicht Treiber — dafür <code>-k</code> bzw. <code>-t</code>.</p>
+</blockquote>
+<h2 id="proc-sys" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">/proc und /sys: der Kernel zeigt, was er weiß</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ② im <a href="#gesamtbild">Gesamtbild</a>: Der Kernel hat die Geräte erkannt. Was er über sie weiß, legt er in zwei Verzeichnissen offen.</p>
+<p>Ein Gerät macht Ärger, und du willst wissen, was der Kernel über den Prozessor, die Interrupts oder die erkannten Platten weiß.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 270" role="img" aria-label="Schritt 2: Der Kernel erzeugt zwei virtuelle Dateisysteme, deren Inhalt erst beim Lesen entsteht. Links /proc, die Anzeigetafel, mit cpuinfo, interrupts, ioports und dma; man liest sie mit cat. Rechts /sys oder sysfs, das Inventarbuch, mit block, bus, class, devices und module; man sieht hinein mit ls.">
+<defs><marker id="pf1011c" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="250" y="30" width="180" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="340" y="54" font-weight="700">② Kernel</text>
+<text x="340" y="74" font-size="11" fill="#C4CAD9">erzeugt beim Lesen</text>
+<rect x="20" y="116" width="280" height="110" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="160" y="138" font-family="monospace" font-weight="700">/proc</text>
+<text x="160" y="158" font-size="11" fill="#C4CAD9">Anzeigetafel</text>
+<text x="160" y="182" font-family="monospace" font-size="11">cpuinfo · interrupts</text>
+<text x="160" y="204" font-family="monospace" font-size="11">ioports · dma</text>
+<rect x="380" y="116" width="280" height="110" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="520" y="138" font-family="monospace" font-weight="700">/sys (sysfs)</text>
+<text x="520" y="158" font-size="11" fill="#C4CAD9">Inventarbuch</text>
+<text x="520" y="182" font-family="monospace" font-size="11">block · bus · class</text>
+<text x="520" y="204" font-family="monospace" font-size="11">devices · module</text>
+<text x="160" y="252" font-family="monospace" font-size="11" fill="#E9AE93">cat /proc/DATEI</text>
+<text x="520" y="252" font-family="monospace" font-size="11" fill="#E9AE93">ls /sys/ORDNER</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="290" y1="86" x2="190" y2="112" stroke="#C4CAD9" marker-end="url(#pf1011c)"/>
+<line x1="390" y1="86" x2="490" y2="112" stroke="#C4CAD9" marker-end="url(#pf1011c)"/>
+</g>
+</svg>
+<figcaption>Was der Kernel weiß (Schritt ②): grau wie im Gesamtbild, was von selbst entsteht und nur gelesen wird, orange die Befehle zum Lesen.</figcaption>
+</figure>
+
+<p><code>/proc</code> und <code>/sys</code> sehen aus wie Verzeichnisse voller Dateien, liegen aber nicht auf der Platte. Es sind <strong>virtuelle Dateisysteme</strong>: Der Kernel erzeugt den Inhalt in dem Moment, in dem man eine Datei liest.</p>
+<p>Man liest sie mit <code>cat</code> wie Textdateien (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#cat-dateien-ausgeben">103.2 › cat</a>), und es gibt dort nichts zu sichern: Auf der Platte sind <code>/proc</code> und <code>/sys</code> leere Ordner, an denen beim Start die Dateisysteme eingehängt (bereitgestellt) werden ( <a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3 › mount</a>). <a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#oberste-ebene">104.7</a> ordnet beide in den Verzeichnisbaum ein.</p>
+<p>Im Vergleich ist <code>/proc</code> die Anzeigetafel des Hausverwalters, <code>/sys</code> sein Inventarbuch. Beide füllt der Kernel von selbst; du liest sie nur.</p>
+<div class="legende"><div class="legende-kopf"><span>Verzeichnis</span><span>was dort steht</span></div><div class="legende-zeile"><div class="legende-ding"><code>/proc</code></div><div class="legende-text">je laufendem Programm (Prozess, <a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#prozesse">103.5</a>) ein Ordner mit seiner Nummer, dazu Kernelwerte wie <code>cpuinfo</code>, <code>interrupts</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>/sys</code></div><div class="legende-text">Geräte, Busse, Treiber und Module als geordneter Baum (sysfs)</div></div></div>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Was steht über den Prozessor in <code>/proc</code>? — <a href="#proc">/proc</a></li>
+<li>Welche Hardware-Ressourcen belegen die Geräte? — <a href="#ressourcen">Ressourcen</a></li>
+<li>Wie ordnet <code>/sys</code> die Geräte? — <a href="#sys">/sys</a></li>
+</ul>
+<h3 id="proc">Was steht über den Prozessor in <code>/proc</code>?</h3>
+<p>In der Grafik oben ist das die Anzeigetafel links, Datei <code>cpuinfo</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>cat /proc/cpuinfo</code></span></div><div class="befehl-text">den Prozessor beschreiben: Modell, Kerne, Merkmale</div></div></div>
+<p>Die Datei <code>cpuinfo</code> beschreibt jeden Prozessorkern:</p>
+<!--kurz 8-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /proc/cpuinfo</span></span>
+<span class="t-zeile t-aus">processor   : 0</span>
+<span class="t-zeile t-aus">BogoMIPS    : 48.00</span>
+<span class="t-zeile t-aus">Features    : fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint</span>
+<span class="t-zeile t-aus">CPU implementer : 0x61</span>
+<span class="t-zeile t-aus">CPU architecture: 8</span>
+<span class="t-zeile t-aus">CPU variant : 0x0</span>
+<span class="t-zeile t-aus">CPU part    : 0x000</span>
+<span class="t-zeile t-aus">CPU revision    : 0</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p>Für jeden Prozessorkern steht ein Block, der mit <code>processor</code> beginnt; hier ist nur der Anfang abgedruckt. Auf einem x86-PC folgen <code>model name</code> und eine lange Zeile <code>flags</code> mit den Merkmalen der CPU; ein arm64-Rechner wie die VM nennt sie <code>Features</code>.</p>
+<h3 id="ressourcen">Welche Hardware-Ressourcen belegen die Geräte?</h3>
+<p>In der Grafik oben sind das die Dateien <code>interrupts</code>, <code>ioports</code> und <code>dma</code> auf der Anzeigetafel.</p>
+<p>Damit ein Gerät mit dem Prozessor zusammenarbeitet, belegt es Ressourcen. Drei Arten nennt das Lernziel, und für jede gibt es eine Datei in <code>/proc</code>:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Ressource</th>
+<th>was ist das?</th>
+<th>Datei</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IRQ (interrupt request), Unterbrechungsanforderung</td>
+<td><strong>Nummer:</strong> Leitung, über die ein Gerät dem Prozessor meldet „ich habe etwas für dich“, etwa einen Tastendruck</td>
+<td><code>/proc/interrupts</code></td>
+</tr>
+<tr>
+<td>E/A-Port (I/O port)</td>
+<td><strong>Adresse:</strong> Bereich, über den der Prozessor Befehle an ein Gerät schickt und Werte liest</td>
+<td><code>/proc/ioports</code></td>
+</tr>
+<tr>
+<td>DMA-Kanal (direct memory access)</td>
+<td><strong>Nummer:</strong> Weg, auf dem ein Gerät Daten direkt in den Arbeitsspeicher schreibt, ohne den Prozessor</td>
+<td><code>/proc/dma</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>cat /proc/interrupts</code></span></div><div class="befehl-text">belegte IRQs mit Zählern je Prozessorkern</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>cat /proc/ioports</code></span></div><div class="befehl-text">belegte E/A-Ports; echte Adressen sieht nur root (mit <code>sudo</code> davor, erklärt unten)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>cat /proc/dma</code></span></div><div class="befehl-text">belegte DMA-Kanäle</div></div></div>
+<p>Auf dem Lehrbuch-PC meldet die Tastatur sich über IRQ 1, und <code>/proc/ioports</code> nennt sie unter <code>0060-0060 : keyboard</code>. Die VM ist ein arm64-Rechner ohne diese alten PC-Bausteine; ihre Ausgaben sehen deshalb anders aus. Zuerst die IRQs:</p>
+<!--kurz 6-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /proc/interrupts</span></span>
+<span class="t-zeile t-aus">           CPU0       CPU1</span>
+<span class="t-zeile t-aus"> 10:     694492     689457     GICv3  27 Level     arch_timer</span>
+<span class="t-zeile t-aus"> 12:          0          0  GICv2m-PCI-MSI-0000:00:15.0   0 Edge      PCIe PME</span>
+<span class="t-zeile t-aus"> 13:          0          0  GICv2m-PCI-MSI-0000:00:15.1   0 Edge      PCIe PME</span>
+<span class="t-zeile t-aus"> 14:          0          0  GICv2m-PCI-MSI-0000:00:15.2   0 Edge      PCIe PME</span>
+<span class="t-zeile t-aus"> 15:          0          0  GICv2m-PCI-MSI-0000:00:15.3   0 Edge      PCIe PME</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Spalte</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">erste Spalte</div><div class="legende-text">die IRQ-Nummer</div></div><div class="legende-zeile"><div class="legende-ding"><code>CPU0</code>, <code>CPU1</code> …</div><div class="legende-text">wie oft dieser IRQ auf jedem Prozessorkern eingetroffen ist</div></div><div class="legende-zeile"><div class="legende-ding">Spalten danach</div><div class="legende-text">der Baustein, der die Meldungen verteilt (auf x86 <code>IO-APIC</code>, in der VM <code>GICv3</code>), mit seiner eigenen Nummer und der Art des Signals</div></div><div class="legende-zeile"><div class="legende-ding">letzte Spalte</div><div class="legende-text">das Gerät bzw. der Treiber, dem der IRQ gehört</div></div></div>
+<p>Die E/A-Ports zeigt der Kernel nur root mit echten Adressen, sonst stehen dort Nullen. <code>sudo</code> führt einen Befehl mit den Rechten des Administrators root aus (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#lsblk">104.1 › lsblk</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo cat /proc/ioports</span></span></code></pre></div>
+<p>Die Ausgabe bleibt leer: arm64-Rechner sprechen ihre Geräte nicht über E/A-Ports an. Auf einem x86-PC nennt jede Zeile einen Adressbereich und, nach dem Doppelpunkt, wem er gehört, etwa <code>0060-0060 : keyboard</code>. Zuletzt die DMA-Kanäle:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /proc/dma</span></span>
+<span class="t-zeile t-aus">cat: /proc/dma: No such file or directory</span></code></pre></div>
+<p><code>/proc/dma</code> gibt es auf arm64 nicht; auf einem x86-PC steht darin meist nur <code>4: cascade</code>. Heute verteilen Firmware und Kernel diese Ressourcen selbst. Man liest sie nur noch nach, etwa wenn zwei Geräte sich stören. Für ein einzelnes Gerät zeigt <code>lspci -v</code> seinen IRQ und seine Speicherbereiche gleich mit.</p>
+<h3 id="sys">Wie ordnet <code>/sys</code> die Geräte?</h3>
+<p>In der Grafik oben ist das das Inventarbuch rechts.</p>
+<p>An <code>/sys</code> stellt der Kernel das Dateisystem <strong>sysfs</strong> bereit. Hier ordnet er alles, was er an Geräten kennt.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls /sys</code></span></div><div class="befehl-text">die Hauptordner von sysfs zeigen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls /sys/block</code></span></div><div class="befehl-text">je Blockgerät (Platte, DVD-Laufwerk) einen Eintrag zeigen</div></div></div>
+<p><code>ls</code> listet den Inhalt eines Ordners (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › ls</a>); hier erst <code>/sys</code>, dann sein Ordner <code>block</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /sys</span></span>
+<span class="t-zeile t-aus">block</span>
+<span class="t-zeile t-aus">bus</span>
+<span class="t-zeile t-aus">class</span>
+<span class="t-zeile t-aus">dev</span>
+<span class="t-zeile t-aus">devices</span>
+<span class="t-zeile t-aus">firmware</span>
+<span class="t-zeile t-aus">fs</span>
+<span class="t-zeile t-aus">hypervisor</span>
+<span class="t-zeile t-aus">kernel</span>
+<span class="t-zeile t-aus">module</span>
+<span class="t-zeile t-aus">power</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /sys/block</span></span>
+<span class="t-zeile t-aus">dm-0</span>
+<span class="t-zeile t-aus">dm-1</span>
+<span class="t-zeile t-aus">dm-2</span>
+<span class="t-zeile t-aus">nvme0n1</span>
+<span class="t-zeile t-aus">sda</span>
+<span class="t-zeile t-aus">sdb</span>
+<span class="t-zeile t-aus">sr0</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Ordner in /sys</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>block</code></div><div class="legende-text">Blockgeräte: je Platte ein Eintrag, dazu DVD-Laufwerk und Geräte von LVM (<code>dm-…</code>; LVM fasst Platten zu flexibel teilbaren Speicherbereichen zusammen)</div></div><div class="legende-zeile"><div class="legende-ding"><code>bus</code></div><div class="legende-text">die Busse (<code>pci</code>, <code>usb</code> …) mit ihren Geräten und Treibern</div></div><div class="legende-zeile"><div class="legende-ding"><code>class</code></div><div class="legende-text">Geräte nach Art geordnet: <code>net</code>, <code>sound</code>, <code>input</code> …</div></div><div class="legende-zeile"><div class="legende-ding"><code>devices</code></div><div class="legende-text">alle Geräte in ihrem echten Aufbau, vom Bus bis zum Gerät</div></div><div class="legende-zeile"><div class="legende-ding"><code>module</code></div><div class="legende-text">die Module des Kernels und ihre Einstellungen</div></div></div>
+<p>Die übrigen Ordner (etwa <code>firmware</code>, <code>fs</code>, <code>kernel</code>, <code>power</code>, <code>dev</code>) brauchst du für die Prüfung nicht. Aus <code>/sys</code> schöpfen <code>lspci</code>, <code>lsusb</code> und udev ihre Angaben (<a href="#udev">udev</a>).</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>/proc</code> = Anzeigetafel mit Kernel- und Prozesswerten (IRQs, Ports, DMA, CPU). <code>/sys</code> = Inventarbuch der Geräte. Beide erzeugt der Kernel beim Lesen.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="proc-und-sys-ergaenzung">/proc und /sys <span class="merker-erg">Ergänzung</span></h3>
+<p><strong>Theorie</strong> (in der arm64-VM nicht vorführbar): Werte eines x86-PCs; nach Linux-Kernel-Dokumentation „Linux allocated devices“ und üblicher PC-Belegung (27.11.2026).</p>
+<div class="legende"><div class="legende-kopf"><span>x86-PC</span><span>übliche Belegung</span></div><div class="legende-zeile"><div class="legende-ding">IRQ 0 · 1 · 8 · 12</div><div class="legende-text">Zeitgeber · Tastatur · Echtzeituhr · PS/2-Maus</div></div><div class="legende-zeile"><div class="legende-ding">Port <code>0x3f8</code>, IRQ 4</div><div class="legende-text">erste serielle Schnittstelle (COM1, <code>/dev/ttyS0</code>)</div></div><div class="legende-zeile"><div class="legende-ding">DMA 4</div><div class="legende-text"><code>cascade</code>: verbindet die beiden alten DMA-Bausteine</div></div></div>
+<ul>
+<li><code>/proc/iomem</code> zeigt, welche Speicheradressen welchem Gerät gehören; die Adressen sieht nur root.</li>
+<li><code>/sys/module/MODUL/parameters/</code> zeigt die aktuellen Parameter eines Moduls (<a href="#module">Kernelmodule</a>); manche lassen sich dort im Betrieb ändern.</li>
+<li><code>/sys/devices/system/cpu/vulnerabilities/</code> zeigt je bekannter Sicherheitslücke der CPU, ob das System betroffen und geschützt ist, etwa <code>meltdown</code>.</li>
+</ul>
+</section><h2 id="module" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Kernelmodule: Treiber zum Nachladen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ③ im <a href="#gesamtbild">Gesamtbild</a>: Für das erkannte Gerät braucht der Kernel einen Treiber.</p>
+<p>Für ein Gerät fehlt der Treiber, oder du willst einen Treiber gezielt abschalten, etwa den für USB-Sticks.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="Schritt 3: Die Moduldateien liegen auf der Platte. Geladen werden sie von dort in den Kernel, meist automatisch von udev, wenn ein Gerät auftaucht; entladen heißt, das Modul verlässt den Speicher. Von Hand zeigt lsmod die geladenen Module, modprobe lädt ein Modul samt Abhängigkeiten, modprobe -r entlädt es; modinfo liest die Moduldatei auf der Platte. Die Dateien in /etc/modprobe.d mit den Zeilen options und blacklist gelten für jedes Laden, durch modprobe wie durch udev.">
+<defs><marker id="pf1011d" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="40" width="200" height="100" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="120" y="62" font-family="monospace" font-size="11">lsmod</text>
+<text x="120" y="82" font-family="monospace" font-size="11">modinfo MODUL</text>
+<text x="120" y="102" font-family="monospace" font-size="11">modprobe MODUL</text>
+<text x="120" y="122" font-family="monospace" font-size="11">modprobe -r MODUL</text>
+<rect x="250" y="40" width="180" height="100" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="340" y="64" font-weight="700">Kernel</text>
+<text x="340" y="84" font-size="11" fill="#C4CAD9">geladene Module</text>
+<text x="340" y="110" font-family="monospace" font-size="11">8021q  garp  mrp</text>
+<rect x="480" y="40" width="180" height="100" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="570" y="64" font-weight="700">Moduldateien</text>
+<text x="570" y="84" font-size="11" fill="#C4CAD9">auf der Platte</text>
+<text x="570" y="110" font-family="monospace" font-size="11">….ko.xz</text>
+<text x="457" y="64" font-size="10" fill="#C4CAD9">laden</text>
+<text x="472" y="22" font-size="10" fill="#C4CAD9">entladen: aus dem Speicher</text>
+<text x="345" y="176" font-size="10.5" fill="#C4CAD9">modinfo liest die Moduldatei</text>
+<rect x="20" y="200" width="300" height="80" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="170" y="222" font-family="monospace" font-size="11.5" font-weight="700">/etc/modprobe.d/*.conf</text>
+<text x="170" y="244" font-family="monospace" font-size="10.5">options MODUL parameter=wert</text>
+<text x="170" y="264" font-family="monospace" font-size="10.5">blacklist MODUL</text>
+<rect x="360" y="200" width="300" height="80" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="510" y="224" font-weight="700">③ udev</text>
+<text x="510" y="246" font-size="11" fill="#C4CAD9">lädt automatisch,</text>
+<text x="510" y="264" font-size="11" fill="#C4CAD9">wenn ein Gerät auftaucht</text>
+<text x="338" y="232" font-size="10" fill="#C4CAD9">gilt</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="220" y1="90" x2="246" y2="90" stroke="#E9AE93" marker-end="url(#pf1011d)"/>
+<line x1="480" y1="72" x2="434" y2="72" stroke="#C4CAD9" marker-end="url(#pf1011d)"/>
+<line x1="390" y1="40" x2="390" y2="12" stroke="#C4CAD9" stroke-dasharray="5 4" marker-end="url(#pf1011d)"/>
+<path d="M120 140 L120 160 L570 160 L570 144" stroke="#E9AE93" marker-end="url(#pf1011d)"/>
+<line x1="200" y1="200" x2="200" y2="144" stroke="#7FC8A9" marker-end="url(#pf1011d)"/>
+<line x1="320" y1="240" x2="356" y2="240" stroke="#7FC8A9" marker-end="url(#pf1011d)"/>
+<line x1="470" y1="200" x2="400" y2="144" stroke="#C4CAD9" marker-end="url(#pf1011d)"/>
+</g>
+</svg>
+<figcaption>Kernelmodule (Schritt ③): orange die Befehle, grün wie im Gesamtbild udev und die Einstellungen in <code>/etc/modprobe.d</code>, die für jedes Laden gelten, grau was von selbst läuft.</figcaption>
+</figure>
+
+<p>Treiber sind Teile des Kernels — im Vergleich die Fachkräfte des Hausverwalters. Damit der Kernel nicht Tausende Treiber im Speicher hält, liegen die meisten als <strong>Module</strong> auf der Platte und werden geladen, wenn ein passendes Gerät auftaucht.</p>
+<p>Das Laden erledigt udev von selbst (<a href="#udev">udev</a>). Du brauchst die Befehle, um nachzusehen und um einzugreifen:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lsmod</code></td>
+<td><strong>Befehl</strong></td>
+<td>zeigt, welche Module geladen sind</td>
+<td>— du rufst ihn auf</td>
+</tr>
+<tr>
+<td><code>modinfo</code></td>
+<td><strong>Befehl</strong></td>
+<td>zeigt Angaben und Parameter eines Moduls</td>
+<td>— du rufst ihn auf</td>
+</tr>
+<tr>
+<td><code>modprobe</code></td>
+<td><strong>Befehl</strong></td>
+<td>lädt oder entlädt ein Modul samt Abhängigkeiten</td>
+<td>— du rufst ihn auf</td>
+</tr>
+<tr>
+<td><code>/etc/modprobe.d/*.conf</code></td>
+<td><strong>Dateien</strong></td>
+<td>Einstellungen und Sperren für jedes künftige Laden</td>
+<td><strong>ja</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>Kernelmodul (kernel module)</strong> ist ein Stück Kernel, das sich im Betrieb laden und entladen lässt, meist ein Treiber. Treiber, die fest in den Kernel eingebaut sind, erscheinen nicht als Modul.</p>
+</blockquote>
+<p>Die Beispiele benutzen das Modul <code>8021q</code>. Es bringt dem Kernel virtuelle Netzwerke (VLAN) bei, gibt es auf jedem Linux und schadet nicht, wenn man es lädt.</p>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Welche Module sind geladen? — <a href="#lsmod">lsmod</a></li>
+<li>Was kann ein Modul? — <a href="#modinfo">modinfo</a></li>
+<li>Wie lade und entlade ich ein Modul? — <a href="#modprobe">modprobe</a></li>
+<li>Wie stelle ich Module dauerhaft ein? — <a href="#modprobe-d">/etc/modprobe.d</a></li>
+</ul>
+<h3 id="lsmod">Welche Module sind geladen?</h3>
+<p>In der Grafik oben ist das der Befehl <code>lsmod</code> mit den geladenen Modulen im Kernel.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lsmod</code></span></div><div class="befehl-text">geladene Module mit Größe und „Used by“ auflisten</div></div></div>
+<p>Ohne Option zeigt <code>lsmod</code> alle geladenen Module:</p>
+<!--kurz 8-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsmod</span></span>
+<span class="t-zeile t-aus">Module                  Size  Used by</span>
+<span class="t-zeile t-aus">rfkill                 36864  1</span>
+<span class="t-zeile t-aus">qrtr                   45056  2</span>
+<span class="t-zeile t-aus">binfmt_misc            24576  1</span>
+<span class="t-zeile t-aus">nls_ascii              12288  2</span>
+<span class="t-zeile t-aus">nls_cp437              16384  2</span>
+<span class="t-zeile t-aus">vfat                   24576  2</span>
+<span class="t-zeile t-aus">fat                    90112  1 vfat</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Die Liste ist lang; abgedruckt ist der Anfang. Die Spalten</div><div class="legende-kopf"><span>Spalte</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Module</code></div><div class="legende-text">Name des Moduls</div></div><div class="legende-zeile"><div class="legende-ding"><code>Size</code></div><div class="legende-text">Größe im Speicher in Byte</div></div><div class="legende-zeile"><div class="legende-ding"><code>Used by</code></div><div class="legende-text">Zahl: wie oft das Modul gerade benutzt wird; dahinter die Namen der Module, die darauf aufbauen</div></div></div>
+<p>Die Zahl zählt alles, was das Modul gerade benutzt: andere Module, die darauf aufbauen, aber auch offene Geräte und eingehängte Dateisysteme. Deshalb steht dort oft eine Zahl ohne Namen. Bei <code>fat</code> steht <code>1 vfat</code>: Das Modul <code>vfat</code> baut auf <code>fat</code> auf; zusammen lesen sie das FAT-Dateisystem der EFI-Systempartition (ESP), aus der UEFI startet (<a href="a102_lt_01-festplattenaufteilung-planen.html#esp">102.1 › ESP</a>, <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#vfat">104.1 › vfat</a>).</p>
+<h3 id="modinfo">Was kann ein Modul?</h3>
+<p>In der Grafik oben ist das der orange Weg von <code>modinfo</code> zu den Moduldateien auf der Platte.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>modinfo MODUL</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Angaben zum Modul: Datei, Beschreibung, Abhängigkeiten, Parameter</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>modinfo -p MODUL</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">nur die Parameter des Moduls</div></div></div>
+<p><code>modinfo</code> braucht keine Root-Rechte. Debian legt es aber nach <code>/usr/sbin</code>, wo ein normaler Benutzer Befehle nicht findet; deshalb steht hier <code>sudo</code> davor.</p>
+<p><strong>Praxis 1: Angaben zu <code>8021q</code></strong></p>
+<!--kurz 10-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo modinfo 8021q</span></span>
+<span class="t-zeile t-aus">filename:       /lib/modules/6.12.117+deb13-arm64/kernel/net/8021q/8021q.ko.xz</span>
+<span class="t-zeile t-aus">version:        1.8</span>
+<span class="t-zeile t-aus">license:        GPL</span>
+<span class="t-zeile t-aus">description:    802.1Q/802.1ad VLAN Protocol</span>
+<span class="t-zeile t-aus">alias:          rtnl-link-vlan</span>
+<span class="t-zeile t-aus">srcversion:     BDC92CDA6DBE1613ACF80DB</span>
+<span class="t-zeile t-aus">depends:        mrp,garp</span>
+<span class="t-zeile t-aus">intree:         Y</span>
+<span class="t-zeile t-aus">name:           8021q</span>
+<span class="t-zeile t-aus">vermagic:       6.12.117+deb13-arm64 SMP mod_unload modversions aarch64</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>filename</code></div><div class="legende-text">die Moduldatei auf der Platte</div></div><div class="legende-zeile"><div class="legende-ding"><code>license</code>, <code>description</code></div><div class="legende-text">Lizenz, Beschreibung</div></div><div class="legende-zeile"><div class="legende-ding"><code>depends</code></div><div class="legende-text">Module, die vorher geladen sein müssen</div></div></div>
+<p>Die übrigen Zeilen brauchst du nicht. Parameter, die ein Modul versteht, stehen in Zeilen <code>parm</code>; <code>8021q</code> hat keine. <code>modinfo -p</code> zeigt nur die Parameter. Das Modul <code>dummy</code> hat einen:</p>
+<p><strong>Praxis 2: nur die Parameter</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo modinfo -p dummy</span></span>
+<span class="t-zeile t-aus">numdummies:Number of dummy pseudo devices (int)</span></code></pre></div>
+<p><code>numdummies</code> legt fest, wie viele Schein-Netzwerkkarten das Modul anlegt; <code>(int)</code> heißt: eine ganze Zahl.</p>
+<h3 id="modprobe">Wie lade und entlade ich ein Modul?</h3>
+<p>In der Grafik oben sind das der Pfeil „laden“ von der Platte in den Kernel und der Pfeil „entladen“ aus dem Kernel heraus.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>modprobe MODUL</code></span></div><div class="befehl-text">Modul samt Abhängigkeiten laden</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>modprobe -r MODUL</code></span></div><div class="befehl-text">(<em>remove</em>) Modul entladen, seine nun ungenutzten Abhängigkeiten mit</div></div></div>
+<p><strong>Praxis 1: laden</strong></p>
+<p><code>modprobe</code> lädt ein Modul und vorher alle, die es braucht. Es gibt nichts aus, wenn es klappt:</p>
+<!--kurz 6-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo modprobe 8021q</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsmod</span></span>
+<span class="t-zeile t-aus">Module                  Size  Used by</span>
+<span class="t-zeile t-aus">8021q                  40960  0</span>
+<span class="t-zeile t-aus">garp                   20480  1 8021q</span>
+<span class="t-zeile t-aus">mrp                    20480  1 8021q</span>
+<span class="t-zeile t-aus">stp                    12288  1 garp</span>
+<span class="t-zeile t-aus">llc                    16384  2 stp,garp</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p>Das jüngste Modul steht in <code>lsmod</code> oben. Mit <code>8021q</code> kamen <code>garp</code> und <code>mrp</code> aus seiner Zeile <code>depends</code> dazu, und mit <code>garp</code> dessen eigene Abhängigkeiten <code>stp</code> und <code>llc</code>. In ihrer Spalte <code>Used by</code> steht, wer sie braucht. Ein Modul, das noch benutzt wird, lässt sich nicht entladen:</p>
+<p><strong>Praxis 2: ein benutztes Modul entladen</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo modprobe -r garp</span></span>
+<span class="t-zeile t-aus">modprobe: FATAL: Module garp is in use.</span></code></pre></div>
+<p><code>garp</code> bleibt, weil <code>8021q</code> darauf aufbaut. Entlädt man <code>8021q</code> selbst, gehen die anderen mit:</p>
+<p><strong>Praxis 3: das Modul selbst entladen</strong></p>
+<!--kurz 3-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo modprobe -r 8021q</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsmod</span></span>
+<span class="t-zeile t-aus">Module                  Size  Used by</span>
+<span class="t-zeile t-aus">stp                    12288  0</span>
+<span class="t-zeile t-aus">llc                    16384  1 stp</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p><code>modprobe -r 8021q</code> entlädt <code>8021q</code> und dazu <code>garp</code> und <code>mrp</code> aus seiner Zeile <code>depends</code>, weil sie nun niemand mehr braucht. <code>stp</code> und <code>llc</code> blieben hier geladen; <code>stp</code> zeigt in <code>Used by</code> jetzt <code>0</code>, es ließe sich mit einem weiteren <code>modprobe -r stp</code> entladen. Die Module, die ein Modul <strong>benutzen</strong>, entfernt <code>-r</code> nie.</p>
+<p>Laden, entladen und sperren in Ruhe ausprobieren: <a href="a101_ue_01-hardware-ermitteln-und-konfigurieren.html">Übungen</a>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Im Modulnamen gelten <code>-</code> und <code>_</code> gleich: <code>modprobe snd-hda-intel</code> und <code>modprobe snd_hda_intel</code> meinen dasselbe Modul. <code>lsmod</code> schreibt immer <code>_</code>.</p>
+</blockquote>
+<h3 id="modprobe-d">Wie stelle ich Module dauerhaft ein?</h3>
+<p>In der Grafik oben sind das die grünen Einstellungen in <code>/etc/modprobe.d</code>; sie gelten für jedes Laden, auch für das von udev.</p>
+<p>Was <code>modprobe</code> von Hand tut, gilt nur bis zum nächsten Neustart. Dauerhafte Wünsche schreibt man in eine Datei mit der Endung <code>.conf</code> im Ordner <code>/etc/modprobe.d/</code>. Den Dateinamen wählst du selbst; <code>modprobe</code> liest alle <code>*.conf</code> darin, bei jedem Laden, auch dem automatischen.</p>
+<p>Im Vergleich sind das die Dienstanweisungen für die Fachkräfte: Jede bekommt sie mit, wenn sie geholt wird — von dir mit <code>modprobe</code> oder von udev.</p>
+<p>Zwei Zeilenarten verlangt das Lernziel:</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/modprobe.d/*.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>options MODUL parameter=wert</code></span></div><div class="befehl-text">gibt dem Modul bei jedem Laden diesen Parameter mit</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>blacklist MODUL</code></span></div><div class="befehl-text">das Modul lädt nicht mehr <strong>automatisch</strong>, wenn ein passendes Gerät auftaucht</div></div></div>
+<p>So sieht eine eigene Datei mit beiden Zeilenarten auf dem Lehrbuch-PC aus:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/modprobe.d/lehrbuch.conf — Lehrbuch-PC</span></div><pre><code class="language-bash"># Parameter, wenn das Modul geladen wird:
+# Soundchip nach 1 Sekunde Stille in den Stromsparmodus
+options snd_hda_intel power_save=1
+# nie automatisch laden: USB-Speicher
+blacklist usb_storage
+blacklist uas
+</code></pre></div>
+<p><code>blacklist</code> ist die Linux-Seite von „Gerät abschalten“: Das Gerät bleibt in <code>lspci</code> bzw. <code>lsusb</code> sichtbar, bekommt aber keinen Treiber. Ein <code>modprobe usb_storage</code> von Hand lädt das Modul trotzdem, ebenso ein Modul, das es als Abhängigkeit braucht. Deshalb sperrt das Beispiel auch <code>uas</code>, den zweiten Treiber für schnelle USB-Platten; er würde <code>usb_storage</code> sonst mitbringen. Ein Modul, das schon geladen ist, bleibt geladen, bis man es mit <code>modprobe -r</code> entlädt oder neu startet.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>lsmod</code> zeigt, <code>modinfo</code> beschreibt, <code>modprobe</code> lädt, <code>modprobe -r</code> entlädt, <code>/etc/modprobe.d</code> regelt dauerhaft: <code>options</code> stellt ein, <code>blacklist</code> sperrt das automatische Laden.</p>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Beide lesen <code>/etc/modprobe.d/*.conf</code>. Ältere Anleitungen und Prüfungsfragen nennen noch eine einzelne Datei <code>/etc/modprobe.conf</code> für dieselben Zeilen; das heutige <code>modprobe</code> liest sie nicht mehr.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="kernelmodule-ergaenzung">Kernelmodule <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong><code>insmod</code> und <code>rmmod</code></strong> laden bzw. entfernen genau ein Modul, ohne Abhängigkeiten; <code>insmod</code> braucht den vollen Dateipfad. <code>modprobe</code> liest die Abhängigkeiten aus <code>modules.dep</code>, die <code>depmod</code> schreibt.</li>
+<li><strong>Ganz sperren:</strong> Die Zeile <code>install usb_storage /bin/false</code> lässt jedes Laden scheitern, auch von Hand und als Abhängigkeit.</li>
+<li><strong>Parameter beim Laden von Hand:</strong> <code>sudo modprobe dummy numdummies=3</code>.</li>
+<li><strong>Wenn <code>options</code> nicht wirkt:</strong> <code>modprobe</code> liest auch <code>/usr/lib/modprobe.d/</code>, alle Dateien nach dem Namen sortiert; nennen zwei Zeilen denselben Parameter, gilt die zuletzt gelesene. systemd bringt dort <code>systemd.conf</code> mit <code>options dummy numdummies=0</code> mit; eine eigene Zeile <code>options dummy numdummies=2</code> in <code>/etc/modprobe.d/lpic-dummy.conf</code> bleibt deshalb ohne Wirkung (<a href="a101_ue_01-hardware-ermitteln-und-konfigurieren.html">Übung 101.1.04</a>). Suchen hilft: <code>grep -r dummy /etc/modprobe.d /usr/lib/modprobe.d</code>.</li>
+<li><strong>Startabbild:</strong> Lädt der Kernel ein Modul schon aus dem Startabbild (<a href="a101_lt_02-das-system-starten.html#initramfs">101.2 › initramfs</a>), wirkt eine neue Sperre erst, wenn man es neu baut: <code>update-initramfs -u</code> (Debian), <code>dracut -f</code> (Red Hat).</li>
+<li>Die Moduldateien liegen unter <code>/lib/modules/VERSION/</code> (auf neueren Systemen ein Link auf <code>/usr/lib/modules/</code>), ein Ordner je Kernelversion; die laufende Version zeigt <code>uname -r</code> (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#gesamtbild">103.1</a>). Die fest eingebauten Treiber stehen dort in <code>modules.builtin</code>. <code>lsmod</code> liest seine Liste aus <code>/proc/modules</code>.</li>
+<li><code>modprobe</code> und Co. gehören zum Paket <strong>kmod</strong>.</li>
+</ul>
+</section><h2 id="dev" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Gerätedateien und Massenspeicher: /dev</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ④ im <a href="#gesamtbild">Gesamtbild</a>: Der Treiber hat das Gerät übernommen, der Kernel legt eine Gerätedatei an. Über sie sprechen Programme das Gerät an.</p>
+<p>Du willst eine Platte bearbeiten und musst wissen, wie sie in Linux heißt: Ist der Stick <code>sdb</code> oder <code>sdc</code>, die NVMe-SSD <code>nvme0n1</code>?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 240" role="img" aria-label="Schritte 4 und 5: Der Kernel legt in /dev die Gerätedateien an, etwa sda, sda1, sdb, nvme0n1, nvme0n1p1, mmcblk0 und sr0; b heißt Blockgerät, c Zeichengerät. udev setzt danach nach seinen Regeln Rechte und Links. Nachsehen mit ls -l /dev/sda und lsblk -d.">
+<defs><marker id="pf1011e" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="66" width="140" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="90" y="90" font-weight="700">④ Kernel</text>
+<text x="90" y="110" font-size="11" fill="#C4CAD9">legt an</text>
+<rect x="200" y="30" width="280" height="150" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="340" y="52" font-family="monospace" font-weight="700">/dev</text>
+<text x="340" y="76" font-family="monospace" font-size="11">sda  sda1  sdb</text>
+<text x="340" y="98" font-family="monospace" font-size="11">nvme0n1  nvme0n1p1</text>
+<text x="340" y="120" font-family="monospace" font-size="11">mmcblk0  sr0</text>
+<text x="340" y="144" font-size="10.5" fill="#C4CAD9">b = Blockgerät · c = Zeichengerät</text>
+<text x="340" y="166" font-size="10.5" fill="#C4CAD9">die Anschlussdosen</text>
+<rect x="520" y="66" width="140" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="590" y="90" font-weight="700">⑤ udev</text>
+<text x="590" y="110" font-size="11" fill="#C4CAD9">Rechte, Links</text>
+<text x="340" y="216" font-family="monospace" font-size="11" fill="#E9AE93">ls -l /dev/sda   ·   lsblk -d</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="160" y1="96" x2="196" y2="96" stroke="#C4CAD9" marker-end="url(#pf1011e)"/>
+<line x1="520" y1="96" x2="484" y2="96" stroke="#7FC8A9" marker-end="url(#pf1011e)"/>
+</g>
+</svg>
+<figcaption>Gerätedateien (Schritte ④ und ⑤): grau wie im Gesamtbild, was der Kernel von selbst anlegt, grün udev mit seinen Regeln, orange die Befehle zum Nachsehen.</figcaption>
+</figure>
+
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>Gerätedatei (device file)</strong> in <code>/dev</code> steht für ein Gerät. Programme lesen und schreiben sie wie eine Datei; der Kernel leitet das an den Treiber weiter. Der Kernel legt sie selbst an, udev ergänzt Rechte und Links (<a href="#udev">udev</a>).</p>
+</blockquote>
+<p>Im Vergleich ist die Gerätedatei die Anschlussdose: Der Hausverwalter setzt sie, der Haustechniker beschriftet sie. Du legst selbst keine Gerätedatei an; du liest nur ihren Namen ab und benutzt ihn.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie erkenne ich eine Gerätedatei? — <a href="#geraetedatei">Gerätedatei</a></li>
+<li>Wie heißen die Massenspeicher? — <a href="#massenspeicher">Massenspeicher</a></li>
+</ul>
+<h3 id="geraetedatei">Wie erkenne ich eine Gerätedatei?</h3>
+<p>In der Grafik oben sind das die Einträge in <code>/dev</code> mit ihrem Typ <code>b</code> oder <code>c</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls -l /dev/GERÄT</code></span></div><div class="befehl-text">Typ (<code>b</code> oder <code>c</code>), Rechte, Eigentümer und Gerätenummern einer Gerätedatei zeigen</div></div></div>
+<p><code>ls -l</code> zeigt je Datei eine Zeile mit Typ, Rechten und Eigentümer (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › ls</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /dev/sda /dev/null</span></span>
+<span class="t-zeile t-aus">crw-rw-rw- 1 root root 1, 3 Nov 27 17:04 /dev/null</span>
+<span class="t-zeile t-aus">brw-rw---- 1 root disk 8, 0 Nov 27 17:17 /dev/sda</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>b</code> am Anfang</div><div class="legende-text"><strong>Blockgerät (block device):</strong> liest und schreibt in Blöcken, etwa Platten (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#der-dateityp-im-ersten-zeichen">104.5 › Dateityp</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>c</code> am Anfang</div><div class="legende-text"><strong>Zeichengerät (character device):</strong> Zeichen für Zeichen, etwa Terminals, <code>/dev/null</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>root disk</code></div><div class="legende-text">Eigentümer und Gruppe; die hat udev gesetzt (Schritt ⑤)</div></div><div class="legende-zeile"><div class="legende-ding"><code>8, 0</code> statt einer Größe</div><div class="legende-text">zwei Gerätenummern, die dem Kernel den Treiber nennen (<a href="#geraetedateien-ergaenzung">Ergänzung</a>)</div></div></div>
+<p>Nicht alles in <code>/dev</code> ist ein Gerät: Dort liegen auch symbolische Links wie <code>/dev/cdrom</code> und eingehängte Ordner wie <code>/dev/pts</code>.</p>
+<h3 id="massenspeicher">Wie heißen die Massenspeicher?</h3>
+<p>In der Grafik oben sind das die Namen in <code>/dev</code>: <code>sda</code>, <code>nvme0n1</code>, <code>mmcblk0</code>, <code>sr0</code>.</p>
+<p>Ein <strong>Massenspeicher (mass storage device)</strong> bewahrt Daten ohne Strom auf. Welchen Namen er in <code>/dev</code> bekommt, richtet sich nach dem <strong>Anschluss</strong>, nicht nach der Bauart. Eine SSD am SATA-Anschluss heißt <code>sda</code> wie eine drehende Festplatte; dieselbe Art SSD als NVMe-Karte heißt <code>nvme0n1</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Anschluss</th>
+<th>Name der Platte</th>
+<th>erste Partition</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Festplatte (HDD), SATA-SSD</td>
+<td>SATA, SAS, SCSI</td>
+<td><code>/dev/sda</code></td>
+<td><code>/dev/sda1</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>USB-Stick, USB-Platte</td>
+<td>USB</td>
+<td><code>/dev/sdb</code> (nächster freier Buchstabe)</td>
+<td><code>/dev/sdb1</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>NVMe-SSD</td>
+<td>PCI Express</td>
+<td><code>/dev/nvme0n1</code></td>
+<td><code>/dev/nvme0n1p1</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>SD-Karte, eMMC</td>
+<td>eingebauter SD-Steckplatz, fest verlötet (im USB-Kartenleser dagegen <code>sdX</code>)</td>
+<td><code>/dev/mmcblk0</code></td>
+<td><code>/dev/mmcblk0p1</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>CD-/DVD-Laufwerk</td>
+<td>SATA, USB</td>
+<td><code>/dev/sr0</code>, Link <code>/dev/cdrom</code></td>
+<td>—</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>alte IDE-Platte</td>
+<td>IDE (PATA)</td>
+<td><code>/dev/hda</code>, <code>hdb</code>, <code>hdc</code></td>
+<td><code>/dev/hda1</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Diskette</td>
+<td>Diskettenlaufwerk</td>
+<td><code>/dev/fd0</code></td>
+<td>—</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>sd</code> kommt von SCSI: Alles, was der Kernel wie eine SCSI-Platte anspricht, heißt <code>sdX</code>, also auch SATA- und USB-Platten. Der Buchstabe folgt der Reihenfolge, in der der Kernel die Platten erkennt; ein zweiter Stick wird <code>sdc</code>. Deshalb können die Buchstaben von Start zu Start wechseln; feste Namen liefert udev (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#uuid-label">104.3 › UUID</a>). Bei NVMe und SD-Karten trennt ein <code>p</code> die Partitionsnummer ab, weil der Name schon auf eine Ziffer endet:</p>
+<div class="legende"><div class="legende-kopf"><span>Teil von nvme0n1p1</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>nvme0</code></div><div class="legende-text">der erste NVMe-Controller</div></div><div class="legende-zeile"><div class="legende-ding"><code>n1</code></div><div class="legende-text">der erste Speicherbereich darauf (namespace); praktisch die Platte</div></div><div class="legende-zeile"><div class="legende-ding"><code>p1</code></div><div class="legende-text">die erste Partition</div></div></div>
+<p>Eine Partition ist ein abgeteilter Bereich einer Platte; wie sie entsteht, zeigt <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#lsblk">104.1</a>.</p>
+<p><strong>Die alten IDE-Namen.</strong> Bis etwa 2010 hatten PCs zwei IDE-Kanäle mit je zwei Geräten, <strong>Master</strong> und <strong>Slave</strong>. <code>hda</code> war der Master am ersten Kanal, <code>hdb</code> der Slave, <code>hdc</code> der Master am zweiten Kanal, oft das CD-Laufwerk. Heute laufen auch alte IDE-Platten als <code>sdX</code>; Master und Slave haben mit <code>sda</code> und <code>sdb</code> nichts zu tun.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lsblk -d</code></span></div><div class="befehl-text">alle Platten ohne ihre Partitionen auflisten</div></div></div>
+<p>Welche Platten der Kernel kennt, zeigt <code>lsblk -d</code>; <code>-d</code> lässt die Partitionen weg (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#lsblk">104.1 › lsblk</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk -d</span></span>
+<span class="t-zeile t-aus">NAME    MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sda       8:0    0    5G  0 disk</span>
+<span class="t-zeile t-aus">sdb       8:16   0    5G  0 disk</span>
+<span class="t-zeile t-aus">sr0      11:0    1 1024M  0 rom</span>
+<span class="t-zeile t-aus">nvme0n1 259:0    0   25G  0 disk</span></code></pre></div>
+<p>In der VM ist <code>nvme0n1</code> die Systemplatte, <code>sda</code> und <code>sdb</code> sind zwei SATA-Platten, <code>sr0</code> ist das DVD-Laufwerk. Die Spalte <code>TYPE</code> heißt bei Platten <code>disk</code>, beim DVD-Laufwerk <code>rom</code>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Der Anschluss macht den Namen: <code>sd</code> (SATA, SCSI, USB), <code>nvme</code>, <code>mmcblk</code>, <code>sr</code>; Buchstabe = Platte, Ziffer = Partition, bei NVMe und SD mit <code>p</code> davor.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="geraetedateien-ergaenzung">Gerätedateien <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><code>lsblk -d -o NAME,TRAN,ROTA,SIZE,MODEL</code> zeigt den Anschluss (<code>TRAN</code>: <code>sata</code>, <code>nvme</code>, <code>usb</code>) und ob die Platte sich dreht (<code>ROTA</code> = 1).</li>
+<li>In virtuellen Maschinen mit virtio-Platten heißen Platten <code>vda</code>, <code>vdb</code>.</li>
+<li>In <code>ls -l /dev/sda</code> stehen statt der Größe zwei Zahlen, etwa <code>8, 0</code>: die <strong>Major-Nummer</strong> (welcher Treiber) und die <strong>Minor-Nummer</strong> (welches Gerät dieses Treibers). Angelegt werden die Gerätedateien im Dateisystem <strong>devtmpfs</strong>, das der Kernel unter <code>/dev</code> einhängt.</li>
+</ul>
+</section><h2 id="udev" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">udev, Hotplug und D-Bus</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ③, ⑤ und ⑥ im <a href="#gesamtbild">Gesamtbild</a>: wer auf ein neues Gerät reagiert und wer es den Programmen meldet.</p>
+<p>Du steckst einen Stick an, und Sekunden später zeigt der Dateimanager ihn an, mit den richtigen Rechten. Wer hat das alles erledigt?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Schritte 2, 3, 5 und 6: Ein Gerät kommt dazu, im Betrieb (Hotplug) oder beim Start (Coldplug). Der Kernel meldet es. udev lädt nach seinen Regeln das Modul und setzt Rechte und Links. Die Regeln der Pakete liegen in /usr/lib/udev/rules.d, eigene Regeln in /etc/udev/rules.d; die eigenen gewinnen. Ein Dienst für Datenträger erfährt davon und meldet das Gerät über D-Bus weiter, etwa an den Dateimanager.">
+<defs><marker id="pf1011f" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="60" width="120" height="60" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="80" y="84" font-weight="700">Gerät</text>
+<text x="80" y="104" font-size="10.5" fill="#C4CAD9">Hot-/Coldplug</text>
+<rect x="165" y="60" width="120" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="225" y="84" font-weight="700">② Kernel</text>
+<text x="225" y="104" font-size="11" fill="#C4CAD9">meldet</text>
+<rect x="310" y="40" width="190" height="100" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="405" y="64" font-weight="700">udev</text>
+<text x="405" y="90" font-size="11">③ Modul laden</text>
+<text x="405" y="114" font-size="11">⑤ Rechte, Links</text>
+<rect x="525" y="60" width="135" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="592" y="84" font-weight="700">⑥ D-Bus</text>
+<text x="592" y="104" font-size="10.5" fill="#C4CAD9">über einen Dienst</text>
+<text x="592" y="162" font-size="11">Dateimanager</text>
+<rect x="150" y="180" width="220" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="260" y="202" font-family="monospace" font-size="10.5">/usr/lib/udev/rules.d</text>
+<text x="260" y="222" font-size="10.5" fill="#C4CAD9">Regeln der Pakete</text>
+<rect x="390" y="180" width="200" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="490" y="202" font-family="monospace" font-size="10.5">/etc/udev/rules.d</text>
+<text x="490" y="222" font-size="10.5" fill="#C4CAD9">deine Regeln, gewinnen</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="140" y1="90" x2="161" y2="90" stroke="#C4CAD9" marker-end="url(#pf1011f)"/>
+<line x1="285" y1="90" x2="306" y2="90" stroke="#C4CAD9" marker-end="url(#pf1011f)"/>
+<line x1="500" y1="90" x2="521" y2="90" stroke="#C4CAD9" marker-end="url(#pf1011f)"/>
+<line x1="592" y1="120" x2="592" y2="146" stroke="#C4CAD9" marker-end="url(#pf1011f)"/>
+<line x1="300" y1="180" x2="350" y2="144" stroke="#C4CAD9" marker-end="url(#pf1011f)"/>
+<line x1="470" y1="180" x2="440" y2="144" stroke="#7FC8A9" marker-end="url(#pf1011f)"/>
+</g>
+</svg>
+<figcaption>udev, Hotplug und D-Bus (Schritte ③, ⑤ und ⑥): gelb wie im Gesamtbild die Hardware, grün udev und die Regeln, die du anlegst, grau was von selbst läuft.</figcaption>
+</figure>
+
+<p>Der Kernel erkennt ein Gerät, kümmert sich aber nicht um Rechte, sprechende Namen oder Desktop-Meldungen. Das übernehmen zwei Helfer: <strong>udev</strong> richtet das Gerät nach Regeln ein, <strong>D-Bus</strong> trägt die Nachricht zu den Programmen.</p>
+<p>Im Vergleich ist udev der Haustechniker, D-Bus die Hausdurchsage. Du tust dabei fast nie etwas selbst; wichtig ist, wer was erledigt.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernel</td>
+<td><strong>bestimmtes Programm</strong></td>
+<td>erkennt das Gerät, legt die Gerätedatei an, meldet ein Ereignis</td>
+</tr>
+<tr>
+<td>udev</td>
+<td><strong>bestimmtes Programm</strong> (Dienst)</td>
+<td>liest das Ereignis, wendet seine Regeln an</td>
+</tr>
+<tr>
+<td>udev-Regeln</td>
+<td><strong>Dateien</strong> in <code>/usr/lib/udev/rules.d</code> und <code>/etc/udev/rules.d</code></td>
+<td>sagen, welches Modul, welche Rechte, welche Links</td>
+</tr>
+<tr>
+<td>D-Bus</td>
+<td><strong>Technik</strong></td>
+<td>verteilt die Nachricht „neues Gerät“ an die Programme</td>
+</tr>
+</tbody>
+</table></div>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Was macht udev, und wo stehen seine Regeln? — <a href="#udev-regeln">udev</a></li>
+<li>Was ist Hotplug, was Coldplug? — <a href="#hotplug">Hotplug</a></li>
+<li>Wie erfahren die Programme vom neuen Gerät? — <a href="#dbus">D-Bus</a></li>
+</ul>
+<h3 id="udev-regeln">Was macht udev, und wo stehen seine Regeln?</h3>
+<p>In der Grafik oben ist das der grüne Haustechniker udev mit den beiden Ordnern für Regeln darunter.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>udev</strong> ist der Gerätemanager (device manager) von Linux, ein Dienst, der ständig läuft, außerhalb des Kernels. Für jedes Ereignis des Kernels („Gerät dazugekommen“, „Gerät entfernt“) geht er seine Regeln durch: Er lädt das passende Modul, setzt Eigentümer und Rechte der Gerätedatei und legt symbolische Links an.</p>
+</blockquote>
+<p>Ein symbolischer Link ist ein zweiter Name, der auf eine Datei zeigt (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6</a>). udev legt zum Beispiel <code>/dev/disk/by-uuid/…</code> an; über diese Namen findet man eine Platte, auch wenn ihr Buchstabe wechselt (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#uuid-label">104.3 › UUID</a>). Die Regeln liegen in zwei Ordnern:</p>
+<div class="legende"><div class="legende-kopf"><span>Ordner</span><span>wer schreibt hinein</span></div><div class="legende-zeile"><div class="legende-ding"><code>/usr/lib/udev/rules.d/</code></div><div class="legende-text">die Pakete der Distribution; nicht ändern</div></div><div class="legende-zeile"><div class="legende-ding"><code>/etc/udev/rules.d/</code></div><div class="legende-text">der Administrator; eine Datei hier gewinnt gegen eine gleichnamige in <code>/usr/lib/udev/rules.d</code></div></div></div>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls /usr/lib/udev/rules.d</code></span></div><div class="befehl-text">die Regeln der Pakete zeigen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls /etc/udev/rules.d</code></span></div><div class="befehl-text">die eigenen Regeln zeigen</div></div></div>
+<!--kurz 5-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /usr/lib/udev/rules.d</span></span>
+<span class="t-zeile t-aus">39-usbmuxd.rules</span>
+<span class="t-zeile t-aus">40-usb_modeswitch.rules</span>
+<span class="t-zeile t-aus">50-firmware.rules</span>
+<span class="t-zeile t-aus">50-udev-default.rules</span>
+<span class="t-zeile t-aus">55-dm.rules</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc/udev/rules.d</span></span></code></pre></div>
+<p>Die Dateinamen beginnen mit einer Zahl; in dieser Reihenfolge arbeitet udev sie ab. Auf einem frisch installierten System ist der Ordner in <code>/etc</code> meist leer: Eigene Regeln braucht man selten.</p>
+<h3 id="hotplug">Was ist Hotplug, was Coldplug?</h3>
+<p>In der Grafik oben ist das der gelbe Auslöser links: Ein Gerät kommt im Betrieb dazu oder war beim Start schon da.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>Hotplug</strong> heißt: ein Gerät im laufenden Betrieb anstecken oder abziehen, typisch bei USB. <strong>Coldplug</strong> heißt: das Gerät wird bei ausgeschaltetem Rechner angeschlossen und beim Start erkannt, etwa eine eingebaute Platte.</p>
+</blockquote>
+<p>Für beide Fälle laufen dieselben Schritte ②–⑥ im <a href="#gesamtbild">Gesamtbild</a>. Bei Hotplug löst das Anstecken sie aus. Beim Start hat der Kernel die Geräte erkannt, bevor udev lief; deshalb lässt udev sich beim Start alle vorhandenen Geräte noch einmal melden und richtet sie nach seinen Regeln ein.</p>
+<h3 id="dbus">Wie erfahren die Programme vom neuen Gerät?</h3>
+<p>In der Grafik oben ist das die Hausdurchsage D-Bus rechts, die den Dateimanager erreicht.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>D-Bus</strong> ist ein Nachrichtenbus (message bus): ein Weg, über den laufende Programme einander Nachrichten schicken und Ereignisse melden (inter-process communication, IPC). Der <strong>Systembus</strong> (system bus) verbindet Systemdienste, der <strong>Sitzungsbus</strong> (session bus) die Programme einer angemeldeten Person.</p>
+</blockquote>
+<p>Ein Beispiel für das Zusammenspiel: Du steckst einen USB-Stick an. udev richtet <code>/dev/sdb</code> ein. Ein Dienst, der Datenträger verwaltet, bemerkt das und meldet es über den Systembus. Der Dateimanager hört zu und zeigt den Stick an. Weder Kernel noch udev müssen den Dateimanager kennen: udev reicht das Ereignis an den Dienst für Datenträger weiter, und erst dieser meldet es auf D-Bus.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Kernel meldet → udev richtet ein (Modul, Rechte, Links) → D-Bus sagt es den Programmen. Eigene Regeln nach <code>/etc/udev/rules.d</code>, nie nach <code>/usr/lib/udev/rules.d</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="udev-und-d-bus-ergaenzung">udev und D-Bus <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><code>udevadm monitor</code> zeigt die Ereignisse live, während man ein Gerät ansteckt; <code>udevadm info /dev/sda</code> zeigt, was udev über ein Gerät weiß. Der Dienst heißt <code>systemd-udevd</code>, ein Ereignis des Kernels <strong>uevent</strong>.</li>
+<li>Eine eigene Regel, die der Übungsplatte einen festen zweiten Namen gibt, als eine Zeile in <code>/etc/udev/rules.d/99-lpic.rules</code>: <code>KERNEL=="sda", SYMLINK+="uebung1"</code>. Danach <code>udevadm control --reload</code> und <code>udevadm trigger /dev/sda</code>.</li>
+<li>Auf D-Bus hineinschauen: <code>busctl list</code> zeigt die angemeldeten Teilnehmer, darunter <code>org.freedesktop.UDisks2</code> (Datenträger) und <code>org.freedesktop.login1</code> (Anmeldungen). <code>udisksctl status</code> zeigt die Datenträger aus Sicht dieses Dienstes.</li>
+<li>udev gibt Netzwerkkarten feste Namen wie <code>enp0s3</code> statt <code>eth0</code>.</li>
+</ul>
+</section><h2 id="usb" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">USB-Geräte handhaben</span></h2>
+<p><strong>Wo wir stehen.</strong> Alle Schritte ①–⑥ im <a href="#gesamtbild">Gesamtbild</a>, angewandt auf das Gerät, das man am häufigsten ansteckt.</p>
+<p>Ein Stick soll schnell benutzt werden können — oder in einer Firma gar nicht.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Alle Schritte am USB-Stick. Oben der Weg beim Benutzen: Stick anstecken, udev lädt usb_storage, die Gerätedatei /dev/sdb entsteht, dann einhängen und vor dem Abziehen aushängen mit mount und umount. Unten drei Sperren: modprobe -r usb_storage sofort, bis zum nächsten Anstecken, blacklist usb_storage und uas dauerhaft gegen das automatische Laden, im Firmware-Setup den USB-Controller ausschalten, dann ist alles am USB weg.">
+<defs><marker id="pf1011g" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="26" font-size="11" fill="#C4CAD9">Benutzen: alles von selbst bis auf das Aushängen</text>
+<rect x="20" y="44" width="110" height="52" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="75" y="75" font-weight="700">Stick</text>
+<rect x="160" y="44" width="140" height="52" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="230" y="66" font-family="monospace" font-size="11">usb_storage</text>
+<text x="230" y="86" font-size="10.5" fill="#C4CAD9">③ lädt udev</text>
+<rect x="330" y="44" width="140" height="52" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="400" y="66" font-family="monospace" font-size="11">/dev/sdb</text>
+<text x="400" y="86" font-size="10.5" fill="#C4CAD9">④ Gerätedatei</text>
+<rect x="500" y="44" width="160" height="52" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="580" y="66" font-family="monospace" font-size="11">mount · umount</text>
+<text x="580" y="86" font-size="10.5" fill="#C4CAD9">einhängen, aushängen</text>
+<text x="340" y="140" font-size="11" fill="#C4CAD9">Sperren: drei Stufen</text>
+<rect x="20" y="156" width="200" height="66" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="120" y="180" font-family="monospace" font-size="10.5">modprobe -r usb_storage</text>
+<text x="120" y="202" font-size="10.5" fill="#C4CAD9">bis zum nächsten Anstecken</text>
+<rect x="240" y="156" width="200" height="66" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="340" y="180" font-family="monospace" font-size="10.5">blacklist usb_storage, uas</text>
+<text x="340" y="202" font-size="10.5" fill="#C4CAD9">dauerhaft, nicht automatisch</text>
+<rect x="460" y="156" width="200" height="66" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="560" y="180" font-size="11">Firmware-Setup: USB aus</text>
+<text x="560" y="202" font-size="10.5" fill="#C4CAD9">alles am USB ist weg</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="130" y1="70" x2="156" y2="70" stroke="#C4CAD9" marker-end="url(#pf1011g)"/>
+<line x1="300" y1="70" x2="326" y2="70" stroke="#C4CAD9" marker-end="url(#pf1011g)"/>
+<line x1="470" y1="70" x2="496" y2="70" stroke="#C4CAD9" marker-end="url(#pf1011g)"/>
+</g>
+</svg>
+<figcaption>USB-Geräte (Schritte ①–⑥): gelb wie im Gesamtbild die Hardware, grau was von selbst läuft, orange die Befehle, grün die dauerhaften Einstellungen.</figcaption>
+</figure>
+
+<p>Ein USB-Gerät richtet Linux von selbst ein: Nach dem Anstecken lädt udev den Treiber, bei einem Stick <code>usb_storage</code>, bei Maus und Tastatur <code>usbhid</code>. Selbst tust du nur zweierlei: vor dem Abziehen aushängen und, wenn nötig, eine Geräteart sperren.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie benutze ich einen USB-Stick? — <a href="#usb-stick">benutzen</a></li>
+<li>Wie sperre ich USB-Speicher? — <a href="#usb-sperren">sperren</a></li>
+</ul>
+<h3 id="usb-stick">Wie benutze ich einen USB-Stick?</h3>
+<p>In der Grafik oben ist das die obere Reihe, vom Anstecken bis zum Aushängen.</p>
+<p><strong>Die Handgriffe mit einem USB-Stick:</strong></p>
+<ol>
+<li>Anstecken. Treiber, Gerätedatei und Links entstehen von selbst.</li>
+<li>Nachsehen: <code>lsusb</code> zeigt das Gerät, <code>lsblk</code> die neue Platte <code>sdb</code> mit ihrer Partition <code>sdb1</code>; die Meldungen des Kernels zeigt <code>dmesg</code> (<a href="a101_lt_02-das-system-starten.html#dmesg">101.2 › dmesg</a>).</li>
+<li>Benutzen. Ein Desktop hängt den Stick meist selbst ein, sonst <code>mount</code> (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3 › mount</a>).</li>
+<li>Vor dem Abziehen aushängen, mit <code>umount</code> (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#umount">104.3 › umount</a>) oder im Dateimanager. Sonst können Daten verloren gehen, die noch nicht geschrieben sind.</li>
+</ol>
+<h3 id="usb-sperren">Wie sperre ich USB-Speicher?</h3>
+<p>In der Grafik oben sind das die drei Kästen unten, von der schwächsten zur stärksten Sperre.</p>
+<p><strong>USB-Speicher sperren.</strong> Manche Firmen verbieten USB-Sticks. Dafür wird der Treiber für USB-Speicher gesperrt, Maus und Tastatur bleiben nutzbar:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>so</th>
+<th>gilt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sofort ausschalten</td>
+<td><code>sudo modprobe -r usb_storage</code> (scheitert, solange ein Stick eingehängt ist)</td>
+<td>bis zum nächsten Anstecken; dann lädt udev es wieder</td>
+</tr>
+<tr>
+<td>nicht mehr automatisch laden</td>
+<td>Zeilen <code>blacklist usb_storage</code> und <code>blacklist uas</code> in einer Datei in <code>/etc/modprobe.d/</code> (<a href="#modprobe-d">modprobe.d</a>)</td>
+<td>dauerhaft</td>
+</tr>
+<tr>
+<td>ganz abschalten</td>
+<td>USB-Controller im Firmware-Setup ausschalten — dann gehen auch Maus und Tastatur am USB nicht mehr</td>
+<td>dauerhaft</td>
+</tr>
+</tbody>
+</table></div>
+<p>Zum Ausprobieren: <a href="a101_ue_01-hardware-ermitteln-und-konfigurieren.html">Übungen</a>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Ein USB-Stick erscheint als <code>sdX</code> wie eine SATA-Platte. Der Kernel spricht USB-Speicher über seine SCSI-Schicht an; mit SATA hat das nichts zu tun.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="usb-geraete-ergaenzung">USB-Geräte <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><code>uas</code> heißt USB Attached SCSI; es bedient schnelle USB-Platten und braucht selbst <code>usb_storage</code>.</li>
+<li>Die Datei <code>authorized</code> eines USB-Geräts in <code>/sys/bus/usb/devices/</code> schaltet es aus Linux heraus ab (<code>0</code>) und wieder an (<code>1</code>); das Programm USBGuard baut darauf eine Freigabeliste.</li>
+<li><code>eject /dev/sr0</code> öffnet das DVD-Laufwerk; <code>udisksctl power-off -b /dev/sdb</code> schaltet eine USB-Platte nach dem Aushängen stromlos.</li>
+</ul>
+</section><h2 id="nicht-verwechseln" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Nicht verwechseln</span></h2>
+<p>Diese Paare aus den Kapiteln verwechselt man leicht. Die zwei wichtigsten — Gerät und Treiber, <code>/proc</code> und <code>/sys</code> — stehen schon im <a href="#wer-ist-wer">Gesamtbild</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gerät im Firmware-Setup abschalten und Modul sperren</td>
+<td>das Gerät verschwindet ganz; Linux sieht es nicht</td>
+<td>das Gerät bleibt sichtbar, bekommt aber keinen Treiber</td>
+</tr>
+<tr>
+<td><code>modprobe -r</code> und <code>blacklist</code></td>
+<td>entlädt jetzt, bis zum nächsten Laden</td>
+<td>verhindert künftiges automatisches Laden, auch nach dem Neustart; ein geladenes Modul bleibt geladen</td>
+</tr>
+<tr>
+<td>udev und D-Bus</td>
+<td>richtet das Gerät ein (Modul, Rechte, Links)</td>
+<td>sagt den Programmen Bescheid</td>
+</tr>
+<tr>
+<td>Hotplug und Coldplug</td>
+<td>Gerät kommt im Betrieb dazu</td>
+<td>Gerät war beim Start schon da</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fehlersuche" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Wenn ein Gerät nicht geht</span></h2>
+<p>Geht ein Gerät nicht, gehst du die Schritte des <a href="#ablauf">Gesamtbilds</a> von vorn durch. Jede Zeile führt in ihr Kapitel.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>so sieht es aus</th>
+<th>was du tippst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ein eingebautes Gerät fehlt ganz</td>
+<td>keine Zeile in <code>lspci</code></td>
+<td>nichts in Linux: im <a href="#firmware-abschalten">Firmware-Setup</a> nachsehen, ob es abgeschaltet ist (Taste Entf oder F2)</td>
+</tr>
+<tr>
+<td>das Gerät ist da, hat aber keinen Treiber</td>
+<td><code>lspci -k</code> zeigt keine Zeile <code>Kernel driver in use:</code></td>
+<td><code>lspci -k</code> (<a href="#lspci-treiber">Treiber</a>); in <code>/etc/modprobe.d</code> nach <code>blacklist</code> suchen, etwa <code>grep -r blacklist /etc/modprobe.d</code> (<a href="#modprobe-d">modprobe.d</a>); dann <code>sudo modprobe</code> mit dem Namen aus der Zeile <code>Kernel modules:</code></td>
+</tr>
+<tr>
+<td>ein Stick ist erkannt, aber keine Platte da</td>
+<td><code>lsusb</code> zeigt den Stick, <code>lsusb -t</code> aber kein <code>Driver=usb-storage</code>, <code>lsblk</code> kein neues <code>sdX</code></td>
+<td>in <code>/etc/modprobe.d</code> nach <code>blacklist usb_storage</code> und <code>blacklist uas</code> suchen (<a href="#modprobe-d">modprobe.d</a>); <code>sudo modprobe usb_storage</code> lädt trotzdem (<a href="#usb-sperren">USB sperren</a>)</td>
+</tr>
+<tr>
+<td>ein Modul lässt sich nicht entladen</td>
+<td><code>modprobe: FATAL: Module garp is in use.</code></td>
+<td><code>lsmod</code>, Spalte <code>Used by</code> (<a href="#lsmod">lsmod</a>): erst die Module entladen, die dort stehen; steht dort nur eine Zahl, erst das Dateisystem aushängen, das es benutzt (<a href="#modprobe">modprobe</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern für Auswahl- und Lückenfragen. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a101_ka_01-hardware-ermitteln-und-konfigurieren.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/proc/</code></td>
+<td>virtuelles Dateisystem: Werte des Kernels und der Prozesse, beim Lesen erzeugt</td>
+<td><a href="#proc">/proc</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/proc/cpuinfo</code></td>
+<td>Prozessor: Modell, Kerne, Merkmale</td>
+<td><a href="#proc">/proc</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/proc/interrupts</code></td>
+<td>belegte IRQs (Unterbrechungsanforderungen) mit Zählern je CPU</td>
+<td><a href="#ressourcen">Ressourcen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/proc/ioports</code></td>
+<td>belegte Ein-/Ausgabe-Ports</td>
+<td><a href="#ressourcen">Ressourcen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/proc/dma</code></td>
+<td>belegte DMA-Kanäle</td>
+<td><a href="#ressourcen">Ressourcen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/sys/</code></td>
+<td>sysfs: Geräte, Busse und Treiber als Baum</td>
+<td><a href="#sys">/sys</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/dev/</code></td>
+<td>Gerätedateien: <code>sda</code>, <code>nvme0n1</code>, <code>mmcblk0</code>, <code>sr0</code>; alt <code>hda</code>, <code>fd0</code></td>
+<td><a href="#dev">/dev</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/modprobe.d/*.conf</code></td>
+<td>Einstellungen für Module: <code>options</code>, <code>blacklist</code></td>
+<td><a href="#modprobe-d">modprobe.d</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/modprobe.conf</code></td>
+<td>alte Einzeldatei für dieselben Einstellungen; heutiges <code>modprobe</code> liest sie nicht mehr</td>
+<td><a href="#modprobe-d">modprobe.d</a></td>
+<td>Kern</td>
+</tr>
+<tr class="erg-stoff erg-zeile">
+<td><code>/lib/modules/VERSION/</code></td>
+<td>die Moduldateien je Kernelversion</td>
+<td><a href="#module">Kernelmodule</a></td>
+<td>Ergänzung</td>
+</tr>
+<tr>
+<td><code>/etc/udev/rules.d/</code></td>
+<td>eigene udev-Regeln; gewinnen gegen gleichnamige Paketregeln</td>
+<td><a href="#udev">udev</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/usr/lib/udev/rules.d/</code></td>
+<td>udev-Regeln der Pakete</td>
+<td><a href="#udev">udev</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Firmware-Setup</td>
+<td>Geräte der Hauptplatine ein und aus, Startreihenfolge</td>
+<td><a href="#firmware">Firmware-Setup</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>merken</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lspci</code></td>
+<td>Geräte am PCI-Bus (auch PCI Express)</td>
+<td>Adresse Bus:Gerät.Funktion</td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>lspci -k</code> · <code>-v</code> · <code>-s 00:1f.3</code></td>
+<td>Treiber in Gebrauch · Einzelheiten · nur dieses Gerät</td>
+<td><code>-k</code> = kernel driver</td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>lsusb</code></td>
+<td>Geräte am USB</td>
+<td><code>ID 1d6b:0002</code> = Hersteller:Produkt</td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>lsusb -t</code> · <code>-v</code> · <code>-d 1d6b:0002</code> · <code>-s 001:003</code></td>
+<td>Baum mit Treibern · alle Angaben · nach ID · nach Bus:Gerät</td>
+<td><code>-t</code> = tree</td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>lsmod</code></td>
+<td>geladene Module mit Größe und „Used by“</td>
+<td>—</td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>modinfo MODUL</code> · <code>modinfo -p MODUL</code></td>
+<td>Angaben zum Modul · nur seine Parameter</td>
+<td>—</td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>modprobe MODUL</code></td>
+<td>Modul samt Abhängigkeiten laden</td>
+<td><code>-</code> und <code>_</code> gelten gleich</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>modprobe -r MODUL</code></td>
+<td>Modul entladen, seine nun ungenutzten Abhängigkeiten mit</td>
+<td>scheitert, solange es benutzt wird</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Wer tut was?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>was er tut</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>udev</td>
+<td>Gerätemanager (device manager), ein Dienst außerhalb des Kernels: lädt nach Regeln das Modul, setzt Rechte, legt Links an</td>
+<td><a href="#udev">udev</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>sysfs</td>
+<td>stellt Geräte, Busse und Treiber unter <code>/sys</code> dar</td>
+<td><a href="#sys">/sys</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>D-Bus</td>
+<td>Nachrichtenbus (message bus) zwischen Programmen (IPC); Systembus und Sitzungsbus</td>
+<td><a href="#dbus">D-Bus</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Hotplug · Coldplug</td>
+<td>Gerät im Betrieb an- oder abstecken · Gerät bei ausgeschaltetem Rechner anschließen, beim Start erkannt</td>
+<td><a href="#hotplug">Hotplug</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>b</code> · <code>c</code> in <code>ls -l /dev</code></td>
+<td>Blockgerät (Platte) · Zeichengerät (Terminal, <code>/dev/null</code>)</td>
+<td><a href="#dev">/dev</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>usb_storage</code> · <code>usbhid</code></td>
+<td>Treiber für USB-Speicher · für USB-Maus und -Tastatur</td>
+<td><a href="#usb">USB</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="legende"><div class="legende-kopf"><span>Regel</span><span>Beispiel</span></div><div class="legende-zeile"><div class="legende-ding">Buchstabe = Platte, Ziffer = Partition</div><div class="legende-text"><code>/dev/sdb1</code> = zweite Platte, erste Partition</div></div><div class="legende-zeile"><div class="legende-ding">NVMe, SD-Karte: <code>p</code> vor der Partitionsnummer</div><div class="legende-text"><code>/dev/nvme0n1p1</code>, <code>/dev/mmcblk0p1</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>sdX</code>: SATA, SCSI, USB; die Buchstaben folgen der Reihenfolge der Erkennung und können sich von Start zu Start ändern</div><div class="legende-text">ein zweiter USB-Stick wird <code>sdc</code></div></div><div class="legende-zeile"><div class="legende-ding">SD-Karte im eingebauten Steckplatz · im USB-Kartenleser</div><div class="legende-text"><code>mmcblk0</code> · <code>sdX</code></div></div><div class="legende-zeile"><div class="legende-ding">alte IDE-Namen</div><div class="legende-text"><code>hda</code> = erster Kanal, Master; <code>hdb</code> = Slave; <code>hdc</code> = zweiter Kanal</div></div><div class="legende-zeile"><div class="legende-ding"><code>blacklist</code></div><div class="legende-text">sperrt nur das <strong>automatische</strong> Laden; <code>modprobe</code> von Hand lädt trotzdem, ein schon geladenes Modul bleibt geladen</div></div><div class="legende-zeile"><div class="legende-ding">„Used by“ in <code>lsmod</code></div><div class="legende-text">Zahl = wie oft benutzt; dahinter die Module, die darauf aufbauen</div></div><div class="legende-zeile"><div class="legende-ding">Gerät im Firmware-Setup abgeschaltet</div><div class="legende-text">Linux sieht es gar nicht, auch nicht in <code>lspci</code></div></div></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>/proc</code> und <code>/sys</code> liegen nicht auf der Platte</strong> — der Kernel erzeugt sie beim Lesen.</li>
+<li><strong><code>lspci</code> zeigt Geräte, <code>lsmod</code> Treiber</strong> — ein Gerät ohne geladenen Treiber steht trotzdem in <code>lspci</code>.</li>
+<li><strong><code>modprobe -r</code> entfernt nicht die Module, die das Modul benutzen</strong> — es scheitert dann mit „in use“.</li>
+<li><strong>Prüfungswortlaut gegen Technik:</strong> Fragt die Prüfung, wer die Gerätedateien in <code>/dev</code> verwaltet, ist <strong>udev</strong> die Antwort — technisch legt der Kernel den Eintrag an, udev richtet ihn ein. Nennt eine Frage <code>/etc/modprobe.conf</code> als Ort für Moduleinstellungen, ist das die alte Form von <code>/etc/modprobe.d/*.conf</code>.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sda</code> ist die Master-Platte.</td>
+<td>Master/Slave gab es nur bei <code>hdX</code>; die Buchstaben bei <code>sdX</code> folgen der Reihenfolge, in der der Kernel die Platten erkennt.</td>
+<td><a href="#massenspeicher">Massenspeicher</a></td>
+</tr>
+<tr>
+<td>USB-Platten erscheinen als SATA-Geräte.</td>
+<td>Sie erscheinen als SCSI-Geräte, mit Namen wie <code>sdb</code>.</td>
+<td><a href="#usb">USB</a></td>
+</tr>
+<tr>
+<td>ARM-Rechner haben keinen PCI-Bus.</td>
+<td>Viele haben PCI Express; <code>lspci</code> zeigt die Geräte.</td>
+<td><a href="#lspci">lspci</a></td>
+</tr>
+<tr>
+<td><code>modprobe -r</code> entfernt auch die Module, die das Modul benutzen.</td>
+<td>Es entfernt die Module, von denen es abhängt; wird es selbst benutzt, scheitert es mit „in use“.</td>
+<td><a href="#modprobe">modprobe</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Ein Gerät fehlt in <code>lspci</code>, und man sucht den Treiber.</strong> — Ohne Eintrag ist es meist im Firmware-Setup abgeschaltet oder defekt.</li>
+<li><strong><code>lsmod</code> nach Geräten fragen.</strong> — <code>lsmod</code> zeigt Treiber; Geräte zeigen <code>lspci</code> und <code>lsusb</code>.</li>
+<li><strong><code>modprobe -r</code> auf ein Modul, das benutzt wird.</strong> — Es scheitert mit „in use“; erst die Nutzer entladen.</li>
+<li><strong><code>blacklist</code> für eine volle Sperre halten.</strong> — Es verhindert nur das automatische Laden; <code>modprobe</code> von Hand lädt trotzdem.</li>
+<li><strong>Einstellungen in <code>/etc/modprobe.conf</code> schreiben.</strong> — Heute liest <code>modprobe</code> nur <code>/etc/modprobe.d/*.conf</code>; in Prüfungsfragen kann die alte Datei trotzdem als Ort genannt sein.</li>
+<li><strong>Nur <code>usb_storage</code> sperren.</strong> — <code>uas</code> bringt es als Abhängigkeit mit; beide sperren.</li>
+<li><strong>Eigene udev-Regeln nach <code>/usr/lib/udev/rules.d</code> legen.</strong> — Das nächste Paket-Update überschreibt sie; eigene Regeln gehören nach <code>/etc/udev/rules.d</code>.</li>
+<li><strong><code>/proc</code> oder <code>/sys</code> sichern wollen.</strong> — Sie liegen nicht auf der Platte; der Kernel erzeugt sie beim Lesen.</li>
+<li><strong><code>sda</code> für den Master halten.</strong> — Master/Slave gab es nur bei <code>hdX</code>; <code>sd</code>-Buchstaben folgen der Reihenfolge der Erkennung.</li>
+<li><strong>Einen USB-Stick ohne Aushängen abziehen.</strong> — Noch nicht geschriebene Daten gehen verloren.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">14</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen samt Fallen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, Irrtümer aus dem Alltag unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Merkpunkte:</p>
+<ul>
+<li><strong>Ressourcen:</strong> <code>/proc/interrupts</code> (IRQ), <code>/proc/ioports</code> (E/A-Ports), <code>/proc/dma</code> (DMA).</li>
+<li><strong>Module:</strong> <code>lsmod</code> zeigt, <code>modprobe</code> lädt, <code>modprobe -r</code> entlädt, <code>modinfo</code> beschreibt; dauerhaft in <code>/etc/modprobe.d/*.conf</code>.</li>
+<li><strong>Namen:</strong> <code>sda</code> (SATA, SCSI, USB), <code>nvme0n1p1</code>, <code>mmcblk0p1</code>, <code>sr0</code>; alt <code>hda</code>, <code>fd0</code>.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="../Bereich_101.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Bereich 101: Systemarchitektur</div></a><a class="blatt blatt--weiter" href="a101_lt_02-das-system-starten.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Das System starten</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#gesamtbild">Das Gesamtbild: vom Gerät bis zur Gerätedatei</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: ein Gerät kommt dazu</a><a href="#firmware">Geräte im Firmware-Setup ein- und ausschalten</a><a href="#peripherie" class="stufe3">Welche Geräte lassen sich dort schalten?</a><a href="#firmware-abschalten" class="stufe3">Wie schalte ich ein Gerät ab, und was sieht Linux dann?</a><a href="#lspci">Was im Rechner steckt: lspci und lsusb</a><a href="#lspci-befehl" class="stufe3">Welche Geräte hängen am PCI-Bus?</a><a href="#lspci-treiber" class="stufe3">Welcher Treiber bedient ein PCI-Gerät?</a><a href="#lsusb" class="stufe3">Welche Geräte hängen am USB?</a><a href="#lsusb-baum" class="stufe3">Wie hängen die USB-Geräte zusammen?</a><a href="#proc-sys">/proc und /sys: der Kernel zeigt, was er weiß</a><a href="#proc" class="stufe3">Was steht über den Prozessor in /proc?</a><a href="#ressourcen" class="stufe3">Welche Hardware-Ressourcen belegen die Geräte?</a><a href="#sys" class="stufe3">Wie ordnet /sys die Geräte?</a><a href="#module">Kernelmodule: Treiber zum Nachladen</a><a href="#lsmod" class="stufe3">Welche Module sind geladen?</a><a href="#modinfo" class="stufe3">Was kann ein Modul?</a><a href="#modprobe" class="stufe3">Wie lade und entlade ich ein Modul?</a><a href="#modprobe-d" class="stufe3">Wie stelle ich Module dauerhaft ein?</a><a href="#dev">Gerätedateien und Massenspeicher: /dev</a><a href="#geraetedatei" class="stufe3">Wie erkenne ich eine Gerätedatei?</a><a href="#massenspeicher" class="stufe3">Wie heißen die Massenspeicher?</a><a href="#udev">udev, Hotplug und D-Bus</a><a href="#udev-regeln" class="stufe3">Was macht udev, und wo stehen seine Regeln?</a><a href="#hotplug" class="stufe3">Was ist Hotplug, was Coldplug?</a><a href="#dbus" class="stufe3">Wie erfahren die Programme vom neuen Gerät?</a><a href="#usb">USB-Geräte handhaben</a><a href="#usb-stick" class="stufe3">Wie benutze ich einen USB-Stick?</a><a href="#usb-sperren" class="stufe3">Wie sperre ich USB-Speicher?</a><a href="#nicht-verwechseln">Nicht verwechseln</a><a href="#fehlersuche">Wenn ein Gerät nicht geht</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Gesamtbild</b><span>Gerät am Bus → Kernel erkennt → udev lädt das Modul → Gerätedatei in <code>/dev</code> → udev setzt Rechte → D-Bus meldet es.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Geräte finden</b><span><code>lspci</code> für PCI und PCI Express, <code>lsusb</code> für USB; <code>-k</code> bzw. <code>-t</code> zeigen die Treiber.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Kernel zum Lesen</b><span><code>/proc</code> mit Ressourcen und Prozesswerten, <code>/sys</code> mit dem Geräte-Baum; beide virtuell.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Module</b><span><code>lsmod</code>, <code>modinfo</code>, <code>modprobe</code>, <code>modprobe -r</code>; <code>options</code> und <code>blacklist</code> in <code>/etc/modprobe.d</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Massenspeicher</b><span>der Anschluss macht den Namen: <code>sd</code>, <code>nvme</code>, <code>mmcblk</code>, <code>sr</code>; alt <code>hd</code>, <code>fd</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>udev und D-Bus</b><span>udev richtet nach Regeln ein, D-Bus sagt es den Programmen; eigene Regeln nach <code>/etc/udev/rules.d</code>.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Schreibweise in der Prüfung</span></div><div class="legende-zeile"><div class="legende-ding">integrierte Peripherie</div><div class="legende-text">„integrated peripherals“</div></div><div class="legende-zeile"><div class="legende-ding">Massenspeicher</div><div class="legende-text">„mass storage devices“</div></div><div class="legende-zeile"><div class="legende-ding">Hardware-Ressourcen</div><div class="legende-text">„hardware resources“: IRQ, I/O ports, DMA</div></div><div class="legende-zeile"><div class="legende-ding">Kernelmodul</div><div class="legende-text">„kernel module“, „driver“</div></div><div class="legende-zeile"><div class="legende-ding">virtuelles Dateisystem</div><div class="legende-text">„sysfs“, „procfs“, „pseudo filesystem“</div></div><div class="legende-zeile"><div class="legende-ding">Gerätedatei</div><div class="legende-text">„device file“, „device node“</div></div><div class="legende-zeile"><div class="legende-ding">Gerätemanager</div><div class="legende-text">„udev“, „device manager“</div></div><div class="legende-zeile"><div class="legende-ding">Anstecken im Betrieb</div><div class="legende-text">„hotplug“; beim Start vorhanden: „coldplug“</div></div><div class="legende-zeile"><div class="legende-ding">Nachrichtenbus</div><div class="legende-text">„D-Bus“, „message bus“, „inter-process communication (IPC)“</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

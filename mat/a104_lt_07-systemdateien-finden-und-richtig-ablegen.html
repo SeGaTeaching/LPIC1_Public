@@ -1,0 +1,1239 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-6)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Systemdateien finden und richtig ablegen · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_104.html">Bereich 104</a><span>›</span>Systemdateien finden und richtig ablegen</nav><p class="auftakt-etikett">Lerntext · Bereich 104</p><h1 class="auftakt-titel">Systemdateien finden und richtig ablegen</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>104.7 Systemdateien finden und Dateien am richtigen Ort ablegen (FHS · find · locate · updatedb · whereis · which · type · /etc/updatedb.conf)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>2</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>10 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 104: Geraete, Dateisysteme, FHS</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 104</div><a href="../Bereich_104.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_lt_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html" class="hier">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ka_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_ka_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ka_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ka_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ka_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ka_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ue_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ue_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level1.html">Partitionen und Dateisysteme anlegen – Level 1</a><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level2.html">Partitionen und Dateisysteme anlegen – Level 2</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level1.html">Die Integrität von Dateisystemen sichern – Level 1</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level2.html">Die Integrität von Dateisystemen sichern – Level 2</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level1.html">Dateisysteme ein- und aushängen – Level 1</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level2.html">Dateisysteme ein- und aushängen – Level 2</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level1.html">Dateiberechtigungen und Eigentum verwalten – Level 1</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level2.html">Dateiberechtigungen und Eigentum verwalten – Level 2</a><a href="a104_mu_06-harte-und-symbolische-links-level1.html">Harte und symbolische Links – Level 1</a><a href="a104_mu_06-harte-und-symbolische-links-level2.html">Harte und symbolische Links – Level 2</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level1.html">Systemdateien finden und richtig ablegen – Level 1</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level2.html">Systemdateien finden und richtig ablegen – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#fhs">Der Verzeichnisbaum nach FHS</a></li><li><a href="#find">Dateien finden mit find</a></li><li><a href="#locate">Schnell suchen mit locate und updatedb</a></li><li><a href="#befehle">Befehle finden: which, type und whereis</a></li><li><a href="#werkzeuge">Welches Werkzeug wofür</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Ein Dienst startet nicht: Wo steht seine Konfiguration, wo schreibt er seine Protokolle? Ein eigenes Skript soll allen zur Verfügung stehen, ohne dass das nächste Update es überschreibt. Auf jedem Linux-System liegen Zehntausende Dateien. Man findet sich trotzdem zurecht, weil alle Distributionen derselben Ordnung folgen und gute Suchwerkzeuge mitbringen.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>für jede Art von Daten das Verzeichnis nach FHS nennen — <a href="#oberste-ebene">Die oberste Ebene</a>, <a href="#usr">Unter /usr</a>, <a href="#var">Unter /var</a>, <a href="#temporaer">Temporäre Dateien</a></li>
+<li>eigene Programme, Konfiguration und Daten am richtigen Ort ablegen — <a href="#ablegen">Wohin mit eigenen Dateien</a></li>
+<li>mit <code>find</code> nach Eigentümer und Rechten suchen, auch nach SUID-Programmen — <a href="#find-rechte">find</a></li>
+<li>mit <code>locate</code> schnell suchen und wissen, wann <code>updatedb</code> nötig ist und was es auslässt — <a href="#locate">locate</a>, <a href="#updatedb-conf">updatedb.conf</a></li>
+<li>mit <code>which</code>, <code>type</code> und <code>whereis</code> herausfinden, was ein Befehl startet und wo seine Handbuchseite liegt — <a href="#befehle">Befehle finden</a></li>
+<li>für jede Suche das passende Werkzeug wählen — <a href="#werkzeuge">Welches Werkzeug wofür</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p>Alle Dateien und Verzeichnisse der Prüfung 101 mit Zweck und Befehl: <a href="glob_wichtige-dateien-pruefung-101.html">Auf einen Blick › Wichtige Dateien für Prüfung 101</a>; alle Befehle als Spickzettel: <a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit Debian. Dein Konto heißt dort <code>BENUTZER</code>; in den Kästen heißt es anna, ein zweites Konto ben, die Teamgruppe <code>projekt</code>. <code>sudo BEFEHL</code> führt einen Befehl als root aus (Lernziel 110.1). Die Kästen zeigen echte Ausgaben aus dem Labor.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rechner</td>
+<td>ein Debian-Rechner</td>
+<td>OrbStack-Maschine <code>lpic-deb</code>: Debian, englische Spracheinstellung; diesen Namen zeigt <code>/proc/sys/kernel/hostname</code></td>
+</tr>
+<tr>
+<td>dein Konto</td>
+<td><code>BENUTZER</code> mit <code>sudo</code>, Home <code>/home/BENUTZER</code></td>
+<td><code>anna</code></td>
+</tr>
+<tr>
+<td>zweites Konto, Teamgruppe</td>
+<td>ein weiteres Konto, eine Gruppe mit beiden Konten</td>
+<td><code>ben</code>, <code>projekt</code></td>
+</tr>
+<tr>
+<td>Arbeitsverzeichnis</td>
+<td>ein Verzeichnis mit Dateien verschiedener Eigentümer und Rechte</td>
+<td><code>~/lerntext1047</code>; die Übungen arbeiten in <code>~/labor1047</code></td>
+</tr>
+<tr>
+<td>Einrichtung</td>
+<td>Konten und Gruppen legt root an (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#anlegen">107.1 › Anlegen</a>), <code>locate</code> kommt mit einem Paket</td>
+<td><code>labor-setup.sh 104.7</code>, dazu das Paket plocate</td>
+</tr>
+<tr>
+<td>Datenbank von <code>locate</code></td>
+<td>erneuert sich täglich von selbst; du tippst nur <code>locate NAME</code></td>
+<td>vor <code>locate</code> steht oft <code>sudo updatedb</code>: Die Beispiele legen Dateien an und suchen sie sofort</td>
+</tr>
+<tr>
+<td><code>/etc/updatedb.conf</code></td>
+<td>die Vorgabe der Distribution</td>
+<td>zusätzlich <code>/mnt/mac</code> in <code>PRUNEPATHS</code>; dort erscheinen die Dateien des Mac</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td>ein Verzeichnis auf der Platte</td>
+<td>ein tmpfs im Arbeitsspeicher</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> stehen in den <a href="a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Übungen</a>: wohin gehört was, ein Blick in <code>/usr/local</code> und <code>/var</code>, nach Rechten suchen, SUID-Programme zählen, die Datenbank hinkt hinterher, was <code>updatedb</code> auslässt, was die Shell startet, Teamdateien, das richtige Suchwerkzeug.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, eine Option oder einen Pfad tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a104_ka_07-systemdateien-finden-und-richtig-ablegen.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Wurzelverzeichnis (<em>root directory</em>): Anfang des einen Baums; weitere Datenträger hängen an Einhängepunkten</td>
+<td><a href="#fhs">FHS</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/bin</code> · <code>/sbin</code></td>
+<td>grundlegende Befehle für alle (<em>essential user binaries</em>) · für die Verwaltung (<em>system binaries</em>)</td>
+<td><a href="#oberste-ebene">Oberste Ebene</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/lib</code></td>
+<td>Bibliotheken für <code>/bin</code> und <code>/sbin</code>; Kernelmodule in <code>/lib/modules</code></td>
+<td><a href="#oberste-ebene">Oberste Ebene</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/boot</code></td>
+<td>Kernel, initrd, Dateien des Bootloaders (<em>static files of the boot loader</em>)</td>
+<td><a href="#oberste-ebene">Oberste Ebene</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/dev</code></td>
+<td>Gerätedateien (<code>/dev/sda</code>, <code>/dev/null</code>)</td>
+<td><a href="#oberste-ebene">Oberste Ebene</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc</code></td>
+<td>Konfiguration dieses Rechners (<em>host-specific system configuration</em>), Textdateien</td>
+<td><a href="#oberste-ebene">Oberste Ebene</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/home</code> · <code>/root</code></td>
+<td>Home-Verzeichnisse <code>/home/BENUTZER</code> · Home von root (nicht <code>/</code>)</td>
+<td><a href="#oberste-ebene">Oberste Ebene</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/media</code> · <code>/mnt</code></td>
+<td>Wechseldatenträger (<em>removable media</em>) · von Hand vorübergehend Eingehängtes (<em>temporarily mounted</em>)</td>
+<td><a href="#oberste-ebene">Oberste Ebene</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/opt</code></td>
+<td>Zusatzpakete (<em>add-on application software packages</em>), je Paket <code>/opt/NAME</code></td>
+<td><a href="#oberste-ebene">Oberste Ebene</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/srv</code></td>
+<td>Daten, die der Rechner anbietet (<em>data for services</em>)</td>
+<td><a href="#oberste-ebene">Oberste Ebene</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/usr</code></td>
+<td>Programme, Bibliotheken, Dokumentation aus Paketen; nur zum Lesen</td>
+<td><a href="#oberste-ebene">Oberste Ebene</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/var</code></td>
+<td>veränderliche Daten (<em>variable data</em>)</td>
+<td><a href="#oberste-ebene">Oberste Ebene</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/proc</code> · <code>/sys</code></td>
+<td>virtuell: Prozesse und Kernelwerte · Geräte und Treiber</td>
+<td><a href="#oberste-ebene">Oberste Ebene</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/usr/bin</code> · <code>/usr/sbin</code> · <code>/usr/lib</code></td>
+<td>Programme für Benutzer · für die Verwaltung · Bibliotheken</td>
+<td><a href="#usr">Unter /usr</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/usr/share</code></td>
+<td>was nicht vom Prozessortyp abhängt (<em>architecture-independent</em>): <code>/usr/share/man</code>, <code>/usr/share/doc</code></td>
+<td><a href="#usr">Unter /usr</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/usr/local</code></td>
+<td>selbst gebaute oder geschriebene Software (<em>locally installed</em>), aufgeteilt wie <code>/usr</code></td>
+<td><a href="#usr">Unter /usr</a>, <a href="#ablegen">Ablegen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/var/log</code> · <code>/var/spool</code></td>
+<td>Protokolle · Warteschlangen (Druck, Mail, cron)</td>
+<td><a href="#var">Unter /var</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/var/cache</code> · <code>/var/lib</code></td>
+<td>Zwischenspeicher, jederzeit neu erzeugbar · Zustandsdaten (Paketdatenbank)</td>
+<td><a href="#var">Unter /var</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/tmp</code> · <code>/var/tmp</code> · <code>/run</code></td>
+<td>kurzlebig · übersteht Neustarts · Laufzeitdaten wie PID-Dateien (<em>run-time variable data</em>)</td>
+<td><a href="#temporaer">Temporäre Dateien</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/bin</code>, <code>/sbin</code>, <code>/lib</code> → <code>usr/bin</code>, <code>usr/sbin</code>, <code>usr/lib</code> · <code>/var/run</code> → <code>/run</code></td>
+<td>symbolische Links: zweite Namen</td>
+<td><a href="#zweite-namen">Zweite Namen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>/etc/updatedb.conf</code></td>
+<td>was <code>updatedb</code> auslässt: <code>PRUNEFS</code>, <code>PRUNEPATHS</code>, <code>PRUNENAMES</code>, <code>PRUNE_BIND_MOUNTS</code></td>
+<td><a href="#updatedb-conf">updatedb.conf</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/var/lib/plocate/plocate.db</code> · <code>/var/lib/mlocate/mlocate.db</code></td>
+<td>Datenbank von <code>locate</code> bei plocate · mlocate</td>
+<td><a href="#optionen-von-locate">Optionen von locate</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>merken</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>find /etc -name 'host*' 2&gt;/dev/null</code></td>
+<td>live suchen, Tests aus 103.3</td>
+<td><code>2&gt;/dev/null</code> wirft <code>Permission denied</code> weg</td>
+<td><a href="#find">find</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>find . -user NAME</code> · <code>-group GRUPPE</code></td>
+<td>nach Eigentümer · Gruppe</td>
+<td>—</td>
+<td><a href="#find-rechte">Eigentümer und Rechte</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>find . -perm 600</code></td>
+<td>Rechte <strong>genau</strong> so</td>
+<td>ohne Zeichen = genau</td>
+<td><a href="#find-rechte">Eigentümer und Rechte</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>find . -perm -644</code></td>
+<td><strong>mindestens alle</strong> diese Bits</td>
+<td>Minus</td>
+<td><a href="#find-rechte">Eigentümer und Rechte</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>find . -perm /022</code></td>
+<td><strong>mindestens eines</strong> dieser Bits</td>
+<td>Schrägstrich</td>
+<td><a href="#find-rechte">Eigentümer und Rechte</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>find / -xdev -perm -4000</code> · <code>-perm /6000</code></td>
+<td>SUID-Programme · SUID oder SGID</td>
+<td>—</td>
+<td><a href="#find-rechte">Eigentümer und Rechte</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-xdev</code> = <code>-mount</code></td>
+<td>Dateisystem des Startpfads nicht verlassen</td>
+<td>du tippst <code>-xdev</code></td>
+<td><a href="#find-rechte">Eigentümer und Rechte</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>locate muster</code></td>
+<td>Pfade aus der Datenbank, die das Muster enthalten</td>
+<td>Teil des Pfads genügt</td>
+<td><a href="#locate">locate</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>locate -i</code> · <code>-c</code> · <code>-e</code></td>
+<td>Groß/klein egal · nur Anzahl · nur, was noch existiert</td>
+<td>—</td>
+<td><a href="#optionen-von-locate">Optionen von locate</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>sudo updatedb</code></td>
+<td>Datenbank neu bauen</td>
+<td>braucht root</td>
+<td><a href="#locate">locate</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>which name</code></td>
+<td>Programmdatei im PATH</td>
+<td>keine Builtins</td>
+<td><a href="#befehle">Befehle finden</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>which -a name</code></td>
+<td>alle Treffer im PATH</td>
+<td>—</td>
+<td><a href="#befehle">Befehle finden</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>type name</code></td>
+<td>was die Shell ausführt: Alias, Builtin, Funktion, Datei</td>
+<td>Builtin der Shell</td>
+<td><a href="#befehle">Befehle finden</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>type -a name</code> · <code>type -t name</code></td>
+<td>alle Treffer · nur die Art (ein Wort: <code>alias</code>, <code>keyword</code>, <code>function</code>, <code>builtin</code>, <code>file</code>)</td>
+<td>—</td>
+<td><a href="#befehle">Befehle finden</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>whereis name</code></td>
+<td>Programm, Handbuchseiten, Quellen</td>
+<td>—</td>
+<td><a href="#befehle">Befehle finden</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>whereis -b</code> · <code>-m</code> · <code>-s</code></td>
+<td>nur Programme · nur Handbuchseiten · nur Quellen</td>
+<td>—</td>
+<td><a href="#befehle">Befehle finden</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FHS: Linux Foundation, Version 3.0, nicht verpflichtend</td>
+<td>fast alle Distributionen folgen ihm</td>
+<td><a href="#fhs">FHS</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc</code> gehört zu diesem Rechner · <code>/usr</code> nur lesen, kommt aus Paketen · <code>/var</code> ändert sich im Betrieb</td>
+<td>Protokolle nie nach <code>/usr</code></td>
+<td><a href="#oberste-ebene">Oberste Ebene</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/tmp</code>: Leeren beim Start empfohlen · <code>/var/tmp</code>: bleibt · <code>/run</code>: muss beim Start geleert werden</td>
+<td><code>/tmp</code> für Einmal-Dateien</td>
+<td><a href="#temporaer">Temporäre Dateien</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Paket → <code>/usr</code> · selbst gebaut oder geschrieben → <code>/usr/local</code> · Zusatzpaket → <code>/opt/NAME</code> · Konfiguration → <code>/etc</code> · Dienstdaten → <code>/srv</code></td>
+<td>eigenes Skript → <code>/usr/local/bin</code></td>
+<td><a href="#ablegen">Ablegen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>USB-Stick → <code>/media</code> · interne Platte vorübergehend → <code>/mnt</code></td>
+<td>—</td>
+<td><a href="#ablegen">Ablegen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>locate</code> = Stand des letzten <code>updatedb</code>: neue Dateien fehlen, gelöschte stehen noch drin; <code>updatedb</code> läuft meist täglich von selbst</td>
+<td>eben angelegt → <code>sudo updatedb</code></td>
+<td><a href="#locate">locate</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>PRUNEFS</code> Dateisystemtypen (Groß/klein egal) · <code>PRUNEPATHS</code> Pfade · <code>PRUNENAMES</code> Verzeichnisnamen · <code>PRUNE_BIND_MOUNTS</code> <code>yes</code>/<code>no</code>; <code>#</code> = Kommentar</td>
+<td><code>PRUNEFS="ntfs"</code></td>
+<td><a href="#updatedb-conf">updatedb.conf</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>find</code> live mit allen Merkmalen · <code>locate</code> schnell, nur Pfad · <code>which</code>/<code>type</code> für Befehle · <code>whereis</code> mit Handbuch</td>
+<td>—</td>
+<td><a href="#werkzeuge">Werkzeugwahl</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>/root</code> = <code>/</code></strong> — falsch: <code>/root</code> ist das Home von root, <code>/</code> das Wurzelverzeichnis.</li>
+<li><strong><code>/media</code> und <code>/mnt</code> gleichsetzen</strong> — <code>/media</code> für Wechseldatenträger, <code>/mnt</code> für vorübergehendes Einhängen von Hand.</li>
+<li><strong><code>/usr/local</code> und <code>/opt</code> gleichsetzen</strong> — <code>/usr/local</code> ist aufgeteilt wie <code>/usr</code>; <code>/opt/NAME</code> hält ein Zusatzpaket in einem Ordner.</li>
+<li><strong>„<code>/tmp</code> muss beim Start geleert werden“</strong> — das gilt für <code>/run</code>; bei <code>/tmp</code> ist es nur empfohlen.</li>
+<li><strong><code>-perm 644</code> = „mindestens 644“</strong> — falsch: ohne Zeichen heißt es genau; mindestens ist <code>-perm -644</code>.</li>
+<li><strong><code>which cd</code></strong> — findet nichts, <code>cd</code> ist ein Builtin; <code>type cd</code> antwortet.</li>
+<li><strong><code>updatedb</code> ohne root</strong> — scheitert; <code>sudo updatedb</code>.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type -t type</code> gibt <code>type is a built-in shell command</code> aus.</td>
+<td><code>type -t</code> gibt nur ein Wort aus, etwa <code>builtin</code>. Den Satz liefert <code>type</code> ohne <code>-t</code>.</td>
+<td><a href="#befehle">Befehle finden</a></td>
+</tr>
+<tr>
+<td>Die Datenbank von <code>locate</code> liegt in <code>/var/lib/mlocate.db</code>.</td>
+<td>Bei mlocate in <code>/var/lib/mlocate/mlocate.db</code>, bei plocate in <code>/var/lib/plocate/plocate.db</code>.</td>
+<td><a href="#optionen-von-locate">Optionen von locate</a></td>
+</tr>
+<tr>
+<td><code>-ctime</code> und <code>-cmin</code> treffen auch, wenn die Datei nur gelesen wurde.</td>
+<td>Lesen ändert nur die Zugriffszeit (atime). Die ctime ändern Schreiben, <code>chmod</code>, <code>chown</code>, <code>mv</code>.</td>
+<td><a href="a103_lt_03-grundlegende-dateiverwaltung.html#find">103.3 › find</a></td>
+</tr>
+<tr>
+<td><code>-size -10M</code> trifft jede Datei unter 10 MiB.</td>
+<td><code>find</code> rundet auf ganze MiB auf; getroffen werden nur Dateien bis 9 MiB.</td>
+<td><a href="a103_lt_03-grundlegende-dateiverwaltung.html#find">103.3 › find</a></td>
+</tr>
+<tr>
+<td><code>-mtime +30</code> findet Dateien, die vor mehr als 30 Tagen erstellt wurden.</td>
+<td><code>-mtime</code> prüft die letzte Änderung, nicht die Entstehung.</td>
+<td><a href="a103_lt_03-grundlegende-dateiverwaltung.html#find">103.3 › find</a></td>
+</tr>
+<tr>
+<td>Mehrere Muster bei <code>locate</code> heißen „eines davon“; mit <code>-A</code> müssen alle passen.</td>
+<td>Das gilt nur für mlocate. plocate verlangt ohne Option alle Muster und ignoriert <code>-A</code>.</td>
+<td><a href="#locate-varianten-und-weitere-optionen-ergaenzung">locate (Ergänzung)</a></td>
+</tr>
+<tr>
+<td><code>-fstype</code> ist eine Option von <code>mount</code>.</td>
+<td><code>-fstype</code> ist ein Test von <code>find</code>.</td>
+<td><a href="#weitere-tests-von-find-ergaenzung">find (Ergänzung)</a></td>
+</tr>
+<tr>
+<td><code>-perm -410</code> findet Dateien, die das aktuelle Konto lesen darf.</td>
+<td><code>-perm -410</code> prüft das Leserecht des Eigentümers. Was das eigene Konto lesen darf, prüft <code>-readable</code>.</td>
+<td><a href="#find-rechte">Eigentümer und Rechte</a>, <a href="#weitere-tests-von-find-ergaenzung">find (Ergänzung)</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="fhs" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Der Verzeichnisbaum nach FHS</span></h2>
+<p>Linux kennt keine Laufwerksbuchstaben. Es gibt <strong>einen</strong> Baum, der beim <strong>Wurzelverzeichnis</strong> <code>/</code> (<em>root directory</em>) beginnt. Jeder weitere Datenträger erscheint als Teil davon, eingehängt unter einem Verzeichnis, seinem <strong>Einhängepunkt</strong> (<em>mount point</em>, <a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3 › mount</a>).</p>
+<p>Welches Verzeichnis wofür da ist, beschreibt der <strong>Filesystem Hierarchy Standard (FHS)</strong> der Linux Foundation, derzeit Version 3.0. Er ist nicht verpflichtend, aber fast alle Distributionen folgen ihm. Deshalb liegt die Konfiguration auf Debian, Rocky und openSUSE in <code>/etc</code>, die Protokolle in <code>/var/log</code>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Der <strong>Filesystem Hierarchy Standard (FHS)</strong> legt fest, welche Verzeichnisse es unter <code>/</code> gibt und welche Art von Dateien jeweils hineingehört. Er trennt vor allem Programme (<code>/usr</code>), Konfiguration (<code>/etc</code>) und veränderliche Daten (<code>/var</code>).</p>
+</blockquote>
+<figure class="schema">
+<svg viewBox="0 0 640 262" role="img" aria-label="Der Verzeichnisbaum: Unter der Wurzel liegen Gruppen von Verzeichnissen — Programme mit usr, bin, sbin, lib; Konfiguration etc; veränderliche Daten var, tmp, run; Benutzer home und root; Start boot; Kernel und Geräte dev, proc, sys; Einhängepunkte media und mnt; Zusatzpakete opt und Dienstdaten srv; alle acht Gruppen hängen direkt an der Wurzel. Farbig hervorgehoben sind die drei Bereiche, die die Ordnung tragen: Programme, Konfiguration und veränderliche Daten.">
+<g font-family="monospace" font-size="15" fill="#E8EDF5" text-anchor="middle">
+<text x="320" y="30">/</text>
+</g>
+<g stroke="#8D96AC" stroke-width="1.5">
+<line x1="320" y1="38" x2="320" y2="60"/>
+<line x1="80" y1="60" x2="560" y2="60"/>
+<line x1="80" y1="60" x2="80" y2="80"/><line x1="240" y1="60" x2="240" y2="80"/><line x1="400" y1="60" x2="400" y2="80"/><line x1="560" y1="60" x2="560" y2="80"/>
+
+</g>
+<g fill="none" stroke-width="2">
+<rect x="10" y="80" width="140" height="70" rx="5" stroke="#7FC8A9"/>
+<rect x="170" y="80" width="140" height="70" rx="5" stroke="#E9AE93"/>
+<rect x="330" y="80" width="140" height="70" rx="5" stroke="#C9A24B"/>
+<rect x="490" y="80" width="140" height="70" rx="5" stroke="#8D96AC"/>
+<rect x="10" y="160" width="140" height="70" rx="5" stroke="#8D96AC"/>
+<rect x="170" y="160" width="140" height="70" rx="5" stroke="#8D96AC"/>
+<rect x="330" y="160" width="140" height="70" rx="5" stroke="#8D96AC"/>
+<rect x="490" y="160" width="140" height="70" rx="5" stroke="#8D96AC"/>
+</g>
+<g font-family="sans-serif" font-size="12" fill="#C4CAD9" text-anchor="middle">
+<text x="80" y="100">Programme</text><text x="240" y="100">Konfiguration</text><text x="400" y="100">veränderlich</text><text x="560" y="100">Benutzer</text>
+<text x="80" y="180">Start</text><text x="240" y="180">Kernel, Geräte</text><text x="400" y="180">Einhängepunkte</text><text x="560" y="180">Zusatz · Dienste</text>
+</g>
+<g font-family="monospace" font-size="13" fill="#E8EDF5" text-anchor="middle">
+<text x="80" y="128">usr bin sbin lib</text><text x="240" y="128">etc</text><text x="400" y="128">var tmp run</text><text x="560" y="128">home root</text>
+<text x="80" y="208">boot</text><text x="240" y="208">dev proc sys</text><text x="400" y="208">media mnt</text><text x="560" y="208">opt srv</text>
+</g>
+<text x="320" y="252" font-family="sans-serif" font-size="11" font-style="italic" fill="#C4CAD9" text-anchor="middle">alle acht Gruppen liegen direkt unter /</text>
+</svg>
+<figcaption>Ein Baum, nach Art der Daten geordnet. Farbig sind hier keine Handlungen, sondern die drei Bereiche, die die Ordnung tragen: Programme, Konfiguration und veränderliche Daten.</figcaption>
+</figure>
+
+<p>Labor-Gang: <a href="a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Übungen 104.7.01 und 104.7.02</a>.</p>
+<h3 id="oberste-ebene">Die oberste Ebene</h3>
+<div class="legende"><div class="legende-kopf"><span>Verzeichnis</span><span>Inhalt</span></div><div class="legende-zeile"><div class="legende-ding"><code>/bin</code></div><div class="legende-text">grundlegende Programme für alle Benutzer, die man zum Starten und Reparieren braucht (<code>ls</code>, <code>cp</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>/sbin</code></div><div class="legende-text">grundlegende Programme für die Systemverwaltung, ebenfalls zum Starten und Reparieren (<code>fdisk</code>, <code>mkfs</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>/lib</code></div><div class="legende-text">Bibliotheken (<em>libraries</em>, Programmteile, die viele Programme gemeinsam nutzen) für diese Programme, dazu die Kernelmodule (nachladbare Treiber) in <code>/lib/modules</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>/boot</code></div><div class="legende-text">Kernel, Startabbild (<em>initrd</em>, ein kleines Startdateisystem) und Dateien des Bootloaders, des Programms, das den Kernel lädt (<a href="a102_lt_02-einen-bootmanager-installieren.html#bootloader">102.2 › Bootloader</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>/dev</code></div><div class="legende-text">Gerätedateien wie <code>/dev/sda</code> und <code>/dev/null</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>/etc</code></div><div class="legende-text">Konfiguration dieses Rechners, als Textdateien (<code>/etc/hostname</code>, <code>/etc/passwd</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>/home</code></div><div class="legende-text">Home-Verzeichnisse der Benutzer (<code>/home/BENUTZER</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>/root</code></div><div class="legende-text">Home-Verzeichnis des Kontos root — nicht <code>/</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>/media</code></div><div class="legende-text">Einhängepunkte für Wechseldatenträger (<em>removable media</em>) wie USB-Sticks, oft automatisch</div></div><div class="legende-zeile"><div class="legende-ding"><code>/mnt</code></div><div class="legende-text">Einhängepunkt für Dateisysteme, die man vorübergehend von Hand einhängt (<em>temporarily mounted</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>/opt</code></div><div class="legende-text">Zusatzpakete (<em>add-on packages</em>): Programme, die nicht aus der Distribution stammen und alles in <code>/opt/NAME</code> mitbringen</div></div><div class="legende-zeile"><div class="legende-ding"><code>/srv</code></div><div class="legende-text">Daten, die der Rechner für andere bereitstellt (<em>data for services</em>), etwa Dateifreigaben</div></div><div class="legende-zeile"><div class="legende-ding"><code>/tmp</code></div><div class="legende-text">temporäre Dateien</div></div><div class="legende-zeile"><div class="legende-ding"><code>/usr</code></div><div class="legende-text">der größte Teil des Systems: Programme, Bibliotheken, Dokumentation; nur zum Lesen gedacht</div></div><div class="legende-zeile"><div class="legende-ding"><code>/var</code></div><div class="legende-text">veränderliche Daten: Protokolle, Warteschlangen, Zwischenspeicher</div></div><div class="legende-zeile"><div class="legende-ding"><code>/run</code></div><div class="legende-text">Laufzeitdaten seit dem letzten Start</div></div><div class="legende-zeile"><div class="legende-ding"><code>/proc</code></div><div class="legende-text">virtuell: Prozesse und Kernelwerte als Dateien</div></div><div class="legende-zeile"><div class="legende-ding"><code>/sys</code></div><div class="legende-text">virtuell: Geräte und Treiber aus Sicht des Kernels</div></div></div>
+<p><code>/bin</code>, <code>/sbin</code> und <code>/lib</code> sind heute nur zweite Namen für ihre Gegenstücke unter <code>/usr</code> (<a href="#zweite-namen">Zweite Namen</a>). Die Prüfung fragt trotzdem nach der Aufteilung aus der Tabelle.</p>
+<p>Drei Unterscheidungen tragen die ganze Ordnung:</p>
+<ul>
+<li><strong><code>/etc</code> gehört zu diesem Rechner.</strong> Hier steht, was ihn von anderen unterscheidet: Name, Netzwerk, Benutzer, Dienste. Programme liegen hier nicht.</li>
+<li><strong><code>/usr</code> ist nur zum Lesen gedacht.</strong> Was hier liegt, kommt aus Paketen und ändert sich nur beim Installieren und Aktualisieren. Einzige Ausnahme ist <code>/usr/local</code> (<a href="#usr">Unter /usr</a>).</li>
+<li><strong><code>/var</code> verändert sich im Betrieb.</strong> Was ein laufendes System schreibt — Protokolle, Mails, Druckaufträge, Zwischenspeicher — gehört hierher und nicht nach <code>/usr</code>.</li>
+</ul>
+<p><code>/proc</code> und <code>/sys</code> sind <strong>virtuelle Dateisysteme</strong>: Sie liegen nicht auf dem Datenträger, der Kernel erzeugt ihren Inhalt beim Lesen. Viele Werte liest man mit <code>cat</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /proc/sys/kernel/hostname</span></span>
+<span class="t-zeile t-aus">lpic-deb</span></code></pre></div>
+<p>Der Rechnername kommt hier direkt aus dem Kernel. Mehr zu <code>/proc</code>, <code>/sys</code> und <code>/dev</code> zeigt <a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html#proc-sys">101.1 › /proc und /sys</a>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>/root</code> ist das Home-Verzeichnis des Administrators (<em>root's home directory</em>), <code>/</code> ist das Wurzelverzeichnis (<em>root directory</em>). „Root-Verzeichnis“ kann beides meinen — in der Prüfung auf den englischen Begriff und den Pfad achten.</p>
+</blockquote>
+<h3 id="usr">Unter <code>/usr</code></h3>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /usr</span></span>
+<span class="t-zeile t-aus">bin</span>
+<span class="t-zeile t-aus">games</span>
+<span class="t-zeile t-aus">include</span>
+<span class="t-zeile t-aus">lib</span>
+<span class="t-zeile t-aus">libexec</span>
+<span class="t-zeile t-aus">local</span>
+<span class="t-zeile t-aus">sbin</span>
+<span class="t-zeile t-aus">share</span>
+<span class="t-zeile t-aus">src</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Verzeichnis</span><span>Inhalt</span></div><div class="legende-zeile"><div class="legende-ding"><code>/usr/bin</code></div><div class="legende-text">fast alle Programme für Benutzer</div></div><div class="legende-zeile"><div class="legende-ding"><code>/usr/sbin</code></div><div class="legende-text">die übrigen Programme für die Systemverwaltung und Dienste</div></div><div class="legende-zeile"><div class="legende-ding"><code>/usr/lib</code></div><div class="legende-text">Bibliotheken und interne Programmteile</div></div><div class="legende-zeile"><div class="legende-ding"><code>/usr/share</code></div><div class="legende-text">Daten, die nicht vom Prozessortyp abhängen (<em>architecture-independent</em>): Handbuchseiten (<em>man pages</em>) in <code>/usr/share/man</code>, Dokumentation in <code>/usr/share/doc</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>/usr/local</code></div><div class="legende-text">Software, die der Administrator selbst baut oder schreibt und selbst ablegt — nicht der Paketmanager</div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>/usr/include</code>, <code>/usr/src</code></div><div class="legende-text">Header-Dateien für C-Programme, Quelltexte <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>/usr/libexec</code></div><div class="legende-text">Hilfsprogramme, die nur andere Programme aufrufen <span class="merker-erg">Ergänzung</span></div></div></div>
+<p><code>/usr/local</code> wiederholt den Aufbau von <code>/usr</code> im Kleinen. Auf einem frischen System sind die Verzeichnisse darin leer:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /usr/local</span></span>
+<span class="t-zeile t-aus">bin</span>
+<span class="t-zeile t-aus">etc</span>
+<span class="t-zeile t-aus">games</span>
+<span class="t-zeile t-aus">include</span>
+<span class="t-zeile t-aus">lib</span>
+<span class="t-zeile t-aus">man</span>
+<span class="t-zeile t-aus">sbin</span>
+<span class="t-zeile t-aus">share</span>
+<span class="t-zeile t-aus">src</span></code></pre></div>
+<h3 id="var">Unter <code>/var</code></h3>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /var</span></span>
+<span class="t-zeile t-aus">backups</span>
+<span class="t-zeile t-aus">cache</span>
+<span class="t-zeile t-aus">lib</span>
+<span class="t-zeile t-aus">local</span>
+<span class="t-zeile t-aus">lock</span>
+<span class="t-zeile t-aus">log</span>
+<span class="t-zeile t-aus">mail</span>
+<span class="t-zeile t-aus">opt</span>
+<span class="t-zeile t-aus">run</span>
+<span class="t-zeile t-aus">spool</span>
+<span class="t-zeile t-aus">tmp</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Verzeichnis</span><span>Inhalt</span></div><div class="legende-zeile"><div class="legende-ding"><code>/var/log</code></div><div class="legende-text">Protokolldateien (<em>log files</em>, <a href="a108_lt_02-systemprotokollierung.html">Lernziel 108.2</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>/var/spool</code></div><div class="legende-text">Warteschlangen (<em>spool</em>): Druckaufträge, ausgehende Mails, Aufträge des Zeitplaners <code>cron</code> (<a href="a107_lt_02-systemaufgaben-per-zeitplanung-automatisieren.html#crontab">107.2 › Eigene Aufträge</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>/var/cache</code></div><div class="legende-text">Zwischenspeicher (<em>cache</em>), den ein Programm jederzeit neu erzeugen kann, etwa heruntergeladene Pakete</div></div><div class="legende-zeile"><div class="legende-ding"><code>/var/lib</code></div><div class="legende-text">Zustandsdaten von Programmen: die Paketdatenbank, Datenbanken von Diensten</div></div><div class="legende-zeile"><div class="legende-ding"><code>/var/tmp</code></div><div class="legende-text">temporäre Dateien, die einen Neustart überstehen sollen</div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>/var/mail</code>, <code>/var/lock</code>, <code>/var/opt</code></div><div class="legende-text">Postfächer, Sperrdateien, veränderliche Daten von Zusatzpaketen in <code>/opt</code> <span class="merker-erg">Ergänzung</span></div></div></div>
+<p><code>run</code> in der Liste ist kein eigener Ordner, sondern ein zweiter Name für <code>/run</code> (<a href="#zweite-namen">Zweite Namen</a>).</p>
+<h3 id="temporaer">Temporäre Dateien</h3>
+<p>Drei Verzeichnisse nehmen Dateien auf, die nur eine Weile gebraucht werden. Sie unterscheiden sich darin, wie lange etwas bleibt:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Verzeichnis</th>
+<th>bleibt erhalten</th>
+<th>gedacht für</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/tmp</code></td>
+<td>darf beim Start geleert werden, der FHS empfiehlt es; das System tut es dann von selbst</td>
+<td>kurzlebige Dateien — kein Programm darf sich darauf verlassen, sie beim nächsten Aufruf wiederzufinden</td>
+</tr>
+<tr>
+<td><code>/var/tmp</code></td>
+<td>auch über einen Neustart</td>
+<td>temporäre Dateien, die länger gebraucht werden</td>
+</tr>
+<tr>
+<td><code>/run</code></td>
+<td>nicht über einen Neustart; der FHS <strong>verlangt</strong>, es beim Start zu leeren. Das geschieht von selbst</td>
+<td>Laufzeitdaten von Diensten, etwa PID-Dateien mit der Prozessnummer</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld /tmp /var/tmp /run</span></span>
+<span class="t-zeile t-aus">drwxr-xr-x 12 root root 340 Nov 23 12:13 /run</span>
+<span class="t-zeile t-aus">drwxrwxrwt  8 root root 180 Nov 23 12:43 /tmp</span>
+<span class="t-zeile t-aus">drwxrwxrwt  1 root root   0 Jul  2 21:05 /var/tmp</span></code></pre></div>
+<p><code>/tmp</code> und <code>/var/tmp</code> darf jeder beschreiben. Das <code>t</code> am Ende ist das Sticky Bit (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#sticky">104.5 › Sticky Bit</a>): Jeder darf dort nur seine eigenen Dateien löschen. Direkt in <code>/run</code> schreibt nur root; jedes Konto hat dort ein eigenes Verzeichnis <code>/run/user/NUMMER</code>.</p>
+<h3 id="zweite-namen">Zweite Namen: <code>/bin</code>, <code>/sbin</code>, <code>/lib</code> und <code>/var/run</code></h3>
+<p>Vier Pfade der alten Ordnung sind heute symbolische Links (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6 › Symbolische Links</a>):</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>/usr/bin/ls</code>, ebenso <code>/usr/sbin/…</code>, <code>/usr/lib/…</code> · <code>/run</code></div><div class="legende-text">der Ort, an dem die Datei wirklich liegt; so nennt ihn <code>which</code> (<a href="#befehle">Befehle finden</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>/bin/ls</code>, ebenso <code>/sbin/…</code>, <code>/lib/…</code> · <code>/var/run</code></div><div class="legende-text">der alte Name; er funktioniert weiter</div></div></div>
+<p>Beide Pfade meinen dieselbe Datei. Du tippst meist nur den Befehlsnamen; brauchst du den Pfad, schreibst du <code>/usr/bin/ls</code> und <code>/run</code>. Den Beleg zeigt <code>ls -ld</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld /bin /sbin /lib /var/run</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 7 Nov 15 06:25 /bin -&gt; usr/bin</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 7 Nov 15 06:25 /lib -&gt; usr/lib</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 8 Nov 15 06:25 /sbin -&gt; usr/sbin</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 4 Nov 15 06:25 /var/run -&gt; /run</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Alle vier beginnen mit <code>l</code> für Link, hinter dem Pfeil steht das Ziel</div><div class="legende-kopf"><span>Link</span><span>Ziel</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>/bin</code>, <code>/sbin</code>, <code>/lib</code></div><div class="legende-text"><code>usr/bin</code>, <code>usr/sbin</code>, <code>usr/lib</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>/var/run</code></div><div class="legende-text"><code>/run</code> <span class="merker-plus">Plus</span></div></div></div>
+<h3 id="ablegen">Wohin mit eigenen Dateien</h3>
+<p><strong>Kurz vorweg.</strong> Der zweite Teil des Lernziels heißt „Dateien am richtigen Ort ablegen“. Die Frage ist immer: Was für Daten sind es, und wer verwaltet sie? Für Programme gibt es drei Orte, je nach Herkunft; <code>/bin</code> ist kein vierter, sondern nur ein zweiter Name für <code>/usr/bin</code>.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="Drei Herkünfte, drei Orte für Programme. Ein Paket der Distribution legt der Paketmanager von selbst nach /usr/bin und /usr/lib; dort änderst du nichts von Hand. Was du selbst baust oder schreibst, legst du nach /usr/local/bin. Ein Zusatzpaket bringt beim Installieren alles in seinem eigenen Ordner /opt/NAME mit. /usr/local liegt unter /usr, aber der Paketmanager fasst es nicht an. Darunter: /bin, /sbin und /lib sind nur zweite Namen, Links auf ihre Gegenstücke unter /usr; ebenso ist /var/run ein zweiter Name für /run.">
+<defs><marker id="pfeil1047ablegen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g fill="none" stroke-width="1.5">
+<rect x="20" y="16" width="190" height="50" rx="5" stroke="#5E6A80"/>
+<rect x="245" y="16" width="190" height="50" rx="5" stroke="#5E6A80"/>
+<rect x="470" y="16" width="190" height="50" rx="5" stroke="#5E6A80"/>
+<rect x="18" y="106" width="430" height="98" rx="6" stroke="#5E6A80" stroke-dasharray="5 4"/>
+<rect x="30" y="134" width="170" height="56" rx="5" stroke="#5E6A80"/>
+<rect x="255" y="134" width="170" height="56" rx="5" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="480" y="134" width="170" height="56" rx="5" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="30" y="244" width="170" height="40" rx="5" stroke="#5E6A80" stroke-dasharray="4 3"/>
+<rect x="480" y="244" width="170" height="40" rx="5" stroke="#5E6A80" stroke-dasharray="4 3"/>
+</g>
+<g font-family="sans-serif" font-size="12" fill="#E8EDF5" text-anchor="middle">
+<text x="115" y="37">Paket der Distribution</text>
+<text x="340" y="37">selbst gebaut, geschrieben</text>
+<text x="565" y="37">Zusatzpaket</text>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9" text-anchor="middle">
+<text x="115" y="55">kommt mit dem Paketmanager</text>
+<text x="340" y="55">kommt von dir</text>
+<text x="565" y="55">bringt alles selbst mit</text>
+<text x="115" y="178">nie von Hand ändern</text>
+<text x="340" y="178">hier legst du ab</text>
+<text x="565" y="178">alles in einem Ordner</text>
+<text x="115" y="278">zweite Namen (Links)</text>
+<text x="565" y="278">ebenso ein zweiter Name</text>
+</g>
+<g font-family="monospace" font-size="12" fill="#E8EDF5" text-anchor="middle">
+<text x="115" y="158">/usr/bin /usr/lib …</text>
+<text x="340" y="158">/usr/local/bin</text>
+<text x="565" y="158">/opt/NAME</text>
+<text x="115" y="262">/bin /sbin /lib</text>
+<text x="565" y="262">/var/run → /run</text>
+</g>
+<text x="28" y="124" font-family="monospace" font-size="12" fill="#C4CAD9">/usr</text>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1047ablegen)">
+<line x1="115" y1="66" x2="115" y2="131"/>
+<line x1="340" y1="66" x2="340" y2="131"/>
+<line x1="565" y1="66" x2="565" y2="131"/>
+<line x1="115" y1="244" x2="115" y2="193" stroke-dasharray="4 3"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="123" y="92">der Paketmanager, von selbst</text>
+<text x="348" y="92">du, von Hand</text>
+<text x="573" y="92">beim Installieren</text>
+<text x="123" y="226">zeigen auf /usr/…; wer nach /bin kopiert, landet in /usr/bin</text>
+</g>
+</svg>
+<figcaption>Drei Herkünfte, drei Orte. Grün: hier legst du selbst ab. Grau: was der Paketmanager verwaltet oder nur ein zweiter Name ist. /usr/local liegt unter /usr, aber der Paketmanager fasst es nicht an.</figcaption>
+</figure>
+
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was</th>
+<th>Wohin</th>
+<th>wer legt ab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programm aus einem Paket der Distribution</td>
+<td><code>/usr/bin</code>, <code>/usr/lib</code> …</td>
+<td>der Paketmanager, von selbst; nie von Hand</td>
+</tr>
+<tr>
+<td>selbst gebautes oder geschriebenes Programm für alle Benutzer</td>
+<td><code>/usr/local/bin</code></td>
+<td>du; der Paketmanager fasst <code>/usr/local</code> nicht an</td>
+</tr>
+<tr>
+<td><strong>Zusatzpaket</strong> (<em>add-on package</em>), das alles mitbringt</td>
+<td><code>/opt/NAME</code></td>
+<td>sein Installationsprogramm</td>
+</tr>
+<tr>
+<td>Konfiguration</td>
+<td><code>/etc</code></td>
+<td>das Paket oder du</td>
+</tr>
+<tr>
+<td>Daten, die ein Dienst anbietet (Webseiten, Freigaben)</td>
+<td><code>/srv</code></td>
+<td>du</td>
+</tr>
+<tr>
+<td>persönliche Dateien</td>
+<td><code>/home/BENUTZER</code></td>
+<td>das Konto selbst</td>
+</tr>
+<tr>
+<td>Protokolle eines Dienstes</td>
+<td><code>/var/log</code></td>
+<td>der Dienst</td>
+</tr>
+<tr>
+<td>USB-Stick, CD</td>
+<td><code>/media</code></td>
+<td>meist automatisch</td>
+</tr>
+<tr>
+<td>eine Platte, die man kurz von Hand einhängt</td>
+<td><code>/mnt</code></td>
+<td>du</td>
+</tr>
+</tbody>
+</table></div>
+<p>Baust du ein Programm aus dem Quelltext, legt es sein letzter Schritt, das Installieren, meist von selbst nach <code>/usr/local/bin</code> und <code>/usr/local/lib</code>. Ein eigenes Skript kopierst du selbst nach <code>/usr/local/bin</code>. Dieses Verzeichnis steht im PATH, der Suchliste der Shell, ganz vorn (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#path">103.1 › PATH</a>); danach tippst du nur noch den Namen. Ein Update überschreibt dort nichts.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>/etc</code> = Konfiguration, <code>/usr</code> = Programme aus Paketen, <code>/usr/local</code> = selbst gebaut oder geschrieben (aufgeteilt wie <code>/usr</code>), <code>/opt/NAME</code> = Zusatzpaket (alles in einem Ordner), <code>/var</code> = was sich im Betrieb ändert, <code>/tmp</code> = kurzlebig.</p>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Beide folgen dem FHS und haben <code>/bin</code>, <code>/sbin</code> und <code>/lib</code> nach <code>/usr</code> verlegt. Red-Hat-Systeme legen 64-Bit-Bibliotheken nach <code>/usr/lib64</code>, Debian in ein Verzeichnis je Prozessortyp, etwa <code>/usr/lib/aarch64-linux-gnu</code>. USB-Sticks hängt die Desktop-Umgebung auf Debian unter <code>/media/BENUTZER/NAME</code> ein, auf Red Hat und Rocky unter <code>/run/media/BENUTZER/NAME</code>. Webseiten liest der Webserver Apache auf beiden meist aus <code>/var/www/html</code>, nicht aus <code>/srv</code>.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="der-verzeichnisbaum-hintergrund-ergaenzung">Der Verzeichnisbaum: Hintergrund <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Zwei Raster des FHS.</strong> Er sortiert Daten nach <em>teilbar oder nicht teilbar</em> (<em>shareable/unshareable</em>) und <em>statisch oder veränderlich</em> (<em>static/variable</em>). <code>/usr</code> ist teilbar und statisch, <code>/etc</code> nicht teilbar und statisch, <code>/var/mail</code> teilbar und veränderlich, <code>/run</code> nicht teilbar und veränderlich. Im Prinzip könnten viele Rechner dasselbe <code>/usr</code> teilen.</li>
+<li><strong><code>/etc/opt</code></strong> nimmt die Konfiguration von Zusatzpaketen in <code>/opt</code> auf.</li>
+<li><strong><code>/lost+found</code></strong> gibt es auf ext-Dateisystemen; dort legt die Dateisystemprüfung wiedergefundene Dateien ab (<a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html#reparieren-ergaenzung">104.2 › Reparieren</a>). Der FHS nennt es nicht.</li>
+<li><strong><code>/tmp</code> im Arbeitsspeicher.</strong> Manche Systeme legen <code>/tmp</code> als tmpfs in den Arbeitsspeicher, Debian etwa seit Version 13. Ob und wie <code>/tmp</code> beim Start geleert wird, regelt jede Distribution selbst. Aufgeräumt wird auf systemd-Systemen von <code>systemd-tmpfiles</code>, das alte Dateien nach einer festen Frist löscht.</li>
+</ul>
+</section><h2 id="find" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Dateien finden mit <code>find</code></span></h2>
+<p><strong>Kurz vorweg.</strong> Ein <code>find</code>-Aufruf hat drei Teile, wie in <a href="a103_lt_03-grundlegende-dateiverwaltung.html#find">103.3 › find</a>: den <strong>Startpfad</strong>, die <strong>Tests</strong>, die ein Treffer bestehen muss, und die <strong>Aktion</strong>; ohne Aktion gibt <code>find</code> die Treffer aus. <code>find</code> durchsucht den Baum live, Eintrag für Eintrag. In Systemverzeichnissen tippst du <code>find STARTPFAD TESTS 2&gt;/dev/null</code>.</p>
+<p>Labor-Gang: <a href="a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Übungen 104.7.03, 104.7.04 und 104.7.08</a>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find /etc -name 'host*' 2&gt;/dev/null</span></span>
+<span class="t-zeile t-aus">/etc/host.conf</span>
+<span class="t-zeile t-aus">/etc/hostname</span>
+<span class="t-zeile t-aus">/etc/hosts</span></code></pre></div>
+<p><code>find</code> meldet alle Namen unter <code>/etc</code>, die mit <code>host</code> beginnen. Ohne <code>2&gt;/dev/null</code> stünden dazwischen Meldungen <code>Permission denied</code> von Verzeichnissen, die ein gewöhnliches Konto nicht lesen darf; <code>2&gt;/dev/null</code> wirft die Fehlerausgabe weg (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#umleiten">103.4 › /dev/null</a>). Alle Tests aus 103.3 funktionieren hier genauso (<code>-type</code>, <code>-size</code>, <code>-mtime</code>, <code>-exec</code>); neu kommen Tests nach Eigentum und Rechten.</p>
+<h3 id="find-rechte">Nach Eigentümer und Rechten suchen</h3>
+<p>Im Beispielverzeichnis liegen Dateien mit verschiedenen Eigentümern und Rechten:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l</span></span>
+<span class="t-zeile t-aus">total 24</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna    13 Nov 23 12:43 eigen.txt</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 ben  ben     12 Nov 23 12:43 fremd.txt</span>
+<span class="t-zeile t-aus">-rw-rw-rw- 1 ben  ben     23 Nov 23 12:43 offen.txt</span>
+<span class="t-zeile t-aus">-rw------- 1 anna anna    14 Nov 23 12:43 privat.txt</span>
+<span class="t-zeile t-aus">-rwxr-xr-x 1 anna anna    23 Nov 23 12:43 skript.sh</span>
+<span class="t-zeile t-aus">-rw-rw-r-- 1 ben  projekt 10 Nov 23 12:43 team.txt</span></code></pre></div>
+<p><code>-user</code> und <code>-group</code> suchen nach Eigentümer und Gruppe:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find . -user ben</span></span>
+<span class="t-zeile t-aus">./fremd.txt</span>
+<span class="t-zeile t-aus">./offen.txt</span>
+<span class="t-zeile t-aus">./team.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find . -group projekt</span></span>
+<span class="t-zeile t-aus">./team.txt</span></code></pre></div>
+<p>Getroffen werden die drei Dateien, bei denen <code>ls -l</code> in Spalte 3 ben zeigt, und die eine mit der Gruppe <code>projekt</code> in Spalte 4.</p>
+<p><code>-perm</code> sucht nach Rechten, oktal geschrieben wie bei <code>chmod</code> (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#oktal">104.5 › oktal</a>). Ohne Zeichen davor heißt es „genau“, mit Minus „mindestens alle“:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find . -perm 600</span></span>
+<span class="t-zeile t-aus">./privat.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find . -perm -644</span></span>
+<span class="t-zeile t-aus">.</span>
+<span class="t-zeile t-aus">./eigen.txt</span>
+<span class="t-zeile t-aus">./skript.sh</span>
+<span class="t-zeile t-aus">./fremd.txt</span>
+<span class="t-zeile t-aus">./offen.txt</span>
+<span class="t-zeile t-aus">./team.txt</span></code></pre></div>
+<ol>
+<li><code>-perm 600</code> trifft nur Rechte, die <strong>genau</strong> <code>rw-------</code> lauten: <code>privat.txt</code>.</li>
+<li><code>-perm -644</code> trifft alles, was <strong>mindestens alle</strong> Bits von <code>644</code> hat; weitere dürfen dazukommen, etwa bei <code>skript.sh</code> (<code>755</code>) und <code>offen.txt</code> (<code>666</code>). Auch <code>.</code> passt: Das Verzeichnis selbst hat <code>755</code>.</li>
+</ol>
+<p>Mit Schrägstrich heißt es „mindestens eines davon“:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find . -perm /022</span></span>
+<span class="t-zeile t-aus">./offen.txt</span>
+<span class="t-zeile t-aus">./team.txt</span></code></pre></div>
+<p><code>022</code> zerlegt: <code>0</code> — vom Eigentümer nichts verlangt, <code>2</code> — Gruppe darf schreiben, <code>2</code> — andere dürfen schreiben. Eines reicht: <code>offen.txt</code> (alle dürfen schreiben) und <code>team.txt</code> (die Gruppe darf schreiben).</p>
+<p>Der wichtigste Einsatz: Programme mit SUID-Bit aufspüren (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#suid">104.5 › SUID</a>). Jedes davon läuft mit fremden Rechten, meist root:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find / -xdev -perm -4000 2&gt;/dev/null</span></span>
+<span class="t-zeile t-aus">/usr/bin/chfn</span>
+<span class="t-zeile t-aus">/usr/bin/chsh</span>
+<span class="t-zeile t-aus">/usr/bin/gpasswd</span>
+<span class="t-zeile t-aus">/usr/bin/mount</span>
+<span class="t-zeile t-aus">/usr/bin/newgrp</span>
+<span class="t-zeile t-aus">/usr/bin/passwd</span>
+<span class="t-zeile t-aus">/usr/bin/pkexec</span>
+<span class="t-zeile t-aus">/usr/bin/su</span>
+<span class="t-zeile t-aus">/usr/bin/sudo</span>
+<span class="t-zeile t-aus">/usr/bin/umount</span>
+<span class="t-zeile t-aus">/usr/lib/dbus-1.0/dbus-daemon-launch-helper</span>
+<span class="t-zeile t-aus">/usr/lib/openssh/ssh-keysign</span>
+<span class="t-zeile t-aus">/usr/lib/polkit-1/polkit-agent-helper-1</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>/</code></div><div class="legende-text">Startpfad: ab der Wurzel suchen</div></div><div class="legende-zeile"><div class="legende-ding"><code>-xdev</code></div><div class="legende-text">das Dateisystem nicht verlassen, also nicht in eingehängte Datenträger hinabsteigen</div></div><div class="legende-zeile"><div class="legende-ding"><code>-perm -4000</code></div><div class="legende-text">mindestens das SUID-Bit: die Sonderrechte-Ziffer <code>4</code> allein (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#sonderrechte">104.5 › Sonderrechte</a>); die Nullen verlangen nichts</div></div><div class="legende-zeile"><div class="legende-ding"><code>2&gt;/dev/null</code></div><div class="legende-text">Meldungen über gesperrte Verzeichnisse wegwerfen</div></div></div>
+<p>Unter den Treffern ist <code>/usr/bin/passwd</code> aus 104.5. <code>-xdev</code> hält <code>find</code> aus <code>/proc</code>, <code>/sys</code>, Netzlaufwerken und USB-Sticks heraus. Liegen <code>/home</code> oder <code>/var</code> auf eigenen Partitionen, nennst du sie als weitere Startpfade. SUID <strong>oder</strong> SGID findet <code>-perm /6000</code>.</p>
+<p>Die Option <code>-xdev</code> hat einen zweiten Namen:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>-xdev</code></div><div class="legende-text">du tippst sie</div></div><div class="legende-zeile"><div class="legende-ding"><code>-mount</code></div><div class="legende-text">nur erkennen, etwa in einer Prüfungsfrage</div></div></div>
+<div class="legende"><div class="legende-kopf"><span>Test</span><span>trifft</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-user NAME</code>, <code>-group NAME</code></div><div class="legende-text">Eigentümer bzw. Gruppe <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-perm MODUS</code></div><div class="legende-text"><strong>genau</strong> diese Rechte <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-perm -MODUS</code></div><div class="legende-text"><strong>mindestens alle</strong> diese Bits <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-perm /MODUS</code></div><div class="legende-text"><strong>mindestens eines</strong> dieser Bits <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-xdev</code>, <code>-mount</code></div><div class="legende-text">das Dateisystem des Startpfads nicht verlassen <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>-perm 644</code> genau, <code>-perm -644</code> mindestens alle, <code>-perm /022</code> mindestens eines. SUID-Programme findet <code>find / -xdev -perm -4000</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-tests-von-find-ergaenzung">Weitere Tests von <code>find</code> <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Test</span><span>trifft</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-readable</code>, <code>-writable</code>, <code>-executable</code></div><div class="legende-text">was das eigene Konto lesen, schreiben, ausführen bzw. betreten darf <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-fstype ext4</code></div><div class="legende-text">nur in Dateisystemen dieses Typs <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-mindepth N</code></div><div class="legende-text">erst ab Tiefe N (Gegenstück zu <code>-maxdepth</code>, <a href="a103_lt_03-grundlegende-dateiverwaltung.html#find">103.3 › find</a>) <span class="merker-erg">Ergänzung</span></div></div></div>
+<p><code>-writable</code> prüft wirklich das aufrufende Konto, mit der Prüfreihenfolge aus <a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#reihenfolge">104.5 › Reihenfolge</a>. <code>-perm</code> dagegen vergleicht nur die Rechtebits — ob man selbst Eigentümer oder Gruppenmitglied ist, weiß <code>-perm</code> nicht.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find . -writable</span></span>
+<span class="t-zeile t-aus">.</span>
+<span class="t-zeile t-aus">./eigen.txt</span>
+<span class="t-zeile t-aus">./privat.txt</span>
+<span class="t-zeile t-aus">./skript.sh</span>
+<span class="t-zeile t-aus">./offen.txt</span>
+<span class="t-zeile t-aus">./team.txt</span></code></pre></div>
+<p>Für anna beschreibbar sind ihre eigenen Dateien und zwei von ben. <code>offen.txt</code> erlaubt allen anderen das Schreiben. <code>team.txt</code> erlaubt es der Gruppe <code>projekt</code>, und in der ist anna. <code>fremd.txt</code> dagegen erlaubt anderen nur das Lesen.</p>
+</section><h2 id="locate" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Schnell suchen mit <code>locate</code> und <code>updatedb</code></span></h2>
+<p><strong>Kurz vorweg.</strong> <code>find</code> liest bei jeder Suche den Baum neu; auf einem großen System dauert das. <code>locate</code> sucht stattdessen in einer <strong>Datenbank</strong> (<em>database</em>), einer vorab erstellten Liste mit den Pfaden aller Dateien. Diese Datenbank schreibt <code>updatedb</code>: Es liest den ganzen Baum und lässt aus, was in <code>/etc/updatedb.conf</code> steht. Das geschieht <strong>von selbst</strong>, meist einmal täglich. Du tippst im Alltag nur <code>locate NAME</code>.</p>
+<p>Labor-Gang: <a href="a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Übungen 104.7.05 und 104.7.06</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verzeichnisbaum <code>/</code></td>
+<td><strong>Ort</strong>, alle Dateien des Systems</td>
+<td><code>updatedb</code> liest ihn; <code>locate</code> sieht ihn nie</td>
+<td>ständig: Dateien kommen und gehen, die Datenbank merkt es erst beim nächsten Lauf</td>
+</tr>
+<tr>
+<td><code>/etc/updatedb.conf</code></td>
+<td><strong>Datei</strong> mit Einstellungen</td>
+<td>sagt <code>updatedb</code>, was es auslässt (<code>PRUNE…</code>)</td>
+<td>selten; wirkt ab dem nächsten Lauf</td>
+</tr>
+<tr>
+<td><code>updatedb</code></td>
+<td><strong>Befehl</strong>, braucht root</td>
+<td>liest den Baum, schreibt die Datenbank neu</td>
+<td>läuft täglich von selbst; von Hand <code>sudo updatedb</code></td>
+</tr>
+<tr>
+<td><code>/var/lib/plocate/plocate.db</code></td>
+<td><strong>Datei</strong>, die Datenbank</td>
+<td>die Pfade vom letzten Lauf</td>
+<td>nein, nur <code>updatedb</code> schreibt sie</td>
+</tr>
+<tr>
+<td><code>locate</code></td>
+<td><strong>Befehl</strong></td>
+<td>liest nur die Datenbank</td>
+<td>nein, du rufst ihn auf</td>
+</tr>
+</tbody>
+</table></div>
+<p>Das Werkzeug begegnet dir unter drei Namen:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>locate</code></div><div class="legende-text">der Befehl; den tippst du immer</div></div><div class="legende-zeile"><div class="legende-ding">plocate</div><div class="legende-text">die heutige Umsetzung auf Debian: Name des Pakets (<code>apt install plocate</code>) und des Ordners <code>/var/lib/plocate/</code></div></div><div class="legende-zeile"><div class="legende-ding">mlocate</div><div class="legende-text">die ältere Umsetzung, etwa auf älteren Red-Hat-Systemen; Datenbank in <code>/var/lib/mlocate/</code></div></div></div>
+<p>Eine <strong>Umsetzung</strong> (<em>implementation</em>) ist ein Programm, das den Befehl <code>locate</code> liefert. Alle meinen dasselbe Werkzeug; du tippst <code>locate</code>. Optionen, <code>updatedb</code> und <code>/etc/updatedb.conf</code> heißen bei beiden gleich.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 330" role="img" aria-label="Zwei Wege zu den Treffern. Oben der Weg über die Datenbank: updatedb liest den Verzeichnisbaum und lässt aus, was in /etc/updatedb.conf steht. Es läuft täglich von selbst oder von Hand mit sudo updatedb und schreibt die Datenbank plocate.db mit den Pfaden vom letzten Lauf. locate liest nur diese Datenbank und liefert die Treffer, Stand des letzten Laufs. Links der zweite Weg: find liest den Verzeichnisbaum bei jeder Suche selbst und liefert immer aktuelle Treffer. locate berührt den Baum nie.">
+<defs><marker id="pfeil1047locate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g fill="none">
+<rect x="20" y="30" width="160" height="64" rx="5" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="260" y="30" width="160" height="64" rx="5" stroke="#E9AE93" stroke-width="2"/>
+<rect x="500" y="30" width="160" height="64" rx="5" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="260" y="150" width="160" height="50" rx="5" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="20" y="150" width="160" height="50" rx="5" stroke="#E9AE93" stroke-width="2"/>
+<rect x="500" y="150" width="160" height="50" rx="5" stroke="#E9AE93" stroke-width="2"/>
+<rect x="260" y="248" width="160" height="46" rx="5" stroke="#C9A24B" stroke-width="2"/>
+</g>
+<g font-family="sans-serif" font-size="12" fill="#E8EDF5" text-anchor="middle">
+<text x="100" y="58">Verzeichnisbaum /</text>
+<text x="340" y="268">Treffer</text>
+</g>
+<g font-family="monospace" font-size="13" fill="#E8EDF5" text-anchor="middle">
+<text x="340" y="54">updatedb</text>
+<text x="580" y="54">plocate.db</text>
+<text x="580" y="172">locate NAME</text>
+</g>
+<g font-family="monospace" font-size="12" fill="#E8EDF5" text-anchor="middle">
+<text x="340" y="171">/etc/updatedb.conf</text>
+<text x="100" y="171">find /etc -name …</text>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9" text-anchor="middle">
+<text x="100" y="76">alle Dateien, jetzt</text>
+<text x="340" y="72">täglich von selbst</text>
+<text x="340" y="86">oder: sudo updatedb</text>
+<text x="580" y="72">die Pfade vom</text>
+<text x="580" y="86">letzten Lauf</text>
+<text x="340" y="189">PRUNE…: was auslassen</text>
+<text x="100" y="189">liest den Baum live</text>
+<text x="580" y="189">liest nur die Datenbank</text>
+<text x="340" y="284">ein Pfad je Zeile</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1047locate)">
+<line x1="180" y1="62" x2="257" y2="62"/>
+<line x1="420" y1="62" x2="497" y2="62"/>
+<line x1="340" y1="150" x2="340" y2="97"/>
+<line x1="100" y1="94" x2="100" y2="147"/>
+<line x1="580" y1="94" x2="580" y2="147"/>
+<path d="M100,200 V271 H257"/>
+<path d="M580,200 V271 H423"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="200" y="54">liest</text>
+<text x="433" y="54">schreibt</text>
+<text x="348" y="127">liest</text>
+<text x="108" y="127">bei jeder Suche</text>
+<text x="588" y="127">liest</text>
+<text x="178" y="288" text-anchor="middle">immer aktuell</text>
+<text x="502" y="288" text-anchor="middle">Stand des letzten Laufs</text>
+</g>
+<text x="340" y="320" font-family="sans-serif" font-size="11" font-style="italic" text-anchor="middle" fill="#C4CAD9">locate berührt den Baum nie: Was nach dem letzten Lauf entstand oder PRUNE… auslässt, fehlt.</text>
+</svg>
+<figcaption>Zwei Wege zu den Treffern. Grün: die Datei, die du änderst. Rot: die Befehle, die du aufrufst. Grau: was gelesen oder erzeugt wird. Gold: das Ergebnis. locate sieht nur die Datenbank, find den Baum selbst.</figcaption>
+</figure>
+
+<p><strong>Handgriffe im Alltag:</strong></p>
+<ol>
+<li><code>locate NAME</code> tippen. Die Datenbank ist meist höchstens einen Tag alt.</li>
+<li>Fehlt eine Datei, die gerade erst entstanden ist: <code>sudo updatedb</code>, dann noch einmal <code>locate</code>. Oder gleich <code>find</code>.</li>
+<li>Soll ein Ordner nie in die Datenbank: <code>/etc/updatedb.conf</code> ändern (<a href="#updatedb-conf">Was updatedb auslässt</a>).</li>
+</ol>
+<p><code>updatedb</code> braucht root: Es muss jedes Verzeichnis lesen und die Datenbank in ein Systemverzeichnis schreiben. Im Kasten steht <code>sudo updatedb</code> vorn, damit die Datenbank frisch ist:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo updatedb</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">locate bin/passwd</span></span>
+<span class="t-zeile t-aus">/usr/bin/passwd</span></code></pre></div>
+<p><code>locate</code> gibt jeden gespeicherten <strong>Pfad</strong> aus, der das Muster enthält — irgendwo, nicht nur im Dateinamen. <code>bin/passwd</code> trifft deshalb Programme namens <code>passwd</code> in einem <code>bin</code>-Verzeichnis.</p>
+<p>Was seit dem letzten <code>updatedb</code> passiert ist, kennt die Datenbank nicht:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch neuer-bericht.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">locate neuer-bericht</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo updatedb</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">locate neuer-bericht</span></span>
+<span class="t-zeile t-aus">/home/anna/lerntext1047/neuer-bericht.txt</span></code></pre></div>
+<p>Beim ersten Mal findet <code>locate</code> nichts, obwohl die Datei da ist; nach <code>updatedb</code> steht sie in der Datenbank. Umgekehrt meldet <code>locate</code> gelöschte Dateien weiter, bis die Datenbank erneuert ist.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>locate</code></strong> sucht Pfade in einer Datenbank statt im Dateisystem: schnell, aber nur so aktuell wie der letzte Lauf von <strong><code>updatedb</code></strong>. <code>updatedb</code> baut die Datenbank neu, läuft meist einmal täglich von selbst und braucht root.</p>
+</blockquote>
+<h3 id="updatedb-conf">Was <code>updatedb</code> auslässt: <code>/etc/updatedb.conf</code></h3>
+<p>Nicht alles gehört in die Datenbank: virtuelle Dateisysteme wie <code>/proc</code>, Netzlaufwerke, Wechseldatenträger, temporäre Verzeichnisse. Was <code>updatedb</code> überspringt, steht in <strong><code>/etc/updatedb.conf</code></strong>, eine Variable je Zeile:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/updatedb.conf</span></span>
+<span class="t-zeile t-aus">PRUNE_BIND_MOUNTS=&quot;yes&quot;</span>
+<span class="t-zeile t-aus"># PRUNENAMES=&quot;.git .bzr .hg .svn&quot;</span>
+<span class="t-zeile t-aus">PRUNEPATHS=&quot;/tmp /var/spool /media /var/lib/os-prober /var/lib/ceph /home/.ecryptfs /var/lib/schroot /mnt/mac&quot;</span>
+<span class="t-zeile t-aus">PRUNEFS=&quot;NFS afs autofs binfmt_misc ceph cgroup cgroup2 cifs coda configfs curlftpfs debugfs devfs devpts devtmpfs ecryptfs ftpfs fuse.ceph fuse.cryfs fuse.encfs fuse.glusterfs fuse.gocryptfs fuse.gvfsd-fuse fuse.mfs fuse.rclone fuse.rozofs fuse.sshfs fusectl fusesmb hugetlbfs iso9660 lustre lustre_lite mfs mqueue ncpfs nfs nfs4 ocfs ocfs2 proc pstore rpc_pipefs securityfs shfs smbfs sysfs tmpfs tracefs udev udf usbfs&quot;</span></code></pre></div>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>überspringt</th>
+<th>Beispiel aus der Datei</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PRUNEFS</code></td>
+<td>Dateisysteme dieser <strong>Typen</strong>, durch Leerzeichen getrennt, Groß- und Kleinschreibung egal</td>
+<td><code>proc</code>, <code>nfs</code>, <code>tmpfs</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>PRUNEPATHS</code></td>
+<td>diese <strong>Pfade</strong> samt allem darunter</td>
+<td><code>/tmp /var/spool /media</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>PRUNENAMES</code></td>
+<td>Verzeichnisse mit diesen <strong>Namen</strong>, egal wo</td>
+<td><code>.git .bzr .hg .svn</code> — auf Debian auskommentiert</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>PRUNE_BIND_MOUNTS</code></td>
+<td>bei <code>yes</code>: Bind-Mounts, also Verzeichnisse, die mit <code>mount --bind</code> ein zweites Mal eingehängt sind</td>
+<td><code>"yes"</code></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p>Eine Zeile, die mit <code>#</code> beginnt, ist ein Kommentar und wirkt nicht. Entfernst du bei <code>PRUNENAMES</code> die <code>#</code>, lässt <code>updatedb</code> Verzeichnisse wie <code>.git</code> aus — ab seinem nächsten Lauf.</p>
+<p>Weil <code>/tmp</code> in <code>PRUNEPATHS</code> steht, findet <code>locate</code> dort nichts, auch direkt nach <code>updatedb</code> nicht:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch /tmp/lerntext1047-test.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo updatedb</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">locate lerntext1047-test</span></span></code></pre></div>
+<p>Kein Treffer: Die Datei existiert, aber <code>updatedb</code> hat <code>/tmp</code> übersprungen.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>locate</code> findet eine Datei nicht? Zwei Gründe kommen zuerst in Frage: Sie ist neuer als die Datenbank, oder sie liegt in einem Pfad oder Dateisystem, das <code>/etc/updatedb.conf</code> ausschließt. <code>find</code> sucht live und kennt beide Probleme nicht.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>locate</code> kennt nur, was <code>updatedb</code> beim letzten Lauf gesehen hat — und <code>updatedb</code> sieht nicht, was <code>/etc/updatedb.conf</code> ausschließt.</p>
+</blockquote>
+
+<h3 id="optionen-von-locate">Optionen von <code>locate</code></h3>
+<p>Drei Optionen braucht man oft: <code>-i</code>, <code>-c</code>, <code>-e</code>. <code>-e</code> (<em>existing</em>) zeigt nur, was es noch gibt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm neuer-bericht.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">locate neuer-bericht</span></span>
+<span class="t-zeile t-aus">/home/anna/lerntext1047/neuer-bericht.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">locate -e neuer-bericht</span></span></code></pre></div>
+<p>Das erste <code>locate</code> meldet die gelöschte Datei noch. <code>-e</code> prüft jeden Treffer vor der Ausgabe und meldet nichts.</p>
+<!--kurz 5-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">locate HOSTNAME</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">locate -i HOSTNAME</span></span>
+<span class="t-zeile t-aus">/etc/hostname</span>
+<span class="t-zeile t-aus">/etc/systemd/system/systemd-hostnamed.service.d</span>
+<span class="t-zeile t-aus">/etc/systemd/system/systemd-hostnamed.service.d/override.conf</span>
+<span class="t-zeile t-aus">/home/anna/lerntext1046/hostname</span>
+<span class="t-zeile t-aus">/usr/bin/hostname</span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">locate -c -i hostname</span></span>
+<span class="t-zeile t-aus">26</span></code></pre></div>
+<ol>
+<li>Ohne Option unterscheidet <code>locate</code> Groß- und Kleinschreibung; in Großbuchstaben gibt es keinen Treffer.</li>
+<li><code>-i</code> (<em>ignore case</em>) macht beides gleich.</li>
+<li><code>-c</code> (<em>count</em>) gibt nur die Anzahl der Treffer aus.</li>
+</ol>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>locate muster</code></div><div class="legende-text">alle Pfade, die das Muster enthalten</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-i</code></div><div class="legende-text">Groß- und Kleinschreibung ignorieren <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-c</code></div><div class="legende-text">nur die Anzahl der Treffer <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-e</code></div><div class="legende-text">nur Treffer, die es noch gibt <span class="merker-plus">Plus</span></div></div></div>
+<p>Wo die Datenbank liegt, hängt von der Umsetzung ab:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /var/lib/plocate/plocate.db</span></span>
+<span class="t-zeile t-aus">-rw-r----- 1 root plocate 585364 Nov 23 12:43 /var/lib/plocate/plocate.db</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Datenbank</span><span>Umsetzung</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>/var/lib/plocate/plocate.db</code></div><div class="legende-text">plocate <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>/var/lib/mlocate/mlocate.db</code></div><div class="legende-text">mlocate <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian liefert heute <strong>plocate</strong> (<code>apt install plocate</code>). Red-Hat-Systeme liefern je nach Version <strong>mlocate</strong> oder plocate. Befehl, Optionen, <code>updatedb</code> und <code>/etc/updatedb.conf</code> heißen gleich.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="locate-varianten-und-weitere-optionen-ergaenzung"><code>locate</code>: Varianten und weitere Optionen <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Rechte.</strong> Die Datenbank gehört root und der Gruppe <code>plocate</code> und ist für andere nicht lesbar. <code>locate</code> darf sie trotzdem lesen. Das Programm <code>/usr/bin/plocate</code> trägt das SGID-Bit (Kasten unten) und läuft deshalb mit der Gruppe <code>plocate</code> (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#sgid">104.5 › SGID</a>). Es zeigt einem Konto aber nur Pfade, die dieses Konto auch sehen dürfte. Das ist ein dritter Grund, warum <code>locate</code> eine Datei nicht findet — für <code>find</code> gelten dieselben Rechte. ⚠️ vor Einsatz verifizieren: dass der Befehl <code>locate</code> auf Debian genau dieses Programm startet, etwa über einen Link (Prüfauftrag <code>ls -l /usr/bin/locate</code> in <code>lpic-deb</code>, Stand 27.11.2026).</li>
+<li><strong>Mehrere Muster.</strong> plocate gibt nur Pfade aus, die <strong>alle</strong> Muster enthalten. Das ältere mlocate gibt Pfade aus, die <strong>eines</strong> enthalten, und verlangt erst mit <code>-A</code> alle. plocate kennt <code>-A</code> nur noch zur Verträglichkeit und ignoriert es.</li>
+<li><strong>Platzhalter.</strong> Enthält das Muster <code>*</code>, <code>?</code> oder <code>[…]</code>, muss es den <strong>ganzen</strong> Pfad treffen. <code>locate '*.conf'</code> findet deshalb Pfade, die auf <code>.conf</code> enden; ohne <code>*</code> vorn fände ein Muster mit Platzhalter nur Pfade, die genau so beginnen.</li>
+<li><strong>Weitere Optionen:</strong> <code>-b</code> vergleicht nur den Dateinamen ohne Verzeichnisse, <code>-r</code> nimmt einen regulären Ausdruck (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#bausteine">103.7 › Bausteine</a>), <code>-l N</code> hört nach N Treffern auf, <code>-d DATEI</code> fragt eine andere Datenbank.</li>
+<li><strong>Zeitsteuerung.</strong> Debian startet <code>updatedb</code> täglich über den systemd-Timer <code>plocate-updatedb.timer</code>, einen Zeitplan, den systemd ausführt.</li>
+</ul>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /usr/bin/plocate</span></span>
+<span class="t-zeile t-aus">-rwxr-sr-x 1 root plocate 134432 Jan 28  2023 /usr/bin/plocate</span></code></pre></div>
+<!--kurz 5-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">locate passwd man1</span></span>
+<span class="t-zeile t-aus">/usr/share/man/cs/man1/gpasswd.1.gz</span>
+<span class="t-zeile t-aus">/usr/share/man/de/man1/gpasswd.1.gz</span>
+<span class="t-zeile t-aus">/usr/share/man/de/man1/passwd.1.gz</span>
+<span class="t-zeile t-aus">/usr/share/man/fr/man1/gpasswd.1.gz</span>
+<span class="t-zeile t-aus">/usr/share/man/fr/man1/passwd.1.gz</span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">locate -b passwd</span></span>
+<span class="t-zeile t-aus">/etc/passwd</span>
+<span class="t-zeile t-aus">/etc/passwd-</span>
+<span class="t-zeile t-aus">/etc/pam.d/chpasswd</span>
+<span class="t-zeile t-aus">/etc/pam.d/passwd</span>
+<span class="t-zeile t-aus">/etc/security/opasswd</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<ol>
+<li>Mit plocate: nur Pfade, die <code>passwd</code> <strong>und</strong> <code>man1</code> enthalten — Handbuchseiten aus Sektion 1, deren Name <code>passwd</code> enthält, auch die übersetzten unter <code>/usr/share/man/de/…</code> und so weiter.</li>
+<li><code>-b</code>: nur Einträge, deren eigener Name <code>passwd</code> enthält. Dateien <strong>in</strong> einem Verzeichnis namens <code>passwd</code>, etwa unter <code>/usr/share/doc/passwd/</code>, fallen weg.</li>
+</ol>
+</section><h2 id="befehle" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Befehle finden: <code>which</code>, <code>type</code> und <code>whereis</code></span></h2>
+<p><strong>Kurz vorweg.</strong> Drei Befehle suchen an drei Stellen. <code>which</code> sucht eine Programmdatei in den Verzeichnissen des PATH (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#path">103.1 › PATH</a>). <code>type</code> fragt die Shell selbst, was sie bei diesem Namen ausführt, und kennt deshalb auch Builtins, also in die Shell eingebaute Befehle (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#type">103.1 › type</a>). <code>whereis</code> sucht in festen Systemverzeichnissen und findet auch Handbuchseiten. Willst du wissen, was beim Tippen eines Namens passiert, tippst du <code>type NAME</code>.</p>
+<p>Labor-Gang: <a href="a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Übung 104.7.07</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>which</code></td>
+<td><strong>Befehl</strong>, eine Programmdatei</td>
+<td>sucht nur in den PATH-Verzeichnissen; kennt keine Builtins</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><strong>Befehl</strong>, ein Builtin der Shell</td>
+<td>fragt die Shell: Alias, Builtin, Funktion oder Datei</td>
+</tr>
+<tr>
+<td><code>whereis</code></td>
+<td><strong>Befehl</strong></td>
+<td>sucht in festen Systemverzeichnissen, im PATH und in den Verzeichnissen der Handbuchseiten</td>
+</tr>
+<tr>
+<td><code>PATH</code></td>
+<td><strong>Einstellung</strong>, eine Umgebungsvariable</td>
+<td>die Liste der Verzeichnisse, in denen Shell und <code>which</code> suchen</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">which passwd</span></span>
+<span class="t-zeile t-aus">/usr/bin/passwd</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">type passwd</span></span>
+<span class="t-zeile t-aus">passwd is /usr/bin/passwd</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">type -t cd</span></span>
+<span class="t-zeile t-aus">builtin</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">which -a passwd</span></span>
+<span class="t-zeile t-aus">/usr/bin/passwd</span>
+<span class="t-zeile t-aus">/bin/passwd</span></code></pre></div>
+<ol>
+<li><code>which</code> nennt den Pfad der Datei.</li>
+<li><code>type</code> sagt dasselbe in einem Satz.</li>
+<li><code>type -t</code> gibt nur die Art aus, ein Wort: <code>cd</code> ist ein <code>builtin</code>. Dafür gibt es keine Datei, deshalb fände <code>which cd</code> nichts.</li>
+<li><code>which -a</code> zeigt alle Treffer im PATH. <code>/usr/bin/passwd</code> und <code>/bin/passwd</code> sind dieselbe Datei: <code>/bin</code> ist ein Link auf <code>/usr/bin</code> (<a href="#zweite-namen">Zweite Namen</a>), und beide stehen im PATH.</li>
+</ol>
+<p><strong><code>whereis</code></strong> sucht breiter und findet nicht nur Programme, sondern auch Handbuchseiten und Quelltexte:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">whereis passwd</span></span>
+<span class="t-zeile t-aus">passwd: /usr/bin/passwd /etc/passwd /usr/share/man/man1/passwd.1.gz /usr/share/man/man1/passwd.1ssl.gz /usr/share/man/man5/passwd.5.gz</span></code></pre></div>
+<p>Ausgegeben wird alles, was <code>passwd</code> heißt: das Programm, die Datei <code>/etc/passwd</code> und die Handbuchseiten.</p>
+<p><strong>Ein Name, mehrere Dinge.</strong> <code>passwd</code> steht hier für verschiedene Dinge; der Pfad verrät, welches gemeint ist:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>mit festem Zusatz</th>
+<th>Pfad</th>
+<th>was ist das?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>der <strong>Befehl</strong> <code>passwd</code></td>
+<td><code>/usr/bin/passwd</code></td>
+<td>das Programm, mit dem du dein Passwort änderst (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#suid">104.5 › SUID</a>)</td>
+</tr>
+<tr>
+<td>die <strong>Datei</strong> <code>/etc/passwd</code></td>
+<td><code>/etc/passwd</code></td>
+<td>die Liste der Konten</td>
+</tr>
+<tr>
+<td>die <strong>Handbuchseiten</strong> zu <code>passwd</code></td>
+<td><code>/usr/share/man/man1/passwd.1.gz</code>, <code>/usr/share/man/man5/passwd.5.gz</code></td>
+<td>Sektion 1 beschreibt den Befehl, Sektion 5 das Dateiformat von <code>/etc/passwd</code></td>
+</tr>
+<tr>
+<td>die Handbuchseite zu <code>passwd</code> von <code>openssl</code></td>
+<td><code>/usr/share/man/man1/passwd.1ssl.gz</code></td>
+<td>ein anderer Befehl gleichen Namens, ein Unterbefehl von <code>openssl</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Drei Optionen schränken die Ausgabe ein:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">whereis -b passwd</span></span>
+<span class="t-zeile t-aus">passwd: /usr/bin/passwd /etc/passwd</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">whereis -m passwd</span></span>
+<span class="t-zeile t-aus">passwd: /usr/share/man/man1/passwd.1.gz /usr/share/man/man1/passwd.1ssl.gz /usr/share/man/man5/passwd.5.gz</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">whereis -s passwd</span></span>
+<span class="t-zeile t-aus">passwd:</span></code></pre></div>
+<ol>
+<li><code>-b</code> (<em>binaries</em>): nur Programme. <code>whereis</code> zählt dazu auch <code>/etc/passwd</code>, weil es <code>/etc</code> zu seinen Programmverzeichnissen rechnet.</li>
+<li><code>-m</code> (<em>manual</em>): nur Handbuchseiten.</li>
+<li><code>-s</code> (<em>source</em>): nur Quelltexte. Hier gibt es keine; nach dem Doppelpunkt bleibt die Zeile leer.</li>
+</ol>
+<p>Alle Formen im Überblick, mit den Plus-Optionen <code>which -a</code>, <code>type -a</code>, <code>type -t</code> und <code>whereis -b</code>, <code>-m</code>, <code>-s</code>:</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>which name</code></div><div class="legende-text">Programmdatei im PATH</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>which -a name</code></div><div class="legende-text">alle Treffer im PATH <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>type name</code></div><div class="legende-text">was die Shell ausführt: Alias, Builtin, Funktion oder Datei</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>type -a name</code>, <code>type -t name</code></div><div class="legende-text">alle Treffer, auch Alias, Funktion und Builtin; nur die Art <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>whereis name</code></div><div class="legende-text">Programm, Handbuchseiten und Quellen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>whereis -b</code>, <code>-m</code>, <code>-s</code></div><div class="legende-text">nur Programme, nur Handbuchseiten, nur Quellen <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>which</code> = Datei im PATH, <code>type</code> = was die Shell wirklich tut, <code>whereis</code> = Programm plus Handbuch.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-wege-befehle-zu-finden-ergaenzung">Weitere Wege, Befehle zu finden <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>command -v name</code></div><div class="legende-text">wie <code>type</code>, aber als kurzer Pfad oder Name; in Skripten üblich <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>whereis -l</code></div><div class="legende-text">die Verzeichnisse, die <code>whereis</code> durchsucht <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>dpkg -S /usr/bin/passwd</code>, <code>rpm -qf /usr/bin/passwd</code></div><div class="legende-text">zu welchem Paket eine Datei gehört (<a href="a102_lt_04-debian-paketverwaltung-verwenden.html#dateien">102.4 › Abfragen</a>, <a href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html#rpm-q">102.5 › rpm -q</a>) <span class="merker-erg">Ergänzung</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">command -v passwd</span></span>
+<span class="t-zeile t-aus">/usr/bin/passwd</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -S /usr/bin/passwd</span></span>
+<span class="t-zeile t-aus">passwd: /usr/bin/passwd</span></code></pre></div>
+<p><code>command -v</code> gibt nur den Pfad aus, ohne Satz drumherum. <code>dpkg -S</code> nennt vor dem Doppelpunkt das Debian-Paket, aus dem die Datei stammt — hier das <strong>Paket</strong> <code>passwd</code>, ein fünftes Ding dieses Namens.</p>
+</section><h2 id="werkzeuge" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Welches Werkzeug wofür</span></h2>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Werkzeug</th>
+<th>sucht</th>
+<th>wo</th>
+<th>aktuell?</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>find</code></td>
+<td>nach Name, Typ, Größe, Zeit, Eigentümer, Rechten</td>
+<td>live im angegebenen Verzeichnis</td>
+<td>ja</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>locate</code></td>
+<td>nach Teilen des Pfads</td>
+<td>in der Datenbank von <code>updatedb</code></td>
+<td>Stand des letzten <code>updatedb</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>which</code></td>
+<td>eine Programmdatei</td>
+<td>in den Verzeichnissen des PATH</td>
+<td>ja</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>was die Shell bei einem Namen ausführt</td>
+<td>Aliase, Funktionen, Builtins, PATH</td>
+<td>ja</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>whereis</code></td>
+<td>Programm, Handbuchseiten, Quellen</td>
+<td>Systemverzeichnisse, PATH, Handbuchpfade</td>
+<td>ja</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Name bekannt, Ort unbekannt, Datei nicht ganz neu → <code>locate</code>.</li>
+<li>Suche nach Eigenschaften, die Datei ist gerade erst entstanden, oder sie liegt in <code>/tmp</code> oder einem anderen ausgeschlossenen Pfad → <code>find</code>.</li>
+<li>„Was passiert, wenn ich <code>xyz</code> tippe?“ → <code>type</code>.</li>
+<li>„Wo liegt das Programm und seine Handbuchseite?“ → <code>whereis</code>.</li>
+</ul>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>/root</code> und <code>/</code> verwechseln.</strong> — <code>/root</code> ist das Home von root, <code>/</code> die Wurzel.</li>
+<li><strong>Eigene Programme nach <code>/usr/bin</code> oder <code>/bin</code> legen.</strong> — Dort verwaltet der Paketmanager; Eigenes gehört nach <code>/usr/local</code>, Zusatzpakete nach <code>/opt</code>.</li>
+<li><strong>Veränderliche Daten nach <code>/usr</code> schreiben.</strong> — Protokolle und Zustände gehören nach <code>/var</code>.</li>
+<li><strong>Sich auf <code>/tmp</code> verlassen.</strong> — Sein Inhalt darf beim Start verschwinden; was bleiben soll, gehört nach <code>/var/tmp</code>.</li>
+<li><strong><code>/media</code> und <code>/mnt</code> verwechseln.</strong> — <code>/media</code> für Wechseldatenträger, <code>/mnt</code> für vorübergehendes Einhängen von Hand.</li>
+<li><strong><code>locate</code> für live halten.</strong> — Neue Dateien fehlen bis zum nächsten Lauf von <code>updatedb</code>.</li>
+<li><strong><code>updatedb</code> ohne root.</strong> — Es muss alle Verzeichnisse lesen und die Datenbank schreiben.</li>
+<li><strong><code>PRUNEPATHS</code> und <code>PRUNENAMES</code> verwechseln.</strong> — <code>PRUNEPATHS</code> nennt ganze Pfade, <code>PRUNENAMES</code> Verzeichnisnamen, egal wo.</li>
+<li><strong><code>-perm 644</code> für „mindestens 644“ halten.</strong> — Ohne Zeichen heißt es „genau“.</li>
+<li><strong><code>find /</code> ohne <code>-xdev</code> auf einem Server mit Netzlaufwerken.</strong> — <code>find</code> durchsucht auch die Netzlaufwerke.</li>
+<li><strong><code>which</code> für Builtins benutzen.</strong> — <code>which cd</code> findet nichts; <code>type cd</code> sagt <code>builtin</code>.</li>
+<li class="erg-stoff erg-punkt"><strong>Mit mlocate gelernt, mit plocate gesucht.</strong> — Bei mehreren Mustern verlangt plocate alle, mlocate nur eines. <span class="merker-erg">Ergänzung</span></li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a> am Anfang, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu zwei Sätze:</p>
+<ul>
+<li><strong>Drei Zeitangaben für Temporäres:</strong> <code>/tmp</code> darf beim Start geleert werden, <code>/var/tmp</code> bleibt, <code>/run</code> muss geleert werden.</li>
+<li><strong>Drei <code>PRUNE</code>-Wörter:</strong> Typen = <code>PRUNEFS</code>, Pfade = <code>PRUNEPATHS</code>, Namen = <code>PRUNENAMES</code>.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a104_lt_06-harte-und-symbolische-links.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Harte und symbolische Links</div></a><a class="blatt blatt--weiter" href="a104_ka_01-partitionen-und-dateisysteme-anlegen.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Partitionen und Dateisysteme anlegen</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#fhs">Der Verzeichnisbaum nach FHS</a><a href="#oberste-ebene" class="stufe3">Die oberste Ebene</a><a href="#usr" class="stufe3">Unter /usr</a><a href="#var" class="stufe3">Unter /var</a><a href="#temporaer" class="stufe3">Temporäre Dateien</a><a href="#zweite-namen" class="stufe3">Zweite Namen: /bin, /sbin, /lib und /var/run</a><a href="#ablegen" class="stufe3">Wohin mit eigenen Dateien</a><a href="#find">Dateien finden mit find</a><a href="#find-rechte" class="stufe3">Nach Eigentümer und Rechten suchen</a><a href="#locate">Schnell suchen mit locate und updatedb</a><a href="#updatedb-conf" class="stufe3">Was updatedb auslässt: /etc/updatedb.conf</a><a href="#optionen-von-locate" class="stufe3">Optionen von locate</a><a href="#befehle">Befehle finden: which, type und whereis</a><a href="#werkzeuge">Welches Werkzeug wofür</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Ein Baum nach Plan</b><span>Der FHS gibt jeder Art von Daten ihren Ort: <code>/etc</code> Konfiguration, <code>/usr</code> Programme, <code>/var</code> Veränderliches.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Richtig ablegen</b><span>Selbst Gebautes nach <code>/usr/local</code>, Zusatzpakete nach <code>/opt</code>, Wechseldatenträger unter <code>/media</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Temporär ist nicht gleich temporär</b><span>Auf <code>/tmp</code> und <code>/run</code> ist nach einem Neustart kein Verlass, <code>/var/tmp</code> bleibt.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>find sucht live</b><span>nach jedem Merkmal, mit <code>-perm</code> auch nach Rechten und SUID.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>locate sucht schnell</b><span>in der Datenbank von <code>updatedb</code>, gesteuert durch <code>/etc/updatedb.conf</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Befehle finden</b><span><code>which</code> im PATH, <code>type</code> in der Shell, <code>whereis</code> samt Handbuchseiten.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">FHS</div><div class="legende-text">„Filesystem Hierarchy Standard“</div></div><div class="legende-zeile"><div class="legende-ding"><code>/etc</code></div><div class="legende-text">„host-specific system configuration“</div></div><div class="legende-zeile"><div class="legende-ding"><code>/boot</code></div><div class="legende-text">„static files of the boot loader“</div></div><div class="legende-zeile"><div class="legende-ding"><code>/var</code></div><div class="legende-text">„variable data“</div></div><div class="legende-zeile"><div class="legende-ding"><code>/usr/share</code></div><div class="legende-text">„architecture-independent data“</div></div><div class="legende-zeile"><div class="legende-ding"><code>/usr/local</code></div><div class="legende-text">„locally installed software“</div></div><div class="legende-zeile"><div class="legende-ding"><code>/opt</code></div><div class="legende-text">„add-on application software packages“</div></div><div class="legende-zeile"><div class="legende-ding"><code>/srv</code></div><div class="legende-text">„data for services provided by this system“</div></div><div class="legende-zeile"><div class="legende-ding"><code>/media</code>, <code>/mnt</code></div><div class="legende-text">„mount point for removable media“, „temporarily mounted filesystems“</div></div><div class="legende-zeile"><div class="legende-ding"><code>/tmp</code>, <code>/var/tmp</code>, <code>/run</code></div><div class="legende-text">„temporary files“, „preserved between reboots“, „run-time variable data“</div></div><div class="legende-zeile"><div class="legende-ding"><code>locate</code></div><div class="legende-text">„search a database of file names“</div></div><div class="legende-zeile"><div class="legende-ding"><code>updatedb</code></div><div class="legende-text">„update the locate database“</div></div><div class="legende-zeile"><div class="legende-ding"><code>PRUNEPATHS</code></div><div class="legende-text">„paths not scanned by updatedb“</div></div><div class="legende-zeile"><div class="legende-ding"><code>find -perm -4000</code></div><div class="legende-text">„files with the SUID bit“</div></div><div class="legende-zeile"><div class="legende-ding"><code>whereis</code></div><div class="legende-text">„binary, source and manual page files“</div></div><div class="legende-zeile"><div class="legende-ding"><code>type</code></div><div class="legende-text">„how the shell interprets a command name“</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

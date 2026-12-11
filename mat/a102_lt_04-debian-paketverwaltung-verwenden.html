@@ -1,0 +1,1033 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-4)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Debian-Paketverwaltung verwenden · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_102.html">Bereich 102</a><span>›</span>Debian-Paketverwaltung verwenden</nav><p class="auftakt-etikett">Lerntext · Bereich 102</p><h1 class="auftakt-titel">Debian-Paketverwaltung verwenden</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>102.4 Debian-Paketverwaltung verwenden (/etc/apt/sources.list · dpkg · dpkg-reconfigure · apt-get · apt-cache · apt)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>3</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>14 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 102: Installation und Paketverwaltung</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 102</div><a href="../Bereich_102.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_lt_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="a102_lt_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_lt_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_lt_04-debian-paketverwaltung-verwenden.html" class="hier">Debian-Paketverwaltung verwenden</a><a href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_lt_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ka_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="a102_ka_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_ka_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ka_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ka_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ka_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ue_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen<span class="merker-erg" title="Ergänzung">Ergänzung</span></a><a href="a102_ue_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_ue_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ue_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ue_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ue_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a102_mu_01-festplattenaufteilung-planen-level1.html">Festplattenaufteilung planen – Level 1</a><a href="a102_mu_01-festplattenaufteilung-planen-level2.html">Festplattenaufteilung planen – Level 2</a><a href="a102_mu_02-einen-bootmanager-installieren-level1.html">Einen Bootmanager installieren – Level 1</a><a href="a102_mu_02-einen-bootmanager-installieren-level2.html">Einen Bootmanager installieren – Level 2</a><a href="a102_mu_03-shared-libraries-verwalten-level1.html">Shared Libraries verwalten – Level 1</a><a href="a102_mu_03-shared-libraries-verwalten-level2.html">Shared Libraries verwalten – Level 2</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level1.html">Debian-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level2.html">Debian-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level1.html">RPM- und YUM-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level2.html">RPM- und YUM-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level1.html">Linux als Virtualisierungsgast – Level 1</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level2.html">Linux als Virtualisierungsgast – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: vom Paket im Lager zum installierten Programm</a></li><li><a href="#quellen">Pakete und Paketquellen</a></li><li><a href="#finden">Paketlisten holen und Pakete finden</a></li><li><a href="#install">Installieren mit apt-get</a></li><li><a href="#dpkg">Paketdateien mit dpkg</a></li><li><a href="#abfragen">Was ist installiert? Abfragen und prüfen</a></li><li><a href="#pflege">Aktualisieren und entfernen</a></li><li><a href="#reconfigure">Neu einrichten: dpkg-reconfigure</a></li><li><a href="#apt">Der Alltagsbefehl apt</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Unter Windows lädt man ein Programm meist von der Seite des Herstellers und klickt sich durch ein Installationsprogramm. Linux-Distributionen gehen anders vor: Sie liefern fast alle Software selbst, fertig verpackt in <strong>Paketen (packages)</strong>. Ein Werkzeug, APT, holt die Pakete aus dem Netz, prüft, was sie zusätzlich brauchen, und installiert alles zusammen. Dasselbe Werkzeug bringt später jedes Paket auf den neuesten Stand und entfernt es sauber.</p>
+<p>Das Bild für den ganzen Text ist ein <strong>Versandhandel</strong>: Die Pakete liegen in Lagern. Du bestellst aus einem Katalog, der Händler packt das nötige Zubehör gleich mit ein, und ein Monteur baut alles bei dir auf und führt eine Inventarliste.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>die Teile der Debian-Paketverwaltung und ihren Ablauf erklären — <a href="#gesamtbild">Gesamtbild</a></li>
+<li>Paketquellen in <code>/etc/apt/sources.list</code> lesen — <a href="#quellen">Paketquellen</a></li>
+<li>Paketlisten holen und Pakete finden — <a href="#finden">Finden</a></li>
+<li>Pakete mit <code>apt-get</code> installieren, aktualisieren und entfernen — <a href="#install">Installieren</a>, <a href="#pflege">Pflege</a></li>
+<li>Paketdateien mit <code>dpkg</code> installieren und untersuchen — <a href="#dpkg">dpkg</a></li>
+<li>herausfinden, was installiert ist, welches Paket eine Datei liefert und ob Dateien verändert sind — <a href="#abfragen">Abfragen</a></li>
+<li>ein Paket mit <code>dpkg-reconfigure</code> neu einrichten und <code>apt</code> einordnen — <a href="#reconfigure">dpkg-reconfigure</a>, <a href="#apt">apt</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p>Alle Paketbefehle von Debian, Red Hat und openSUSE nebeneinander: <a href="glob_paketverwaltung-im-vergleich.html">Auf einen Blick › Paketverwaltung im Vergleich</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong>, wie ihn die Prüfung kennt: Debian 13 (Codename <em>trixie</em>) auf einem PC mit x86_64-Prozessor (Debian sagt <code>amd64</code>). Software installieren darf nur root, das Verwaltungskonto. Deshalb steht vor solchen Befehlen <code>sudo</code>: Es führt einen einzelnen Befehl als root aus (<a href="a102_lt_01-festplattenaufteilung-planen.html#worum-geht-es">102.1 › Worum geht es?</a>; ausführlich Lernziel 110.1). Die Terminal-Kästen stammen aus einer solchen Maschine im Labor. Die Beispielpakete sind klein und harmlos: <code>cowsay</code> (eine Kuh, die Text sagt), <code>fortune-mod</code> (Sprüche), <code>sl</code> und <code>apt-file</code>.</p>
+<p>⚠️ vor Einsatz verifizieren: Die Kästen stammen noch aus einem ersten Lauf auf Debian 12 (<em>bookworm</em>). Wo dort <code>bookworm</code> und ältere Versionsnummern stehen, zeigt der Lehrbuch-Rechner <code>trixie</code> und neuere; der Lauf auf Debian 13 folgt (Stand 29.11.2026).</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: woher die Beispiele kommen</summary>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rechner</td>
+<td>PC mit x86_64, Debian 13</td>
+<td>Maschine <code>lpic-deb-x86</code> in OrbStack auf einem Mac; der x86_64-Prozessor wird nachgebildet (Rosetta)</td>
+</tr>
+<tr>
+<td>Paketquellen</td>
+<td>Debian-Server <code>deb.debian.org</code></td>
+<td>dasselbe</td>
+</tr>
+<tr>
+<td>Ausgangszustand</td>
+<td>Beispielpakete nicht installiert</td>
+<td>dasselbe; vor jedem Lauf entfernt</td>
+</tr>
+<tr>
+<td>Stand der Kästen</td>
+<td>Debian 13</td>
+<td>erster Lauf noch auf Debian 12 (<code>bookworm</code>); Lauf auf Debian 13 folgt</td>
+</tr>
+<tr>
+<td>Übungen</td>
+<td>—</td>
+<td>weitere Pakete (<code>figlet</code>, <code>tree</code>); die Labor-Gänge stehen in den <a href="a102_ue_04-debian-paketverwaltung-verwenden.html">Übungen</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern für Auswahl- und Lückenfragen. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a102_ka_04-debian-paketverwaltung-verwenden.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Befehle (APT, dpkg) · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/apt/sources.list</code></td>
+<td>Paketquellen, je Zeile <code>deb URL Suite Komponenten</code></td>
+<td><a href="#quellen">Paketquellen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/apt/sources.list.d/*.list</code></td>
+<td>weitere Quellen im selben Zeilenformat, je Quelle eine Datei</td>
+<td><a href="#quellen">Paketquellen</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/var/cache/apt/archives/</code></td>
+<td>heruntergeladene <code>.deb</code>-Dateien; leeren mit <code>apt-get clean</code></td>
+<td><a href="#install">Installieren</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Paketdatei</td>
+<td><code>name_version-revision_architektur.deb</code>; <code>all</code> = für jede Architektur</td>
+<td><a href="#quellen">Paketquellen</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Befehle: APT (obere Ebene)</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apt-get update</code></td>
+<td>Paketlisten aller Quellen neu laden; installiert nichts</td>
+<td><a href="#finden">Finden</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>apt-get install PAKET</code></td>
+<td>samt Abhängigkeiten installieren oder auf den neuesten Stand bringen; Rückfrage <code>[Y/n]</code></td>
+<td><a href="#install">Installieren</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>apt-get install -f</code></td>
+<td>fehlende Abhängigkeiten nachholen (<code>--fix-broken</code>), etwa nach <code>dpkg -i</code></td>
+<td><a href="#dpkg">dpkg</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>apt-get remove PAKET</code></td>
+<td>entfernen, Konfigurationsdateien bleiben</td>
+<td><a href="#entfernen">Entfernen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>apt-get purge PAKET</code></td>
+<td>entfernen samt Konfigurationsdateien; = <code>apt-get remove --purge</code></td>
+<td><a href="#entfernen">Entfernen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>apt-get upgrade</code></td>
+<td>alle Pakete aktualisieren — nichts Neues, nichts entfernen; sonst „kept back“</td>
+<td><a href="#upgrade">Aktualisieren</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>apt-get dist-upgrade</code></td>
+<td>aktualisieren, darf installieren und entfernen; bei <code>apt</code>: <code>full-upgrade</code></td>
+<td><a href="#upgrade">Aktualisieren</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>apt-cache search WORT</code></td>
+<td>Pakete finden; sucht in Namen und Beschreibungen, nicht in Dateien</td>
+<td><a href="#finden">Finden</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>apt-cache show PAKET</code></td>
+<td>Angaben aus der Paketliste, auch für nicht installierte Pakete</td>
+<td><a href="#finden">Finden</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>apt-file search DATEI</code> · <code>apt-file list PAKET</code></td>
+<td>welches Paket enthält die Datei · Dateien eines Pakets; auch nicht installierte, vorher <code>apt-file update</code></td>
+<td><a href="#apt-file">apt-file</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>apt install</code>, <code>apt search</code> …</td>
+<td>Alltagsbefehl, vereint <code>apt-get</code> und <code>apt-cache</code>; in Skripten <code>apt-get</code></td>
+<td><a href="#apt">apt</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>apt-get install ./paket.deb</code></td>
+<td>lokale Paketdatei installieren, Abhängigkeiten aus den Quellen; Pfad mit <code>/</code> nötig</td>
+<td><a href="#dpkg">dpkg</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>apt-get clean</code></td>
+<td>Zwischenspeicher der <code>.deb</code>-Dateien leeren</td>
+<td><a href="#install">Installieren</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Befehle: dpkg (untere Ebene)</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dpkg -i DATEI.deb</code></td>
+<td>Paketdatei installieren oder aktualisieren; löst keine Abhängigkeiten auf</td>
+<td><a href="#dpkg">dpkg</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>dpkg -r PAKET</code> · <code>dpkg -P PAKET</code></td>
+<td>entfernen ohne · mit Konfigurationsdateien (<code>-P</code> = <code>--purge</code>)</td>
+<td><a href="#entfernen">Entfernen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>dpkg -l [MUSTER]</code></td>
+<td>Liste mit Status: <code>ii</code> installiert, <code>rc</code> nur Konfiguration übrig</td>
+<td><a href="#status">Status</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>dpkg -s PAKET</code></td>
+<td>Status und Angaben eines installierten Pakets</td>
+<td><a href="#status">Status</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>dpkg -L PAKET</code></td>
+<td>Dateien eines installierten Pakets</td>
+<td><a href="#dateien">Dateien</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>dpkg -S DATEI</code> = <code>dpkg-query -S DATEI</code></td>
+<td>welches installierte Paket die Datei geliefert hat; nur installierte</td>
+<td><a href="#dateien">Dateien</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>dpkg -I DATEI.deb</code> · <code>dpkg -c DATEI.deb</code></td>
+<td>Angaben · Dateiliste einer Paketdatei; großes <code>I</code> = Info</td>
+<td><a href="#dpkg">dpkg</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>dpkg -V PAKET</code></td>
+<td>Dateien gegen die Prüfsummen prüfen; keine Ausgabe = unverändert</td>
+<td><a href="#verify">Prüfen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>dpkg-reconfigure PAKET</code></td>
+<td>Einrichtungsfragen erneut stellen, etwa für <code>tzdata</code></td>
+<td><a href="#reconfigure">dpkg-reconfigure</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>dpkg-query</code></td>
+<td>steckt hinter <code>dpkg -l</code>, <code>-s</code>, <code>-L</code>, <code>-S</code></td>
+<td><a href="#dateien">Dateien</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>dpkg --get-selections</code></td>
+<td>alle Pakete mit gewünschtem Zustand (<code>install</code>, <code>deinstall</code>)</td>
+<td><a href="#status">Status</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zeile in <code>sources.list</code></td>
+<td><code>deb http://deb.debian.org/debian trixie main contrib non-free</code> — Typ (archive type), URL, Suite (oft <em>distribution</em> genannt), Komponenten (components); <code>deb-src</code> = Quellcode</td>
+<td><a href="#quellen">Paketquellen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Komponenten bei Debian</td>
+<td><code>main</code> (frei), <code>contrib</code> (frei, braucht Unfreies), <code>non-free</code> (unfrei)</td>
+<td><a href="#quellen">Paketquellen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Suiten</td>
+<td>Codename <code>trixie</code>, dazu <code>trixie-updates</code>, <code>trixie-security</code>, <code>trixie-backports</code></td>
+<td><a href="#quellen">Paketquellen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Status in <code>dpkg -l</code></td>
+<td>erster Buchstabe gewünscht, zweiter tatsächlich: <code>ii</code>, <code>rc</code>, <code>un</code>, <code>iU</code> (ausgepackt, nicht eingerichtet)</td>
+<td><a href="#status">Status</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>dpkg -V</code></td>
+<td><code>5</code> an dritter Stelle = Prüfsumme anders · <code>c</code> = Konfigurationsdatei · <code>missing</code> = fehlt</td>
+<td><a href="#verify">Prüfen</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Komponenten bei Ubuntu</td>
+<td><code>main</code>, <code>restricted</code>, <code>universe</code>, <code>multiverse</code></td>
+<td><a href="#quellen">Paketquellen</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>update</code> und <code>upgrade</code> verwechseln</strong> — <code>update</code> lädt nur Listen.</li>
+<li><strong><code>dpkg -i</code> und Abhängigkeiten</strong> — dpkg holt nichts nach; danach <code>apt-get install -f</code>.</li>
+<li><strong><code>apt-get install paket.deb</code> ohne Pfad</strong> — APT sucht dann ein Paket dieses Namens; richtig ist <code>./paket.deb</code>.</li>
+<li><strong><code>dpkg -S</code> für ein nicht installiertes Paket</strong> — findet nichts; dafür <code>apt-file search</code>.</li>
+<li><strong><code>dpkg -I</code> und <code>dpkg -i</code></strong> — großes <code>I</code> zeigt nur an.</li>
+<li><strong><code>remove</code> lässt Konfigurationsdateien</strong> — erst <code>purge</code> entfernt sie.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apt-cache search</code> findet Pakete auch über ihre Dateien.</td>
+<td>Es durchsucht Namen und Beschreibungen; Dateien findet <code>apt-file search</code>.</td>
+<td><a href="#finden">Finden</a></td>
+</tr>
+<tr>
+<td><code>security</code> und <code>backports</code> sind Komponenten wie <code>main</code>.</td>
+<td>Es sind eigene Suiten: <code>trixie-security</code>, <code>trixie-backports</code>.</td>
+<td><a href="#quellen">Paketquellen</a></td>
+</tr>
+<tr>
+<td><code>dpkg -i</code> installiert ein Paket mit fehlender Abhängigkeit nicht.</td>
+<td>Es packt aus und lässt es unkonfiguriert (<code>iU</code>); <code>apt-get install -f</code> richtet es ein.</td>
+<td><a href="#dpkg">dpkg</a></td>
+</tr>
+<tr>
+<td><code>dpkg-reconfigure</code> packt die Dateien des Pakets neu aus.</td>
+<td>Es stellt die Einrichtungsfragen erneut und richtet neu ein; es packt nichts aus.</td>
+<td><a href="#reconfigure">dpkg-reconfigure</a></td>
+</tr>
+<tr>
+<td><code>apt-get upgrade PAKET</code> aktualisiert nur dieses Paket.</td>
+<td><code>upgrade</code> aktualisiert immer alle; ein einzelnes Paket: <code>apt-get install PAKET</code>.</td>
+<td><a href="#upgrade">Aktualisieren</a></td>
+</tr>
+<tr>
+<td><code>dpkg --force</code> übergeht die Abhängigkeitsprüfung.</td>
+<td>Einen bloßen Schalter <code>--force</code> gibt es nicht; dpkg kennt nur <code>--force-…</code>-Schalter wie <code>--force-depends</code>.</td>
+<td><a href="#dpkg">dpkg</a></td>
+</tr>
+<tr>
+<td><code>apt-cache show</code> und <code>dpkg -I</code> zeigen dasselbe.</td>
+<td><code>apt-cache show</code> liest die Paketliste, <code>dpkg -I</code> eine Datei; für Installiertes gibt es <code>dpkg -s</code>.</td>
+<td><a href="#abfragen">Abfragen</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: vom Paket im Lager zum installierten Programm</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, wer bei Debian was tut, wenn ein Programm installiert wird; jedes Kapitel danach nennt seinen Schritt. Dieselben Schritte gelten für Red Hat in <a href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html#gesamtbild">102.5 › Das Gesamtbild</a>.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 340" role="img" aria-label="Zwei Ebenen. Oben APT mit apt-get, apt-cache und apt. Schritt 1: In /etc/apt/sources.list und in Dateien unter /etc/apt/sources.list.d stehen die Paketquellen, hier änderst du. Schritt 2: apt-get update holt aus den Quellen im Netz die Paketlisten. Schritt 3: apt-cache search und show suchen darin. Schritt 4: apt-get install löst die Abhängigkeiten auf und lädt die .deb-Dateien nach /var/cache/apt/archives. Unten dpkg. Schritt 5: dpkg packt aus, richtet ein und trägt in seine Inventarliste ein. Eine lokale .deb-Datei geht mit dpkg -i direkt zu Schritt 5, ohne APT. Schritt 6: dpkg gibt Auskunft aus seiner Inventarliste: dpkg -l, -s, -L, -S, -V; nur für installierte Pakete. Daneben auf der oberen Ebene apt-file search: welches Paket der Quellen enthält eine Datei.">
+<defs><marker id="pfeil1024" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" font-weight="700" fill="#E8EDF5">
+<text x="20" y="22">obere Ebene: APT (apt-get, apt-cache, apt) — kennt Quellen und Abhängigkeiten</text>
+<text x="20" y="214">untere Ebene: dpkg — Paketdateien und Inventarliste, kein Netz</text>
+</g>
+<g fill="none" stroke-width="2">
+<rect x="20" y="40" width="140" height="70" rx="5" stroke="#7FC8A9"/>
+<rect x="185" y="40" width="140" height="70" rx="5" stroke="#E9AE93"/>
+<rect x="350" y="40" width="140" height="70" rx="5" stroke="#E9AE93"/>
+<rect x="515" y="40" width="145" height="70" rx="5" stroke="#E9AE93"/>
+<rect x="515" y="140" width="145" height="42" rx="5" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="185" y="140" width="305" height="42" rx="5" stroke="#E9AE93"/>
+<rect x="20" y="232" width="200" height="56" rx="5" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="270" y="232" width="200" height="56" rx="5" stroke="#E9AE93"/>
+<rect x="515" y="232" width="145" height="56" rx="5" stroke="#E9AE93"/>
+</g>
+<g font-family="sans-serif" font-size="13" text-anchor="middle" fill="#E8EDF5">
+<text x="90" y="60">1 Quellen</text><text x="255" y="60">2 Listen holen</text><text x="420" y="60">3 suchen</text><text x="587" y="60">4 auflösen, laden</text>
+<text x="370" y="252">5 auspacken, einrichten</text><text x="587" y="252">6 Auskunft</text>
+</g>
+<g font-family="monospace" font-size="10" text-anchor="middle" fill="#E8EDF5">
+<text x="90" y="80">/etc/apt/</text><text x="90" y="94">sources.list</text><text x="90" y="106">+ sources.list.d/</text>
+<text x="255" y="80">apt-get update</text>
+<text x="420" y="80">apt-cache search</text><text x="420" y="94">apt-cache show</text>
+<text x="587" y="80">apt-get install</text>
+<text x="337" y="158">apt-file search DATEI</text><text x="337" y="172" font-family="sans-serif" font-size="10" fill="#C4CAD9">welches Paket der Quellen enthält sie?</text><text x="587" y="158">/var/cache/apt/</text><text x="587" y="172">archives/*.deb</text>
+<text x="120" y="256">lokale Datei</text><text x="120" y="272">paket.deb</text>
+<text x="370" y="272">dpkg (dpkg -i)</text>
+<text x="587" y="272">dpkg -l -s -L -S -V</text>
+</g>
+<g font-family="sans-serif" font-size="10" text-anchor="middle" fill="#C4CAD9">
+<text x="255" y="96">Katalog aus dem Netz</text>
+<text x="587" y="96">mit Zubehör</text>
+<text x="370" y="306">trägt in die Inventarliste ein (Paketdatenbank)</text>
+<text x="587" y="306">nur installierte Pakete</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1024)">
+<line x1="160" y1="75" x2="183" y2="75"/>
+<line x1="325" y1="75" x2="348" y2="75"/>
+<line x1="490" y1="75" x2="513" y2="75"/>
+<line x1="587" y1="110" x2="587" y2="138"/>
+<polyline points="540,182 540,210 400,210 400,230"/>
+<line x1="220" y1="260" x2="268" y2="260" stroke-dasharray="4 3"/>
+<line x1="470" y1="260" x2="513" y2="260"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="226" y="252">dpkg -i</text>
+<text x="20" y="330">grün: hier änderst du · orange: Befehl, den du aufrufst · grau: Datei · gestrichelt: ohne APT</text>
+</g>
+</svg>
+<figcaption>Oben arbeitet APT mit Quellen und Abhängigkeiten, unten dpkg mit Paketdateien und seiner Inventarliste. <code>apt-get install</code> reicht die geladenen Dateien an dpkg weiter; eine lokale <code>.deb</code>-Datei geht mit <code>dpkg -i</code> direkt nach unten.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Gattung</strong>, andere ein <strong>bestimmtes Programm</strong>, einen <strong>Befehl</strong>, eine <strong>Datei</strong> oder einen <strong>Ort</strong>. Die Übersicht ordnet sie und setzt das Bild des Versandhandels fort.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Paket (package), Paketdatei</p><p class="steckbrief-text"><strong>Datei</strong> <code>.deb</code> mit Programmdateien, Angaben (Name, Version, Abhängigkeiten) und Einrichtungsskripten</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>cowsay_3.03+dfsg2-8_all.deb</code></dd></div><div><dt>Im Bild</dt><dd>der Karton mit Lieferschein und Aufbauanleitung</dd></div><div><dt>Mehr in</dt><dd><a href="#quellen">Paketquellen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Abhängigkeit (dependency)</p><p class="steckbrief-text"><strong>Feld</strong> <code>Depends:</code> — ein Paket braucht andere Pakete</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>cowsay</code> braucht <code>libtext-charwidth-perl</code></dd></div><div><dt>Im Bild</dt><dd>Zubehör, ohne das nichts geht</dd></div><div><dt>Mehr in</dt><dd><a href="#quellen">Paketquellen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Repository, Paketquelle<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Server mit Paketen und Paketlisten</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>http://deb.debian.org/debian</code></dd></div><div><dt>Im Bild</dt><dd>das Lager des Händlers</dd></div><div><dt>Mehr in</dt><dd><a href="#quellen">Paketquellen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/apt/sources.list</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Liste der Paketquellen; weitere Quellen als eigene Dateien in <code>/etc/apt/sources.list.d/</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Zeile <code>deb … trixie main</code></dd></div><div><dt>Im Bild</dt><dd>die Liste der Lager, aus denen du bestellst</dd></div><div><dt>Mehr in</dt><dd><a href="#quellen">Paketquellen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Paketliste (package index)<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Verzeichnis aller Pakete einer Quelle mit Version und Abhängigkeiten</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>lädt <code>apt-get update</code></dd></div><div><dt>Im Bild</dt><dd>der Katalog</dd></div><div><dt>Mehr in</dt><dd><a href="#finden">Finden</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">APT (Advanced Package Tool)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Werkzeuge der oberen Ebene; kennen Quellen und lösen Abhängigkeiten auf</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>apt-get</code>, <code>apt-cache</code>, <code>apt</code></dd></div><div><dt>Im Bild</dt><dd>der Versandhändler</dd></div><div><dt>Mehr in</dt><dd><a href="#install">Installieren</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>dpkg</code></p><p class="steckbrief-text"><strong>bestimmtes Programm</strong> der unteren Ebene: packt <code>.deb</code>-Dateien aus, richtet sie ein, führt die Paketdatenbank</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>dpkg -i</code>, <code>dpkg -l</code></dd></div><div><dt>Im Bild</dt><dd>der Monteur</dd></div><div><dt>Mehr in</dt><dd><a href="#dpkg">dpkg</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Paketdatenbank<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Die Aufzeichnungen von dpkg über alles Installierte</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/var/lib/dpkg/</code></dd></div><div><dt>Im Bild</dt><dd>die Inventarliste des Monteurs</dd></div><div><dt>Mehr in</dt><dd><a href="#abfragen">Abfragen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Konfigurationsdatei (conffile)</p><p class="steckbrief-text"><strong>Datei</strong> eines Pakets unter <code>/etc</code>, die du anpassen darfst</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/etc/apt/apt.conf.d/50apt-file.conf</code></dd></div><div><dt>Im Bild</dt><dd>der Einstellzettel</dd></div><div><dt>Mehr in</dt><dd><a href="#pflege">Pflege</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>dpkg-reconfigure</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Stellt die Einrichtungsfragen eines Pakets erneut (debconf)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>dpkg-reconfigure tzdata</code></dd></div><div><dt>Im Bild</dt><dd>der Monteur kommt noch einmal</dd></div><div><dt>Mehr in</dt><dd><a href="#reconfigure">dpkg-reconfigure</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>apt-file</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Welches Paket der Quellen enthält eine Datei</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>apt-file search</code></dd></div><div><dt>Im Bild</dt><dd>das Inhaltsverzeichnis aller Kartons, nach Dateien geordnet</dd></div><div><dt>Mehr in</dt><dd><a href="#abfragen">Abfragen</a></dd></div></dl></section></div>
+<p>Leicht gleichgesetzt werden <code>dpkg</code> (Paketdateien, kein Netz) und <code>apt-get</code> (Quellen, Abhängigkeiten). Ebenso <code>apt-get update</code> (Katalog holen) und <code>apt-get upgrade</code> (Pakete erneuern).</p>
+<h3 id="ablauf">Der Ablauf beim Installieren</h3>
+<p>Die Übersicht ordnet die Installation eines Pakets in sechs Schritte; dieselben Nummern gelten in 102.5 für Red Hat:</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">1</span><div class="staffel-inhalt"><p class="staffel-wer">du</p><p class="staffel-text">Trägst die Paketquellen ein</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/etc/apt/sources.list</code> oder eine Datei in <code>/etc/apt/sources.list.d/</code></dd></div><div><dt>Mehr in</dt><dd><a href="#quellen">Paketquellen</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">2</span><div class="staffel-inhalt"><p class="staffel-wer">APT</p><p class="staffel-text">Holt die Paketlisten aller Quellen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo apt-get update</code></dd></div><div><dt>Mehr in</dt><dd><a href="#finden">Finden</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer">du mit APT</p><p class="staffel-text">Suchst ein Paket und liest seine Angaben</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>apt-cache search cowsay</code></dd></div><div><dt>Mehr in</dt><dd><a href="#finden">Finden</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">4</span><div class="staffel-inhalt"><p class="staffel-wer">APT</p><p class="staffel-text">Löst die Abhängigkeiten auf, fragt nach, lädt die <code>.deb</code>-Dateien (nach <code>/var/cache/apt/archives/</code>)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo apt-get install cowsay</code></dd></div><div><dt>Mehr in</dt><dd><a href="#install">Installieren</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">5</span><div class="staffel-inhalt"><p class="staffel-wer">dpkg</p><p class="staffel-text">Packt aus, führt die Einrichtungsskripte aus, trägt in die Inventarliste ein</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>Unpacking …</code>, <code>Setting up …</code></dd></div><div><dt>Mehr in</dt><dd><a href="#install">Installieren</a>, <a href="#dpkg">dpkg</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">6</span><div class="staffel-inhalt"><p class="staffel-wer">dpkg; für nicht installierte Pakete <code>apt-cache</code> und <code>apt-file</code></p><p class="staffel-text">Gibt Auskunft aus der Inventarliste und prüft die Dateien</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>dpkg -l</code>, <code>dpkg -V</code>, <code>apt-file search</code></dd></div><div><dt>Mehr in</dt><dd><a href="#abfragen">Abfragen</a></dd></div></dl></div></li></ol>
+<p>Was die übrigen Aufgaben mit diesen Schritten zu tun haben:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Aufgabe</th>
+<th>Befehl</th>
+<th>Schritte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lokale <code>.deb</code>-Datei installieren</td>
+<td><code>sudo dpkg -i datei.deb</code></td>
+<td>nur 5 — ohne Abhängigkeiten</td>
+</tr>
+<tr>
+<td>lokale <code>.deb</code>-Datei samt Abhängigkeiten (Plus)</td>
+<td><code>sudo apt-get install ./datei.deb</code> (<a href="#dpkg">dpkg</a>)</td>
+<td>4 und 5 — APT holt das Zubehör aus den Quellen</td>
+</tr>
+<tr>
+<td>alles aktualisieren</td>
+<td><code>sudo apt-get update</code>, dann <code>sudo apt-get upgrade</code></td>
+<td>2, 4, 5</td>
+</tr>
+<tr>
+<td>entfernen</td>
+<td><code>sudo apt-get remove</code> bzw. <code>purge</code></td>
+<td>4 und 5 rückwärts</td>
+</tr>
+<tr>
+<td>neu einrichten</td>
+<td><code>sudo dpkg-reconfigure PAKET</code></td>
+<td>nur das Einrichten aus 5</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dpkg</code> und <code>apt-get</code></td>
+<td>untere Ebene: Paketdateien und Inventarliste, löst keine Abhängigkeiten auf</td>
+<td>obere Ebene: Quellen, Abhängigkeiten; ruft dpkg auf</td>
+</tr>
+<tr>
+<td><code>update</code> und <code>upgrade</code></td>
+<td>lädt die Paketlisten neu</td>
+<td>erneuert die Pakete</td>
+</tr>
+<tr>
+<td><code>upgrade</code> und <code>dist-upgrade</code></td>
+<td>installiert nichts Neues, entfernt nichts</td>
+<td>darf beides</td>
+</tr>
+<tr>
+<td><code>remove</code> und <code>purge</code></td>
+<td>Konfigurationsdateien bleiben</td>
+<td>alles weg</td>
+</tr>
+<tr>
+<td><code>dpkg -S</code> und <code>apt-file search</code></td>
+<td>nur installierte Pakete</td>
+<td>alle Pakete der Quellen</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Quellen → <code>update</code> (Katalog) → <code>install</code> (APT: Zubehör, Lieferung) → dpkg (auspacken, einrichten, Inventarliste führen).</p>
+</blockquote>
+<h2 id="quellen" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Pakete und Paketquellen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 1 im <a href="#gesamtbild">Gesamtbild</a>: was ein Paket ist und woher APT es holt.</p>
+<p><strong>Kurz vorweg.</strong> Ein Paket ist eine <code>.deb</code>-Datei. APT holt Pakete aus Paketquellen; welche das sind, steht in <code>/etc/apt/sources.list</code> und in Dateien unter <code>/etc/apt/sources.list.d/</code>. Im Alltag liest du diese Dateien oder legst eine dazu und lädst danach mit <code>sudo apt-get update</code> die Listen neu (<a href="#finden">Finden</a>).</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>Debian-Paket</strong> ist eine Datei mit der Endung <code>.deb</code>. Sie enthält die Dateien eines Programms, Angaben über das Paket — Name, Version, Architektur, <strong>Abhängigkeiten (dependencies)</strong> — und Skripte, die es nach dem Auspacken einrichten.</p>
+</blockquote>
+<p>Der Dateiname ist nach festem Schema gebaut, Teile durch Unterstriche getrennt:</p>
+<div class="legende"><div class="legende-kopf"><span>Teil von cowsay_3.03+dfsg2-8_all.deb</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>cowsay</code></div><div class="legende-text">der Paketname</div></div><div class="legende-zeile"><div class="legende-ding"><code>3.03+dfsg2</code></div><div class="legende-text">die Version des Programms selbst</div></div><div class="legende-zeile"><div class="legende-ding"><code>-8</code></div><div class="legende-text">die Revision: die achte Fassung des Debian-Pakets dieser Version</div></div><div class="legende-zeile"><div class="legende-ding"><code>all</code></div><div class="legende-text">die Architektur: <code>all</code> passt auf jeden Prozessor, <code>amd64</code> nur auf x86_64</div></div></div>
+<p>Die Pakete liegen in <strong>Paketquellen (repositories)</strong>: Servern, die Pakete und Listen darüber bereithalten. Welche Quellen ein Rechner benutzt, steht in zwei Arten von Dateien, im selben Zeilenformat:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Schreibweise</th>
+<th>wann du sie brauchst</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/apt/sources.list</code></td>
+<td>Zeilenformat</td>
+<td>die klassische Hauptdatei; dieses Format fragt die Prüfung ab</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/apt/sources.list.d/NAME.list</code></td>
+<td>Zeilenformat</td>
+<td>für eine zusätzliche Quelle, etwa die eines Herstellers</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p>Eine typische <code>sources.list</code> für Debian 13 sähe so aus:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/apt/sources.list — klassisches Format, Beispiel</span></div><pre><code class="language-bash">deb http://deb.debian.org/debian trixie main contrib non-free
+deb http://deb.debian.org/debian trixie-updates main contrib non-free
+deb http://security.debian.org/debian-security trixie-security main contrib non-free
+# deb-src http://deb.debian.org/debian trixie main
+</code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Jede Zeile hat vier Teile</div><div class="legende-kopf"><span>Teil der ersten Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>deb</code></div><div class="legende-text">der Typ (archive type): fertige Pakete; <code>deb-src</code> wären Quellcode-Pakete</div></div><div class="legende-zeile"><div class="legende-ding"><code>http://deb.debian.org/debian</code></div><div class="legende-text">die Adresse der Quelle (URL)</div></div><div class="legende-zeile"><div class="legende-ding"><code>trixie</code></div><div class="legende-text">die Suite (suite; in Lehrbüchern und Fragen oft <em>distribution</em>): der Codename der Debian-Version; <code>trixie-updates</code>, <code>trixie-security</code>, <code>trixie-backports</code> sind eigene Suiten für Aktualisierungen, Sicherheitskorrekturen und neuere Programmfassungen</div></div><div class="legende-zeile"><div class="legende-ding"><code>main contrib non-free</code></div><div class="legende-text">die Komponenten (components): welche Abteilungen des Lagers</div></div></div>
+<p>Zeilen mit <code>#</code> sind Kommentare. Die Komponenten unterscheiden die Lizenz:</p>
+<div class="legende"><div class="legende-kopf"><span>Komponente</span><span>enthält</span></div><div class="legende-zeile"><div class="legende-ding"><code>main</code></div><div class="legende-text">freie Software, von Debian gepflegt</div></div><div class="legende-zeile"><div class="legende-ding"><code>contrib</code></div><div class="legende-text">freie Software, die unfreie braucht</div></div><div class="legende-zeile"><div class="legende-ding"><code>non-free</code></div><div class="legende-text">unfreie Software</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">Ubuntu: <code>main</code>, <code>restricted</code>, <code>universe</code>, <code>multiverse</code></div><div class="legende-text">gepflegt frei · gepflegt unfrei (Treiber) · Gemeinschaft frei · unfrei <span class="merker-plus">Plus</span></div></div></div>
+<p>Zusätzliche Quellen legt man nicht in die Hauptdatei, sondern als eigene Datei nach <code>/etc/apt/sources.list.d/</code>. So bleibt die Hauptdatei unberührt, und die Quelle verschwindet wieder, wenn du ihre Datei löschst. Eine Datei mit der Endung <code>.list</code> enthält Zeilen im selben Format; Dateien mit anderer Endung liest APT nicht. Für die Backports von Debian 13 sähe das so aus:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/apt/sources.list.d/backports.list — Beispiel</span></div><pre><code class="language-bash">deb http://deb.debian.org/debian trixie-backports main
+</code></pre></div>
+<p>Danach lädt <code>sudo apt-get update</code> auch die Liste der neuen Quelle; erst dann kennt APT ihre Pakete.</p>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Debian 13 empfiehlt für seine eigenen Quellen ein neueres Format, einen Block mit Feldern (<code>Types:</code>, <code>URIs:</code>, <code>Suites:</code>, <code>Components:</code>) in der Datei <code>/etc/apt/sources.list.d/debian.sources</code>. Findest du auf deinem Rechner eine leere <code>sources.list</code>, stehen die Quellen dort.</p>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Ubuntu und Linux Mint benutzen dieselben Dateien, mit eigenen Codenamen und Komponenten. Red Hat, Rocky und openSUSE beschreiben Quellen in eigenen Dateien: <code>/etc/yum.repos.d/*.repo</code> bzw. über <code>zypper</code> (<a href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html#gesamtbild">102.5 › Das Gesamtbild</a>).</p>
+</blockquote>
+<h2 id="finden" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Paketlisten holen und Pakete finden</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte 2 und 3 im <a href="#gesamtbild">Gesamtbild</a>: den Katalog holen und darin blättern.</p>
+<p>APT fragt nicht bei jeder Suche im Netz nach. Es arbeitet mit einer lokalen Kopie der <strong>Paketlisten (package index)</strong>: je Quelle ein Verzeichnis aller Pakete mit Version, Größe und Abhängigkeiten. Diese Kopie holt <strong><code>apt-get update</code></strong>. Es installiert nichts.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo apt-get update</span></span>
+<span class="t-zeile t-aus">Hit:1 http://deb.debian.org/debian bookworm InRelease</span>
+<span class="t-zeile t-aus">Hit:2 http://deb.debian.org/debian bookworm-updates InRelease</span>
+<span class="t-zeile t-aus">Hit:3 http://deb.debian.org/debian-security bookworm-security InRelease</span>
+<span class="t-zeile t-aus">Reading package lists...</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeilenanfang</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Hit:</code></div><div class="legende-text">die Liste dieser Quelle ist unverändert</div></div><div class="legende-zeile"><div class="legende-ding"><code>Get:</code></div><div class="legende-text">eine neue Liste wird geladen</div></div><div class="legende-zeile"><div class="legende-ding"><code>Ign:</code></div><div class="legende-text">eine Datei wurde übersprungen, meist harmlos</div></div><div class="legende-zeile"><div class="legende-ding"><code>Reading package lists...</code></div><div class="legende-text">die Listen sind eingelesen; am Bildschirm folgt <code>Done</code></div></div></div>
+<p>Jede Quelle unterschreibt ihre Listen digital; APT prüft die Unterschrift beim Laden und verwirft gefälschte Listen. Vor jeder Installation und vor jedem Aktualisieren steht <code>apt-get update</code>. Sonst arbeitet APT mit einem alten Katalog und findet neue Versionen nicht.</p>
+<p>Im Katalog sucht <strong><code>apt-cache</code></strong>. Es liest nur die lokalen Listen und braucht deshalb kein root:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">apt-cache search cowsay</span></span>
+<span class="t-zeile t-aus">cowsay - configurable talking cow</span>
+<span class="t-zeile t-aus">cowsay-off - configurable talking cow (offensive cows)</span>
+<span class="t-zeile t-aus">presentty - Console-based presentation software</span>
+<span class="t-zeile t-aus">xcowsay - Graphical configurable talking cow</span></code></pre></div>
+<p><code>apt-cache search</code> durchsucht Paketnamen und Beschreibungen; links steht der Paketname, rechts die Kurzbeschreibung. Nach Dateien in Paketen sucht es nicht — das kann <code>apt-file</code> (<a href="#abfragen">Abfragen</a>).</p>
+<p><code>apt-cache show</code> zeigt alle Angaben aus der Paketliste, auch für ein Paket, das nicht installiert ist:</p>
+<!--kurz 12-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">apt-cache show cowsay</span></span>
+<span class="t-zeile t-aus">Package: cowsay</span>
+<span class="t-zeile t-aus">Version: 3.03+dfsg2-8</span>
+<span class="t-zeile t-aus">Installed-Size: 92</span>
+<span class="t-zeile t-aus">Maintainer: James McDonald &lt;james@jamesmcdonald.com&gt;</span>
+<span class="t-zeile t-aus">Architecture: all</span>
+<span class="t-zeile t-aus">Depends: libtext-charwidth-perl, perl:any</span>
+<span class="t-zeile t-aus">Suggests: filters, cowsay-off</span>
+<span class="t-zeile t-aus">Description-en: configurable talking cow</span>
+<span class="t-zeile t-aus"> Cowsay (or cowthink) will turn text into happy ASCII cows, with</span>
+<span class="t-zeile t-aus"> speech (or thought) balloons. If you don't like cows, ASCII art is</span>
+<span class="t-zeile t-aus"> available to replace it with some other creatures (Tux, the BSD</span>
+<span class="t-zeile t-aus"> daemon, dragons, and a plethora of animals, from a turkey to</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Feld</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Package</code>, <code>Version</code>, <code>Architecture</code></div><div class="legende-text">Name, Version samt Revision, Architektur</div></div><div class="legende-zeile"><div class="legende-ding"><code>Installed-Size</code></div><div class="legende-text">Platz nach dem Auspacken, in KiB</div></div><div class="legende-zeile"><div class="legende-ding"><code>Depends</code></div><div class="legende-text">diese Pakete braucht es; APT installiert sie mit</div></div><div class="legende-zeile"><div class="legende-ding"><code>Suggests</code>, <code>Recommends</code></div><div class="legende-text">Vorschläge; <code>Recommends</code> installiert APT in der Vorgabe mit</div></div><div class="legende-zeile"><div class="legende-ding"><code>Filename</code>, <code>Size</code></div><div class="legende-text">Pfad auf dem Server, Größe der <code>.deb</code>-Datei</div></div><div class="legende-zeile"><div class="legende-ding"><code>SHA256</code></div><div class="legende-text">Prüfsumme der Datei; APT vergleicht sie nach dem Laden</div></div></div>
+<h2 id="install" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Installieren mit <code>apt-get</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte 4 und 5 im <a href="#gesamtbild">Gesamtbild</a>: bestellen, liefern, aufbauen.</p>
+<p><strong>Kurz vorweg.</strong> Du tippst <code>sudo apt-get install PAKET</code>. APT rechnet aus, welches Zubehör fehlt, zeigt die Liste, fragt einmal nach, lädt alle <code>.deb</code>-Dateien und übergibt sie an dpkg.</p>
+<!--dialog
+Y
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo apt-get install cowsay</span></span>
+<span class="t-zeile t-aus">Reading package lists... Done</span>
+<span class="t-zeile t-aus">Building dependency tree... Done</span>
+<span class="t-zeile t-aus">Reading state information... Done</span>
+<span class="t-zeile t-aus">The following additional packages will be installed:</span>
+<span class="t-zeile t-aus">  libgdbm-compat4 libgdbm6 libperl5.36 libtext-charwidth-perl perl perl-modules-5.36</span>
+<span class="t-zeile t-aus">Suggested packages:</span>
+<span class="t-zeile t-aus">  filters cowsay-off gdbm-l10n sensible-utils perl-doc libterm-readline-gnu-perl</span>
+<span class="t-zeile t-aus">  | libterm-readline-perl-perl make libtap-harness-archive-perl</span>
+<span class="t-zeile t-aus">The following NEW packages will be installed:</span>
+<span class="t-zeile t-aus">  cowsay libgdbm-compat4 libgdbm6 libperl5.36 libtext-charwidth-perl perl perl-modules-5.36</span>
+<span class="t-zeile t-aus">0 upgraded, 7 newly installed, 0 to remove and 5 not upgraded.</span>
+<span class="t-zeile t-aus">Need to get 7416 kB of archives.</span>
+<span class="t-zeile t-aus">After this operation, 48.8 MB of additional disk space will be used.</span>
+<span class="t-zeile t-aus">Do you want to continue? [Y/n] Y</span>
+<span class="t-zeile t-aus">Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]</span>
+<span class="t-zeile t-aus">Get:2 http://deb.debian.org/debian bookworm/main amd64 libgdbm6 amd64 1.23-3 [72.2 kB]</span>
+<span class="t-zeile t-aus">Get:3 http://deb.debian.org/debian bookworm/main amd64 libgdbm-compat4 amd64 1.23-3 [48.2 kB]</span>
+<span class="t-zeile t-aus">Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libperl5.36 amd64 5.36.0-7+deb12u4 [4208 kB]</span>
+<span class="t-zeile t-aus">Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 perl amd64 5.36.0-7+deb12u4 [239 kB]</span>
+<span class="t-zeile t-aus">Get:6 http://deb.debian.org/debian bookworm/main amd64 libtext-charwidth-perl amd64 0.04-11 [9496 B]</span>
+<span class="t-zeile t-aus">Get:7 http://deb.debian.org/debian bookworm/main amd64 cowsay all 3.03+dfsg2-8 [21.4 kB]</span>
+<span class="t-zeile t-aus">Fetched 7416 kB in 1s (9931 kB/s)</span>
+<span class="t-zeile t-aus">Selecting previously unselected package perl-modules-5.36.</span>
+<span class="t-zeile t-aus">(Reading database ... 18872 files and directories currently installed.)</span>
+<span class="t-zeile t-aus">Preparing to unpack .../0-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...</span>
+<span class="t-zeile t-aus">Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...</span>
+<span class="t-zeile t-aus">Selecting previously unselected package libgdbm6:amd64.</span>
+<span class="t-zeile t-aus">Preparing to unpack .../1-libgdbm6_1.23-3_amd64.deb ...</span>
+<span class="t-zeile t-aus">Unpacking libgdbm6:amd64 (1.23-3) ...</span>
+<span class="t-zeile t-aus">Selecting previously unselected package libgdbm-compat4:amd64.</span>
+<span class="t-zeile t-aus">Preparing to unpack .../2-libgdbm-compat4_1.23-3_amd64.deb ...</span>
+<span class="t-zeile t-aus">Unpacking libgdbm-compat4:amd64 (1.23-3) ...</span>
+<span class="t-zeile t-aus">Selecting previously unselected package libperl5.36:amd64.</span>
+<span class="t-zeile t-aus">Preparing to unpack .../3-libperl5.36_5.36.0-7+deb12u4_amd64.deb ...</span>
+<span class="t-zeile t-aus">Unpacking libperl5.36:amd64 (5.36.0-7+deb12u4) ...</span>
+<span class="t-zeile t-aus">Selecting previously unselected package perl.</span>
+<span class="t-zeile t-aus">Preparing to unpack .../4-perl_5.36.0-7+deb12u4_amd64.deb ...</span>
+<span class="t-zeile t-aus">Unpacking perl (5.36.0-7+deb12u4) ...</span>
+<span class="t-zeile t-aus">Selecting previously unselected package libtext-charwidth-perl:amd64.</span>
+<span class="t-zeile t-aus">Preparing to unpack .../5-libtext-charwidth-perl_0.04-11_amd64.deb ...</span>
+<span class="t-zeile t-aus">Unpacking libtext-charwidth-perl:amd64 (0.04-11) ...</span>
+<span class="t-zeile t-aus">Selecting previously unselected package cowsay.</span>
+<span class="t-zeile t-aus">Preparing to unpack .../6-cowsay_3.03+dfsg2-8_all.deb ...</span>
+<span class="t-zeile t-aus">Unpacking cowsay (3.03+dfsg2-8) ...</span>
+<span class="t-zeile t-aus">Setting up libtext-charwidth-perl:amd64 (0.04-11) ...</span>
+<span class="t-zeile t-aus">Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...</span>
+<span class="t-zeile t-aus">Setting up libgdbm6:amd64 (1.23-3) ...</span>
+<span class="t-zeile t-aus">Setting up libgdbm-compat4:amd64 (1.23-3) ...</span>
+<span class="t-zeile t-aus">Setting up libperl5.36:amd64 (5.36.0-7+deb12u4) ...</span>
+<span class="t-zeile t-aus">Setting up perl (5.36.0-7+deb12u4) ...</span>
+<span class="t-zeile t-aus">Setting up cowsay (3.03+dfsg2-8) ...</span>
+<span class="t-zeile t-aus">Processing triggers for libc-bin (2.36-9+deb12u14) ...</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Die Ausgabe Stück für Stück</div><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>The following additional packages will be installed:</code></div><div class="legende-text">Abhängigkeiten, die APT mitinstalliert — hier unter anderem <code>libtext-charwidth-perl</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>Suggested packages:</code></div><div class="legende-text">Vorschläge, die APT nicht mitnimmt</div></div><div class="legende-zeile"><div class="legende-ding"><code>The following NEW packages will be installed:</code></div><div class="legende-text">alles, was neu dazukommt</div></div><div class="legende-zeile"><div class="legende-ding"><code>… upgraded, … newly installed, … to remove and … not upgraded.</code></div><div class="legende-text">die Bilanz: erneuert, neu, entfernt, nicht erneuert</div></div><div class="legende-zeile"><div class="legende-ding"><code>Do you want to continue? [Y/n]</code></div><div class="legende-text">Rückfrage; großes <code>Y</code> = Vorgabe bei Enter</div></div><div class="legende-zeile"><div class="legende-ding"><code>Get:1 …</code></div><div class="legende-text">Schritt 4: Laden aus der Quelle</div></div><div class="legende-zeile"><div class="legende-ding"><code>Unpacking …</code>, <code>Setting up …</code></div><div class="legende-text">Schritt 5: dpkg packt aus und richtet ein</div></div></div>
+<p>Nach dem Laden prüft APT die Prüfsumme jeder Datei gegen die Paketliste; eine beschädigte Lieferung wird nicht installiert. Ist das Paket schon da, bringt derselbe Befehl es auf die neueste Version — oder meldet, dass es aktuell ist.</p>
+<p>Die geladenen <code>.deb</code>-Dateien liegen danach im Zwischenspeicher <code>/var/cache/apt/archives/</code> (Plus):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /var/cache/apt/archives</span></span>
+<span class="t-zeile t-aus">apt-utils_2.6.2_amd64.deb</span>
+<span class="t-zeile t-aus">cowsay_3.03+dfsg2-8_all.deb</span>
+<span class="t-zeile t-aus">libgdbm-compat4_1.23-3_amd64.deb</span>
+<span class="t-zeile t-aus">libgdbm6_1.23-3_amd64.deb</span>
+<span class="t-zeile t-aus">libperl5.36_5.36.0-7+deb12u4_amd64.deb</span>
+<span class="t-zeile t-aus">libtext-charwidth-perl_0.04-11_amd64.deb</span>
+<span class="t-zeile t-aus">lock</span>
+<span class="t-zeile t-aus">partial</span>
+<span class="t-zeile t-aus">perl-modules-5.36_5.36.0-7+deb12u4_all.deb</span>
+<span class="t-zeile t-aus">perl_5.36.0-7+deb12u4_amd64.deb</span></code></pre></div>
+<p>Dort liegen die Dateien von <code>cowsay</code> und seinem Zubehör — und was früher schon geladen wurde —, dazu die Sperrdatei <code>lock</code> und der Ordner <code>partial</code> für halb geladene Dateien.</p>
+<p>Den Zwischenspeicher leert <code>sudo apt-get clean</code> (Plus).</p>
+<h2 id="dpkg" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Paketdateien mit <code>dpkg</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 5 im <a href="#gesamtbild">Gesamtbild</a>, diesmal von Hand: eine einzelne <code>.deb</code>-Datei, ohne APT.</p>
+<p>Manche Software gibt es nur als <code>.deb</code>-Datei zum Herunterladen. Die installiert <strong><code>dpkg</code></strong> direkt. dpkg kennt keine Paketquellen: Es nimmt genau die eine Datei und holt nichts nach.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>dpkg</code></strong> ist das Paketwerkzeug der unteren Ebene unter Debian. Es installiert, entfernt und untersucht einzelne <code>.deb</code>-Dateien und führt eine Paketdatenbank über alles Installierte. Abhängigkeiten prüft es, löst sie aber nicht auf.</p>
+</blockquote>
+<p>Zum Üben holt <code>apt-get download</code> eine Paketdatei ins aktuelle Verzeichnis (Ergänzung: ein Hilfsmittel für die Beispiele):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">apt-get download fortune-mod</span></span>
+<span class="t-zeile t-aus">Get:1 http://deb.debian.org/debian bookworm/main amd64 fortune-mod amd64 1:1.99.1-7.3 [38.3 kB]</span>
+<span class="t-zeile t-aus">Fetched 38.3 kB in 0s (334 kB/s)</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls</span></span>
+<span class="t-zeile t-aus">fortune-mod_1%3a1.99.1-7.3_amd64.deb</span></code></pre></div>
+<p>Im aktuellen Verzeichnis liegt jetzt die Paketdatei. Ein <code>%3a</code> im Namen steht für einen Doppelpunkt in der Versionsnummer.</p>
+<p>Bevor man eine fremde Datei installiert, schaut man hinein. Großes <code>-I</code> (info) zeigt die Angaben, <code>-c</code> (contents) die enthaltenen Dateien. Der Stern <code>*</code> steht dabei für die Versionsnummer, damit du sie nicht abtippen musst (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#globbing">103.3 › Globbing</a>):</p>
+<!--kurz 12-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -I fortune-mod_*.deb</span></span>
+<span class="t-zeile t-aus"> new Debian package, version 2.0.</span>
+<span class="t-zeile t-aus"> size 38296 bytes: control archive=1608 bytes.</span>
+<span class="t-zeile t-aus">     704 bytes,    20 lines      control</span>
+<span class="t-zeile t-aus">     784 bytes,    12 lines      md5sums</span>
+<span class="t-zeile t-aus">    1287 bytes,    47 lines   *  postinst             #!/bin/sh</span>
+<span class="t-zeile t-aus">     209 bytes,     5 lines   *  postrm               #!/bin/sh</span>
+<span class="t-zeile t-aus"> Package: fortune-mod</span>
+<span class="t-zeile t-aus"> Version: 1:1.99.1-7.3</span>
+<span class="t-zeile t-aus"> Architecture: amd64</span>
+<span class="t-zeile t-aus"> Maintainer: Andrea Colangelo &lt;warp10@ubuntu.com&gt;</span>
+<span class="t-zeile t-aus"> Installed-Size: 106</span>
+<span class="t-zeile t-aus"> Depends: libc6 (&gt;= 2.34), librecode0 (&gt;= 3.6)</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p>Die Angaben sind dieselben Felder wie bei <code>apt-cache show</code>, nur aus der Datei gelesen. Wichtig ist <code>Depends</code>: <code>fortune-mod</code> braucht eine Bibliothek, die auf dem Rechner noch fehlt.</p>
+<!--kurz 6-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -c fortune-mod_*.deb</span></span>
+<span class="t-zeile t-aus">drwxr-xr-x root/root         0 2022-11-20 12:01 ./</span>
+<span class="t-zeile t-aus">drwxr-xr-x root/root         0 2022-11-20 12:01 ./usr/</span>
+<span class="t-zeile t-aus">drwxr-xr-x root/root         0 2022-11-20 12:01 ./usr/bin/</span>
+<span class="t-zeile t-aus">-rwxr-xr-x root/root     14696 2022-11-20 12:01 ./usr/bin/strfile</span>
+<span class="t-zeile t-aus">-rwxr-xr-x root/root     14624 2022-11-20 12:01 ./usr/bin/unstr</span>
+<span class="t-zeile t-aus">drwxr-xr-x root/root         0 2022-11-20 12:01 ./usr/games/</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p>Jede Zeile ist eine Datei mit Rechten, Eigentümer, Größe und dem Pfad, unter dem sie landen wird.</p>
+<p>Jetzt installieren, obwohl die Bibliothek fehlt. <code>dpkg -l</code> zeigt danach den Status des Pakets (<a href="#status">Status</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo dpkg -i fortune-mod_*.deb</span></span>
+<span class="t-zeile t-aus">Selecting previously unselected package fortune-mod.</span>
+<span class="t-zeile t-aus">(Reading database ... 20951 files and directories currently installed.)</span>
+<span class="t-zeile t-aus">Preparing to unpack fortune-mod_1%3a1.99.1-7.3_amd64.deb ...</span>
+<span class="t-zeile t-aus">Unpacking fortune-mod (1:1.99.1-7.3) ...</span>
+<span class="t-zeile t-aus">dpkg: dependency problems prevent configuration of fortune-mod:</span>
+<span class="t-zeile t-aus"> fortune-mod depends on librecode0 (&gt;= 3.6); however:</span>
+<span class="t-zeile t-aus">  Package librecode0 is not installed.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">dpkg: error processing package fortune-mod (--install):</span>
+<span class="t-zeile t-aus"> dependency problems - leaving unconfigured</span>
+<span class="t-zeile t-aus">Errors were encountered while processing:</span>
+<span class="t-zeile t-aus"> fortune-mod</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -l fortune-mod</span></span>
+<span class="t-zeile t-aus">Desired=Unknown/Install/Remove/Purge/Hold</span>
+<span class="t-zeile t-aus">| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend</span>
+<span class="t-zeile t-aus">|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)</span>
+<span class="t-zeile t-aus">||/ Name           Version      Architecture Description</span>
+<span class="t-zeile t-aus">+++-==============-============-============-==================================</span>
+<span class="t-zeile t-aus">iU  fortune-mod    1:1.99.1-7.3 amd64        provides fortune cookies on demand</span></code></pre></div>
+<p>dpkg meldet „dependency problems“: Es hat das Paket ausgepackt, aber nicht eingerichtet (leaving unconfigured). Die Liste zeigt dafür <code>iU</code>: gewünscht installiert, tatsächlich nur ausgepackt (unpacked). Die Lösung ist APT: <code>apt-get install -f</code> (fix broken) holt die fehlende Abhängigkeit aus den Quellen und lässt dpkg das Einrichten beenden:</p>
+<!--dialog
+Y
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo apt-get install -f</span></span>
+<span class="t-zeile t-aus">Reading package lists... Done</span>
+<span class="t-zeile t-aus">Building dependency tree... Done</span>
+<span class="t-zeile t-aus">Reading state information... Done</span>
+<span class="t-zeile t-aus">Correcting dependencies... Done</span>
+<span class="t-zeile t-aus">The following additional packages will be installed:</span>
+<span class="t-zeile t-aus">  librecode0</span>
+<span class="t-zeile t-aus">The following NEW packages will be installed:</span>
+<span class="t-zeile t-aus">  librecode0</span>
+<span class="t-zeile t-aus">0 upgraded, 1 newly installed, 0 to remove and 5 not upgraded.</span>
+<span class="t-zeile t-aus">1 not fully installed or removed.</span>
+<span class="t-zeile t-aus">Need to get 524 kB of archives.</span>
+<span class="t-zeile t-aus">After this operation, 1878 kB of additional disk space will be used.</span>
+<span class="t-zeile t-aus">Do you want to continue? [Y/n] Y</span>
+<span class="t-zeile t-aus">Get:1 http://deb.debian.org/debian bookworm/main amd64 librecode0 amd64 3.6-25 [524 kB]</span>
+<span class="t-zeile t-aus">Fetched 524 kB in 0s (2511 kB/s)</span>
+<span class="t-zeile t-aus">Selecting previously unselected package librecode0:amd64.</span>
+<span class="t-zeile t-aus">(Reading database ... 20965 files and directories currently installed.)</span>
+<span class="t-zeile t-aus">Preparing to unpack .../librecode0_3.6-25_amd64.deb ...</span>
+<span class="t-zeile t-aus">Unpacking librecode0:amd64 (3.6-25) ...</span>
+<span class="t-zeile t-aus">Setting up librecode0:amd64 (3.6-25) ...</span>
+<span class="t-zeile t-aus">Setting up fortune-mod (1:1.99.1-7.3) ...</span>
+<span class="t-zeile t-aus">Processing triggers for libc-bin (2.36-9+deb12u14) ...</span></code></pre></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -l fortune-mod</span></span>
+<span class="t-zeile t-aus">Desired=Unknown/Install/Remove/Purge/Hold</span>
+<span class="t-zeile t-aus">| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend</span>
+<span class="t-zeile t-aus">|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)</span>
+<span class="t-zeile t-aus">||/ Name           Version      Architecture Description</span>
+<span class="t-zeile t-aus">+++-==============-============-============-==================================</span>
+<span class="t-zeile t-aus">ii  fortune-mod    1:1.99.1-7.3 amd64        provides fortune cookies on demand</span></code></pre></div>
+<p>Jetzt steht <code>ii</code> da: installiert und eingerichtet. Ist eine ältere Fassung installiert, aktualisiert <code>dpkg -i</code> sie auf die Version der Datei.</p>
+<p>Beides in einem Schritt erledigt APT (Plus): <code>sudo apt-get install ./fortune-mod_*.deb</code> installiert die Paketdatei und holt fehlende Abhängigkeiten gleich aus den Quellen. Der Pfad mit <code>/</code> ist dabei Pflicht, hier <code>./</code> für das aktuelle Verzeichnis. Ohne ihn hält APT den Dateinamen für einen Paketnamen und meldet „Unable to locate package“ (getestet mit apt 2.4; ⚠️ vor Einsatz verifizieren: Meldung unter apt 3.0 im Lauf auf Debian 13). Den Labor-Gang dazu zeigt <a href="a102_ue_04-debian-paketverwaltung-verwenden.html">Übung 102.4.06</a>.</p>
+<h2 id="abfragen" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Was ist installiert? Abfragen und prüfen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 6 im <a href="#gesamtbild">Gesamtbild</a>: Auskunft aus der Inventarliste von dpkg — und, für nicht installierte Pakete, aus den Paketlisten.</p>
+<p><strong>Kurz vorweg.</strong> Für installierte Pakete fragst du dpkg, für alle anderen <code>apt-cache</code> oder <code>apt-file</code>. Die Übersicht:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Frage</th>
+<th>installiertes Paket</th>
+<th>Paketdatei <code>.deb</code></th>
+<th>jedes Paket der Quellen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Angaben, Version</td>
+<td><code>dpkg -s PAKET</code></td>
+<td><code>dpkg -I DATEI</code></td>
+<td><code>apt-cache show PAKET</code></td>
+</tr>
+<tr>
+<td>Dateien</td>
+<td><code>dpkg -L PAKET</code></td>
+<td><code>dpkg -c DATEI</code></td>
+<td><code>apt-file list PAKET</code></td>
+</tr>
+<tr>
+<td>welches Paket hat diese Datei?</td>
+<td><code>dpkg -S DATEI</code> (= <code>dpkg-query -S</code>)</td>
+<td>—</td>
+<td><code>apt-file search DATEI</code></td>
+</tr>
+<tr>
+<td>installiert?</td>
+<td><code>dpkg -l PAKET</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Dateien verändert?</td>
+<td><code>dpkg -V PAKET</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="status">Status und Angaben: <code>dpkg -l</code> und <code>dpkg -s</code></h3>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -l cowsay</span></span>
+<span class="t-zeile t-aus">Desired=Unknown/Install/Remove/Purge/Hold</span>
+<span class="t-zeile t-aus">| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend</span>
+<span class="t-zeile t-aus">|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)</span>
+<span class="t-zeile t-aus">||/ Name           Version      Architecture Description</span>
+<span class="t-zeile t-aus">+++-==============-============-============-=================================</span>
+<span class="t-zeile t-aus">ii  cowsay         3.03+dfsg2-8 all          configurable talking cow</span></code></pre></div>
+<p><code>dpkg -l</code> (list) zeigt je Paket eine Zeile mit Status, Version, Architektur und Kurzbeschreibung. Mit einem Muster in Anführungszeichen, etwa <code>'libz*'</code>, zeigt es mehrere; die Anführungszeichen hindern die Shell daran, den Stern selbst aufzulösen (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#quoting">103.1 › Quoting</a>). Die ersten beiden Buchstaben sind der Status:</p>
+<div class="legende"><div class="legende-kopf"><span>Spalte</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">erster Buchstabe</div><div class="legende-text">gewünscht: <code>i</code> installieren, <code>r</code> entfernen, <code>u</code> unbekannt, <code>p</code> vollständig entfernen</div></div><div class="legende-zeile"><div class="legende-ding">zweiter Buchstabe</div><div class="legende-text">tatsächlich: <code>i</code> installiert, <code>c</code> nur Konfigurationsdateien übrig, <code>n</code> nicht installiert, <code>U</code> ausgepackt</div></div><div class="legende-zeile"><div class="legende-ding"><code>ii</code></div><div class="legende-text">installiert und eingerichtet — der Normalfall</div></div><div class="legende-zeile"><div class="legende-ding"><code>rc</code></div><div class="legende-text">entfernt, Konfigurationsdateien noch da</div></div><div class="legende-zeile"><div class="legende-ding"><code>un</code></div><div class="legende-text">nicht installiert</div></div></div>
+<p><code>dpkg -s</code> (status) zeigt alle Angaben eines installierten Pakets, ganz oben den Status:</p>
+<!--kurz 8-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -s cowsay</span></span>
+<span class="t-zeile t-aus">Package: cowsay</span>
+<span class="t-zeile t-aus">Status: install ok installed</span>
+<span class="t-zeile t-aus">Priority: optional</span>
+<span class="t-zeile t-aus">Section: games</span>
+<span class="t-zeile t-aus">Installed-Size: 92</span>
+<span class="t-zeile t-aus">Maintainer: James McDonald &lt;james@jamesmcdonald.com&gt;</span>
+<span class="t-zeile t-aus">Architecture: all</span>
+<span class="t-zeile t-aus">Version: 3.03+dfsg2-8</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p><code>Status: install ok installed</code> heißt: gewünscht installiert, ohne Fehler, installiert. Für ein nicht installiertes Paket meldet <code>dpkg -s</code> einen Fehler.</p>
+<p>Eine Liste aller Pakete mit ihrem gewünschten Zustand gibt <code>dpkg --get-selections</code> aus (Plus): je Zeile der Paketname und <code>install</code>, bei einem entfernten Paket mit übriger Konfiguration <code>deinstall</code>.</p>
+<h3 id="dateien">Dateien und Herkunft: <code>dpkg -L</code>, <code>dpkg -S</code></h3>
+<p><code>dpkg -L</code> listet die Dateien eines installierten Pakets:</p>
+<!--kurz 6-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -L cowsay</span></span>
+<span class="t-zeile t-aus">/.</span>
+<span class="t-zeile t-aus">/usr</span>
+<span class="t-zeile t-aus">/usr/games</span>
+<span class="t-zeile t-aus">/usr/games/cowsay</span>
+<span class="t-zeile t-aus">/usr/share</span>
+<span class="t-zeile t-aus">/usr/share/cowsay</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p>Jede Zeile ist ein Verzeichnis oder eine Datei, die das Paket angelegt hat — auch die Verzeichnisse, die es mit anderen teilt (<code>/usr</code>). <code>dpkg -S</code> (search) fragt umgekehrt: Welches installierte Paket hat diese Datei geliefert?</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -S /usr/games/cowsay</span></span>
+<span class="t-zeile t-aus">cowsay: /usr/games/cowsay</span></code></pre></div>
+<p>Vor dem Doppelpunkt steht das Paket, dahinter der Pfad. <code>dpkg -S</code> nimmt auch einen Teil eines Namens und nennt dann jede passende Datei:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -S libz.so.1</span></span>
+<span class="t-zeile t-aus">zlib1g:amd64: /lib/x86_64-linux-gnu/libz.so.1</span>
+<span class="t-zeile t-aus">zlib1g:amd64: /lib/x86_64-linux-gnu/libz.so.1.2.13</span></code></pre></div>
+<p>Die Zeilen lauten <code>PAKET:ARCHITEKTUR: PFAD</code>: Die Bibliothek aus <a href="a102_lt_03-shared-libraries-verwalten.html#namen">102.3 › Namen</a> stammt aus dem Paket <code>zlib1g</code>, gebaut für <code>amd64</code>. Hinter <code>dpkg -l</code>, <code>-s</code>, <code>-L</code> und <code>-S</code> steht das Werkzeug <code>dpkg-query</code> (Plus): dpkg reicht diese Abfragen an es weiter. Deshalb findet <strong><code>dpkg-query -S DATEI</code></strong> (Kern) genau dasselbe wie <code>dpkg -S DATEI</code>; beide Schreibweisen musst du erkennen.</p>
+<h3 id="apt-file">Dateien in allen Paketen: <code>apt-file</code></h3>
+<p>Welches Paket liefert eine Datei, die noch gar nicht auf dem Rechner ist? <code>dpkg -S</code> kennt nur Installiertes. Das beantwortet <strong><code>apt-file</code></strong>. Es ist selbst ein Paket und wird installiert wie jedes andere (<code>sudo apt-get install apt-file</code>).</p>
+<!--lab sudo apt-get install -y apt-file >/dev/null 2>&1-->
+
+<p>Wie APT braucht es zuerst die Listen — hier die Inhaltsverzeichnisse aller Pakete (Contents):</p>
+<!--kurz 4-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo apt-file update</span></span>
+<span class="t-zeile t-aus">Hit:1 http://deb.debian.org/debian bookworm InRelease</span>
+<span class="t-zeile t-aus">Hit:2 http://deb.debian.org/debian bookworm-updates InRelease</span>
+<span class="t-zeile t-aus">Hit:3 http://deb.debian.org/debian-security bookworm-security InRelease</span>
+<span class="t-zeile t-aus">Get:4 http://deb.debian.org/debian bookworm/main all Contents (deb) [34.0 MB]</span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">apt-file search /usr/games/sl</span></span>
+<span class="t-zeile t-aus">sl: /usr/games/sl</span>
+<span class="t-zeile t-aus">slashem: /usr/games/slashem</span>
+<span class="t-zeile t-aus">slashem-gtk: /usr/games/slashem-gtk</span>
+<span class="t-zeile t-aus">slashem-sdl: /usr/games/slashem-sdl</span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">apt-file list sl</span></span>
+<span class="t-zeile t-aus">sl: /usr/games/sl</span>
+<span class="t-zeile t-aus">sl: /usr/share/doc/sl/README</span>
+<span class="t-zeile t-aus">sl: /usr/share/doc/sl/README.Debian</span>
+<span class="t-zeile t-aus">sl: /usr/share/doc/sl/README.jp</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p><code>sl</code> ist nicht installiert, trotzdem nennt <code>apt-file search</code> das Paket zur Datei und <code>apt-file list</code> seine Dateien. Danach installiert man das gefundene Paket mit <code>apt-get install</code>.</p>
+<h3 id="verify">Dateien prüfen: <code>dpkg -V</code></h3>
+<p>dpkg hat sich beim Installieren eine Prüfsumme jeder Datei gemerkt. <code>dpkg -V</code> (verify) vergleicht die Dateien damit und zeigt nur, was abweicht; keine Ausgabe heißt: alles unverändert.</p>
+<p>Im echten Leben fällt so etwas nach einer Panne auf: Eine Datei fehlt, oder jemand hat eine geändert. Hier im Labor beschädigen wir ein Paket absichtlich, damit <code>dpkg -V</code> etwas zu melden hat. Zuerst fehlt eine Programmdatei; <code>rm</code> löscht sie (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#loeschen">103.3 › Löschen</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo rm /usr/games/cowsay</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -V cowsay</span></span>
+<span class="t-zeile t-aus">missing     /usr/games/cowsay</span></code></pre></div>
+<p><code>missing</code> heißt: Die Datei fehlt. Als Nächstes bekommt eine Konfigurationsdatei von <code>apt-file</code> eine Kommentarzeile, wie sie ein Administrator beim Anpassen schreibt. <code>echo</code> gibt den Text aus (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#echo">103.1 › echo</a>), der senkrechte Strich <code>|</code> reicht ihn an den nächsten Befehl weiter (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#pipe">103.4 › Pipes</a>), und <code>sudo tee -a</code> hängt ihn als root an die Datei an (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#tee">103.4 › tee</a>); <code>//</code> leitet in dieser Datei einen Kommentar ein:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo '// Test' | sudo tee -a /etc/apt/apt.conf.d/50apt-file.conf</span></span>
+<span class="t-zeile t-aus">// Test</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -V apt-file</span></span>
+<span class="t-zeile t-aus">??5?????? c /etc/apt/apt.conf.d/50apt-file.conf</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Ausgabe</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>??5??????</code></div><div class="legende-text">neun Prüfstellen; <code>5</code> an dritter Stelle: die Prüfsumme weicht ab, <code>?</code> = nicht geprüft</div></div><div class="legende-zeile"><div class="legende-ding"><code>c</code></div><div class="legende-text">die Datei ist eine Konfigurationsdatei — Änderungen dort sind erlaubt</div></div><div class="legende-zeile"><div class="legende-ding">Pfad</div><div class="legende-text">die betroffene Datei</div></div></div>
+<p>dpkg prüft dabei nur die Prüfsumme; die übrigen Stellen bleiben <code>?</code>.</p>
+<h2 id="pflege" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Aktualisieren und entfernen</span></h2>
+<p><strong>Wo wir stehen.</strong> Die Schritte 2, 4 und 5 im <a href="#gesamtbild">Gesamtbild</a> noch einmal — zum Erneuern und rückwärts zum Entfernen.</p>
+<h3 id="upgrade">Aktualisieren: <code>upgrade</code> und <code>dist-upgrade</code></h3>
+<p><strong>Kurz vorweg.</strong> Alles aktualisieren heißt: erst <code>sudo apt-get update</code> (<a href="#finden">Finden</a>), dann <code>sudo apt-get upgrade</code>. Es gibt zwei Stärken:</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>darf</span></div><div class="legende-zeile"><div class="legende-ding"><code>apt-get upgrade</code></div><div class="legende-text">installierte Pakete erneuern — nichts neu installieren, nichts entfernen</div></div><div class="legende-zeile"><div class="legende-ding"><code>apt-get dist-upgrade</code> (bei <code>apt</code>: <code>full-upgrade</code>)</div><div class="legende-text">dazu neue Abhängigkeiten installieren und störende Pakete entfernen</div></div></div>
+<p>Braucht die neue Fassung eines Pakets ein zusätzliches Paket, kann <code>upgrade</code> es nicht erneuern. Es lässt das Paket stehen und meldet es unter „The following packages have been kept back“. Erst <code>dist-upgrade</code> erneuert es. Typisch ist das beim Kernel: <code>linux-image-amd64</code> verweist auf das Paket der aktuellen Kernelversion; eine neue Version kommt in einem Paket mit neuem Namen, das erst installiert werden müsste. Ein Probelauf mit <code>-s</code> zeigt ohne root, was passieren würde:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">apt-get -s upgrade</span></span>
+<span class="t-zeile t-aus">NOTE: This is only a simulation!</span>
+<span class="t-zeile t-aus">      apt-get needs root privileges for real execution.</span>
+<span class="t-zeile t-aus">      Keep also in mind that locking is deactivated,</span>
+<span class="t-zeile t-aus">      so don't depend on the relevance to the real current situation!</span>
+<span class="t-zeile t-aus">Reading package lists...</span>
+<span class="t-zeile t-aus">Building dependency tree...</span>
+<span class="t-zeile t-aus">Reading state information...</span>
+<span class="t-zeile t-aus">Calculating upgrade...</span>
+<span class="t-zeile t-aus">The following packages will be upgraded:</span>
+<span class="t-zeile t-aus">  libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1</span>
+<span class="t-zeile t-aus">5 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.</span>
+<span class="t-zeile t-aus">Inst libpam0g [1.5.2-6+deb12u2] (1.5.2-6+deb12u3 Debian-Security:12/oldstable-security [amd64])</span>
+<span class="t-zeile t-aus">Conf libpam0g (1.5.2-6+deb12u3 Debian-Security:12/oldstable-security [amd64])</span>
+<span class="t-zeile t-aus">Inst libpam-modules-bin [1.5.2-6+deb12u2] (1.5.2-6+deb12u3 Debian-Security:12/oldstable-security [amd64]) [libpam-modules:amd64 on libpam-modules-bin:amd64] [libpam-modules:amd64 ]</span>
+<span class="t-zeile t-aus">Conf libpam-modules-bin (1.5.2-6+deb12u3 Debian-Security:12/oldstable-security [amd64]) [libpam-modules:amd64 ]</span>
+<span class="t-zeile t-aus">Inst libpam-modules [1.5.2-6+deb12u2] (1.5.2-6+deb12u3 Debian-Security:12/oldstable-security [amd64])</span>
+<span class="t-zeile t-aus">Conf libpam-modules (1.5.2-6+deb12u3 Debian-Security:12/oldstable-security [amd64])</span>
+<span class="t-zeile t-aus">Inst libpam-runtime [1.5.2-6+deb12u2] (1.5.2-6+deb12u3 Debian-Security:12/oldstable-security [all])</span>
+<span class="t-zeile t-aus">Conf libpam-runtime (1.5.2-6+deb12u3 Debian-Security:12/oldstable-security [all])</span>
+<span class="t-zeile t-aus">Inst libzstd1 [1.5.4+dfsg2-5] (1.5.4+dfsg2-5+deb12u1 Debian-Security:12/oldstable-security [amd64])</span>
+<span class="t-zeile t-aus">Conf libzstd1 (1.5.4+dfsg2-5+deb12u1 Debian-Security:12/oldstable-security [amd64])</span></code></pre></div>
+<p>Ohne root weist <code>apt-get</code> zuerst darauf hin, dass es nur ein Probelauf ist (<code>NOTE: This is only a simulation!</code>). Steht etwas zum Erneuern an, folgt je Paket eine Zeile <code>Inst</code> (würde auspacken) und <code>Conf</code> (würde einrichten). Die Zeile <code>… upgraded, … newly installed, … to remove and … not upgraded.</code> ist die Bilanz: erneuert, neu, entfernt, nicht erneuert (kept back). Ein einzelnes Paket bringt <code>apt-get install PAKET</code> auf den neuesten Stand.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>apt-get upgrade PAKET</code> erneuert nicht nur dieses Paket, sondern alle; ist das genannte Paket nicht installiert, kommt es zusätzlich dazu. Für ein einzelnes Paket: <code>apt-get install PAKET</code>.</p>
+</blockquote>
+<h3 id="entfernen">Entfernen: <code>remove</code> und <code>purge</code></h3>
+<p><strong>Kurz vorweg.</strong> <code>remove</code> entfernt das Programm, lässt aber seine Konfigurationsdateien in <code>/etc</code> stehen — falls du es wieder installierst. <code>purge</code> entfernt beides. In den Kästen beantwortet <code>-y</code> die Rückfrage vorab mit Ja.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo apt-get remove -y apt-file</span></span>
+<span class="t-zeile t-aus">Reading package lists...</span>
+<span class="t-zeile t-aus">Building dependency tree...</span>
+<span class="t-zeile t-aus">Reading state information...</span>
+<span class="t-zeile t-aus">The following packages were automatically installed and are no longer required:</span>
+<span class="t-zeile t-aus">  libapt-pkg-perl libregexp-assemble-perl</span>
+<span class="t-zeile t-aus">Use 'sudo apt autoremove' to remove them.</span>
+<span class="t-zeile t-aus">The following packages will be REMOVED:</span>
+<span class="t-zeile t-aus">  apt-file</span>
+<span class="t-zeile t-aus">0 upgraded, 0 newly installed, 1 to remove and 5 not upgraded.</span>
+<span class="t-zeile t-aus">After this operation, 91.1 kB disk space will be freed.</span>
+<span class="t-zeile t-aus">(Reading database ... 21047 files and directories currently installed.)</span>
+<span class="t-zeile t-aus">Removing apt-file (3.3) ...</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -l apt-file</span></span>
+<span class="t-zeile t-aus">Desired=Unknown/Install/Remove/Purge/Hold</span>
+<span class="t-zeile t-aus">| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend</span>
+<span class="t-zeile t-aus">|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)</span>
+<span class="t-zeile t-aus">||/ Name           Version      Architecture Description</span>
+<span class="t-zeile t-aus">+++-==============-============-============-================================================================</span>
+<span class="t-zeile t-aus">rc  apt-file       3.3          all          search for files within Debian packages (command-line interface)</span></code></pre></div>
+<p>Nach <code>remove</code> steht <code>rc</code> da: entfernt, Konfiguration noch da. APT meldet außerdem die Pakete, die nur für <code>apt-file</code> mitkamen und jetzt niemand mehr braucht. Die Konfigurationsdatei — der Einstellzettel — liegt tatsächlich noch in <code>/etc</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc/apt/apt.conf.d/50apt-file.conf</span></span>
+<span class="t-zeile t-aus">/etc/apt/apt.conf.d/50apt-file.conf</span></code></pre></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo apt-get purge -y apt-file</span></span>
+<span class="t-zeile t-aus">Reading package lists...</span>
+<span class="t-zeile t-aus">Building dependency tree...</span>
+<span class="t-zeile t-aus">Reading state information...</span>
+<span class="t-zeile t-aus">The following packages were automatically installed and are no longer required:</span>
+<span class="t-zeile t-aus">  libapt-pkg-perl libregexp-assemble-perl</span>
+<span class="t-zeile t-aus">Use 'sudo apt autoremove' to remove them.</span>
+<span class="t-zeile t-aus">The following packages will be REMOVED:</span>
+<span class="t-zeile t-aus">  apt-file*</span>
+<span class="t-zeile t-aus">0 upgraded, 0 newly installed, 1 to remove and 5 not upgraded.</span>
+<span class="t-zeile t-aus">After this operation, 0 B of additional disk space will be used.</span>
+<span class="t-zeile t-aus">(Reading database ... 21033 files and directories currently installed.)</span>
+<span class="t-zeile t-aus">Purging configuration files for apt-file (3.3) ...</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg -l apt-file</span></span>
+<span class="t-zeile t-aus">dpkg-query: no packages found matching apt-file</span></code></pre></div>
+<p>Nach <code>purge</code> ist auch die Konfiguration weg; <code>dpkg -l</code> kennt das Paket nicht mehr (<code>no packages found</code>). <code>apt-get remove --purge</code> ist dasselbe wie <code>purge</code>.</p>
+<p>dpkg kann ebenfalls entfernen: <code>dpkg -r</code> (remove) wie <code>apt-get remove</code>, <code>dpkg -P</code> (<code>--purge</code>) wie <code>purge</code>. Weil dpkg keine Abhängigkeiten auflöst, weigert es sich, ein Paket zu entfernen, das ein anderes braucht. <code>cowsay</code> braucht <code>libtext-charwidth-perl</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo dpkg -r libtext-charwidth-perl</span></span>
+<span class="t-zeile t-aus">dpkg: dependency problems prevent removal of libtext-charwidth-perl:amd64:</span>
+<span class="t-zeile t-aus"> cowsay depends on libtext-charwidth-perl.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">dpkg: error processing package libtext-charwidth-perl:amd64 (--remove):</span>
+<span class="t-zeile t-aus"> dependency problems - not removing</span>
+<span class="t-zeile t-aus">Errors were encountered while processing:</span>
+<span class="t-zeile t-aus"> libtext-charwidth-perl:amd64</span></code></pre></div>
+<p>dpkg meldet „dependency problems prevent removal“ und lässt das Paket stehen. <code>apt-get remove</code> würde in diesem Fall die abhängigen Pakete gleich mit entfernen und vorher fragen. Ein Paket, das niemand braucht, entfernt dpkg ohne Widerspruch:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo dpkg -P fortune-mod</span></span>
+<span class="t-zeile t-aus">(Reading database ... 20971 files and directories currently installed.)</span>
+<span class="t-zeile t-aus">Removing fortune-mod (1:1.99.1-7.3) ...</span>
+<span class="t-zeile t-aus">Purging configuration files for fortune-mod (1:1.99.1-7.3) ...</span></code></pre></div>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Red Hat kennt kein <code>purge</code>: <code>dnf remove</code> entfernt das Paket, geänderte Konfigurationsdateien bleiben als <code>.rpmsave</code> liegen (<a href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html#gesamtbild">102.5 › Das Gesamtbild</a>).</p>
+</blockquote>
+<h2 id="reconfigure" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Neu einrichten: <code>dpkg-reconfigure</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Nur das Einrichten aus Schritt 5 im <a href="#gesamtbild">Gesamtbild</a>, noch einmal.</p>
+<p>Manche Pakete stellen beim Installieren Fragen: die Zeitzone (<code>tzdata</code>), die Sprache (<code>locales</code>), die Tastatur (<code>keyboard-configuration</code>). Die Antworten merkt sich ein Hilfssystem namens <strong>debconf</strong>. <strong><code>dpkg-reconfigure PAKET</code></strong> stellt diese Fragen erneut und richtet das Paket mit den neuen Antworten ein:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Zeitzone neu wählen — Lehrbuch-Rechner</span></div><pre><code class="language-bash">sudo dpkg-reconfigure tzdata
+</code></pre></div>
+<p>Es öffnet ein Auswahlfenster im Terminal: erst die Region (<code>Europe</code>), dann die Stadt (<code>Berlin</code>). Danach meldet es die neue Zeitzone und die Uhrzeit. Die Dateien des Pakets packt <code>dpkg-reconfigure</code> nicht neu aus; es führt nur dessen Einrichtung erneut aus.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>dpkg-reconfigure</code></strong> stellt die Einrichtungsfragen eines installierten Pakets erneut und richtet es mit den Antworten neu ein. Es gehört zum Paket <code>debconf</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Ohne <code>sudo</code> bricht es sofort ab: „dpkg-reconfigure must be run as root“. Und es wirkt nur auf installierte Pakete — eine <code>.deb</code>-Datei nimmt es nicht.</p>
+</blockquote>
+
+<h2 id="apt" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Der Alltagsbefehl <code>apt</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Dieselben Schritte 2 bis 5 im <a href="#gesamtbild">Gesamtbild</a>, mit einem Befehl für den Alltag.</p>
+<p><code>apt</code> vereint die häufigsten Unterbefehle von <code>apt-get</code> und <code>apt-cache</code> unter einem Namen, mit Farben und Fortschrittsbalken. Alle drei Befehle stecken im selben Paket <code>apt</code>.</p>
+<div class="legende"><div class="legende-kopf"><span>apt …</span><span>entspricht</span></div><div class="legende-zeile"><div class="legende-ding"><code>apt update</code>, <code>apt install</code>, <code>apt remove</code>, <code>apt purge</code></div><div class="legende-text"><code>apt-get</code> mit demselben Unterbefehl</div></div><div class="legende-zeile"><div class="legende-ding"><code>apt upgrade</code>, <code>apt full-upgrade</code></div><div class="legende-text"><code>apt-get upgrade</code>, <code>apt-get dist-upgrade</code>; <code>apt upgrade</code> darf dabei neue Pakete installieren, aber keine entfernen</div></div><div class="legende-zeile"><div class="legende-ding"><code>apt search</code>, <code>apt show</code></div><div class="legende-text"><code>apt-cache search</code>, <code>apt-cache show</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>apt list --installed</code></div><div class="legende-text">ähnlich <code>dpkg -l</code></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">apt list --installed cowsay</span></span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">WARNING: apt does not have a stable CLI interface. Use with caution in scripts.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Listing...</span>
+<span class="t-zeile t-aus">cowsay/oldstable,now 3.03+dfsg2-8 all [installed]</span></code></pre></div>
+<p>Die Zeile nennt Paket, Suite, Version, Architektur und <code>[installed]</code>. Die Warnung oben sagt: Die Ausgabe von <code>apt</code> kann sich ändern. In Skripten nimmt man deshalb <code>apt-get</code> und <code>apt-cache</code>, deren Ausgabe gleich bleibt. Am Terminal ist <code>apt</code> die bequemere Wahl.</p>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>apt-get upgrade</code> ohne vorheriges <code>update</code>.</strong> — APT kennt die neuen Versionen nicht.</li>
+<li><strong><code>dpkg -i</code> auf ein Paket mit fehlender Abhängigkeit, dann aufhören.</strong> — Es bleibt <code>iU</code>; <code>apt-get install -f</code> fehlt.</li>
+<li><strong><code>dpkg -I</code> statt <code>dpkg -i</code>.</strong> — Großes <code>I</code> zeigt nur Angaben.</li>
+<li><strong><code>apt-get install paket.deb</code> ohne Pfad.</strong> — APT sucht ein Paket dieses Namens; <code>./paket.deb</code> schreiben.</li>
+<li><strong>Mit <code>dpkg -S</code> ein nicht installiertes Paket suchen.</strong> — Dafür <code>apt-file search</code>.</li>
+<li><strong>Mit <code>apt-cache search</code> nach einem Dateinamen suchen.</strong> — Es sucht nur in Namen und Beschreibungen.</li>
+<li><strong><code>remove</code> und erwarten, dass <code>/etc</code> sauber ist.</strong> — Konfigurationsdateien bleiben (<code>rc</code>); <code>purge</code> nehmen.</li>
+<li><strong><code>security</code> als Komponente schreiben.</strong> — Es ist eine Suite: <code>trixie-security</code>.</li>
+<li><strong>Neue Quelle als <code>.txt</code> in <code>sources.list.d</code> ablegen.</strong> — Nur <code>.list</code> und <code>.sources</code> werden gelesen.</li>
+<li><strong><code>dpkg-reconfigure</code> ohne <code>sudo</code>.</strong> — Es bricht sofort ab.</li>
+<li><strong><code>apt</code> in einem Skript.</strong> — Seine Ausgabe ist nicht stabil; <code>apt-get</code> nehmen.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu ein Satz: Die Prüfung fragt die Ebenen ab — <code>dpkg</code> für Paketdateien und die Inventarliste, <code>apt-get</code> und <code>apt-cache</code> für Quellen und Abhängigkeiten.</p>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a102_lt_03-shared-libraries-verwalten.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Shared Libraries verwalten</div></a><a class="blatt blatt--weiter" href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">RPM- und YUM-Paketverwaltung verwenden</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: vom Paket im Lager zum installierten Programm</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf beim Installieren</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#quellen">Pakete und Paketquellen</a><a href="#finden">Paketlisten holen und Pakete finden</a><a href="#install">Installieren mit apt-get</a><a href="#dpkg">Paketdateien mit dpkg</a><a href="#abfragen">Was ist installiert? Abfragen und prüfen</a><a href="#status" class="stufe3">Status und Angaben: dpkg -l und dpkg -s</a><a href="#dateien" class="stufe3">Dateien und Herkunft: dpkg -L, dpkg -S</a><a href="#apt-file" class="stufe3">Dateien in allen Paketen: apt-file</a><a href="#verify" class="stufe3">Dateien prüfen: dpkg -V</a><a href="#pflege">Aktualisieren und entfernen</a><a href="#upgrade" class="stufe3">Aktualisieren: upgrade und dist-upgrade</a><a href="#entfernen" class="stufe3">Entfernen: remove und purge</a><a href="#reconfigure">Neu einrichten: dpkg-reconfigure</a><a href="#apt">Der Alltagsbefehl apt</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Zwei Ebenen</b><span>APT (<code>apt-get</code>, <code>apt-cache</code>, <code>apt</code>) kennt Quellen und Abhängigkeiten; <code>dpkg</code> installiert einzelne <code>.deb</code>-Dateien und führt Buch.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Quellen</b><span><code>/etc/apt/sources.list</code> und <code>sources.list.d/</code>: <code>deb URL Suite Komponenten</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Katalog</b><span><code>apt-get update</code> lädt die Listen; <code>apt-cache search</code>/<code>show</code> sucht darin.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Installieren und pflegen</b><span><code>apt-get install</code>, <code>upgrade</code>, <code>dist-upgrade</code>, <code>remove</code>, <code>purge</code>; nach <code>dpkg -i</code> notfalls <code>apt-get install -f</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Abfragen</b><span><code>dpkg -l</code>, <code>-s</code>, <code>-L</code>, <code>-S</code>, <code>-V</code> für Installiertes, <code>apt-file search</code> für alle Pakete.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Neu einrichten</b><span><code>dpkg-reconfigure PAKET</code> stellt die Fragen erneut.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Paketquellen</div><div class="legende-text">„/etc/apt/sources.list", „repository"</div></div><div class="legende-zeile"><div class="legende-ding">Paketlisten holen</div><div class="legende-text">„apt-get update"</div></div><div class="legende-zeile"><div class="legende-ding">installieren, aktualisieren</div><div class="legende-text">„apt-get install", „apt-get upgrade", „apt-get dist-upgrade"</div></div><div class="legende-zeile"><div class="legende-ding">entfernen</div><div class="legende-text">„apt-get remove", „apt-get purge", „dpkg -r", „dpkg -P"</div></div><div class="legende-zeile"><div class="legende-ding">Paket zu einer Datei</div><div class="legende-text">„dpkg -S", „dpkg-query -S", „apt-file search"</div></div><div class="legende-zeile"><div class="legende-ding">Status</div><div class="legende-text">„dpkg -l", „dpkg -s"</div></div><div class="legende-zeile"><div class="legende-ding">Integrität</div><div class="legende-text">„dpkg -V", „verify"</div></div><div class="legende-zeile"><div class="legende-ding">neu einrichten</div><div class="legende-text">„dpkg-reconfigure"</div></div><div class="legende-zeile"><div class="legende-ding">Alltagsbefehl</div><div class="legende-text">„apt"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

@@ -1,0 +1,1030 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-2)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lokalisierung und Internationalisierung · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_107.html">Bereich 107</a><span>›</span>Lokalisierung und Internationalisierung</nav><p class="auftakt-etikett">Lerntext · Bereich 107</p><h1 class="auftakt-titel">Lokalisierung und Internationalisierung</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>107.3 Lokalisierung und Internationalisierung (/etc/timezone · /etc/localtime · /usr/share/zoneinfo/ · LC_* · LC_ALL · LANG · TZ · /usr/bin/locale · tzselect · timedatectl · date · iconv · UTF-8 · ISO-8859 · ASCII · Unicode)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>3</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>10 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 107: Administrative Aufgaben</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 107</div><a href="../Bereich_107.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html">Benutzer- und Gruppenkonten verwalten</a><a href="a107_lt_02-systemaufgaben-per-zeitplanung-automatisieren.html">Systemaufgaben per Zeitplanung automatisieren</a><a href="a107_lt_03-lokalisierung-und-internationalisierung.html" class="hier">Lokalisierung und Internationalisierung</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a107_ka_01-benutzer-und-gruppenkonten-verwalten.html">Benutzer- und Gruppenkonten verwalten</a><a href="a107_ka_02-systemaufgaben-per-zeitplanung-automatisieren.html">Systemaufgaben per Zeitplanung automatisieren</a><a href="a107_ka_03-lokalisierung-und-internationalisierung.html">Lokalisierung und Internationalisierung</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a107_ue_01-benutzer-und-gruppenkonten-verwalten.html">Benutzer- und Gruppenkonten verwalten</a><a href="a107_ue_02-systemaufgaben-per-zeitplanung-automatisieren.html">Systemaufgaben per Zeitplanung automatisieren</a><a href="a107_ue_03-lokalisierung-und-internationalisierung.html">Lokalisierung und Internationalisierung</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a107_mu_01-benutzer-und-gruppenkonten-verwalten-level1.html">Benutzer- und Gruppenkonten verwalten – Level 1</a><a href="a107_mu_01-benutzer-und-gruppenkonten-verwalten-level2.html">Benutzer- und Gruppenkonten verwalten – Level 2</a><a href="a107_mu_02-systemaufgaben-per-zeitplanung-automatisieren-level1.html">Systemaufgaben per Zeitplanung automatisieren – Level 1</a><a href="a107_mu_02-systemaufgaben-per-zeitplanung-automatisieren-level2.html">Systemaufgaben per Zeitplanung automatisieren – Level 2</a><a href="a107_mu_03-lokalisierung-und-internationalisierung-level1.html">Lokalisierung und Internationalisierung – Level 1</a><a href="a107_mu_03-lokalisierung-und-internationalisierung-level2.html">Lokalisierung und Internationalisierung – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: woher ein Programm Zeit und Sprache nimmt</a></li><li><a href="#zeitzone">Die Zeitzone des Systems</a></li><li><a href="#einstellen">Die Zeitzone wählen und einstellen</a></li><li><a href="#locale">Sprache und Formate: die Locale</a></li><li><a href="#kodierung">Zeichen und Kodierungen</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Ein Server in Frankfurt, Benutzer in Tokio und São Paulo: Wann ist „jetzt“? Und wie schreibt man das Datum, die Zahl drei Komma fünf, ein „ü“? Linux trennt dafür zwei Fragen. Die <strong>Zeitzone</strong> sagt, welche Uhrzeit an einem Ort gilt. Die <strong>Locale</strong> sagt, in welcher Sprache und in welchen Formaten Programme mit dir reden. Dazu kommt die <strong>Zeichenkodierung</strong>: wie Buchstaben als Bytes in einer Datei stehen. Die Fachwörter: <strong>Internationalisierung</strong> (internationalization, kurz i18n: i, 18 Buchstaben, n) heißt, ein Programm kann mehrere Sprachen; <strong>Lokalisierung</strong> (localization, l10n) heißt, du stellst eine davon ein.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>erklären, woher der Rechner seine Zeitzone nimmt: <code>/etc/localtime</code>, <code>/usr/share/zoneinfo/</code>, <code>/etc/timezone</code> — <a href="#zeitzone">Zeitzone</a></li>
+<li>eine Zeitzone für einen Befehl, eine Sitzung oder das ganze System wählen: <code>TZ</code>, <code>tzselect</code>, <code>timedatectl</code> — <a href="#einstellen">Zeitzone wählen</a></li>
+<li>Sprache und Formate mit <code>LANG</code>, <code>LC_*</code> und <code>LC_ALL</code> einstellen und mit <code>locale</code> prüfen — <a href="#locale">Locale</a></li>
+<li>ASCII, ISO-8859, Unicode und UTF-8 unterscheiden und Text mit <code>iconv</code> umkodieren — <a href="#kodierung">Kodierungen</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit Debian in Deutschland: Zeitzone <code>Europe/Berlin</code>, Sprache <code>de_DE.UTF-8</code>. Die Kästen zeigen echte Ausgaben einer kleinen <strong>Laborumgebung</strong>; die Kästen zu <code>timedatectl</code> zeigen die <strong>erwartete Ausgabe</strong>, weil das Labor ohne systemd läuft. Auf deinem Rechner weichen Uhrzeiten und vorhandene Sprachen ab; Aufbau und Bedeutung sind gleich.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>Debian mit systemd</td>
+<td>Ubuntu 24.04, eine Ableitung von Debian, ohne systemd; Zeitzone und Sprache wie beim Lehrbuch-Rechner eingestellt</td>
+</tr>
+<tr>
+<td>Zeitzone</td>
+<td><code>Europe/Berlin</code></td>
+<td>ebenso</td>
+</tr>
+<tr>
+<td>Sprache</td>
+<td><code>de_DE.UTF-8</code></td>
+<td>Kästen zur Zeitzone laufen mit englischen Meldungen (<code>C.UTF-8</code>), die zur Locale mit <code>de_DE.UTF-8</code></td>
+</tr>
+<tr>
+<td>Datum</td>
+<td>Mittwoch, 2. Dezember 2026, abends</td>
+<td>Tag der Aufnahme</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> — Zeitzone eines Systems umstellen, eine Locale ausprobieren, eine Datei umkodieren — stehen in den Übungen.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, Pfad oder eine Variable tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a107_ka_03-lokalisierung-und-internationalisierung.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/usr/share/zoneinfo/</code></td>
+<td>eine Datei je Zeitzone, etwa <code>Europe/Berlin</code>: Versatz und Sommerzeitregeln (Paket <code>tzdata</code>)</td>
+<td><a href="#zeitzone">Zeitzone</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/localtime</code></td>
+<td>Zeitzone des Systems: symbolischer Link auf eine Datei in <code>/usr/share/zoneinfo/</code></td>
+<td><a href="#zeitzone">Zeitzone</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/timezone</code></td>
+<td>Name der Zone als Text (Debian, Altbestand); maßgeblich ist <code>/etc/localtime</code></td>
+<td><a href="#zeitzone">Zeitzone</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/locale.conf</code></td>
+<td>systemweite Locale, Zeile <code>LANG=…</code> (Red Hat, Debian ab 13; ältere Debian: <code>/etc/default/locale</code>)</td>
+<td><a href="#systemweit">Systemweit</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>~/.profile</code></td>
+<td>eigene Zeile <code>export TZ=…</code> oder <code>export LANG=…</code> für die eigenen Anmeldungen</td>
+<td><a href="#tz">TZ</a>, <a href="#systemweit">Systemweit</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>date</code></td>
+<td>Datum und Uhrzeit in der geltenden Zone und Sprache</td>
+<td><a href="#zeitzone">Zeitzone</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>TZ=Zone befehl</code> · <code>export TZ=Zone</code></td>
+<td>andere Zeitzone für einen Befehl · für die Sitzung</td>
+<td><a href="#tz">TZ</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tzselect</code></td>
+<td>Zone im Menü suchen; gibt den Namen aus, ändert nichts</td>
+<td><a href="#tzselect">tzselect</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>timedatectl</code></td>
+<td>Ortszeit, UTC, Hardware-Uhr, Zeitzone, Synchronisierung anzeigen</td>
+<td><a href="#timedatectl">timedatectl</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>timedatectl set-timezone Zone</code> · <code>list-timezones</code></td>
+<td>Zeitzone des Systems setzen · alle Zonennamen auflisten</td>
+<td><a href="#timedatectl">timedatectl</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>locale</code></td>
+<td><code>LANG</code>, alle <code>LC_*</code> und <code>LC_ALL</code> zeigen; Wert in Anführungszeichen = abgeleitet</td>
+<td><a href="#locale">Locale</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>localectl</code> · <code>localectl set-locale LANG=…</code></td>
+<td>Locale des Systems anzeigen · setzen (systemd, schreibt <code>/etc/locale.conf</code>)</td>
+<td><a href="#systemweit">Systemweit</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>LC_ALL=C befehl</code>, <code>LANG=C</code></td>
+<td>neutrale Einstellung: englische Meldungen, Vergleich Byte für Byte</td>
+<td><a href="#vorrang">Vorrang</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>LC_TIME=… befehl</code> · <code>export LC_TIME=…</code></td>
+<td>eine Kategorie für einen Befehl · für die Sitzung</td>
+<td><a href="#kategorien">Kategorien</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>iconv -f VON -t NACH datei &gt; ziel</code></td>
+<td>Text umkodieren</td>
+<td><a href="#iconv">iconv</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>iconv … -o ziel</code> · <code>iconv -l</code> · <code>--from-code</code>, <code>--to-code</code></td>
+<td>Ausgabedatei · alle Kodierungen auflisten · Langformen von <code>-f</code>, <code>-t</code></td>
+<td><a href="#iconv">iconv</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rechner zählt in UTC, die Zone gilt nur für die Anzeige; Zonenname <code>Kontinent/Stadt</code></td>
+<td><code>Europe/Berlin</code></td>
+<td><a href="#zeitzone">Zeitzone</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Vorrang: <code>LC_ALL</code> vor <code>LC_&lt;KATEGORIE&gt;</code> vor <code>LANG</code></td>
+<td><code>LC_ALL=C</code> schlägt alles</td>
+<td><a href="#vorrang">Vorrang</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>ist keine Variable gesetzt, gilt <code>C</code></td>
+<td>englische Meldungen</td>
+<td><a href="#vorrang">Vorrang</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>TZ</code> gilt vor <code>/etc/localtime</code></td>
+<td><code>TZ=Asia/Tokyo date</code></td>
+<td><a href="#tz">TZ</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Locale-Name: <code>sprache_LAND.Kodierung</code></td>
+<td><code>de_DE.UTF-8</code>, <code>pt_BR.UTF-8</code></td>
+<td><a href="#locale">Locale</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Kategorien: <code>LC_CTYPE</code> Zeichen, <code>LC_NUMERIC</code> Zahlen, <code>LC_TIME</code> Datum, <code>LC_COLLATE</code> Sortierung, <code>LC_MONETARY</code> Währung, <code>LC_MESSAGES</code> Meldungen</td>
+<td><code>LC_TIME=en_US.UTF-8 date</code></td>
+<td><a href="#kategorien">Kategorien</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>LC_PAPER</code> Papierformat</td>
+<td><code>A4</code> oder <code>Letter</code></td>
+<td><a href="#kategorien">Kategorien</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>ASCII 7 Bit, 128 Zeichen · ISO-8859 8 Bit, eine Tabelle je Sprachraum (<code>-1</code> Westeuropa) · Unicode: eine Nummer je Zeichen · UTF-8: 1–4 Byte, ASCII bleibt gleich</td>
+<td><code>ü</code> = 1 Byte in ISO-8859-1, 2 Byte in UTF-8</td>
+<td><a href="#kodierung">Kodierungen</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>Zonenname statt festem Versatz, damit die Sommerzeit von selbst wechselt</td>
+<td><code>Europe/Berlin</code>: CET im Winter, CEST im Sommer</td>
+<td><a href="#zeitzone">Zeitzone</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>/etc/timezone</code> ändern und Wirkung erwarten</strong> — die Uhrzeit richtet sich nach <code>/etc/localtime</code>.</li>
+<li><strong><code>LANG</code> setzen, aber <code>LC_ALL</code> ist gesetzt</strong> — <code>LC_ALL</code> gewinnt immer.</li>
+<li><strong>Unicode und UTF-8 gleichsetzen</strong> — Unicode ist der Zeichensatz, UTF-8 eine Art, ihn als Bytes zu speichern.</li>
+<li><strong><code>tzselect</code> für die Einstellung halten</strong> — es sucht nur den Namen und gibt ihn aus.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Die Zeitzone des Systems steht in <code>/etc/timezone</code>; dort eintragen setzt sie</td>
+<td>maßgeblich ist der Link <code>/etc/localtime</code>; <code>/etc/timezone</code> ist ein Debian-Altbestand, den neue Debian-Versionen nicht mehr anlegen</td>
+<td><a href="#zeitzone">Zeitzone</a></td>
+</tr>
+<tr>
+<td><code>Etc/GMT+3</code> liegt drei Stunden <strong>vor</strong> UTC</td>
+<td>umgekehrt: <code>Etc/GMT+3</code> = UTC−3; bei den <code>Etc/</code>-Namen ist das Vorzeichen vertauscht (Ergänzung)</td>
+<td><a href="#feste-versaetze">Feste Versätze (Ergänzung)</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: woher ein Programm Zeit und Sprache nimmt</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, wo ein Programm nachschaut, bevor es eine Uhrzeit oder eine Meldung ausgibt; jedes Kapitel danach nennt seinen Schritt. Das Bild durch den ganzen Text: ein <strong>Reisender mit Weltuhr und Wörterbuch</strong>. Die Weltuhr stellt er auf den Ort, an dem er ist; das Wörterbuch auf die Sprache, die er spricht.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 330" role="img" aria-label="Zwei Ketten. Oben die Uhrzeit: 1 Der Rechner zählt intern in UTC. 2 Ist die Variable TZ gesetzt? Dann gilt ihre Zone. 3 Sonst gilt /etc/localtime, ein Link auf 4 eine Datei in /usr/share/zoneinfo, etwa Europe/Berlin. Daneben grau /etc/timezone, nur ein Name als Text. Unten die Sprache: A Ist LC_ALL gesetzt? Dann gilt sie für alles. B Sonst die Variable der Kategorie, etwa LC_TIME. C Sonst LANG. D Sonst die neutrale Locale C. Rechts die Ausgabe von date; jede Stufe A bis D führt dorthin, die erste, die ja sagt, bestimmt sie: Mi 2. Dez 20:05:12 CET 2026.">
+<defs><marker id="pf1073" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" font-weight="700" fill="#E8EDF5"><text x="20" y="24">Uhrzeit</text><text x="20" y="184">Sprache und Formate</text></g>
+<g font-family="monospace" font-size="11" fill="#E8EDF5" text-anchor="middle">
+<rect x="20" y="40" width="110" height="56" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="75" y="60" font-size="13">1</text><text x="75" y="80">Uhr in UTC</text>
+<rect x="150" y="40" width="110" height="56" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="205" y="60" font-size="13">2</text><text x="205" y="80">TZ gesetzt?</text>
+<rect x="280" y="40" width="120" height="56" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="340" y="60" font-size="13">3</text><text x="340" y="80">/etc/localtime</text>
+<rect x="420" y="40" width="150" height="56" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="495" y="60" font-size="13">4</text><text x="495" y="76" font-size="10">/usr/share/zoneinfo/</text><text x="495" y="90" font-size="10">Europe/Berlin</text>
+<rect x="280" y="116" width="120" height="34" rx="5" fill="none" stroke="#5E6A80" stroke-width="1" stroke-dasharray="4 3"/><text x="340" y="137" fill="#C4CAD9">/etc/timezone</text>
+<rect x="20" y="200" width="110" height="56" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="75" y="220" font-size="13">A</text><text x="75" y="240">LC_ALL?</text>
+<rect x="150" y="200" width="110" height="56" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="205" y="220" font-size="13">B</text><text x="205" y="240">LC_TIME …?</text>
+<rect x="280" y="200" width="120" height="56" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="340" y="220" font-size="13">C</text><text x="340" y="240">LANG?</text>
+<rect x="420" y="200" width="150" height="56" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="495" y="220" font-size="13">D</text><text x="495" y="240">C</text>
+<rect x="590" y="110" width="80" height="80" rx="5" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="630" y="140">date</text><text x="630" y="158" font-size="9" fill="#C4CAD9">Mi 2. Dez</text><text x="630" y="172" font-size="9" fill="#C4CAD9">20:05 CET</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pf1073)">
+<line x1="130" y1="68" x2="148" y2="68"/><line x1="260" y1="68" x2="278" y2="68"/><line x1="400" y1="68" x2="418" y2="68"/>
+<line x1="130" y1="228" x2="148" y2="228"/><line x1="260" y1="228" x2="278" y2="228"/><line x1="400" y1="228" x2="418" y2="228"/>
+<path d="M570 68 L630 68 L630 108"/><path d="M75 200 L75 194 L630 194 L630 192"/><path d="M205 200 L205 194 M340 200 L340 194 M495 200 L495 194 M570 228 L578 228 L578 194"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9"><text x="160" y="112">ja: diese Zone (Datei wie in 4)</text><text x="30" y="276">ja: gilt für alles</text><text x="160" y="276">ja: gilt für Datum</text><text x="296" y="276">ja: Grundeinstellung</text><text x="410" y="137">nur ein Name, ohne Wirkung</text></g>
+<g font-family="sans-serif" font-size="11" font-style="italic" fill="#C4CAD9" text-anchor="middle"><text x="330" y="188" font-size="10">das erste „ja“ von A bis D bestimmt die Ausgabe</text><text x="340" y="316">grün: Variablen, die du setzt · gelb: Dateien des Systems · Pfeile: „sonst weiter“</text></g>
+</svg>
+<figcaption>Zwei Ketten: oben die Uhrzeit (Schritte 1–4), unten Sprache und Formate (Schritte A–D). Wer zuerst gefragt wird, gewinnt. Die Kapitel danach verwenden diese Nummern und Buchstaben.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Einstellung</strong>, andere eine <strong>Datei</strong>, einen <strong>Befehl</strong> oder eine <strong>Technik</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">UTC (Coordinated Universal Time)<span class="steckbrief-art">Zeitskala</span></p><p class="steckbrief-text">Die Weltzeit ohne Sommerzeit; danach zählt der Rechner intern</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>19:05 UTC</dd></div><div><dt>Im Bild</dt><dd>die Uhr in Greenwich (London)</dd></div><div><dt>Mehr in</dt><dd><a href="#zeitzone">Zeitzone</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Zeitzone (time zone)<span class="steckbrief-art">Einstellung</span></p><p class="steckbrief-text">Versatz zu UTC samt Sommerzeitregeln, benannt nach <code>Kontinent/Stadt</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>Europe/Berlin</code></dd></div><div><dt>Im Bild</dt><dd>Ort auf der Weltuhr</dd></div><div><dt>Mehr in</dt><dd><a href="#zeitzone">Zeitzone</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/usr/share/zoneinfo/</code><span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Eine Datei je Zeitzone</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>…/Asia/Tokyo</code></dd></div><div><dt>Im Bild</dt><dd>Liste aller Orte der Weltuhr</dd></div><div><dt>Mehr in</dt><dd><a href="#zeitzone">Zeitzone</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/localtime</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Link auf die Zone des Systems</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>→ <code>Europe/Berlin</code></dd></div><div><dt>Im Bild</dt><dd>der Zeiger der Weltuhr</dd></div><div><dt>Mehr in</dt><dd><a href="#zeitzone">Zeitzone</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/timezone</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Nur der Name der Zone als Text (Debian, Altbestand)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>Europe/Berlin</code></dd></div><div><dt>Im Bild</dt><dd>ein Etikett an der Weltuhr</dd></div><div><dt>Mehr in</dt><dd><a href="#zeitzone">Zeitzone</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>TZ</code><span class="steckbrief-art">Variable</span></p><p class="steckbrief-text">Zeitzone für einen Befehl oder eine Sitzung</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>TZ=Asia/Tokyo</code></dd></div><div><dt>Im Bild</dt><dd>die Weltuhr kurz auf einen anderen Ort drehen</dd></div><div><dt>Mehr in</dt><dd><a href="#tz">TZ</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Locale<span class="steckbrief-art">Einstellung</span></p><p class="steckbrief-text">Sprache, Land und Kodierung</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>de_DE.UTF-8</code></dd></div><div><dt>Im Bild</dt><dd>das Wörterbuch</dd></div><div><dt>Mehr in</dt><dd><a href="#locale">Locale</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>LANG</code>, <code>LC_*</code>, <code>LC_ALL</code><span class="steckbrief-art">Variablen</span></p><p class="steckbrief-text">Grundeinstellung, je Kategorie, alles überschreibend</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>LC_TIME=en_US.UTF-8</code></dd></div><div><dt>Im Bild</dt><dd>das Wörterbuch, je Thema ein eigenes, eines, das alle anderen ersetzt</dd></div><div><dt>Mehr in</dt><dd><a href="#vorrang">Vorrang</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Zeichenkodierung (character encoding)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Wie Zeichen als Bytes gespeichert werden</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>UTF-8</dd></div><div><dt>Mehr in</dt><dd><a href="#kodierung">Kodierungen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>iconv</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Text von einer Kodierung in eine andere umschreiben</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>iconv -f ISO-8859-1 -t UTF-8</code></dd></div><div><dt>Mehr in</dt><dd><a href="#iconv">iconv</a></dd></div></dl></section></div>
+<p>Zwei Paare setzt man leicht gleich: <strong><code>/etc/localtime</code></strong> (wirkt) und <strong><code>/etc/timezone</code></strong> (nur ein Name). Und <strong>Unicode</strong> (welche Nummer ein Zeichen hat) und <strong>UTF-8</strong> (wie die Nummer als Bytes in der Datei steht).</p>
+<h3 id="ablauf">Der Ablauf: Uhrzeit und Sprache finden</h3>
+<p>Die Übersicht ordnet die Schritte beider Ketten:</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">1</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Zählt die Zeit in UTC</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>19:05 UTC</dd></div><div><dt>Mehr in</dt><dd><a href="#zeitzone">Zeitzone</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">2</span><div class="staffel-inhalt"><p class="staffel-wer">das Programm</p><p class="staffel-text">Ist <code>TZ</code> gesetzt, gilt diese Zone</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>TZ=Asia/Tokyo date</code></dd></div><div><dt>Mehr in</dt><dd><a href="#tz">TZ</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer">das Programm</p><p class="staffel-text">Sonst liest es <code>/etc/localtime</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Link auf <code>Europe/Berlin</code></dd></div><div><dt>Mehr in</dt><dd><a href="#zeitzone">Zeitzone</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">4</span><div class="staffel-inhalt"><p class="staffel-wer">das Programm</p><p class="staffel-text">Rechnet mit Versatz und Sommerzeit der Zonendatei aus 2 oder 3 um</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>20:05 CET</dd></div><div><dt>Mehr in</dt><dd><a href="#zeitzone">Zeitzone</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">A</span><div class="staffel-inhalt"><p class="staffel-wer">das Programm</p><p class="staffel-text">Ist <code>LC_ALL</code> gesetzt, gilt sie für alle Kategorien</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>LC_ALL=C</code></dd></div><div><dt>Mehr in</dt><dd><a href="#vorrang">Vorrang</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">B</span><div class="staffel-inhalt"><p class="staffel-wer">das Programm</p><p class="staffel-text">Sonst die Variable der Kategorie</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>LC_TIME</code> für das Datum</dd></div><div><dt>Mehr in</dt><dd><a href="#kategorien">Kategorien</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">C</span><div class="staffel-inhalt"><p class="staffel-wer">das Programm</p><p class="staffel-text">Sonst <code>LANG</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>de_DE.UTF-8</code></dd></div><div><dt>Mehr in</dt><dd><a href="#locale">Locale</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">D</span><div class="staffel-inhalt"><p class="staffel-wer">das Programm</p><p class="staffel-text">Sonst die neutrale Locale <code>C</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>englisch, Byte für Byte</dd></div><div><dt>Mehr in</dt><dd><a href="#vorrang">Vorrang</a></dd></div></dl></div></li></ol>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/localtime</code> und <code>/etc/timezone</code></td>
+<td>Link auf die Zonendatei; bestimmt die Uhrzeit</td>
+<td>nur der Name als Text (Debian, Altbestand)</td>
+</tr>
+<tr>
+<td><code>TZ</code> und <code>/etc/localtime</code></td>
+<td>für einen Befehl oder eine Sitzung; gewinnt</td>
+<td>für das ganze System</td>
+</tr>
+<tr>
+<td><code>tzselect</code> und <code>timedatectl set-timezone</code></td>
+<td>sucht den Namen, ändert nichts</td>
+<td>stellt die Zone des Systems um</td>
+</tr>
+<tr>
+<td><code>LANG</code> und <code>LC_ALL</code></td>
+<td>Grundeinstellung, schwächste Stufe</td>
+<td>überschreibt alles, stärkste Stufe</td>
+</tr>
+<tr>
+<td>Unicode und UTF-8</td>
+<td>Zeichensatz: eine Nummer je Zeichen</td>
+<td>Kodierung: die Nummer als 1–4 Byte</td>
+</tr>
+<tr>
+<td>ISO-8859-1 und UTF-8</td>
+<td>1 Byte je Zeichen, nur Westeuropa</td>
+<td>alle Schriften, ASCII-Zeichen unverändert</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Zeit: UTC → <code>TZ</code>? → <code>/etc/localtime</code> → <code>/usr/share/zoneinfo/…</code>. Sprache: <code>LC_ALL</code>? → <code>LC_&lt;KATEGORIE&gt;</code>? → <code>LANG</code>? → <code>C</code>. Wer zuerst gefragt wird, gewinnt.</p>
+</blockquote>
+<h2 id="zeitzone" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Die Zeitzone des Systems</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte 1, 3 und 4 im <a href="#gesamtbild">Gesamtbild</a>: Wie wird aus der Weltzeit des Rechners die Uhrzeit, die du siehst?</p>
+<p>Der Rechner zählt intern in <strong>UTC</strong>, der Weltzeit; erst bei der Anzeige rechnet ein Programm in die Ortszeit um. Welche Zone gilt, sagt <strong><code>/etc/localtime</code></strong>.</p>
+<p>Im Bild ist <code>/etc/localtime</code> die Weltuhr des Reisenden, eingestellt auf den Ort, an dem er ist. Die Datei ist ein Link auf eine Datei in <strong><code>/usr/share/zoneinfo/</code></strong>. Darin stehen der Versatz zu UTC und die Regeln für die Sommerzeit.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/usr/share/zoneinfo/</code></td>
+<td><strong>Ort</strong> (Paket <code>tzdata</code>)</td>
+<td>eine Datei je Zone</td>
+<td>nein — Paket-Update</td>
+</tr>
+<tr>
+<td><code>/etc/localtime</code></td>
+<td><strong>Datei</strong> (Link)</td>
+<td>Zone des Systems</td>
+<td>ja, mit <code>timedatectl set-timezone</code></td>
+</tr>
+<tr>
+<td><code>/etc/timezone</code></td>
+<td><strong>Datei</strong> (Debian, Altbestand)</td>
+<td>Name der Zone als Text</td>
+<td>nein</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td><strong>Befehl</strong></td>
+<td>zeigt Datum und Uhrzeit</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Kästen zur Zeitzone laufen mit englischen Meldungen; warum <code>date</code> dann englisch spricht, zeigt das Kapitel <a href="#locale">Locale</a>.</p>
+<p><strong>Praxis 1: Uhrzeit und Zone ansehen</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date</span></span>
+<span class="t-zeile t-aus">Wed Dec  2 20:11:15 CET 2026</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /etc/localtime</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 33 Dec  2 20:02 /etc/localtime -&gt; /usr/share/zoneinfo/Europe/Berlin</span></code></pre></div>
+<ul>
+<li><strong><code>CET</code>:</strong> <code>date</code> zeigt die Ortszeit mit dem Kürzel der Zone: <strong>CET</strong> (Central European Time) ist die Winterzeit in Berlin, UTC+1 — die Uhr zeigt eine Stunde mehr als UTC.</li>
+<li><strong><code>/etc/localtime -&gt; /usr/share/zoneinfo/Europe/Berlin</code>:</strong> <code>/etc/localtime</code> ist ein symbolischer Link (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6 › Symbolische Links</a>) auf die Zonendatei. Wer den Link umsetzt, ändert die Zeitzone des Systems.</li>
+</ul>
+<p><strong>Praxis 2: die Zonendateien</strong></p>
+<p>Wir sehen in das Verzeichnis der Zonen und fragen <code>file</code>, was eine Zonendatei ist:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /usr/share/zoneinfo/Europe | head -n 4</span></span>
+<span class="t-zeile t-aus">Amsterdam</span>
+<span class="t-zeile t-aus">Andorra</span>
+<span class="t-zeile t-aus">Astrakhan</span>
+<span class="t-zeile t-aus">Athens</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">file /usr/share/zoneinfo/Europe/Berlin</span></span>
+<span class="t-zeile t-aus">/usr/share/zoneinfo/Europe/Berlin: timezone data …</span></code></pre></div>
+<ul>
+<li><strong><code>Amsterdam</code>, <code>Andorra</code> …:</strong> Die Zonen heißen <code>Kontinent/Stadt</code>: <code>Europe/Berlin</code>, <code>America/Sao_Paulo</code>, <code>Asia/Tokyo</code>.</li>
+<li><strong><code>timezone data</code>:</strong> Die Dateien sind keine Texte, sondern Daten für Programme; <code>file</code> erkennt sie als „timezone data“ (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#file">103.3 › file</a>).</li>
+</ul>
+<p><strong>Sommerzeit</strong> (daylight saving time): Ein Zonenname wie <code>Europe/Berlin</code> enthält auch die Regeln, wann die Uhr umspringt — im Sommer heißt das Kürzel <strong>CEST</strong>, UTC+2. Deshalb wählt man einen Ort, keinen festen Versatz. Länder ändern ihre Regeln manchmal; das Paket <code>tzdata</code> sollte darum aktuell sein.</p>
+<p><strong>Praxis 3: die Textdatei <code>/etc/timezone</code></strong></p>
+<p>Debian bis Version 12 und Ubuntu haben zusätzlich die Textdatei <strong><code>/etc/timezone</code></strong>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/timezone</span></span>
+<span class="t-zeile t-aus">Europe/Berlin</span></code></pre></div>
+<ul>
+<li><strong><code>Europe/Berlin</code>:</strong> Sie enthält nur den Namen. Programme lesen sie für die Uhrzeit nicht; eine Änderung dort ändert nichts.</li>
+<li><strong>Herkunft:</strong> Der Kasten stammt aus dem Labor; ab Debian 13 legt das Paket <code>tzdata</code> sie nicht mehr neu an. Ist sie da, hält <code>tzdata</code> sie aktuell. Red Hat kennt sie nicht.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Rechner zählt in UTC. Zone des Systems = Link <code>/etc/localtime</code> → <code>/usr/share/zoneinfo/Kontinent/Stadt</code>. <code>/etc/timezone</code> = nur der Name, Debian-Altbestand.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Prüfungsfalle bei der Zeitzone.</p>
+<ul>
+<li><strong><code>/etc/localtime</code>, nicht <code>/etc/timezone</code>:</strong> Die Zeitzone des Systems ist <code>/etc/localtime</code>, nicht <code>/etc/timezone</code>.</li>
+</ul>
+</blockquote>
+
+<h2 id="einstellen" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Die Zeitzone wählen und einstellen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte 2 und 3 im <a href="#gesamtbild">Gesamtbild</a>: für einen Befehl, für dich oder für alle.</p>
+<p>Für <strong>einen Befehl oder deine Sitzung</strong> setzt du die Variable <strong><code>TZ</code></strong>; für <strong>das ganze System</strong> stellt root <code>/etc/localtime</code> mit <strong><code>timedatectl set-timezone</code></strong> um.</p>
+<p>Im Bild stellt der Reisende nur seine eigene Weltuhr um, während die Uhr im Hotel bleibt, wie sie ist. <code>TZ</code> gilt vor <code>/etc/localtime</code>. Den richtigen Namen findest du mit <strong><code>tzselect</code></strong>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TZ=Zone befehl</code></td>
+<td>Zone für einen einzelnen Befehl</td>
+<td><code>TZ=Asia/Tokyo date</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>export TZ=Zone</code></td>
+<td>Zone für deine Sitzung</td>
+<td><code>export TZ=Asia/Tokyo</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Zeile <code>export TZ=Zone</code> in <code>~/.profile</code></td>
+<td>Zone für dich, bei jeder Anmeldung</td>
+<td><code>export TZ=Asia/Tokyo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sudo timedatectl set-timezone Zone</code></td>
+<td>Zone für alle, das System</td>
+<td><code>sudo timedatectl set-timezone Europe/Berlin</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tz">Für einen Befehl oder eine Sitzung: <code>TZ</code></h3>
+<p><strong>Praxis 1: andere Zonen für einen Befehl</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">TZ=Asia/Tokyo date</span></span>
+<span class="t-zeile t-aus">Thu Dec  3 04:11:15 JST 2026</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">TZ=America/Sao_Paulo date</span></span>
+<span class="t-zeile t-aus">Wed Dec  2 16:11:15 -03 2026</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date</span></span>
+<span class="t-zeile t-aus">Wed Dec  2 20:11:15 CET 2026</span></code></pre></div>
+<ul>
+<li><strong><code>TZ=… befehl</code></strong> setzt die Variable nur für diesen einen Befehl (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#umgebung">103.1 › Umgebungsvariablen</a>). Dieselbe Weltzeit erscheint in Tokio als Donnerstagmorgen, in São Paulo als Mittwochnachmittag.</li>
+<li><strong><code>JST</code></strong> ist Japan Standard Time, UTC+9.</li>
+<li><strong><code>-03</code>:</strong> Wo es kein gängiges Kürzel gibt, zeigt <code>date</code> den Versatz als Zahl: <code>-03</code> heißt UTC−3.</li>
+<li><strong><code>CET</code>:</strong> Der dritte <code>date</code> zeigt wieder die Zeit des Systems.</li>
+</ul>
+<p><strong>Praxis 2: eine Zone für die ganze Sitzung</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">export TZ=Asia/Tokyo</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date</span></span>
+<span class="t-zeile t-aus">Thu Dec  3 04:11:15 JST 2026</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">unset TZ</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date</span></span>
+<span class="t-zeile t-aus">Wed Dec  2 20:11:15 CET 2026</span></code></pre></div>
+<ul>
+<li><strong><code>JST</code>, dann wieder <code>CET</code>:</strong> Mit <code>export</code> gilt <code>TZ</code> für alle weiteren Befehle dieser Shell, bis <code>unset</code> sie entfernt.</li>
+<li><strong>Wozu:</strong> So sieht eine Kollegin in Tokio, die auf einem Server in Berlin arbeitet, Tokioter Zeit, während der Server in Berliner Zeit bleibt. Dauerhaft für sie wird die Zeile <code>export TZ=Asia/Tokyo</code> am Ende ihrer <code>~/.profile</code> (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#variablen">105.1 › Variablen dauerhaft</a>).</li>
+</ul>
+<h3 id="tzselect">Den Namen finden: <code>tzselect</code></h3>
+<p><strong><code>tzselect</code></strong> fragt dich durch Menüs nach Kontinent, Land und Region. Am Ende nennt es den Zonennamen — und ändert <strong>nichts</strong> am System.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tzselect</code></td>
+<td>Zone im Menü suchen; gibt den Namen aus, ändert nichts</td>
+<td><code>tzselect</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 3: den Namen für Berlin suchen</strong></p>
+<!--dialog
+7
+15
+2
+1
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tzselect</span></span>
+<span class="t-zeile t-aus">Please identify a location so that time zone rules can be set correctly.</span>
+<span class="t-zeile t-aus">Please select a continent, ocean, &quot;coord&quot;, or &quot;TZ&quot;.</span>
+<span class="t-zeile t-aus"> 1) Africa</span>
+<span class="t-zeile t-aus"> 2) Americas</span>
+<span class="t-zeile t-aus"> 3) Antarctica</span>
+<span class="t-zeile t-aus"> 4) Asia</span>
+<span class="t-zeile t-aus"> 5) Atlantic Ocean</span>
+<span class="t-zeile t-aus"> 6) Australia</span>
+<span class="t-zeile t-aus"> 7) Europe</span>
+<span class="t-zeile t-aus"> 8) Indian Ocean</span>
+<span class="t-zeile t-aus"> 9) Pacific Ocean</span>
+<span class="t-zeile t-aus">10) coord - I want to use geographical coordinates.</span>
+<span class="t-zeile t-aus">11) TZ - I want to specify the timezone using the Posix TZ format.</span>
+<span class="t-zeile t-aus">#? 7</span>
+<span class="t-zeile t-aus">Please select a country whose clocks agree with yours.</span>
+<span class="t-zeile t-aus"> 1) Albania       18) Guernsey          35) Poland</span>
+<span class="t-zeile t-aus"> 2) Andorra       19) Hungary           36) Portugal</span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-aus">#? 15</span>
+<span class="t-zeile t-aus">Please select one of the following timezones.</span>
+<span class="t-zeile t-aus">1) Büsingen</span>
+<span class="t-zeile t-aus">2) most of Germany</span>
+<span class="t-zeile t-aus">#? 2</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">The following information has been given:</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">    Germany</span>
+<span class="t-zeile t-aus">    most of Germany</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Therefore TZ='Europe/Berlin' will be used.</span>
+<span class="t-zeile t-aus">Selected time is now:   Wed Dec  2 20:11:16 CET 2026.</span>
+<span class="t-zeile t-aus">Universal Time is now:  Wed Dec  2 19:11:16 UTC 2026.</span>
+<span class="t-zeile t-aus">Is the above information OK?</span>
+<span class="t-zeile t-aus">1) Yes</span>
+<span class="t-zeile t-aus">2) No</span>
+<span class="t-zeile t-aus">#? 1</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">You can make this change permanent for yourself by appending the line</span>
+<span class="t-zeile t-aus">    TZ='Europe/Berlin'; export TZ</span>
+<span class="t-zeile t-aus">to the file '.profile' in your home directory; then log out and log in again.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Here is that TZ value again, this time on standard output so that you</span>
+<span class="t-zeile t-aus">can use the /usr/bin/tzselect command in shell scripts:</span>
+<span class="t-zeile t-aus">Europe/Berlin</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Teil der Ausgabe</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>#?</code> mit <code>7</code></div><div class="legende-text">Kontinent: Europe</div></div><div class="legende-zeile"><div class="legende-ding"><code>#?</code> mit <code>15</code></div><div class="legende-text">Land: Germany (die Länderliste ist hier gekürzt)</div></div><div class="legende-zeile"><div class="legende-ding"><code>#?</code> mit <code>2</code></div><div class="legende-text">Region — nur gefragt, wenn das Land mehrere Zonen hat: der größte Teil Deutschlands (most of Germany)</div></div><div class="legende-zeile"><div class="legende-ding"><code>TZ='Europe/Berlin' will be used</code></div><div class="legende-text">der gefundene Name</div></div><div class="legende-zeile"><div class="legende-ding"><code>#?</code> mit <code>1</code></div><div class="legende-text">„Is the above information OK?“ — ja</div></div><div class="legende-zeile"><div class="legende-ding"><code>TZ='Europe/Berlin'; export TZ</code></div><div class="legende-text">Vorschlag für eine Zeile in <code>~/.profile</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>Europe/Berlin</code> (letzte Zeile)</div><div class="legende-text">der Name noch einmal allein, damit ein Skript ihn auffangen kann</div></div></div>
+<h3 id="timedatectl">Für das ganze System: <code>timedatectl</code></h3>
+<p><strong><code>timedatectl</code></strong> ohne Argument zeigt, was das System über Zeit und Zone weiß. Root stellt damit auch die Zone des Systems um.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timedatectl</code></td>
+<td>Ortszeit, UTC, Hardware-Uhr, Zeitzone, Synchronisierung anzeigen</td>
+<td><code>timedatectl</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>timedatectl list-timezones</code></td>
+<td>alle Zonennamen auflisten</td>
+<td><code>timedatectl list-timezones \| grep Sao</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>timedatectl set-timezone Zone</code></td>
+<td>Zeitzone des Systems setzen; nur root</td>
+<td><code>sudo timedatectl set-timezone America/Sao_Paulo</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 4: was das System weiß</strong></p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">timedatectl</span></span>
+<span class="t-zeile t-aus">               Local time: Wed 2026-12-02 20:05:09 CET</span>
+<span class="t-zeile t-aus">           Universal time: Wed 2026-12-02 19:05:09 UTC</span>
+<span class="t-zeile t-aus">                 RTC time: Wed 2026-12-02 19:05:09</span>
+<span class="t-zeile t-aus">                Time zone: Europe/Berlin (CET, +0100)</span>
+<span class="t-zeile t-aus">System clock synchronized: yes</span>
+<span class="t-zeile t-aus">              NTP service: active</span>
+<span class="t-zeile t-aus">          RTC in local TZ: no</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Local time</code></div><div class="legende-text">Ortszeit</div></div><div class="legende-zeile"><div class="legende-ding"><code>Universal time</code></div><div class="legende-text">dieselbe Zeit in UTC</div></div><div class="legende-zeile"><div class="legende-ding"><code>RTC time</code></div><div class="legende-text">die Hardware-Uhr auf der Hauptplatine (real-time clock); sie läuft auch bei ausgeschaltetem Rechner, beim Start übernimmt der Kernel ihre Zeit in seine Systemuhr</div></div><div class="legende-zeile"><div class="legende-ding"><code>Time zone</code></div><div class="legende-text">Zone aus <code>/etc/localtime</code>, mit Kürzel und Versatz</div></div><div class="legende-zeile"><div class="legende-ding"><code>System clock synchronized</code>, <code>NTP service</code></div><div class="legende-text">Uhr wird über das Netz gestellt (<a href="a108_lt_01-systemzeit-verwalten.html">Lernziel 108.1</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>RTC in local TZ: no</code></div><div class="legende-text">die Hardware-Uhr läuft in UTC; <code>yes</code> braucht man nur neben Windows auf demselben Rechner</div></div></div>
+<p><strong>Praxis 5: die Zone des Systems umstellen</strong></p>
+<p>Root stellt die Zone des Systems so um:</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">timedatectl list-timezones | grep Sao</span></span>
+<span class="t-zeile t-aus">America/Sao_Paulo</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo timedatectl set-timezone America/Sao_Paulo</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /etc/localtime</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 39 Dec  2 16:06 /etc/localtime -&gt; ../usr/share/zoneinfo/America/Sao_Paulo</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo timedatectl set-timezone Europe/Berlin</span></span></code></pre></div>
+<ul>
+<li><strong><code>America/Sao_Paulo</code>:</strong> <code>list-timezones</code> listet alle Zonennamen; <code>grep</code> sucht darin (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>).</li>
+<li><strong><code>-&gt; ../usr/share/zoneinfo/America/Sao_Paulo</code>:</strong> <code>set-timezone</code> meldet nichts und setzt den Link <code>/etc/localtime</code> um, hier mit relativem Ziel (<code>../usr/…</code>); beide Formen wirken gleich.</li>
+<li><strong><code>16:06</code>:</strong> Schon die Uhrzeit des Links steht in der neuen Zone. Die Uhren selbst — Systemuhr und Hardware-Uhr — bleiben gleich: Nur die Anzeige rechnet ab jetzt in eine andere Zone.</li>
+<li><strong>Zurück:</strong> Der letzte Befehl stellt den Lehrbuch-Rechner zurück auf Berlin. Die Uhr selbst zu stellen ist Thema von <a href="a108_lt_01-systemzeit-verwalten.html">Lernziel 108.1</a>.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Ein Befehl: <code>TZ=Zone befehl</code>. Sitzung: <code>export TZ=Zone</code>. Dauerhaft für dich: in <code>~/.profile</code>. System: <code>sudo timedatectl set-timezone Zone</code>. Namen finden: <code>tzselect</code> oder <code>timedatectl list-timezones</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Prüfungsfalle bei <code>tzselect</code>.</p>
+<ul>
+<li><strong><code>tzselect</code> setzt keine Zeitzone.</strong> Es schlägt nur eine <code>TZ</code>-Zeile vor und gibt den Namen aus.</li>
+</ul>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Beide nutzen <code>timedatectl</code> und den Link <code>/etc/localtime</code>. Debian bietet zusätzlich einen Dialog über das Paket <code>tzdata</code> (<a href="a102_lt_04-debian-paketverwaltung-verwenden.html">102.4</a>).</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="feste-versaetze">Feste Versätze <span class="merker-erg">Ergänzung</span></h3>
+<p>Unter <code>/usr/share/zoneinfo/Etc/</code> gibt es Zonen mit festem Versatz ohne Sommerzeit, etwa <code>Etc/GMT+3</code>. Ihr Vorzeichen ist <strong>umgekehrt</strong> — Plus heißt westlich von Greenwich:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">TZ=Etc/GMT+3 date</span></span>
+<span class="t-zeile t-aus">Wed Dec  2 16:11:17 -03 2026</span></code></pre></div>
+<p><code>Etc/GMT+3</code> liegt also drei Stunden <strong>hinter</strong> UTC, <code>date</code> zeigt das Kürzel <code>-03</code>. Für UTC+3 braucht man <code>Etc/GMT-3</code>.</p>
+</section><h2 id="locale" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Sprache und Formate: die Locale</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte A–D im <a href="#gesamtbild">Gesamtbild</a>: In welcher Sprache und welchem Format antworten Programme?</p>
+<p>Eine <strong>Locale</strong> fasst Sprache, Land und Zeichenkodierung zusammen. Eingestellt wird sie über Umgebungsvariablen; die wichtigste ist <strong><code>LANG</code></strong>.</p>
+<p>Im Bild ist die Locale das Wörterbuch des Reisenden, samt seiner Gewohnheiten beim Schreiben von Zahlen und Daten. Ihr Name hat das Format <strong><code>sprache_LAND.Kodierung</code></strong>: <code>de_DE.UTF-8</code> ist Deutsch in Deutschland mit UTF-8, <code>pt_BR.UTF-8</code> Portugiesisch in Brasilien. Die Sprache ist ein Kürzel nach ISO 639 (klein), das Land nach ISO 3166 (groß). <strong><code>locale</code></strong> zeigt, was gilt.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LANG</code></td>
+<td>Grundeinstellung für alle Kategorien</td>
+<td><code>LANG=de_DE.UTF-8</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>locale</code></td>
+<td><code>LANG</code>, alle <code>LC_*</code> und <code>LC_ALL</code> zeigen; Wert in Anführungszeichen = abgeleitet</td>
+<td><code>locale</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: was gerade gilt</strong></p>
+<!--lab unset LC_ALL; export LANG=de_DE.UTF-8-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $LANG</span></span>
+<span class="t-zeile t-aus">de_DE.UTF-8</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">locale</span></span>
+<span class="t-zeile t-aus">LANG=de_DE.UTF-8</span>
+<span class="t-zeile t-aus">LANGUAGE=</span>
+<span class="t-zeile t-aus">LC_CTYPE=&quot;de_DE.UTF-8&quot;</span>
+<span class="t-zeile t-aus">LC_NUMERIC=&quot;de_DE.UTF-8&quot;</span>
+<span class="t-zeile t-aus">LC_TIME=&quot;de_DE.UTF-8&quot;</span>
+<span class="t-zeile t-aus">LC_COLLATE=&quot;de_DE.UTF-8&quot;</span>
+<span class="t-zeile t-aus">LC_MONETARY=&quot;de_DE.UTF-8&quot;</span>
+<span class="t-zeile t-aus">LC_MESSAGES=&quot;de_DE.UTF-8&quot;</span>
+<span class="t-zeile t-aus">LC_PAPER=&quot;de_DE.UTF-8&quot;</span>
+<span class="t-zeile t-aus">LC_NAME=&quot;de_DE.UTF-8&quot;</span>
+<span class="t-zeile t-aus">LC_ADDRESS=&quot;de_DE.UTF-8&quot;</span>
+<span class="t-zeile t-aus">LC_TELEPHONE=&quot;de_DE.UTF-8&quot;</span>
+<span class="t-zeile t-aus">LC_MEASUREMENT=&quot;de_DE.UTF-8&quot;</span>
+<span class="t-zeile t-aus">LC_IDENTIFICATION=&quot;de_DE.UTF-8&quot;</span>
+<span class="t-zeile t-aus">LC_ALL=</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>LANG=de_DE.UTF-8</code></div><div class="legende-text">die Grundeinstellung, gesetzt</div></div><div class="legende-zeile"><div class="legende-ding"><code>LANGUAGE=</code></div><div class="legende-text">Sprachenliste für Meldungen; hier leer, gehört nicht zu diesem Lernziel</div></div><div class="legende-zeile"><div class="legende-ding"><code>LC_CTYPE="de_DE.UTF-8"</code> …</div><div class="legende-text">je Kategorie eine Variable; Anführungszeichen heißen: abgeleitet (aus <code>LC_ALL</code> oder <code>LANG</code>), nicht selbst gesetzt</div></div><div class="legende-zeile"><div class="legende-ding"><code>LC_ALL=</code></div><div class="legende-text">leer: überschreibt nichts</div></div></div>
+<ul>
+<li><strong>Fehlt eine Locale</strong> auf dem System, fällt das Programm auf <code>C</code> zurück.</li>
+</ul>
+<h3 id="kategorien">Die Kategorien: <code>LC_*</code></h3>
+<p>Eine Locale regelt mehrere Dinge. Für jedes gibt es eine eigene Variable, eine <strong>Kategorie</strong>:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel in <code>de_DE</code></th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LC_CTYPE</code></td>
+<td>Zeichen: was ein Buchstabe ist, Groß und Klein</td>
+<td><code>Ä</code> ist Großbuchstabe zu <code>ä</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>LC_NUMERIC</code></td>
+<td>Zahlen: Dezimalzeichen</td>
+<td><code>3,5</code> statt <code>3.5</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>LC_TIME</code></td>
+<td>Datum und Uhrzeit</td>
+<td><code>Mi 2. Dez</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>LC_COLLATE</code></td>
+<td>Sortierreihenfolge, auch von Dateilisten</td>
+<td><code>a A b B</code> statt <code>A B a b</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>LC_MONETARY</code></td>
+<td>Währung</td>
+<td><code>1.234,56 €</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>LC_MESSAGES</code></td>
+<td>Sprache der Meldungen</td>
+<td>„Datei nicht gefunden“</td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>LC_PAPER</code></td>
+<td>Papierformat</td>
+<td>A4</td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 2: nur das Datum englisch</strong></p>
+<p>Die Kategorien lassen sich mischen. Hier bleibt alles deutsch, nur das Datum wird englisch:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date</span></span>
+<span class="t-zeile t-aus">Mi 2. Dez 20:11:17 CET 2026</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">LC_TIME=en_US.UTF-8 date</span></span>
+<span class="t-zeile t-aus">Wed Dec  2 08:11:17 PM CET 2026</span></code></pre></div>
+<ul>
+<li><strong><code>Wed Dec  2 08:11:17 PM</code>:</strong> <code>LC_TIME</code> gilt vor <code>LANG</code> — für diese eine Kategorie; <code>en_US</code> zeigt die 12-Stunden-Uhr mit <code>PM</code>.</li>
+</ul>
+<p><strong>Praxis 3: was <code>locale</code> dazu sagt</strong></p>
+<p>Selbst gesetzt und wirksam erscheint <code>LC_TIME</code> in <code>locale</code> ohne Anführungszeichen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">LC_TIME=en_US.UTF-8 locale | grep TIME</span></span>
+<span class="t-zeile t-aus">LC_TIME=en_US.UTF-8</span></code></pre></div>
+<ul>
+<li><strong><code>LC_TIME=en_US.UTF-8</code> ohne Anführungszeichen:</strong> selbst gesetzt. Die übrigen Zeilen behalten ihre Anführungszeichen; sie kommen weiter aus <code>LANG</code>.</li>
+<li><strong>Für die ganze Sitzung:</strong> <code>export LC_TIME=en_US.UTF-8</code>.</li>
+</ul>
+<p><strong>Praxis 4: dasselbe Prinzip bei der Sortierung</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'b\nA\na\nB' | sort</span></span>
+<span class="t-zeile t-aus">a</span>
+<span class="t-zeile t-aus">A</span>
+<span class="t-zeile t-aus">b</span>
+<span class="t-zeile t-aus">B</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'b\nA\na\nB' | LC_COLLATE=C sort</span></span>
+<span class="t-zeile t-aus">A</span>
+<span class="t-zeile t-aus">B</span>
+<span class="t-zeile t-aus">a</span>
+<span class="t-zeile t-aus">b</span></code></pre></div>
+<ul>
+<li><strong><code>a A b B</code>:</strong> <code>echo -e</code> gibt die vier Zeilen aus (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#echo">103.1 › echo</a>), <code>sort</code> sortiert sie (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#sort">103.2 › sort</a>). Deutsch sortiert nach dem Alphabet, Groß- und Kleinbuchstaben nebeneinander.</li>
+<li><strong><code>A B a b</code>:</strong> Mit <code>C</code> zählt der Bytewert: alle Großbuchstaben vor allen kleinen.</li>
+</ul>
+<h3 id="vorrang">Wer gewinnt: <code>LC_ALL</code>, <code>LC_*</code>, <code>LANG</code></h3>
+<p>Gesetzt sein kann alles zugleich. Ein Programm fragt in fester Reihenfolge:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Variable</th>
+<th>wirkt</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>LC_ALL</code></td>
+<td>auf <strong>alle</strong> Kategorien, überschreibt alles andere</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>LC_&lt;KATEGORIE&gt;</code></td>
+<td>auf diese eine Kategorie</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>LANG</code></td>
+<td>auf alle Kategorien, die nicht anders gesetzt sind</td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>—</td>
+<td>keine gesetzt</td>
+<td>die neutrale Locale <code>C</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 5: wer gewinnt</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">LC_ALL=C LC_TIME=de_DE.UTF-8 date</span></span>
+<span class="t-zeile t-aus">Wed Dec  2 20:11:17 CET 2026</span></code></pre></div>
+<ul>
+<li><strong>Englisches Datum:</strong> Obwohl <code>LC_TIME</code> deutsch verlangt, kommt das Datum englisch: <code>LC_ALL</code> gewinnt.</li>
+</ul>
+<p><strong><code>LANG=C</code> bzw. <code>LC_ALL=C</code></strong> ist die neutrale Einstellung: englische Meldungen, Vergleiche Byte für Byte. Skripte setzen <code>LC_ALL=C</code> vor einzelne Befehle: Die Ausgabe sieht überall gleich aus, Vergleiche ohne Sprachregeln sind schneller, und englische Fehlermeldungen findet man leichter im Netz. <code>sort</code> zeigt das schon in <a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#sort-ergaenzung">103.2 › sort (Ergänzung)</a>. <code>C.UTF-8</code> ist <code>C</code> mit UTF-8-Zeichen: englisch, aber Umlaute bleiben lesbar.</p>
+<h3 id="systemweit">Systemweit und für dich</h3>
+<p>Für <strong>alle</strong> steht die Locale in einer Datei des Systems, die root mit einem Editor ändert; für <strong>dich</strong> in <code>~/.profile</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/locale.conf</code></td>
+<td>systemweite Locale, Zeile <code>LANG=…</code>; auf Wunsch weitere <code>LC_*</code>-Zeilen</td>
+<td><code>LANG=de_DE.UTF-8</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>~/.profile</code></td>
+<td>eigene Zeile <code>export LANG=…</code> für die eigenen Anmeldungen</td>
+<td><code>export LANG=en_US.UTF-8</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>localectl</code> · <code>localectl set-locale LANG=…</code></td>
+<td>Locale des Systems anzeigen · setzen (systemd, schreibt <code>/etc/locale.conf</code>)</td>
+<td><code>sudo localectl set-locale LANG=de_DE.UTF-8</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 6: die Datei des Systems</strong></p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/locale.conf — Lehrbuch-Rechner</span></div><pre><code class="language-bash">LANG=de_DE.UTF-8
+</code></pre></div>
+<p>Auf Systemen mit systemd geht es auch ohne Editor: <code>sudo localectl set-locale LANG=de_DE.UTF-8</code> schreibt die Zeile in <code>/etc/locale.conf</code>; <code>localectl</code> ohne Argument zeigt die Einstellung.</p>
+<p>Für dich allein: <code>export LANG=en_US.UTF-8</code> am Ende von <code>~/.profile</code>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Locale = <code>sprache_LAND.Kodierung</code>. Vorrang: <code>LC_ALL</code> → <code>LC_TIME</code> &amp; Co. → <code>LANG</code> → <code>C</code>. <code>locale</code> zeigt alles. <code>LC_ALL=C</code> für Skripte. System: <code>/etc/locale.conf</code> (ältere Debian: <code>/etc/default/locale</code>).</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfall bei der Locale.</p>
+<ul>
+<li><strong><code>LC_ALL</code> gesetzt:</strong> Ist <code>LC_ALL</code> gesetzt, wirkt keine Änderung an <code>LANG</code> oder <code>LC_TIME</code>. <code>LC_ALL</code> gehört vor einzelne Befehle, nicht dauerhaft in eine Startdatei.</li>
+</ul>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Red Hat und Debian ab Version 13 lesen <code>/etc/locale.conf</code>. Ältere Debian-Versionen nutzen <code>/etc/default/locale</code>; bei Debian 13 ist das nur noch ein Verweis auf <code>/etc/locale.conf</code> ⚠️ vor Einsatz verifizieren. Der Inhalt ist derselbe: <code>LANG=…</code>, auf Wunsch weitere <code>LC_*</code>-Zeilen. Wirksam ist eine Änderung ab der nächsten Anmeldung.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-kategorien-ergaenzung">Weitere Kategorien <span class="merker-erg">Ergänzung</span></h3>
+<p><code>locale</code> zeigt außerdem <code>LC_NAME</code> (Anrede), <code>LC_ADDRESS</code> (Anschrift), <code>LC_TELEPHONE</code> (Telefonnummer), <code>LC_MEASUREMENT</code> (metrisch oder nicht) und <code>LC_IDENTIFICATION</code> (Angaben über die Locale selbst).</p>
+</section><h2 id="kodierung" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Zeichen und Kodierungen</span></h2>
+<p><strong>Wo wir stehen.</strong> Teil der Locale (<code>.UTF-8</code> im Namen) und Grundlage jeder Textdatei: Wie wird aus einem Zeichen ein Byte?</p>
+<p>Eine Datei enthält nur Bytes. Welches Zeichen ein Byte bedeutet, legt eine <strong>Zeichenkodierung</strong> fest.</p>
+<p>Ein <strong>Bit</strong> ist eine Stelle mit 0 oder 1; ein Byte hat 8 Bit, also 256 mögliche Werte. Im Bild ist die Kodierung die Schrift, in der der Reisende schreibt: Dasselbe Wort sieht in zwei Schriften als Bytes verschieden aus. Vier Namen muss man kennen:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>was ist das?</th>
+<th>Bytes je Zeichen</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ASCII</td>
+<td><strong>Kodierung:</strong> 128 Zeichen, englische Buchstaben, Ziffern, Satzzeichen; 7 Bit</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>ISO-8859</td>
+<td><strong>Familie von Kodierungen:</strong> je Sprachraum eine Tabelle mit 256 Plätzen (8 Bit), nicht alle belegt, die ersten 128 wie ASCII; <code>ISO-8859-1</code> (Latin-1) für Westeuropa</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Unicode</td>
+<td><strong>Zeichensatz:</strong> eine Nummer für jedes Zeichen aller Schriften</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>UTF-8</td>
+<td><strong>Kodierung</strong> für Unicode: ASCII-Zeichen in 1 Byte und unverändert, andere in 2–4 Byte; heute Standard</td>
+<td>1–4</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: dasselbe Wort als Bytes</strong></p>
+<p><code>od -c</code> zeigt jedes Byte einzeln; was kein druckbares Zeichen ist, als Zahl im Achtersystem (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#od">103.2 › od</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Grüße' &gt; utf8.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">od -c utf8.txt</span></span>
+<span class="t-zeile t-aus">0000000   G   r 303 274 303 237   e  \n</span>
+<span class="t-zeile t-aus">0000010</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">file utf8.txt</span></span>
+<span class="t-zeile t-aus">utf8.txt: Unicode text, UTF-8 text</span></code></pre></div>
+<ul>
+<li><strong><code>303 274</code> und <code>303 237</code>:</strong> In UTF-8 braucht <code>ü</code> zwei Byte, ebenso <code>ß</code>; <code>G</code>, <code>r</code> und <code>e</code> sind ASCII und je ein Byte.</li>
+<li><strong><code>0000010</code>:</strong> Die letzte Zeile von <code>od</code> nennt die Größe, ebenfalls oktal: <code>10</code> = 8 Byte.</li>
+<li><strong><code>UTF-8 text</code>:</strong> <code>file</code> bestätigt: UTF-8.</li>
+</ul>
+<h3 id="iconv">Umkodieren: <code>iconv</code></h3>
+<p><strong><code>iconv -f VON -t NACH datei</code></strong> liest eine Datei in der Kodierung VON (from) und schreibt sie in NACH (to) auf die Standardausgabe.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-f</code>, <code>--from-code</code></td>
+<td>Kodierung der Eingabe</td>
+<td><code>-f UTF-8</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-t</code>, <code>--to-code</code></td>
+<td>Kodierung der Ausgabe</td>
+<td><code>-t ISO-8859-1</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-o DATEI</code>, <code>--output</code></td>
+<td>in eine Datei schreiben statt umleiten</td>
+<td><code>-o latin1.txt</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-l</code>, <code>--list</code></td>
+<td>alle bekannten Kodierungen auflisten</td>
+<td><code>iconv -l</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 2: nach Latin-1 umkodieren</strong></p>
+<p>Dasselbe Wort, jetzt in der zweiten Kodierung gespeichert:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">iconv -f UTF-8 -t ISO-8859-1 utf8.txt &gt; latin1.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">od -c latin1.txt</span></span>
+<span class="t-zeile t-aus">0000000   G   r 374 337   e  \n</span>
+<span class="t-zeile t-aus">0000006</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">file latin1.txt</span></span>
+<span class="t-zeile t-aus">latin1.txt: ISO-8859 text</span></code></pre></div>
+<ul>
+<li><strong><code>374 337</code>:</strong> In ISO-8859-1 ist <code>ü</code> ein einziges Byte (<code>374</code>); die Datei hat nur 6 Byte, kann aber nur westeuropäische Zeichen.</li>
+<li><strong><code>ISO-8859 text</code>:</strong> <code>file</code> nennt bei ISO-8859 keine Nummer.</li>
+</ul>
+<p><strong>Praxis 3: zurück nach UTF-8</strong></p>
+<p>Zurück geht es genauso; die Ausgabe ist wieder lesbarer Text:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">iconv -f ISO-8859-1 -t UTF-8 latin1.txt</span></span>
+<span class="t-zeile t-aus">Grüße</span></code></pre></div>
+<ul>
+<li><strong><code>Grüße</code>:</strong> Ohne Umkodieren würde ein UTF-8-Terminal die Latin-1-Bytes als Fragezeichen oder Kästchen zeigen.</li>
+</ul>
+<p><strong>Praxis 4: ein Zeichen, das fehlt</strong></p>
+<p>Fehlt ein Zeichen in der Zielkodierung, bricht <code>iconv</code> ab:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">iconv -f UTF-8 -t ASCII utf8.txt</span></span>
+<span class="t-zeile t-aus">Griconv: illegal input sequence at position 2</span></code></pre></div>
+<ul>
+<li><strong><code>Gr</code> und <code>position 2</code>:</strong> ASCII kennt kein <code>ü</code>; <code>iconv</code> gibt aus, was es schon geschafft hat (<code>Gr</code>), und meldet direkt dahinter die Stelle — gezählt ab 0: G = 0, r = 1, ü = 2.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>ASCII 7 Bit · ISO-8859 1 Byte je Sprachraum · Unicode = Nummern · UTF-8 = 1–4 Byte, ASCII-gleich. Umkodieren: <code>iconv -f VON -t NACH datei &gt; ziel</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="umschreiben-statt-abbruch-ergaenzung">Umschreiben statt Abbruch <span class="merker-erg">Ergänzung</span></h3>
+<p>Mit dem Zusatz <code>//TRANSLIT</code> am Ziel ersetzt <code>iconv</code> fehlende Zeichen durch ähnliche; wie, hängt von der Locale ab — deutsch ergibt <code>ue</code> und <code>ss</code>. Häufige Quelle alter Dateien ist die Windows-Kodierung <code>WINDOWS-1252</code>, eine Verwandte von ISO-8859-1.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">iconv -f UTF-8 -t ASCII//TRANSLIT utf8.txt</span></span>
+<span class="t-zeile t-aus">Gruesse</span></code></pre></div>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>/etc/timezone</code> bearbeiten.</strong> — Die Uhrzeit folgt <code>/etc/localtime</code>; die Textdatei liest dafür niemand.</li>
+<li><strong><code>tzselect</code> für die Einstellung halten.</strong> — Es nennt nur den Namen; einstellen tun <code>TZ</code> oder <code>timedatectl set-timezone</code>.</li>
+<li><strong><code>TZ</code> ohne <code>export</code> und ohne Befehl dahinter.</strong> — Dann ist sie nur eine Shell-Variable; <code>date</code> sieht sie nicht.</li>
+<li><strong>Festen Versatz statt Ort wählen.</strong> — Die Sommerzeit wechselt dann nicht mit.</li>
+<li><strong><code>LANG</code> ändern, <code>LC_ALL</code> ist gesetzt.</strong> — <code>LC_ALL</code> gewinnt.</li>
+<li><strong><code>LC_ALL</code> dauerhaft setzen.</strong> — Danach wirkt keine feinere Einstellung mehr.</li>
+<li><strong>Unicode und UTF-8 gleichsetzen.</strong> — Unicode nummeriert, UTF-8 speichert.</li>
+<li><strong>Latin-1-Datei im UTF-8-Terminal lesen.</strong> — Umlaute erscheinen kaputt; <code>iconv -f ISO-8859-1 -t UTF-8</code>.</li>
+<li><strong><code>iconv -f</code> und <code>-t</code> vertauschen.</strong> — <code>-f</code> ist die vorhandene Kodierung, <code>-t</code> die gewünschte.</li>
+<li class="erg-stoff erg-punkt"><strong><code>Etc/GMT+3</code> für UTC+3 halten.</strong> — Das Vorzeichen ist umgekehrt. <span class="merker-erg">Ergänzung</span></li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a> am Anfang, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Sätze:</p>
+<ul>
+<li><strong>Zeitzone:</strong> wirken tut <code>/etc/localtime</code>, ein Link nach <code>/usr/share/zoneinfo/</code>; <code>TZ</code> schlägt sie für einen Befehl oder eine Sitzung.</li>
+<li><strong>Vorrang:</strong> <code>LC_ALL</code> → <code>LC_*</code> → <code>LANG</code>.</li>
+<li><strong>Kodierungen:</strong> ASCII 7 Bit, ISO-8859 8 Bit, UTF-8 1–4 Byte; <code>iconv -f … -t …</code>.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a107_lt_02-systemaufgaben-per-zeitplanung-automatisieren.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Systemaufgaben per Zeitplanung automatisieren</div></a><a class="blatt blatt--weiter" href="a107_ka_01-benutzer-und-gruppenkonten-verwalten.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Benutzer- und Gruppenkonten verwalten</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: woher ein Programm Zeit und Sprache nimmt</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: Uhrzeit und Sprache finden</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#zeitzone">Die Zeitzone des Systems</a><a href="#einstellen">Die Zeitzone wählen und einstellen</a><a href="#tz" class="stufe3">Für einen Befehl oder eine Sitzung: TZ</a><a href="#tzselect" class="stufe3">Den Namen finden: tzselect</a><a href="#timedatectl" class="stufe3">Für das ganze System: timedatectl</a><a href="#locale">Sprache und Formate: die Locale</a><a href="#kategorien" class="stufe3">Die Kategorien: LC_*</a><a href="#vorrang" class="stufe3">Wer gewinnt: LC_ALL, LC_*, LANG</a><a href="#systemweit" class="stufe3">Systemweit und für dich</a><a href="#kodierung">Zeichen und Kodierungen</a><a href="#iconv" class="stufe3">Umkodieren: iconv</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>UTC innen</b><span>der Rechner zählt in Weltzeit; die Zone gilt nur für die Anzeige.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Zone des Systems</b><span><code>/etc/localtime</code> → <code>/usr/share/zoneinfo/Kontinent/Stadt</code>; <code>/etc/timezone</code> nur der Name.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Zone wählen</b><span><code>TZ</code> für Befehl und Sitzung, <code>tzselect</code> zum Suchen, <code>timedatectl set-timezone</code> für alle.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Locale</b><span><code>sprache_LAND.Kodierung</code>, gesetzt über <code>LANG</code>, <code>LC_*</code>, <code>LC_ALL</code>; <code>locale</code> zeigt sie.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Kodierungen</b><span>ASCII, ISO-8859, Unicode, UTF-8; umkodieren mit <code>iconv</code>.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Zeitzonendateien</div><div class="legende-text">„/etc/localtime", „/usr/share/zoneinfo/", „/etc/timezone"</div></div><div class="legende-zeile"><div class="legende-ding">Zeitzone wählen</div><div class="legende-text">„TZ", „tzselect", „timedatectl", „date"</div></div><div class="legende-zeile"><div class="legende-ding">Locale</div><div class="legende-text">„LANG", „LC_ALL", „LC_*", „locale"</div></div><div class="legende-zeile"><div class="legende-ding">Kodierungen</div><div class="legende-text">„ASCII", „ISO-8859", „Unicode", „UTF-8", „iconv"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

@@ -1,0 +1,1625 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-7)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Einfache Skripte anpassen oder schreiben · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_105.html">Bereich 105</a><span>›</span>Einfache Skripte anpassen oder schreiben</nav><p class="auftakt-etikett">Lerntext · Bereich 105</p><h1 class="auftakt-titel">Einfache Skripte anpassen oder schreiben</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>105.2 Einfache Skripte anpassen oder schreiben (for · while · test · if · read · seq · exec · || · &amp;&amp; · Shebang · Befehlssubstitution · Rückgabewerte · Mail an root · SUID bei Skripten)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>4</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>16 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 105: Shells und Shell-Skripte</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 105</div><a href="../Bereich_105.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">2</span></summary><div class="nav-gruppe-inhalt"><a href="a105_lt_01-die-shell-umgebung-anpassen.html">Die Shell-Umgebung anpassen und verwenden</a><a href="a105_lt_02-einfache-skripte-schreiben.html" class="hier">Einfache Skripte anpassen oder schreiben</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">2</span></summary><div class="nav-gruppe-inhalt"><a href="a105_ka_01-die-shell-umgebung-anpassen.html">Die Shell-Umgebung anpassen und verwenden</a><a href="a105_ka_02-einfache-skripte-schreiben.html">Einfache Skripte anpassen oder schreiben</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a105_mu_01-die-shell-umgebung-anpassen-level1.html">Die Shell-Umgebung anpassen und verwenden – Level 1</a><a href="a105_mu_01-die-shell-umgebung-anpassen-level2.html">Die Shell-Umgebung anpassen und verwenden – Level 2</a><a href="a105_mu_02-einfache-skripte-schreiben-level1.html">Einfache Skripte anpassen oder schreiben – Level 1</a><a href="a105_mu_02-einfache-skripte-schreiben-level2.html">Einfache Skripte anpassen oder schreiben – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: vom Aufruf bis zum Rückgabewert</a></li><li><a href="#starten">Ein Skript schreiben und starten</a></li><li><a href="#argumente">Argumente: Werte beim Aufruf mitgeben</a></li><li><a href="#befehlssubstitution">Ausgaben einsetzen: Befehlssubstitution</a></li><li><a href="#read">Eingaben lesen: read</a></li><li><a href="#exit">Rückgabewerte: exit und $?</a></li><li><a href="#test">Bedingungen prüfen: test und [ ]</a></li><li><a href="#if">Verzweigen: if und case</a></li><li><a href="#schleifen">Wiederholen: for, seq, while</a></li><li><a href="#verketten">Befehle verketten und root benachrichtigen</a></li><li><a href="#exec">Die Shell ersetzen: exec</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Wer dieselbe Folge von Befehlen zum dritten Mal tippt, schreibt sie besser in eine Datei. So eine Datei heißt <strong>Skript</strong>. Ein Skript kann mehr als eine Liste: Es nimmt Werte entgegen, prüft Bedingungen, wiederholt Schritte und meldet am Ende, ob alles geklappt hat. Damit laufen Sicherungen, Prüfungen und Aufräumarbeiten ohne dich — und schicken root eine Mail, wenn etwas schiefgeht.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>ein Skript schreiben, ausführbar machen und starten; den Interpreter mit der Shebang-Zeile wählen — <a href="#gesamtbild">Gesamtbild</a>, <a href="#starten">Starten</a></li>
+<li>Skripte richtig ablegen und schützen; wissen, was SUID bei Skripten bewirkt — <a href="#ort-rechte">Ort und Rechte</a></li>
+<li>Argumente, Befehlsausgaben und Eingaben verarbeiten: <code>$1</code>, <code>$#</code>, <code>$( )</code>, <code>read</code> — <a href="#argumente">Argumente</a>, <a href="#read">read</a></li>
+<li>Rückgabewerte setzen und prüfen: <code>exit</code>, <code>$?</code>, <code>test</code>, <code>[ ]</code> — <a href="#exit">exit</a>, <a href="#test">test</a></li>
+<li>verzweigen und wiederholen: <code>if</code>, <code>for</code>, <code>seq</code>, <code>while</code> — <a href="#if">if</a>, <a href="#schleifen">Schleifen</a></li>
+<li>Befehle verketten, root bei Fehlern eine Mail schicken und die Shell mit <code>exec</code> ersetzen — <a href="#verketten">Verketten</a>, <a href="#exec">exec</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit Bash, Konto <code>BENUTZER</code>, Home-Verzeichnis <code>/home/BENUTZER</code>. Die Terminal-Kästen zeigen echte Ausgaben einer kleinen <strong>Laborumgebung</strong> (Ubuntu auf einem Mac mit ARM-Prozessor); auf deinem Rechner weichen Namen, Zahlen und Daten ab.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<p>Gemeint ist immer dasselbe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>eine beliebige Distribution mit Bash</td>
+<td>Ubuntu 22.04 mit Bash 5.1, eine Ableitung von Debian</td>
+</tr>
+<tr>
+<td>Konto, Home-Verzeichnis</td>
+<td><code>BENUTZER</code>, <code>/home/BENUTZER</code></td>
+<td><code>anna</code>, <code>/home/anna</code></td>
+</tr>
+<tr>
+<td>Arbeitsverzeichnis</td>
+<td>beliebig</td>
+<td><code>~/skripte105</code> mit den Beispielskripten und der Datei <code>kurse.txt</code></td>
+</tr>
+<tr>
+<td>Skripte anlegen</td>
+<td>mit einem Editor (<code>nano</code>, <code>vi</code>), wie im Kapitel <a href="#starten">Starten</a> beschrieben</td>
+<td>vor jedem Kasten unsichtbar angelegt; <code>cat</code> zeigt den Inhalt — in den späteren Kästen legst du die Skripte genauso mit dem Editor an</td>
+</tr>
+<tr>
+<td>Mail an root</td>
+<td>ein Mailserver nimmt die Mail an</td>
+<td>im Labor läuft keiner; die Mail-Befehle stehen ohne Ausgabe da</td>
+</tr>
+</tbody>
+</table></div>
+<p>Was root braucht — ein Skript nach <code>/usr/local/bin</code> legen, Eigentümer ändern —, steht als Befehl ohne Ausgabe da, in einem Block ohne <code>$</code> davor. Aufbau und Bedeutung der Ausgaben sind auf jedem System gleich. Die Sprache der Ausgaben (etwa <code>Wednesday</code> statt <code>Mittwoch</code>) folgt der Spracheinstellung, der Locale (<a href="a107_lt_03-lokalisierung-und-internationalisierung.html#locale">107.3 › Locale</a>); das Labor ist auf Englisch gestellt. <strong>Die Labor-Gänge</strong> stehen in den Übungen.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, eine Option oder eine Schreibweise tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a105_ka_02-einfache-skripte-schreiben.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Starten und Rechte · Variablen · Tests · Steuerung · Zahlen und Regeln · Fallen</summary>
+<p><strong>Starten und Rechte</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Schreibweise</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#!/bin/bash</code>, <code>#!/bin/sh</code></td>
+<td>Shebang: erste Zeile, wählt den Interpreter</td>
+<td><a href="#starten">Starten</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>chmod +x skript</code></td>
+<td>ausführbar machen</td>
+<td><a href="#starten">Starten</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>./skript</code></td>
+<td>im aktuellen Verzeichnis starten (braucht x-Recht)</td>
+<td><a href="#starten">Starten</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>bash skript</code></td>
+<td>mit dem Interpreter starten (Leserecht genügt, Shebang egal)</td>
+<td><a href="#starten">Starten</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>source skript</code>, <code>. skript</code></td>
+<td>in der laufenden Shell ausführen, ohne Kind-Shell</td>
+<td><a href="#starten">Starten</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>~/bin</code>, <code>/usr/local/bin</code></td>
+<td>Ablage für eigene bzw. systemweite Skripte (im <code>PATH</code>)</td>
+<td><a href="#ort-rechte">Ort und Rechte</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>chown root:root</code>, <code>chmod 755</code></td>
+<td>Skripte, die root ausführt, gehören root und sind nur für root schreibbar</td>
+<td><a href="#ort-rechte">Ort und Rechte</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>chmod u+s skript</code></td>
+<td>setzt SUID — Linux <strong>ignoriert</strong> es bei Skripten</td>
+<td><a href="#ort-rechte">Ort und Rechte</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Variablen und Eingaben</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Schreibweise</th>
+<th>bedeutet</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$1</code> … <code>$9</code>, <code>${10}</code></td>
+<td>Argumente nach Position</td>
+<td><a href="#argumente">Argumente</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>$0</code> · <code>$#</code> · <code>"$@"</code></td>
+<td>Name des Skripts · Anzahl der Argumente · alle Argumente einzeln</td>
+<td><a href="#argumente">Argumente</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>$?</code></td>
+<td>Rückgabewert des letzten Befehls</td>
+<td><a href="#exit">exit</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>$(befehl)</code>, <code>`befehl`</code></td>
+<td>Befehlssubstitution: Ausgabe einsetzen</td>
+<td><a href="#befehlssubstitution">Befehlssubstitution</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>read name</code> · <code>read a b</code> · <code>read</code></td>
+<td>eine Zeile lesen · in zwei Variablen, Rest in die letzte · in <code>REPLY</code></td>
+<td><a href="#read">read</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>read -p "Text: " name</code></td>
+<td>mit Eingabeaufforderung</td>
+<td><a href="#read">read</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$(( a + b ))</code></td>
+<td>rechnen mit ganzen Zahlen: <code>+ - * / %</code></td>
+<td><a href="#while">while</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tests: <code>test AUSDRUCK</code> = <code>[ AUSDRUCK ]</code></strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>wahr, wenn</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-e</code> · <code>-f</code> · <code>-d</code></td>
+<td>existiert · normale Datei · Verzeichnis</td>
+<td><a href="#test">test</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-r</code> · <code>-w</code> · <code>-x</code> · <code>-s</code></td>
+<td>lesbar · schreibbar · ausführbar · nicht leer</td>
+<td><a href="#test">test</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-z</code> · <code>-n</code></td>
+<td>Zeichenkette leer · nicht leer</td>
+<td><a href="#test">test</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>=</code> · <code>!=</code></td>
+<td>Zeichenketten gleich · ungleich</td>
+<td><a href="#test">test</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-eq -ne -lt -le -gt -ge</code></td>
+<td>Zahlen: gleich, ungleich, kleiner, kleiner gleich, größer, größer gleich</td>
+<td><a href="#test">test</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>verneint den Test</td>
+<td><a href="#test">test</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Steuerung</strong></p>
+<div class="legende"><div class="legende-kopf"><span>Form</span><span>mehr in</span></div><div class="legende-zeile"><div class="legende-ding"><code>if BEFEHL; then …; elif BEFEHL; then …; else …; fi</code></div><div class="legende-text"><a href="#if">if</a></div></div><div class="legende-zeile"><div class="legende-ding"><code>for VAR in LISTE; do …; done</code></div><div class="legende-text"><a href="#for">for</a></div></div><div class="legende-zeile"><div class="legende-ding"><code>seq ENDE</code> · <code>seq START ENDE</code> · <code>seq START SCHRITT ENDE</code></div><div class="legende-text"><a href="#seq">seq</a></div></div><div class="legende-zeile"><div class="legende-ding"><code>while BEFEHL; do …; done</code></div><div class="legende-text"><a href="#while">while</a></div></div><div class="legende-zeile"><div class="legende-ding"><code>while read zeile; do …; done &lt; datei</code></div><div class="legende-text"><a href="#while">while</a></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>until BEFEHL; do …; done</code> — läuft, <strong>bis</strong> der Befehl gelingt</div><div class="legende-text"><a href="#while">while</a> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>case "$x" in a\|b) …;; *) …;; esac</code></div><div class="legende-text"><a href="#case">case</a> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>befehl1 &amp;&amp; befehl2</code> · <code>befehl1 \|\| befehl2</code></div><div class="legende-text"><a href="#verketten">Verketten</a></div></div><div class="legende-zeile"><div class="legende-ding"><code>befehl \|\| echo "Text" \| mail -s "Betreff" root</code></div><div class="legende-text"><a href="#mail">Mail an root</a></div></div><div class="legende-zeile"><div class="legende-ding"><code>exit N</code></div><div class="legende-text"><a href="#exit">exit</a></div></div><div class="legende-zeile"><div class="legende-ding"><code>exec befehl</code></div><div class="legende-text"><a href="#exec">exec</a></div></div></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rückgabewert 0 = Erfolg, alles andere = Fehler; <code>if</code>, <code>while</code>, <code>&amp;&amp;</code>, <code>\|\|</code> werten ihn aus</td>
+<td><code>exit 0</code>, <code>exit 1</code></td>
+<td><a href="#exit">exit</a></td>
+<td></td>
+</tr>
+<tr>
+<td>ohne <code>exit</code> gilt der Rückgabewert des letzten Befehls</td>
+<td>—</td>
+<td><a href="#exit">exit</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Leerzeichen innen in <code>[ … ]</code> sind Pflicht</td>
+<td><code>[ -f datei ]</code></td>
+<td><a href="#test">test</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Variablen in Tests in <code>"…"</code></td>
+<td><code>[ -z "$name" ]</code></td>
+<td><a href="#test">test</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Zahlen mit <code>-lt</code>, <code>-gt</code>; <code>&lt;</code> und <code>&gt;</code> wären Umleitungen</td>
+<td><code>[ 3 -lt 7 ]</code></td>
+<td><a href="#test">test</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>#!</code> muss ganz am Anfang der ersten Zeile stehen</td>
+<td>—</td>
+<td><a href="#starten">Starten</a></td>
+<td></td>
+</tr>
+<tr>
+<td>jedes Skript (<code>./skript</code>, <code>bash skript</code>) läuft in einer Kind-Shell: nur exportierte Variablen kommen an, Variablen und <code>cd</code> gelten danach nicht mehr, Aliase gibt es nicht</td>
+<td><code>export ZIEL; ./skript</code></td>
+<td><a href="#kind-shell">Kind-Shell</a></td>
+<td></td>
+</tr>
+<tr>
+<td>nach <code>exec befehl</code> läuft keine weitere Zeile</td>
+<td>—</td>
+<td><a href="#exec">exec</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>./skript</code> ohne x-Recht</strong> — <code>Permission denied</code>; mit <code>chmod +x</code> beheben oder <code>bash skript</code>.</li>
+<li><strong><code>skript</code> ohne <code>./</code></strong> — <code>command not found</code>, wenn das Verzeichnis nicht im <code>PATH</code> steht.</li>
+<li><strong><code>[-f datei]</code></strong> — ohne Leerzeichen sucht die Shell einen Befehl <code>[-f</code>.</li>
+<li><strong><code>[ 3 &gt; 7 ]</code></strong> — legt eine Datei <code>7</code> an und ist wahr; Zahlen vergleicht <code>-gt</code>.</li>
+<li><strong><code>=</code> gegen <code>-eq</code></strong> — <code>=</code> vergleicht Text, <code>-eq</code> Zahlen.</li>
+<li><strong><code>while</code> gegen <code>until</code></strong> — <code>while</code> läuft, solange der Befehl gelingt; <code>until</code>, solange er scheitert.</li>
+<li><strong><code>seq 1 10 2</code></strong> — die Schrittweite steht in der Mitte: „1 bis 10 in Zweierschritten“ ist <code>seq 1 2 10</code>.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ein SUID-Skript läuft mit den Rechten des Eigentümers</td>
+<td>Linux ignoriert SUID bei Skripten; sie laufen mit den Rechten des Aufrufers</td>
+<td><a href="#ort-rechte">Ort und Rechte</a></td>
+</tr>
+<tr>
+<td><code>$!</code> ist die PID des zuletzt gestarteten Programms</td>
+<td><code>$!</code> ist die PID des zuletzt <strong>in den Hintergrund</strong> gestarteten Befehls</td>
+<td><a href="#argumente-ergaenzung">Argumente (Ergänzung)</a></td>
+</tr>
+<tr>
+<td><code>expr</code> ist in die Bash eingebaut</td>
+<td><code>expr</code> ist ein eigenes Programm</td>
+<td><a href="#schleifen-ergaenzung">Rechnen (Ergänzung)</a></td>
+</tr>
+<tr>
+<td><code>until</code> läuft, bis der Ausdruck falsch wird</td>
+<td><code>until</code> läuft, bis der Befehl <strong>gelingt</strong> (Rückgabewert 0)</td>
+<td><a href="#while">while</a></td>
+</tr>
+<tr>
+<td><code>-a DATEI</code> heißt „ist eine normale Datei“</td>
+<td><code>-a</code> heißt in der Bash „existiert“, wie <code>-e</code>; für normale Dateien gilt <code>-f</code></td>
+<td><a href="#test-ergaenzung">Tests (Ergänzung)</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: vom Aufruf bis zum Rückgabewert</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, was zwischen „Skript aufrufen“ und „fertig“ passiert; jedes Kapitel danach nennt seinen Schritt. Das Bild durch den ganzen Text: ein Skript ist ein <strong>Arbeitsauftrag auf Papier</strong>. Oben steht, wer ihn erledigt; am Ende kommt eine Erledigt-Meldung zurück.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="Sechs Schritte von links nach rechts: 1 Aufruf mit ./skript, bash skript oder Name im PATH; 2 Rechteprüfung, x-Recht nötig, SUID wird ignoriert; 3 der Kernel liest die Shebang-Zeile und startet den Interpreter, etwa /bin/bash; 4 die Kind-Shell arbeitet die Zeilen ab: Argumente, read, Tests, if, Schleifen; 5 exit N oder der letzte Befehl liefert den Rückgabewert; 6 der Aufrufer liest ihn mit $?, if, && oder ||, etwa für eine Mail an root. Unten: source und Punkt überspringen die Schritte 2 und 3 und laufen ohne Kind-Shell; exec ersetzt die laufende Shell durch den Befehl, der danach die Schritte 4 und 5 übernimmt; ins Skript geht es nicht zurück.">
+<defs><marker id="pfeil1052" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="10" y="40" width="100" height="80" rx="5" fill="none" stroke="#E8756B" stroke-width="2"/><text x="60" y="60" font-size="13">1</text><text x="60" y="78">Aufruf</text><text x="60" y="94" font-size="9" fill="#C4CAD9">./skript</text><text x="60" y="108" font-size="9" fill="#C4CAD9">bash skript</text>
+<rect x="122" y="40" width="100" height="80" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="172" y="60" font-size="13">2</text><text x="172" y="78">Rechte</text><text x="172" y="94" font-size="9" fill="#C4CAD9">x nötig</text><text x="172" y="108" font-size="9" fill="#C4CAD9">SUID ignoriert</text>
+<rect x="234" y="40" width="100" height="80" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="284" y="60" font-size="13">3</text><text x="284" y="78">#!/bin/bash</text><text x="284" y="94" font-size="9" fill="#C4CAD9">Interpreter</text><text x="284" y="108" font-size="9" fill="#C4CAD9">startet als Kind</text>
+<rect x="346" y="40" width="110" height="80" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="401" y="60" font-size="13">4</text><text x="401" y="78">Zeilen</text><text x="401" y="94" font-size="9" fill="#C4CAD9">$1 read test</text><text x="401" y="108" font-size="9" fill="#C4CAD9">if for while</text>
+<rect x="468" y="40" width="90" height="80" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="513" y="60" font-size="13">5</text><text x="513" y="78">exit N</text><text x="513" y="94" font-size="9" fill="#C4CAD9">Rückgabewert</text>
+<rect x="570" y="40" width="100" height="80" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="620" y="60" font-size="13">6</text><text x="620" y="78">$?  &amp;&amp;  ||</text><text x="620" y="94" font-size="9" fill="#C4CAD9">Aufrufer reagiert</text><text x="620" y="108" font-size="9" fill="#C4CAD9">mail … root</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1052)">
+<line x1="110" y1="80" x2="120" y2="80"/><line x1="222" y1="80" x2="232" y2="80"/><line x1="334" y1="80" x2="344" y2="80"/><line x1="456" y1="80" x2="466" y2="80"/><line x1="558" y1="80" x2="568" y2="80"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<path d="M122 128 L122 160 L334 160 L334 128" fill="none" stroke="#C9A24B" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="228" y="180" text-anchor="middle" fill="#C9A24B">source skript, . skript:</text><text x="228" y="195" text-anchor="middle" fill="#C9A24B">ohne 2 und 3, ohne Kind-Shell</text>
+<path d="M346 128 L346 205 L558 205 L558 128" fill="none" stroke="#C9A24B" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="452" y="225" text-anchor="middle" fill="#C9A24B">exec befehl: der Befehl ersetzt die Shell, kein Zurück ins Skript</text>
+<text x="340" y="282" text-anchor="middle" font-style="italic">rot: was du tippst · grün: was im Skript steht · gelb: was der Aufrufer zurückbekommt</text>
+</g>
+</svg>
+<figcaption>Vom Aufruf bis zur Erledigt-Meldung. `bash skript` überspringt die Schritte 2 und 3 ebenfalls: Es braucht kein x-Recht, und die Shebang zählt nicht. Die Nummern verwenden die Kapitel danach.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Die Übersicht ordnet die Begriffe nach ihrer Art; sie steht fett am Anfang jeder Erklärung.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Skript (shell script)</p><p class="steckbrief-text"><strong>Datei</strong> mit Befehlen, die eine Shell der Reihe nach ausführt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>hallo.sh</code></dd></div><div><dt>Im Bild</dt><dd>der Arbeitsauftrag</dd></div><div><dt>Mehr in</dt><dd><a href="#starten">Starten</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Shebang (shebang, hashbang)<span class="steckbrief-art">Zeile</span></p><p class="steckbrief-text">Die erste, <code>#!</code> und der Pfad des Interpreters</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>#!/bin/bash</code></dd></div><div><dt>Im Bild</dt><dd>die Zeile „Erledigt von: …“</dd></div><div><dt>Mehr in</dt><dd><a href="#starten">Starten</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Interpreter (interpreter)</p><p class="steckbrief-text"><strong>Programm,</strong> das die Zeilen ausführt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/bin/bash</code>, <code>/bin/sh</code></dd></div><div><dt>Im Bild</dt><dd>wer den Auftrag erledigt</dd></div><div><dt>Mehr in</dt><dd><a href="#starten">Starten</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Kind-Shell (child process, subshell)<span class="steckbrief-art">Prozess</span></p><p class="steckbrief-text">Eine eigene, neue Shell, die deine Shell für das Skript startet; sie bekommt eine Kopie der exportierten Variablen, was sie ändert, verschwindet mit ihr</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>./hallo.sh</code></dd></div><div><dt>Im Bild</dt><dd>eine Aushilfe, die den Auftrag erledigt und dann geht</dd></div><div><dt>Mehr in</dt><dd><a href="#kind-shell">Kind-Shell</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">x-Recht (execute permission)</p><p class="steckbrief-text"><strong>Recht,</strong> eine Datei als Programm zu starten</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>chmod +x</code></dd></div><div><dt>Im Bild</dt><dd>der Freigabestempel</dd></div><div><dt>Mehr in</dt><dd><a href="#starten">Starten</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Argument, Positionsparameter (positional parameter)</p><p class="steckbrief-text"><strong>Variable</strong> mit einem Wert vom Aufruf</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>$1</code>, <code>$#</code>, <code>"$@"</code></dd></div><div><dt>Im Bild</dt><dd>Angaben, die man dem Auftrag beilegt</dd></div><div><dt>Mehr in</dt><dd><a href="#argumente">Argumente</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Befehlssubstitution (command substitution)<span class="steckbrief-art">Schreibweise</span></p><p class="steckbrief-text">Ausgabe eines Befehls einsetzen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>$(date +%F)</code></dd></div><div><dt>Im Bild</dt><dd>einen Wert nachschlagen und eintragen</dd></div><div><dt>Mehr in</dt><dd><a href="#befehlssubstitution">Befehlssubstitution</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Rückgabewert (exit status, return value)</p><p class="steckbrief-text"><strong>Zahl</strong> 0–255, die jeder Befehl und jedes Skript meldet; 0 = Erfolg</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>exit 1</code>, <code>$?</code></dd></div><div><dt>Im Bild</dt><dd>die Erledigt-Meldung</dd></div><div><dt>Mehr in</dt><dd><a href="#exit">exit</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>test</code>, <code>[ ]</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Prüft eine Bedingung, antwortet nur mit dem Rückgabewert</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>[ -f datei ]</code></dd></div><div><dt>Im Bild</dt><dd>eine Prüffrage mit Ja oder Nein</dd></div><div><dt>Mehr in</dt><dd><a href="#test">test</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>if</code>, <code>for</code>, <code>while</code></p><p class="steckbrief-text"><strong>Schlüsselwörter</strong> der Shell: verzweigen und wiederholen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>if …; then …; fi</code></dd></div><div><dt>Im Bild</dt><dd>Weiche und Stapel</dd></div><div><dt>Mehr in</dt><dd><a href="#if">if</a>, <a href="#schleifen">Schleifen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>read</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Liest eine Eingabezeile in Variablen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>read -p "Name: " NAME</code></dd></div><div><dt>Im Bild</dt><dd>eine Rückfrage beim Auftraggeber</dd></div><div><dt>Mehr in</dt><dd><a href="#read">read</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>seq</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Gibt eine Zahlenfolge aus</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>seq 1 5</code></dd></div><div><dt>Im Bild</dt><dd>nummerierte Zettel für den Stapel</dd></div><div><dt>Mehr in</dt><dd><a href="#seq">seq</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>&amp;&amp;</code>, <code>\|\|</code><span class="steckbrief-art">Operatoren</span></p><p class="steckbrief-text">Der Rückgabewert entscheidet, ob der nächste Befehl läuft</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>befehl \|\| mail …</code></dd></div><div><dt>Im Bild</dt><dd>„wenn erledigt, dann …“ / „wenn nicht, dann …“</dd></div><div><dt>Mehr in</dt><dd><a href="#verketten">Verketten</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>mail</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Schickt eine Mail, etwa an root</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>mail -s "Fehler" root</code></dd></div><div><dt>Im Bild</dt><dd>die Meldung an die Chefin</dd></div><div><dt>Mehr in</dt><dd><a href="#mail">Mail an root</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>exec</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Ersetzt die laufende Shell durch ein anderes Programm</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>exec bash</code></dd></div><div><dt>Im Bild</dt><dd>den Auftrag abgeben und gehen</dd></div><div><dt>Mehr in</dt><dd><a href="#exec">exec</a></dd></div></dl></section></div>
+<p>Zwei Paare setzt man leicht gleich: <code>test</code> und <code>[ ]</code> sind <strong>derselbe</strong> Befehl in zwei Schreibweisen. Und <code>$?</code> ist kein Befehl, sondern eine Variable, die die Shell nach jedem Befehl neu setzt.</p>
+<h3 id="ablauf">Der Ablauf</h3>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">1</span><div class="staffel-inhalt"><p class="staffel-wer">du</p><p class="staffel-text">Rufst das Skript auf: mit Pfad, über den <code>PATH</code> oder mit <code>bash</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>./hallo.sh</code></dd></div><div><dt>Mehr in</dt><dd><a href="#starten">Starten</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">2</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Prüft das x-Recht; ein SUID-Bit gilt bei Skripten nicht</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>Permission denied</code> ohne x</dd></div><div><dt>Mehr in</dt><dd><a href="#ort-rechte">Ort und Rechte</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Liest <code>#!</code> und startet den Interpreter als Kindprozess</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/bin/bash hallo.sh</code></dd></div><div><dt>Mehr in</dt><dd><a href="#starten">Starten</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">4</span><div class="staffel-inhalt"><p class="staffel-wer">Kind-Shell</p><p class="staffel-text">Arbeitet die Zeilen ab: Argumente, Eingaben, Tests, Verzweigungen, Schleifen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>if [ -d "$1" ]</code></dd></div><div><dt>Mehr in</dt><dd><a href="#argumente">Argumente</a> bis <a href="#schleifen">Schleifen</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">5</span><div class="staffel-inhalt"><p class="staffel-wer">Kind-Shell</p><p class="staffel-text">Endet mit <code>exit N</code> oder nach der letzten Zeile; meldet den Rückgabewert</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>exit 1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#exit">exit</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">6</span><div class="staffel-inhalt"><p class="staffel-wer">Aufrufer</p><p class="staffel-text">Liest den Rückgabewert und reagiert</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>./sicherung.sh \|\| mail …</code></dd></div><div><dt>Mehr in</dt><dd><a href="#verketten">Verketten</a></dd></div></dl></div></li></ol>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>./skript</code> und <code>bash skript</code></td>
+<td>braucht x-Recht; Interpreter aus der Shebang</td>
+<td>braucht nur Leserecht; Interpreter ist <code>bash</code>, die Shebang zählt nicht</td>
+</tr>
+<tr>
+<td><code>bash skript</code> und <code>source skript</code></td>
+<td>Kind-Shell: Variablen danach weg</td>
+<td>laufende Shell: Variablen bleiben</td>
+</tr>
+<tr>
+<td><code>$0</code> und <code>$1</code></td>
+<td>Name des Skripts</td>
+<td>erstes Argument</td>
+</tr>
+<tr>
+<td><code>=</code> und <code>-eq</code></td>
+<td>vergleicht Text</td>
+<td>vergleicht Zahlen</td>
+</tr>
+<tr>
+<td><code>while</code> und <code>until</code></td>
+<td>solange der Befehl gelingt</td>
+<td>solange er scheitert</td>
+</tr>
+<tr>
+<td><code>exit</code> und <code>exec</code></td>
+<td>beendet das Skript mit einem Rückgabewert</td>
+<td>ersetzt die Shell durch einen anderen Befehl</td>
+</tr>
+<tr>
+<td><code>$(befehl)</code> und <code>$((rechnung))</code></td>
+<td>Ausgabe eines Befehls einsetzen</td>
+<td>Ergebnis einer Rechnung einsetzen</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Aufruf → x-Recht → <code>#!</code> startet den Interpreter → Zeilen → <code>exit N</code> → der Aufrufer liest <code>$?</code>. <code>source</code> springt in die laufende Shell, <code>exec</code> kommt nicht zurück.</p>
+</blockquote>
+<h2 id="starten" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Ein Skript schreiben und starten</span></h2>
+<p><strong>Wo wir stehen.</strong> Die Schritte 1 bis 3 im <a href="#gesamtbild">Gesamtbild</a>: vom Aufruf bis zum laufenden Interpreter.</p>
+<p>Ein <strong>Skript</strong> ist eine Textdatei mit Befehlen, die eine Shell der Reihe nach ausführt. Du schreibst es mit einem Editor, machst es mit <code>chmod +x</code> ausführbar und startest es mit <code>./name</code>.</p>
+<p>Ihre erste Zeile nennt den Interpreter, danach folgen Befehle wie am Prompt — mit einem Unterschied: Das Skript läuft in einer eigenen, neuen Shell (<a href="#kind-shell">Kind-Shell</a>). Beim direkten Start liest der Kernel die ersten Zeichen der Datei. Findet er <code>#!</code>, startet er das genannte Programm und übergibt ihm die Datei — aus <code>./hallo.sh</code> wird <code>/bin/bash ./hallo.sh</code>. Die Endung <code>.sh</code> ist nur ein Brauch; Linux erkennt ein Skript an der Shebang, nicht am Namen. Andere Interpreter funktionieren genauso: <code>#!/usr/bin/python3</code> startet Python.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>Skript (shell script)</strong> ist eine Textdatei mit Befehlen, die eine Shell der Reihe nach ausführt. Die erste Zeile, die <strong>Shebang-Zeile</strong>, beginnt mit <code>#!</code> und nennt den Pfad des Interpreters, etwa <code>#!/bin/bash</code>.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#!/bin/bash</code></td>
+<td>Shebang (erste Zeile): die Bash mit allen Erweiterungen; für Skripte, die Bash-Eigenheiten nutzen</td>
+<td><code>#!/bin/bash</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>#!/bin/sh</code></td>
+<td>Shebang: eine einfache POSIX-Shell; bei Debian <code>dash</code>, bei Red Hat eine Bash im sh-Modus; für Skripte, die überall laufen sollen</td>
+<td><code>#!/bin/sh</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>chmod +x DATEI</code></td>
+<td>x-Recht setzen, damit das Skript direkt startet (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#symbolisch">104.5 › chmod</a>)</td>
+<td><code>chmod +x hallo.sh</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>./hallo.sh</code></td>
+<td>direkt starten; braucht das x-Recht; Interpreter aus der Shebang</td>
+<td><code>./hallo.sh</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hallo.sh</code> ohne Pfad</td>
+<td>braucht das x-Recht und das Verzeichnis im <code>PATH</code> (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#path">105.1 › PATH</a>); Interpreter aus der Shebang</td>
+<td><code>hallo.sh</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>bash hallo.sh</code>, <code>sh hallo.sh</code></td>
+<td>braucht nur das Leserecht; Interpreter ist der genannte, die Shebang ist dann nur ein Kommentar</td>
+<td><code>bash hallo.sh</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>source hallo.sh</code>, <code>. hallo.sh</code></td>
+<td>braucht das Leserecht; Interpreter ist die <strong>laufende</strong> Shell, ohne Kind (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#source">105.1 › source</a>)</td>
+<td><code>source hallo.sh</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>POSIX ist ein gemeinsamer Standard für Unix-Shells; <code>dash</code> ist eine kleine, schnelle Shell, die nur diesen Standard beherrscht. Zwei Shebang-Zeilen kommen in der Prüfung vor: <code>#!/bin/bash</code> und <code>#!/bin/sh</code>.</p>
+<p><strong>Praxis 1: ein Skript anlegen und mit <code>bash</code> starten</strong></p>
+<p><strong>Das Skript anlegen.</strong> Ein Skript schreibst du mit einem Texteditor, etwa <code>nano</code> (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#nano">103.8 › nano</a>) oder <code>vi</code> (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#vi">103.8 › vi</a>):</p>
+<ol>
+<li><code>nano hallo.sh</code> öffnet eine neue, leere Datei.</li>
+<li>Die vier Zeilen aus dem Kasten unten eintippen, die Shebang ganz oben in der ersten Zeile.</li>
+<li>Mit Strg+O speichern (Enter bestätigt den Namen), mit Strg+X beenden.</li>
+</ol>
+<p><code>cat</code> zeigt danach den Inhalt, <code>bash hallo.sh</code> führt das Skript aus:</p>
+<!--lab unset -f command_not_found_handle-->
+<!--lab printf '%s\n' '#!/bin/bash' '# Begrüßt das Konto und nennt den Wochentag' 'echo "Hallo, $USER"' 'echo "Heute ist $(date +%A)."' > hallo.sh-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat hallo.sh</span></span>
+<span class="t-zeile t-aus">#!/bin/bash</span>
+<span class="t-zeile t-aus"># Begrüßt das Konto und nennt den Wochentag</span>
+<span class="t-zeile t-aus">echo &quot;Hallo, $USER&quot;</span>
+<span class="t-zeile t-aus">echo &quot;Heute ist $(date +%A).&quot;</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash hallo.sh</span></span>
+<span class="t-zeile t-aus">Hallo, anna</span>
+<span class="t-zeile t-aus">Heute ist Wednesday.</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du das Skript</div><div class="legende-kopf"><span>Zeile</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>#!/bin/bash</code></div><div class="legende-text">Shebang: Dieses Skript führt <code>/bin/bash</code> aus</div></div><div class="legende-zeile"><div class="legende-ding"><code># Begrüßt …</code></div><div class="legende-text">Kommentar: ab <code>#</code> bis zum Zeilenende ignoriert die Shell alles. Auch die Shebang beginnt mit <code>#</code>; für die Bash ist sie ein Kommentar, gelesen wird sie nur vom Kernel beim direkten Start</div></div><div class="legende-zeile"><div class="legende-ding"><code>echo "Hallo, $USER"</code></div><div class="legende-text">ein gewöhnlicher Befehl; <code>$USER</code> ist das eigene Konto</div></div><div class="legende-zeile"><div class="legende-ding"><code>echo "Heute ist $(date +%A)."</code></div><div class="legende-text"><code>date</code> gibt Datum und Uhrzeit aus, <code>+%A</code> nur den Wochentag; <code>$( )</code> setzt diese Ausgabe ein (<a href="#befehlssubstitution">Befehlssubstitution</a>)</div></div></div>
+<ul>
+<li><strong><code>Hallo, anna</code> · <code>Heute ist Wednesday.</code>:</strong> <code>bash hallo.sh</code> startet eine neue Bash und gibt ihr die Datei zum Abarbeiten.</li>
+<li><strong>Leserecht genügt:</strong> Gestartet wird ja <code>bash</code>, das schon ausführbar ist; die Skriptdatei liest die Bash nur als Text, so wie <code>cat</code> eine Datei liest.</li>
+</ul>
+<p><strong>Praxis 2: direkt starten</strong></p>
+<p><strong>Direkt starten.</strong> Wie ein Programm startest du das Skript mit seinem Pfad. Im aktuellen Verzeichnis heißt das <code>./hallo.sh</code> (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#ausserhalb">103.1 › außerhalb des PATH</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./hallo.sh</span></span>
+<span class="t-zeile t-aus">bash: ./hallo.sh: Permission denied</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l hallo.sh</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 108 Dec  2 18:27 hallo.sh</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod +x hallo.sh</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./hallo.sh</span></span>
+<span class="t-zeile t-aus">Hallo, anna</span>
+<span class="t-zeile t-aus">Heute ist Wednesday.</span></code></pre></div>
+<ul>
+<li><strong><code>Permission denied</code>:</strong> Eine neue Datei hat kein <strong>x-Recht</strong> (execute, ausführen).</li>
+<li><strong><code>-rw-r--r--</code>:</strong> <code>ls -l</code> zeigt nur Lesen und Schreiben (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#eigentum">104.5 › ls -l lesen</a>).</li>
+<li><strong>Nach <code>chmod +x</code>:</strong> <code>chmod +x</code> setzt das x-Recht für Eigentümer, Gruppe und alle anderen (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#symbolisch">104.5 › chmod</a>). Jetzt läuft das Skript.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Erste Zeile <code>#!/bin/bash</code>. <code>chmod +x skript</code>, dann <code>./skript</code>. <code>bash skript</code> geht auch ohne x-Recht. <code>source skript</code> läuft in der eigenen Shell.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei der Shebang.</p>
+<ul>
+<li><strong>Bash-Zusätze unter <code>#!/bin/sh</code>:</strong> Ein Skript mit <code>#!/bin/sh</code>, das Bash-Zusätze wie den Here-String <code>&lt;&lt;&lt;</code> nutzt, kann unter Debian scheitern.</li>
+<li><strong>Ganz vorn:</strong> Die Shebang muss <strong>ganz am Anfang der ersten Zeile</strong> stehen, ohne Leerzeile und Leerzeichen davor.</li>
+<li><strong>Ohne Shebang:</strong> Fehlt sie, startet die aufrufende Shell eine Kopie von sich selbst als Kind-Shell und lässt sie das Skript ausführen — welcher Interpreter das ist, hängt dann von deiner Shell ab; verlassen kann man sich darauf nicht.</li>
+</ul>
+</blockquote>
+
+<h3 id="kind-shell">Jedes Skript läuft in einer Kind-Shell</h3>
+<p>Egal ob du <code>./hallo.sh</code> tippst, <code>hallo.sh</code> über den <code>PATH</code> oder <code>bash hallo.sh</code>: Deine Shell arbeitet das Skript <strong>nicht selbst</strong> ab. Sie startet dafür einen neuen Prozess, eine eigene Bash, die <strong>Kind-Shell</strong> (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#umgebung">103.1 › Kindprozess</a>), und wartet, bis sie fertig ist. Im Bild: Du gibst den Auftrag einer Aushilfe. Sie bekommt eine Kopie deiner Notizen mit, arbeitet an ihrem eigenen Tisch und geht danach — was sie an ihrem Tisch geändert hat, nimmt sie mit.</p>
+<p>Daraus folgen vier Regeln, die Einsteiger oft überraschen:</p>
+<ul>
+<li><strong>Nur exportierte Variablen kommen an</strong> (<code>export</code> macht eine Variable für Kindprozesse sichtbar, <a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#umgebung">103.1 › Umgebungsvariablen</a>). Was du am Prompt mit <code>ZIEL=/tmp</code> setzt, sieht das Skript nicht; mit <code>export ZIEL=/tmp</code> schon.</li>
+<li><strong>Nichts kommt zurück.</strong> Variablen, die das Skript setzt, und ein <code>cd</code> im Skript gelten nur in der Kind-Shell. Danach stehst du im selben Verzeichnis wie vorher.</li>
+<li><strong>Keine Aliase.</strong> Die Kind-Shell ist nicht interaktiv und liest <code>~/.bashrc</code> nicht (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#startdateien">105.1 › Startdateien</a>); im Skript schreibst du die vollen Befehle.</li>
+<li><strong><code>exit</code> beendet nur die Kind-Shell</strong>, nicht dein Terminal.</li>
+</ul>
+<p><strong>Praxis 3: was beim Skript ankommt und was zurückkommt</strong></p>
+<p>Das Skript <code>kind.sh</code> legst du an wie <code>hallo.sh</code> (Editor, dann <code>chmod +x kind.sh</code>). <code>$PWD</code> enthält das aktuelle Verzeichnis, wie <code>pwd</code> es ausgibt:</p>
+<!--lab printf '%s\n' '#!/bin/bash' 'echo "Skript sieht ZIEL=$ZIEL"' 'cd /tmp' 'NEU=gesetzt' 'echo "Skript steht in $PWD"' > kind.sh; chmod +x kind.sh-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat kind.sh</span></span>
+<span class="t-zeile t-aus">#!/bin/bash</span>
+<span class="t-zeile t-aus">echo &quot;Skript sieht ZIEL=$ZIEL&quot;</span>
+<span class="t-zeile t-aus">cd /tmp</span>
+<span class="t-zeile t-aus">NEU=gesetzt</span>
+<span class="t-zeile t-aus">echo &quot;Skript steht in $PWD&quot;</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ZIEL=/srv; ./kind.sh</span></span>
+<span class="t-zeile t-aus">Skript sieht ZIEL=</span>
+<span class="t-zeile t-aus">Skript steht in /tmp</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">export ZIEL; ./kind.sh</span></span>
+<span class="t-zeile t-aus">Skript sieht ZIEL=/srv</span>
+<span class="t-zeile t-aus">Skript steht in /tmp</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;Danach: PWD=$PWD, NEU=$NEU&quot;</span></span>
+<span class="t-zeile t-aus">Danach: PWD=/home/anna/skripte105, NEU=</span></code></pre></div>
+<ul>
+<li><strong><code>Skript sieht ZIEL=</code>:</strong> Ohne <code>export</code> sieht das Skript <code>ZIEL</code> nicht.</li>
+<li><strong><code>Skript sieht ZIEL=/srv</code>:</strong> Nach <code>export ZIEL</code> bekommt die Kind-Shell eine Kopie.</li>
+<li><strong><code>PWD=/home/anna/skripte105, NEU=</code>:</strong> Das <code>cd /tmp</code> und die Variable <code>NEU</code> sind mit der Kind-Shell verschwunden: Du stehst noch im alten Verzeichnis, <code>NEU</code> ist leer.</li>
+</ul>
+<p>Relative Pfade im Skript (<code>mkdir ordner</code>) beziehen sich übrigens auf das Verzeichnis, <strong>aus dem du es startest</strong>, nicht auf den Ort der Skriptdatei.</p>
+<p>Die eine Ausnahme ist <code>source skript</code> (bzw. <code>. skript</code>): Dann arbeitet deine eigene Shell die Zeilen ab, ohne Kind (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#source">105.1 › source</a>). Variablen und <code>cd</code> bleiben — aber auch ein <code>exit</code> im Skript trifft dann deine Shell und schließt das Terminal. Skripte mit <code>exit</code> startest du deshalb normal.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>./skript</code>, <code>skript</code>, <code>bash skript</code> = Kind-Shell: bekommt nur Exportiertes, gibt nichts zurück. <code>source skript</code> = eigene Shell.</p>
+</blockquote>
+<h3 id="ort-rechte">Ort, Eigentum und SUID</h3>
+<p>Wo ein Skript liegt und wem es gehört, entscheidet, wer es findet und wer es ändern kann.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/bin</code></td>
+<td>Ort nur für dich: <code>mkdir ~/bin</code>, Skript hineinlegen; nach dem nächsten Login startet es ohne <code>./</code> (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#path">105.1 › PATH</a>); im <code>PATH</code> bei Debian für Login-Shells, wenn es existiert</td>
+<td><code>~/bin/hallo.sh</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/usr/local/bin</code></td>
+<td>Ort für alle Konten; der Platz für selbst geschriebene Programme nach FHS (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#ablegen">104.7 › Wohin mit eigenen Dateien</a>); im <code>PATH</code></td>
+<td><code>/usr/local/bin/hallo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/usr/local/sbin</code></td>
+<td>Ort für Skripte für root; im <code>PATH</code> von root</td>
+<td><code>/usr/local/sbin/sicherung</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 4: ein Skript für root ablegen</strong></p>
+<p>Ein Skript, das root ausführt — von Hand, aus <code>cron</code> (ein Dienst, der Befehle zu festen Zeiten startet, <a href="a107_lt_02-systemaufgaben-per-zeitplanung-automatisieren.html#crontab">107.2 › Eigene Aufträge</a>) oder beim Start —, muss <strong>root gehören</strong> und darf nur für root schreibbar sein. Könnte ein normales Konto es ändern, würde es beim nächsten Lauf eigene Befehle mit root-Rechten ausführen lassen. So legst du ein Sicherungsskript <code>sicherung.sh</code> (es kommt im Kapitel <a href="#mail">Mail an root</a> vor) für root ab; im <code>PATH</code> lässt man die Endung <code>.sh</code> meist weg. Als root — <code>sudo</code> führt einen Befehl als root aus (Lernziel 110.1), <code>chown</code> ändert den Eigentümer (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#chown">104.5 › chown</a>):</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span></div><pre><code class="language-bash">sudo cp sicherung.sh /usr/local/sbin/sicherung
+sudo chown root:root /usr/local/sbin/sicherung
+sudo chmod 755 /usr/local/sbin/sicherung
+</code></pre></div>
+<ul>
+<li><strong><code>755</code></strong> heißt: Eigentümer lesen, schreiben, ausführen; alle anderen nur lesen und ausführen (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#oktal">104.5 › Oktal</a>).</li>
+</ul>
+<p><strong>Praxis 5: SUID bei Skripten</strong></p>
+<p><strong>SUID bei Skripten.</strong> Das <strong>SUID-Bit</strong> lässt ein Programm mit den Rechten seines Eigentümers laufen statt mit denen des Aufrufers (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#suid">104.5 › SUID</a>). Setzen lässt es sich auch auf ein Skript:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u+s hallo.sh</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l hallo.sh</span></span>
+<span class="t-zeile t-aus">-rwsr-xr-x 1 anna anna 108 Dec  2 18:27 hallo.sh</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u-s hallo.sh</span></span></code></pre></div>
+<ul>
+<li><strong><code>-rwsr-xr-x</code>:</strong> Das <code>s</code> an der x-Stelle des Eigentümers zeigt das Bit.</li>
+<li><strong>Linux beachtet es bei Skripten aber nicht:</strong> Startet der Kernel eine Datei über <code>#!</code>, ignoriert er SUID und SGID. Das Skript läuft mit den Rechten dessen, der es aufruft. Der Grund ist die Sicherheit: Jemand könnte das Skript genau in dem Moment austauschen, nachdem der Kernel es geprüft hat und bevor die Bash es liest. (SGID ist das Gegenstück für die Gruppe, <a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#sgid">104.5 › SGID</a>.)</li>
+<li><strong>Theorie</strong> (im Labor nicht vorführbar): Die Wirkung zeigt sich nur mit einem Skript, das root gehört; nach <code>execve(2)</code>, Abschnitt zu Interpreter-Skripten (01.12.2026).</li>
+</ul>
+<p>Wer einem normalen Konto erlauben will, ein Skript mit root-Rechten auszuführen, nimmt <code>sudo</code> (Lernziel 110.1).</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Eigene Skripte nach <code>~/bin</code>, für alle nach <code>/usr/local/bin</code>. Skripte für root: Eigentümer root, <code>chmod 755</code>. SUID wirkt bei Skripten unter Linux nicht.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei SUID-Skripten.</p>
+<ul>
+<li><strong>Ältere Unix-Systeme:</strong> Manche haben SUID bei Skripten beachtet; dort wäre ein schreibbares SUID-Skript ein offenes Tor zu root.</li>
+<li><strong>Linux:</strong> SUID wirkt bei Skripten nicht — die Gefahr bleibt trotzdem, wenn root selbst ein Skript startet, das andere ändern dürfen. Deshalb gilt überall: Skripte für root gehören root, schreibbar nur für root, ohne SUID.</li>
+</ul>
+</blockquote>
+
+<h2 id="argumente" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Argumente: Werte beim Aufruf mitgeben</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 im <a href="#gesamtbild">Gesamtbild</a>: Das Skript läuft und braucht Angaben von außen.</p>
+<p>Was du beim Aufruf hinter den Skriptnamen schreibst, steht im Skript als <strong>Positionsparameter</strong> bereit. Damit übernimmt ein Skript Werte vom Aufruf, statt sie fest einzubauen.</p>
+<p>Erst so wird ein Skript nützlich: Dasselbe Skript arbeitet heute mit dieser Datei und morgen mit einer anderen. Im Bild bekommt die Aushilfe mit dem Auftrag nummerierte Zettel mit Angaben: Zettel 1, Zettel 2 und so weiter. Die Shell legt die Wörter des Aufrufs der Reihe nach in die Variablen <code>$1</code>, <code>$2</code> … Dieselben Namen kennst du aus den Funktionen (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#funktionen">105.1 › Funktionen</a>).</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$0</code></td>
+<td>den Namen, unter dem das Skript aufgerufen wurde</td>
+<td><code>echo "Skript:  $0"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>$1</code>, <code>$2</code> … <code>$9</code></td>
+<td>das erste, zweite … neunte Argument</td>
+<td><code>echo "Erstes:  $1"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>${10}</code></td>
+<td>das zehnte; ab zwei Ziffern mit geschweiften Klammern, sonst wäre <code>$10</code> gleich <code>$1</code> und eine <code>0</code></td>
+<td><code>echo "${10}"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>$#</code></td>
+<td>die Anzahl der Argumente</td>
+<td><code>echo "Anzahl:  $#"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>"$@"</code></td>
+<td>alle Argumente, jedes für sich, auch wenn eines Leerzeichen enthält</td>
+<td><code>echo "Alle:    $@"</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zum Mitmachen:</strong> Jedes Skript in den folgenden Kästen legst du selbst an: <code>nano NAME.sh</code>, den Inhalt aus dem <code>cat</code>-Kasten abtippen, speichern, dann <code>chmod +x NAME.sh</code>.</p>
+<p><strong>Praxis 1: Argumente übergeben</strong></p>
+<p>Das Skript <code>argumente.sh</code> zeigt, was in welcher Variablen ankommt; der zweite Aufruf fasst zwei Wörter mit Anführungszeichen zusammen:</p>
+<!--lab printf '%s\n' '#!/bin/bash' 'echo "Skript:  $0"' 'echo "Erstes:  $1"' 'echo "Zweites: $2"' 'echo "Anzahl:  $#"' 'echo "Alle:    $@"' > argumente.sh; chmod +x argumente.sh-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat argumente.sh</span></span>
+<span class="t-zeile t-aus">#!/bin/bash</span>
+<span class="t-zeile t-aus">echo &quot;Skript:  $0&quot;</span>
+<span class="t-zeile t-aus">echo &quot;Erstes:  $1&quot;</span>
+<span class="t-zeile t-aus">echo &quot;Zweites: $2&quot;</span>
+<span class="t-zeile t-aus">echo &quot;Anzahl:  $#&quot;</span>
+<span class="t-zeile t-aus">echo &quot;Alle:    $@&quot;</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./argumente.sh Apfel Birne Kirsche</span></span>
+<span class="t-zeile t-aus">Skript:  ./argumente.sh</span>
+<span class="t-zeile t-aus">Erstes:  Apfel</span>
+<span class="t-zeile t-aus">Zweites: Birne</span>
+<span class="t-zeile t-aus">Anzahl:  3</span>
+<span class="t-zeile t-aus">Alle:    Apfel Birne Kirsche</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./argumente.sh &quot;Apfel Birne&quot; Kirsche</span></span>
+<span class="t-zeile t-aus">Skript:  ./argumente.sh</span>
+<span class="t-zeile t-aus">Erstes:  Apfel Birne</span>
+<span class="t-zeile t-aus">Zweites: Kirsche</span>
+<span class="t-zeile t-aus">Anzahl:  2</span>
+<span class="t-zeile t-aus">Alle:    Apfel Birne Kirsche</span></code></pre></div>
+<ul>
+<li><strong><code>Skript:  ./argumente.sh</code>:</strong> <code>$0</code> ist der Name, unter dem das Skript aufgerufen wurde.</li>
+<li><strong><code>Anzahl:  2</code> im zweiten Aufruf:</strong> Die Anführungszeichen halten <code>Apfel Birne</code> zusammen: Das ist <strong>ein</strong> Argument, <code>$#</code> ist 2.</li>
+<li><strong><code>Alle:</code> sieht beide Male gleich aus:</strong> <code>"$@"</code> bewahrt die Grenzen, wenn es die Argumente weitergibt; <code>echo</code> zeigt sie nicht, weil es alles mit Leerzeichen verbindet. Sichtbar wird es mit einer Schleife (<a href="#for">for</a>).</li>
+<li><strong>Fehlt ein Argument,</strong> ist seine Variable einfach leer.</li>
+</ul>
+<p>Variablen im Skript legst du an wie am Prompt: <code>name=wert</code>, ohne Leerzeichen um <code>=</code> (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#variablen">103.1 › Variablen</a>). Üblich sind Großbuchstaben für Werte, die das ganze Skript benutzt: <code>ZIEL=/sicherung</code>. Ausgaben gestalten wie am Prompt: <code>echo -n</code> lässt den Zeilenumbruch weg, <code>echo -e</code> deutet <code>\n</code> und <code>\t</code> (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#echo">103.1 › echo</a>).</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>$0</code> Skriptname, <code>$1</code> erstes Argument, <code>$#</code> Anzahl, <code>"$@"</code> alle. Ab dem zehnten <code>${10}</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="argumente-ergaenzung">Argumente <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Variable</span><span>enthält</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>$$</code></div><div class="legende-text">die PID der laufenden Shell bzw. des Skripts <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>$!</code></div><div class="legende-text">die PID des zuletzt <strong>in den Hintergrund</strong> gestarteten Befehls (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#jobsteuerung">103.5 › Jobsteuerung</a>) <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>$*</code></div><div class="legende-text">alle Argumente; in <code>"$*"</code> zu <strong>einem</strong> Wort verbunden, ohne Anführungszeichen wie <code>$@</code> in Wörter zerlegt <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>$_</code></div><div class="legende-text">das letzte Argument des vorigen Befehls <span class="merker-erg">Ergänzung</span></div></div></div>
+</section><h2 id="befehlssubstitution" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Ausgaben einsetzen: Befehlssubstitution</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 im <a href="#gesamtbild">Gesamtbild</a>: Das Skript braucht ein Ergebnis eines anderen Befehls.</p>
+<p>Die <strong>Befehlssubstitution</strong> setzt die Ausgabe eines Befehls an ihre Stelle in der Zeile (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#befehlssubstitution">103.4 › Befehlssubstitution</a>). In Skripten landet das Ergebnis meist in einer Variablen.</p>
+<p>Die Shell führt den inneren Befehl zuerst aus und setzt seine Ausgabe in die Zeile ein; erst dann läuft die ganze Zeile. Im Bild fragt die Aushilfe kurz einen Kollegen und schreibt dessen Antwort in ihren Auftrag. Zwei Schreibweisen, ein Vorgang:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$(befehl)</code></td>
+<td>heutige Form, lässt sich verschachteln</td>
+<td><code>KERNEL=$(uname -r)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>`befehl`</code></td>
+<td>ältere Form mit Backticks, in alten Skripten</td>
+<td><code>HEUTE=`date +%F`</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: Ausgaben in Variablen</strong></p>
+<p>Wir heben die Kernelversion und das Datum in zwei Variablen auf und geben sie aus:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">KERNEL=$(uname -r)</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">HEUTE=`date +%F`</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;Kernel $KERNEL am $HEUTE&quot;</span></span>
+<span class="t-zeile t-aus">Kernel 6.8.0-149-generic am 2026-12-02</span></code></pre></div>
+<ul>
+<li><strong><code>Kernel 6.8.0-149-generic am 2026-12-02</code>:</strong> <code>uname -r</code> und <code>date +%F</code> laufen, ihre Ausgaben werden zu den Werten der beiden Variablen. <code>date +%F</code> liefert das Datum als Jahr-Monat-Tag (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#befehlssubstitution">103.4 › Befehlssubstitution</a>).</li>
+<li><strong>Typisch</strong> ist ein Dateiname mit Datum: <code>tar -czf sicherung-$(date +%F).tar.gz ~/dokumente</code> packt das Verzeichnis <code>~/dokumente</code> (ein beliebiges Beispiel) in ein Archiv mit dem heutigen Datum im Namen (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#tar">103.3 › tar</a>).</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>VAR=$(befehl)</code> hebt eine Ausgabe auf. Backticks sind die alte Schreibweise desselben.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei der Befehlssubstitution.</p>
+<ul>
+<li><strong>Einfache Anführungszeichen:</strong> Darin ersetzt die Shell nichts: <code>echo '$(date)'</code> gibt den Text <code>$(date)</code> aus.</li>
+<li><strong>Nicht verwechseln mit <code>$(( … ))</code></strong> — das rechnet (<a href="#while">while</a>).</li>
+</ul>
+</blockquote>
+
+<h2 id="read" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Eingaben lesen: <code>read</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 im <a href="#gesamtbild">Gesamtbild</a>: Das Skript fragt während des Laufs nach einem Wert.</p>
+<p><strong><code>read</code></strong> fragt während des Laufs nach einem Wert und legt die Antwort in einer Variablen ab. So kommt eine Angabe ins Skript, die beim Aufruf noch nicht feststand.</p>
+<p>Argumente stehen schon beim Aufruf fest. Manchmal soll aber ein Mensch erst unterwegs etwas eintippen, oder das Skript liest eine Datei Zeile für Zeile. Im Bild hält die Aushilfe mitten in der Arbeit inne, fragt nach und schreibt die Antwort auf einen Zettel mit Namen. <strong>Argument oder <code>read</code>?</strong> Argumente (<code>$1</code>), wenn das Skript ohne Rückfrage laufen soll — aus <code>cron</code>, aus einem anderen Skript. <code>read</code>, wenn ein Mensch davorsitzt oder eine Datei Zeile für Zeile gelesen wird (<a href="#while">while</a>).</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>read NAME</code></strong> liest eine Zeile von der Standardeingabe (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#kanaele">103.4 › Kanäle</a>), meist der Tastatur, und legt sie in der Variablen <code>NAME</code> ab. Mit mehreren Namen teilt es die Zeile an Leerzeichen und Tabs auf; was übrig bleibt, landet in der <strong>letzten</strong> Variablen.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read NAME</code></td>
+<td>eine Zeile in <code>NAME</code></td>
+<td><code>read VORNAME</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>read A B</code></td>
+<td>erstes Wort in <code>A</code>, der Rest in <code>B</code></td>
+<td><code>read VORNAME NACHNAME</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>read</code></td>
+<td>ohne Namen: die Zeile steht in <code>REPLY</code></td>
+<td><code>read</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>read -p "Text: " NAME</code></td>
+<td>mit Eingabeaufforderung</td>
+<td><code>read -p "Vorname und Nachname: " VORNAME NACHNAME</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: Vor- und Nachname erfragen</strong></p>
+<p>Das Skript <code>frage.sh</code> fragt nach zwei Namen und gibt sie getrennt aus:</p>
+<!--lab printf '%s\n' '#!/bin/bash' 'read -p "Vorname und Nachname: " VORNAME NACHNAME' 'echo "Vorname:  $VORNAME"' 'echo "Nachname: $NACHNAME"' > frage.sh; chmod +x frage.sh-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat frage.sh</span></span>
+<span class="t-zeile t-aus">#!/bin/bash</span>
+<span class="t-zeile t-aus">read -p &quot;Vorname und Nachname: &quot; VORNAME NACHNAME</span>
+<span class="t-zeile t-aus">echo &quot;Vorname:  $VORNAME&quot;</span>
+<span class="t-zeile t-aus">echo &quot;Nachname: $NACHNAME&quot;</span></code></pre></div>
+<p>Am Bildschirm sieht der Lauf so aus; nach dem Doppelpunkt tippt der Benutzer <code>Anna Maria Schmidt</code> und Enter:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">$ ./frage.sh
+Vorname und Nachname: Anna Maria Schmidt
+Vorname:  Anna
+Nachname: Maria Schmidt
+</pre></div>
+<ul>
+<li><strong><code>Vorname:  Anna</code>:</strong> <code>Anna</code> landet in <code>VORNAME</code>.</li>
+<li><strong><code>Nachname: Maria Schmidt</code>:</strong> Für <code>NACHNAME</code> bleibt der Rest, weil es die letzte Variable ist.</li>
+<li><strong><code>Vorname und Nachname:</code>:</strong> <code>-p "Text"</code> zeigt die Eingabeaufforderung vor der Eingabe an.</li>
+</ul>
+<p><strong>Praxis 2: die Eingabe umleiten</strong></p>
+<p><code>read</code> liest von der Standardeingabe; die lässt sich umleiten (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#here-string">103.4 › Here-String</a>). Dann erscheint die Eingabeaufforderung nicht, weil die Eingabe nicht vom Terminal kommt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./frage.sh &lt;&lt;&lt; &quot;Ben Bauer&quot;</span></span>
+<span class="t-zeile t-aus">Vorname:  Ben</span>
+<span class="t-zeile t-aus">Nachname: Bauer</span></code></pre></div>
+<ul>
+<li><strong>Keine Eingabeaufforderung:</strong> Die Zeile kommt aus dem Here-String, nicht vom Terminal; <code>read</code> verteilt sie wie getippt auf die beiden Variablen.</li>
+</ul>
+<p><strong>Praxis 3: ohne Variablennamen</strong></p>
+<p>Ohne Variablennamen landet die ganze Zeile in der Variablen <code>REPLY</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">read &lt;&lt;&lt; &quot;eine ganze Zeile&quot;; echo &quot;$REPLY&quot;</span></span>
+<span class="t-zeile t-aus">eine ganze Zeile</span></code></pre></div>
+<p><strong>Praxis 4: wo die Variablen leben</strong></p>
+<p><strong>Wo leben die Variablen?</strong> <code>frage.sh</code> läuft in einer Kind-Shell (<a href="#starten">Starten</a>). <code>VORNAME</code> und <code>NACHNAME</code> gibt es nur dort; endet das Skript, sind sie weg. Tippst du <code>read</code> dagegen direkt am Prompt, landet die Variable in deiner eigenen Shell und bleibt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./frage.sh &lt;&lt;&lt; &quot;Ben Bauer&quot;; echo &quot;danach: $VORNAME&quot;</span></span>
+<span class="t-zeile t-aus">Vorname:  Ben</span>
+<span class="t-zeile t-aus">Nachname: Bauer</span>
+<span class="t-zeile t-aus">danach: </span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">read VORNAME &lt;&lt;&lt; &quot;Clara&quot;; echo &quot;am Prompt: $VORNAME&quot;</span></span>
+<span class="t-zeile t-aus">am Prompt: Clara</span></code></pre></div>
+<ul>
+<li><strong><code>danach:</code> leer:</strong> Nach dem Skript ist <code>VORNAME</code> in deiner Shell leer.</li>
+<li><strong><code>am Prompt: Clara</code>:</strong> Nach <code>read</code> am Prompt steht <code>Clara</code> darin.</li>
+<li><strong>Sollen die Werte eines Skripts in deiner Shell bleiben,</strong> startest du es mit <code>source</code> — dann läuft es ohne Kind-Shell (<a href="#kind-shell">Kind-Shell</a>).</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>read A B</code> — erstes Wort nach <code>A</code>, Rest nach <code>B</code>. Ohne Namen in <code>REPLY</code>. <code>-p</code> fragt mit Text.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfall bei <code>read</code>.</p>
+<ul>
+<li><strong><code>read</code> in einer Pipe:</strong> Dieselbe Falle hat die Pipe: Jedes Glied einer Pipe läuft in einer eigenen Kind-Shell, deshalb ist <code>VORNAME</code> nach <code>echo Clara | read VORNAME</code> wieder leer. Der Here-String <code>&lt;&lt;&lt;</code> vermeidet das.</li>
+</ul>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="eingaben-lesen-ergaenzung">Eingaben lesen <span class="merker-erg">Ergänzung</span></h3>
+<p><code>read -s NAME</code> zeigt die Eingabe nicht an, etwa für ein Passwort.</p>
+</section><h2 id="exit" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Rückgabewerte: <code>exit</code> und <code>$?</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 5 im <a href="#gesamtbild">Gesamtbild</a>: Das Skript meldet, wie es gelaufen ist.</p>
+<p>Jeder Befehl meldet beim Ende eine Zahl, den <strong>Rückgabewert</strong>: 0 heißt Erfolg, jede andere Zahl von 1 bis 255 einen Fehler. Mit <strong><code>exit N</code></strong> meldet ein Skript seinen eigenen.</p>
+<p><code>$?</code> zeigt ihn für den letzten Befehl (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#rueckgabewert">103.1 › Rückgabewert</a>). Im Bild ist er die Rückmeldung der Aushilfe: erledigt oder nicht. Den Rückgabewert liest jeder, der dein Skript startet: <code>&amp;&amp;</code> und <code>||</code> am Prompt, ein <code>if</code> in einem anderen Skript, <code>cron</code>, ein Dienst. Endet dein Skript im Fehlerfall ohne <code>exit 1</code>, meldet es womöglich 0 — dann hält jeder es für gelungen.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>exit N</code></strong> beendet ein Skript mit dem <strong>Rückgabewert (exit status)</strong> <code>N</code>. <code>exit 0</code> meldet Erfolg, <code>exit 1</code> und höher einen Fehler.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exit N</code></td>
+<td>beendet das Skript sofort mit dem Rückgabewert <code>N</code>; ohne <code>exit</code> gilt der Rückgabewert des <strong>letzten</strong> Befehls im Skript</td>
+<td><code>exit 3</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>$?</code></td>
+<td>der Rückgabewert des unmittelbar vorigen Befehls</td>
+<td><code>echo $?</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: ein Skript meldet einen Fehler</strong></p>
+<p>Das Skript <code>fehler.sh</code> bricht mit <code>exit 3</code> ab; zum Vergleich meldet auch <code>ls</code> einen Fehler:</p>
+<!--lab printf '%s\n' '#!/bin/bash' 'echo "Etwas ging schief."' 'exit 3' 'echo "Diese Zeile läuft nie."' > fehler.sh; chmod +x fehler.sh-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat fehler.sh</span></span>
+<span class="t-zeile t-aus">#!/bin/bash</span>
+<span class="t-zeile t-aus">echo &quot;Etwas ging schief.&quot;</span>
+<span class="t-zeile t-aus">exit 3</span>
+<span class="t-zeile t-aus">echo &quot;Diese Zeile läuft nie.&quot;</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./fehler.sh; echo &quot;Rückgabewert: $?&quot;</span></span>
+<span class="t-zeile t-aus">Etwas ging schief.</span>
+<span class="t-zeile t-aus">Rückgabewert: 3</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /gibt-es-nicht; echo &quot;Rückgabewert: $?&quot;</span></span>
+<span class="t-zeile t-aus">ls: cannot access '/gibt-es-nicht': No such file or directory</span>
+<span class="t-zeile t-aus">Rückgabewert: 2</span></code></pre></div>
+<ul>
+<li><strong><code>Rückgabewert: 3</code>:</strong> <code>exit 3</code> beendet das Skript; die letzte Zeile läuft nie. <code>$?</code> zeigt 3.</li>
+<li><strong><code>Rückgabewert: 2</code>:</strong> Auch <code>ls</code> meldet einen Fehler, hier mit der Zahl 2. Welche Zahl ein Programm für welchen Fehler nimmt, steht in seiner Manpage. Sicher ist nur: 0 = Erfolg.</li>
+</ul>
+<p><strong>Praxis 2: <code>$?</code> wird überschrieben</strong></p>
+<p><code>$?</code> gilt nur für den <strong>unmittelbar</strong> vorigen Befehl; schon ein <code>echo</code> dazwischen setzt ihn neu:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /gibt-es-nicht 2&gt;/dev/null; echo $?; echo $?</span></span>
+<span class="t-zeile t-aus">2</span>
+<span class="t-zeile t-aus">0</span></code></pre></div>
+<ul>
+<li><strong><code>2</code>, dann <code>0</code>:</strong> Das erste <code>echo</code> zeigt den Fehler von <code>ls</code> (2), das zweite den Erfolg des ersten <code>echo</code> (0). <code>2&gt;/dev/null</code> wirft dabei nur die Fehlermeldung weg (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#dev-null">103.4 › /dev/null</a>).</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>0 = Erfolg, 1–255 = Fehler. <code>exit N</code> setzt ihn, <code>$?</code> liest ihn — gleich danach, denn der nächste Befehl überschreibt ihn.</p>
+</blockquote>
+<h2 id="test" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Bedingungen prüfen: <code>test</code> und <code>[ ]</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 im <a href="#gesamtbild">Gesamtbild</a>: Bevor das Skript entscheidet, stellt es eine Prüffrage.</p>
+<p>Mit <strong><code>test</code></strong> stellt ein Skript eine Prüffrage: Gibt es die Datei, ist die Variable leer, ist die Zahl größer? Mit der Antwort entscheiden danach <code>if</code> und <code>while</code>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>test AUSDRUCK</code></strong> prüft eine Bedingung und gibt nichts aus. Die Antwort steckt allein im Rückgabewert: 0 = wahr, 1 = falsch. <strong><code>[ AUSDRUCK ]</code></strong> ist derselbe Befehl in anderer Schreibweise; die schließende Klammer gehört dazu.</p>
+</blockquote>
+<p>Warum die Leerzeichen? <code>[</code> ist der <strong>Name eines Befehls</strong>, <code>]</code> sein letztes Argument. Wie bei jedem Befehl trennen Leerzeichen den Namen von den Argumenten: <code>[ -d /etc ]</code> ist der Befehl <code>[</code> mit den Argumenten <code>-d</code>, <code>/etc</code> und <code>]</code>. Ist der Ausdruck selbst fehlerhaft, meldet <code>test</code> den Rückgabewert 2.</p>
+<p>Im Bild ist <code>test</code> eine Ja-Nein-Frage, auf die nur mit Nicken oder Kopfschütteln geantwortet wird: Es erscheint keine Ausgabe, nur der Rückgabewert.</p>
+<p><strong>Dateien prüfen:</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wahr, wenn die Datei …</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-e DATEI</code></td>
+<td>existiert</td>
+<td><code>[ -e /etc/hostname ]</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-f DATEI</code></td>
+<td>existiert und eine normale Datei ist</td>
+<td><code>[ -f /etc/hostname ]</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-d DATEI</code></td>
+<td>existiert und ein Verzeichnis ist</td>
+<td><code>[ -d /etc ]</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-r</code> · <code>-w</code> · <code>-x DATEI</code></td>
+<td>für dich lesbar · schreibbar · ausführbar ist</td>
+<td><code>[ -x hallo.sh ]</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-s DATEI</code></td>
+<td>existiert und nicht leer ist</td>
+<td><code>[ -s /etc/hostname ]</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zeichenketten und Zahlen prüfen:</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wahr, wenn</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-z "$A"</code></td>
+<td><code>A</code> leer ist (zero)</td>
+<td><code>[ -z "$NAME" ]</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-n "$A"</code></td>
+<td><code>A</code> nicht leer ist</td>
+<td><code>[ -n "$NAME" ]</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>"$A" = "$B"</code> · <code>"$A" != "$B"</code></td>
+<td>die Texte gleich · ungleich sind</td>
+<td><code>[ "12" = "012" ]</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ZAHL1 -eq ZAHL2</code> · <code>-ne</code></td>
+<td>die Zahlen gleich · ungleich sind (equal, not equal)</td>
+<td><code>[ 12 -eq 012 ]</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-lt</code> · <code>-le</code></td>
+<td>kleiner · kleiner oder gleich (less than, less or equal)</td>
+<td><code>[ 3 -lt 7 ]</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-gt</code> · <code>-ge</code></td>
+<td>größer · größer oder gleich (greater than, greater or equal)</td>
+<td><code>[ 12 -gt 9 ]</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>! AUSDRUCK</code></td>
+<td>der Ausdruck falsch ist</td>
+<td><code>[ ! -e /gibt-es-nicht ]</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: zwei Schreibweisen, ein Befehl</strong></p>
+<p>In Skripten tippst du meist die Klammern:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">test -d /etc; echo $?</span></span>
+<span class="t-zeile t-aus">0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">[ -d /etc ]; echo $?</span></span>
+<span class="t-zeile t-aus">0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">[ -f /etc ]; echo $?</span></span>
+<span class="t-zeile t-aus">1</span></code></pre></div>
+<ul>
+<li><strong><code>0</code>, <code>0</code>, <code>1</code>:</strong> <code>/etc</code> ist ein Verzeichnis: <code>-d</code> ist wahr (0), <code>-f</code> für „normale Datei“ falsch (1).</li>
+</ul>
+<p><strong>Praxis 2: Text und Zahlen</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">NAME=&quot;&quot;; [ -z &quot;$NAME&quot; ]; echo $?</span></span>
+<span class="t-zeile t-aus">0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">[ 12 -gt 9 ]; echo $?</span></span>
+<span class="t-zeile t-aus">0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">[ &quot;12&quot; = &quot;012&quot; ]; echo $?</span></span>
+<span class="t-zeile t-aus">1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">[ 12 -eq 012 ]; echo $?</span></span>
+<span class="t-zeile t-aus">0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">[ ! -e /gibt-es-nicht ]; echo $?</span></span>
+<span class="t-zeile t-aus">0</span></code></pre></div>
+<ul>
+<li><strong>Erste <code>0</code>:</strong> <code>NAME</code> ist leer: <code>-z</code> ist wahr.</li>
+<li><strong>Zweite <code>0</code>:</strong> 12 ist größer als 9.</li>
+<li><strong><code>1</code>:</strong> Als <strong>Text</strong> sind <code>12</code> und <code>012</code> verschieden …</li>
+<li><strong>Dritte <code>0</code>:</strong> … als <strong>Zahl</strong> gleich.</li>
+<li><strong>Letzte <code>0</code>:</strong> <code>!</code> dreht das Ergebnis um: Die Datei existiert nicht, also ist der Test wahr.</li>
+</ul>
+<p><strong>Praxis 3: drei Fehler, die jeder einmal macht</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">[-d /etc ]</span></span>
+<span class="t-zeile t-aus">bash: [-d: command not found</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">LEER=&quot;&quot;; [ $LEER = &quot;ja&quot; ]</span></span>
+<span class="t-zeile t-aus">bash: [: =: unary operator expected</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">[ 3 &gt; 7 ]; echo $?; ls</span></span>
+<span class="t-zeile t-aus">0</span>
+<span class="t-zeile t-aus">7  argumente.sh  fehler.sh  frage.sh  hallo.sh  kind.sh</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>was schiefgeht</span></div><div class="legende-zeile"><div class="legende-ding"><code>[-d /etc ]</code></div><div class="legende-text">ohne Leerzeichen hinter <code>[</code> sucht die Shell einen Befehl namens <code>[-d</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>[ $LEER = "ja" ]</code></div><div class="legende-text">ohne Anführungszeichen verschwindet die leere Variable; <code>[</code> sieht nur <code>= ja</code> und meldet „unary operator expected“ (es fehlt ein Wert vor dem <code>=</code>). Mit <code>"$LEER"</code> klappt es</div></div><div class="legende-zeile"><div class="legende-ding"><code>[ 3 &gt; 7 ]</code></div><div class="legende-text"><code>&gt;</code> ist eine Umleitung: Die Shell legt eine leere Datei <code>7</code> an (<code>ls</code> zeigt sie), und <code>[ 3 ]</code> ist wahr — mit nur einem Wert prüft <code>[</code> lediglich, ob er nicht leer ist. Zahlen vergleicht <code>-gt</code></div></div></div>
+<!--lab rm -f 7-->
+
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>test</code> = <code>[ ]</code>, Antwort nur im Rückgabewert. Dateien: <code>-e -f -d -r -w -x -s</code>. Text: <code>-z -n = !=</code>. Zahlen: <code>-eq -ne -lt -le -gt -ge</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Das Wichtigste aus den drei Fehlern.</p>
+<ul>
+<li><strong>Leerzeichen innen:</strong> In <code>[ … ]</code> stehen Leerzeichen hinter <code>[</code> und vor <code>]</code>.</li>
+<li><strong>Variablen in <code>"…"</code>:</strong> Sonst verschwindet eine leere Variable.</li>
+<li><strong>Zahlen mit <code>-eq</code>, <code>-lt</code>, <code>-gt</code>:</strong> <code>&gt;</code> und <code>&lt;</code> wären Umleitungen.</li>
+</ul>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="test-ergaenzung">Tests <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Test</span><span>wahr, wenn</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-L DATEI</code>, <code>-h DATEI</code></div><div class="legende-text">ein symbolischer Link <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-b</code> · <code>-c</code> · <code>-p</code> · <code>-S</code></div><div class="legende-text">Blockgerät · Zeichengerät · benannte Pipe · Socket <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-u</code> · <code>-g</code> · <code>-k</code></div><div class="legende-text">SUID · SGID · Sticky Bit gesetzt <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-O</code> · <code>-G</code></div><div class="legende-text">gehört dir · deiner Gruppe <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>DATEI1 -nt DATEI2</code> · <code>-ot</code></div><div class="legende-text">neuer · älter als (newer, older than) <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-a DATEI</code></div><div class="legende-text">in der Bash veraltet für <code>-e</code>; <code>-a</code> und <code>-o</code> <strong>zwischen</strong> zwei Tests heißen „und“ bzw. „oder“, ebenfalls veraltet — besser <code>[ … ] &amp;&amp; [ … ]</code> <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>\&lt;</code>, <code>\&gt;</code></div><div class="legende-text">Texte nach Zeichenfolge vergleichen; ohne <code>\</code> wären es Umleitungen <span class="merker-erg">Ergänzung</span></div></div></div>
+</section><h2 id="if" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Verzweigen: <code>if</code> und <code>case</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 im <a href="#gesamtbild">Gesamtbild</a>: Das Skript wählt nach der Prüffrage einen Weg — eine Weiche.</p>
+<p><strong><code>if</code></strong> ist eine Weiche: Je nach Antwort einer Prüffrage läuft der eine oder der andere Block.</p>
+<p>Ein Skript soll nicht immer dasselbe tun: Fehlt ein Argument, gibt es eine Hilfe aus; ein Verzeichnis behandelt es anders als eine Datei. Die Prüffrage stellt ein Befehl, meist <code>[ … ]</code>. <code>if</code> prüft aber den Rückgabewert <strong>jedes</strong> Befehls, nicht nur von <code>test</code>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>if BEFEHL; then …; fi</code></strong> führt den Block nach <code>then</code> nur aus, wenn <code>BEFEHL</code> den Rückgabewert 0 meldet. <code>elif</code> prüft eine weitere Bedingung, <code>else</code> gilt, wenn keine zutraf. <code>fi</code> (if rückwärts) schließt ab.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if BEFEHL; then</code></td>
+<td>den folgenden Block nur ausführen, wenn <code>BEFEHL</code> 0 meldet</td>
+<td><code>if [ -d "$1" ]; then</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>elif BEFEHL; then</code></td>
+<td>sonst eine weitere Bedingung prüfen</td>
+<td><code>elif [ -f "$1" ]; then</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>else</code></td>
+<td>gilt, wenn keine Bedingung zutraf</td>
+<td><code>else</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>fi</code></td>
+<td>schließt die Weiche ab (if rückwärts)</td>
+<td><code>fi</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: eine Weiche mit drei Wegen</strong></p>
+<p>Das Skript <code>pruefe.sh</code> sagt, ob ein Pfad ein Verzeichnis, eine Datei oder nicht vorhanden ist; ohne Argument gibt es eine Hilfe aus:</p>
+<!--lab printf '%s\n' '#!/bin/bash' 'if [ $# -lt 1 ]; then' '    echo "Aufruf: $0 PFAD"' '    exit 1' 'fi' 'if [ -d "$1" ]; then' '    echo "$1 ist ein Verzeichnis."' 'elif [ -f "$1" ]; then' '    echo "$1 ist eine Datei."' 'else' '    echo "$1 gibt es nicht."' 'fi' > pruefe.sh; chmod +x pruefe.sh-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat pruefe.sh</span></span>
+<span class="t-zeile t-aus">#!/bin/bash</span>
+<span class="t-zeile t-aus">if [ $# -lt 1 ]; then</span>
+<span class="t-zeile t-aus">    echo &quot;Aufruf: $0 PFAD&quot;</span>
+<span class="t-zeile t-aus">    exit 1</span>
+<span class="t-zeile t-aus">fi</span>
+<span class="t-zeile t-aus">if [ -d &quot;$1&quot; ]; then</span>
+<span class="t-zeile t-aus">    echo &quot;$1 ist ein Verzeichnis.&quot;</span>
+<span class="t-zeile t-aus">elif [ -f &quot;$1&quot; ]; then</span>
+<span class="t-zeile t-aus">    echo &quot;$1 ist eine Datei.&quot;</span>
+<span class="t-zeile t-aus">else</span>
+<span class="t-zeile t-aus">    echo &quot;$1 gibt es nicht.&quot;</span>
+<span class="t-zeile t-aus">fi</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./pruefe.sh; echo $?</span></span>
+<span class="t-zeile t-aus">Aufruf: ./pruefe.sh PFAD</span>
+<span class="t-zeile t-aus">1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./pruefe.sh /etc</span></span>
+<span class="t-zeile t-aus">/etc ist ein Verzeichnis.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./pruefe.sh /etc/hostname</span></span>
+<span class="t-zeile t-aus">/etc/hostname ist eine Datei.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./pruefe.sh /gibt-es-nicht</span></span>
+<span class="t-zeile t-aus">/gibt-es-nicht gibt es nicht.</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du das Skript</div><div class="legende-kopf"><span>Teil</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>if [ $# -lt 1 ]; then … fi</code></div><div class="legende-text">weniger als ein Argument: eine Aufruf-Hilfe (usage) ausgeben, die die erwarteten Argumente nennt, und mit <code>exit 1</code> abbrechen, weil falsch aufgerufen. <code>$#</code> ist nie leer (mindestens 0), deshalb geht es hier ohne Anführungszeichen</div></div><div class="legende-zeile"><div class="legende-ding"><code>if [ -d "$1" ]; then</code></div><div class="legende-text">ist das erste Argument ein Verzeichnis?</div></div><div class="legende-zeile"><div class="legende-ding"><code>elif [ -f "$1" ]; then</code></div><div class="legende-text">sonst: ist es eine Datei?</div></div><div class="legende-zeile"><div class="legende-ding"><code>else</code></div><div class="legende-text">sonst: keins von beiden</div></div><div class="legende-zeile"><div class="legende-ding"><code>fi</code></div><div class="legende-text">Ende der Weiche</div></div></div>
+<p>Das <code>;</code> vor <code>then</code> trennt die Bedingung vom Schlüsselwort; steht <code>then</code> in der nächsten Zeile, entfällt es. Die Einrückung ist nur für Menschen. Tippst du ein mehrzeiliges <code>if</code> direkt am Prompt, zeigt die Bash nach Enter den Folgeprompt <code>&gt;</code> und wartet, bis <code>fi</code> kommt; Strg+C bricht ab.</p>
+<p><strong>Praxis 2: ein Befehl als Prüffrage</strong></p>
+<p>Hier entscheidet <code>mkdir</code> selbst:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">if mkdir ordner; then echo &quot;angelegt&quot;; else echo &quot;nicht angelegt&quot;; fi</span></span>
+<span class="t-zeile t-aus">angelegt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">if mkdir ordner; then echo &quot;angelegt&quot;; else echo &quot;nicht angelegt&quot;; fi</span></span>
+<span class="t-zeile t-aus">mkdir: cannot create directory ‘ordner’: File exists</span>
+<span class="t-zeile t-aus">nicht angelegt</span></code></pre></div>
+<ul>
+<li><strong><code>angelegt</code>:</strong> Beim ersten Mal klappt <code>mkdir</code>.</li>
+<li><strong><code>nicht angelegt</code>:</strong> Beim zweiten Mal gibt es <code>ordner</code> schon. <code>mkdir</code> meldet den Fehler selbst und liefert einen Rückgabewert ungleich 0, also läuft <code>else</code>.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>if BEFEHL; then …; elif …; then …; else …; fi</code>. Entscheidend ist der Rückgabewert, 0 = wahr.</p>
+</blockquote>
+<h3 id="case">Viele Fälle: <code>case</code></h3>
+<p>Muss ein Wert mit vielen Möglichkeiten verglichen werden, ist <strong><code>case</code></strong> übersichtlicher als eine Kette aus <code>elif</code>. Typisch sind Skripte mit Unterbefehlen wie <code>./dienst.sh start</code>, <code>./dienst.sh stop</code>, <code>./dienst.sh status</code>:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td><code>case "$1" in</code></td>
+<td>vergleiche das erste Argument mit den folgenden Mustern</td>
+<td><code>case "$1" in</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>MUSTER)</code></td>
+<td>ein Fall; <code>\|</code> trennt Alternativen</td>
+<td><code>j\|ja)</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>;;</code></td>
+<td>Ende dieses Falls</td>
+<td><code>echo "Weiter geht es." ;;</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>*)</code></td>
+<td>jedes andere — der Rest-Fall</td>
+<td><code>*)</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>esac</code></td>
+<td>Ende (case rückwärts)</td>
+<td><code>esac</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 3: ja, nein oder etwas anderes</strong></p>
+<p>Das Skript <code>antwort.sh</code> reagiert auf <code>ja</code>, <code>nein</code> und alles andere:</p>
+<!--lab printf '%s\n' '#!/bin/bash' 'case "$1" in' '    j|ja)   echo "Weiter geht es." ;;' '    n|nein) echo "Abgebrochen."; exit 1 ;;' '    *)      echo "Bitte ja oder nein." ;;' 'esac' > antwort.sh; chmod +x antwort.sh-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat antwort.sh</span></span>
+<span class="t-zeile t-aus">#!/bin/bash</span>
+<span class="t-zeile t-aus">case &quot;$1&quot; in</span>
+<span class="t-zeile t-aus">    j|ja)   echo &quot;Weiter geht es.&quot; ;;</span>
+<span class="t-zeile t-aus">    n|nein) echo &quot;Abgebrochen.&quot;; exit 1 ;;</span>
+<span class="t-zeile t-aus">    *)      echo &quot;Bitte ja oder nein.&quot; ;;</span>
+<span class="t-zeile t-aus">esac</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./antwort.sh ja; ./antwort.sh n; ./antwort.sh vielleicht</span></span>
+<span class="t-zeile t-aus">Weiter geht es.</span>
+<span class="t-zeile t-aus">Abgebrochen.</span>
+<span class="t-zeile t-aus">Bitte ja oder nein.</span></code></pre></div>
+<ul>
+<li><strong><code>Abgebrochen.</code> und danach <code>Bitte ja oder nein.</code>:</strong> <code>./antwort.sh n</code> endet mit <code>exit 1</code> — trotzdem läuft danach <code>./antwort.sh vielleicht</code>: <code>exit</code> beendet nur die Kind-Shell des Skripts, nicht deine Shell.</li>
+<li><strong>Muster:</strong> Die Muster folgen den Regeln der Dateinamen-Platzhalter (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#globbing">103.3 › Globbing</a>); der erste passende Fall gewinnt.</li>
+</ul>
+<h2 id="schleifen" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Wiederholen: <code>for</code>, <code>seq</code>, <code>while</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 im <a href="#gesamtbild">Gesamtbild</a>: Das Skript arbeitet einen Stapel ab.</p>
+<p><strong><code>for</code></strong> arbeitet eine fertige <strong>Liste</strong> ab: ein Durchgang je Eintrag. <strong><code>while</code></strong> wiederholt, <strong>solange</strong> ein Befehl Erfolg meldet.</p>
+<p>Ohne Schleife müsste ein Skript dieselbe Zeile so oft hinschreiben, wie es Einträge gibt. Im Bild arbeitet die Aushilfe einen Stapel ab: bei <code>for</code> einen Stapel, dessen Höhe vorher feststeht, bei <code>while</code> so lange, bis eine Prüffrage Nein sagt. <code>seq</code> liefert eine Liste von Zahlen für <code>for</code> — nummerierte Zettel für den Stapel.</p>
+<h3 id="for"><code>for</code>: eine Liste abarbeiten</h3>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>for VAR in LISTE; do …; done</code></strong> führt den Block für jedes Wort der Liste einmal aus; <code>VAR</code> enthält dabei das aktuelle Wort.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>for VAR in LISTE; do …; done</code></td>
+<td>den Block für jedes Wort der Liste ausführen</td>
+<td><code>for TIER in Hund Katze Maus; do echo "Tier: $TIER"; done</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>for VAR in "$@"</code></td>
+<td>alle Argumente des Skripts abarbeiten, jedes für sich</td>
+<td><code>for A in "$@"; do echo "  [$A]"; done</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: eine feste Liste und ein Platzhalter</strong></p>
+<p>Wir lassen <code>for</code> erst drei feste Wörter abarbeiten, dann alle Skripte im Verzeichnis:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">for TIER in Hund Katze Maus; do echo &quot;Tier: $TIER&quot;; done</span></span>
+<span class="t-zeile t-aus">Tier: Hund</span>
+<span class="t-zeile t-aus">Tier: Katze</span>
+<span class="t-zeile t-aus">Tier: Maus</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">for DATEI in *.sh; do echo &quot;Skript: $DATEI&quot;; done</span></span>
+<span class="t-zeile t-aus">Skript: antwort.sh</span>
+<span class="t-zeile t-aus">Skript: argumente.sh</span>
+<span class="t-zeile t-aus">Skript: fehler.sh</span>
+<span class="t-zeile t-aus">Skript: frage.sh</span>
+<span class="t-zeile t-aus">Skript: hallo.sh</span>
+<span class="t-zeile t-aus">Skript: kind.sh</span>
+<span class="t-zeile t-aus">Skript: pruefe.sh</span></code></pre></div>
+<ul>
+<li><strong><code>Tier: Hund</code> … <code>Tier: Maus</code>:</strong> Die Liste kann fest dastehen.</li>
+<li><strong><code>Skript: antwort.sh</code> …:</strong> Oder sie kommt aus einem Platzhalter: <code>*.sh</code> setzt die Shell durch alle passenden Dateinamen.</li>
+</ul>
+<p><strong>Praxis 2: die Argumente abarbeiten</strong></p>
+<p>Die Liste kann auch aus <code>"$@"</code> kommen: Dann arbeitet das Skript alle Argumente ab, und hier zeigt sich, warum die Anführungszeichen zählen:</p>
+<!--lab printf '%s\n' '#!/bin/bash' 'echo "mit Anführungszeichen:"' 'for A in "$@"; do echo "  [$A]"; done' 'echo "ohne:"' 'for A in $@; do echo "  [$A]"; done' > liste.sh; chmod +x liste.sh-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat liste.sh</span></span>
+<span class="t-zeile t-aus">#!/bin/bash</span>
+<span class="t-zeile t-aus">echo &quot;mit Anführungszeichen:&quot;</span>
+<span class="t-zeile t-aus">for A in &quot;$@&quot;; do echo &quot;  [$A]&quot;; done</span>
+<span class="t-zeile t-aus">echo &quot;ohne:&quot;</span>
+<span class="t-zeile t-aus">for A in $@; do echo &quot;  [$A]&quot;; done</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./liste.sh &quot;Apfel Birne&quot; Kirsche</span></span>
+<span class="t-zeile t-aus">mit Anführungszeichen:</span>
+<span class="t-zeile t-aus">  [Apfel Birne]</span>
+<span class="t-zeile t-aus">  [Kirsche]</span>
+<span class="t-zeile t-aus">ohne:</span>
+<span class="t-zeile t-aus">  [Apfel]</span>
+<span class="t-zeile t-aus">  [Birne]</span>
+<span class="t-zeile t-aus">  [Kirsche]</span></code></pre></div>
+<ul>
+<li><strong><code>[Apfel Birne]</code>:</strong> Mit <code>"$@"</code> bleibt <code>Apfel Birne</code> ein Eintrag.</li>
+<li><strong><code>[Apfel]</code>, <code>[Birne]</code>:</strong> Ohne Anführungszeichen zerfällt es in zwei.</li>
+</ul>
+<h3 id="seq"><code>seq</code>: Zahlenfolgen</h3>
+<p><strong><code>seq</code></strong> gibt eine Folge von Zahlen aus, eine je Zeile:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seq ENDE</code></td>
+<td>1 bis ENDE</td>
+<td><code>seq 3</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>seq START ENDE</code></td>
+<td>START bis ENDE</td>
+<td><code>seq 4 6</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>seq START SCHRITT ENDE</code></td>
+<td>in Schritten; der <strong>mittlere</strong> Wert ist die Schrittweite</td>
+<td><code>seq 0 5 15</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 3: drei Zahlenfolgen</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">seq 3</span></span>
+<span class="t-zeile t-aus">1</span>
+<span class="t-zeile t-aus">2</span>
+<span class="t-zeile t-aus">3</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">seq 4 6</span></span>
+<span class="t-zeile t-aus">4</span>
+<span class="t-zeile t-aus">5</span>
+<span class="t-zeile t-aus">6</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">seq 0 5 15</span></span>
+<span class="t-zeile t-aus">0</span>
+<span class="t-zeile t-aus">5</span>
+<span class="t-zeile t-aus">10</span>
+<span class="t-zeile t-aus">15</span></code></pre></div>
+<ul>
+<li><strong><code>1 2 3</code>:</strong> nur das Ende angegeben, Beginn bei 1.</li>
+<li><strong><code>4 5 6</code>:</strong> von 4 bis 6.</li>
+<li><strong><code>0 5 10 15</code>:</strong> von 0 bis 15 in Fünferschritten; die 5 in der Mitte ist die Schrittweite.</li>
+</ul>
+<p><strong>Praxis 4: Zahlen als Liste einer Schleife</strong></p>
+<p>Mit der Befehlssubstitution wird daraus die Liste einer Schleife:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">for N in $(seq 1 3); do echo &quot;Runde $N&quot;; done</span></span>
+<span class="t-zeile t-aus">Runde 1</span>
+<span class="t-zeile t-aus">Runde 2</span>
+<span class="t-zeile t-aus">Runde 3</span></code></pre></div>
+<ul>
+<li><strong><code>Runde 1</code> … <code>Runde 3</code>:</strong> <code>$(seq 1 3)</code> setzt die Zahlen 1 bis 3 als Liste ein.</li>
+</ul>
+<h3 id="while"><code>while</code>: solange es klappt</h3>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>while BEFEHL; do …; done</code></strong> wiederholt den Block, <strong>solange</strong> <code>BEFEHL</code> den Rückgabewert 0 meldet. Meist ist <code>BEFEHL</code> ein Test.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>while BEFEHL; do …; done</code></td>
+<td>wiederholen, solange der Befehl Erfolg meldet (0)</td>
+<td><code>while [ "$I" -le 3 ]; do …; done</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>while read Z; do …; done &lt; datei</code></td>
+<td>eine Datei Zeile für Zeile lesen</td>
+<td><code>while read NUMMER TITEL; do …; done &lt; kurse.txt</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>until BEFEHL; do …; done</code></td>
+<td>wiederholen, bis der Befehl Erfolg meldet — also solange er scheitert (nicht 0)</td>
+<td><code>until [ "$I" -eq 0 ]; do …; done</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$(( AUSDRUCK ))</code></td>
+<td>mit ganzen Zahlen rechnen und das Ergebnis einsetzen: <code>+ - * / %</code></td>
+<td><code>I=$(( I + 1 ))</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 5: rechnen</strong></p>
+<p>Ein Zähler braucht Rechnen. <strong><code>$(( … ))</code></strong> rechnet mit ganzen Zahlen und setzt das Ergebnis ein:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $(( 7 * 6 )); echo $(( 17 / 5 )); echo $(( 17 % 5 ))</span></span>
+<span class="t-zeile t-aus">42</span>
+<span class="t-zeile t-aus">3</span>
+<span class="t-zeile t-aus">2</span></code></pre></div>
+<ul>
+<li><strong><code>42</code> · <code>3</code> · <code>2</code>:</strong> <code>/</code> teilt ganzzahlig, <code>%</code> liefert den Rest.</li>
+</ul>
+<p><strong>Praxis 6: ein Zähler</strong></p>
+<p>Damit läuft der Zähler:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">I=1; while [ &quot;$I&quot; -le 3 ]; do echo &quot;Durchgang $I&quot;; I=$(( I + 1 )); done</span></span>
+<span class="t-zeile t-aus">Durchgang 1</span>
+<span class="t-zeile t-aus">Durchgang 2</span>
+<span class="t-zeile t-aus">Durchgang 3</span></code></pre></div>
+<ul>
+<li><strong>Ohne <code>$</code>:</strong> Innerhalb von <code>$(( ))</code> darfst du Variablen ohne <code>$</code> schreiben; <code>$(( $I + 1 ))</code> geht auch.</li>
+<li><strong>Drei Durchgänge:</strong> Vor jedem Durchgang prüft <code>[ "$I" -le 3 ]</code>. Nach dem dritten ist <code>I</code> gleich 4, der Test scheitert, die Schleife endet.</li>
+<li><strong>Endlos:</strong> Fehlt die Zeile, die <code>I</code> erhöht, läuft sie endlos — abbrechen mit Strg+C.</li>
+</ul>
+<p><strong>Praxis 7: eine Datei Zeile für Zeile</strong></p>
+<p>Zusammen mit <code>read</code> liest <code>while</code> eine Datei: <code>&lt; datei</code> hinter <code>done</code> leitet sie in die Schleife; jeder Durchgang liest eine Zeile, am Dateiende scheitert <code>read</code>, und die Schleife endet:</p>
+<!--lab printf '%s\n' '105.1 Shell-Umgebung anpassen' '105.2 Einfache Skripte schreiben' '106.1 X11 installieren' > kurse.txt-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat kurse.txt</span></span>
+<span class="t-zeile t-aus">105.1 Shell-Umgebung anpassen</span>
+<span class="t-zeile t-aus">105.2 Einfache Skripte schreiben</span>
+<span class="t-zeile t-aus">106.1 X11 installieren</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">while read NUMMER TITEL; do echo &quot;Lernziel $NUMMER: $TITEL&quot;; done &lt; kurse.txt</span></span>
+<span class="t-zeile t-aus">Lernziel 105.1: Shell-Umgebung anpassen</span>
+<span class="t-zeile t-aus">Lernziel 105.2: Einfache Skripte schreiben</span>
+<span class="t-zeile t-aus">Lernziel 106.1: X11 installieren</span></code></pre></div>
+<ul>
+<li><strong><code>Lernziel 105.1: Shell-Umgebung anpassen</code>:</strong> <code>read NUMMER TITEL</code> legt das erste Wort in <code>NUMMER</code>, den Rest der Zeile in <code>TITEL</code>.</li>
+<li><strong>Warum hinter <code>done</code>:</strong> Die Umleitung gilt für die ganze Schleife: <code>read</code> liest nacheinander aus derselben geöffneten Datei. Stünde <code>&lt; kurse.txt</code> hinter <code>read</code>, würde jede Runde die Datei neu öffnen und immer die erste Zeile lesen — eine Endlosschleife.</li>
+</ul>
+<p><strong>Praxis 8: das Gegenstück <code>until</code></strong></p>
+<p><strong>Das Gegenstück <code>until</code></strong> wiederholt, <strong>bis</strong> der Befehl Erfolg meldet — also solange er scheitert. Typisch ist Warten: <code>until ping -c 1 server; do sleep 5; done</code> versucht es alle fünf Sekunden, bis der Rechner <code>server</code> antwortet (<code>ping</code>: <a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html#ping">109.3 › ping</a>). Kurz mit einem Zähler:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">I=3; until [ &quot;$I&quot; -eq 0 ]; do echo &quot;noch $I&quot;; I=$(( I - 1 )); done; echo &quot;Start&quot;</span></span>
+<span class="t-zeile t-aus">noch 3</span>
+<span class="t-zeile t-aus">noch 2</span>
+<span class="t-zeile t-aus">noch 1</span>
+<span class="t-zeile t-aus">Start</span></code></pre></div>
+<ul>
+<li><strong><code>noch 3</code> … <code>Start</code>:</strong> Die Schleife läuft, bis <code>[ "$I" -eq 0 ]</code> gelingt; dann geht es mit <code>echo "Start"</code> weiter.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>for</code> = Liste abarbeiten, mit <code>$(seq 1 5)</code> als Zahlenliste. <code>while</code> = solange 0, <code>until</code> = bis 0. <code>while read Z; do …; done &lt; datei</code> liest Zeile für Zeile.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfall bei <code>for</code>.</p>
+<ul>
+<li><strong>Liste aus <code>$(befehl)</code>:</strong> Die Liste kann auch aus <code>$(befehl)</code> stammen — Achtung: Dann zerlegt die Shell die Ausgabe an Leerzeichen, ein Dateiname mit Leerzeichen zerfällt in mehrere Einträge.</li>
+</ul>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="schleifen-ergaenzung">Rechnen und Schleifen <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Form</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>expr 7 + 6</code></div><div class="legende-text">alte Rechenweise; <code>expr</code> ist ein eigenes Programm, Leerzeichen um <code>+</code> sind Pflicht, <code>*</code> muss als <code>\*</code> stehen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>for (( i=0; i&lt;3; i++ ))</code></div><div class="legende-text">Zählschleife im Stil der Sprache C, nur Bash <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>printf "%s hat %d Zeilen\n" datei 5</code></div><div class="legende-text">formatierte Ausgabe: <code>%s</code> Text, <code>%d</code> Zahl, <code>\n</code> Zeilenumbruch <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>LISTE=(a b c)</code>, <code>${LISTE[0]}</code>, <code>${#LISTE[@]}</code></div><div class="legende-text">Arrays: mehrere Werte in einer Variablen, ein Element, die Anzahl; nur Bash <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>${#VAR}</code></div><div class="legende-text">Länge des Werts in Zeichen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>set -e</code></div><div class="legende-text">Skript beim ersten Fehler abbrechen <span class="merker-erg">Ergänzung</span></div></div></div>
+</section><h2 id="verketten" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Befehle verketten und root benachrichtigen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 6 im <a href="#gesamtbild">Gesamtbild</a>: Der Rückgabewert eines Befehls oder Skripts entscheidet, was als Nächstes läuft.</p>
+<p>Mit <strong><code>&amp;&amp;</code></strong> und <strong><code>||</code></strong> entscheidet der Rückgabewert eines Befehls, ob der nächste läuft. Sie sind die Kurzform von <code>if</code> (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#und-oder">103.1 › &amp;&amp; und ||</a>).</p>
+<p>Im Bild wartet der nächste Auftrag auf die Rückmeldung der Aushilfe: Bei <code>&amp;&amp;</code> geht er nur nach „erledigt“ raus, bei <code>||</code> nur nach „nicht geklappt“. So braucht eine einfache Bedingung keine ganze Weiche aus <code>if</code>, <code>then</code> und <code>fi</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>befehl1 &amp;&amp; befehl2</code></td>
+<td><code>befehl2</code> läuft nur, wenn <code>befehl1</code> Erfolg hatte; entspricht <code>if befehl1; then befehl2; fi</code></td>
+<td><code>./pruefe.sh /etc &amp;&amp; echo "Prüfung lief durch"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>befehl1 \|\| befehl2</code></td>
+<td><code>befehl2</code> läuft nur, wenn <code>befehl1</code> scheiterte; entspricht <code>if ! befehl1; then befehl2; fi</code> — <code>!</code> dreht den Rückgabewert um, wie bei <a href="#test">test</a></td>
+<td><code>[ -d sicherung ] \|\| mkdir sicherung</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: weiter nur bei Erfolg oder nur bei Fehler</strong></p>
+<p>Wir hängen an zwei Skripte von oben je einen zweiten Befehl und legen ein Verzeichnis nur an, wenn es fehlt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./pruefe.sh /etc &amp;&amp; echo &quot;Prüfung lief durch&quot;</span></span>
+<span class="t-zeile t-aus">/etc ist ein Verzeichnis.</span>
+<span class="t-zeile t-aus">Prüfung lief durch</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./fehler.sh || echo &quot;fehler.sh meldete einen Fehler&quot;</span></span>
+<span class="t-zeile t-aus">Etwas ging schief.</span>
+<span class="t-zeile t-aus">fehler.sh meldete einen Fehler</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">[ -d sicherung ] || mkdir sicherung</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -d sicherung</span></span>
+<span class="t-zeile t-aus">sicherung</span></code></pre></div>
+<ul>
+<li><strong><code>Prüfung lief durch</code>:</strong> <code>pruefe.sh</code> endet mit 0, also läuft der zweite Befehl.</li>
+<li><strong><code>fehler.sh meldete einen Fehler</code>:</strong> <code>fehler.sh</code> endet mit 3, also läuft der Befehl hinter <code>||</code>.</li>
+<li><strong><code>sicherung</code>:</strong> Ein beliebtes Muster: „gibt es <code>sicherung</code> nicht, lege es an“. <code>ls -d</code> bestätigt es.</li>
+</ul>
+<h3 id="mail">Mail an root</h3>
+<p>Ein Skript, das nachts aus <code>cron</code> läuft, hat niemanden vor dem Bildschirm; seine Ausgaben sieht keiner. Geht etwas schief, soll es den Administrator benachrichtigen — <strong>bedingt</strong>, also nur im Fehlerfall. Dafür gibt es den Befehl <strong><code>mail</code></strong>:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mail -s "Betreff" root</code></td>
+<td>eine Mail an das lokale Konto root schicken; <code>-s</code> setzt den Betreff (subject)</td>
+<td><code>mail -s "Sicherung: Fehler" root</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Text der Mail</td>
+<td>kommt über die Standardeingabe: Pipe, <code>&lt;&lt;&lt;</code> oder <code>&lt; datei</code></td>
+<td><code>echo "Text" \| mail -s "Betreff" root</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Tippst du <code>mail -s "Betreff" root</code> von Hand <strong>ohne</strong> Pipe, wartet <code>mail</code> auf den Text von der Tastatur: Du schreibst Zeile für Zeile, und erst <strong>Strg+D</strong> am Anfang einer leeren Zeile beendet den Text und schickt die Mail ab (manche Fassungen fragen danach noch <code>Cc:</code>; Enter genügt). Wörter wie <code>done</code> oder <code>stop</code> sind dabei nur Text. Im Skript kommt der Text deshalb immer über eine Pipe oder Umleitung.</p>
+<p><strong>Praxis 2: root im Fehlerfall schreiben</strong></p>
+<p>Drei gleichwertige Formen, root im Fehlerfall zu schreiben. <code>tar -czf</code> packt Verzeichnisse in ein komprimiertes Archiv (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#tar">103.3 › tar</a>), <code>cp</code> kopiert (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#cp">103.3 › cp</a>):</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">sicherung.sh (Auszug)</span></div><pre><code class="language-bash"># Variante 1: if und $?
+tar -czf /sicherung/home-$(date +%F).tar.gz /home
+if [ $? -ne 0 ]; then
+    echo &quot;Sicherung von /home ist fehlgeschlagen.&quot; | mail -s &quot;Sicherung: Fehler&quot; root
+fi
+
+# Variante 2: if mit dem Befehl selbst
+if ! tar -czf /sicherung/etc-$(date +%F).tar.gz /etc; then
+    mail -s &quot;Sicherung: Fehler&quot; root &lt;&lt;&lt; &quot;Sicherung von /etc ist fehlgeschlagen.&quot;
+fi
+
+# Variante 3: kurz mit ||
+cp /etc/passwd /sicherung/ || echo &quot;Kopie von /etc/passwd fehlgeschlagen.&quot; | mail -s &quot;Sicherung: Fehler&quot; root
+</code></pre></div>
+<ul>
+<li><strong>Als root:</strong> Das Beispiel läuft als root (nur root darf ganz <code>/home</code> lesen), und das Verzeichnis <code>/sicherung</code> muss es geben.</li>
+<li><strong>Variante 1:</strong> <code>[ $? -ne 0 ]</code> prüft unmittelbar nach <code>tar</code>, ob es scheiterte.</li>
+<li><strong>Variante 2:</strong> <code>!</code> vor einem Befehl im <code>if</code> dreht seinen Rückgabewert um.</li>
+<li><strong>Variante 3:</strong> <code>|</code> bindet stärker als <code>||</code>: Die ganze Kette <code>echo … | mail …</code> läuft nur, wenn <code>cp</code> scheitert.</li>
+<li><strong>Wo die Mail landet:</strong> im Postfach von root, auf dem Lehrbuch-Rechner in <code>/var/mail/root</code>; oft leitet das System root-Mails an einen echten Administrator weiter. root liest seine Post mit <code>mail</code> ohne Argumente.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Bedingte Mail: <code>befehl || echo "Text" | mail -s "Betreff" root</code> oder <code>if [ $? -ne 0 ]; then … | mail -s … root; fi</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Voraussetzungen für <code>mail</code>.</p>
+<ul>
+<li><strong>Mailserver:</strong> Voraussetzung ist ein laufender <strong>Mailserver</strong>, ein MTA (Mail Transfer Agent): das Programm, das Mails zustellt, auch an Konten auf demselben Rechner (<a href="a108_lt_03-grundlagen-von-mail-transfer-agents.html">Lernziel 108.3</a>).</li>
+<li><strong>Paket:</strong> Das Programm <code>mail</code> selbst stammt aus einem eigenen Paket (Debian: <code>mailutils</code> oder <code>bsd-mailx</code>, Red Hat: <code>s-nail</code>); fehlt es, meldet die Shell <code>command not found</code>.</li>
+</ul>
+</blockquote>
+
+<h2 id="exec" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Die Shell ersetzen: <code>exec</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Eine Abkürzung im <a href="#gesamtbild">Gesamtbild</a>: Mit <code>exec</code> gibt es keinen Schritt 6 — die Shell kommt nicht zurück.</p>
+<p><strong><code>exec</code></strong> ersetzt die laufende Shell durch einen anderen Befehl. Die Shell kommt danach nicht zurück.</p>
+<p>Im Bild gibt die Aushilfe den Auftrag ab und geht, statt auf den Nächsten zu warten. Wozu das im Alltag dient: Ein Startskript setzt Variablen, prüft Verzeichnisse und endet mit <code>exec /opt/app/bin/app "$@"</code>. Das Programm übernimmt die PID des Skripts: Es bleibt keine überflüssige, wartende Shell im Speicher, und Signale (etwa zum Beenden, <a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#signale">103.5 › Signale</a>) erreichen das Programm direkt.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>exec BEFEHL</code></strong> ersetzt die laufende Shell durch <code>BEFEHL</code>. Es entsteht kein Kindprozess: Der Befehl übernimmt den Prozess der Shell samt PID. Endet er, ist auch die Shell weg; Zeilen hinter <code>exec</code> laufen nie.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exec BEFEHL</code></td>
+<td>die laufende Shell durch <code>BEFEHL</code> ersetzen: gleiche PID, kein Zurück</td>
+<td><code>exec /opt/app/bin/app "$@"</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: <code>exec</code> in einer kleinen Bash und im Skript</strong></p>
+<p><code>bash -c 'BEFEHLE'</code> startet eine neue Bash, die nur diese Befehle ausführt (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#echo-0">105.1 › echo $0</a>) — so lässt sich <code>exec</code> ausprobieren, ohne das eigene Terminal zu schließen:</p>
+<!--lab printf '%s\n' '#!/bin/bash' 'echo "Skript hat die PID $$"' 'exec bash -c '"'"'echo "nach exec: PID $$"'"'"'' 'echo "diese Zeile läuft nie"' > pid.sh; chmod +x pid.sh-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -c 'echo &quot;vorher&quot;; exec echo &quot;jetzt läuft echo&quot;; echo &quot;nie&quot;'</span></span>
+<span class="t-zeile t-aus">vorher</span>
+<span class="t-zeile t-aus">jetzt läuft echo</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat pid.sh</span></span>
+<span class="t-zeile t-aus">#!/bin/bash</span>
+<span class="t-zeile t-aus">echo &quot;Skript hat die PID $$&quot;</span>
+<span class="t-zeile t-aus">exec bash -c 'echo &quot;nach exec: PID $$&quot;'</span>
+<span class="t-zeile t-aus">echo &quot;diese Zeile läuft nie&quot;</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./pid.sh</span></span>
+<span class="t-zeile t-aus">Skript hat die PID 66</span>
+<span class="t-zeile t-aus">nach exec: PID 66</span></code></pre></div>
+<ul>
+<li><strong><code>nie</code> fehlt:</strong> Die kleine Bash gibt <code>vorher</code> aus und ersetzt sich dann durch <code>echo</code>. Nach dessen Ausgabe ist der Prozess beendet; <code>nie</code> erscheint nicht.</li>
+<li><strong><code>PID 66</code> zweimal:</strong> Das Skript <code>pid.sh</code> zeigt dasselbe mit Prozessnummern: <code>$$</code> enthält die <strong>PID</strong> der laufenden Shell, ihre Prozessnummer (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#prozesse">103.5 › Prozesse</a>, <a href="#argumente-ergaenzung">Ergänzung</a>). Vor und nach <code>exec</code> ist sie gleich — mit einem Kindprozess wäre es eine neue Nummer.</li>
+<li><strong>Die kleinen Zahlen</strong> stammen aus dem Labor; auf deinem Rechner sind sie größer.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>exec befehl</code> = die Shell gibt ihren Platz ab: gleiche PID, kein Zurück, keine weitere Zeile.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfall bei <code>exec</code>.</p>
+<ul>
+<li><strong>Am Prompt:</strong> <code>exec befehl</code> am Prompt beendet die Shell, sobald <code>befehl</code> fertig ist — tippst du in einem Terminal <code>exec ls</code>, schließt sich das Fenster nach der Ausgabe.</li>
+</ul>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="die-shell-ersetzen-ergaenzung">Die Shell ersetzen <span class="merker-erg">Ergänzung</span></h3>
+<p><code>exec</code> ohne Befehl, nur mit Umleitung, ändert die Kanäle der laufenden Shell: <code>exec &gt; protokoll.txt 2&gt;&amp;1</code> am Anfang eines Skripts leitet alle folgenden Ausgaben und Fehler in die Datei (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#zusammenfuehren">103.4 › Kanäle zusammenführen</a>).</p>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">14</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>./skript</code> ohne x-Recht.</strong> — <code>Permission denied</code>; <code>chmod +x skript</code>.</li>
+<li><strong><code>skript</code> ohne <code>./</code>.</strong> — <code>command not found</code>, solange das Verzeichnis nicht im <code>PATH</code> steht.</li>
+<li><strong>Leerzeile oder Leerzeichen vor <code>#!</code>.</strong> — Die Shebang wirkt nur ganz am Anfang der ersten Zeile.</li>
+<li><strong><code>[-f datei]</code> oder <code>[ -f datei]</code>.</strong> — Leerzeichen nach <code>[</code> und vor <code>]</code> sind Pflicht.</li>
+<li><strong>Variable ohne Anführungszeichen im Test.</strong> — Ist sie leer, meldet <code>[</code> einen Fehler.</li>
+<li><strong>Zahlen mit <code>&gt;</code> oder <code>=</code> vergleichen.</strong> — <code>&gt;</code> leitet um, <code>=</code> vergleicht Text; Zahlen mit <code>-gt</code>, <code>-eq</code>.</li>
+<li><strong><code>$?</code> zu spät lesen.</strong> — Jeder Befehl dazwischen, auch <code>echo</code>, überschreibt ihn.</li>
+<li><strong><code>$10</code> statt <code>${10}</code>.</strong> — <code>$10</code> ist <code>$1</code> gefolgt von einer <code>0</code>.</li>
+<li><strong>Zähler in <code>while</code> nicht erhöhen.</strong> — Die Schleife läuft endlos.</li>
+<li><strong><code>while</code> und <code>until</code> vertauschen.</strong> — <code>while</code> solange Erfolg, <code>until</code> bis Erfolg.</li>
+<li><strong><code>seq 1 10 2</code> für „1 bis 10 in Zweierschritten“.</strong> — Die Schrittweite steht in der Mitte: <code>seq 1 2 10</code>.</li>
+<li><strong>SUID auf ein Skript setzen, um root-Rechte zu bekommen.</strong> — Linux ignoriert es; dafür gibt es <code>sudo</code>.</li>
+<li><strong><code>exec</code> am Prompt ausprobieren.</strong> — Die Sitzung endet.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">15</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a> am Anfang, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Sätze:</p>
+<ul>
+<li><strong>Schlüsselwörter paarweise:</strong> <code>if … fi</code>, <code>case … esac</code>, <code>do … done</code>.</li>
+<li><strong>Rückgabewert:</strong> 0 = Erfolg; <code>if</code>, <code>while</code>, <code>&amp;&amp;</code>, <code>||</code> werten ihn aus.</li>
+<li><strong>Bedingte Mail:</strong> <code>mail -s "Betreff" root</code>, der Text über die Standardeingabe.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a105_lt_01-die-shell-umgebung-anpassen.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Die Shell-Umgebung anpassen und verwenden</div></a><a class="blatt blatt--weiter" href="a105_ka_01-die-shell-umgebung-anpassen.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Die Shell-Umgebung anpassen und verwenden</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: vom Aufruf bis zum Rückgabewert</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#starten">Ein Skript schreiben und starten</a><a href="#kind-shell" class="stufe3">Jedes Skript läuft in einer Kind-Shell</a><a href="#ort-rechte" class="stufe3">Ort, Eigentum und SUID</a><a href="#argumente">Argumente: Werte beim Aufruf mitgeben</a><a href="#befehlssubstitution">Ausgaben einsetzen: Befehlssubstitution</a><a href="#read">Eingaben lesen: read</a><a href="#exit">Rückgabewerte: exit und $?</a><a href="#test">Bedingungen prüfen: test und [ ]</a><a href="#if">Verzweigen: if und case</a><a href="#case" class="stufe3">Viele Fälle: case</a><a href="#schleifen">Wiederholen: for, seq, while</a><a href="#for" class="stufe3">for: eine Liste abarbeiten</a><a href="#seq" class="stufe3">seq: Zahlenfolgen</a><a href="#while" class="stufe3">while: solange es klappt</a><a href="#verketten">Befehle verketten und root benachrichtigen</a><a href="#mail" class="stufe3">Mail an root</a><a href="#exec">Die Shell ersetzen: exec</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Skript starten</b><span><code>#!/bin/bash</code> oben, <code>chmod +x</code>, dann <code>./skript</code>; <code>bash skript</code> braucht kein x-Recht.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Werte hinein</b><span><code>$1</code> … <code>${10}</code>, <code>$#</code>, <code>"$@"</code>; <code>$(befehl)</code>; <code>read A B</code> mit <code>-p</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Werte heraus</b><span><code>exit N</code>, <code>$?</code>; 0 = Erfolg.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Entscheiden</b><span><code>test</code> = <code>[ ]</code> mit <code>-f -d -z -n = -eq -lt</code>; <code>if … elif … else … fi</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Wiederholen</b><span><code>for X in LISTE</code>, <code>$(seq 1 5)</code>, <code>while BEDINGUNG</code>, <code>while read Z … done &lt; datei</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Reagieren</b><span><code>&amp;&amp;</code>, <code>||</code>, <code>mail -s … root</code>; <code>exec</code> ersetzt die Shell.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Skript, Shebang</div><div class="legende-text">„shell script", „shebang", „#!/bin/bash"</div></div><div class="legende-zeile"><div class="legende-ding">Argumente</div><div class="legende-text">„positional parameters", „$1", „$#", „$@", „$0"</div></div><div class="legende-zeile"><div class="legende-ding">Befehlssubstitution</div><div class="legende-text">„command substitution", „$( )", Backticks</div></div><div class="legende-zeile"><div class="legende-ding">Rückgabewert</div><div class="legende-text">„exit status", „return value", „$?", „exit"</div></div><div class="legende-zeile"><div class="legende-ding">Bedingungen</div><div class="legende-text">„test", „[ ]", „if", „then", „elif", „else", „fi"</div></div><div class="legende-zeile"><div class="legende-ding">Schleifen</div><div class="legende-text">„for", „while", „seq", „do", „done"</div></div><div class="legende-zeile"><div class="legende-ding">Verketten</div><div class="legende-text">„&amp;&amp;", „||", „chained commands"</div></div><div class="legende-zeile"><div class="legende-ding">Mail an root</div><div class="legende-text">„mail", „conditional mailing to the superuser"</div></div><div class="legende-zeile"><div class="legende-ding">Prozess ersetzen</div><div class="legende-text">„exec"</div></div><div class="legende-zeile"><div class="legende-ding">Rechte</div><div class="legende-text">„chmod +x", „SUID"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

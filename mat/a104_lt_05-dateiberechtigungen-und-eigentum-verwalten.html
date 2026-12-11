@@ -1,0 +1,1575 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-6)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dateiberechtigungen und Eigentum verwalten · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_104.html">Bereich 104</a><span>›</span>Dateiberechtigungen und Eigentum verwalten</nav><p class="auftakt-etikett">Lerntext · Bereich 104</p><h1 class="auftakt-titel">Dateiberechtigungen und Eigentum verwalten</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>104.5 Dateiberechtigungen und Eigentum verwalten (chmod · umask · chown · chgrp · SUID · SGID · Sticky Bit)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>3</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>13 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 104: Geraete, Dateisysteme, FHS</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 104</div><a href="../Bereich_104.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html" class="hier">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_lt_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ka_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_ka_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ka_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ka_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ka_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ka_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ue_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ue_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level1.html">Partitionen und Dateisysteme anlegen – Level 1</a><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level2.html">Partitionen und Dateisysteme anlegen – Level 2</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level1.html">Die Integrität von Dateisystemen sichern – Level 1</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level2.html">Die Integrität von Dateisystemen sichern – Level 2</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level1.html">Dateisysteme ein- und aushängen – Level 1</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level2.html">Dateisysteme ein- und aushängen – Level 2</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level1.html">Dateiberechtigungen und Eigentum verwalten – Level 1</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level2.html">Dateiberechtigungen und Eigentum verwalten – Level 2</a><a href="a104_mu_06-harte-und-symbolische-links-level1.html">Harte und symbolische Links – Level 1</a><a href="a104_mu_06-harte-und-symbolische-links-level2.html">Harte und symbolische Links – Level 2</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level1.html">Systemdateien finden und richtig ablegen – Level 1</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level2.html">Systemdateien finden und richtig ablegen – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: die Prüfung bei jedem Zugriff</a></li><li><a href="#eigentum">Eigentümer, Gruppe und alle anderen: ls -l lesen</a></li><li><a href="#chmod">Rechte ändern: chmod</a></li><li><a href="#wirkung">Was die Rechte bewirken</a></li><li><a href="#reihenfolge">Welche Klasse gilt: die Reihenfolge der Prüfung</a></li><li><a href="#chown">Eigentum ändern: chown und chgrp</a></li><li><a href="#umask">Die Vorgabe für neue Dateien: umask</a></li><li><a href="#sonderrechte">Sonderrechte: SUID, SGID und Sticky Bit</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Auf einem Linux-Rechner arbeiten viele Konten nebeneinander: Menschen und Dienste wie ein Webserver. Private Notizen sollen privat bleiben, ein Projektordner soll nur dem Team offenstehen, die Passwortdatei nur dem Administrator. Linux regelt das je Datei mit zwei Angaben: <strong>wem</strong> sie gehört und <strong>was</strong> wer damit darf. Das Modell ist klein: drei Rechte für drei Klassen von Konten, dazu drei Sonderrechte.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>in <code>ls -l</code> Dateityp, Rechte, Eigentümer und Gruppe ablesen — <a href="#eigentum">Eigentum</a>, <a href="#der-dateityp-im-ersten-zeichen">Dateityp</a></li>
+<li>Rechte symbolisch und oktal setzen — <a href="#chmod">chmod</a></li>
+<li>sagen, was <code>r</code>, <code>w</code> und <code>x</code> bei Dateien und Verzeichnissen erlauben und welche Klasse gilt — <a href="#wirkung">Wirkung</a>, <a href="#reihenfolge">Reihenfolge</a></li>
+<li>Eigentümer und Gruppe ändern und ein Teamverzeichnis einrichten — <a href="#chown">chown und chgrp</a>, <a href="#gruppenrechte">Gruppenrechte</a></li>
+<li>die Vorgabe für neue Dateien einstellen — <a href="#umask">umask</a></li>
+<li>SUID, SGID und Sticky Bit erkennen und setzen — <a href="#sonderrechte">Sonderrechte</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit zwei gewöhnlichen Konten, in den Kästen anna und ben, und einer gemeinsamen Gruppe <code>projekt</code>; das Teamverzeichnis heißt <code>/srv/projekt</code>. Einige Befehle brauchen root: <code>sudo BEFEHL</code> führt einen Befehl als root aus, <code>sudo -u ben BEFEHL</code> als ben (Lernziel 110.1). Die Kästen zeigen echte Ausgaben aus dem Labor.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rechner</td>
+<td>ein Linux-Rechner mit mehreren Konten</td>
+<td>OrbStack-Maschine <code>lpic-deb</code>: Debian, GNU coreutils, englische Spracheinstellung</td>
+</tr>
+<tr>
+<td>dein Konto</td>
+<td>ein Konto mit <code>sudo</code></td>
+<td><code>anna</code></td>
+</tr>
+<tr>
+<td>ein zweites Konto</td>
+<td>ein weiteres gewöhnliches Konto</td>
+<td><code>ben</code></td>
+</tr>
+<tr>
+<td>Teamgruppe</td>
+<td>eine Gruppe mit beiden Konten als Mitgliedern</td>
+<td><code>projekt</code></td>
+</tr>
+<tr>
+<td>Arbeitsverzeichnis</td>
+<td>ein Verzeichnis unter <code>/home/BENUTZER</code></td>
+<td><code>~/lerntext1045</code></td>
+</tr>
+<tr>
+<td>Einrichtung</td>
+<td>Konten und Gruppen legt root an (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#anlegen">107.1 › Anlegen</a>)</td>
+<td><code>labor-setup.sh 104.5</code>; von Hand: am Anfang der Übungen</td>
+</tr>
+<tr>
+<td>das zweite Konto handelt</td>
+<td>ben meldet sich selbst an und tippt an seinem Terminal</td>
+<td>anna tippt <code>sudo -u ben BEFEHL</code>: Der Befehl läuft als ben, mit bens Gruppen; für die Rechteprüfung ist das dasselbe</td>
+</tr>
+<tr>
+<td>eine neue Gruppe gilt</td>
+<td>nach neuer Anmeldung; ein weiteres Fenster derselben Sitzung erbt die alten Gruppen</td>
+<td>ein neues Terminal zu <code>lpic-deb</code> öffnen; jedes ist eine eigene Anmeldung. ⚠️ vor Einsatz verifizieren: Prüfauftrag <code>lpic-deb</code>, nach <code>labor-setup.sh 104.5</code> ein neues Terminal öffnen und die Gruppen ansehen.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> stehen in den <a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Übungen</a>: eine Datei privat machen, ein Skript startbar machen, symbolisch und oktal, einen Baum entschärfen, ein Briefkasten-Verzeichnis, ein Teamverzeichnis mit SGID und Sticky Bit, eine private umask, Eigentum hin und zurück, <code>ls -l</code> lesen.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, eine Option oder einen Wert tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a104_ka_05-dateiberechtigungen-und-eigentum-verwalten.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ls -l</code>, Zeichen 1</td>
+<td>Dateityp: <code>-</code> Datei, <code>d</code> Verzeichnis, <code>l</code> symbolischer Link, <code>c</code> zeichen-, <code>b</code> blockorientiertes Gerät, <code>s</code> Socket, <code>p</code> benannte Pipe</td>
+<td><a href="#der-dateityp-im-ersten-zeichen">Dateityp</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>ls -l</code>, Zeichen 2–4 · 5–7 · 8–10</td>
+<td>Rechte von Eigentümer (<code>u</code>) · Gruppe (<code>g</code>) · anderen (<code>o</code>), je in der Folge <code>r</code>, <code>w</code>, <code>x</code></td>
+<td><a href="#eigentum">Eigentum</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>ls -l</code>, Spalte 3 · Spalte 4</td>
+<td>Eigentümer · Gruppe der Datei</td>
+<td><a href="#eigentum">Eigentum</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>x-Stelle von <code>u</code> · <code>g</code> · <code>o</code></td>
+<td><code>s</code>/<code>S</code> = SUID · <code>s</code>/<code>S</code> = SGID · <code>t</code>/<code>T</code> = Sticky Bit</td>
+<td><a href="#setzen">Sonderrechte setzen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Inode der Datei</td>
+<td>Eigentümer, Gruppe und Modus; <code>chmod</code>, <code>chown</code>, <code>chgrp</code> ändern nur sie, nicht den Inhalt</td>
+<td><a href="#eigentum">Eigentum</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/etc/group</code></td>
+<td>Gruppen mit Nummer und Mitgliedern; <code>getent group</code> liest sie</td>
+<td><a href="#gruppen">Gruppen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>/usr/bin/passwd</code></td>
+<td><code>-rwsr-xr-x</code>, Eigentümer root: SUID-root; darf so <code>/etc/shadow</code> ändern, die nur root schreibt</td>
+<td><a href="#suid">SUID</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td><code>drwxrwxrwt</code> = 1777: jeder legt an, jeder löscht nur Eigenes</td>
+<td><a href="#sticky">Sticky Bit</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/dev/sda</code></td>
+<td><code>brw-rw----</code>, Gruppe <code>disk</code>: deren Mitglieder lesen und beschreiben die Platte direkt</td>
+<td><a href="#der-dateityp-im-ersten-zeichen">Dateityp</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>die umask</td>
+<td>Einstellung der laufenden Shell; gilt für sie und alles, was aus ihr startet</td>
+<td><a href="#umask">umask</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>merken</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ls -l</code></td>
+<td>Typ, Rechte, Eigentümer, Gruppe</td>
+<td>—</td>
+<td><a href="#eigentum">Eigentum</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ls -ld verz</code></td>
+<td>dasselbe für das Verzeichnis selbst, nicht seinen Inhalt</td>
+<td>—</td>
+<td><a href="#der-dateityp-im-ersten-zeichen">Dateityp</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>chmod g+w datei</code></td>
+<td>symbolisch: wer <code>u g o a</code>, was <code>+ - =</code>, welches Recht <code>r w x</code></td>
+<td>der Rest bleibt; mehrere Angaben mit Komma: <code>u+w,go-r</code></td>
+<td><a href="#symbolisch">Symbolisch</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>chmod 640 datei</code></td>
+<td>oktal: alle neun Rechte auf einmal</td>
+<td>setzt alles neu</td>
+<td><a href="#oktal">Oktal</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>chmod u+s</code>, <code>g+s</code>, <code>+t</code> (= <code>o+t</code>) · <code>u-s</code>, <code>g-s</code>, <code>-t</code></td>
+<td>Sonderrechte setzen · entfernen</td>
+<td>—</td>
+<td><a href="#setzen">Sonderrechte setzen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>chmod 4755</code>, <code>2770</code>, <code>1777</code>, <code>6755</code></td>
+<td>Sonderrechte oktal: eine Ziffer vorn</td>
+<td><code>0755</code> entfernt sie an einer Datei</td>
+<td><a href="#setzen">Sonderrechte setzen</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>chmod -R go-rwx verz</code></td>
+<td>rekursiv: Verzeichnis und alles darin</td>
+<td><code>-R 755</code> macht auch Dateien ausführbar</td>
+<td><a href="#weitere-formen-von-chmod">Weitere Formen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>chmod +x skript.sh</code></td>
+<td>ohne Klasse: wie <code>a+x</code></td>
+<td>soweit die umask es zulässt</td>
+<td><a href="#weitere-formen-von-chmod">Weitere Formen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>chown ben datei</code></td>
+<td>Eigentümer ändern</td>
+<td>nur root</td>
+<td><a href="#chown">chown</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>chown ben:projekt datei</code></td>
+<td>Eigentümer und Gruppe</td>
+<td>—</td>
+<td><a href="#chown">chown</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>chown :projekt datei</code> = <code>chgrp projekt datei</code></td>
+<td>nur die Gruppe</td>
+<td>Eigentümer nur zu eigenen Gruppen</td>
+<td><a href="#chown">chown</a>, <a href="#die-gruppe-aendern-chgrp">chgrp</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>chown ben: datei</code></td>
+<td>Eigentümer ben, Gruppe = bens Hauptgruppe</td>
+<td>Doppelpunkt am Ende</td>
+<td><a href="#chown">chown</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>chown -R</code>, <code>chgrp -R</code></td>
+<td>rekursiv</td>
+<td>—</td>
+<td><a href="#chown">chown</a>, <a href="#die-gruppe-aendern-chgrp">chgrp</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>umask</code> · <code>umask 027</code></td>
+<td>Maske anzeigen · für diese Shell setzen</td>
+<td>—</td>
+<td><a href="#umask">umask</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>umask -S</code> · <code>umask u=rwx,g=rx,o=</code></td>
+<td>Maske symbolisch anzeigen · setzen: was <strong>erlaubt</strong> bleibt</td>
+<td>Anzeige vierstellig: <code>0022</code></td>
+<td><a href="#umask">umask</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>groups</code> · <code>groups ben</code></td>
+<td>Gruppen des eigenen · eines anderen Kontos</td>
+<td>ohne Namen: Stand der Anmeldung</td>
+<td><a href="#gruppen">Gruppen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>getent group projekt</code></td>
+<td>Eintrag einer Gruppe mit Mitgliedern; ohne Namen alle Gruppen</td>
+<td>—</td>
+<td><a href="#gruppen">Gruppen</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r</code> = 4, <code>w</code> = 2, <code>x</code> = 1; eine Ziffer je Klasse in der Folge u, g, o</td>
+<td><code>rw-r-----</code> = 640</td>
+<td><a href="#oktal">Oktal</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>übliche Werte</td>
+<td>644, 600, 640 für Dateien · 755, 750, 700 für Programme und Verzeichnisse</td>
+<td><a href="#oktal">Oktal</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Datei: <code>r</code> lesen, <code>w</code> Inhalt ändern, <code>x</code> starten; ein Skript braucht <code>r</code> und <code>x</code></td>
+<td><code>./skript.sh</code> ohne <code>x</code>: <code>Permission denied</code></td>
+<td><a href="#bei-dateien">Bei Dateien</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Verzeichnis: <code>r</code> Namen auflisten, <code>x</code> betreten, <code>w</code> Namen anlegen, löschen, umbenennen (nur mit <code>x</code>)</td>
+<td><code>--x</code>: eine Datei mit bekanntem Namen ist erreichbar</td>
+<td><a href="#bei-verzeichnissen">Bei Verzeichnissen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Löschen regelt das Verzeichnis, nicht die Datei</td>
+<td><code>r--r--r--</code> in einem beschreibbaren Verzeichnis: löschbar</td>
+<td><a href="#bei-verzeichnissen">Bei Verzeichnissen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Prüfung: root? → Eigentümer? → Gruppe der Datei? → andere; nur die erste passende Klasse gilt</td>
+<td><code>----rwxr--</code>: die Eigentümerin darf nichts</td>
+<td><a href="#reihenfolge">Reihenfolge</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>root darf jede Datei lesen und schreiben und jedes Verzeichnis betreten</td>
+<td><code>sudo cat</code></td>
+<td><a href="#reihenfolge">Reihenfolge</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>chmod</code>: Eigentümer und root · Eigentümer ändern: nur root · Gruppe ändern: Eigentümer zu eigenen Gruppen, root zu jeder</td>
+<td>sonst <code>Operation not permitted</code></td>
+<td><a href="#wer-rechte-aendern-darf">Wer Rechte ändern darf</a>, <a href="#chown">chown</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Gruppenzugriff = Mitglied der Gruppe + Datei gehört der Gruppe + Gruppenrecht; der Eigentümer muss nicht Mitglied sein</td>
+<td><code>chgrp projekt plan.txt</code></td>
+<td><a href="#gruppenrechte">Gruppenrechte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>neue Dateien starten bei 666, Verzeichnisse bei 777; die umask schaltet Bits aus</td>
+<td><code>022</code> → 644/755 · <code>027</code> → 640/750 · <code>077</code> → 600/700</td>
+<td><a href="#umask">umask</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Ziffer vorn: SUID 4, SGID 2, Sticky Bit 1, Summen möglich; allein geschrieben 4000, 2000, 1000</td>
+<td>3770 = SGID + Sticky + 770</td>
+<td><a href="#setzen">Sonderrechte setzen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>klein <code>s</code>/<code>t</code>: <code>x</code> darunter gesetzt · groß <code>S</code>/<code>T</code>: ohne <code>x</code></td>
+<td><code>-rw-r-Sr--</code></td>
+<td><a href="#setzen">Sonderrechte setzen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>SUID: Programm läuft als Eigentümer der Datei; an Verzeichnissen ohne Wirkung; Sicherheitsrisiko</td>
+<td><code>passwd</code></td>
+<td><a href="#suid">SUID</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>SGID: Programm läuft mit der Gruppe der Datei; am Verzeichnis erben neue Einträge dessen Gruppe</td>
+<td><code>/srv/projekt</code></td>
+<td><a href="#sgid">SGID</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Sticky Bit: löschen und umbenennen nur Eigentümer des Eintrags, des Verzeichnisses, root; an Dateien ohne Wirkung</td>
+<td><code>/tmp</code></td>
+<td><a href="#sticky">Sticky Bit</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>Permission denied</code> · <code>Operation not permitted</code></td>
+<td>ein Recht fehlt · die Aktion steht dem Konto nicht zu</td>
+<td><a href="#nicht-verwechseln">Nicht verwechseln</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>o</code> = owner</strong> — falsch: <code>o</code> heißt others; der Eigentümer ist <code>u</code>.</li>
+<li><strong>Die umask abziehen</strong> — <code>666</code> mit Maske <code>027</code> ergibt <code>640</code>, nicht <code>637</code>; die Maske schaltet Bits aus.</li>
+<li><strong>„Die umask gibt Rechte“</strong> — sie schaltet nur aus; mit <code>touch</code> oder <code>&gt;</code> angelegte Dateien haben nie <code>x</code>.</li>
+<li><strong>Klassen addieren</strong> — es gilt genau eine; Gruppe oder andere helfen dem Eigentümer nicht.</li>
+<li><strong><code>chmod 644</code> = <code>chmod u=rw</code></strong> — falsch: oktal setzt alle drei Klassen, <code>u=rw</code> nur den Eigentümer.</li>
+<li><strong><code>chmod -R 755</code></strong> — macht auch jede Datei im Baum ausführbar.</li>
+<li><strong><code>groups</code> direkt nach der Aufnahme in eine Gruppe</strong> — ohne Namen zeigt es die Gruppe erst nach neuer Anmeldung.</li>
+<li><strong><code>S</code> an einer Datei</strong> — SUID oder SGID ohne <code>x</code>: bewirkt nichts.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Das Schreibrecht an einer Datei erlaubt, sie zu ändern oder zu löschen.</td>
+<td>Ändern ja. Ob die Datei gelöscht werden darf, entscheiden <code>w</code> und <code>x</code> am <strong>Verzeichnis</strong>.</td>
+<td><a href="#bei-verzeichnissen">Bei Verzeichnissen</a></td>
+</tr>
+<tr>
+<td>Ohne root darf man Dateien an Konten oder Gruppen übergeben, zu denen man gehört.</td>
+<td>Den Eigentümer ändert nur root. Der Eigentümer darf nur die <strong>Gruppe</strong> wechseln, zu einer, in der er Mitglied ist.</td>
+<td><a href="#chown">chown</a></td>
+</tr>
+<tr>
+<td>SUID oder SGID an einem Shellskript lässt das Skript mit den Rechten von Eigentümer oder Gruppe laufen.</td>
+<td>Linux wertet beide Bits bei Skripten nicht aus; das Skript läuft mit den Rechten des Aufrufers. Wirksam sind sie an übersetzten Programmen wie <code>/usr/bin/passwd</code>.</td>
+<td><a href="#sonderrechte-ausnahmen-ergaenzung">Sonderrechte (Ergänzung)</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: die Prüfung bei jedem Zugriff</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Bei jedem Zugriff auf eine Datei prüft der Kernel, ob er erlaubt ist; der Überblick zeigt vorab, wie Eigentümer, Gruppe, Rechte, umask und Sonderrechte dabei zusammenwirken, und jedes Kapitel danach nennt seinen Schritt. Das Bild: die Prüfung an einer Datei, deren Eigentümerin selbst nichts darf.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 280" role="img" aria-label="Die Prüfung am Beispiel klasse.txt mit den Rechten ----rwxr--, Eigentümerin anna, Gruppe anna. Schritt 1: das Programm cat klasse.txt fragt als anna. Schritt 2: Fragt root? Ja: erlaubt für r, w und Betreten. Nein: weiter zu Schritt 3, genau eine Klasse, die erste, die passt. Eigentümer? Ja: nur die Rechte der Klasse u, hier ---. Nein: Mitglied der Gruppe der Datei? Ja: nur die Rechte der Klasse g, hier rwx. Nein: andere, nur die Rechte der Klasse o, hier r--. Schritt 4: nur das Recht dieser einen Klasse zählt. Hervorgehoben ist der Weg von anna: nicht root, Eigentümerin, nur u gleich ---, r fehlt, Permission denied. Darunter: root mit sudo cat klasse.txt, Schritt 2 ja, Ausgabe Test.">
+<defs>
+<marker id="pfeil1045" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8D96AC"/></marker>
+<marker id="pfeil1045hell" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E8EDF5"/></marker>
+</defs>
+<g font-family="monospace" font-size="15" fill="#E8EDF5">
+<text x="192" y="22">klasse.txt:</text>
+<text x="300" y="22" fill="#8D96AC">-</text>
+<text x="309" y="22" fill="#7FC8A9">---</text>
+<text x="336" y="22" fill="#E9AE93">rwx</text>
+<text x="363" y="22" fill="#C9A24B">r--</text>
+<text x="399" y="22">anna anna</text>
+</g>
+<text x="478" y="46" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#C4CAD9">③ genau eine Klasse: die erste, die passt</text>
+<g fill="none" stroke-width="2">
+<rect x="10" y="56" width="120" height="66" rx="4" stroke="#8D96AC"/>
+<rect x="160" y="56" width="96" height="66" rx="4" stroke="#8D96AC"/>
+<rect x="286" y="56" width="112" height="66" rx="4" stroke="#7FC8A9"/>
+<rect x="428" y="56" width="112" height="66" rx="4" stroke="#E9AE93"/>
+<rect x="570" y="56" width="100" height="66" rx="4" stroke="#C9A24B"/>
+<rect x="160" y="160" width="96" height="46" rx="4" stroke="#8D96AC"/>
+<rect x="286" y="160" width="112" height="46" rx="4" stroke="#7FC8A9" stroke-width="3"/>
+<rect x="428" y="160" width="112" height="46" rx="4" stroke="#E9AE93"/>
+<rect x="570" y="160" width="100" height="46" rx="4" stroke="#C9A24B"/>
+</g>
+<g font-family="sans-serif" text-anchor="middle" fill="#E8EDF5">
+<text x="70" y="80" font-size="12">① Programm</text>
+<text x="70" y="97" font-size="11" font-family="monospace">cat klasse.txt</text>
+<text x="70" y="113" font-size="10" fill="#C4CAD9">fragt als anna</text>
+<text x="208" y="94" font-size="13">② root?</text>
+<text x="342" y="86" font-size="13">Eigentümer?</text>
+<text x="342" y="104" font-size="10" fill="#7FC8A9">Klasse u</text>
+<text x="484" y="80" font-size="12">Gruppe</text>
+<text x="484" y="95" font-size="12">der Datei?</text>
+<text x="484" y="111" font-size="10" fill="#E9AE93">Klasse g</text>
+<text x="620" y="86" font-size="13">andere</text>
+<text x="620" y="104" font-size="10" fill="#C9A24B">Klasse o</text>
+<text x="208" y="180" font-size="11">erlaubt</text>
+<text x="208" y="196" font-size="10" fill="#C4CAD9">r, w, betreten</text>
+<text x="342" y="188" font-size="12" font-family="monospace" fill="#7FC8A9">nur u: ---</text>
+<text x="484" y="188" font-size="12" font-family="monospace" fill="#E9AE93">nur g: rwx</text>
+<text x="620" y="188" font-size="12" font-family="monospace" fill="#C9A24B">nur o: r--</text>
+<text x="70" y="180" font-size="11" fill="#C4CAD9">④ nur das Recht</text>
+<text x="70" y="196" font-size="11" fill="#C4CAD9">dieser Klasse</text>
+<text x="271" y="82" font-size="10">nein</text>
+<text x="413" y="82" font-size="10" fill="#C4CAD9">nein</text>
+<text x="555" y="82" font-size="10" fill="#C4CAD9">nein</text>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="214" y="144">ja</text>
+<text x="348" y="144" fill="#E8EDF5">ja</text>
+<text x="490" y="144">ja</text>
+</g>
+<g stroke="#8D96AC" stroke-width="1.5" fill="none" marker-end="url(#pfeil1045)">
+<line x1="398" y1="89" x2="426" y2="89"/>
+<line x1="540" y1="89" x2="568" y2="89"/>
+<line x1="208" y1="122" x2="208" y2="158"/>
+<line x1="484" y1="122" x2="484" y2="158"/>
+<line x1="620" y1="122" x2="620" y2="158"/>
+</g>
+<g stroke="#E8EDF5" stroke-width="2" fill="none" marker-end="url(#pfeil1045hell)">
+<line x1="130" y1="89" x2="158" y2="89"/>
+<line x1="256" y1="89" x2="284" y2="89"/>
+<line x1="342" y1="122" x2="342" y2="158"/>
+</g>
+<g font-family="sans-serif" font-size="12" text-anchor="middle">
+<text x="340" y="240" fill="#E8EDF5">anna: nicht root → Eigentümerin → nur u = --- → ④ r fehlt → Permission denied</text>
+<text x="340" y="262" fill="#C4CAD9">root mit sudo cat klasse.txt: ② ja → Test</text>
+</g>
+</svg>
+<figcaption>Die Prüfung am Beispiel klasse.txt: Nach der Frage nach root (2) wählt der Kernel genau eine Klasse (3), und nur deren Recht zählt (4). anna ist Eigentümerin und bekommt ---, obwohl Gruppe und andere mehr dürften.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Gattung</strong>, andere ein <strong>bestimmtes</strong> Konto, eine <strong>Klasse</strong>, eine <strong>Eigenschaft</strong> der Datei oder einen <strong>Befehl</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Konto (account)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Ein Benutzer oder Dienst, unter dessen Namen Programme laufen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>anna, ben, ein Webserver</dd></div><div><dt>Im Bild</dt><dd>fragt in ①</dd></div><div><dt>Mehr in</dt><dd><a href="#eigentum">Eigentum</a>, <a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#datenbank">107.1 › Kontodatenbank</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">root<span class="steckbrief-art">bestimmtes Konto</span></p><p class="steckbrief-text">Der Administrator; für ihn ist die Prüfung bei <code>r</code>, <code>w</code> und Betreten immer ja</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo cat klasse.txt</code></dd></div><div><dt>Im Bild</dt><dd>der Abzweig in ②</dd></div><div><dt>Mehr in</dt><dd><a href="#reihenfolge">Reihenfolge</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Gruppe (group)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Eine benannte Sammlung von Konten; ein Konto kann in mehreren sein</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>projekt</code> mit anna und ben</dd></div><div><dt>Mehr in</dt><dd><a href="#gruppen">Gruppen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Hauptgruppe (primary group)</p><p class="steckbrief-text"><strong>Einstellung</strong> des Kontos: die Gruppe, die seine neuen Dateien bekommen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>bei anna die Gruppe <code>anna</code></dd></div><div><dt>Mehr in</dt><dd><a href="#chown">chown</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Eigentümer (owner, <code>u</code>)<span class="steckbrief-art">Klasse</span></p><p class="steckbrief-text">Das eine Konto, dem die Datei gehört</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>brief.txt</code> gehört anna</dd></div><div><dt>Im Bild</dt><dd>erste Frage in ③</dd></div><div><dt>Mehr in</dt><dd><a href="#eigentum">Eigentum</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Gruppe der Datei (group, <code>g</code>)<span class="steckbrief-art">Klasse</span></p><p class="steckbrief-text">Die Mitglieder der einen Gruppe, der die Datei gehört</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>plan.txt</code> gehört der Gruppe <code>projekt</code></dd></div><div><dt>Im Bild</dt><dd>zweite Frage in ③</dd></div><div><dt>Mehr in</dt><dd><a href="#gruppenrechte">Gruppenrechte</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">andere (others, <code>o</code>)<span class="steckbrief-art">Klasse</span></p><p class="steckbrief-text">Alle übrigen Konten</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>ben an einer Datei der Gruppe <code>anna</code></dd></div><div><dt>Im Bild</dt><dd>letzter Ausgang von ③</dd></div><div><dt>Mehr in</dt><dd><a href="#eigentum">Eigentum</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Recht (permission), Modus (mode)<span class="steckbrief-art">Eigenschaft</span></p><p class="steckbrief-text">Je Klasse die Schalter <code>r</code> (read), <code>w</code> (write), <code>x</code> (execute), dazu drei Sonderrechte; jeder Schalter ist ein Bit, an oder aus</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>-rw-r--r--</code> = 644</dd></div><div><dt>Im Bild</dt><dd>④</dd></div><div><dt>Mehr in</dt><dd><a href="#chmod">chmod</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Verzeichnis (directory)</p><p class="steckbrief-text"><strong>Datei</strong> besonderer Art (Typ <code>d</code>): eine Liste von Namen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/srv/projekt</code></dd></div><div><dt>Im Bild</dt><dd>mit <code>x</code> und ohne <code>r</code>: ein Flur ohne Türschilder</dd></div><div><dt>Mehr in</dt><dd><a href="#bei-verzeichnissen">Bei Verzeichnissen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Kernel<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Das Herzstück des Betriebssystems; führt jeden Zugriff aus und prüft dabei die Rechte</p><dl class="steckbrief-fakten"><div><dt>Im Bild</dt><dd>prüft ② bis ④</dd></div><div><dt>Mehr in</dt><dd><a href="#reihenfolge">Reihenfolge</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">umask (user file-creation mode mask)</p><p class="steckbrief-text"><strong>Einstellung</strong> der Shell: schaltet beim Anlegen Rechte aus</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>0022</code></dd></div><div><dt>Im Bild</dt><dd>eine Maske über den neun Stellen</dd></div><div><dt>Mehr in</dt><dd><a href="#umask">umask</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">SUID, SGID (set user ID, set group ID)<span class="steckbrief-art">Eigenschaft</span></p><p class="steckbrief-text">Bit an einem Programm: Es läuft als Eigentümer bzw. mit der Gruppe der Programmdatei. SGID am Verzeichnis: Neue Einträge erben dessen Gruppe</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/usr/bin/passwd</code></dd></div><div><dt>Im Bild</dt><dd>ändert, als wer ① fragt</dd></div><div><dt>Mehr in</dt><dd><a href="#suid">SUID</a>, <a href="#sgid">SGID</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Sticky Bit (sticky bit, restricted deletion flag)<span class="steckbrief-art">Eigenschaft</span></p><p class="steckbrief-text">Bit an einem Verzeichnis: löschen und umbenennen darf jeder nur Eigenes</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/tmp</code></dd></div><div><dt>Mehr in</dt><dd><a href="#sticky">Sticky Bit</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>chmod</code>, <code>chown</code>, <code>chgrp</code><span class="steckbrief-art">Befehle</span></p><p class="steckbrief-text">Ändern Rechte, Eigentümer, Gruppe einer Datei</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>chmod 640 brief.txt</code></dd></div><div><dt>Mehr in</dt><dd><a href="#chmod">chmod</a>, <a href="#chown">chown</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>sudo</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Führt einen Befehl als root aus; mit <code>-u ben</code> als ben</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo chown ben bericht.txt</code></dd></div><div><dt>Mehr in</dt><dd>Lernziel 110.1</dd></div></dl></section></div>
+<p>Zwei Paare hält man leicht für dasselbe: Konto und Eigentümer (Eigentümer ist die Rolle, die genau ein Konto an einer bestimmten Datei hat) sowie die Gruppen eines Kontos und die Gruppe der Datei (die Gruppenrechte bekommt nur, wer in <strong>dieser</strong> Gruppe ist).</p>
+<h3 id="ablauf">Der Ablauf bei jedem Zugriff</h3>
+<p>Schritt 0 liegt vor jedem Zugriff: Er legt beim Anlegen fest, was die Prüfung später liest.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">0</span><div class="staffel-inhalt"><p class="staffel-wer">das Programm, das die Datei anlegt</p><p class="staffel-text">Die neue Datei bekommt von selbst einen Eigentümer (das anlegende Konto), eine Gruppe (dessen Hauptgruppe, im SGID-Verzeichnis die des Verzeichnisses) und Rechte (666 bzw. 777 ohne die Bits der umask).</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>touch neu.txt</code> bei umask <code>0022</code> → <code>-rw-r--r--</code></dd></div><div><dt>Mehr in</dt><dd><a href="#umask">umask</a>, <a href="#sgid">SGID</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">1</span><div class="staffel-inhalt"><p class="staffel-wer">ein Programm</p><p class="staffel-text">Will lesen, ändern, starten oder einen Namen anlegen oder löschen; fragt mit seinem Konto und seinen Gruppen, bei SUID oder SGID mit Eigentümer bzw. Gruppe der Programmdatei</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>passwd</code> fragt als root</dd></div><div><dt>Mehr in</dt><dd><a href="#suid">SUID</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">2</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Fragt root? Dann ja für <code>r</code>, <code>w</code> und Betreten; 3 und 4 entfallen.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo cat klasse.txt</code></dd></div><div><dt>Mehr in</dt><dd><a href="#reihenfolge">Reihenfolge</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Wählt genau eine Klasse: Eigentümer? Sonst Gruppe der Datei? Sonst andere.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>anna an ihrer eigenen Datei: Eigentümerin</dd></div><div><dt>Mehr in</dt><dd><a href="#reihenfolge">Reihenfolge</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">4</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Prüft das Recht dieser Klasse; fehlt es: <code>Permission denied</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>./skript.sh</code> ohne <code>x</code></dd></div><div><dt>Mehr in</dt><dd><a href="#wirkung">Wirkung</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">5</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Nur beim Löschen und Umbenennen: <code>w</code> und <code>x</code> am Verzeichnis; mit Sticky Bit nur für eigene Einträge</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>ben löscht annas Datei trotz Sticky Bit: <code>Operation not permitted</code></dd></div><div><dt>Mehr in</dt><dd><a href="#bei-verzeichnissen">Bei Verzeichnissen</a>, <a href="#sticky">Sticky Bit</a></dd></div></dl></div></li></ol>
+<p>Die Schritte 2 bis 4 laufen auch für jedes Verzeichnis auf dem Weg zur Datei; dort zählt <code>x</code>. Wie der Kernel einen Pfad verfolgt, zeigt <a href="a104_lt_06-harte-und-symbolische-links.html#gesamtbild">104.6 › Das Gesamtbild</a>.</p>
+<h3 id="werkzeug-schritt">Welcher Befehl greift wo ein?</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Schritt</th>
+<th>was er ändert</th>
+<th>wer ihn benutzen darf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>umask 027</code></td>
+<td>0</td>
+<td>Rechte neuer Dateien</td>
+<td>jedes Konto, für seine Shell</td>
+</tr>
+<tr>
+<td><code>chmod g+s</code> am Verzeichnis</td>
+<td>0</td>
+<td>neue Einträge bekommen die Gruppe des Verzeichnisses</td>
+<td>Eigentümer, root</td>
+</tr>
+<tr>
+<td><code>chmod u+s</code>, <code>g+s</code> an einem Programm</td>
+<td>1</td>
+<td>als wer das Programm fragt</td>
+<td>Eigentümer, root</td>
+</tr>
+<tr>
+<td><code>sudo</code></td>
+<td>2</td>
+<td>das Programm fragt als root</td>
+<td>Konten, denen root das erlaubt (Lernziel 110.1)</td>
+</tr>
+<tr>
+<td><code>chown ben</code></td>
+<td>3</td>
+<td>wem die Datei gehört</td>
+<td>nur root</td>
+</tr>
+<tr>
+<td><code>chgrp projekt</code> = <code>chown :projekt</code></td>
+<td>3</td>
+<td>wer die Gruppenrechte bekommt</td>
+<td>Eigentümer zu eigenen Gruppen, root</td>
+</tr>
+<tr>
+<td><code>chmod</code></td>
+<td>4</td>
+<td>Rechte jeder Klasse</td>
+<td>Eigentümer, root</td>
+</tr>
+<tr>
+<td><code>chmod +t</code> am Verzeichnis</td>
+<td>5</td>
+<td>löschen nur noch Eigenes</td>
+<td>Eigentümer, root</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r</code>, <code>w</code>, <code>x</code> an Datei und Verzeichnis</td>
+<td>Datei: Inhalt lesen, Inhalt ändern, starten</td>
+<td>Verzeichnis: Namen auflisten, Namen anlegen und löschen (mit <code>x</code>), betreten</td>
+</tr>
+<tr>
+<td><code>chmod</code> und <code>chown</code>/<code>chgrp</code></td>
+<td>ändert die Rechte (Schritt 4); darf der Eigentümer</td>
+<td>ändert Eigentümer bzw. Gruppe (Schritt 3); den Eigentümer nur root</td>
+</tr>
+<tr>
+<td>umask und Modus</td>
+<td>Maske beim Anlegen (Schritt 0); gilt für die Shell</td>
+<td>Rechte einer vorhandenen Datei (Schritt 4)</td>
+</tr>
+<tr>
+<td>SGID am Programm und am Verzeichnis</td>
+<td>das Programm fragt mit der Gruppe der Datei (Schritt 1)</td>
+<td>neue Einträge erben die Gruppe (Schritt 0)</td>
+</tr>
+<tr>
+<td>SUID/SGID und Sticky Bit</td>
+<td>leihen einem Programm Eigentümer bzw. Gruppe (Schritt 1)</td>
+<td>schützt im Verzeichnis vor fremdem Löschen (Schritt 5)</td>
+</tr>
+<tr>
+<td>symbolisch und oktal</td>
+<td><code>chmod g+w</code>: ändert gezielt, der Rest bleibt</td>
+<td><code>chmod 640</code>: setzt alle neun Rechte</td>
+</tr>
+<tr>
+<td><code>Permission denied</code> und <code>Operation not permitted</code></td>
+<td>das Recht der geltenden Klasse fehlt (Schritt 4 oder 5)</td>
+<td>die Aktion steht dem Konto nicht zu, egal welche Rechte gelten: <code>chmod</code> an fremder Datei, <code>chown</code> ohne root, <code>chgrp</code> zu fremder Gruppe, fremden Eintrag löschen trotz Sticky Bit</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Programm (Konto + Gruppen) → root? → Eigentümer? → Gruppe der Datei? → andere → <code>r</code>/<code>w</code>/<code>x</code> dieser <strong>einen</strong> Klasse. Über das Löschen entscheidet das Verzeichnis.</p>
+</blockquote>
+<h2 id="eigentum" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Eigentümer, Gruppe und alle anderen: <code>ls -l</code> lesen</span></h2>
+<p><strong>Wo wir stehen.</strong> Eigentümer und Gruppe bestimmen in Schritt 3 im <a href="#gesamtbild">Gesamtbild</a> die Klasse, die Rechte in Schritt 4 das Ergebnis. Labor-Gang: <a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Übung 104.5.10</a>.</p>
+<p>Jede Datei und jedes Verzeichnis gehört genau einem Konto und genau einer Gruppe; wer eine Datei anlegt, wird ihr Eigentümer. Beides steht mit den Rechten in den Verwaltungsdaten der Datei, ihrer Inode (<a href="a104_lt_06-harte-und-symbolische-links.html#inode">104.6 › Inode</a>). Die lange Liste <code>ls -l</code> zeigt alles (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › ls</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch brief.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir ablage</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l</span></span>
+<span class="t-zeile t-aus">total 0</span>
+<span class="t-zeile t-aus">drwxr-xr-x 1 anna anna 0 Nov 23 12:43 ablage</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 0 Nov 23 12:43 brief.txt</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Die Zeile von <code>brief.txt</code> zerlegt</div><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>-</code> (Zeichen 1)</div><div class="legende-text">Dateityp: normale Datei</div></div><div class="legende-zeile"><div class="legende-ding"><code>rw-</code> (Zeichen 2–4)</div><div class="legende-text">Rechte des <strong>Eigentümers</strong> (user, <code>u</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>r--</code> (Zeichen 5–7)</div><div class="legende-text">Rechte der <strong>Gruppe</strong> (group, <code>g</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>r--</code> (Zeichen 8–10)</div><div class="legende-text">Rechte <strong>aller anderen</strong> (others, <code>o</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>anna</code> (Spalte 3)</div><div class="legende-text">Eigentümer</div></div><div class="legende-zeile"><div class="legende-ding"><code>anna</code> (Spalte 4)</div><div class="legende-text">Gruppe der Datei</div></div></div>
+<p>Jeder Dreierblock hat dieselben Plätze: <code>r</code> lesen, <code>w</code> schreiben, <code>x</code> ausführen; ein Bindestrich heißt „nicht erlaubt“. <code>anna anna</code> heißt: Eigentümer ist das Konto anna, Gruppe die gleichnamige Gruppe <code>anna</code>, die viele Systeme zu jedem Konto anlegen.</p>
+<figure class="schema">
+<svg viewBox="0 0 640 230" role="img" aria-label="Aufbau von -rw-r--r--: erstes Zeichen Dateityp, dann drei Dreierblöcke für Eigentümer u, Gruppe g und andere o; darunter die oktalen Werte r gleich 4, w gleich 2, x gleich 1 und die Summen 6, 4, 4">
+<g font-family="monospace" text-anchor="middle">
+<text x="320" y="38" font-size="30" fill="#E8EDF5" letter-spacing="6">-rw-r--r--</text>
+<rect x="70" y="60" width="70" height="56" rx="5" fill="none" stroke="#8D96AC" stroke-width="2"/>
+<text x="105" y="88" font-size="20" fill="#E8EDF5">-</text>
+<rect x="160" y="60" width="130" height="56" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="225" y="88" font-size="20" fill="#E8EDF5" letter-spacing="4">rw-</text>
+<rect x="310" y="60" width="130" height="56" rx="5" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="375" y="88" font-size="20" fill="#E8EDF5" letter-spacing="4">r--</text>
+<rect x="460" y="60" width="130" height="56" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="525" y="88" font-size="20" fill="#E8EDF5" letter-spacing="4">r--</text>
+<text x="225" y="150" font-size="15" fill="#7FC8A9">4+2+0 = 6</text>
+<text x="375" y="150" font-size="15" fill="#E9AE93">4+0+0 = 4</text>
+<text x="525" y="150" font-size="15" fill="#C9A24B">4+0+0 = 4</text>
+<text x="375" y="212" font-size="18" fill="#E8EDF5">oktal: 644</text>
+</g>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#C4CAD9">
+<text x="105" y="108">Typ</text>
+<text x="225" y="108">Eigentümer (u)</text>
+<text x="375" y="108">Gruppe (g)</text>
+<text x="525" y="108">andere (o)</text>
+<text x="320" y="182">je Dreierblock: r = 4, w = 2, x = 1, fehlendes Recht = 0</text>
+</g>
+</svg>
+<figcaption>Zehn Zeichen: der Typ, dann drei Dreierblöcke. Als Zahl geschrieben wird jeder Dreierblock eine Ziffer.</figcaption>
+</figure>
+
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Jede Datei hat einen <strong>Eigentümer (owner)</strong> und eine <strong>Gruppe (group)</strong>. Ihre Rechte gelten getrennt für drei <strong>Klassen</strong>: den Eigentümer (<code>u</code>), die Mitglieder der Gruppe (<code>g</code>) und alle anderen (<code>o</code>). Je Klasse gibt es die Rechte <code>r</code>, <code>w</code> und <code>x</code>.</p>
+</blockquote>
+<p>Das Verzeichnis <code>ablage</code> hat zusätzlich <code>x</code>, weil <code>mkdir</code> mehr Rechte anfordert als <code>touch</code> (<a href="#umask">umask</a>).</p>
+<h3 id="gruppen">Welche Gruppen es gibt</h3>
+<p><strong><code>groups</code></strong> zeigt die Gruppen eines Kontos, <strong><code>getent group</code></strong> (get entries) den Eintrag einer Gruppe:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">groups</span></span>
+<span class="t-zeile t-aus">anna projekt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">groups ben</span></span>
+<span class="t-zeile t-aus">ben : ben projekt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent group projekt</span></span>
+<span class="t-zeile t-aus">projekt:x:1000:ben,anna</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Befehl</span><span>heißt</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>groups</code></div><div class="legende-text">Gruppen des eigenen Kontos: hier <code>anna</code> und <code>projekt</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>groups ben</code></div><div class="legende-text">Gruppen eines anderen Kontos <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>getent group projekt</code></div><div class="legende-text">Eintrag aus <code>/etc/group</code> (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#group-datei">107.1 › /etc/group</a>): Name, Platzhalter <code>x</code>, Gruppennummer, Mitglieder; ohne Namen alle Gruppen <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>groups</code> ohne Namen zeigt die Gruppen der <strong>laufenden</strong> Anmeldung. Wer gerade in eine Gruppe aufgenommen wurde, sieht sie dort erst nach neuer Anmeldung; <code>groups anna</code> zeigt sie sofort.</p>
+</blockquote>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Konten, für die eine Gruppe die Hauptgruppe ist, führt <code>getent</code> nicht in der Mitgliederliste auf.</p>
+<h3 id="der-dateityp-im-ersten-zeichen">Der Dateityp im ersten Zeichen</h3>
+<p>Das Lernziel verlangt Rechte auch an <strong>besonderen Dateien</strong>; man muss sie erkennen. <code>ls -ld</code> zeigt bei einem Verzeichnis das Verzeichnis selbst, nicht seinen Inhalt (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › ls</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld /bin /dev/null /etc</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root    7 Nov 15 06:25 /bin -&gt; usr/bin</span>
+<span class="t-zeile t-aus">crw-rw-rw- 1 root root 1, 3 Nov 23 11:35 /dev/null</span>
+<span class="t-zeile t-aus">drwxr-xr-x 1 root root 1960 Nov 23 12:43 /etc</span></code></pre></div>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Zeichen</th>
+<th>Typ</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-</code></td>
+<td>normale Datei (regular file)</td>
+<td><code>/etc/hostname</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>Verzeichnis (directory)</td>
+<td><code>/etc</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>l</code></td>
+<td>symbolischer Link (symbolic link), ein Verweis auf einen Pfad (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6</a>)</td>
+<td><code>/bin -&gt; usr/bin</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>zeichenorientiertes Gerät (character device)</td>
+<td><code>/dev/null</code>, Terminals</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>blockorientiertes Gerät (block device)</td>
+<td>Festplatten wie <code>/dev/sda</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>Socket: Verbindungspunkt zwischen zwei Programmen</td>
+<td><code>/run/systemd/journal/socket</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>benannte Pipe (named pipe, FIFO)</td>
+<td>von Programmen angelegt</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gerätedateien tragen Rechte wie jede Datei. <code>/dev/null</code> hat absichtlich <code>rw-rw-rw-</code>: Jeder darf hineinschreiben, es verschluckt alles (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#umleiten">103.4</a>). Eine Festplatte wie <code>/dev/sda</code> hat meist <code>brw-rw----</code> mit Eigentümer root und Gruppe <code>disk</code>: Wer in <code>disk</code> ist, liest und beschreibt die Platte direkt. An Gerätedateien ändert man Rechte nur, wenn man genau weiß, warum.</p>
+<h2 id="chmod" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Rechte ändern: <code>chmod</code></span></h2>
+<p><strong>Wo wir stehen.</strong> <code>chmod</code> (change mode) ändert, was Schritt 4 im <a href="#gesamtbild">Gesamtbild</a> liest. Labor-Gang: <a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Übungen 104.5.01 und 104.5.03</a>.</p>
+<p><strong>Kurz vorweg.</strong> <code>chmod</code> kennt zwei Schreibweisen für dasselbe Ergebnis: <code>chmod 640 brief.txt</code> und <code>chmod u=rw,g=r,o= brief.txt</code> setzen beide <code>rw-r-----</code>. Du tippst oktal, wenn alle Rechte feststehen, und symbolisch, wenn genau ein Recht dazukommt oder wegfällt.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Schreibweise</th>
+<th>Beispiel</th>
+<th>wann du sie brauchst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anzeige in <code>ls -l</code></td>
+<td><code>-rw-r-----</code></td>
+<td>du liest sie nur; vorn das Typzeichen</td>
+</tr>
+<tr>
+<td>neun Rechte allein</td>
+<td><code>rw-r-----</code></td>
+<td>so nennt dieser Text einen Modus</td>
+</tr>
+<tr>
+<td>oktal</td>
+<td><code>640</code></td>
+<td><code>chmod 640 datei</code> (<a href="#oktal">Oktal</a>)</td>
+</tr>
+<tr>
+<td>symbolisch</td>
+<td><code>u=rw,g=r,o=</code></td>
+<td>meist kurz wie <code>chmod g+w datei</code> (<a href="#symbolisch">Symbolisch</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Alle vier meinen denselben Modus; du tippst die oktale oder die symbolische Form.</p>
+<h3 id="symbolisch">Symbolisch: wer, was, welches Recht</h3>
+<p>Eine symbolische Angabe hat drei Teile:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Zeichen</th>
+<th>bedeutet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>wer</td>
+<td><code>u</code>, <code>g</code>, <code>o</code>, <code>a</code></td>
+<td>Eigentümer (user), Gruppe (group), andere (others), alle drei (all, wie <code>ugo</code>)</td>
+</tr>
+<tr>
+<td>was</td>
+<td><code>+</code>, <code>-</code>, <code>=</code></td>
+<td>Recht hinzufügen, wegnehmen, genau so setzen</td>
+</tr>
+<tr>
+<td>welches Recht</td>
+<td><code>r</code>, <code>w</code>, <code>x</code></td>
+<td>lesen, schreiben, ausführen</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod g+w brief.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l brief.txt</span></span>
+<span class="t-zeile t-aus">-rw-rw-r-- 1 anna anna 0 Nov 23 12:43 brief.txt</span></code></pre></div>
+<p><code>g+w</code> heißt: der Gruppe das Schreibrecht hinzufügen. Aus <code>rw-r--r--</code> wird <code>rw-rw-r--</code>; alles andere bleibt.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod o-r brief.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l brief.txt</span></span>
+<span class="t-zeile t-aus">-rw-rw---- 1 anna anna 0 Nov 23 12:43 brief.txt</span></code></pre></div>
+<p><code>o-r</code> nimmt allen anderen das Leserecht.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod a=r brief.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l brief.txt</span></span>
+<span class="t-zeile t-aus">-r--r--r-- 1 anna anna 0 Nov 23 12:43 brief.txt</span></code></pre></div>
+<p><code>=</code> setzt <strong>genau</strong> diese Rechte; was nicht genannt ist, fällt weg. Nach <code>a=r</code> schreibt auch der Eigentümer nicht mehr.</p>
+<p>Mehrere Klassen schreibt man hintereinander, mehrere Angaben trennt ein Komma ohne Leerzeichen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u+w,go-r brief.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l brief.txt</span></span>
+<span class="t-zeile t-aus">-rw------- 1 anna anna 0 Nov 23 12:43 brief.txt</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>u+w</code></div><div class="legende-text">Eigentümer bekommt <code>w</code>: <code>r--</code> wird <code>rw-</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>,</code></div><div class="legende-text">trennt zwei Angaben</div></div><div class="legende-zeile"><div class="legende-ding"><code>go-r</code></div><div class="legende-text">Gruppe <strong>und</strong> andere verlieren <code>r</code>: <code>r--</code> wird <code>---</code></div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>o</code> heißt <em>others</em>, nicht <em>owner</em>. Der Eigentümer ist <code>u</code> (user). <code>chmod o-r</code> nimmt also allen <strong>anderen</strong> das Leserecht.</p>
+</blockquote>
+<h3 id="oktal">Oktal: eine Ziffer je Klasse</h3>
+<p>Oktal (zur Basis 8) setzt alle neun Rechte auf einmal. Jedes Recht hat einen Wert: <strong><code>r</code> = 4, <code>w</code> = 2, <code>x</code> = 1</strong>. Je Klasse zählt man die Werte zusammen, wie das Schema im Abschnitt <a href="#eigentum">Eigentum</a> zeigt; jede Summe von 0 bis 7 steht für genau eine Kombination:</p>
+<div class="legende"><div class="legende-kopf"><span>Ziffer</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">7 = 4+2+1</div><div class="legende-text"><code>rwx</code></div></div><div class="legende-zeile"><div class="legende-ding">6 = 4+2</div><div class="legende-text"><code>rw-</code></div></div><div class="legende-zeile"><div class="legende-ding">5 = 4+1</div><div class="legende-text"><code>r-x</code></div></div><div class="legende-zeile"><div class="legende-ding">4</div><div class="legende-text"><code>r--</code></div></div><div class="legende-zeile"><div class="legende-ding">3 = 2+1</div><div class="legende-text"><code>-wx</code></div></div><div class="legende-zeile"><div class="legende-ding">2</div><div class="legende-text"><code>-w-</code></div></div><div class="legende-zeile"><div class="legende-ding">1</div><div class="legende-text"><code>--x</code></div></div><div class="legende-zeile"><div class="legende-ding">0</div><div class="legende-text"><code>---</code></div></div></div>
+<p>Die erste Ziffer gilt dem Eigentümer, die zweite der Gruppe, die dritte allen anderen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod 640 brief.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l brief.txt</span></span>
+<span class="t-zeile t-aus">-rw-r----- 1 anna anna 0 Nov 23 12:43 brief.txt</span></code></pre></div>
+<p><code>640</code>: <code>6</code> = <code>rw-</code> für anna, <code>4</code> = <code>r--</code> für die Gruppe, <code>0</code> = <code>---</code> für alle anderen. Das Ergebnis ist <code>rw-r-----</code>, egal welche Rechte die Datei vorher hatte.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Wert</th>
+<th>Rechte</th>
+<th>typisch für</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>644</code></td>
+<td><code>rw-r--r--</code></td>
+<td>normale Dateien</td>
+</tr>
+<tr>
+<td><code>600</code></td>
+<td><code>rw-------</code></td>
+<td>private Dateien, etwa Schlüssel</td>
+</tr>
+<tr>
+<td><code>640</code></td>
+<td><code>rw-r-----</code></td>
+<td>Dateien, die nur das Team lesen soll</td>
+</tr>
+<tr>
+<td><code>755</code></td>
+<td><code>rwxr-xr-x</code></td>
+<td>Programme, Skripte, Verzeichnisse</td>
+</tr>
+<tr>
+<td><code>750</code></td>
+<td><code>rwxr-x---</code></td>
+<td>Verzeichnisse nur für das Team</td>
+</tr>
+<tr>
+<td><code>700</code></td>
+<td><code>rwx------</code></td>
+<td>private Verzeichnisse</td>
+</tr>
+<tr>
+<td><code>777</code></td>
+<td><code>rwxrwxrwx</code></td>
+<td>fast nie richtig: jeder darf alles</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>r</code> = 4, <code>w</code> = 2, <code>x</code> = 1, eine Ziffer je Klasse in der Folge u, g, o: <code>644</code> für Dateien, <code>755</code> für Programme und Verzeichnisse, <code>600</code> für Privates.</p>
+</blockquote>
+<h3 id="wer-rechte-aendern-darf">Wer Rechte ändern darf</h3>
+<p>Rechte ändern dürfen nur der <strong>Eigentümer</strong> einer Datei und root:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /etc/hostname</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 root root 9 Nov 16 16:57 /etc/hostname</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod 600 /etc/hostname</span></span>
+<span class="t-zeile t-aus">chmod: changing permissions of '/etc/hostname': Operation not permitted</span></code></pre></div>
+<p><code>/etc/hostname</code> gehört root. anna darf die Datei lesen, aber ihre Rechte nicht ändern: <code>Operation not permitted</code>, nicht <code>Permission denied</code> (<a href="#nicht-verwechseln">Nicht verwechseln</a>).</p>
+<h3 id="weitere-formen-von-chmod">Weitere Formen von <code>chmod</code></h3>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>chmod u+x datei</code></div><div class="legende-text">symbolisch: Recht hinzufügen, wegnehmen (<code>-</code>) oder genau setzen (<code>=</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>chmod 640 datei</code></div><div class="legende-text">oktal: alle Rechte auf einmal</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>chmod -R go-rwx verz</code></div><div class="legende-text">rekursiv (recursive): das Verzeichnis und alles darin <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>chmod +x skript.sh</code></div><div class="legende-text">ohne Klasse: wie <code>a+x</code>, soweit die umask es zulässt (Ergänzung unten) <span class="merker-plus">Plus</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir -p archiv/2026</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch archiv/2026/rechnung.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod -R go-rwx archiv</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld archiv archiv/2026 archiv/2026/rechnung.txt</span></span>
+<span class="t-zeile t-aus">drwx------ 1 anna anna  8 Nov 23 12:43 archiv</span>
+<span class="t-zeile t-aus">drwx------ 1 anna anna 24 Nov 23 12:43 archiv/2026</span>
+<span class="t-zeile t-aus">-rw------- 1 anna anna  0 Nov 23 12:43 archiv/2026/rechnung.txt</span></code></pre></div>
+<p><code>mkdir -p</code> legt beide Ebenen auf einmal an (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#anlegen">103.3 › mkdir</a>). Nach <code>chmod -R go-rwx</code> haben Gruppe und andere nirgends mehr ein Recht, weder an den Verzeichnissen noch an der Datei.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>chmod -R 755 verz</code> setzt <code>x</code> auch an jeder <strong>Datei</strong> im Baum. Für „nur Verzeichnisse bekommen <code>x</code>“ gibt es das große <code>X</code> (Ergänzung unten).</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="chmod-sonderfaelle-ergaenzung"><code>chmod</code>: Sonderfälle <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>chmod -R a+rX verz</code></div><div class="legende-text">großes <code>X</code>: <code>x</code> nur an Verzeichnissen und an Dateien, die schon für irgendwen ausführbar sind <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>chmod 4 datei</code></div><div class="legende-text">weniger als drei Ziffern: vorn mit Nullen ergänzt, <code>4</code> ist <code>004</code> <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>chmod +w datei</code></div><div class="legende-text">ohne Klasse beachtet <code>chmod</code> die umask: gesetzt wird nur, was die Maske erlaubt; <code>a+w</code> setzt immer <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>chmod --reference=vorlage datei</code></div><div class="legende-text">Rechte einer anderen Datei übernehmen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>chmod -v</code>, <code>chmod -c</code></div><div class="legende-text">jede bearbeitete bzw. nur jede geänderte Datei melden <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>stat -c '%a %A %n' datei</code></div><div class="legende-text">Modus als Zahl (<code>%a</code>), wie bei <code>ls -l</code> (<code>%A</code>), Name (<code>%n</code>) <span class="merker-erg">Ergänzung</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod -R a+rX archiv</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld archiv archiv/2026 archiv/2026/rechnung.txt</span></span>
+<span class="t-zeile t-aus">drwxr-xr-x 1 anna anna  8 Nov 23 12:43 archiv</span>
+<span class="t-zeile t-aus">drwxr-xr-x 1 anna anna 24 Nov 23 12:43 archiv/2026</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna  0 Nov 23 12:43 archiv/2026/rechnung.txt</span></code></pre></div>
+<p><code>x</code> bekommen nur die beiden Verzeichnisse; <code>rechnung.txt</code> war für niemanden ausführbar und bleibt es.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod 4 brief.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">stat -c '%a %A %n' brief.txt</span></span>
+<span class="t-zeile t-aus">4 -------r-- brief.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod 600 brief.txt</span></span></code></pre></div>
+<p><code>chmod 4</code> setzt <code>004</code>; <code>stat</code> schreibt den Modus ohne führende Nullen. Das letzte <code>chmod 600</code> stellt <code>brief.txt</code> wieder her.</p>
+</section><h2 id="wirkung" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Was die Rechte bewirken</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 im <a href="#gesamtbild">Gesamtbild</a>: Was <code>r</code>, <code>w</code> und <code>x</code> erlauben, dazu Schritt 5, das Löschen. Dieselben Buchstaben bedeuten bei Dateien und Verzeichnissen Verschiedenes. Labor-Gang: <a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Übungen 104.5.02 und 104.5.05</a>.</p>
+<h3 id="bei-dateien">Bei Dateien</h3>
+<div class="legende"><div class="legende-kopf"><span>Recht</span><span>erlaubt bei einer Datei</span></div><div class="legende-zeile"><div class="legende-ding"><code>r</code></div><div class="legende-text">den Inhalt lesen (<code>cat</code>, <code>less</code>, kopieren)</div></div><div class="legende-zeile"><div class="legende-ding"><code>w</code></div><div class="legende-text">den Inhalt ändern</div></div><div class="legende-zeile"><div class="legende-ding"><code>x</code></div><div class="legende-text">die Datei als Programm starten</div></div></div>
+<p><code>&gt;</code> und <code>&gt;&gt;</code> schreiben die Ausgabe von <code>echo</code> in eine Datei (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#umleiten">103.4 › Umleiten</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'geheim' &gt; notiz.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u-r notiz.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat notiz.txt</span></span>
+<span class="t-zeile t-aus">cat: notiz.txt: Permission denied</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u+r notiz.txt</span></span></code></pre></div>
+<p>Ohne <code>r</code> scheitert <code>cat</code>, auch für die Eigentümerin, obwohl Gruppe und andere lesen dürften (<a href="#reihenfolge">Reihenfolge</a>).</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u-w notiz.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'mehr' &gt;&gt; notiz.txt</span></span>
+<span class="t-zeile t-aus">bash: notiz.txt: Permission denied</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u+w notiz.txt</span></span></code></pre></div>
+<p>Ohne <code>w</code> darf die Shell die Datei nicht zum Schreiben öffnen. Die Meldung beginnt mit <code>bash:</code>, weil die Shell die Umleitung ausführt.</p>
+<p>Ein <strong>Skript</strong> ist eine Textdatei mit Befehlen; die erste Zeile <code>#!/bin/bash</code> legt fest, dass die Bash sie ausführt (<a href="a105_lt_02-einfache-skripte-schreiben.html#starten">105.2 › Starten</a>). Meist schreibt man es im Editor (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#andere-editoren">103.8</a>); der Kasten nutzt <code>&gt;</code> und <code>&gt;&gt;</code>, die einfachen Anführungszeichen schützen <code>!</code> und <code>"</code> vor der Shell (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#quoting">103.1 › Quoting</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo '#!/bin/bash' &gt; skript.sh</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'echo &quot;Skript läuft&quot;' &gt;&gt; skript.sh</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat skript.sh</span></span>
+<span class="t-zeile t-aus">#!/bin/bash</span>
+<span class="t-zeile t-aus">echo &quot;Skript läuft&quot;</span></code></pre></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./skript.sh</span></span>
+<span class="t-zeile t-aus">bash: ./skript.sh: Permission denied</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash skript.sh</span></span>
+<span class="t-zeile t-aus">Skript läuft</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u+x skript.sh</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./skript.sh</span></span>
+<span class="t-zeile t-aus">Skript läuft</span></code></pre></div>
+<ol>
+<li>Eine neue Datei hat kein <code>x</code>: <code>./skript.sh</code> scheitert (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#path">103.1 › PATH</a>).</li>
+<li><code>bash skript.sh</code> startet die Bash, die die Datei nur <strong>liest</strong>; dafür reicht <code>r</code>.</li>
+<li>Nach <code>chmod u+x</code> startet <code>./skript.sh</code> direkt.</li>
+</ol>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Ein Skript braucht <code>r</code> <strong>und</strong> <code>x</code>, denn die Bash muss es lesen. Ein übersetztes Programm (binary) wie <code>/usr/bin/ls</code> kommt mit <code>x</code> allein aus.</p>
+</blockquote>
+<h3 id="bei-verzeichnissen">Bei Verzeichnissen</h3>
+<p>Ein Verzeichnis ist eine Liste von Namen; seine Rechte regeln diese Liste:</p>
+<div class="legende"><div class="legende-kopf"><span>Recht</span><span>erlaubt bei einem Verzeichnis</span></div><div class="legende-zeile"><div class="legende-ding"><code>r</code></div><div class="legende-text">die Namen darin auflisten (<code>ls</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>x</code></div><div class="legende-text">betreten: mit <code>cd</code> hineinwechseln und auf die Dateien darin zugreifen</div></div><div class="legende-zeile"><div class="legende-ding"><code>w</code></div><div class="legende-text">Namen anlegen, löschen und umbenennen, nur zusammen mit <code>x</code></div></div></div>
+<p>Zuerst nur <code>r</code>, ohne <code>x</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir fach</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Inhalt' &gt; fach/zettel.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u=r fach</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls fach</span></span>
+<span class="t-zeile t-aus">zettel.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat fach/zettel.txt</span></span>
+<span class="t-zeile t-aus">cat: fach/zettel.txt: Permission denied</span></code></pre></div>
+<p><code>ls</code> liest die Namen, aber ohne <code>x</code> kommt anna nicht an die Datei.</p>
+<p>Jetzt <code>x</code> ohne <code>r</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u=x fach</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls fach</span></span>
+<span class="t-zeile t-aus">ls: cannot open directory 'fach': Permission denied</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat fach/zettel.txt</span></span>
+<span class="t-zeile t-aus">Inhalt</span></code></pre></div>
+<p><code>ls</code> scheitert. Wer den Namen kennt, kommt mit <code>x</code> trotzdem an die Datei, wie in einem Flur ohne Türschilder.</p>
+<p>Zum Anlegen braucht man <code>w</code> <strong>und</strong> <code>x</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u=rx fach</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch fach/neu.txt</span></span>
+<span class="t-zeile t-aus">touch: cannot touch 'fach/neu.txt': Permission denied</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u=rwx fach</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch fach/neu.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls fach</span></span>
+<span class="t-zeile t-aus">neu.txt</span>
+<span class="t-zeile t-aus">zettel.txt</span></code></pre></div>
+<p>Mit <code>r-x</code> scheitert <code>touch</code>: Eine neue Datei ist ein neuer Name in der Liste.</p>
+<p><strong>Ob man eine Datei löschen darf, entscheidet das Verzeichnis, nicht die Datei.</strong> Löschen entfernt einen Namen aus der Liste:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod 444 fach/zettel.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm -f fach/zettel.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u-w fach</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm -f fach/neu.txt</span></span>
+<span class="t-zeile t-aus">rm: cannot remove 'fach/neu.txt': Permission denied</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod u+w fach</span></span></code></pre></div>
+<ol>
+<li><code>zettel.txt</code> ist schreibgeschützt (<code>r--r--r--</code>) und lässt sich trotzdem löschen, denn anna darf <code>fach</code> ändern. <code>-f</code> unterdrückt nur die Rückfrage, die <code>rm</code> bei schreibgeschützten Dateien stellt (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#loeschen">103.3 › rm</a>).</li>
+<li>Ohne <code>w</code> an <code>fach</code> bleibt <code>neu.txt</code>, obwohl die Datei selbst beschreibbar ist.</li>
+</ol>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Bei Verzeichnissen heißt <code>r</code> „Namen lesen“, <code>x</code> „betreten“, <code>w</code> „Namen anlegen und löschen“. Löschen ist eine Änderung am Verzeichnis.</p>
+</blockquote>
+<p>Darum bekommen Verzeichnisse beim Anlegen <code>x</code> und Dateien nicht: Ein Verzeichnis ohne <code>x</code> ist kaum zu gebrauchen, eine Datei mit <code>x</code> meist ein Versehen.</p>
+<h2 id="reihenfolge" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Welche Klasse gilt: die Reihenfolge der Prüfung</span></h2>
+<p><strong>Wo wir stehen.</strong> Die Schritte 2 und 3 im <a href="#gesamtbild">Gesamtbild</a>: Gilt die Prüfung, und welche Klasse zählt?</p>
+<p>Nach der Frage nach root (unten) stellt der Kernel drei Fragen, immer in dieser Reihenfolge:</p>
+<ul>
+<li><strong>Ist das Konto der Eigentümer?</strong> Dann gelten nur die Rechte des Eigentümers.</li>
+<li><strong>Sonst: Ist es Mitglied der Gruppe der Datei?</strong> Dann gelten nur die Rechte der Gruppe.</li>
+<li><strong>Sonst</strong> gelten die Rechte für alle anderen.</li>
+</ul>
+<p>Es gilt genau <strong>eine</strong> Klasse, die erste, die passt. Was dem Eigentümer fehlt, bekommt er nicht von Gruppe oder anderen dazu:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Test' &gt; klasse.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod 074 klasse.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l klasse.txt</span></span>
+<span class="t-zeile t-aus">----rwxr-- 1 anna anna 5 Nov 23 12:43 klasse.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat klasse.txt</span></span>
+<span class="t-zeile t-aus">cat: klasse.txt: Permission denied</span></code></pre></div>
+<p><code>074</code>: Eigentümer <code>---</code>, Gruppe <code>rwx</code>, andere <code>r--</code>. anna ist Eigentümerin, also gilt nur <code>---</code>, obwohl sie in der Gruppe <code>anna</code> ist und sogar alle anderen lesen dürfen.</p>
+<p>Für root gilt die Prüfung nicht: root liest und beschreibt jede Datei und betritt jedes Verzeichnis.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo cat klasse.txt</span></span>
+<span class="t-zeile t-aus">Test</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod 644 klasse.txt</span></span></code></pre></div>
+<p>Das anschließende <code>chmod 644</code> klappt ohne <code>sudo</code>, obwohl anna keine Rechte an der Datei hat: Für <code>chmod</code> zählt nur, dass sie Eigentümerin ist.</p>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Eine Datei startet auch für root nur, wenn mindestens eine Klasse <code>x</code> hat.</p>
+<h2 id="chown" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Eigentum ändern: <code>chown</code> und <code>chgrp</code></span></h2>
+<p><strong>Wo wir stehen.</strong> <code>chown</code> und <code>chgrp</code> ändern, was Schritt 3 im <a href="#gesamtbild">Gesamtbild</a> vergleicht. Labor-Gang: <a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Übung 104.5.09</a>.</p>
+<p><strong>Kurz vorweg.</strong> <code>chown</code> (change owner) ändert den Eigentümer und auf Wunsch die Gruppe; den Eigentümer ändern darf nur root, sonst könnte jeder anderen seine Dateien unterschieben. <code>chgrp</code> (change group) ändert nur die Gruppe; das darf auch der Eigentümer, zu einer seiner eigenen Gruppen.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eigentümer (Spalte 3)</td>
+<td><strong>Eigenschaft</strong> der Datei</td>
+<td>wer die Rechte von <code>u</code> bekommt</td>
+<td>nur root: <code>sudo chown ben datei</code></td>
+</tr>
+<tr>
+<td>Gruppe der Datei (Spalte 4)</td>
+<td><strong>Eigenschaft</strong> der Datei</td>
+<td>wer die Rechte von <code>g</code> bekommt</td>
+<td>Eigentümer zu eigenen Gruppen, root zu jeder</td>
+</tr>
+<tr>
+<td>Hauptgruppe</td>
+<td><strong>Einstellung</strong> des Kontos</td>
+<td>die Gruppe, die <code>chown ben:</code> einsetzt</td>
+<td>nicht hier (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#gruppen">107.1 › Gruppen</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Eine Änderung hat zwei Namen:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>chgrp projekt datei</code></div><div class="legende-text">im Alltag, wenn nur die Gruppe wechseln soll</div></div><div class="legende-zeile"><div class="legende-ding"><code>chown :projekt datei</code></div><div class="legende-text">dasselbe mit <code>chown</code>; der Doppelpunkt vorn heißt „nur die Gruppe“</div></div></div>
+<p>Beide meinen dasselbe; du tippst <code>chgrp</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch bericht.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chown ben bericht.txt</span></span>
+<span class="t-zeile t-aus">chown: changing ownership of 'bericht.txt': Operation not permitted</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chown ben bericht.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l bericht.txt</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 ben anna 0 Nov 23 12:43 bericht.txt</span></code></pre></div>
+<p>anna allein bekommt <code>Operation not permitted</code>. Mit <code>sudo</code> gehört die Datei ben; die Gruppe bleibt <code>anna</code>. Zurückholen kann anna sie nur wieder über root.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chown anna:projekt bericht.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l bericht.txt</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna projekt 0 Nov 23 12:43 bericht.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chown ben: bericht.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l bericht.txt</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 ben ben 0 Nov 23 12:43 bericht.txt</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>chown ben datei</code></div><div class="legende-text">nur den Eigentümer ändern</div></div><div class="legende-zeile"><div class="legende-ding"><code>chown ben:projekt datei</code></div><div class="legende-text">Eigentümer und Gruppe ändern</div></div><div class="legende-zeile"><div class="legende-ding"><code>chown :projekt datei</code></div><div class="legende-text">nur die Gruppe ändern, wie <code>chgrp</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>chown ben: datei</code></div><div class="legende-text">Eigentümer ben, Gruppe = bens Hauptgruppe</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>chown -R ben:projekt verz</code></div><div class="legende-text">rekursiv: das Verzeichnis und alles darin <span class="merker-plus">Plus</span></div></div></div>
+<p><code>ben:</code> mit Doppelpunkt am Ende setzt die Gruppe auf bens <strong>Hauptgruppe (primary group)</strong>: die Gruppe aus seinem Kontoeintrag, die alle seine neuen Dateien bekommen; im Beispiel <code>ben</code>.</p>
+<h3 id="die-gruppe-aendern-chgrp">Die Gruppe ändern: <code>chgrp</code></h3>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chown anna:anna bericht.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chgrp projekt bericht.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l bericht.txt</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna projekt 0 Nov 23 12:43 bericht.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chgrp ben bericht.txt</span></span>
+<span class="t-zeile t-aus">chgrp: changing group of 'bericht.txt': Operation not permitted</span></code></pre></div>
+<ol>
+<li><code>sudo chown anna:anna</code> stellt nur den Anfang wieder her.</li>
+<li><code>chgrp projekt</code> klappt ohne <code>sudo</code>: anna ist Eigentümerin <strong>und</strong> Mitglied von <code>projekt</code>.</li>
+<li>Zur Gruppe <code>ben</code> darf sie nicht wechseln, dort ist sie nicht Mitglied.</li>
+</ol>
+<p>Auch <code>chgrp</code> kennt <code>-R</code>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Der Eigentümer muss <strong>nicht</strong> Mitglied der Gruppe seiner Datei sein. root kann <code>chown anna:ben</code> setzen; anna bleibt Eigentümerin, und für Mitglieder von <code>ben</code> gelten die Gruppenrechte.</p>
+</blockquote>
+<h3 id="gruppenrechte">Gruppenrechte nutzen</h3>
+<p><strong>Kurz vorweg.</strong> Gruppenzugriff braucht drei Dinge: Das Konto ist Mitglied der Gruppe, die Datei gehört dieser Gruppe, und die Gruppe hat das Recht. Die Mitgliedschaft richtet root ein (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#zusatzgruppen">107.1 › Zusatzgruppen</a>), <code>chgrp</code> setzt die Gruppe, <code>chmod g+…</code> das Recht.</p>
+<p><strong>Handgriffe im Alltag.</strong> root richtet ein Teamverzeichnis einmal ein; <code>/srv</code> ist der Ort für Daten, die ein Rechner anbietet (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#oberste-ebene">104.7</a>):</p>
+<ol>
+<li><code>sudo mkdir /srv/projekt</code> — anlegen.</li>
+<li><code>sudo chgrp projekt /srv/projekt</code> — der Gruppe geben.</li>
+<li><code>sudo chmod 2770 /srv/projekt</code> — die Gruppe darf alles, andere nichts; die <code>2</code> vorn ist SGID (<a href="#sgid">SGID</a>), mit Sticky Bit wird es <code>3770</code> (<a href="#sticky">Sticky Bit</a>).</li>
+</ol>
+<p>Der Text setzt die Teile einzeln: hier nur <code>770</code>, SGID und Sticky Bit folgen in den <a href="#sonderrechte">Sonderrechten</a>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkdir /srv/projekt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chgrp projekt /srv/projekt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chmod 770 /srv/projekt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld /srv/projekt</span></span>
+<span class="t-zeile t-aus">drwxrwx--- 1 root projekt 0 Nov 23 12:43 /srv/projekt</span></code></pre></div>
+<p>root selbst ist nicht in <code>projekt</code>; er braucht es nicht. anna legt einen Plan ab, den nur das Team lesen soll; ben liest über <code>sudo -u ben</code>, also als ben:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Plan A' &gt; /srv/projekt/plan.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod 640 /srv/projekt/plan.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /srv/projekt/plan.txt</span></span>
+<span class="t-zeile t-aus">-rw-r----- 1 anna anna 7 Nov 23 12:43 /srv/projekt/plan.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo -u ben cat /srv/projekt/plan.txt</span></span>
+<span class="t-zeile t-aus">cat: /srv/projekt/plan.txt: Permission denied</span></code></pre></div>
+<p>ben bekommt <code>Permission denied</code>: Die Datei gehört der Gruppe <code>anna</code>, für sie zählt ben zu den anderen.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chgrp projekt /srv/projekt/plan.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo -u ben cat /srv/projekt/plan.txt</span></span>
+<span class="t-zeile t-aus">Plan A</span></code></pre></div>
+<p>Jetzt passt die Gruppe, und ben liest <code>Plan A</code>. Lästig bleibt: Jede neue Datei bekommt wieder annas Hauptgruppe. Das löst SGID (<a href="#sgid">SGID</a>).</p>
+<section class="erg-stoff erg-abschnitt"><h3 id="chown-und-chgrp-sonderfaelle-ergaenzung"><code>chown</code> und <code>chgrp</code>: Sonderfälle <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>chown ben.projekt datei</code></div><div class="legende-text">alte Schreibweise mit Punkt statt Doppelpunkt; veraltet <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>chown --reference=vorlage datei</code></div><div class="legende-text">Eigentümer und Gruppe einer anderen Datei übernehmen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>chown -v</code>, <code>chown -c</code></div><div class="legende-text">jede bzw. nur jede tatsächliche Änderung melden <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>groupmems -g projekt -l</code></div><div class="legende-text">Mitglieder einer Gruppe auflisten (nur root) <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>id</code></div><div class="legende-text">Benutzer- und Gruppennummern des eigenen Kontos <span class="merker-erg">Ergänzung</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">id</span></span>
+<span class="t-zeile t-aus">uid=1001(anna) gid=1002(anna) groups=1002(anna),1000(projekt)</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo groupmems -g projekt -l</span></span>
+<span class="t-zeile t-aus">ben  anna </span></code></pre></div>
+<p><code>id</code> zeigt Benutzernummer (uid), Nummer der Hauptgruppe (gid) und alle Gruppen.</p>
+</section><h2 id="umask" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Die Vorgabe für neue Dateien: <code>umask</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Die umask wirkt in Schritt 0 im <a href="#gesamtbild">Gesamtbild</a>: Sie bestimmt, mit welchen Rechten eine Datei entsteht. Labor-Gang: <a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Übung 104.5.08</a>.</p>
+<p><strong>Kurz vorweg.</strong> <code>touch</code>, Editoren und die Umleitung <code>&gt;</code> fordern beim Anlegen <strong>666</strong> (<code>rw-rw-rw-</code>) an, <code>mkdir</code> <strong>777</strong> (<code>rwxrwxrwx</code>). Die <strong>umask</strong> (user file-creation mode mask) schaltet davon Bits aus, bei jedem Anlegen von selbst. Sie gilt für die laufende Shell und alles, was aus ihr startet; du tippst nur <code>umask 027</code>, wenn die Shell eine andere Vorgabe bekommen soll.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="Die umask als Maske über den neun Stellen, am Beispiel umask 027 und touch neu2.txt. Oben fordert touch die Rechte rw- rw- rw- an, also 666. Darunter liegt die Maske 027: beim Eigentümer nichts, bei der Gruppe w, bei den anderen r, w und x. Wo die Maske ein Bit hat, geht das Recht aus. Unten das Ergebnis: Eigentümer rw-, Gruppe r mit ausgeschaltetem w, andere mit ausgeschaltetem r und w; das x der anderen war nie an, dort gibt es nichts auszuschalten. ls -l zeigt -rw-r-----, also 640.">
+<defs><marker id="pfeil1045umask" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#C4CAD9">
+<text x="260" y="26">Eigentümer (u)</text>
+<text x="400" y="26">Gruppe (g)</text>
+<text x="540" y="26">andere (o)</text>
+<text x="640" y="26">oktal</text>
+</g>
+<g fill="none" stroke-width="2">
+<rect x="206" y="38" width="108" height="36" rx="4" stroke="#5E6A80"/>
+<rect x="346" y="38" width="108" height="36" rx="4" stroke="#5E6A80"/>
+<rect x="486" y="38" width="108" height="36" rx="4" stroke="#5E6A80"/>
+<rect x="206" y="114" width="108" height="36" rx="4" stroke="#7FC8A9"/>
+<rect x="346" y="114" width="108" height="36" rx="4" stroke="#7FC8A9"/>
+<rect x="486" y="114" width="108" height="36" rx="4" stroke="#7FC8A9"/>
+<rect x="206" y="190" width="108" height="36" rx="4" stroke="#C9A24B"/>
+<rect x="346" y="190" width="108" height="36" rx="4" stroke="#C9A24B"/>
+<rect x="486" y="190" width="108" height="36" rx="4" stroke="#C9A24B"/>
+</g>
+<g font-family="monospace" font-size="18" text-anchor="middle" fill="#E8EDF5">
+<text x="224" y="62">r</text><text x="260" y="62">w</text><text x="296" y="62">-</text>
+<text x="364" y="62">r</text><text x="400" y="62">w</text><text x="436" y="62">-</text>
+<text x="504" y="62">r</text><text x="540" y="62">w</text><text x="576" y="62">-</text>
+</g>
+<g font-family="monospace" font-size="18" text-anchor="middle">
+<text x="224" y="138" fill="#5E6A80">·</text><text x="260" y="138" fill="#5E6A80">·</text><text x="296" y="138" fill="#5E6A80">·</text>
+<text x="364" y="138" fill="#5E6A80">·</text><text x="400" y="138" fill="#7FC8A9">w</text><text x="436" y="138" fill="#5E6A80">·</text>
+<text x="504" y="138" fill="#7FC8A9">r</text><text x="540" y="138" fill="#7FC8A9">w</text><text x="576" y="138" fill="#7FC8A9">x</text>
+</g>
+<g font-family="monospace" font-size="18" text-anchor="middle">
+<text x="224" y="214" fill="#E8EDF5">r</text><text x="260" y="214" fill="#E8EDF5">w</text><text x="296" y="214" fill="#E8EDF5">-</text>
+<text x="364" y="214" fill="#E8EDF5">r</text><text x="400" y="214" fill="#5E6A80">w</text><text x="436" y="214" fill="#E8EDF5">-</text>
+<text x="504" y="214" fill="#5E6A80">r</text><text x="540" y="214" fill="#5E6A80">w</text><text x="576" y="214" fill="#E8EDF5">-</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="2">
+<line x1="390" y1="208" x2="410" y2="208"/>
+<line x1="494" y1="208" x2="514" y2="208"/>
+<line x1="530" y1="208" x2="550" y2="208"/>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1045umask)">
+<line x1="260" y1="78" x2="260" y2="110"/>
+<line x1="400" y1="78" x2="400" y2="110"/>
+<line x1="540" y1="78" x2="540" y2="110"/>
+<line x1="260" y1="154" x2="260" y2="186"/>
+<line x1="400" y1="154" x2="400" y2="186"/>
+<line x1="540" y1="154" x2="540" y2="186"/>
+</g>
+<g font-family="monospace" font-size="15" text-anchor="middle">
+<text x="640" y="61" fill="#C4CAD9">666</text>
+<text x="640" y="137" fill="#7FC8A9">027</text>
+<text x="640" y="213" fill="#C9A24B">640</text>
+</g>
+<g font-family="monospace" font-size="12">
+<text x="10" y="53" fill="#E9AE93">touch neu2.txt</text>
+<text x="10" y="129" fill="#7FC8A9">umask 027</text>
+<text x="10" y="205" fill="#E8EDF5">neu2.txt</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="10" y="69">fordert an</text>
+<text x="10" y="145">Maske: schaltet aus</text>
+<text x="10" y="163">je Stelle: Bit an → Recht aus</text>
+<text x="10" y="221">bekommt</text>
+<text x="576" y="244" text-anchor="middle">x war nie an:</text>
+<text x="576" y="258" text-anchor="middle">nichts auszuschalten</text>
+</g>
+<text x="340" y="286" font-family="monospace" font-size="13" text-anchor="middle" fill="#C9A24B">ls -l zeigt: -rw-r----- neu2.txt</text>
+</svg>
+<figcaption>Die umask liegt wie eine Maske über den neun Stellen. Wo sie ein Bit hat, geht das Recht aus; durchgestrichen ist, was ausgeschaltet wurde. Beim x der anderen war nichts an. Darum geht ziffernweises Abziehen (6 − 7) schief, Ausschalten nicht. Rot: der Befehl, der anlegt. Grün: die Maske, die du einstellst. Grau: was angefordert wird. Gold: das Ergebnis.</figcaption>
+</figure>
+
+<p>Die Maske hat drei Schreibweisen:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Schreibweise</th>
+<th>Beispiel</th>
+<th>wann du sie brauchst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vierstellig</td>
+<td><code>0022</code></td>
+<td>so zeigt <code>umask</code> sie; die <code>0</code> vorn steht für die Sonderrechte</td>
+</tr>
+<tr>
+<td>dreistellig</td>
+<td><code>022</code></td>
+<td>so tippst du sie: <code>umask 022</code></td>
+</tr>
+<tr>
+<td>symbolisch</td>
+<td><code>u=rwx,g=rx,o=rx</code></td>
+<td>so zeigt <code>umask -S</code> sie: was <strong>erlaubt</strong> bleibt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Alle drei meinen dieselbe Maske; du tippst drei Ziffern.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">umask</span></span>
+<span class="t-zeile t-aus">0022</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch neu.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir neuverz</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld neu.txt neuverz</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 0 Nov 23 12:43 neu.txt</span>
+<span class="t-zeile t-aus">drwxr-xr-x 1 anna anna 0 Nov 23 12:43 neuverz</span></code></pre></div>
+<p>Die Maske <code>022</code> zerlegt:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Datei</th>
+<th>Verzeichnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>angefordert</td>
+<td><code>666</code> = <code>rw-rw-rw-</code></td>
+<td><code>777</code> = <code>rwxrwxrwx</code></td>
+</tr>
+<tr>
+<td><code>022</code> schaltet aus</td>
+<td><code>w</code> bei Gruppe und anderen</td>
+<td><code>w</code> bei Gruppe und anderen</td>
+</tr>
+<tr>
+<td>Ergebnis</td>
+<td><code>644</code> = <code>rw-r--r--</code></td>
+<td><code>755</code> = <code>rwxr-xr-x</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Jedes Bit, das die Maske nennt, geht aus; einschalten kann sie nichts. Weil <code>touch</code> und <code>&gt;</code> nur 666 anfordern, bekommen so angelegte Dateien nie <code>x</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">umask 027</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch neu2.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir neuverz2</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld neu2.txt neuverz2</span></span>
+<span class="t-zeile t-aus">-rw-r----- 1 anna anna 0 Nov 23 12:43 neu2.txt</span>
+<span class="t-zeile t-aus">drwxr-x--- 1 anna anna 0 Nov 23 12:43 neuverz2</span></code></pre></div>
+<p>Mit <code>027</code> entstehen <code>640</code> und <code>750</code>: Die Gruppe darf lesen, alle anderen nichts.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Die Maske wird nicht abgezogen, sie <strong>schaltet Bits aus</strong>. Bei <code>027</code> ginge Abziehen schief: <code>6 − 7</code> ergibt keine Rechteziffer. Je Ziffer gilt: <code>0</code> schaltet nichts aus, <code>2</code> schaltet <code>w</code> aus, <code>7</code> alles. Aus <code>rw-rw-rw-</code> wird <code>rw-r-----</code> = <code>640</code>.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>umask</th>
+<th>neue Datei</th>
+<th>neues Verzeichnis</th>
+<th>gedacht für</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>022</code></td>
+<td><code>644</code></td>
+<td><code>755</code></td>
+<td>übliche Vorgabe</td>
+</tr>
+<tr>
+<td><code>002</code></td>
+<td><code>664</code></td>
+<td><code>775</code></td>
+<td>Teams, die gemeinsam schreiben</td>
+</tr>
+<tr>
+<td><code>027</code></td>
+<td><code>640</code></td>
+<td><code>750</code></td>
+<td>Gruppe liest, sonst niemand</td>
+</tr>
+<tr>
+<td><code>077</code></td>
+<td><code>600</code></td>
+<td><code>700</code></td>
+<td>alles privat</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die neue Maske gilt nur in dieser Shell; ein neues Terminal startet mit der Vorgabe. Zurück zur Vorgabe:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">umask 022</span></span></code></pre></div>
+<p>Die umask symbolisch: Man nennt, was <strong>erlaubt</strong> bleibt.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">umask -S</span></span>
+<span class="t-zeile t-aus">u=rwx,g=rx,o=rx</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">umask u=rwx,g=rx,o=</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">umask</span></span>
+<span class="t-zeile t-aus">0027</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">umask 022</span></span></code></pre></div>
+<ol>
+<li><code>-S</code> meldet <code>u=rwx,g=rx,o=rx</code>: so viel darf ein neuer Eintrag bei <code>022</code> höchstens bekommen.</li>
+<li><code>u=rwx,g=rx,o=</code> ist dieselbe Maske wie <code>027</code>; <code>umask</code> zeigt sie als <code>0027</code>.</li>
+</ol>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>umask</code></div><div class="legende-text">aktuelle Maske oktal anzeigen</div></div><div class="legende-zeile"><div class="legende-ding"><code>umask 027</code></div><div class="legende-text">Maske oktal setzen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>umask -S</code></div><div class="legende-text">Maske als erlaubte Rechte anzeigen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>umask u=rwx,g=rx,o=</code></div><div class="legende-text">Maske symbolisch setzen <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Dateien starten bei 666, Verzeichnisse bei 777. Die umask schaltet Bits aus: <code>022</code> ergibt 644 und 755, <code>027</code> ergibt 640 und 750.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="umask-dauerhaft-setzen-ergaenzung"><code>umask</code> dauerhaft setzen <span class="merker-erg">Ergänzung</span></h3>
+<p>Damit eine Maske in jeder neuen Shell gilt, schreibt man <code>umask 027</code> in eine Startdatei der Shell, etwa <code>~/.bashrc</code> für ein Konto oder <code>/etc/profile</code> für alle (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#variablen">105.1 › Variablen dauerhaft</a>). Die Vorgabe für neue Anmeldungen steht oft als <code>UMASK</code> in <code>/etc/login.defs</code>. Welcher Wert am Ende gilt, hängt von der Distribution ab; <code>umask</code> ohne Argument zeigt es.</p>
+</section><h2 id="sonderrechte" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Sonderrechte: SUID, SGID und Sticky Bit</span></h2>
+<p><strong>Wo wir stehen.</strong> SUID und SGID an einem Programm ändern, als wer es fragt (Schritt 1 im <a href="#gesamtbild">Gesamtbild</a>); SGID an einem Verzeichnis bestimmt die Gruppe neuer Einträge (Schritt 0); das Sticky Bit regelt das Löschen (Schritt 5). Labor-Gang: <a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Übungen 104.5.06 und 104.5.07</a>.</p>
+<p><strong>Kurz vorweg.</strong> Neben den neun Rechten gibt es drei Sonderrechte (special permissions), drei weitere Bits. <code>ls -l</code> zeigt sie an der Stelle eines <code>x</code>; oktal stehen sie als eine Ziffer vor den drei üblichen. Du setzt <code>g+s</code> und <code>+t</code> an Teamverzeichnissen; SUID findest du an Programmen wie <code>passwd</code> vor.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Sonderrecht</th>
+<th>wirkt an</th>
+<th>Wirkung</th>
+<th>Anzeige in <code>ls -l</code></th>
+<th>allein geschrieben</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SUID</strong> (set user ID, setuid)</td>
+<td>Programm; an Verzeichnissen unter Linux ohne Wirkung</td>
+<td>läuft als Eigentümer der Datei</td>
+<td><code>s</code> statt <code>x</code> beim Eigentümer</td>
+<td><code>4000</code></td>
+</tr>
+<tr>
+<td><strong>SGID</strong> (set group ID, setgid)</td>
+<td>Programm oder Verzeichnis</td>
+<td>Programm: läuft mit der Gruppe der Datei; Verzeichnis: neue Einträge erben seine Gruppe</td>
+<td><code>s</code> statt <code>x</code> bei der Gruppe</td>
+<td><code>2000</code></td>
+</tr>
+<tr>
+<td><strong>Sticky Bit</strong></td>
+<td>Verzeichnis; an Dateien unter Linux ohne Wirkung</td>
+<td>löschen und umbenennen nur Eigenes</td>
+<td><code>t</code> statt <code>x</code> bei den anderen</td>
+<td><code>1000</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>4000</code> ist dieselbe Ziffer vorn wie in <code>4755</code>, nur mit den drei Ziffern dahinter auf null; so schreibt man sie in Tabellen und bei <code>find -perm -4000</code> (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#find-rechte">104.7</a>).</p>
+<h3 id="suid">SUID: als Eigentümer der Datei laufen</h3>
+<p>Ein Programm läuft normalerweise unter dem Konto dessen, der es startet. Das wird zum Problem, wenn ein gewöhnliches Konto etwas tun soll, das nur root darf, etwa das eigene Passwort ändern:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /etc/shadow /usr/bin/passwd</span></span>
+<span class="t-zeile t-aus">-rw-r----- 1 root shadow   665 Nov 23 12:37 /etc/shadow</span>
+<span class="t-zeile t-aus">-rwsr-xr-x 1 root root   72048 Dec 14  2025 /usr/bin/passwd</span></code></pre></div>
+<p>In <code>/etc/shadow</code> stehen die Prüfwerte (Hashes) der Passwörter (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#shadow-datei">107.1 › /etc/shadow</a>); schreiben darf nur root. Trotzdem ändert anna mit <code>passwd</code> ihr Passwort: Das <code>s</code> in <code>rwsr-xr-x</code> ist das <strong>SUID-Bit</strong>. Wer immer <code>passwd</code> startet, das Programm läuft als sein Eigentümer root.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>SUID</strong> (set user ID) an einem Programm lässt es unter dem Konto des <strong>Eigentümers</strong> der Datei laufen statt unter dem des Aufrufers. Anzeige: <code>s</code> an der x-Stelle des Eigentümers; oktal die Ziffer <code>4</code> vorn, allein <code>4000</code>.</p>
+</blockquote>
+<p>Ein Programm mit SUID, das root gehört, heißt <strong>SUID-root</strong>. Hat es einen Fehler, kann ein Angreifer darüber root werden. Deshalb tragen nur wenige Programme das Bit, und Administratoren behalten sie im Blick (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#find-rechte">104.7 › find nach Rechten</a>).</p>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian gibt <code>/etc/shadow</code> die Rechte <code>rw-r-----</code> mit Gruppe <code>shadow</code>; Programme dieser Gruppe dürfen sie lesen. Red Hat und Rocky setzen <code>---------</code> mit Gruppe root: Nur root kommt heran, weil für root die Prüfung nicht gilt. <code>passwd</code> ist auf beiden SUID-root.</p>
+</blockquote>
+<h3 id="sgid">SGID: mit der Gruppe — und Gruppen vererben</h3>
+<p>An Programmen wirkt SGID wie SUID, nur mit der <strong>Gruppe</strong>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /usr/bin/chage</span></span>
+<span class="t-zeile t-aus">-rwxr-sr-x 1 root shadow 137424 Dec 14  2025 /usr/bin/chage</span></code></pre></div>
+<p><code>chage</code> ändert die Ablaufdaten von Passwörtern (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#chage">107.1 › chage</a>). Das <code>s</code> bei der Gruppe heißt: Auf Debian läuft es mit der Gruppe <code>shadow</code> und darf <code>/etc/shadow</code> lesen.</p>
+<p>An einem <strong>Verzeichnis</strong> bewirkt SGID, dass alles, was darin neu entsteht, die <strong>Gruppe des Verzeichnisses</strong> bekommt statt der Hauptgruppe des Erstellers:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chmod g+s /srv/projekt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld /srv/projekt</span></span>
+<span class="t-zeile t-aus">drwxrws--- 1 root projekt 16 Nov 23 12:43 /srv/projekt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch /srv/projekt/protokoll.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo -u ben touch /srv/projekt/liste.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /srv/projekt</span></span>
+<span class="t-zeile t-aus">total 4</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 ben  projekt 0 Nov 23 12:43 liste.txt</span>
+<span class="t-zeile t-aus">-rw-r----- 1 anna projekt 7 Nov 23 12:43 plan.txt</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna projekt 0 Nov 23 12:43 protokoll.txt</span></code></pre></div>
+<ol>
+<li><code>g+s</code> setzt SGID; in <code>ls -ld</code> steht <code>rws</code> bei der Gruppe.</li>
+<li>anna legt <code>protokoll.txt</code> an, ben <code>liste.txt</code>. Beide gehören der Gruppe <code>projekt</code>, ohne <code>chgrp</code>.</li>
+</ol>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>SGID</strong> (set group ID) an einem Programm lässt es mit der Gruppe der Datei laufen. An einem Verzeichnis erben neue Einträge dessen Gruppe. Anzeige: <code>s</code> an der x-Stelle der Gruppe; oktal die Ziffer <code>2</code> vorn, allein <code>2000</code>.</p>
+</blockquote>
+<h3 id="sticky">Sticky Bit: nur Eigenes löschen</h3>
+<p>Im Teamverzeichnis hat jedes Mitglied <code>w</code> und darf damit <strong>jeden</strong> Namen löschen (<a href="#bei-verzeichnissen">Bei Verzeichnissen</a>). ben wirft annas Protokoll weg; <code>-f</code> unterdrückt nur die Rückfrage:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo -u ben rm -f /srv/projekt/protokoll.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /srv/projekt</span></span>
+<span class="t-zeile t-aus">liste.txt</span>
+<span class="t-zeile t-aus">plan.txt</span></code></pre></div>
+<p>Das <strong>Sticky Bit</strong> verhindert das. <code>+t</code> setzt es; ohne Klasse wirkt es wie <code>o+t</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chmod +t /srv/projekt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld /srv/projekt</span></span>
+<span class="t-zeile t-aus">drwxrws--T 1 root projekt 34 Nov 23 12:43 /srv/projekt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo -u ben rm -f /srv/projekt/plan.txt</span></span>
+<span class="t-zeile t-aus">rm: cannot remove '/srv/projekt/plan.txt': Operation not permitted</span></code></pre></div>
+<p>Jetzt scheitert ben an <code>plan.txt</code> mit <code>Operation not permitted</code>. Das große <code>T</code> heißt: Sticky Bit gesetzt, aber die anderen haben kein <code>x</code> (<a href="#setzen">Sonderrechte setzen</a>).</p>
+<p>Das bekannteste Verzeichnis mit Sticky Bit ist <code>/tmp</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld /tmp</span></span>
+<span class="t-zeile t-aus">drwxrwxrwt 7 root root 160 Nov 23 12:43 /tmp</span></code></pre></div>
+<p><code>rwxrwxrwt</code>: Jeder darf in <code>/tmp</code> anlegen, aber nur Eigenes löschen.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Das <strong>Sticky Bit</strong> an einem Verzeichnis erlaubt das Löschen und Umbenennen eines Eintrags nur dem Eigentümer des Eintrags, dem Eigentümer des Verzeichnisses und root. Anzeige: <code>t</code> an der x-Stelle der anderen; oktal die Ziffer <code>1</code> vorn, allein <code>1000</code>.</p>
+</blockquote>
+<h3 id="setzen">Sonderrechte setzen und lesen</h3>
+<p>Symbolisch setzt man Sonderrechte wie andere Rechte. Oktal kommt <strong>eine Ziffer vorn</strong> dazu, der Modus hat dann vier Ziffern: in <code>4755</code> die <code>4</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Sonderrecht</th>
+<th>symbolisch setzen</th>
+<th>entfernen</th>
+<th>oktal (Ziffer vorn)</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SUID</td>
+<td><code>chmod u+s datei</code></td>
+<td><code>u-s</code></td>
+<td><code>4</code>, etwa <code>4755</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>SGID</td>
+<td><code>chmod g+s verz</code></td>
+<td><code>g-s</code></td>
+<td><code>2</code>, etwa <code>2770</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Sticky Bit</td>
+<td><code>chmod +t verz</code> oder <code>o+t</code></td>
+<td><code>-t</code></td>
+<td><code>1</code>, etwa <code>1777</code></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Ziffer vorn ist wieder eine Summe: SGID und Sticky Bit ergeben <code>2 + 1 = 3</code>, das Teamverzeichnis hat also <code>3770</code>, SUID und SGID zusammen ergeben <code>6</code>, etwa <code>6755</code>. In <code>ls -ld</code> landet die Ziffer vorn auf den x-Stellen:</p>
+<figure class="schema">
+<svg viewBox="0 0 680 315" role="img" aria-label="Der Modus 3770 von /srv/projekt. Die drei hinteren Ziffern 7, 7 und 0 gehen wie immer auf die Blöcke von Eigentümer, Gruppe und anderen: rwx, rwx und ---. Die Ziffer vorn, 3, ist 2 plus 1. Sie landet auf den x-Stellen am Ende der Blöcke: 4 für SUID gehörte an die x-Stelle des Eigentümers, ist hier aus, dort bleibt x. 2 für SGID setzt an der x-Stelle der Gruppe ein kleines s, weil die Gruppe x hat. 1 für das Sticky Bit setzt an der x-Stelle der anderen ein großes T, weil die anderen kein x haben. Ergebnis in ls -ld: drwxrws--T.">
+<defs><marker id="pfeil1045ziffer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#C4CAD9">
+<text x="80" y="24">Ziffer vorn</text>
+<text x="260" y="24">Eigentümer (u)</text>
+<text x="400" y="24">Gruppe (g)</text>
+<text x="540" y="24">andere (o)</text>
+</g>
+<rect x="55" y="32" width="50" height="36" rx="4" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<g fill="none" stroke="#5E6A80" stroke-width="1.5">
+<rect x="240" y="32" width="40" height="36" rx="4"/>
+<rect x="380" y="32" width="40" height="36" rx="4"/>
+<rect x="520" y="32" width="40" height="36" rx="4"/>
+</g>
+<g font-family="monospace" font-size="20" text-anchor="middle" fill="#E8EDF5">
+<text x="80" y="57">3</text>
+<text x="260" y="57">7</text>
+<text x="400" y="57">7</text>
+<text x="540" y="57">0</text>
+</g>
+<text x="116" y="56" font-family="monospace" font-size="13" fill="#C4CAD9">= 2 + 1</text>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1045ziffer)">
+<line x1="260" y1="70" x2="260" y2="146"/>
+<line x1="400" y1="70" x2="400" y2="146"/>
+<line x1="540" y1="70" x2="540" y2="146"/>
+</g>
+<g font-family="monospace" font-size="12" fill="#C4CAD9">
+<text x="270" y="112">= rwx</text>
+<text x="410" y="112">= rwx</text>
+<text x="550" y="112">= ---</text>
+</g>
+<g fill="none" stroke="#5E6A80" stroke-width="1.5">
+<rect x="206" y="150" width="108" height="40" rx="4"/>
+<rect x="346" y="150" width="108" height="40" rx="4"/>
+<rect x="486" y="150" width="108" height="40" rx="4"/>
+<rect x="280" y="154" width="32" height="32" rx="3" stroke-dasharray="4 3"/>
+</g>
+<g fill="none" stroke="#C9A24B" stroke-width="2">
+<rect x="420" y="154" width="32" height="32" rx="3"/>
+<rect x="560" y="154" width="32" height="32" rx="3"/>
+</g>
+<g font-family="monospace" font-size="18" text-anchor="middle" fill="#E8EDF5">
+<text x="170" y="177" fill="#8D96AC">d</text>
+<text x="120" y="176" font-size="11" fill="#C4CAD9">ls -ld</text>
+<text x="224" y="177">r</text><text x="260" y="177">w</text><text x="296" y="177">x</text>
+<text x="364" y="177">r</text><text x="400" y="177">w</text><text x="436" y="177" fill="#C9A24B">s</text>
+<text x="504" y="177">-</text><text x="540" y="177">-</text><text x="576" y="177" fill="#C9A24B">T</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none">
+<polyline points="80,68 80,250 576,250"/>
+</g>
+<g stroke-width="1.5" fill="none" marker-end="url(#pfeil1045ziffer)">
+<line x1="296" y1="250" x2="296" y2="192" stroke="#5E6A80" stroke-dasharray="4 3"/>
+<line x1="436" y1="250" x2="436" y2="192" stroke="#C4CAD9"/>
+<line x1="576" y1="250" x2="576" y2="192" stroke="#C4CAD9"/>
+</g>
+<g font-family="sans-serif" font-size="11" text-anchor="middle">
+<text x="296" y="270" fill="#8D96AC">4 = SUID: aus</text>
+<text x="436" y="270" fill="#E8EDF5">2 = SGID: an</text>
+<text x="576" y="270" fill="#E8EDF5">1 = Sticky Bit: an</text>
+<text x="340" y="302" fill="#C4CAD9">klein s: das x darunter ist gesetzt (Gruppe 7) · groß T: kein x darunter (andere 0)</text>
+</g>
+</svg>
+<figcaption>Der Modus 3770 von /srv/projekt. Die drei hinteren Ziffern gehen wie immer auf die drei Blöcke. Die Ziffer vorn landet auf den x-Stellen am Ende der Blöcke: 4 beim Eigentümer (hier aus), 2 bei der Gruppe, 1 bei den anderen. Gold: was die Ziffer vorn in der Anzeige bewirkt.</figcaption>
+</figure>
+
+<p>Der nächste Kasten setzt die Bits an einer leeren Datei <code>bits.txt</code>, nur um die Anzeige zu zeigen; wirken würden sie dort nicht.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch bits.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod 4755 bits.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l bits.txt</span></span>
+<span class="t-zeile t-aus">-rwsr-xr-x 1 anna anna 0 Nov 23 12:43 bits.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod 2644 bits.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l bits.txt</span></span>
+<span class="t-zeile t-aus">-rw-r-Sr-- 1 anna anna 0 Nov 23 12:43 bits.txt</span></code></pre></div>
+<ol>
+<li><code>4755</code>: SUID plus <code>755</code>; beim Eigentümer steht <code>rws</code>.</li>
+<li><code>2644</code>: SGID plus <code>644</code>; die Gruppe hat kein <code>x</code>, deshalb großes <code>S</code>.</li>
+</ol>
+<p>Ein Sonderrecht und das <code>x</code> teilen sich eine Stelle; die Groß- und Kleinschreibung zeigt, ob das <code>x</code> darunter gesetzt ist:</p>
+<div class="legende"><div class="legende-kopf"><span>Anzeige</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>s</code> beim Eigentümer · <code>S</code></div><div class="legende-text">SUID mit <code>x</code> · ohne <code>x</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>s</code> bei der Gruppe · <code>S</code></div><div class="legende-text">SGID mit <code>x</code> · ohne <code>x</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>t</code> bei den anderen · <code>T</code></div><div class="legende-text">Sticky Bit mit <code>x</code> · ohne <code>x</code></div></div></div>
+<p>Ein großes <code>S</code> an einer <strong>Datei</strong> ist meist ein Fehler: Das Bit an etwas Nicht-Ausführbarem bewirkt nichts. An Verzeichnissen wirken SGID und Sticky Bit auch als <code>S</code> und <code>T</code>.</p>
+<p>Eine <code>0</code> als Ziffer vorn entfernt die Sonderrechte einer Datei:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod 0755 bits.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l bits.txt</span></span>
+<span class="t-zeile t-aus">-rwxr-xr-x 1 anna anna 0 Nov 23 12:43 bits.txt</span></code></pre></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>SUID 4, SGID 2, Sticky 1, als Ziffer vorn. Kleines <code>s</code>/<code>t</code>: mit <code>x</code> darunter, großes <code>S</code>/<code>T</code>: ohne.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="sonderrechte-ausnahmen-ergaenzung">Sonderrechte: Ausnahmen <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Skripte ignorieren SUID und SGID.</strong> Der Kernel wertet die Bits nur bei übersetzten Programmen aus; ein Skript mit <code>#!</code>-Zeile läuft immer unter dem Konto des Aufrufers (<code>man 2 execve</code>, <a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#man">103.1 › man</a>; <a href="a105_lt_02-einfache-skripte-schreiben.html#ort-rechte">105.2 › Ort und Rechte</a>).</li>
+<li><strong><code>chown</code> schaltet SUID und SGID einer Datei aus</strong>, von selbst. So wird ein Programm mit neuem Eigentümer kein Schlupfloch.</li>
+<li><strong>Verzeichnisse behalten SGID bei <code>chmod 0755</code>.</strong> GNU <code>chmod</code> entfernt SUID und SGID eines <strong>Verzeichnisses</strong> nur ausdrücklich: mit <code>g-s</code>, <code>u-s</code> oder zwei Nullen vorn (<code>00755</code>).</li>
+<li><strong>Unterverzeichnisse erben SGID.</strong> Ein neues Verzeichnis in einem SGID-Verzeichnis bekommt die Gruppe <strong>und</strong> selbst das SGID-Bit.</li>
+<li><strong>Zeichen hinter den Rechten.</strong> Ein <code>+</code> (<code>rw-r--r--+</code>) zeigt Zugriffslisten (ACL), ein <code>.</code> auf Red-Hat-Systemen einen SELinux-Kontext; beides ist nicht Stoff von LPIC-1.</li>
+</ul>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir /srv/projekt/unterlagen</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld /srv/projekt/unterlagen</span></span>
+<span class="t-zeile t-aus">drwxr-sr-x 1 anna projekt 0 Nov 23 12:43 /srv/projekt/unterlagen</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chmod 0770 /srv/projekt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld /srv/projekt</span></span>
+<span class="t-zeile t-aus">drwxrws--- 1 root projekt 54 Nov 23 12:43 /srv/projekt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chmod 00770 /srv/projekt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld /srv/projekt</span></span>
+<span class="t-zeile t-aus">drwxrwx--- 1 root projekt 54 Nov 23 12:43 /srv/projekt</span></code></pre></div>
+<ol>
+<li><code>unterlagen</code> gehört der Gruppe <code>projekt</code> und hat selbst <code>s</code> bei der Gruppe.</li>
+<li><code>chmod 0770</code> entfernt am Verzeichnis nur das Sticky Bit; SGID bleibt.</li>
+<li>Erst <code>00770</code> entfernt auch SGID.</li>
+</ol>
+<p>Im Alltag bliebe das Teamverzeichnis bei <code>2770</code> oder <code>3770</code>.</p>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>o</code> für <em>owner</em> halten.</strong> — <code>o</code> heißt <em>others</em>; der Eigentümer ist <code>u</code>.</li>
+<li><strong>Oktalziffern falsch zusammenzählen.</strong> — <code>r</code> = 4, <code>w</code> = 2, <code>x</code> = 1; <code>6</code> = <code>rw-</code>, <code>5</code> = <code>r-x</code>, <code>7</code> = <code>rwx</code>.</li>
+<li><strong><code>chmod 644</code> und <code>chmod u=rw</code> gleichsetzen.</strong> — Oktal setzt alle drei Klassen, <code>u=rw</code> nur den Eigentümer.</li>
+<li><strong>Löschen für ein Recht der Datei halten.</strong> — Ob man löschen darf, entscheidet <code>w</code> (mit <code>x</code>) am Verzeichnis.</li>
+<li><strong>Neue Gruppe sofort nutzen wollen.</strong> — Die laufende Anmeldung kennt eine neue Gruppe erst nach neuer Anmeldung.</li>
+<li><strong><code>x</code> an Verzeichnissen vergessen.</strong> — Ohne <code>x</code> kommt man nicht an die Dateien darin, auch mit <code>r</code>.</li>
+<li><strong>Glauben, die Klassen ergänzten sich.</strong> — Es gilt genau eine: Eigentümer vor Gruppe vor anderen.</li>
+<li><strong><code>chown</code> ohne root.</strong> — Den Eigentümer ändert nur root; die Gruppe darf der Eigentümer zu eigenen Gruppen ändern.</li>
+<li><strong>Die umask abziehen.</strong> — <code>666</code> mit Maske <code>027</code> ergibt <code>640</code>, nicht <code>637</code>.</li>
+<li><strong>Glauben, die umask gebe Rechte.</strong> — Sie schaltet nur aus; mit <code>touch</code> oder <code>&gt;</code> angelegte Dateien bekommen nie <code>x</code>.</li>
+<li><strong><code>chmod -R 755</code> auf einen Baum mit Dateien.</strong> — Alle Dateien werden ausführbar.</li>
+<li><strong><code>S</code> und <code>s</code> verwechseln.</strong> — Großes <code>S</code>/<code>T</code> heißt: Sonderrecht gesetzt, <code>x</code> fehlt.</li>
+<li><strong>Sticky Bit mit SUID oder SGID verwechseln.</strong> — Das Sticky Bit regelt im Verzeichnis das Löschen; SUID und SGID leihen einem Programm Eigentümer bzw. Gruppe.</li>
+<li class="erg-stoff erg-punkt"><strong>SUID an einem Skript erwarten.</strong> — Der Kernel ignoriert es bei Skripten. <span class="merker-erg">Ergänzung</span></li>
+<li class="erg-stoff erg-punkt"><strong>SGID am Verzeichnis mit <code>chmod 0755</code> entfernen wollen.</strong> — Es bleibt; <code>g-s</code> oder <code>00755</code>. <span class="merker-erg">Ergänzung</span></li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a> am Anfang, die Fallen auch unter <a href="#typische-fehler">Typische Fehler</a>. Dazu zwei Sätze:</p>
+<ul>
+<li><strong>Oktal in beide Richtungen:</strong> jedes Tripel in eine Ziffer und zurück, mit Ziffer vorn: <code>4755</code> SUID, <code>2770</code> SGID, <code>1777</code> Sticky Bit (<code>/tmp</code>).</li>
+<li><strong>Wer darf was:</strong> Rechte ändert der Eigentümer, den Eigentümer nur root.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a104_lt_03-dateisysteme-ein-und-aushaengen.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Dateisysteme ein- und aushängen</div></a><a class="blatt blatt--weiter" href="a104_lt_06-harte-und-symbolische-links.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Harte und symbolische Links</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: die Prüfung bei jedem Zugriff</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf bei jedem Zugriff</a><a href="#werkzeug-schritt" class="stufe3">Welcher Befehl greift wo ein?</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#eigentum">Eigentümer, Gruppe und alle anderen: ls -l lesen</a><a href="#gruppen" class="stufe3">Welche Gruppen es gibt</a><a href="#der-dateityp-im-ersten-zeichen" class="stufe3">Der Dateityp im ersten Zeichen</a><a href="#chmod">Rechte ändern: chmod</a><a href="#symbolisch" class="stufe3">Symbolisch: wer, was, welches Recht</a><a href="#oktal" class="stufe3">Oktal: eine Ziffer je Klasse</a><a href="#wer-rechte-aendern-darf" class="stufe3">Wer Rechte ändern darf</a><a href="#weitere-formen-von-chmod" class="stufe3">Weitere Formen von chmod</a><a href="#wirkung">Was die Rechte bewirken</a><a href="#bei-dateien" class="stufe3">Bei Dateien</a><a href="#bei-verzeichnissen" class="stufe3">Bei Verzeichnissen</a><a href="#reihenfolge">Welche Klasse gilt: die Reihenfolge der Prüfung</a><a href="#chown">Eigentum ändern: chown und chgrp</a><a href="#die-gruppe-aendern-chgrp" class="stufe3">Die Gruppe ändern: chgrp</a><a href="#gruppenrechte" class="stufe3">Gruppenrechte nutzen</a><a href="#umask">Die Vorgabe für neue Dateien: umask</a><a href="#sonderrechte">Sonderrechte: SUID, SGID und Sticky Bit</a><a href="#suid" class="stufe3">SUID: als Eigentümer der Datei laufen</a><a href="#sgid" class="stufe3">SGID: mit der Gruppe — und Gruppen vererben</a><a href="#sticky" class="stufe3">Sticky Bit: nur Eigenes löschen</a><a href="#setzen" class="stufe3">Sonderrechte setzen und lesen</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Eigentümer und Gruppe</b><span>Jede Datei gehört einem Konto und einer Gruppe; Rechte gelten getrennt für u, g und o.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Drei Rechte</b><span><code>r</code>, <code>w</code>, <code>x</code>; bei Verzeichnissen heißen sie auflisten, Einträge ändern, betreten.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>chmod</b><span>Symbolisch ändert gezielt, oktal setzt alles: <code>r</code> = 4, <code>w</code> = 2, <code>x</code> = 1.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>chown und chgrp</b><span>Den Eigentümer ändert nur root; die Gruppe auch der Eigentümer, zu eigenen Gruppen.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>umask</b><span>Schaltet Bits von 666 und 777 aus und bestimmt so die Rechte neuer Dateien.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Sonderrechte</b><span>SUID und SGID leihen einem Programm Eigentümer bzw. Gruppe der Datei, SGID vererbt Gruppen, das Sticky Bit schützt vor fremdem Löschen.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding"><code>u</code>, <code>g</code>, <code>o</code>, <code>a</code></div><div class="legende-text">„user, group, others, all"</div></div><div class="legende-zeile"><div class="legende-ding"><code>chmod 755</code></div><div class="legende-text">„rwxr-xr-x"</div></div><div class="legende-zeile"><div class="legende-ding"><code>chmod u+x</code></div><div class="legende-text">„symbolic mode"</div></div><div class="legende-zeile"><div class="legende-ding"><code>chmod 640</code></div><div class="legende-text">„octal mode"</div></div><div class="legende-zeile"><div class="legende-ding"><code>chown ben:projekt</code></div><div class="legende-text">„change owner and group"</div></div><div class="legende-zeile"><div class="legende-ding"><code>chgrp</code></div><div class="legende-text">„change group ownership"</div></div><div class="legende-zeile"><div class="legende-ding"><code>umask 022</code></div><div class="legende-text">„file creation mask", neue Dateien 644</div></div><div class="legende-zeile"><div class="legende-ding">SUID</div><div class="legende-text">„set user ID", <code>s</code> beim Eigentümer, 4000</div></div><div class="legende-zeile"><div class="legende-ding">SGID</div><div class="legende-text">„set group ID", <code>s</code> bei der Gruppe, 2000; Verzeichnis vererbt die Gruppe</div></div><div class="legende-zeile"><div class="legende-ding">Sticky Bit</div><div class="legende-text">„sticky bit", „restricted deletion flag", <code>t</code> bei den anderen, 1000; <code>/tmp</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>S</code> / <code>T</code></div><div class="legende-text">„setuid/setgid/sticky set, execute not set"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-4)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shared Libraries verwalten · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_102.html">Bereich 102</a><span>›</span>Shared Libraries verwalten</nav><p class="auftakt-etikett">Lerntext · Bereich 102</p><h1 class="auftakt-titel">Shared Libraries verwalten</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>102.3 Shared Libraries verwalten (ldd · ldconfig · /etc/ld.so.conf · LD_LIBRARY_PATH)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>1</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>11 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 102: Installation und Paketverwaltung</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 102</div><a href="../Bereich_102.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_lt_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="a102_lt_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_lt_03-shared-libraries-verwalten.html" class="hier">Shared Libraries verwalten</a><a href="a102_lt_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_lt_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ka_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="a102_ka_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_ka_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ka_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ka_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ka_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ue_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen<span class="merker-erg" title="Ergänzung">Ergänzung</span></a><a href="a102_ue_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_ue_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ue_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ue_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ue_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a102_mu_01-festplattenaufteilung-planen-level1.html">Festplattenaufteilung planen – Level 1</a><a href="a102_mu_01-festplattenaufteilung-planen-level2.html">Festplattenaufteilung planen – Level 2</a><a href="a102_mu_02-einen-bootmanager-installieren-level1.html">Einen Bootmanager installieren – Level 1</a><a href="a102_mu_02-einen-bootmanager-installieren-level2.html">Einen Bootmanager installieren – Level 2</a><a href="a102_mu_03-shared-libraries-verwalten-level1.html">Shared Libraries verwalten – Level 1</a><a href="a102_mu_03-shared-libraries-verwalten-level2.html">Shared Libraries verwalten – Level 2</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level1.html">Debian-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level2.html">Debian-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level1.html">RPM- und YUM-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level2.html">RPM- und YUM-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level1.html">Linux als Virtualisierungsgast – Level 1</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level2.html">Linux als Virtualisierungsgast – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: vom Programmstart zur geladenen Bibliothek</a></li><li><a href="#ldd">Shared Libraries erkennen: ldd</a></li><li><a href="#namen">Namen und Orte von Bibliotheken</a></li><li><a href="#fehlt">Wenn eine Bibliothek fehlt</a></li><li><a href="#ld-library-path">Einmalig: LD_LIBRARY_PATH</a></li><li><a href="#ldconfig">Dauerhaft: /etc/ld.so.conf und ldconfig</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Fast jedes Programm braucht dieselben Grundbausteine: Text ausgeben, Dateien öffnen, Daten packen. Diese Bausteine schreibt nicht jedes Programm selbst. Sie liegen fertig in <strong>Bibliotheken (libraries)</strong>, und viele Programme benutzen dieselbe Bibliothek gemeinsam — wie Leser die Bücher einer Bücherei. Dieses Bild trägt durch den ganzen Text: Eine Bibliothek ist ein Buch, ein Verzeichnis ein Regal. Jedes Programm hat eine Leseliste mit den Büchern, die es braucht, und ein Bibliothekar holt sie beim Start aus den Regalen.</p>
+<p>Damit das klappt, muss beim Start jedes Programms jemand die passenden Bibliotheken finden und laden. Findet er eine nicht, startet das Programm gar nicht. Dieser Text zeigt, wie das Finden funktioniert und wie du eingreifst.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>erkennen, welche Bibliotheken ein Programm braucht und wo sie liegen — <a href="#gesamtbild">Gesamtbild</a>, <a href="#ldd">ldd</a></li>
+<li>Namen und typische Orte von Bibliotheken lesen — <a href="#namen">Namen und Orte</a></li>
+<li>ein Programm starten, dessen Bibliothek fehlt: einmalig mit <code>LD_LIBRARY_PATH</code>, dauerhaft mit <code>/etc/ld.so.conf.d</code> und <code>ldconfig</code> — <a href="#fehlt">Wenn eine fehlt</a>, <a href="#ld-library-path">LD_LIBRARY_PATH</a>, <a href="#ldconfig">ldconfig</a></li>
+<li>die Reihenfolge nennen, in der gesucht wird — <a href="#reihenfolge">Wer gewinnt</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong>, wie ihn die Prüfung kennt: Debian 13 auf einem PC mit x86_64-Prozessor (Debian nennt die Architektur <code>amd64</code>). Die Terminal-Kästen stammen aus einer solchen Maschine im Labor. Das Programm <code>gruss</code> unter <code>/opt/gruss</code> ist ein kleines Beispiel mit eigener Bibliothek, so wie Zusatzsoftware oft ausgeliefert wird.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: woher die Beispiele kommen</summary>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rechner</td>
+<td>PC mit x86_64, Debian 13</td>
+<td>Maschine <code>lpic-deb-x86</code> in OrbStack auf einem Mac; der x86_64-Prozessor wird nachgebildet (Rosetta)</td>
+</tr>
+<tr>
+<td>Bibliotheken des Systems</td>
+<td><code>/usr/lib/x86_64-linux-gnu</code></td>
+<td>dasselbe</td>
+</tr>
+<tr>
+<td>Beispielprogramm</td>
+<td><code>/opt/gruss</code>: Programm in <code>bin/</code>, Bibliothek in <code>lib/</code>, eine neuere Testfassung in <code>neu/</code></td>
+<td>angelegt von <code>labor-setup.sh 102.3</code></td>
+</tr>
+<tr>
+<td>Übungen</td>
+<td>—</td>
+<td>ein zweites Programm unter <code>/opt/wetter</code>; die Labor-Gänge stehen in den <a href="a102_ue_03-shared-libraries-verwalten.html">Übungen</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern für Auswahl- und Lückenfragen. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a102_ka_03-shared-libraries-verwalten.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/ld.so.conf</code></td>
+<td>weitere Bibliotheksverzeichnisse; heute meist nur <code>include /etc/ld.so.conf.d/*.conf</code></td>
+<td><a href="#ldconfig">ldconfig</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/ld.so.conf.d/*.conf</code></td>
+<td>je ein Verzeichnis pro Zeile, absoluter Pfad; die Endung <code>.conf</code> ist Pflicht</td>
+<td><a href="#ldconfig">ldconfig</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/ld.so.cache</code></td>
+<td>der Katalog aller bekannten Bibliotheken; binär, von <code>ldconfig</code> erzeugt</td>
+<td><a href="#ldconfig">ldconfig</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/lib</code>, <code>/usr/lib</code></td>
+<td>Standardorte der Systembibliotheken; <code>/lib</code> ist heute ein Link auf <code>/usr/lib</code></td>
+<td><a href="#orte">Orte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/usr/lib/x86_64-linux-gnu</code></td>
+<td>Bibliotheken bei Debian, je Architektur ein Ordner</td>
+<td><a href="#orte">Orte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/lib64</code>, <code>/usr/lib64</code></td>
+<td>64-Bit-Bibliotheken bei Red Hat, Rocky, openSUSE</td>
+<td><a href="#orte">Orte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/usr/local/lib</code></td>
+<td>Bibliotheken selbst übersetzter Software</td>
+<td><a href="#orte">Orte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/lib64/ld-linux-x86-64.so.2</code></td>
+<td>der dynamische Linker auf einem x86_64-PC</td>
+<td><a href="#ldd">ldd</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>~/.bashrc</code>, <code>/etc/bash.bashrc</code></td>
+<td><code>LD_LIBRARY_PATH</code> dauerhaft für die Shell (Red Hat: <code>/etc/bashrc</code>)</td>
+<td><a href="#ld-library-path">LD_LIBRARY_PATH</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>merken</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ldd /usr/bin/ls</code></td>
+<td>welche Bibliotheken ein Programm verlangt und wo der Linker sie findet</td>
+<td>braucht einen Pfad; <code>not found</code> = fehlt</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>sudo ldconfig</code></td>
+<td>Katalog <code>/etc/ld.so.cache</code> neu schreiben, soname-Links anlegen</td>
+<td>nach jeder Änderung an <code>/etc/ld.so.conf*</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>LD_LIBRARY_PATH=/opt/gruss/lib programm</code></td>
+<td>ein Verzeichnis zuerst durchsuchen, für diesen einen Aufruf</td>
+<td>mehrere Verzeichnisse mit <code>:</code> trennen</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>export LD_LIBRARY_PATH=/opt/gruss/lib</code></td>
+<td>dasselbe für alle folgenden Befehle der Sitzung</td>
+<td>ohne <code>export</code> sieht das Programm nichts</td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ldconfig -p</code></td>
+<td>den Katalog anzeigen (print cache)</td>
+<td>mit <code>grep</code> filtern</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sudo ldconfig -v</code></td>
+<td>beim Neuaufbau Verzeichnisse und Links zeigen (verbose)</td>
+<td>—</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>file /usr/bin/ls</code></td>
+<td>zeigt <code>dynamically linked</code> oder <code>statically linked</code></td>
+<td>—</td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="legende"><div class="legende-kopf"><span>Regel</span><span>Beispiel</span></div><div class="legende-zeile"><div class="legende-ding">Suchreihenfolge des Linkers</div><div class="legende-text">① <code>LD_LIBRARY_PATH</code> ② <code>/etc/ld.so.cache</code> ③ <code>/lib</code>, <code>/usr/lib</code></div></div><div class="legende-zeile"><div class="legende-ding">Namensschema</div><div class="legende-text"><code>lib</code> + Name + <code>.so</code> + Hauptversion = soname: <code>libz.so.1</code>; die Datei dahinter <code>libz.so.1.3.1</code></div></div><div class="legende-zeile"><div class="legende-ding">statisch oder dynamisch</div><div class="legende-text"><code>.a</code>: beim Bauen ins Programm kopiert · <code>.so</code>: beim Start geladen, geteilt</div></div><div class="legende-zeile"><div class="legende-ding">Fehlende Bibliothek</div><div class="legende-text"><code>ldd</code>: <code>libgruss.so.1 =&gt; not found</code> · beim Start: <code>error while loading shared libraries</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>ldd</code> auf ein statisches Programm</div><div class="legende-text"><code>statically linked</code> oder <code>not a dynamic executable</code> — nichts zu laden</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">Zeilen ohne <code>=&gt;</code> in <code>ldd</code></div><div class="legende-text"><code>linux-vdso.so.1</code> (vom Kernel, keine Datei) und der Linker selbst <span class="merker-plus">Plus</span></div></div></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>ldd</code> und <code>ldconfig</code> verwechseln</strong> — <code>ldd</code> zeigt an, <code>ldconfig</code> richtet ein.</li>
+<li><strong><code>/etc/ld.so.conf.d</code> geändert, <code>ldconfig</code> vergessen</strong> — der Katalog bleibt alt.</li>
+<li><strong>Datei in <code>/etc/ld.so.conf.d</code> ohne <code>.conf</code></strong> — sie wird nicht gelesen.</li>
+<li><strong><code>LD_LIBRARY_PATH=…</code> in einer eigenen Zeile ohne <code>export</code></strong> — das Programm sieht die Variable nicht.</li>
+<li><strong><code>ldd ls</code></strong> — sucht <code>ls</code> im aktuellen Verzeichnis; richtig <code>ldd /usr/bin/ls</code>.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Der soname ist der Dateiname der Bibliothek.</td>
+<td>Der soname (<code>libz.so.1</code>) ist meist ein Link; die Datei trägt die volle Version (<code>libz.so.1.3.1</code>).</td>
+<td><a href="#namen">Namen</a></td>
+</tr>
+<tr>
+<td><code>libc.so.6</code> ist ein Link auf <code>libc-2.24.so</code>.</td>
+<td>So war es bis glibc 2.33; heute ist <code>libc.so.6</code> selbst die Datei.</td>
+<td><a href="#namen">Namen</a></td>
+</tr>
+<tr>
+<td><code>ldd</code> braucht den absoluten Pfad.</td>
+<td>Ein Pfad genügt, auch <code>./programm</code>; nur ein Name ohne <code>/</code> geht nicht.</td>
+<td><a href="#ldd">ldd</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: vom Programmstart zur geladenen Bibliothek</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, wer beim Start eines Programms die Bibliotheken holt und wo er sucht; jedes Kapitel danach nennt seinen Schritt.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 330" role="img" aria-label="Oben beim Programmstart: Das Programm gruss verlangt libgruss.so.1. Der dynamische Linker ld-linux-x86-64.so.2 sucht jede Bibliothek an drei Stellen in dieser Reihenfolge: erstens in den Verzeichnissen aus LD_LIBRARY_PATH, nur wenn gesetzt; zweitens im Katalog /etc/ld.so.cache; drittens in den Standardverzeichnissen /lib und /usr/lib. Gefunden: laden, das Programm läuft. Nirgends: der Start bricht ab. Links darunter zeigt ldd die Leseliste und die Fundorte. Unten, vorher und einmal als root: In /etc/ld.so.conf und /etc/ld.so.conf.d stehen die Verzeichnisse, hier änderst du. ldconfig liest sie und schreibt den Katalog /etc/ld.so.cache neu.">
+<defs><marker id="pfeil1023" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="20" y="22">beim Programmstart</text>
+<text x="20" y="238">vorher, einmal (als root)</text>
+</g>
+<g fill="none" stroke-width="2">
+<rect x="20" y="34" width="150" height="74" rx="5" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="200" y="34" width="170" height="74" rx="5" stroke="#C4CAD9" stroke-width="1.5"/>
+<rect x="420" y="22" width="240" height="36" rx="5" stroke="#7FC8A9"/>
+<rect x="420" y="68" width="240" height="36" rx="5" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="420" y="114" width="240" height="36" rx="5" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="20" y="150" width="150" height="50" rx="5" stroke="#E9AE93"/>
+<rect x="20" y="248" width="260" height="56" rx="5" stroke="#7FC8A9"/>
+<rect x="340" y="248" width="130" height="56" rx="5" stroke="#E9AE93"/>
+</g>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="95" y="56">Programm</text>
+<text x="285" y="56">dynamischer Linker</text>
+</g>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="95" y="77">gruss</text>
+<text x="285" y="77" font-size="10">ld-linux-x86-64.so.2</text>
+<text x="540" y="40">① LD_LIBRARY_PATH</text>
+<text x="540" y="86">② /etc/ld.so.cache</text>
+<text x="540" y="132">③ /lib, /usr/lib</text>
+<text x="95" y="172">ldd PROGRAMM</text>
+<text x="150" y="272">/etc/ld.so.conf</text>
+<text x="150" y="291" font-size="10">/etc/ld.so.conf.d/*.conf</text>
+<text x="405" y="272">ldconfig</text>
+</g>
+<g font-family="sans-serif" font-size="10" text-anchor="middle" fill="#C4CAD9">
+<text x="95" y="97">verlangt libgruss.so.1</text>
+<text x="285" y="97">Schritte 2 bis 4</text>
+<text x="95" y="122">Schritt 1: der Kernel startet es</text>
+<text x="540" y="53">nur wenn gesetzt</text>
+<text x="540" y="99">der Katalog</text>
+<text x="540" y="145">Standardverzeichnisse</text>
+<text x="95" y="190">zeigt Leseliste und Fundorte</text>
+<text x="405" y="291">schreibt neu</text>
+<text x="590" y="266">schreibt den Katalog</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#E8EDF5">
+<text x="420" y="178">gefunden → laden, Programm läuft</text>
+<text x="420" y="196" fill="#C4CAD9">nirgends → Start bricht ab</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1023)">
+<line x1="170" y1="71" x2="198" y2="71"/>
+<line x1="370" y1="71" x2="418" y2="40"/>
+<line x1="370" y1="71" x2="418" y2="86"/>
+<line x1="370" y1="71" x2="418" y2="132"/>
+<line x1="170" y1="168" x2="270" y2="110" stroke-dasharray="4 3"/>
+<line x1="280" y1="276" x2="338" y2="276"/>
+<polyline points="470,276 672,276 672,86 662,86"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="20" y="324">grün: hier änderst du · orange: Befehl · grau: wird gelesen · gestrichelt: nur Anzeige · ①②③: Reihenfolge (Schritt 3)</text>
+</g>
+</svg>
+<figcaption>Der Linker sucht jede Bibliothek an drei Stellen, in fester Reihenfolge. Den Katalog in der Mitte schreibt <code>ldconfig</code> vorher aus der Liste in <code>/etc/ld.so.conf</code>.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Datei</strong>, andere ein <strong>bestimmtes Programm</strong>, einen <strong>Befehl</strong> oder einen <strong>Ort</strong>. Die Übersicht ordnet sie und setzt das Bild der Bücherei fort.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Shared Library (shared library, shared object)<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Bibliothek, die viele Programme gemeinsam benutzen; wird beim Start geladen; Endung <code>.so</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>libc.so.6</code></dd></div><div><dt>Im Bild</dt><dd>ein Buch, das viele ausleihen</dd></div><div><dt>Mehr in</dt><dd><a href="#ldd">ldd</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">statische Bibliothek (static library)<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Bibliothek, deren Code beim Bauen ins Programm kopiert wird; Endung <code>.a</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>libc.a</code></dd></div><div><dt>Im Bild</dt><dd>abgeschriebene Seiten im eigenen Heft</dd></div><div><dt>Mehr in</dt><dd><a href="#ldd">ldd</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">soname</p><p class="steckbrief-text"><strong>Name</strong> einer Bibliothek mit ihrer Hauptversion; so verlangt ein Programm sie</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>libz.so.1</code></dd></div><div><dt>Im Bild</dt><dd>Buchtitel mit Band</dd></div><div><dt>Mehr in</dt><dd><a href="#namen">Namen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">dynamischer Linker (dynamic linker, loader)</p><p class="steckbrief-text"><strong>bestimmtes Programm</strong> <code>ld.so</code>; startet mit jedem Programm und lädt dessen Bibliotheken</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/lib64/ld-linux-x86-64.so.2</code></dd></div><div><dt>Im Bild</dt><dd>der Bibliothekar</dd></div><div><dt>Mehr in</dt><dd><a href="#ldd">ldd</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Bibliotheksverzeichnis</p><p class="steckbrief-text"><strong>Ort</strong> mit Bibliotheken</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/usr/lib/x86_64-linux-gnu</code></dd></div><div><dt>Im Bild</dt><dd>ein Regal</dd></div><div><dt>Mehr in</dt><dd><a href="#orte">Orte</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/ld.so.conf</code>, <code>/etc/ld.so.conf.d/</code></p><p class="steckbrief-text"><strong>Datei</strong> und <strong>Ort:</strong> Liste weiterer Bibliotheksverzeichnisse</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/etc/ld.so.conf.d/gruss.conf</code></dd></div><div><dt>Im Bild</dt><dd>der Regalplan</dd></div><div><dt>Mehr in</dt><dd><a href="#ldconfig">ldconfig</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>ldconfig</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Liest die Liste, legt Links an, schreibt den Katalog</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo ldconfig</code></dd></div><div><dt>Im Bild</dt><dd>die Inventur</dd></div><div><dt>Mehr in</dt><dd><a href="#ldconfig">ldconfig</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/ld.so.cache</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Katalog aller bekannten Bibliotheken mit Pfad</p><dl class="steckbrief-fakten"><div><dt>Im Bild</dt><dd>der Katalog</dd></div><div><dt>Mehr in</dt><dd><a href="#ldconfig">ldconfig</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>LD_LIBRARY_PATH</code></p><p class="steckbrief-text"><strong>Einstellung</strong> (Umgebungsvariable): Verzeichnisse, die der Linker zuerst durchsucht</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/opt/gruss/lib</code></dd></div><div><dt>Im Bild</dt><dd>ein Zettel „zuerst hier nachsehen“</dd></div><div><dt>Mehr in</dt><dd><a href="#ld-library-path">LD_LIBRARY_PATH</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>ldd</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Zeigt, welche Bibliotheken ein Programm verlangt und wo sie liegen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ldd /usr/bin/ls</code></dd></div><div><dt>Im Bild</dt><dd>die Leseliste mit Fundort ausdrucken</dd></div><div><dt>Mehr in</dt><dd><a href="#ldd">ldd</a></dd></div></dl></section></div>
+<p>Leicht gleichgesetzt werden <code>ldd</code> (zeigt an) und <code>ldconfig</code> (richtet ein). Ebenso <code>/etc/ld.so.conf</code> (schreibst du) und <code>/etc/ld.so.cache</code> (schreibt <code>ldconfig</code>).</p>
+<h3 id="ablauf">Der Ablauf beim Programmstart</h3>
+<p>Die Übersicht ordnet den Start eines dynamisch gelinkten Programms in fünf Schritte:</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">1</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Startet das Programm; im Programmkopf steht, dass es Bibliotheken braucht, und welcher Linker sie holt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/opt/gruss/bin/gruss</code></dd></div><div><dt>Mehr in</dt><dd><a href="#ldd">ldd</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">2</span><div class="staffel-inhalt"><p class="staffel-wer">dynamischer Linker</p><p class="staffel-text">Liest die Leseliste: die sonames der verlangten Bibliotheken</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>libgruss.so.1</code>, <code>libc.so.6</code></dd></div><div><dt>Mehr in</dt><dd><a href="#namen">Namen</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer">dynamischer Linker</p><p class="staffel-text">Sucht jede Bibliothek: ① Verzeichnisse aus <code>LD_LIBRARY_PATH</code> ② Katalog <code>/etc/ld.so.cache</code> ③ <code>/lib</code>, <code>/usr/lib</code>. Findet er eine nirgends, bricht der Start hier ab</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/opt/gruss/lib/libgruss.so.1</code> · <code>error while loading shared libraries</code></dd></div><div><dt>Mehr in</dt><dd><a href="#reihenfolge">Wer gewinnt</a>, <a href="#fehlt">Wenn eine fehlt</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">4</span><div class="staffel-inhalt"><p class="staffel-wer">dynamischer Linker</p><p class="staffel-text">Lädt sie in den Speicher; was schon geladen ist, teilen sich die Programme</p><dl class="steckbrief-fakten"><div><dt>Mehr in</dt><dd><a href="#ldd">ldd</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">5</span><div class="staffel-inhalt"><p class="staffel-wer">Programm</p><p class="staffel-text">Läuft</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>Hallo aus libgruss 1.0</code></dd></div></dl></div></li></ol>
+<p>Drei Werkzeuge greifen in diesen Ablauf ein:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Werkzeug</th>
+<th>wirkt auf</th>
+<th>gilt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ldd PROGRAMM</code></td>
+<td>zeigt das Ergebnis der Schritte 2 und 3</td>
+<td>nur Anzeige</td>
+</tr>
+<tr>
+<td><code>LD_LIBRARY_PATH</code></td>
+<td>Schritt 3 ①: ein Verzeichnis zuerst</td>
+<td>für einen Aufruf oder die Sitzung</td>
+</tr>
+<tr>
+<td>Datei in <code>/etc/ld.so.conf.d/</code>, dann <code>sudo ldconfig</code></td>
+<td>Schritt 3 ②: neuer Eintrag im Katalog</td>
+<td>dauerhaft, für alle</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ldd</code> und <code>ldconfig</code></td>
+<td>zeigt, was ein Programm braucht und wo es liegt</td>
+<td>schreibt den Katalog und die Links neu</td>
+</tr>
+<tr>
+<td><code>/etc/ld.so.conf</code> und <code>/etc/ld.so.cache</code></td>
+<td>Textdatei mit Verzeichnissen, von dir geändert</td>
+<td>Binärdatei, von <code>ldconfig</code> erzeugt</td>
+</tr>
+<tr>
+<td><code>LD_LIBRARY_PATH</code> und <code>PATH</code></td>
+<td>wo der Linker Bibliotheken sucht</td>
+<td>wo die Shell Befehle sucht (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#path">103.1 › PATH</a>)</td>
+</tr>
+<tr>
+<td>soname und Dateiname</td>
+<td><code>libz.so.1</code>: so verlangt das Programm die Bibliothek</td>
+<td><code>libz.so.1.3.1</code>: die Datei mit voller Version</td>
+</tr>
+<tr>
+<td>Shared Library und statische Bibliothek</td>
+<td><code>.so</code>, beim Start geladen, von allen geteilt</td>
+<td><code>.a</code>, beim Bauen ins Programm kopiert</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Programm → Linker → ① <code>LD_LIBRARY_PATH</code> ② <code>/etc/ld.so.cache</code> ③ <code>/lib</code>, <code>/usr/lib</code>. Den Katalog schreibt <code>ldconfig</code> aus <code>/etc/ld.so.conf</code>.</p>
+</blockquote>
+<h2 id="ldd" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Shared Libraries erkennen: <code>ldd</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte 2 und 3 im <a href="#gesamtbild">Gesamtbild</a>: Was verlangt ein Programm, und wo findet der Linker es?</p>
+<p>Ein Programm kann seine Bibliotheken auf zwei Arten bekommen. Beim <strong>statischen Linken</strong> wird der Code der Bibliothek beim Bauen ins Programm kopiert. Beim <strong>dynamischen Linken</strong> steht im Programm nur, welche Bibliothek es braucht; geholt wird sie erst beim Start.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>statisch gelinkt</th>
+<th>dynamisch gelinkt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code der Bibliothek</td>
+<td>steckt im Programm (aus einer <code>.a</code>-Datei)</td>
+<td>liegt einmal als <code>.so</code>-Datei auf der Platte</td>
+</tr>
+<tr>
+<td>Speicher und Platte</td>
+<td>jedes Programm trägt eine eigene Kopie</td>
+<td>eine Kopie für alle Programme</td>
+</tr>
+<tr>
+<td>Sicherheitsupdate der Bibliothek</td>
+<td>jedes Programm muss neu gebaut werden</td>
+<td>Bibliothek tauschen — alle Programme haben es</td>
+</tr>
+<tr>
+<td>Start, wenn die Bibliothek fehlt</td>
+<td>geht</td>
+<td>bricht ab</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>Shared Library</strong> (geteilte Bibliothek, auch <em>shared object</em>) ist eine Datei mit Programmcode, den viele Programme gemeinsam benutzen. Sie endet auf <code>.so</code> und wird beim Start eines Programms vom <strong>dynamischen Linker</strong> (<em>dynamic linker</em>, <code>ld.so</code>) geladen. Unter Windows heißt dasselbe DLL.</p>
+</blockquote>
+<p>Welche Bibliotheken ein Programm verlangt, zeigt <strong><code>ldd</code></strong> (list dynamic dependencies). Es braucht den Pfad zum Programm:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ldd /usr/bin/ls</span></span>
+<span class="t-zeile t-aus">    libselinux.so.1 =&gt; /lib/x86_64-linux-gnu/libselinux.so.1 (0x00007fffff76f000)</span>
+<span class="t-zeile t-aus">    libc.so.6 =&gt; /lib/x86_64-linux-gnu/libc.so.6 (0x00007fffff58d000)</span>
+<span class="t-zeile t-aus">    libpcre2-8.so.0 =&gt; /lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007fffff4f3000)</span>
+<span class="t-zeile t-aus">    /lib64/ld-linux-x86-64.so.2 (0x00007ffffffcb000)</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Jede Zeile ist eine Bibliothek</div><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>libselinux.so.1 =&gt; /lib/x86_64-linux-gnu/libselinux.so.1</code></div><div class="legende-text">links der soname, den das Programm verlangt; nach <code>=&gt;</code> die Datei, die der Linker gefunden hat</div></div><div class="legende-zeile"><div class="legende-ding"><code>(0x00007f…)</code></div><div class="legende-text">die Adresse im Speicher; ändert sich bei jedem Aufruf</div></div><div class="legende-zeile"><div class="legende-ding"><code>libpcre2-8.so.0 =&gt; …</code></div><div class="legende-text">diese Bibliothek braucht nicht <code>ls</code> selbst, sondern <code>libselinux</code>. <code>ldd</code> zeigt auch solche indirekten Wünsche</div></div><div class="legende-zeile"><div class="legende-ding"><code>/lib64/ld-linux-x86-64.so.2</code></div><div class="legende-text">der dynamische Linker selbst</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">— ohne <code>=&gt;</code></div><div class="legende-text">das Programm nennt den Linker schon mit vollem Pfad; es gibt nichts zu suchen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>linux-vdso.so.1</code></div><div class="legende-text">eine kleine Bibliothek, die der Kernel selbst einblendet; keine Datei, deshalb ohne Pfad. Im Kasten oben fehlt sie (siehe unten) <span class="merker-plus">Plus</span></div></div></div>
+<p><strong>Theorie</strong> (im Labor nicht vorführbar): Auf einem echten PC zeigt <code>ldd</code> zusätzlich eine Zeile <code>linux-vdso.so.1 (0x00007ff…)</code>, meist ganz oben. Die Labormaschine bildet den x86_64-Prozessor nur nach; der Kernel blendet dort nichts ein, deshalb fehlt die Zeile in allen Kästen.</p>
+<p>Ein Name ohne Schrägstrich genügt nicht: <code>ldd ls</code> sucht eine Datei <code>ls</code> im aktuellen Verzeichnis, nicht im Suchpfad. Ein relativer Pfad wie <code>./programm</code> geht. <code>ldd</code> nimmt auch eine Bibliothek: Dann zeigt es, welche Bibliotheken sie selbst braucht.</p>
+<p>Ein statisch gelinktes Programm hat keine Leseliste. Ein Beispiel ist <code>ldconfig</code> selbst — es muss auch laufen, wenn die Bibliotheken durcheinander sind:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ldd /usr/sbin/ldconfig</span></span>
+<span class="t-zeile t-aus">    statically linked</span></code></pre></div>
+<p>Es gibt nichts zu laden. Je nach Bauart des Programms schreibt <code>ldd</code> dafür <code>statically linked</code> oder <code>not a dynamic executable</code>; beides heißt dasselbe.</p>
+<p>Auch <code>file</code> (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › file</a>) unterscheidet die beiden Arten (Plus):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">file /usr/bin/ls /usr/sbin/ldconfig</span></span>
+<span class="t-zeile t-aus">bash: file: command not found</span></code></pre></div>
+<p>Bei <code>ls</code> steht <code>dynamically linked</code> und dahinter der Linker (<code>interpreter</code>). Bei <code>ldconfig</code> steht <code>static-pie linked</code>, bei älteren Fassungen von <code>file</code> <code>statically linked</code> — beides heißt „statisch gelinkt“. Eine Bibliotheksdatei erkennt <code>file</code> an den Wörtern <code>shared object</code>.</p>
+<section class="erg-stoff erg-abschnitt"><h3 id="shared-libraries-erkennen-ergaenzung">Shared Libraries erkennen <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Nur die direkten Wünsche:</strong> <code>ldd</code> zeigt alle Bibliotheken, auch die der Bibliotheken. Was das Programm selbst verlangt, steht in seinem Kopf als <code>NEEDED</code>; <code>objdump -p</code> zeigt den Kopf (Paket <code>binutils</code>), die Pipe <code>|</code> reicht ihn weiter (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#pipe">103.4 › Pipes</a>), und <code>grep NEEDED</code> behält nur die Zeilen mit diesem Wort (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>):</li>
+</ul>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">objdump -p /usr/bin/ls | grep NEEDED</span></span>
+<span class="t-zeile t-aus">  NEEDED               libselinux.so.1</span>
+<span class="t-zeile t-aus">  NEEDED               libc.so.6</span></code></pre></div>
+<ul>
+<li><strong><code>ldd</code> und fremde Programme:</strong> <code>ldd</code> kann Code der untersuchten Datei ausführen (<code>man 1 ldd</code>). Für Programme unbekannter Herkunft ist <code>objdump -p</code> der sichere Weg.</li>
+<li><strong><code>ldd -u</code></strong> zeigt direkte Abhängigkeiten, die das Programm gar nicht benutzt.</li>
+</ul>
+</section><h2 id="namen" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Namen und Orte von Bibliotheken</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 2 im <a href="#gesamtbild">Gesamtbild</a>: Die Leseliste nennt Bibliotheken mit Namen. Welcher Name ist das? Dazu Station ③ in Schritt 3: die Standardregale.</p>
+<p><strong>Kurz vorweg.</strong> Eine Bibliothek hat zwei Namen: den <strong>soname</strong>, unter dem Programme sie verlangen, und den Dateinamen mit voller Versionsnummer. Der soname ist meist ein symbolischer Link auf die Datei (<a href="a104_lt_06-harte-und-symbolische-links.html#systemverwaltung">104.6 › Links in der Systemverwaltung</a>).</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>libz.so.1</code> — der soname</div><div class="legende-text">so steht sie in der Leseliste und in der Ausgabe von <code>ldd</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>libz.so.1.3.1</code> — die Datei</div><div class="legende-text">wenn du wissen willst, welche Fassung genau installiert ist</div></div></div>
+<p>Beide meinen dieselbe Bibliothek. <code>ls -l</code> listet Dateien ausführlich und zeigt bei einem Link sein Ziel (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#die-lange-liste-ls-l">103.3 › ls -l</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /lib/x86_64-linux-gnu/libz.so.1 /lib/x86_64-linux-gnu/libc.so.6</span></span>
+<span class="t-zeile t-aus">-rwxr-xr-x 1 root root 1926232 Apr 27  2026 /lib/x86_64-linux-gnu/libc.so.6</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root      14 Nov  5  2022 /lib/x86_64-linux-gnu/libz.so.1 -&gt; libz.so.1.2.13</span></code></pre></div>
+<p>Der soname <code>libz.so.1</code> beginnt mit <code>l</code> und zeigt mit <code>-&gt;</code> auf die Datei <code>libz.so.1.3.1</code>. Kommt eine neue Fassung, zeigt der Link auf die neue Datei; die Programme merken davon nichts. Den Link bringt das Paket mit, oder <code>ldconfig</code> legt ihn an (<a href="#ldconfig">ldconfig</a>). <code>libc.so.6</code> dagegen beginnt mit <code>-</code>: eine gewöhnliche Datei. Bei der C-Bibliothek (glibc) heißt die Datei seit Version 2.34 selbst wie der soname.</p>
+<p>Der soname ist nach einem festen Schema gebaut:</p>
+<div class="legende"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>lib</code></div><div class="legende-text">Vorsilbe jeder Bibliothek</div></div><div class="legende-zeile"><div class="legende-ding"><code>z</code></div><div class="legende-text">der Name, hier zlib (Daten packen)</div></div><div class="legende-zeile"><div class="legende-ding"><code>.so</code></div><div class="legende-text">shared object</div></div><div class="legende-zeile"><div class="legende-ding"><code>.1</code></div><div class="legende-text">die Hauptversion. Sie steigt nur, wenn alte Programme nicht mehr passen; dann liegen beide nebeneinander</div></div><div class="legende-zeile"><div class="legende-ding"><code>.3.1</code></div><div class="legende-text">nur im Dateinamen: die genaue Fassung</div></div></div>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Der <strong>soname</strong> ist der Name einer Shared Library mit ihrer Hauptversion, etwa <code>libz.so.1</code>. Unter diesem Namen verlangt ein Programm die Bibliothek; meist ist er ein Link auf die Datei mit der vollen Versionsnummer.</p>
+</blockquote>
+<h3 id="orte">Wo Bibliotheken liegen</h3>
+<div class="legende"><div class="legende-kopf"><span>Verzeichnis</span><span>was dort liegt</span></div><div class="legende-zeile"><div class="legende-ding"><code>/lib</code>, <code>/usr/lib</code></div><div class="legende-text">Bibliotheken des Systems; <code>/lib</code> ist heute ein Link auf <code>/usr/lib</code> (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#zweite-namen">104.7 › Zweite Namen</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>/usr/lib/x86_64-linux-gnu</code></div><div class="legende-text">Debian: ein Ordner je Prozessorarchitektur (Multiarch)</div></div><div class="legende-zeile"><div class="legende-ding"><code>/lib64</code>, <code>/usr/lib64</code></div><div class="legende-text">Red Hat, Rocky, openSUSE: Bibliotheken für 64 Bit</div></div><div class="legende-zeile"><div class="legende-ding"><code>/usr/local/lib</code></div><div class="legende-text">selbst übersetzte Software (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#ablegen">104.7 › Wohin mit eigenen Dateien</a>)</div></div></div>
+<p>Zusatzsoftware unter <code>/opt</code> bringt oft ein eigenes <code>lib</code>-Verzeichnis mit. Das kennt der Linker zunächst nicht — davon handelt das nächste Kapitel.</p>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian legt die Bibliotheken je Architektur ab: <code>/usr/lib/x86_64-linux-gnu</code> (64 Bit), daneben bei Bedarf <code>/usr/lib/i386-linux-gnu</code> (32 Bit). Red Hat, Rocky und openSUSE trennen nach Bitbreite: <code>/usr/lib64</code> für 64 Bit, <code>/usr/lib</code> für 32 Bit; <code>/lib64</code> ist ein Link auf <code>usr/lib64</code>. Der Linker heißt auf allen x86_64-Systemen <code>/lib64/ld-linux-x86-64.so.2</code>. Debian trägt <code>/usr/local/lib</code> von sich aus in <code>/etc/ld.so.conf.d/libc.conf</code> ein; bei Red Hat steht es in keiner Liste — dort musst du es selbst eintragen (<a href="#ldconfig">ldconfig</a>).</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="namen-und-orte-ergaenzung">Namen und Orte <span class="merker-erg">Ergänzung</span></h3>
+<p>Es gibt noch einen dritten Namen: den <strong>Linkernamen</strong> <code>libz.so</code> ohne Nummer. Ihn braucht nur der Compiler beim Bauen eines Programms; er kommt mit dem Entwicklerpaket (Debian <code>zlib1g-dev</code>) und fehlt deshalb auf vielen Systemen. Die ganze Kette: <code>libz.so</code> → <code>libz.so.1</code> → <code>libz.so.1.3.1</code>.</p>
+</section><h2 id="fehlt" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Wenn eine Bibliothek fehlt</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 3 im <a href="#gesamtbild">Gesamtbild</a> scheitert: Der Linker findet eine Bibliothek an keiner der drei Stellen.</p>
+<p>Das Programm <code>gruss</code> liegt mit seiner Bibliothek unter <code>/opt/gruss</code>. Gestartet wird es mit seinem Pfad:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">/opt/gruss/bin/gruss</span></span>
+<span class="t-zeile t-aus">/opt/gruss/bin/gruss: error while loading shared libraries: libgruss.so.1: cannot open shared object file: No such file or directory</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ldd /opt/gruss/bin/gruss</span></span>
+<span class="t-zeile t-aus">    libgruss.so.1 =&gt; not found</span>
+<span class="t-zeile t-aus">    libc.so.6 =&gt; /lib/x86_64-linux-gnu/libc.so.6 (0x00007fffff5dc000)</span>
+<span class="t-zeile t-aus">    /lib64/ld-linux-x86-64.so.2 (0x00007ffffffcb000)</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Der Start bricht ab, bevor das Programm überhaupt läuft. Die Meldung zerlegt</div><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>error while loading shared libraries</code></div><div class="legende-text">der Linker gibt in Schritt 3 auf</div></div><div class="legende-zeile"><div class="legende-ding"><code>libgruss.so.1</code></div><div class="legende-text">der soname, den er nicht findet</div></div><div class="legende-zeile"><div class="legende-ding"><code>cannot open shared object file: No such file or directory</code></div><div class="legende-text">an keiner der drei Stellen gibt es eine Datei mit diesem Namen</div></div><div class="legende-zeile"><div class="legende-ding"><code>libgruss.so.1 =&gt; not found</code></div><div class="legende-text">dasselbe aus Sicht von <code>ldd</code>: Die anderen Bibliotheken sind da, diese fehlt</div></div></div>
+<p>Dabei ist die Bibliothek vorhanden:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /opt/gruss/lib</span></span>
+<span class="t-zeile t-aus">total 20</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root    17 Nov 28 17:59 libgruss.so.1 -&gt; libgruss.so.1.0.0</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 root root 15376 Nov 28 17:59 libgruss.so.1.0.0</span></code></pre></div>
+<p>Sie steht nur in keinem Regal, das der Linker kennt: <code>LD_LIBRARY_PATH</code> ist leer, der Katalog kennt <code>/opt/gruss/lib</code> nicht, und es ist kein Standardverzeichnis. Abhilfe schafft für einen Test <a href="#ld-library-path"><code>LD_LIBRARY_PATH</code></a>, auf Dauer ein Eintrag für <a href="#ldconfig"><code>ldconfig</code></a>.</p>
+<h2 id="ld-library-path" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Einmalig: <code>LD_LIBRARY_PATH</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Station ① in Schritt 3 im <a href="#gesamtbild">Gesamtbild</a>: der Zettel, den der Linker vor allem anderen liest.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>LD_LIBRARY_PATH</code></strong> ist eine Umgebungsvariable mit Verzeichnissen, die der dynamische Linker <strong>vor</strong> allen anderen Orten nach Bibliotheken durchsucht. Mehrere Verzeichnisse trennt ein Doppelpunkt: <code>/opt/gruss/lib:/opt/wetter/lib</code>. Die Variable ist ein Werkzeug zum Testen, keine Dauerlösung.</p>
+</blockquote>
+<p>Schreibst du <code>NAME=wert</code> in dieselbe Zeile, direkt vor den Befehl, gilt die Variable nur für diesen einen Befehl. (Dasselbe macht <code>env NAME=wert befehl</code>, <a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#env-set">103.1 › env und set</a>.)</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">LD_LIBRARY_PATH=/opt/gruss/lib /opt/gruss/bin/gruss</span></span>
+<span class="t-zeile t-aus">Hallo aus libgruss 1.0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">/opt/gruss/bin/gruss</span></span>
+<span class="t-zeile t-aus">/opt/gruss/bin/gruss: error while loading shared libraries: libgruss.so.1: cannot open shared object file: No such file or directory</span></code></pre></div>
+<p>Der erste Start klappt, der zweite nicht: Die Variable galt nur für den ersten Aufruf.</p>
+<p>Für alle folgenden Befehle der Sitzung exportierst du sie (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#umgebung">103.1 › Umgebungsvariablen</a>); <code>unset</code> nimmt sie wieder weg:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">export LD_LIBRARY_PATH=/opt/gruss/lib</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">/opt/gruss/bin/gruss</span></span>
+<span class="t-zeile t-aus">Hallo aus libgruss 1.0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ldd /opt/gruss/bin/gruss</span></span>
+<span class="t-zeile t-aus">    libgruss.so.1 =&gt; /opt/gruss/lib/libgruss.so.1 (0x00007fffff7be000)</span>
+<span class="t-zeile t-aus">    libc.so.6 =&gt; /lib/x86_64-linux-gnu/libc.so.6 (0x00007fffff5d7000)</span>
+<span class="t-zeile t-aus">    /lib64/ld-linux-x86-64.so.2 (0x00007ffffffcb000)</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">unset LD_LIBRARY_PATH</span></span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Was die vier Befehle bewirken</div><div class="legende-kopf"><span>Befehl</span><span>was passiert</span></div><div class="legende-zeile"><div class="legende-ding"><code>export LD_LIBRARY_PATH=…</code></div><div class="legende-text">die Variable gilt ab jetzt für jeden Befehl dieser Sitzung</div></div><div class="legende-zeile"><div class="legende-ding"><code>/opt/gruss/bin/gruss</code></div><div class="legende-text">startet: der Linker findet die Bibliothek an Station ①</div></div><div class="legende-zeile"><div class="legende-ding"><code>ldd …</code></div><div class="legende-text">zeigt hinter <code>libgruss.so.1 =&gt;</code> jetzt den Pfad <code>/opt/gruss/lib/libgruss.so.1</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>unset LD_LIBRARY_PATH</code></div><div class="legende-text">löscht die Variable; ab hier fehlt die Bibliothek wieder</div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>LD_LIBRARY_PATH=/opt/gruss/lib</code> in einer <strong>eigenen</strong> Zeile, ohne <code>export</code>, legt nur eine Shell-Variable an. Das Programm, das danach startet, bekommt sie nicht mit — der Start scheitert wie vorher.</p>
+</blockquote>
+<p>Dauerhaft für ein Konto lässt sich die <code>export</code>-Zeile in <code>~/.bashrc</code> schreiben, die Startdatei jeder neuen Bash (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#umgebung">103.1 › Umgebungsvariablen</a>); für alle Konten in <code>/etc/bash.bashrc</code>, bei Red Hat <code>/etc/bashrc</code> (Plus). Das wirkt aber nur für Programme, die aus einer Bash heraus starten, nicht für Dienste. Für den Dauerbetrieb ist das nächste Kapitel der Weg.</p>
+<h2 id="ldconfig" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Dauerhaft: <code>/etc/ld.so.conf</code> und <code>ldconfig</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Station ② in Schritt 3 im <a href="#gesamtbild">Gesamtbild</a>: der Katalog, und wie er neu geschrieben wird.</p>
+<p><strong>Kurz vorweg.</strong> Der Linker geht beim Start nicht die Regale ab, sondern liest einen fertigen Katalog: <code>/etc/ld.so.cache</code>. Den Katalog schreibt <code>ldconfig</code> bei einer Inventur. Welche Regale es dabei abgeht, steht im Regalplan <code>/etc/ld.so.conf</code>. Du schreibst also den Ort deines Regals in eine Datei unter <code>/etc/ld.so.conf.d/</code> und tippst <code>sudo ldconfig</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/ld.so.conf</code></td>
+<td><strong>Datei</strong></td>
+<td>die Hauptliste; bindet heute meist nur <code>/etc/ld.so.conf.d/*.conf</code> ein</td>
+<td>selten</td>
+</tr>
+<tr>
+<td><code>/etc/ld.so.conf.d/*.conf</code></td>
+<td><strong>Dateien</strong></td>
+<td>je eine Liste: ein Verzeichnis pro Zeile, absoluter Pfad</td>
+<td><strong>ja</strong>, eine eigene Datei</td>
+</tr>
+<tr>
+<td><code>ldconfig</code></td>
+<td><strong>Befehl</strong></td>
+<td>liest die Listen, legt die soname-Links an, schreibt den Katalog neu</td>
+<td>du rufst es auf, als root</td>
+</tr>
+<tr>
+<td><code>/etc/ld.so.cache</code></td>
+<td><strong>Datei</strong>, binär</td>
+<td>der Katalog, den der Linker in Schritt 3 liest</td>
+<td>nie von Hand</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Handgriffe:</strong></p>
+<ol>
+<li>Datei <code>/etc/ld.so.conf.d/NAME.conf</code> mit dem Verzeichnis anlegen.</li>
+<li><code>sudo ldconfig</code> aufrufen.</li>
+<li>Prüfen: das Programm starten, oder <code>ldconfig -p</code> (unten).</li>
+</ol>
+<p>Von selbst läuft <code>ldconfig</code>, wenn die Paketverwaltung eine Bibliothek installiert. Selbst aufrufen musst du es für Bibliotheken, die nicht aus einem Paket kommen — unter <code>/opt</code> oder <code>/usr/local/lib</code>.</p>
+<p>So sehen die Listen auf dem Lehrbuch-Rechner aus; <code>cat</code> gibt den Inhalt einer Datei aus (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#cat-dateien-ausgeben">103.2 › cat</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/ld.so.conf</span></span>
+<span class="t-zeile t-aus">include /etc/ld.so.conf.d/*.conf</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc/ld.so.conf.d</span></span>
+<span class="t-zeile t-aus">libc.conf</span>
+<span class="t-zeile t-aus">x86_64-linux-gnu.conf</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/ld.so.conf.d/x86_64-linux-gnu.conf</span></span>
+<span class="t-zeile t-aus"># Multiarch support</span>
+<span class="t-zeile t-aus">/usr/local/lib/x86_64-linux-gnu</span>
+<span class="t-zeile t-aus">/lib/x86_64-linux-gnu</span>
+<span class="t-zeile t-aus">/usr/lib/x86_64-linux-gnu</span></code></pre></div>
+<p>Die Hauptliste enthält nur die Zeile <code>include /etc/ld.so.conf.d/*.conf</code>: Sie bindet jede Datei mit der Endung <code>.conf</code> aus dem Ordner ein. Eine Datei ohne diese Endung wird nicht gelesen. Die Datei für die Architektur nennt drei Verzeichnisse, eines je Zeile; Zeilen mit <code>#</code> sind Kommentare.</p>
+<p>Jetzt bekommt <code>gruss</code> einen Eintrag. In <code>/etc</code> darf nur root schreiben, das Verwaltungskonto, das alles darf. Die erste Zeile im Kasten zerlegt:</p>
+<div class="legende"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>echo /opt/gruss/lib</code></div><div class="legende-text">gibt den Text <code>/opt/gruss/lib</code> aus — den Ort des Regals</div></div><div class="legende-zeile"><div class="legende-ding"><code>|</code></div><div class="legende-text">die Pipe reicht diese Ausgabe an den nächsten Befehl weiter (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#pipe">103.4 › Pipes</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>sudo</code></div><div class="legende-text">führt den nächsten Befehl als root aus (ausführlich Lernziel 110.1)</div></div><div class="legende-zeile"><div class="legende-ding"><code>tee /etc/ld.so.conf.d/gruss.conf</code></div><div class="legende-text">schreibt den Text in die Datei und zeigt ihn zugleich an (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#tee">103.4 › tee</a>)</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo /opt/gruss/lib | sudo tee /etc/ld.so.conf.d/gruss.conf</span></span>
+<span class="t-zeile t-aus">/opt/gruss/lib</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ldconfig</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">/opt/gruss/bin/gruss</span></span>
+<span class="t-zeile t-aus">Hallo aus libgruss 1.0</span></code></pre></div>
+<p><code>tee</code> zeigt die geschriebene Zeile. <code>ldconfig</code> meldet nichts, wenn alles klappt. Das Programm startet jetzt ohne <code>LD_LIBRARY_PATH</code> — für jeden Benutzer, auch nach einem Neustart.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Eine neue Zeile in <code>/etc/ld.so.conf.d</code> allein ändert nichts. Der Linker liest nur den Katalog; erst <code>ldconfig</code> schreibt ihn neu.</p>
+</blockquote>
+<p>Zwei Optionen zeigen, was im Katalog steht und was <code>ldconfig</code> tut:</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>zeigt</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>ldconfig -p</code></div><div class="legende-text">den Katalog (print cache): jede Bibliothek mit Pfad; geht ohne root <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>sudo ldconfig -v</code></div><div class="legende-text">beim Neuaufbau jedes Verzeichnis und jeden soname-Link (verbose) <span class="merker-plus">Plus</span></div></div></div>
+<p>Beide Ausgaben sind lang. <code>grep gruss</code> behält nur die Zeilen mit <code>gruss</code> (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>); <code>2&gt;/dev/null</code> wirft die Warnungen weg, die <code>ldconfig -v</code> nebenbei ausgibt (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#umleiten">103.4 › Umleiten</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ldconfig -p | grep gruss</span></span>
+<span class="t-zeile t-aus">    libgruss.so.1 (libc6,x86-64) =&gt; /opt/gruss/lib/libgruss.so.1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ldconfig -v 2&gt;/dev/null | grep gruss</span></span>
+<span class="t-zeile t-aus">/opt/gruss/lib: (from /etc/ld.so.conf.d/gruss.conf:1)</span>
+<span class="t-zeile t-aus">    libgruss.so.1 -&gt; libgruss.so.1.0.0</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>libgruss.so.1 (libc6,x86-64) =&gt; /opt/gruss/lib/libgruss.so.1</code></div><div class="legende-text">der Katalog kennt den soname und seinen Pfad; in Klammern die Bauart (<code>libc6</code>, die C-Bibliothek) und der Prozessor (<code>x86-64</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>/opt/gruss/lib: (from /etc/ld.so.conf.d/gruss.conf:1)</code></div><div class="legende-text"><code>-v</code>: dieses Verzeichnis kam aus Zeile 1 dieser Datei</div></div><div class="legende-zeile"><div class="legende-ding"><code>libgruss.so.1 -&gt; libgruss.so.1.0.0</code></div><div class="legende-text"><code>-v</code>: der soname-Link, den <code>ldconfig</code> prüft und bei Bedarf anlegt</div></div></div>
+<h3 id="reihenfolge">Wer gewinnt: die Suchreihenfolge</h3>
+<p>Unter <code>/opt/gruss/neu</code> liefert der Hersteller eine neue Fassung zum Testen. Sie trägt denselben soname:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /opt/gruss/neu</span></span>
+<span class="t-zeile t-aus">total 20</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root    17 Nov 28 17:59 libgruss.so.1 -&gt; libgruss.so.1.1.0</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 root root 15376 Nov 28 17:59 libgruss.so.1.1.0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">LD_LIBRARY_PATH=/opt/gruss/neu /opt/gruss/bin/gruss</span></span>
+<span class="t-zeile t-aus">Hallo aus libgruss 1.1 (Testversion)</span></code></pre></div>
+<p>Obwohl der Katalog auf <code>/opt/gruss/lib</code> zeigt, läuft die Testfassung: <code>LD_LIBRARY_PATH</code> kommt zuerst. So prüft man eine neue Bibliothek, ohne das System umzustellen.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Reihenfolge</th>
+<th>Stelle</th>
+<th>gesetzt von</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>Verzeichnisse aus <code>LD_LIBRARY_PATH</code></td>
+<td>dir, für einen Aufruf oder die Sitzung</td>
+</tr>
+<tr>
+<td>②</td>
+<td>Katalog <code>/etc/ld.so.cache</code></td>
+<td><code>ldconfig</code> aus <code>/etc/ld.so.conf</code></td>
+</tr>
+<tr>
+<td>③</td>
+<td>Standardverzeichnisse <code>/lib</code>, <code>/usr/lib</code> (bei Red Hat <code>/lib64</code>, <code>/usr/lib64</code>)</td>
+<td>fest im Linker</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Zettel vor Katalog vor Standardregal: <code>LD_LIBRARY_PATH</code> → <code>/etc/ld.so.cache</code> → <code>/lib</code>, <code>/usr/lib</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="dauerhaft-und-reihenfolge-ergaenzung">Dauerhaft und Reihenfolge <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Pfade im Programm:</strong> Ein Programm kann beim Bauen eigene Suchpfade mitbekommen (<code>DT_RPATH</code>, <code>DT_RUNPATH</code>). <code>DT_RPATH</code> gilt noch vor <code>LD_LIBRARY_PATH</code>, <code>DT_RUNPATH</code> danach (<code>man 8 ld.so</code>).</li>
+<li><strong>Programme mit SUID- oder SGID-Bit</strong> (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#suid">104.5 › SUID</a>) startet der Linker in einem sicheren Modus: Er übergeht <code>LD_LIBRARY_PATH</code> und <code>LD_PRELOAD</code> — sonst könnte jeder ihnen eine fremde Bibliothek unterschieben.</li>
+<li><strong>Vorladen:</strong> <code>LD_PRELOAD</code> und <code>/etc/ld.so.preload</code> laden Bibliotheken vor allen anderen; <code>LD_DEBUG=libs programm</code> zeigt jeden Suchschritt.</li>
+<li><strong>Weitere Optionen von <code>ldconfig</code>:</strong> <code>-n VERZ</code> (nur Links in diesem Verzeichnis, ohne Katalog), <code>-N</code> (Katalog nicht neu schreiben), <code>-X</code> (keine Links), <code>-f DATEI</code> (andere Liste), <code>-C DATEI</code> (anderer Katalog).</li>
+</ul>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>ldd</code> statt <code>ldconfig</code> aufrufen, um etwas einzurichten.</strong> — <code>ldd</code> zeigt nur an.</li>
+<li><strong>Neue Datei in <code>/etc/ld.so.conf.d</code>, kein <code>ldconfig</code>.</strong> — Der Katalog bleibt alt, das Programm startet nicht.</li>
+<li><strong>Datei <code>/etc/ld.so.conf.d/gruss</code> ohne <code>.conf</code>.</strong> — Die <code>include</code>-Zeile liest nur <code>*.conf</code>.</li>
+<li><strong><code>ldconfig</code> ohne root.</strong> — Es darf den Katalog nicht schreiben.</li>
+<li><strong><code>LD_LIBRARY_PATH=…</code> in eigener Zeile ohne <code>export</code>.</strong> — Das gestartete Programm sieht die Variable nicht.</li>
+<li><strong><code>LD_LIBRARY_PATH</code> dauerhaft in <code>.bashrc</code> als Lösung für einen Dienst.</strong> — Dienste starten nicht aus der Bash.</li>
+<li><strong><code>ldd ls</code> ohne Pfad.</strong> — <code>ldd</code> sucht im aktuellen Verzeichnis, nicht im Suchpfad.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu ein Satz: <code>ldd</code> zeigt an, <code>ldconfig</code> richtet ein, <code>/etc/ld.so.conf</code> ist die Liste dazu.</p>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a102_lt_02-einen-bootmanager-installieren.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Einen Bootmanager installieren</div></a><a class="blatt blatt--weiter" href="a102_lt_04-debian-paketverwaltung-verwenden.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Debian-Paketverwaltung verwenden</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: vom Programmstart zur geladenen Bibliothek</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf beim Programmstart</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#ldd">Shared Libraries erkennen: ldd</a><a href="#namen">Namen und Orte von Bibliotheken</a><a href="#orte" class="stufe3">Wo Bibliotheken liegen</a><a href="#fehlt">Wenn eine Bibliothek fehlt</a><a href="#ld-library-path">Einmalig: LD_LIBRARY_PATH</a><a href="#ldconfig">Dauerhaft: /etc/ld.so.conf und ldconfig</a><a href="#reihenfolge" class="stufe3">Wer gewinnt: die Suchreihenfolge</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Geteilt statt kopiert</b><span>Eine Shared Library (<code>.so</code>) liegt einmal da und wird beim Start geladen; eine statische (<code>.a</code>) steckt im Programm.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Anzeigen</b><span><code>ldd /pfad/programm</code> zeigt jede Bibliothek mit Fundort; <code>not found</code> heißt, sie fehlt.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Namen</b><span>Programme verlangen den soname (<code>libz.so.1</code>), meist ein Link auf die Datei mit voller Version.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Einmalig</b><span><code>LD_LIBRARY_PATH=/verz programm</code> oder mit <code>export</code> für die Sitzung.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Dauerhaft</b><span>Verzeichnis in <code>/etc/ld.so.conf.d/NAME.conf</code>, dann <code>sudo ldconfig</code>; das schreibt <code>/etc/ld.so.cache</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Reihenfolge</b><span><code>LD_LIBRARY_PATH</code>, dann der Katalog, dann <code>/lib</code> und <code>/usr/lib</code>.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">geteilte Bibliothek</div><div class="legende-text">„shared library", „shared object", „.so"</div></div><div class="legende-zeile"><div class="legende-ding">statische Bibliothek</div><div class="legende-text">„static library", „statically linked", „.a"</div></div><div class="legende-zeile"><div class="legende-ding">dynamischer Linker</div><div class="legende-text">„dynamic linker", „ld.so", „ld-linux.so"</div></div><div class="legende-zeile"><div class="legende-ding">Abhängigkeiten anzeigen</div><div class="legende-text">„ldd"</div></div><div class="legende-zeile"><div class="legende-ding">Katalog neu schreiben</div><div class="legende-text">„ldconfig", „/etc/ld.so.cache"</div></div><div class="legende-zeile"><div class="legende-ding">Liste der Verzeichnisse</div><div class="legende-text">„/etc/ld.so.conf", „/etc/ld.so.conf.d/"</div></div><div class="legende-zeile"><div class="legende-ding">zusätzlicher Suchpfad</div><div class="legende-text">„LD_LIBRARY_PATH"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

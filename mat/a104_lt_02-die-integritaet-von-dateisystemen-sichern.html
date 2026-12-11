@@ -1,0 +1,1260 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-6)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Die Integrität von Dateisystemen sichern · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_104.html">Bereich 104</a><span>›</span>Die Integrität von Dateisystemen sichern</nav><p class="auftakt-etikett">Lerntext · Bereich 104</p><h1 class="auftakt-titel">Die Integrität von Dateisystemen sichern</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>104.2 Die Integrität von Dateisystemen sichern (du · df · fsck · e2fsck · mke2fs · tune2fs · xfs_repair · xfs_fsr · xfs_db)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>2</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>13 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 104: Geraete, Dateisysteme, FHS</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 104</div><a href="../Bereich_104.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html" class="hier">Die Integrität von Dateisystemen sichern</a><a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_lt_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ka_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_ka_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ka_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ka_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ka_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ka_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ue_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ue_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level1.html">Partitionen und Dateisysteme anlegen – Level 1</a><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level2.html">Partitionen und Dateisysteme anlegen – Level 2</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level1.html">Die Integrität von Dateisystemen sichern – Level 1</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level2.html">Die Integrität von Dateisystemen sichern – Level 2</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level1.html">Dateisysteme ein- und aushängen – Level 1</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level2.html">Dateisysteme ein- und aushängen – Level 2</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level1.html">Dateiberechtigungen und Eigentum verwalten – Level 1</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level2.html">Dateiberechtigungen und Eigentum verwalten – Level 2</a><a href="a104_mu_06-harte-und-symbolische-links-level1.html">Harte und symbolische Links – Level 1</a><a href="a104_mu_06-harte-und-symbolische-links-level2.html">Harte und symbolische Links – Level 2</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level1.html">Systemdateien finden und richtig ablegen – Level 1</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level2.html">Systemdateien finden und richtig ablegen – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: ein Dateisystem im Betrieb</a></li><li><a href="#df">Freien Platz überwachen: df</a></li><li><a href="#inodes">Inodes überwachen: df -i</a></li><li><a href="#du">Platzfresser finden: du</a></li><li><a href="#fsck">Prüfen und reparieren: fsck und e2fsck</a></li><li><a href="#tune2fs">ext-Dateisysteme einstellen: tune2fs</a></li><li><a href="#xfs">XFS prüfen, untersuchen und neu ordnen</a></li><li><a href="#entscheidungshilfe">Entscheidungshilfe: welches Werkzeug wofür</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Ein Dateisystem, in das jeden Tag geschrieben wird, braucht Pflege. Wie voll ist es? Welches Verzeichnis frisst den Platz? Stimmt nach einem Stromausfall noch seine Buchführung? Angelegt hat die Dateisysteme Lernziel 104.1 (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mkfs">104.1 › mkfs</a>), das Einhängen zeigt 104.3 (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3 › mount</a>); dieser Text handelt vom Betrieb.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>den freien Platz je Dateisystem mit <code>df</code> überwachen — <a href="#df">df</a></li>
+<li>mit <code>df -i</code> erkennen, dass die Inodes ausgehen — <a href="#inodes">Inodes</a></li>
+<li>mit <code>du</code> finden, welches Verzeichnis den Platz belegt — <a href="#du">du</a></li>
+<li>ein ext-Dateisystem mit <code>fsck</code> und <code>e2fsck</code> prüfen und reparieren — <a href="#fsck">fsck und e2fsck</a></li>
+<li>Einstellungen eines ext mit <code>tune2fs</code> ansehen und ändern — <a href="#tune2fs">tune2fs</a></li>
+<li>ein XFS mit <code>xfs_repair</code> prüfen, mit <code>xfs_db</code> untersuchen und mit <code>xfs_fsr</code> neu ordnen — <a href="#xfs">XFS</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Laborkiste.</strong> Der Text erklärt am <strong>Lehrbuch-PC</strong> aus 104.1. Für diesen Text trägt seine erste Übungsplatte <code>/dev/sda</code> drei Dateisysteme: <code>sda1</code> ist ein ext4 mit dem Label <code>daten</code>, eingehängt unter <code>/mnt/daten</code>; <code>sda2</code> ein XFS mit dem Label <code>archiv</code> unter <code>/mnt/archiv</code>; <code>sda3</code> ein ext2 ohne Label, nicht eingehängt. Für <code>du</code> gibt es ein Verzeichnis <code>projekt</code>. Fast alle Befehle brauchen root-Rechte; <code>sudo befehl</code> führt einen Befehl als root aus (Lernziel 110.1). Die Terminal-Kästen zeigen echte Ausgaben der <strong>Laborkiste</strong>; dort heißen einige Dinge anders.</p>
+<details>
+<summary>Lehrbuch-PC und Laborkiste: die Namen übersetzt</summary>
+<p>Gemeint ist immer dasselbe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-PC</th>
+<th>Laborkiste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rechner</td>
+<td>ein PC; das System liegt auf der NVMe-SSD <code>/dev/nvme0n1</code></td>
+<td>virtuelle Maschine (VM) <code>lpic-vm</code> unter VMware, auf einem Mac mit Apple-Prozessor; Debian 13, englische Spracheinstellung</td>
+</tr>
+<tr>
+<td><code>/</code> und <code>/home</code> in <code>df</code></td>
+<td>Partitionen der Systemplatte</td>
+<td>logische Volumes <code>lpic--vm--vg-root</code> und <code>lpic--vm--vg-home</code> (<a href="a102_lt_01-festplattenaufteilung-planen.html#lvm">102.1 › LVM</a>)</td>
+</tr>
+<tr>
+<td>Übungsplatte <code>/dev/sda</code></td>
+<td>eine GPT mit <code>sda1</code> (ext4 <code>daten</code>), <code>sda2</code> (XFS <code>archiv</code>), <code>sda3</code> (ext2)</td>
+<td>dieselbe Aufteilung, vor den Beispielen frisch angelegt (<a href="#beispiel-dateisysteme">Ergänzung</a>)</td>
+</tr>
+<tr>
+<td>Benutzer</td>
+<td>ein Konto mit <code>sudo</code></td>
+<td><code>sebastian</code></td>
+</tr>
+<tr>
+<td>Verzeichnis für <code>du</code></td>
+<td><code>projekt</code></td>
+<td><code>~/lerntext1042/projekt</code>; <code>dd</code> hat die Dateien mit Nullbytes gefüllt</td>
+</tr>
+<tr>
+<td>Schaden für <code>e2fsck</code></td>
+<td>bleibt nach einem Absturz zurück</td>
+<td>vor jedem Reparatur-Beispiel von Hand gesetzt, mit <code>debugfs</code> (<a href="#reparieren-ergaenzung">Ergänzung</a>)</td>
+</tr>
+<tr>
+<td>Prüfung beim Start</td>
+<td><code>sda1</code> steht in <code>/etc/fstab</code>, Feld <code>pass</code> 2</td>
+<td><code>sda1</code> hat keine Zeile in <code>/etc/fstab</code>; beim Start prüft es niemand</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> stehen in den <a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Übungen</a>: Füllstand und Platzfresser, Inodes aufbrauchen, ein ext4 prüfen, einen Schaden finden und reparieren, ext-Einstellungen ändern, ein XFS prüfen, untersuchen und neu ordnen. Ihre Einrichtung teilt <code>sda</code> mit eigenen Namen neu auf.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, eine Option oder einen Pfad tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a104_ka_02-die-integritaet-von-dateisystemen-sichern.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Eingaben · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/usr/sbin/fsck.TYP</code></td>
+<td>je Typ ein Prüfprogramm, das <code>fsck</code> aufruft: <code>fsck.ext4</code> (= <code>e2fsck</code>, ebenso <code>fsck.ext2</code>, <code>fsck.ext3</code>), <code>fsck.vfat</code>, <code>fsck.xfs</code></td>
+<td><a href="#fsck-verteiler">fsck</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Einstellungen eines ext (im Superblock)</td>
+<td>Größe, Zahl der Inodes und Blöcke, Zustand, Label, Reserve, Prüfgrenzen; zeigen und ändern mit <code>tune2fs</code></td>
+<td><a href="#tune2fs">tune2fs</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/etc/fstab</code>, sechstes Feld <code>pass</code></td>
+<td>ob und in welcher Reihenfolge beim Start geprüft wird: <code>0</code> nie, <code>1</code> zuerst (die Wurzel), <code>2</code> danach</td>
+<td><a href="#reparieren">Reparieren</a>, <a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#fstab">104.3 › fstab</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>merken</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>df</code></td>
+<td>Größe, belegter und freier Platz je eingehängtem Dateisystem, in KiB</td>
+<td>Spalten <code>Size</code>, <code>Used</code>, <code>Avail</code>, <code>Use%</code>, <code>Mounted on</code></td>
+<td><a href="#df">df</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>df PFAD</code></td>
+<td>nur das Dateisystem, in dem <code>PFAD</code> liegt</td>
+<td>—</td>
+<td><a href="#df">df</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>df -i</code></td>
+<td>Inodes statt Blöcke</td>
+<td>Spalten <code>Inodes</code>, <code>IUsed</code>, <code>IFree</code>, <code>IUse%</code></td>
+<td><a href="#inodes">Inodes</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>df -h</code>, <code>df -T</code></td>
+<td>Größen lesbar (K, M, G); Spalte <code>Type</code></td>
+<td>zusammen <code>df -hT</code></td>
+<td><a href="#df">df</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>df -t TYP</code>, <code>df -x TYP</code></td>
+<td>nur bzw. ohne diesen Typ</td>
+<td><code>df -x tmpfs</code></td>
+<td><a href="#df">df</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>du VERZ</code></td>
+<td>belegter Platz je Verzeichnis, rekursiv, in KiB</td>
+<td>Summe in der letzten Zeile</td>
+<td><a href="#du">du</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>du -h</code>, <code>du -s</code></td>
+<td>lesbar; nur die Summe</td>
+<td><code>du -sh projekt</code></td>
+<td><a href="#du">du</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>du -d 1</code> = <code>du --max-depth=1</code></td>
+<td>nur eine Ebene tief</td>
+<td>—</td>
+<td><a href="#du">du</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>du -a</code>, <code>du -c</code></td>
+<td>auch einzelne Dateien; Gesamtsumme <code>total</code></td>
+<td>—</td>
+<td><a href="#du">du</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>mke2fs</code></td>
+<td>legt ext2/3/4 an (steckt hinter <code>mkfs.ext4</code>) und dabei die Zahl der Inodes fest</td>
+<td>—</td>
+<td><a href="#inodes">Inodes</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>fsck GERÄT</code></td>
+<td>Verteiler: ermittelt den Typ, ruft <code>fsck.TYP</code> auf</td>
+<td>nur ausgehängt</td>
+<td><a href="#fsck-verteiler">fsck</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>fsck -A</code>, <code>fsck -N</code>, <code>fsck -t TYP</code></td>
+<td>alle aus <code>/etc/fstab</code> nach <code>pass</code>; nur zeigen, was es aufriefe; Typ vorgeben</td>
+<td>—</td>
+<td><a href="#reparieren">Reparieren</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>e2fsck GERÄT</code></td>
+<td>ext2/3/4 prüfen und reparieren; fragt bei jedem Fund</td>
+<td>bei „clean“ hört es auf</td>
+<td><a href="#fsck-verteiler">fsck</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>e2fsck -f</code></td>
+<td>auch ein „clean“ Dateisystem prüfen</td>
+<td><em>force</em></td>
+<td><a href="#e2fsck">e2fsck</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>e2fsck -n</code></td>
+<td>nur prüfen: nur lesend geöffnet, jede Frage „nein“</td>
+<td>erst schauen</td>
+<td><a href="#e2fsck">e2fsck</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>e2fsck -y</code></td>
+<td>jede Frage „ja“</td>
+<td>auch mit Datenverlust</td>
+<td><a href="#reparieren">Reparieren</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>e2fsck -p</code></td>
+<td>Sicheres ohne Rückfrage reparieren, sonst abbrechen</td>
+<td><em>preen</em>; so beim Start</td>
+<td><a href="#reparieren">Reparieren</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>tune2fs</code></td>
+<td>Einstellungen eines ext ansehen und ändern</td>
+<td>—</td>
+<td><a href="#tune2fs">tune2fs</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>tune2fs -l</code></td>
+<td>Superblock anzeigen</td>
+<td>—</td>
+<td><a href="#tune2fs">tune2fs</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>tune2fs -c ZAHL</code>, <code>-i ZEIT</code></td>
+<td>beim Start prüfen nach so vielen Einhängevorgängen bzw. nach dieser Zeit</td>
+<td><code>-c -1</code>, <code>-i 0</code> = aus</td>
+<td><a href="#tune2fs">tune2fs</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>tune2fs -L NAME</code>, <code>-m PROZENT</code></td>
+<td>Label setzen; Reserve für root</td>
+<td>—</td>
+<td><a href="#tune2fs">tune2fs</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>tune2fs -j</code></td>
+<td>Journal hinzufügen: ext2 → ext3</td>
+<td>—</td>
+<td><a href="#tune2fs">tune2fs</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>xfs_repair GERÄT</code></td>
+<td>XFS prüfen und reparieren, ohne Rückfrage</td>
+<td>nur ausgehängt</td>
+<td><a href="#xfs-repair">xfs_repair</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>xfs_repair -n</code></td>
+<td>nur prüfen (<em>no modify</em>)</td>
+<td>—</td>
+<td><a href="#xfs-repair">xfs_repair</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>xfs_db GERÄT</code></td>
+<td>XFS untersuchen, im Dialog an <code>xfs_db&gt;</code></td>
+<td>—</td>
+<td><a href="#xfs-db">xfs_db</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>xfs_db -r -c frag GERÄT</code></td>
+<td>nur lesend, ein Befehl ohne Dialog: Fragmentierung</td>
+<td>—</td>
+<td><a href="#xfs-db">xfs_db</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>xfs_fsr</code></td>
+<td>eingehängte XFS neu ordnen (defragmentieren); ohne Argument alle, höchstens zwei Stunden</td>
+<td>nur eingehängt</td>
+<td><a href="#xfs-fsr">xfs_fsr</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Eingaben</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Eingabe</th>
+<th>wirkt</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e2fsck fragt <code>Fix&lt;y&gt;?</code>: <code>y</code>, <code>n</code> oder <code>a</code></td>
+<td>beheben, nicht beheben, alle weiteren beheben; in spitzen Klammern der Vorschlag</td>
+<td><a href="#reparieren">Reparieren</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>an <code>xfs_db&gt;</code>: <code>help</code></td>
+<td>die Befehle auflisten</td>
+<td><a href="#xfs-db">xfs_db</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>an <code>xfs_db&gt;</code>: <code>quit</code></td>
+<td>beenden</td>
+<td><a href="#xfs-db">xfs_db</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>frag</code> (mit <code>xfs_db -c</code>)</td>
+<td>Fragmentierung messen: <code>actual</code>, <code>ideal</code>, <code>fragmentation factor</code></td>
+<td><a href="#xfs-db">xfs_db</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prüfen und reparieren nur ausgehängt; die Wurzel prüft das System beim Start, bevor sie beschreibbar eingehängt wird</td>
+<td>erst <code>umount /mnt/daten</code></td>
+<td><a href="#fsck">fsck</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>xfs_fsr</code> nur eingehängt</td>
+<td>—</td>
+<td><a href="#xfs-fsr">xfs_fsr</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Pfad oder Gerät</td>
+<td><code>du</code> und meist auch <code>df</code>: ein Pfad · <code>fsck</code>, <code>e2fsck</code>, <code>tune2fs</code>, <code>xfs_repair</code>, <code>xfs_db</code>: das Gerät <code>/dev/sda1</code></td>
+<td><a href="#ablauf">Ablauf</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>konsistent, Integrität (integrity) gewahrt</td>
+<td>alle Verwaltungsdaten passen zueinander: Blöcke, Verzeichniseinträge, Linkzähler</td>
+<td><a href="#fsck">fsck</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>„clean“ = zuletzt ordentlich ausgehängt; e2fsck prüft dann nur mit <code>-f</code> oder bei erreichter Grenze</td>
+<td><code>daten: clean</code></td>
+<td><a href="#fsck-verteiler">fsck</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>e2fsck prüft in fünf Durchgängen <code>Pass 1</code> bis <code>Pass 5</code> — nicht das Feld <code>pass</code></td>
+<td>Linkzähler in <code>Pass 4</code>: <code>ref count</code></td>
+<td><a href="#e2fsck">e2fsck</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>fsck</code> reicht <code>-n</code>, <code>-y</code>, <code>-p</code> an e2fsck weiter</td>
+<td><code>fsck -n /dev/sda1</code> = <code>e2fsck -n /dev/sda1</code></td>
+<td><a href="#reparieren">Reparieren</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>xfs_repair</code> fragt nie</td>
+<td>nur schauen mit <code>-n</code></td>
+<td><a href="#xfs-repair">xfs_repair</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>ext: Zahl der Inodes beim Anlegen fest; alle vergeben → <code>No space left on device</code> trotz freier Blöcke</td>
+<td><code>df -i</code>: <code>IUse%</code> 100 %</td>
+<td><a href="#inodes">Inodes</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>du</code> zählt belegte Blöcke, nicht die Dateigröße</td>
+<td>1 Byte belegt auf ext4 4 KiB</td>
+<td><a href="#du">du</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Reserve für root: 5 % der Blöcke eines ext</td>
+<td>deshalb <code>Size</code> &gt; <code>Used</code> + <code>Avail</code></td>
+<td><a href="#df">df</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Prüfgrenzen: was zuerst eintritt; geprüft wird, wenn <code>Mount count</code> den Höchstwert erreicht hat; nur bei <code>pass</code> ≠ 0</td>
+<td><code>tune2fs -c 20 -i 2w</code></td>
+<td><a href="#tune2fs">tune2fs</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Zeit bei <code>-i</code>: <code>d</code> Tage (Vorgabe), <code>w</code> Wochen, <code>m</code> Monate</td>
+<td><code>2w</code> = 14 Tage</td>
+<td><a href="#tune2fs">tune2fs</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>neue ext4: <code>Maximum mount count</code> <code>-1</code>, <code>Check interval</code> <code>0</code></td>
+<td>keine Prüfung nach Zahl oder Zeit</td>
+<td><a href="#tune2fs">tune2fs</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>tune2fs -j</code> macht aus ext2 ein ext3</td>
+<td>UUID und Daten bleiben</td>
+<td><a href="#tune2fs">tune2fs</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>fsck</code> an einem eingehängten Dateisystem</strong> — Die Reparatur kann es zerstören; erst <code>umount</code>.</li>
+<li><strong><code>fsck /dev/sda2</code> für ein XFS</strong> — <code>fsck.xfs</code> prüft nichts; richtig ist <code>xfs_repair</code>.</li>
+<li><strong>„<code>fsck</code> ohne <code>-t</code> nimmt ext2 an“</strong> — falsch: Es liest den Typ aus <code>/etc/fstab</code> oder aus der Kennung im Dateisystem; ext2 nimmt es nur, wenn beides fehlt.</li>
+<li><strong>„<code>e2fsck -n</code> hängt das Dateisystem nur lesend ein“</strong> — falsch: e2fsck hängt nichts ein; <code>-n</code> öffnet es nur lesend und beantwortet jede Frage mit „nein“.</li>
+<li><strong>„<code>Mount count</code> 8, <code>tune2fs -c 9</code> → beim nächsten Start wird geprüft“</strong> — falsch: Geprüft wird, wenn der Zähler 9 erreicht hat; beim nächsten Start steht er noch bei 8.</li>
+<li><strong><code>xfs -n</code></strong> — einen Befehl <code>xfs</code> gibt es nicht; nur prüfen heißt <code>xfs_repair -n GERÄT</code>.</li>
+<li><strong>„Ins Journal kommt jede Änderung“</strong> — falsch: ext4 und XFS schreiben in der Vorgabe nur die Verwaltungsdaten (Metadaten) hinein, nicht die Dateiinhalte.</li>
+<li><strong>„clean“ heißt geprüft</strong> — falsch: nur ordentlich ausgehängt.</li>
+<li><strong><code>fsck -N</code> und <code>fsck -n</code></strong> — <code>-N</code> zeigt nur den Plan; <code>-n</code> prüft, ohne zu ändern.</li>
+<li><strong>Gleicher Buchstabe</strong> — <code>df -i</code> Inodes, <code>tune2fs -i</code> Zeit; <code>tune2fs -c</code> Einhängevorgänge, <code>du -c</code> Summe, <code>xfs_db -c</code> ein Befehl.</li>
+<li><strong><code>xfs_fsr</code> am ausgehängten XFS</strong> — Es arbeitet nur eingehängt, anders als <code>xfs_repair</code>.</li>
+</ul>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: ein Dateisystem im Betrieb</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, wo jedes Werkzeug im Leben eines Dateisystems seinen Platz hat; jedes Kapitel danach nennt seinen Schritt. Das Bild: die zwei Zustände eines Dateisystems und welche Werkzeuge in welchem arbeiten.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 290" role="img" aria-label="Zwei Zustände eines Dateisystems. Links ausgehängt: Hier wird geprüft und repariert, Schritt 6, mit fsck, e2fsck, xfs_repair und xfs_db; im Labor /dev/sda1 und /dev/sda2. Rechts eingehängt: Hier wird benutzt und überwacht, Schritt 5, mit df, du und xfs_fsr; im Labor /mnt/daten und /mnt/archiv. Von links nach rechts führt mount, Schritt 4, von rechts nach links umount, Schritt 4 rückwärts. Von oben kommt das neue Dateisystem aus mkfs und tune2fs, Schritt 3, in den Zustand ausgehängt. Unten der Start, Schritt 7: systemd liest /etc/fstab, erst prüft fsck -p von selbst, dann hängt mount ein, danach ist das Dateisystem eingehängt. Geprüft werden nur Zeilen mit pass ungleich 0. Rot sind die Befehle, die du von Hand tippst, grau die Zustände und was beim Start von selbst läuft, grün das Feld pass, das du in /etc/fstab einstellst.">
+<defs><marker id="pfeil1042" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<rect x="30" y="60" width="250" height="130" rx="6" fill="none" stroke="#5E6A80" stroke-width="2"/>
+<rect x="400" y="60" width="250" height="130" rx="6" fill="none" stroke="#5E6A80" stroke-width="2"/>
+<rect x="238" y="230" width="110" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="432" y="230" width="90" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<g font-family="sans-serif" text-anchor="middle" fill="#E8EDF5">
+<text x="155" y="22" font-size="12" fill="#E9AE93">③ mkfs, tune2fs</text>
+<text x="155" y="84" font-size="13">ausgehängt</text>
+<text x="155" y="106" font-size="11" fill="#C4CAD9">⑥ prüfen und reparieren</text>
+<text x="525" y="84" font-size="13">eingehängt</text>
+<text x="525" y="106" font-size="11" fill="#C4CAD9">⑤ benutzen und überwachen</text>
+<text x="340" y="88" font-size="12" fill="#E9AE93">④ mount</text>
+<text x="340" y="174" font-size="12" fill="#E9AE93">④ umount</text>
+<text x="293" y="282" font-size="10" fill="#7FC8A9">nur Zeilen mit pass ≠ 0</text>
+</g>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E9AE93">
+<text x="155" y="132">fsck · e2fsck -f</text>
+<text x="155" y="150">xfs_repair · xfs_db</text>
+<text x="525" y="132">df · df -i · du</text>
+<text x="525" y="150">xfs_fsr</text>
+</g>
+<g font-family="monospace" font-size="10" text-anchor="middle" fill="#C4CAD9">
+<text x="155" y="176">/dev/sda1, /dev/sda2</text>
+<text x="525" y="176">/mnt/daten, /mnt/archiv</text>
+</g>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<text x="293" y="251">fsck -p</text>
+<text x="477" y="251">mount</text>
+</g>
+<g font-family="sans-serif" font-size="12" fill="#E8EDF5">
+<text x="30" y="251">⑦ beim Start</text>
+<text x="30" y="268" font-size="10" fill="#C4CAD9">systemd, /etc/fstab</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1042)">
+<line x1="155" y1="30" x2="155" y2="57"/>
+<line x1="282" y1="96" x2="397" y2="96"/>
+<line x1="398" y1="156" x2="283" y2="156"/>
+<line x1="122" y1="246" x2="235" y2="246"/>
+<line x1="350" y1="246" x2="429" y2="246"/>
+<line x1="477" y1="228" x2="477" y2="193"/>
+</g>
+</svg>
+<figcaption>Ein Dateisystem im Betrieb. Nach dem Anlegen (3) ist es ausgehängt. mount (4) hängt es ein; eingehängt wird es benutzt und überwacht (5). umount (4 rückwärts) nimmt es wieder heraus; ausgehängt wird es geprüft und repariert (6). Beim Start (7) läuft für jede fstab-Zeile mit pass ≠ 0 von selbst erst fsck -p, dann mount. Rot: Befehle, die du von Hand tippst. Grau: die Zustände und was beim Start von selbst läuft. Grün: das Feld pass, das du in /etc/fstab einstellst.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Gattung</strong>, andere einen <strong>Befehl</strong>, ein <strong>bestimmtes Programm</strong> dahinter, einen <strong>Ort</strong>, ein <strong>Feld</strong> oder einen <strong>Zustand</strong>. Die Übersicht ordnet sie. Das Bild: Jedes Dateisystem ist eine Lagerhalle. Ihre Regale sind die Verzeichnisse, ihre Fächer die Blöcke; zu jeder Lieferung, also Datei, gehört eine Karteikarte.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Dateisystem (filesystem)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Die Ordnung der Dateien in einer Partition, angelegt in 104.1</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>ext4 auf <code>/dev/sda1</code>, XFS auf <code>/dev/sda2</code></dd></div><div><dt>Im Bild</dt><dd>die Lagerhalle</dd></div><div><dt>Mehr in</dt><dd><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mkfs">104.1 › mkfs</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>mount</code>, <code>umount</code><span class="steckbrief-art">Befehle</span></p><p class="steckbrief-text">Einhängen, aushängen (Lernziel 104.3)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/mnt/daten</code></dd></div><div><dt>Im Bild</dt><dd>die Halle aufschließen, abschließen</dd></div><div><dt>Mehr in</dt><dd><a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3 › mount</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>df</code> (disk free)<span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Zeigt je eingehängtem Dateisystem Größe, belegten und freien Platz</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>df -h /mnt/daten</code></dd></div><div><dt>Im Bild</dt><dd>den Füllstand ablesen</dd></div><div><dt>Mehr in</dt><dd><a href="#df">df</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Reserve für root (reserved blocks)<span class="steckbrief-art">Einstellung</span></p><p class="steckbrief-text">Blöcke eines ext, die nur root beschreiben darf; Vorgabe 5 %</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>13 107 Blöcke auf <code>sda1</code></dd></div><div><dt>Im Bild</dt><dd>die Notfläche des Lagerchefs</dd></div><div><dt>Mehr in</dt><dd><a href="#df">df</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Inode<span class="steckbrief-art">Datensatz</span></p><p class="steckbrief-text">Die Verwaltungsdaten einer Datei; bei ext steht ihre Zahl fest</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>65 536 auf <code>sda1</code></dd></div><div><dt>Im Bild</dt><dd>die Karteikarte</dd></div><div><dt>Mehr in</dt><dd><a href="#inodes">Inodes</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>mke2fs</code></p><p class="steckbrief-text"><strong>bestimmtes Programm</strong> hinter <code>mkfs.ext2</code>, <code>mkfs.ext3</code>, <code>mkfs.ext4</code>; legt die Zahl der Inodes fest</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>mkfs.ext4 -L daten /dev/sda1</code></dd></div><div><dt>Im Bild</dt><dd>den Karteikasten aufstellen</dd></div><div><dt>Mehr in</dt><dd><a href="#inodes">Inodes</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>du</code> (disk usage)<span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Zählt den Platz, den Verzeichnisse und Dateien belegen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>du -sh projekt</code></dd></div><div><dt>Im Bild</dt><dd>das vollste Regal suchen</dd></div><div><dt>Mehr in</dt><dd><a href="#du">du</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">konsistent (consistent)<span class="steckbrief-art">Zustand</span></p><p class="steckbrief-text">Alle Verwaltungsdaten passen zueinander; die Integrität (integrity) ist gewahrt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>e2fsck -f</code> meldet nichts</dd></div><div><dt>Im Bild</dt><dd>Bestandsliste und Bestand stimmen</dd></div><div><dt>Mehr in</dt><dd><a href="#fsck">fsck</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">„clean“<span class="steckbrief-art">Zustand</span></p><p class="steckbrief-text">Zuletzt ordentlich ausgehängt; geprüft ist damit nichts</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>daten: clean</code></dd></div><div><dt>Im Bild</dt><dd>abends ordentlich abgeschlossen</dd></div><div><dt>Mehr in</dt><dd><a href="#fsck-verteiler">fsck</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>fsck</code> (file system check)<span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Verteiler (front end); ruft je Typ <code>fsck.TYP</code> auf</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>fsck /dev/sda1</code></dd></div><div><dt>Im Bild</dt><dd>die Inventur in Auftrag geben</dd></div><div><dt>Mehr in</dt><dd><a href="#fsck-verteiler">fsck</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>e2fsck</code> = <code>fsck.ext4</code><span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Prüft und repariert ext2, ext3 und ext4; heißt auch <code>fsck.ext2</code>, <code>fsck.ext3</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>e2fsck -f /dev/sda1</code></dd></div><div><dt>Im Bild</dt><dd>die Inventur</dd></div><div><dt>Mehr in</dt><dd><a href="#fsck-verteiler">fsck</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Superblock<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Die zentralen Verwaltungsdaten und Einstellungen eines Dateisystems</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>tune2fs -l /dev/sda1</code></dd></div><div><dt>Im Bild</dt><dd>das Stammblatt</dd></div><div><dt>Mehr in</dt><dd><a href="#tune2fs">tune2fs</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>tune2fs</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Zeigt und ändert Einstellungen eines ext</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>tune2fs -c 20 -i 2w /dev/sda1</code></dd></div><div><dt>Im Bild</dt><dd>das Stammblatt ändern</dd></div><div><dt>Mehr in</dt><dd><a href="#tune2fs">tune2fs</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Journal; bei XFS Log<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Protokoll geplanter Änderungen an den Verwaltungsdaten; nach einem Absturz wird nur es nachgespielt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>ext3, ext4, XFS</dd></div><div><dt>Im Bild</dt><dd>das Eingangsbuch</dd></div><div><dt>Mehr in</dt><dd><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#ext4">104.1 › ext4</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>xfs_repair</code>, <code>xfs_db</code>, <code>xfs_fsr</code></p><p class="steckbrief-text"><strong>bestimmte Programme</strong> für XFS: prüfen und reparieren, untersuchen, neu ordnen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>xfs_repair -n /dev/sda2</code></dd></div><div><dt>Im Bild</dt><dd>Inventur, Stammblatt und Karteikarten lesen, umräumen</dd></div><div><dt>Mehr in</dt><dd><a href="#xfs">XFS</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Fragmentierung (fragmentation)<span class="steckbrief-art">Zustand</span></p><p class="steckbrief-text">Dateien liegen in verstreuten Stücken statt am Stück</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>xfs_db -r -c frag</code></dd></div><div><dt>Im Bild</dt><dd>Lieferungen auf verstreute Fächer verteilt</dd></div><div><dt>Mehr in</dt><dd><a href="#xfs-db">xfs_db</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Feld <code>pass</code><span class="steckbrief-art">Feld</span></p><p class="steckbrief-text">Das sechste und letzte einer Zeile in <code>/etc/fstab</code>: ob und in welcher Reihenfolge beim Start geprüft wird</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>2</code></dd></div><div><dt>Mehr in</dt><dd><a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#fstab">104.3 › fstab</a></dd></div></dl></section></div>
+<p>Leicht gleichgesetzt werden <code>fsck</code> und <code>e2fsck</code> sowie „clean“ und konsistent. Journal und Log sind dagegen dieselbe Technik unter zwei Namen.</p>
+<h3 id="ablauf">Der Ablauf in sieben Schritten</h3>
+<p>Die Schritte sind dieselben wie in <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#ablauf">104.1 › Der Ablauf</a>. Dieser Text schaut auf die Schritte 5 und 6, dazu auf <code>tune2fs</code> in Schritt 3 und die Prüfung beim Start in Schritt 7:</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr staffel-nr--breit">1, 2</span><div class="staffel-inhalt"><p class="staffel-wer">du, mit <code>fdisk</code>, <code>gdisk</code> oder <code>parted</code></p><p class="staffel-text">Partitionstabelle anlegen, Partitionen eintragen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sda</code> mit GPT, <code>sda1</code> bis <code>sda3</code></dd></div><div><dt>Mehr in</dt><dd><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#gesamtbild">104.1 › Das Gesamtbild</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer">du, mit <code>mkfs.TYP</code>; nachträglich <code>tune2fs</code></p><p class="staffel-text">Ein Dateisystem anlegen; Einstellungen ändern</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sda1</code> ext4, <code>sda2</code> XFS, <code>sda3</code> ext2</dd></div><div><dt>Mehr in</dt><dd><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mkfs">104.1 › mkfs</a>, <a href="#tune2fs">tune2fs</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">4</span><div class="staffel-inhalt"><p class="staffel-wer">du, mit <code>mount</code>; rückwärts <code>umount</code></p><p class="staffel-text">Einhängen; rückwärts aushängen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/mnt/daten</code>, <code>/mnt/archiv</code></dd></div><div><dt>Mehr in</dt><dd><a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3 › mount</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr"><strong>5</strong></span><div class="staffel-inhalt"><p class="staffel-wer"><strong>Programme und du; <code>df</code>, <code>du</code>, <code>xfs_fsr</code></strong></p><p class="staffel-text"><strong>benutzen und überwachen — nur eingehängt</strong></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>df -h /mnt/daten</code></dd></div><div><dt>Mehr in</dt><dd><a href="#df">df</a>, <a href="#inodes">Inodes</a>, <a href="#du">du</a>, <a href="#xfs-fsr">xfs_fsr</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr"><strong>6</strong></span><div class="staffel-inhalt"><p class="staffel-wer"><strong>du, mit <code>fsck</code> bzw. <code>e2fsck</code>; bei XFS <code>xfs_repair</code></strong></p><p class="staffel-text"><strong>prüfen und reparieren — nur ausgehängt</strong></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>e2fsck -f /dev/sda1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#fsck">fsck</a>, <a href="#xfs">XFS</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">7</span><div class="staffel-inhalt"><p class="staffel-wer">systemd, beim Start</p><p class="staffel-text">Liest <code>/etc/fstab</code>; jede Zeile mit <code>pass</code> ≠ 0 erst prüfen, im Modus <code>-p</code>, dann einhängen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>pass</code> 2 für <code>sda1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#tune2fs">tune2fs</a>, <a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#fstab">104.3 › fstab</a></dd></div></dl></div></li></ol>
+<p>Von Hand prüfst du also erst nach <code>umount</code>. Beim Start prüft systemd zuerst und hängt dann ein, beides in Schritt 7.</p>
+<p>⚠️ vor Einsatz verifizieren: systemd prüft beim Start jede Zeile mit <code>pass</code> ≠ 0 direkt vor ihrem Einhängen. Das belegen weder systemd.mount(5) noch das Labor. Grundlage ist der Quelltext von systemd (Stand 26.11.2026).</p>
+<p>Das sind nicht die Startschritte aus <a href="a102_lt_01-festplattenaufteilung-planen.html#ablauf">102.1</a>. Den Schwerpunkt auf 1 bis 3 legt <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#gesamtbild">104.1</a>, auf 4 und 7 <a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#gesamtbild">104.3</a>.</p>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>df</code> und <code>du</code></td>
+<td>fragt das Dateisystem: Wie voll bist du?</td>
+<td>fragt Verzeichnisse und Dateien: Wie viel belegt ihr?</td>
+</tr>
+<tr>
+<td>Platz voll und Inodes voll</td>
+<td>keine freien Blöcke: <code>df -h</code> zeigt 100 %</td>
+<td>keine freie Inode: <code>df -i</code> zeigt 100 %. Beide melden <code>No space left on device</code></td>
+</tr>
+<tr>
+<td><code>fsck</code> und <code>e2fsck</code></td>
+<td>der Verteiler; ruft <code>fsck.TYP</code> auf</td>
+<td>das Prüfprogramm für ext, auch <code>fsck.ext4</code></td>
+</tr>
+<tr>
+<td>konsistent und „clean“</td>
+<td>geprüft: alles passt</td>
+<td>nur zuletzt ordentlich ausgehängt</td>
+</tr>
+<tr>
+<td>Feld <code>pass</code> und <code>Pass 1</code> bis <code>Pass 5</code></td>
+<td>in <code>/etc/fstab</code>: ob und wann beim Start geprüft wird</td>
+<td>in der Ausgabe von e2fsck: die fünf Durchgänge einer Prüfung</td>
+</tr>
+<tr>
+<td><code>e2fsck -n</code> und <code>-y</code>, <code>-p</code></td>
+<td>nur schauen, jede Frage „nein“</td>
+<td><code>-y</code>: jede Frage „ja“; <code>-p</code>: nur Sicheres, ohne Rückfrage</td>
+</tr>
+<tr>
+<td><code>xfs_repair</code> und <code>xfs_fsr</code></td>
+<td>prüft und repariert, nur ausgehängt (Schritt 6)</td>
+<td>ordnet neu, nur eingehängt (Schritt 5)</td>
+</tr>
+<tr>
+<td>Feld <code>pass</code> und <code>tune2fs -c</code>, <code>-i</code></td>
+<td>ob beim Start überhaupt geprüft wird</td>
+<td>ob e2fsck dann gründlich prüft</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>③ anlegen → ④ einhängen (<code>mount</code>) → ⑤ überwachen, eingehängt → ④ rückwärts (<code>umount</code>) → ⑥ prüfen, ausgehängt → wieder ④. Beim Start ⑦: erst prüfen laut <code>pass</code>, dann einhängen.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="beispiel-dateisysteme">Die Beispiel-Dateisysteme anlegen <span class="merker-erg">Ergänzung</span></h3>
+<p>Die Schritte 1 bis 4 für die Beispiele dieses Texts, mit <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#parted">parted</a> und <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mkfs">mkfs</a> aus 104.1 und <a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">mount</a> aus 104.3. Die Übungsplatte <code>sda</code> wird dabei neu aufgeteilt; alles darauf geht verloren. <code>mklabel gpt</code> legt eine leere GPT an, <code>mkpart</code> drei Partitionen mit den Namen <code>daten</code>, <code>archiv</code> und <code>alt</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo parted /dev/sda mklabel gpt</span></span>
+<span class="t-zeile t-aus">Information: You may need to update /etc/fstab.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo parted /dev/sda mkpart daten 1MiB 1025MiB</span></span>
+<span class="t-zeile t-aus">Information: You may need to update /etc/fstab.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo parted /dev/sda mkpart archiv 1025MiB 2049MiB</span></span>
+<span class="t-zeile t-aus">Information: You may need to update /etc/fstab.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo parted /dev/sda mkpart alt 2049MiB 2305MiB</span></span>
+<span class="t-zeile t-aus">Information: You may need to update /etc/fstab.</span></code></pre></div>
+<!--lab sudo udevadm settle-->
+
+<p><code>Information: You may need to update /etc/fstab.</code> ist ein Hinweis, kein Fehler. Ist noch etwas von der Platte eingehängt, meldet <code>parted</code> „Partition(s) … are being used“; dann erst aushängen. Das ext4 bekommt das Label <code>daten</code>, das XFS <code>archiv</code>; <code>-q</code> (quiet) lässt <code>mkfs</code> still arbeiten:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.ext4 -q -L daten /dev/sda1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.xfs -q -L archiv /dev/sda2</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.ext2 -q /dev/sda3</span></span></code></pre></div>
+<p>Zum Schluss legt <code>mkdir</code> die Einhängepunkte an, und <code>mount</code> hängt ext4 und XFS ein:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkdir /mnt/daten /mnt/archiv</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount /dev/sda1 /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount /dev/sda2 /mnt/archiv</span></span></code></pre></div>
+<p>Der Partitionsname <code>alt</code> steht nur in der GPT; mit dem Verzeichnis <code>projekt/texte/alt</code> aus <a href="#du">du</a> hat er nichts zu tun.</p>
+</section><h2 id="df" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Freien Platz überwachen: <code>df</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 5 im <a href="#gesamtbild">Gesamtbild</a>: Die Dateisysteme sind eingehängt und werden benutzt. Labor-Gang: <a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Übung 104.2.01</a>.</p>
+<p><strong><code>df</code></strong> (<em>disk free</em>, „freier Plattenplatz“) zeigt für jedes eingehängte Dateisystem, wie groß es ist, wie viel belegt und wie viel frei ist. Ein volles Dateisystem nimmt keine neuen Daten an; mit <code>df</code> merkst du es vorher. Ohne Option listet es alle eingehängten Dateisysteme, in KiB:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">df</span></span>
+<span class="t-zeile t-aus">Filesystem                    1K-blocks    Used Available Use% Mounted on</span>
+<span class="t-zeile t-aus">udev                            1943260       0   1943260   0% /dev</span>
+<span class="t-zeile t-aus">tmpfs                            400788    1180    399608   1% /run</span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-root   7877548 4262636   3193232  58% /</span>
+<span class="t-zeile t-aus">tmpfs                           2003936       0   2003936   0% /dev/shm</span>
+<span class="t-zeile t-aus">efivarfs                            256      40       217  16% /sys/firmware/efi/efivars</span>
+<span class="t-zeile t-aus">tmpfs                              5120       8      5112   1% /run/lock</span>
+<span class="t-zeile t-aus">tmpfs                              1024       0      1024   0% /run/credentials/systemd-journald.service</span>
+<span class="t-zeile t-aus">tmpfs                           2003936     764   2003172   1% /tmp</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p3                   965872  193600    705868  22% /boot</span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-home  14472192  202336  13512916   2% /home</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p2                  1000160    9808    990352   1% /boot/efi</span>
+<span class="t-zeile t-aus">tmpfs                              1024       0      1024   0% /run/credentials/getty@tty1.service</span>
+<span class="t-zeile t-aus">tmpfs                            400784      88    400696   1% /run/user/1000</span>
+<span class="t-zeile t-aus">/dev/sda1                        996780     280    927688   1% /mnt/daten</span>
+<span class="t-zeile t-aus">/dev/sda2                        983040   51928    931112   6% /mnt/archiv</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Spalte</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>Filesystem</code></div><div class="legende-text">Gerät, auf dem das Dateisystem liegt</div></div><div class="legende-zeile"><div class="legende-ding"><code>1K-blocks</code></div><div class="legende-text">Größe in Blöcken zu 1024 Byte</div></div><div class="legende-zeile"><div class="legende-ding"><code>Used</code></div><div class="legende-text">belegt</div></div><div class="legende-zeile"><div class="legende-ding"><code>Available</code></div><div class="legende-text">frei — für normale Benutzer</div></div><div class="legende-zeile"><div class="legende-ding"><code>Use%</code></div><div class="legende-text">belegt in Prozent</div></div><div class="legende-zeile"><div class="legende-ding"><code>Mounted on</code></div><div class="legende-text">Verzeichnis, in dem es eingehängt ist</div></div></div>
+<p>Am Ende stehen die beiden Dateisysteme unter <code>/mnt</code>: das ext4 zu 1 % belegt, das XFS zu 6 %. Darüber stehen <code>/</code>, <code>/boot</code>, <code>/home</code> und <code>/boot/efi</code> der Systemplatte. <code>udev</code>, <code>tmpfs</code> und <code>efivarfs</code> liegen im Arbeitsspeicher bzw. in der Firmware und belegen keine Platte.</p>
+<p><strong>Lesbar, für einen Pfad.</strong> <strong><code>-h</code></strong> (<em>human-readable</em>) rechnet in K, M und G um. Mit einem Pfad zeigt <code>df</code> nur das Dateisystem, in dem dieser Pfad liegt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">df -h /mnt/daten</span></span>
+<span class="t-zeile t-aus">Filesystem      Size  Used Avail Use% Mounted on</span>
+<span class="t-zeile t-aus">/dev/sda1       974M  280K  906M   1% /mnt/daten</span></code></pre></div>
+<p>Belegt sind 280 KiB, frei 906 MiB — zusammen weniger als die 974 MiB unter <code>Size</code>. Kein Rechenfehler: Den Großteil der Lücke, gut 51 MiB, bildet die <strong>Reserve für root</strong> (reserved blocks), in der Vorgabe 5 % der Blöcke eines ext. Läuft die Platte für normale Benutzer voll, können Dienste unter root noch schreiben. Einstellen lässt sie sich mit <a href="#tune2fs"><code>tune2fs -m</code></a>.</p>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Die übrigen 16 MiB der Lücke behält der ext4-Treiber für sich.</p>
+<p><strong>Typ zeigen und filtern.</strong> <strong><code>-T</code></strong> fügt die Spalte <code>Type</code> hinzu. <strong><code>-t TYP</code></strong> zeigt nur Dateisysteme dieses Typs, <strong><code>-x TYP</code></strong> (<em>exclude</em>) alle außer diesem. <code>-hT</code> fasst <code>-h</code> und <code>-T</code> zusammen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">df -hT -x tmpfs</span></span>
+<span class="t-zeile t-aus">Filesystem                    Type      Size  Used Avail Use% Mounted on</span>
+<span class="t-zeile t-aus">udev                          devtmpfs  1.9G     0  1.9G   0% /dev</span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-root ext4      7.6G  4.1G  3.1G  58% /</span>
+<span class="t-zeile t-aus">efivarfs                      efivarfs  256K   40K  217K  16% /sys/firmware/efi/efivars</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p3                ext4      944M  190M  690M  22% /boot</span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-home ext4       14G  198M   13G   2% /home</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p2                vfat      977M  9.6M  968M   1% /boot/efi</span>
+<span class="t-zeile t-aus">/dev/sda1                     ext4      974M  280K  906M   1% /mnt/daten</span>
+<span class="t-zeile t-aus">/dev/sda2                     xfs       960M   51M  910M   6% /mnt/archiv</span></code></pre></div>
+<p>Die <code>tmpfs</code>-Zeilen fehlen; <code>Type</code> nennt ext4, xfs, vfat und die besonderen Typen <code>devtmpfs</code> und <code>efivarfs</code>.</p>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>df</code></div><div class="legende-text">alle eingehängten Dateisysteme, in KiB</div></div><div class="legende-zeile"><div class="legende-ding"><code>df PFAD</code></div><div class="legende-text">nur das Dateisystem, in dem <code>PFAD</code> liegt</div></div><div class="legende-zeile"><div class="legende-ding"><code>-i</code></div><div class="legende-text">Inodes statt Blöcke (<a href="#inodes">Inodes</a>)</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-h</code></div><div class="legende-text">Größen lesbar (K, M, G) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-T</code></div><div class="legende-text">Spalte <code>Type</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-t TYP</code>, <code>-x TYP</code></div><div class="legende-text">nur bzw. ohne diesen Typ <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>--output=FELDER</code>, <code>-l</code>, <code>--total</code></div><div class="legende-text">Spalten wählen, nur lokale, Summenzeile (<a href="#du-df-ergaenzung">Ergänzung</a>) <span class="merker-erg">Ergänzung</span></div></div></div>
+<h2 id="inodes" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Inodes überwachen: <code>df -i</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Noch Schritt 5 im <a href="#gesamtbild">Gesamtbild</a>: Ein Dateisystem kann auch voll sein, weil ihm die Inodes ausgehen. Labor-Gang: <a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Übung 104.2.03</a>.</p>
+<p>Jede Datei und jedes Verzeichnis braucht eine <strong>Inode</strong>: einen Verwaltungseintrag mit Eigentümer, Rechten, Größe und der Lage der Daten (<a href="a104_lt_06-harte-und-symbolische-links.html#inode">104.6 › Inode</a>). Bei ext2, ext3 und ext4 steht ihre Zahl fest. <strong><code>mke2fs</code></strong>, das Programm hinter <code>mkfs.ext4</code> (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#ext4">104.1 › ext4</a>), legt sie beim Anlegen fest: in der Vorgabe eine Inode je 16 KiB, bei 1 GiB also 65 536. Sind alle vergeben, lässt sich keine Datei mehr anlegen, auch wenn noch viel Platz frei ist. Im Bild: Fächer sind frei, aber keine Karteikarte mehr.</p>
+<p><strong><code>df -i</code></strong> zeigt die Inodes statt der Blöcke:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">df -i /mnt/daten /mnt/archiv</span></span>
+<span class="t-zeile t-aus">Filesystem     Inodes IUsed  IFree IUse% Mounted on</span>
+<span class="t-zeile t-aus">/dev/sda1       65536    12  65524    1% /mnt/daten</span>
+<span class="t-zeile t-aus">/dev/sda2      524288     3 524285    1% /mnt/archiv</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Spalte</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>Inodes</code></div><div class="legende-text">Inodes insgesamt</div></div><div class="legende-zeile"><div class="legende-ding"><code>IUsed</code></div><div class="legende-text">vergeben</div></div><div class="legende-zeile"><div class="legende-ding"><code>IFree</code></div><div class="legende-text">frei</div></div><div class="legende-zeile"><div class="legende-ding"><code>IUse%</code></div><div class="legende-text">vergeben in Prozent</div></div></div>
+<p>Das ext4 hat genau 65 536 Inodes, 12 davon vergeben. Beim XFS ist <code>Inodes</code> nur eine Obergrenze: XFS legt Inodes bei Bedarf an.</p>
+<p><strong>Die Inodes aufbrauchen.</strong> Der Versuch legt 66 000 leere Dateien an, mehr als das ext4 Inodes hat. <code>touch</code> legt leere Dateien an (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#anlegen">103.3 › touch</a>), <code>{1..66000}</code> erzeugt die Namen <code>d1</code> bis <code>d66000</code> (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#zeichenklassen-muster-ohne-treffer-klammererweiterung-ergaenzung">103.3 › Klammererweiterung</a>), <code>2&gt;/dev/null</code> wirft die Fehlermeldungen weg (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#umleiten">103.4 › Umleiten</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo touch /mnt/daten/d{1..66000} 2&gt;/dev/null</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">df -i /mnt/daten</span></span>
+<span class="t-zeile t-aus">Filesystem     Inodes IUsed IFree IUse% Mounted on</span>
+<span class="t-zeile t-aus">/dev/sda1       65536 65536     0  100% /mnt/daten</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">df -h /mnt/daten</span></span>
+<span class="t-zeile t-aus">Filesystem      Size  Used Avail Use% Mounted on</span>
+<span class="t-zeile t-aus">/dev/sda1       974M  1.8M  905M   1% /mnt/daten</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo touch /mnt/daten/noch-eine</span></span>
+<span class="t-zeile t-aus">touch: cannot touch '/mnt/daten/noch-eine': No space left on device</span></code></pre></div>
+<p><code>df -i</code> zeigt <code>IFree</code> 0 und <code>IUse%</code> 100 %, <code>df -h</code> dagegen nur 1 % belegt: Leere Dateien brauchen keine Datenblöcke. Trotzdem scheitert die nächste Datei mit <code>No space left on device</code> — gemeint sind die Inodes, nicht der Platz.</p>
+<p><code>rm</code> gibt die Inodes wieder frei (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#loeschen">103.3 › rm</a>); <code>d*</code> trifft alle Namen, die mit <code>d</code> beginnen (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#globbing">103.3 › Globbing</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo rm /mnt/daten/d*</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">df -i /mnt/daten</span></span>
+<span class="t-zeile t-aus">Filesystem     Inodes IUsed IFree IUse% Mounted on</span>
+<span class="t-zeile t-aus">/dev/sda1       65536    12 65524    1% /mnt/daten</span></code></pre></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>No space left on device</code>, aber <code>df -h</code> zeigt freien Platz? Dann sind die Inodes aus. Erste Prüfung: <code>df -i</code>. Typische Ursache sind Millionen winziger Dateien, etwa in einem Zwischenspeicher (cache) oder einer Mail-Warteschlange.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="inodes-ergaenzung">Inodes <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>Unter 512 MiB legt <code>mke2fs</code> in der Vorgabe eine Inode je 4 KiB an. Nur beim Vergrößern mit <code>resize2fs</code> kommen Inodes im selben Verhältnis dazu (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#vergroessern">104.1 › Vergrößern</a>).</li>
+<li>Ein ext für sehr viele kleine Dateien bekommt beim Anlegen mehr Inodes: <code>mke2fs -N ZAHL</code> gibt die Zahl vor, <code>-i BYTE</code> den Platz je Inode, <code>-T news</code> eine Vorlage mit vielen Inodes. Nachträglich ändern lässt sich die Zahl nicht; dann hilft nur neu anlegen.</li>
+<li>Bei XFS dürfen Inodes in der Vorgabe höchstens ein Viertel des Platzes belegen. Füllt sich die Platte mit Daten, sinkt deshalb die Zahl unter <code>Inodes</code>.</li>
+</ul>
+</section><h2 id="du" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Platzfresser finden: <code>du</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Noch Schritt 5 im <a href="#gesamtbild">Gesamtbild</a>: <code>df</code> sagt, <strong>dass</strong> ein Dateisystem voll ist, aber nicht, <strong>wo</strong> der Platz steckt. Labor-Gang: <a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Übung 104.2.02</a>.</p>
+<p><strong><code>du</code></strong> (<em>disk usage</em>, „Plattenbelegung“) zählt zusammen, wie viel Platz Dateien und Verzeichnisse belegen. Es steigt dabei in alle Unterverzeichnisse hinab, Ebene für Ebene: <strong>rekursiv (recursive)</strong>. Im Bild: Es misst jedes Regal einzeln. Das Beispiel-Verzeichnis <code>projekt</code> hat die Unterverzeichnisse <code>bilder</code> und <code>texte</code>, darin <code>alt</code>, mit Dateien zwischen 8 KiB und 6 MiB.</p>
+<!--lab mkdir -p projekt/bilder projekt/texte/alt-->
+<!--lab dd if=/dev/zero of=projekt/bilder/urlaub.raw bs=1M count=6 2>/dev/null-->
+<!--lab dd if=/dev/zero of=projekt/bilder/feier.raw bs=1M count=3 2>/dev/null-->
+<!--lab dd if=/dev/zero of=projekt/texte/bericht.txt bs=1K count=40 2>/dev/null-->
+<!--lab dd if=/dev/zero of=projekt/texte/alt/entwurf.txt bs=1K count=100 2>/dev/null-->
+<!--lab dd if=/dev/zero of=projekt/liste.txt bs=1K count=8 2>/dev/null-->
+<p>Ohne Option zeigt <code>du</code> je Verzeichnis eine Zeile, in KiB:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">du projekt</span></span>
+<span class="t-zeile t-aus">104 projekt/texte/alt</span>
+<span class="t-zeile t-aus">148 projekt/texte</span>
+<span class="t-zeile t-aus">9220    projekt/bilder</span>
+<span class="t-zeile t-aus">9380    projekt</span></code></pre></div>
+<p>Unterverzeichnisse kommen zuerst, die Summe steht ganz unten. Jede Zahl enthält alles darunter, dazu 4 KiB für das Verzeichnis selbst: <code>alt</code> = 100 + 4 = 104, <code>texte</code> = 104 + 40 + 4 = 148. Einzelne Dateien zeigt <code>du</code> ohne Option nicht.</p>
+<p><strong>Die Alltagsformen.</strong> <strong><code>-h</code></strong> rechnet in K und M um, <strong><code>-s</code></strong> (<em>summarize</em>) zeigt nur die Summe, <strong><code>-d 1</code></strong> (<em>depth</em>, lang <code>--max-depth=1</code>) nur eine Ebene tief:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">du -h projekt</span></span>
+<span class="t-zeile t-aus">104K    projekt/texte/alt</span>
+<span class="t-zeile t-aus">148K    projekt/texte</span>
+<span class="t-zeile t-aus">9.1M    projekt/bilder</span>
+<span class="t-zeile t-aus">9.2M    projekt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">du -sh projekt</span></span>
+<span class="t-zeile t-aus">9.2M    projekt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">du -h -d 1 projekt</span></span>
+<span class="t-zeile t-aus">148K    projekt/texte</span>
+<span class="t-zeile t-aus">9.1M    projekt/bilder</span>
+<span class="t-zeile t-aus">9.2M    projekt</span></code></pre></div>
+<p>Bei <code>-d 1</code> fehlt <code>projekt/texte/alt</code>; es liegt zwei Ebenen tief. So findet man das vollste Regal: <code>bilder</code> mit 9.1M.</p>
+<p><strong>Einzelne Dateien und Gesamtsumme.</strong> <strong><code>-a</code></strong> (<em>all</em>) listet auch jede Datei, <strong><code>-c</code></strong> hängt eine Gesamtsumme an, nützlich bei mehreren Argumenten. <code>projekt/bilder/*</code> übergibt die beiden Dateien darin (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#globbing">103.3 › Globbing</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">du -ah projekt/texte</span></span>
+<span class="t-zeile t-aus">100K    projekt/texte/alt/entwurf.txt</span>
+<span class="t-zeile t-aus">104K    projekt/texte/alt</span>
+<span class="t-zeile t-aus">40K projekt/texte/bericht.txt</span>
+<span class="t-zeile t-aus">148K    projekt/texte</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">du -ch projekt/bilder/*</span></span>
+<span class="t-zeile t-aus">3.0M    projekt/bilder/feier.raw</span>
+<span class="t-zeile t-aus">6.0M    projekt/bilder/urlaub.raw</span>
+<span class="t-zeile t-aus">9.0M    total</span></code></pre></div>
+<p>Jetzt erscheinen auch <code>entwurf.txt</code> und <code>bericht.txt</code>; am Ende steht <code>total</code>: 3.0M + 6.0M = 9.0M.</p>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>du PFAD</code></div><div class="legende-text">Platz je Verzeichnis, rekursiv, in KiB</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-h</code></div><div class="legende-text">Größen lesbar <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-s</code></div><div class="legende-text">nur die Summe je Argument <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-d N</code>, <code>--max-depth=N</code></div><div class="legende-text">nur N Ebenen tief <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-a</code></div><div class="legende-text">auch einzelne Dateien <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-c</code></div><div class="legende-text">Gesamtsumme am Ende <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-S</code>, <code>--exclude=MUSTER</code>, <code>-x</code>, <code>--apparent-size</code></div><div class="legende-text">siehe <a href="#du-df-ergaenzung">Ergänzung</a> <span class="merker-erg">Ergänzung</span></div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>du</code> misst den <strong>belegten</strong> Platz in ganzen Blöcken, nicht die Dateigröße. Eine Datei mit einem Byte belegt auf ext4 einen Block von 4 KiB. Deshalb weicht <code>du</code> von <code>ls -l</code> ab.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>df</code> fragt das Dateisystem: Wie viel ist frei? <code>du</code> fragt die Dateien: Wie viel belegt ihr?</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="du-df-ergaenzung"><code>du</code> und <code>df</code>: weitere Optionen <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><code>du -S</code> (<em>separate-dirs</em>) zählt bei jedem Verzeichnis nur die Dateien direkt darin, ohne die Unterverzeichnisse — nicht zu verwechseln mit <code>-s</code>.</li>
+<li>Die Kompression von Btrfs sieht <code>du</code> nicht; es meldet die unkomprimierte Größe (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#kompression">104.1 › Kompression</a>).</li>
+<li><code>du --exclude='*.raw'</code> lässt Dateien nach Muster weg, <code>du -x</code> bleibt in einem Dateisystem, <code>du --apparent-size</code> zählt die Dateigröße statt der Blöcke.</li>
+<li><code>du -h -d 1 / 2&gt;/dev/null | sort -h</code> sortiert die größten Verzeichnisse nach unten; das Programm <code>ncdu</code> zeigt dasselbe zum Durchblättern.</li>
+<li><code>df --output=source,size,pcent,target</code> wählt die Spalten selbst; <code>pcent</code> ist der <strong>belegte</strong> Anteil, ein Feld für den freien Anteil gibt es nicht. <code>df -l</code> zeigt nur lokale Dateisysteme, <code>--total</code> eine Summenzeile.</li>
+</ul>
+</section><h2 id="fsck" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Prüfen und reparieren: <code>fsck</code> und <code>e2fsck</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 6 im <a href="#gesamtbild">Gesamtbild</a>: prüfen und reparieren, nur ausgehängt; beim Start läuft er als Teil von Schritt 7. Labor-Gang: <a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Übungen 104.2.04 und 05</a>.</p>
+<p><strong>Kurz vorweg.</strong> <code>fsck</code> prüft nicht selbst; es startet das passende Prüfprogramm, für ext <code>e2fsck</code>. Geprüft wird nur ausgehängt. Beim Start prüft systemd von selbst, aber nur Dateisysteme, deren Feld <code>pass</code> in <code>/etc/fstab</code> nicht 0 ist.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="fsck als Verteiler. Oben in der Mitte der Befehl fsck GERÄT, den du aufrufst. Er liest den Typ aus /etc/fstab oder aus der Kennung im Dateisystem. Für ext4 startet er fsck.ext4, das ist dasselbe Programm wie e2fsck, auch unter den Namen fsck.ext2 und fsck.ext3; es prüft und repariert ext2, ext3 und ext4. Links oben der Befehl e2fsck GERÄT: Er startet dasselbe Programm direkt. Ergebnis ist etwa die Zeile daten: clean, 12/65536 files. Für XFS startet fsck das Programm fsck.xfs. Es prüft nichts und verweist nur auf xfs_repair, das Werkzeug für XFS.">
+<defs><marker id="pfeil1042fsck" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<rect x="20" y="20" width="190" height="52" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<rect x="245" y="20" width="190" height="52" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<rect x="40" y="130" width="270" height="64" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="370" y="130" width="270" height="64" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="40" y="236" width="270" height="48" rx="6" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<rect x="370" y="236" width="270" height="48" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="115" y="42">e2fsck GERÄT</text>
+<text x="340" y="42">fsck GERÄT</text>
+<text x="175" y="152">fsck.ext4 = e2fsck</text>
+<text x="505" y="152">fsck.xfs</text>
+<text x="175" y="274" font-size="11">daten: clean, 12/65536 files</text>
+<text x="505" y="258">xfs_repair GERÄT</text>
+<text x="175" y="186" font-size="10" fill="#C4CAD9">auch: fsck.ext2, fsck.ext3</text>
+<text x="252" y="106" font-size="10" fill="#C4CAD9">ext4</text>
+<text x="428" y="106" font-size="10" fill="#C4CAD9">xfs</text>
+</g>
+<g font-family="sans-serif" font-size="10" text-anchor="middle" fill="#C4CAD9">
+<text x="115" y="60">oder gleich direkt</text>
+<text x="340" y="60">du rufst es auf</text>
+<text x="175" y="170">prüft und repariert ext2, ext3, ext4</text>
+<text x="505" y="170">prüft nichts</text>
+<text x="505" y="186">verweist nur auf xfs_repair</text>
+<text x="175" y="256" font-size="11" fill="#C9A24B">Ergebnis, etwa:</text>
+<text x="505" y="274">das Werkzeug für XFS</text>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="448" y="40">liest den Typ aus /etc/fstab</text>
+<text x="448" y="55">oder aus der Kennung im Dateisystem</text>
+<text x="515" y="219">siehe xfs_repair(8)</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1042fsck)">
+<line x1="115" y1="72" x2="115" y2="127"/>
+<line x1="300" y1="72" x2="232" y2="127"/>
+<line x1="380" y1="72" x2="448" y2="127"/>
+<line x1="175" y1="194" x2="175" y2="233"/>
+<line x1="505" y1="194" x2="505" y2="233" stroke-dasharray="4 3"/>
+</g>
+</svg>
+<figcaption>fsck verteilt nur. Für ext startet es e2fsck, das du auch direkt aufrufen kannst; für XFS startet es fsck.xfs, und das prüft nichts. Rot: Befehle, die du aufrufst. Grau: Programme, die dabei gestartet werden. Gold: das Ergebnis.</figcaption>
+</figure>
+
+<p><strong>Die Handgriffe im Alltag:</strong></p>
+<ol>
+<li><code>sudo umount /mnt/daten</code> — aushängen (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#umount">104.3 › umount</a>).</li>
+<li><code>sudo e2fsck -fn /dev/sda1</code> — gründlich prüfen, nichts ändern: erst den Schaden ansehen (<a href="#e2fsck"><code>-f</code>, <code>-n</code></a>).</li>
+<li><code>sudo e2fsck -f /dev/sda1</code> — prüfen und bei jedem Fund im Dialog reparieren; ohne Rückfrage mit <code>-fy</code> (<a href="#reparieren">Reparieren</a>).</li>
+<li><code>sudo mount /dev/sda1 /mnt/daten</code> — wieder einhängen.</li>
+</ol>
+<p><strong>Was geprüft wird.</strong> Ein Dateisystem führt Buch über alles, was darin liegt. Diese Verwaltungsdaten müssen zueinander passen:</p>
+<ul>
+<li>Jeder belegte Block gehört zu genau einer Datei.</li>
+<li>Jeder Verzeichniseintrag zeigt auf eine gültige Inode.</li>
+<li>Der Linkzähler jeder Inode stimmt: wie viele Namen auf sie zeigen (<a href="a104_lt_06-harte-und-symbolische-links.html#hart">104.6 › Linkzähler</a>).</li>
+</ul>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein Dateisystem ist <strong>konsistent (consistent)</strong>, wenn alle seine Verwaltungsdaten zueinander passen; seine <strong>Integrität (integrity)</strong> ist dann gewahrt. Ein Prüfprogramm vergleicht diese Daten und meldet jede Unstimmigkeit.</p>
+</blockquote>
+<p>Fällt der Strom mitten in einer Änderung aus, kann das durcheinandergeraten; das Journal verhindert es meistens (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#ext4">104.1 › ext4</a>). Von Hand prüfst du, wenn die Prüfung beim Start abbricht oder du einem Dateisystem nicht traust.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Ein <strong>eingehängtes</strong> Dateisystem nie prüfen oder reparieren. Während die Prüfung läuft, ändert das System weiter Daten; die Reparatur zerstört dann mehr, als sie rettet. Erst aushängen (<code>umount</code>), dann prüfen. Das Wurzeldateisystem prüft das System beim Start, bevor es beschreibbar eingehängt wird.</p>
+</blockquote>
+<h3 id="fsck-verteiler"><code>fsck</code>: der Verteiler</h3>
+<p><strong><code>fsck</code></strong> (<em>file system check</em>) ist wie <code>mkfs</code> nur ein Verteiler (front end) (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mkfs">104.1 › mkfs</a>). Es ermittelt den Typ des Dateisystems, aus <code>/etc/fstab</code> oder an der Kennung im Dateisystem, und ruft das Programm <code>fsck.TYP</code> auf. Welche es gibt, zeigt <code>/usr/sbin</code>; <code>fsck*</code> trifft alle Namen, die mit <code>fsck</code> beginnen (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#globbing">103.3 › Globbing</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /usr/sbin/fsck*</span></span>
+<span class="t-zeile t-aus">/usr/sbin/fsck</span>
+<span class="t-zeile t-aus">/usr/sbin/fsck.btrfs</span>
+<span class="t-zeile t-aus">/usr/sbin/fsck.cramfs</span>
+<span class="t-zeile t-aus">/usr/sbin/fsck.exfat</span>
+<span class="t-zeile t-aus">/usr/sbin/fsck.ext2</span>
+<span class="t-zeile t-aus">/usr/sbin/fsck.ext3</span>
+<span class="t-zeile t-aus">/usr/sbin/fsck.ext4</span>
+<span class="t-zeile t-aus">/usr/sbin/fsck.fat</span>
+<span class="t-zeile t-aus">/usr/sbin/fsck.minix</span>
+<span class="t-zeile t-aus">/usr/sbin/fsck.msdos</span>
+<span class="t-zeile t-aus">/usr/sbin/fsck.vfat</span>
+<span class="t-zeile t-aus">/usr/sbin/fsck.xfs</span></code></pre></div>
+<p>Für ext2, ext3 und ext4 ist das Prüfprogramm <strong><code>e2fsck</code></strong>. Ein Programm, drei Schreibweisen:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>fsck /dev/sda1</code></div><div class="legende-text">wenn du den Typ nicht kennst; <code>fsck</code> startet <code>fsck.ext4</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>e2fsck /dev/sda1</code></div><div class="legende-text">für ext, mit den Optionen von e2fsck; so in diesem Text</div></div><div class="legende-zeile"><div class="legende-ding"><code>fsck.ext4 /dev/sda1</code>, ebenso <code>fsck.ext2</code>, <code>fsck.ext3</code></div><div class="legende-text">kaum von Hand; diesen Namen ruft <code>fsck</code> auf</div></div></div>
+<p>Alle drei starten dasselbe Programm. Vor der Prüfung wird das ext4 ausgehängt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo umount /mnt/daten</span></span></code></pre></div>
+<p>Keine Ausgabe heißt: ausgehängt. Jetzt prüft <code>fsck</code>:</p>
+<!--dialog
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo fsck /dev/sda1</span></span>
+<span class="t-zeile t-aus">fsck from util-linux 2.41.5</span>
+<span class="t-zeile t-aus">e2fsck 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">daten: clean, 12/65536 files, 13394/262144 blocks</span></code></pre></div>
+<p>Die erste Zeile stammt von <code>fsck</code>, die zweite von <code>e2fsck</code>. Die dritte ist das Ergebnis: das Label <code>daten</code>, dann <code>clean</code>, dahinter vergebene/alle Inodes (<code>files</code>) und belegte/alle Blöcke.</p>
+<p><strong>„Clean“</strong> heißt nur: zuletzt ordentlich ausgehängt. Dann hört e2fsck auf, ohne zu prüfen. Gründlich prüft es nur mit <code>-f</code> oder wenn eine Grenze aus <a href="#tune2fs"><code>tune2fs -c</code> oder <code>-i</code></a> erreicht ist.</p>
+<h3 id="e2fsck"><code>e2fsck</code>: prüfen mit <code>-f</code> und <code>-n</code></h3>
+<p><strong><code>-f</code></strong> (<em>force</em>, „erzwingen“) erzwingt die Prüfung auch bei einem sauberen Dateisystem:</p>
+<!--dialog
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo e2fsck -f /dev/sda1</span></span>
+<span class="t-zeile t-aus">e2fsck 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">Pass 1: Checking inodes, blocks, and sizes</span>
+<span class="t-zeile t-aus">Pass 2: Checking directory structure</span>
+<span class="t-zeile t-aus">Pass 3: Checking directory connectivity</span>
+<span class="t-zeile t-aus">Pass 4: Checking reference counts</span>
+<span class="t-zeile t-aus">Pass 5: Checking group summary information</span>
+<span class="t-zeile t-aus">daten: 12/65536 files (8.3% non-contiguous), 13394/262144 blocks</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Durchgang (pass)</span><span>prüft</span></div><div class="legende-zeile"><div class="legende-ding"><code>Pass 1</code></div><div class="legende-text">die Inodes und ihre Blöcke</div></div><div class="legende-zeile"><div class="legende-ding"><code>Pass 2</code></div><div class="legende-text">die Verzeichnisse</div></div><div class="legende-zeile"><div class="legende-ding"><code>Pass 3</code></div><div class="legende-text">die Verbindungen der Verzeichnisse untereinander</div></div><div class="legende-zeile"><div class="legende-ding"><code>Pass 4</code></div><div class="legende-text">die Linkzähler (<code>reference counts</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>Pass 5</code></div><div class="legende-text">die Summen je Blockgruppe, einem gleich großen Abschnitt der Partition</div></div></div>
+<p>Zwischen den Durchgängen steht keine Meldung: e2fsck hat nichts gefunden. <code>non-contiguous</code> („nicht zusammenhängend“) ist der Anteil der Dateien, die nicht am Stück liegen.</p>
+<p><strong>Ein Schaden.</strong> Für das nächste Beispiel wird das ext4 kurz eingehängt und bekommt eine Datei <code>bericht.txt</code>. <code>sudo tee</code> schreibt als root hinein (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#tee">103.4 › tee</a>), <code>ls -i</code> zeigt ihre Inode, die 13 (<a href="a104_lt_06-harte-und-symbolische-links.html#inode">104.6 › Inode</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount /dev/sda1 /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Quartalsbericht' | sudo tee /mnt/daten/bericht.txt</span></span>
+<span class="t-zeile t-aus">Quartalsbericht</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -i /mnt/daten/bericht.txt</span></span>
+<span class="t-zeile t-aus">13 /mnt/daten/bericht.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo umount /mnt/daten</span></span></code></pre></div>
+<!--lab sudo debugfs -w -R 'sif /bericht.txt links_count 3' /dev/sda1 2>/dev/null-->
+<p>Angenommen, nach einem Absturz stimmt ihr Linkzähler nicht mehr: 3 statt 1, als hätte die Datei drei Namen. Wie dieser Schaden im Labor entsteht, zeigt die <a href="#reparieren-ergaenzung">Ergänzung</a>. Vor einer Reparatur sieht man sich den Schaden an, mit <strong><code>-n</code></strong> (<em>no</em>): e2fsck öffnet das Dateisystem nur lesend und beantwortet jede Frage selbst mit „nein“. <code>-fn</code> ist kurz für <code>-f -n</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo e2fsck -fn /dev/sda1</span></span>
+<span class="t-zeile t-aus">e2fsck 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">Pass 1: Checking inodes, blocks, and sizes</span>
+<span class="t-zeile t-aus">Pass 2: Checking directory structure</span>
+<span class="t-zeile t-aus">Pass 3: Checking directory connectivity</span>
+<span class="t-zeile t-aus">Pass 4: Checking reference counts</span>
+<span class="t-zeile t-aus">Inode 13 ref count is 3, should be 1.  Fix? no</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Pass 5: Checking group summary information</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">daten: ********** WARNING: Filesystem still has errors **********</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">daten: 13/65536 files (7.7% non-contiguous), 13395/262144 blocks</span></code></pre></div>
+<p>In Durchgang 4 steht der Fund: <code>Inode 13 ref count is 3, should be 1. Fix? no</code> — „Inode 13 hat den Zähler 3, richtig wäre 1. Beheben? Nein.“ Weil nichts repariert wurde, endet es mit <code>WARNING: Filesystem still has errors</code>.</p>
+<p><strong>Ein Zähler, drei Namen:</strong></p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding">Linkzähler (link count)</div><div class="legende-text">in diesem Text und in <a href="a104_lt_06-harte-und-symbolische-links.html#hart">104.6 › harte Links</a></div></div><div class="legende-zeile"><div class="legende-ding"><code>ref count</code></div><div class="legende-text">in der Ausgabe von e2fsck, Durchgang 4</div></div><div class="legende-zeile"><div class="legende-ding"><code>link counts</code></div><div class="legende-text">in der Ausgabe von <code>xfs_repair</code>, Phase 7 (<a href="#xfs-repair">xfs_repair</a>)</div></div></div>
+<p>Alle meinen dasselbe: wie viele Namen auf eine Inode zeigen. Tippen musst du keinen davon.</p>
+<h3 id="reparieren">Reparieren: im Dialog, mit <code>-y</code> oder <code>-p</code></h3>
+<p>Ohne Option <strong>fragt</strong> e2fsck bei jedem Fund. Die Vorgabe steht in spitzen Klammern: <code>Fix&lt;y&gt;?</code> heißt „Beheben? Vorschlag: ja“. <code>y</code> behebt, <code>n</code> lässt es, <code>a</code> behebt diesen und alle weiteren Funde. Hier wird <code>y</code> getippt:</p>
+<!--dialog
+y
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo e2fsck -f /dev/sda1</span></span>
+<span class="t-zeile t-aus">e2fsck 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">Pass 1: Checking inodes, blocks, and sizes</span>
+<span class="t-zeile t-aus">Pass 2: Checking directory structure</span>
+<span class="t-zeile t-aus">Pass 3: Checking directory connectivity</span>
+<span class="t-zeile t-aus">Pass 4: Checking reference counts</span>
+<span class="t-zeile t-aus">Inode 13 ref count is 3, should be 1.  Fix&lt;y&gt;? yes</span>
+<span class="t-zeile t-aus">Pass 5: Checking group summary information</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">daten: ***** FILE SYSTEM WAS MODIFIED *****</span>
+<span class="t-zeile t-aus">daten: 13/65536 files (7.7% non-contiguous), 13395/262144 blocks</span></code></pre></div>
+<p><code>FILE SYSTEM WAS MODIFIED</code> bestätigt die Reparatur. Bei vielen Funden beantworten zwei Optionen die Fragen selbst; die nächsten beiden Kästen zeigen dazu denselben Schaden noch einmal.</p>
+<!--lab sudo debugfs -w -R 'sif /bericht.txt links_count 3' /dev/sda1 2>/dev/null-->
+<p><strong><code>-y</code></strong> (<em>yes</em>) beantwortet jede Frage mit „ja“. Das repariert alles, was e2fsck reparieren kann, auch mit Datenverlust:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo e2fsck -fy /dev/sda1</span></span>
+<span class="t-zeile t-aus">e2fsck 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">Pass 1: Checking inodes, blocks, and sizes</span>
+<span class="t-zeile t-aus">Pass 2: Checking directory structure</span>
+<span class="t-zeile t-aus">Pass 3: Checking directory connectivity</span>
+<span class="t-zeile t-aus">Pass 4: Checking reference counts</span>
+<span class="t-zeile t-aus">Inode 13 ref count is 3, should be 1.  Fix? yes</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Pass 5: Checking group summary information</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">daten: ***** FILE SYSTEM WAS MODIFIED *****</span>
+<span class="t-zeile t-aus">daten: 13/65536 files (7.7% non-contiguous), 13395/262144 blocks</span></code></pre></div>
+<p>Die Frage steht wieder da, diesmal als <code>Fix? yes</code>.</p>
+<!--lab sudo debugfs -w -R 'sif /bericht.txt links_count 3' /dev/sda1 2>/dev/null-->
+<p><strong><code>-p</code></strong> (<em>preen</em>, „putzen“) repariert ohne Rückfrage nur, was ohne Risiko geht. Findet es Ernstes, bricht es ab und verlangt eine Prüfung von Hand. So läuft die Prüfung beim Start:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo e2fsck -fp /dev/sda1</span></span>
+<span class="t-zeile t-aus">daten: Inode 13 ref count is 3, should be 1.  FIXED.</span>
+<span class="t-zeile t-aus">daten: 13/65536 files (7.7% non-contiguous), 13395/262144 blocks</span></code></pre></div>
+<p>Versionszeile und Durchgänge fehlen: <code>-p</code> meldet nur, was es repariert hat, mit <code>FIXED</code> und dem Label davor.</p>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>fsck GERÄT</code></div><div class="legende-text">Typ ermitteln, <code>fsck.TYP</code> aufrufen</div></div><div class="legende-zeile"><div class="legende-ding"><code>e2fsck GERÄT</code></div><div class="legende-text">ext2/3/4 prüfen, bei jedem Fund fragen; „clean“ → keine Prüfung</div></div><div class="legende-zeile"><div class="legende-ding"><code>e2fsck -f</code></div><div class="legende-text">auch ein sauberes Dateisystem prüfen</div></div><div class="legende-zeile"><div class="legende-ding"><code>e2fsck -n</code></div><div class="legende-text">nur prüfen, alle Fragen mit „nein“, nichts ändern</div></div><div class="legende-zeile"><div class="legende-ding"><code>e2fsck -y</code></div><div class="legende-text">alle Fragen mit „ja“</div></div><div class="legende-zeile"><div class="legende-ding"><code>e2fsck -p</code></div><div class="legende-text">Sicheres ohne Rückfrage reparieren, sonst abbrechen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>fsck -A</code></div><div class="legende-text">alle Dateisysteme aus <code>/etc/fstab</code>, in der Reihenfolge des Felds <code>pass</code>: <code>1</code> zuerst, <code>2</code> danach, <code>0</code> nie (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#fstab">104.3 › fstab</a>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>fsck -N</code></div><div class="legende-text">nur zeigen, was <code>fsck</code> aufrufen würde <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>fsck -t TYP</code></div><div class="legende-text">Typ vorgeben <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>fsck -R</code>, <code>-C</code>, <code>-V</code></div><div class="legende-text">mit <code>-A</code> die Wurzel auslassen, Fortschrittsbalken, ausführlich <span class="merker-erg">Ergänzung</span></div></div></div>
+<p><code>fsck</code> reicht <code>-n</code>, <code>-y</code> und <code>-p</code> an <code>e2fsck</code> weiter: <code>fsck -n /dev/sda1</code> wirkt wie <code>e2fsck -n /dev/sda1</code>. Den Plan, ohne zu prüfen, zeigt <strong><code>-N</code></strong>, hier für das ext4 und das XFS:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo fsck -N /dev/sda1 /dev/sda2</span></span>
+<span class="t-zeile t-aus">fsck from util-linux 2.41.5</span>
+<span class="t-zeile t-aus">[/usr/sbin/fsck.ext4 (1) -- /dev/sda1] fsck.ext4 /dev/sda1</span>
+<span class="t-zeile t-aus">[/usr/sbin/fsck.xfs (2) -- /dev/sda2] fsck.xfs /dev/sda2</span></code></pre></div>
+<p>Für das ext4 riefe <code>fsck</code> das Programm <code>fsck.ext4</code> auf, für das XFS <code>fsck.xfs</code>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Erst aushängen, dann prüfen. <code>-n</code> schaut nur, <code>-p</code> putzt vorsichtig, <code>-y</code> repariert alles, <code>-f</code> prüft auch, was „clean“ ist.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="reparieren-ergaenzung">Reparieren <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Wie der Schaden entstand:</strong> Das Werkzeug <code>debugfs</code> bearbeitet ein ext-Dateisystem direkt. Für die Beispiele setzte <code>sudo debugfs -w -R 'sif /bericht.txt links_count 3' /dev/sda1</code> den Linkzähler von <code>bericht.txt</code> auf 3 — vor <code>-fn</code>, vor <code>-fy</code> und vor <code>-fp</code> jeweils neu. <code>-w</code> öffnet zum Schreiben, <code>-R</code> führt einen debugfs-Befehl aus, <code>sif</code> (<em>set inode field</em>) setzt ein Feld der Inode; <code>links_count</code> ist der Name des Linkzählers. Nur auf Übungsplatten benutzen.</li>
+<li><strong>Rückgabewert:</strong> <code>fsck</code> und <code>e2fsck</code> melden das Ergebnis über ihren Rückgabewert <code>$?</code> (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#befehlsfolgen">103.1 › Befehlsfolgen</a>): <code>0</code> keine Fehler, <code>1</code> Fehler behoben, <code>2</code> behoben, Neustart nötig, <code>4</code> Fehler bleiben, <code>8</code> Betriebsfehler (etwa Gerät nicht lesbar), <code>16</code> falscher Aufruf. Die Werte werden addiert.</li>
+<li><strong>lost+found:</strong> Findet e2fsck eine Datei, auf die kein Verzeichnis mehr zeigt, hängt es sie im Verzeichnis <code>lost+found</code> ein — mit der Inode-Nummer als Namen (<code>#12</code>). <code>mkfs</code> legt dieses Verzeichnis in jedem ext-Dateisystem an.</li>
+<li><strong>Superblock und Sicherungskopien:</strong> <code>mkfs</code> legt Kopien des Superblocks in festen Abständen an (sie stehen in der Ausgabe von <code>mkfs.ext4</code>). Ist der erste Superblock beschädigt, prüft <code>e2fsck -b 32768 GERÄT</code> mit einer Kopie. Die Lage der Kopien zeigt auch <code>sudo dumpe2fs GERÄT | grep -i superblock</code>; <code>mke2fs -n GERÄT</code> zeigt sie, ohne anzulegen.</li>
+<li><strong>Prüfung beim Start erzwingen:</strong> der Kernel-Parameter <code>fsck.mode=force</code> (systemd) oder <code>tune2fs -C</code> mit einem Zähler über <code>Maximum mount count</code> — das wirkt nur, wenn mit <code>-c</code> eine Grenze gesetzt ist. Ältere Systeme kannten eine Datei <code>/forcefsck</code>.</li>
+</ul>
+</section><h2 id="tune2fs" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">ext-Dateisysteme einstellen: <code>tune2fs</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Zurück zu Schritt 3 im <a href="#gesamtbild">Gesamtbild</a>: Ein fertiges ext bekommt nachträglich andere Einstellungen; die Prüfgrenzen wirken erst in Schritt 7, beim Start. Labor-Gang: <a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Übung 104.2.06</a>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Der <strong>Superblock</strong> hält die zentralen Verwaltungsdaten eines Dateisystems fest: Größe, Zahl der Inodes und Blöcke, Zustand und Einstellungen wie Label, Reserve und Prüfgrenzen. Im Bild ist er das Stammblatt der Halle.</p>
+</blockquote>
+<p><strong><code>tune2fs</code></strong> (<em>tune</em>, „einstellen“) zeigt und ändert diese Einstellungen eines ext2/3/4, ohne es neu anzulegen. <code>mke2fs</code> hat sie beim Anlegen mit Vorgaben gefüllt.</p>
+<p><strong>Kurz vorweg.</strong> Zwei Einstellungen, die Prüfgrenzen, wirken erst beim Start: Dort entscheidet zuerst das Feld <code>pass</code>, ob überhaupt geprüft wird, dann e2fsck mit dem Superblock, ob gründlich. Du tippst nur <code>tune2fs</code>; die Prüfung kommt von selbst:</p>
+<figure class="schema">
+<svg viewBox="0 0 680 456" role="img" aria-label="Die Prüfung beim Start mit zwei Toren. Oben /etc/fstab mit dem Feld pass, das du einstellst. Tor 1: Ist pass ungleich 0? Bei 0 gibt es keine Prüfung. Bei 1 oder 2 startet systemd von selbst fsck und damit e2fsck, im Modus preen wie mit -p. Tor 2: Ist das Dateisystem clean und keine Grenze erreicht? Dann meldet e2fsck nur clean. Sonst prüft es gründlich mit den Durchgängen Pass 1 bis Pass 5; findet es dabei Ernstes, bricht es ab, und du prüfst von Hand. Die Grenzen liest e2fsck aus dem Superblock: Maximum mount count und Check interval. Dorthin schreibt sie tune2fs -c 20 -i 2w, das du in Schritt 3 aufrufst. Ohne Abbruch hängt systemd das Dateisystem danach ein.">
+<defs><marker id="pfeil1042start" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<rect x="170" y="14" width="200" height="48" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<polygon points="270,88 350,118 270,148 190,118" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="14" y="96" width="130" height="44" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="150" y="178" width="240" height="48" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<polygon points="270,254 385,290 270,326 155,290" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="10" y="268" width="110" height="44" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="150" y="352" width="240" height="48" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="450" y="178" width="210" height="48" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<rect x="450" y="260" width="210" height="60" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="270" y="34">/etc/fstab</text>
+<text x="270" y="122">pass ≠ 0?</text>
+<text x="270" y="198" font-size="11">systemd → fsck → e2fsck</text>
+<text x="555" y="198">tune2fs -c 20 -i 2w</text>
+<text x="555" y="297" font-size="10" fill="#C4CAD9">Maximum mount count</text>
+<text x="555" y="312" font-size="10" fill="#C4CAD9">Check interval</text>
+<text x="168" y="111" font-size="10" fill="#C4CAD9">0</text>
+</g>
+<g font-family="monospace" font-size="10" fill="#C4CAD9">
+<text x="278" y="166">1 oder 2</text>
+<text x="278" y="342">nein</text>
+<text x="131" y="283">ja</text>
+</g>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<text x="270" y="52" font-size="10" fill="#C4CAD9">Feld pass · du stellst es ein</text>
+<text x="79" y="122">keine Prüfung</text>
+<text x="270" y="215" font-size="10" fill="#C4CAD9">von selbst, Modus preen (wie -p)</text>
+<text x="270" y="287">„clean“ und keine</text>
+<text x="270" y="302">Grenze erreicht?</text>
+<text x="65" y="287">nur „clean“</text>
+<text x="65" y="302" font-size="10" fill="#C4CAD9">keine Prüfung</text>
+<text x="270" y="372" font-size="12">prüft gründlich</text>
+<text x="270" y="389" font-size="10" fill="#C4CAD9">Pass 1 bis Pass 5</text>
+<text x="270" y="418" font-size="10" fill="#C4CAD9">findet es Ernstes: Abbruch, du prüfst von Hand</text>
+<text x="555" y="215" font-size="10" fill="#C4CAD9">du rufst es auf (Schritt 3)</text>
+<text x="555" y="280" font-size="12">Superblock</text>
+<text x="340" y="444" fill="#C9A24B">ohne Abbruch geht es weiter: einhängen</text>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="563" y="246">schreibt</text>
+<text x="404" y="282">liest</text>
+<text x="358" y="122">Tor 1</text>
+<text x="394" y="306">Tor 2</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1042start)">
+<line x1="270" y1="62" x2="270" y2="85"/>
+<line x1="190" y1="118" x2="147" y2="118"/>
+<line x1="270" y1="148" x2="270" y2="175"/>
+<line x1="270" y1="226" x2="270" y2="251"/>
+<line x1="155" y1="290" x2="123" y2="290"/>
+<line x1="270" y1="326" x2="270" y2="349"/>
+<line x1="555" y1="226" x2="555" y2="257"/>
+<line x1="448" y1="290" x2="388" y2="290" stroke-dasharray="4 3"/>
+</g>
+</svg>
+<figcaption>Die Prüfung beim Start (Schritt 7) mit zwei Toren. Tor 1: pass in /etc/fstab. Tor 2: „clean“ und die Grenzen im Superblock, die tune2fs in Schritt 3 geschrieben hat. Grün: hier stellst du ein. Rot: diesen Befehl rufst du auf. Grau: läuft von selbst oder wird gelesen. Gold: wie es danach weitergeht.</figcaption>
+</figure>
+
+<p><strong>Anzeigen mit <code>-l</code>.</strong> <strong><code>-l</code></strong> (<em>list</em>) gibt den Superblock aus, gut 50 Zeilen. <code>grep -i</code> filtert die gesuchten heraus, ohne auf Groß- und Kleinschreibung zu achten (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo tune2fs -l /dev/sda1 | grep -i count</span></span>
+<span class="t-zeile t-aus">Inode count:              65536</span>
+<span class="t-zeile t-aus">Block count:              262144</span>
+<span class="t-zeile t-aus">Reserved block count:     13107</span>
+<span class="t-zeile t-aus">Mount count:              0</span>
+<span class="t-zeile t-aus">Maximum mount count:      -1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo tune2fs -l /dev/sda1 | grep -i interval</span></span>
+<span class="t-zeile t-aus">Check interval:           0 (&lt;none&gt;)</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>Inode count</code>, <code>Block count</code></div><div class="legende-text">Inodes und Blöcke insgesamt</div></div><div class="legende-zeile"><div class="legende-ding"><code>Reserved block count</code></div><div class="legende-text">Reserve für root, 5 %</div></div><div class="legende-zeile"><div class="legende-ding"><code>Mount count</code></div><div class="legende-text">wie oft seit der letzten Prüfung eingehängt</div></div><div class="legende-zeile"><div class="legende-ding"><code>Maximum mount count</code></div><div class="legende-text">nach so vielen Einhängevorgängen wird beim Start geprüft; <code>-1</code> = nie</div></div><div class="legende-zeile"><div class="legende-ding"><code>Check interval</code></div><div class="legende-text">nach dieser Zeit wird beim Start geprüft; <code>0</code> = nie</div></div></div>
+<p>Neue ext4 werden also weder nach Zahl noch nach Zeit geprüft; das Journal macht es meist unnötig.</p>
+<p><strong>Prüfgrenzen mit <code>-c</code> und <code>-i</code>.</strong> <strong><code>-c ZAHL</code></strong> setzt die Zahl der Einhängevorgänge, <strong><code>-i ZEIT</code></strong> den Zeitabstand, mit der Einheit <code>d</code> (Tage, Vorgabe), <code>w</code> (Wochen) oder <code>m</code> (Monate):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo tune2fs -c 20 -i 2w /dev/sda1</span></span>
+<span class="t-zeile t-aus">tune2fs 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">Setting maximal mount count to 20</span>
+<span class="t-zeile t-aus">Setting interval between checks to 1209600 seconds</span></code></pre></div>
+<p>Geprüft wird beim Start, sobald <code>Mount count</code> 20 erreicht hat oder die letzte Prüfung zwei Wochen her ist, je nachdem, was zuerst eintritt; 1 209 600 Sekunden sind 14 Tage. Das gilt nur, wenn die Zeile des Dateisystems in <code>/etc/fstab</code> im Feld <code>pass</code> 1 oder 2 hat.</p>
+<p><strong>Label und Reserve.</strong> <strong><code>-L</code></strong> setzt das Label, <strong><code>-m PROZENT</code></strong> die Reserve für root. <code>lsblk -f</code> zeigt das Ergebnis (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#lsblk">104.1 › lsblk</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo tune2fs -L projekt /dev/sda1</span></span>
+<span class="t-zeile t-aus">tune2fs 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo tune2fs -m 1 /dev/sda1</span></span>
+<span class="t-zeile t-aus">tune2fs 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">Setting reserved blocks percentage to 1% (2621 blocks)</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk -f /dev/sda1</span></span>
+<span class="t-zeile t-aus">NAME FSTYPE FSVER LABEL   UUID                                 FSAVAIL FSUSE% MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sda1 ext4   1.0   projekt 414205dd-f98d-49de-933d-854dd60ed97f</span></code></pre></div>
+<p>Das Label heißt jetzt <code>projekt</code> — ein Name des Dateisystems, nicht das Verzeichnis aus <a href="#du">du</a>. Die Reserve sinkt auf 1 %, also 2621 Blöcke; für eine reine Datenpartition genügt das. <code>FSAVAIL</code> und <code>FSUSE%</code> bleiben leer, weil <code>sda1</code> nicht eingehängt ist.</p>
+<p><strong>ext2 wird ext3.</strong> <strong><code>-j</code></strong> (<em>journal</em>) fügt einem ext2 ein Journal hinzu; danach ist es ein ext3 (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#ext4">104.1 › ext4</a>). Hier am ext2 auf <code>sda3</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk -f /dev/sda3</span></span>
+<span class="t-zeile t-aus">NAME FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sda3 ext2   1.0         93ec23a3-1033-462a-b266-fa4d5f6138fb</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo tune2fs -j /dev/sda3</span></span>
+<span class="t-zeile t-aus">tune2fs 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">Creating journal inode: done</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk -f /dev/sda3</span></span>
+<span class="t-zeile t-aus">NAME FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sda3 ext3   1.0         93ec23a3-1033-462a-b266-fa4d5f6138fb</span></code></pre></div>
+<p><code>FSTYPE</code> zeigt danach <code>ext3</code>; die UUID ist gleich geblieben, die Daten bleiben erhalten.</p>
+<div class="legende"><div class="legende-kopf"><span>Option von tune2fs</span><span>Wirkung</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-l</code></div><div class="legende-text">Superblock anzeigen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-c ZAHL</code></div><div class="legende-text">Prüfung nach so vielen Einhängevorgängen (<code>-1</code> = aus) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-i ZEIT</code></div><div class="legende-text">Prüfung nach dieser Zeit, <code>d</code>/<code>w</code>/<code>m</code> (<code>0</code> = aus) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-L NAME</code></div><div class="legende-text">Label setzen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-j</code></div><div class="legende-text">Journal hinzufügen (ext2 → ext3) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-m PROZENT</code></div><div class="legende-text">Reserve für root <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-C ZAHL</code>, <code>-e VERHALTEN</code>, <code>-U UUID</code>, <code>-J</code>, <code>-O</code>, <code>-E</code>, <code>-r</code>, <code>-f</code></div><div class="legende-text">siehe <a href="#tune2fs-ergaenzung">Ergänzung</a> <span class="merker-erg">Ergänzung</span></div></div></div>
+<p>tune2fs(8) verlangt für <code>-c</code>, <code>-i</code>, <code>-L</code> und <code>-m</code> kein ausgehängtes Dateisystem; für <code>-j</code> beschreibt es den eingehängten Fall ausdrücklich. ⚠️ vor Einsatz verifizieren: im Labor an einem eingehängten ext4 bestätigen. In den Beispielen ist <code>sda1</code> noch vom Prüfen ausgehängt.</p>
+<section class="erg-stoff erg-abschnitt"><h3 id="tune2fs-ergaenzung"><code>tune2fs</code> <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><code>-C ZAHL</code> setzt den Zähler <code>Mount count</code> selbst. Geprüft wird, sobald er <code>Maximum mount count</code> erreicht.</li>
+<li><code>-e continue|remount-ro|panic</code> legt fest, was der Kernel bei einem entdeckten Fehler tut: weitermachen (Vorgabe), nur noch lesbar einhängen oder anhalten. Debian schreibt dasselbe als Option <code>errors=remount-ro</code> in die fstab.</li>
+<li><code>-U random</code> (oder <code>clear</code>, <code>time</code>) vergibt eine neue UUID — nötig, wenn man ein Dateisystem samt UUID kopiert hat.</li>
+<li><code>-J size=…</code> bzw. <code>-J device=…</code> legt die Größe des Journals fest oder lagert es auf ein anderes Gerät aus, das vorher mit <code>mke2fs -O journal_dev</code> angelegt wurde; beides zusammen geht nicht. <code>-O</code> schaltet Merkmale ein oder aus, <code>-E</code> setzt erweiterte Optionen, <code>-r</code> die Reserve in Blöcken, <code>-f</code> erzwingt eine Änderung.</li>
+</ul>
+</section><h2 id="xfs" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">XFS prüfen, untersuchen und neu ordnen</span></h2>
+<p><strong>Wo wir stehen.</strong> Die Schritte 5 und 6 im <a href="#gesamtbild">Gesamtbild</a>, jetzt für XFS (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#xfs">104.1 › XFS</a>). Labor-Gang: <a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Übungen 104.2.07 und 08</a>.</p>
+<p><strong>Kurz vorweg.</strong> Für XFS ruft <code>fsck</code> das Programm <code>fsck.xfs</code> auf, und das tut nichts. XFS hat eigene Werkzeuge aus dem Paket xfsprogs:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xfs_repair</code></td>
+<td><strong>bestimmtes Programm</strong></td>
+<td>prüft (<code>-n</code>) und repariert, wie <code>e2fsck</code> bei ext; nur ausgehängt</td>
+<td>du rufst es auf; ohne <code>-n</code> ändert es das XFS</td>
+</tr>
+<tr>
+<td><code>xfs_db</code></td>
+<td><strong>bestimmtes Programm</strong></td>
+<td>untersucht ein XFS von innen</td>
+<td>du rufst es auf; hier ändert es nichts</td>
+</tr>
+<tr>
+<td><code>xfs_fsr</code></td>
+<td><strong>bestimmtes Programm</strong></td>
+<td>ordnet Dateien neu; nur eingehängt</td>
+<td>du rufst es auf; es ändert die Lage der Dateien, nicht ihren Inhalt</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Handgriffe im Alltag:</strong></p>
+<ol>
+<li><code>sudo umount /mnt/archiv</code> — aushängen.</li>
+<li><code>sudo xfs_repair -n /dev/sda2</code> — nur prüfen.</li>
+<li>Findet es etwas: <code>sudo xfs_repair /dev/sda2</code> — reparieren, ohne Rückfrage.</li>
+<li><code>sudo mount /dev/sda2 /mnt/archiv</code> — wieder einhängen; erst jetzt geht <code>xfs_fsr</code>.</li>
+</ol>
+<h3 id="xfs-repair"><code>xfs_repair</code>: prüfen und reparieren</h3>
+<p><strong><code>xfs_repair</code></strong> prüft und repariert ein XFS; <strong><code>-n</code></strong> (<em>no modify</em>, „nichts ändern“) prüft nur, wie <code>e2fsck -n</code>. Zwei Meldungen solltest du erkennen. Am eingehängten XFS weigert es sich:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo xfs_repair -n /dev/sda2</span></span>
+<span class="t-zeile t-aus">xfs_repair: /dev/sda2 contains a mounted and writable filesystem</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">fatal error -- couldn't initialize XFS library</span></code></pre></div>
+<p><code>contains a mounted and writable filesystem</code> heißt „enthält ein eingehängtes, beschreibbares Dateisystem“. Also aushängen. <code>fsck</code> am XFS verweist nur auf <code>xfs_repair</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo umount /mnt/archiv</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo fsck /dev/sda2</span></span>
+<span class="t-zeile t-aus">fsck from util-linux 2.41.5</span>
+<span class="t-zeile t-aus">If you wish to check the consistency of an XFS filesystem or</span>
+<span class="t-zeile t-aus">repair a damaged filesystem, see xfs_repair(8).</span></code></pre></div>
+<p>Jetzt prüft <code>xfs_repair -n</code> das ausgehängte XFS:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo xfs_repair -n /dev/sda2</span></span>
+<span class="t-zeile t-aus">Phase 1 - find and verify superblock...</span>
+<span class="t-zeile t-aus">Phase 2 - using internal log</span>
+<span class="t-zeile t-aus">        - zero log...</span>
+<span class="t-zeile t-aus">        - scan filesystem freespace and inode maps...</span>
+<span class="t-zeile t-aus">        - found root inode chunk</span>
+<span class="t-zeile t-aus">Phase 3 - for each AG...</span>
+<span class="t-zeile t-aus">        - scan (but don't clear) agi unlinked lists...</span>
+<span class="t-zeile t-aus">        - process known inodes and perform inode discovery...</span>
+<span class="t-zeile t-aus">        - agno = 0</span>
+<span class="t-zeile t-aus">        - agno = 1</span>
+<span class="t-zeile t-aus">        - agno = 2</span>
+<span class="t-zeile t-aus">        - agno = 3</span>
+<span class="t-zeile t-aus">        - process newly discovered inodes...</span>
+<span class="t-zeile t-aus">Phase 4 - check for duplicate blocks...</span>
+<span class="t-zeile t-aus">        - setting up duplicate extent list...</span>
+<span class="t-zeile t-aus">        - check for inodes claiming duplicate blocks...</span>
+<span class="t-zeile t-aus">        - agno = 0</span>
+<span class="t-zeile t-aus">        - agno = 1</span>
+<span class="t-zeile t-aus">        - agno = 2</span>
+<span class="t-zeile t-aus">        - agno = 3</span>
+<span class="t-zeile t-aus">No modify flag set, skipping phase 5</span>
+<span class="t-zeile t-aus">Phase 6 - check inode connectivity...</span>
+<span class="t-zeile t-aus">        - traversing filesystem ...</span>
+<span class="t-zeile t-aus">        - traversal finished ...</span>
+<span class="t-zeile t-aus">        - moving disconnected inodes to lost+found ...</span>
+<span class="t-zeile t-aus">Phase 7 - verify link counts...</span>
+<span class="t-zeile t-aus">No modify flag set, skipping filesystem flush and exiting.</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Die Phasen laufen alle in Schritt 6; sie sind nicht die Schritte des Gesamtbilds</div><div class="legende-kopf"><span>Phase</span><span>prüft</span></div><div class="legende-zeile"><div class="legende-ding">1</div><div class="legende-text">den Superblock</div></div><div class="legende-zeile"><div class="legende-ding">2</div><div class="legende-text">das Log, also das Journal des XFS, und den freien Platz</div></div><div class="legende-zeile"><div class="legende-ding">3</div><div class="legende-text">die Inodes, je Zuteilungsgruppe (allocation group, <code>agno</code> 0 bis 3)</div></div><div class="legende-zeile"><div class="legende-ding">4</div><div class="legende-text">doppelt belegte Blöcke</div></div><div class="legende-zeile"><div class="legende-ding">5</div><div class="legende-text">baut Verwaltungsdaten neu auf; mit <code>-n</code> übersprungen</div></div><div class="legende-zeile"><div class="legende-ding">6</div><div class="legende-text">Verzeichnisse und ihre Verbindungen</div></div><div class="legende-zeile"><div class="legende-ding">7</div><div class="legende-text">die Linkzähler (<code>link counts</code>)</div></div></div>
+<p>Keine Phase meldet einen Fund. <code>No modify flag set</code> heißt: <code>-n</code> ist gesetzt; deshalb fällt Phase 5 aus, und <code>xfs_repair</code> schreibt nichts. Ohne <code>-n</code> repariert es ohne Rückfrage, anders als <code>e2fsck</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo xfs_repair /dev/sda2</span></span>
+<span class="t-zeile t-aus">Phase 1 - find and verify superblock...</span>
+<span class="t-zeile t-aus">Phase 2 - using internal log</span>
+<span class="t-zeile t-aus">        - zero log...</span>
+<span class="t-zeile t-aus">        - scan filesystem freespace and inode maps...</span>
+<span class="t-zeile t-aus">        - found root inode chunk</span>
+<span class="t-zeile t-aus">Phase 3 - for each AG...</span>
+<span class="t-zeile t-aus">        - scan and clear agi unlinked lists...</span>
+<span class="t-zeile t-aus">        - process known inodes and perform inode discovery...</span>
+<span class="t-zeile t-aus">        - agno = 0</span>
+<span class="t-zeile t-aus">        - agno = 1</span>
+<span class="t-zeile t-aus">        - agno = 2</span>
+<span class="t-zeile t-aus">        - agno = 3</span>
+<span class="t-zeile t-aus">        - process newly discovered inodes...</span>
+<span class="t-zeile t-aus">Phase 4 - check for duplicate blocks...</span>
+<span class="t-zeile t-aus">        - setting up duplicate extent list...</span>
+<span class="t-zeile t-aus">        - check for inodes claiming duplicate blocks...</span>
+<span class="t-zeile t-aus">        - agno = 0</span>
+<span class="t-zeile t-aus">        - agno = 1</span>
+<span class="t-zeile t-aus">        - agno = 2</span>
+<span class="t-zeile t-aus">        - agno = 3</span>
+<span class="t-zeile t-aus">Phase 5 - rebuild AG headers and trees...</span>
+<span class="t-zeile t-aus">        - reset superblock...</span>
+<span class="t-zeile t-aus">Phase 6 - check inode connectivity...</span>
+<span class="t-zeile t-aus">        - resetting contents of realtime bitmap and summary inodes</span>
+<span class="t-zeile t-aus">        - traversing filesystem ...</span>
+<span class="t-zeile t-aus">        - traversal finished ...</span>
+<span class="t-zeile t-aus">        - moving disconnected inodes to lost+found ...</span>
+<span class="t-zeile t-aus">Phase 7 - verify and correct link counts...</span>
+<span class="t-zeile t-aus">done</span></code></pre></div>
+<p>Das XFS war heil: keine Meldung, am Ende <code>done</code>; Phase 5 läuft jetzt mit.</p>
+<h3 id="xfs-db"><code>xfs_db</code>: hineinschauen</h3>
+<p><strong><code>xfs_db</code></strong> (<em>XFS debugger</em>) untersucht ein XFS von innen; ein Debugger zeigt innere Daten Feld für Feld. Es hat eine eigene Eingabeaufforderung <code>xfs_db&gt;</code>; <code>help</code> listet die Befehle, <code>quit</code> beendet. Der Dialog liest zwei Felder aus dem Superblock:</p>
+<!--dialog
+sb 0
+print fname
+print icount
+quit
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo xfs_db /dev/sda2</span></span>
+<span class="t-zeile t-aus">xfs_db&gt; sb 0</span>
+<span class="t-zeile t-aus">xfs_db&gt; print fname</span>
+<span class="t-zeile t-aus">fname = &quot;archiv\000\000\000\000\000\000&quot;</span>
+<span class="t-zeile t-aus">xfs_db&gt; print icount</span>
+<span class="t-zeile t-aus">icount = 64</span>
+<span class="t-zeile t-aus">xfs_db&gt; quit</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Eingabe</span><span>bewirkt</span></div><div class="legende-zeile"><div class="legende-ding"><code>help</code></div><div class="legende-text">die Befehle auflisten</div></div><div class="legende-zeile"><div class="legende-ding"><code>quit</code></div><div class="legende-text">beenden</div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>sb 0</code></div><div class="legende-text">den Superblock der Zuteilungsgruppe 0 wählen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>print fname</code>, <code>print icount</code></div><div class="legende-text">das Label bzw. die Zahl der angelegten Inodes ausgeben <span class="merker-erg">Ergänzung</span></div></div></div>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: <code>\000</code> sind leere Bytes im Feld fester Länge. <code>icount = 64</code>, obwohl <code>df -i</code> nur 3 Inodes zeigte: XFS legt Inodes in Paketen zu 64 an (inode chunks).</p>
+<p><strong>Fragmentierung messen.</strong> <strong><code>-r</code></strong> öffnet nur lesend, <strong><code>-c BEFEHL</code></strong> führt einen Befehl ohne Dialog aus. Der Befehl <code>frag</code> misst die <strong>Fragmentierung</strong>: wie zerstückelt die Dateien liegen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo xfs_db -r -c frag /dev/sda2</span></span>
+<span class="t-zeile t-aus">actual 0, ideal 0, fragmentation factor 0.00%</span>
+<span class="t-zeile t-aus">Note, this number is largely meaningless.</span>
+<span class="t-zeile t-aus">Files on this filesystem average nan extents per file</span></code></pre></div>
+<p><code>actual</code> zählt die Stücke aller Dateien, <code>ideal</code> die Stücke, wenn jede Datei am Stück läge. Das leere XFS hat 0 und 0, also <code>fragmentation factor 0.00%</code>; den Durchschnitt 0 ÷ 0 zeigt xfs_db als <code>nan</code> (<em>not a number</em>). Die Zeile <code>Note</code> warnt, dass der Faktor nur ein grober Hinweis ist.</p>
+<h3 id="xfs-fsr"><code>xfs_fsr</code>: neu ordnen</h3>
+<p>Große, oft geänderte Dateien liegen mit der Zeit in vielen Stücken (extents). <strong><code>xfs_fsr</code></strong> (<em>file system reorganizer</em>) ordnet sie neu, so dass jede möglichst am Stück liegt. Anders als <code>xfs_repair</code> arbeitet es nur <strong>eingehängt</strong>. Ohne Argument bearbeitet es alle eingehängten XFS, höchstens zwei Stunden lang:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount /dev/sda2 /mnt/archiv</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo xfs_fsr</span></span></code></pre></div>
+<p>Das frische XFS hat nichts zu ordnen; der Lauf meldet nichts.</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>xfs_repair GERÄT</code></div><div class="legende-text">XFS prüfen und reparieren, nur ausgehängt</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>xfs_repair -n</code></div><div class="legende-text">nur prüfen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>xfs_db GERÄT</code></div><div class="legende-text">XFS untersuchen, im Dialog (<code>help</code>, <code>quit</code>)</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>xfs_db -r -c frag</code></div><div class="legende-text">nur lesend, Fragmentierung messen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>xfs_fsr</code></div><div class="legende-text">alle eingehängten XFS neu ordnen</div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>xfs_repair -L</code>, <code>-d</code>, <code>-l</code>, <code>-v</code>; <code>xfs_fsr -v</code>, <code>-t</code>; <code>xfs_info</code>, <code>xfs_admin</code>, <code>xfs_growfs</code></div><div class="legende-text">siehe <a href="#xfs-ergaenzung">Ergänzung</a> <span class="merker-erg">Ergänzung</span></div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>ext: <code>e2fsck</code> prüft, <code>tune2fs</code> stellt ein. XFS: <code>xfs_repair</code> prüft, <code>xfs_db</code> schaut hinein, <code>xfs_fsr</code> ordnet neu.</p>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Auf Red Hat und Rocky ist XFS das Dateisystem der Installation; xfsprogs ist immer da. Auf Debian muss das Paket xfsprogs nachinstalliert werden. Die Werkzeuge heißen überall gleich.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="xfs-ergaenzung">XFS <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>Enthält das Log noch Änderungen, die nicht abgespielt sind (<em>dirty log</em>), bricht <code>xfs_repair</code> ab. Dann hilft zuerst Einhängen und Aushängen: Der Kernel spielt das Log dabei ab. Erst wenn das Einhängen scheitert, löscht <code>xfs_repair -L</code> das Log — dabei gehen die letzten Änderungen verloren.</li>
+<li><code>xfs_repair -d</code> repariert ein nur lesbar eingehängtes Wurzeldateisystem, <code>-l GERÄT</code> nennt ein Log auf einem anderen Gerät (das zu prüfende Gerät steht trotzdem am Ende), <code>-r GERÄT</code> den Realtime-Bereich, <code>-m MB</code> begrenzt den Speicher, <code>-v</code> erzählt mehr.</li>
+<li><code>xfs_fsr -v</code> meldet jede Datei, <code>-t SEKUNDEN</code> ändert die Höchstdauer, <code>xfs_fsr DATEI</code> ordnet nur eine Datei.</li>
+<li><code>xfs_info</code> zeigt den Aufbau eines eingehängten XFS, <code>xfs_admin -L NAME</code> ändert das Label, <code>xfs_admin -U</code> die UUID, <code>xfs_growfs</code> vergrößert ein eingehängtes XFS. <code>xfs_check</code> ist veraltet; <code>xfs_repair -n</code> ersetzt es.</li>
+</ul>
+</section><h2 id="entscheidungshilfe" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Entscheidungshilfe: welches Werkzeug wofür</span></h2>
+<p>Die Pflegefragen dieses Texts und ihr Werkzeug; zum Üben: <a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Übung 104.2.09</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Frage</th>
+<th>Werkzeug</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wie voll ist ein Dateisystem?</td>
+<td><code>df -h</code></td>
+<td><a href="#df">df</a></td>
+</tr>
+<tr>
+<td>Gehen die Inodes aus?</td>
+<td><code>df -i</code></td>
+<td><a href="#inodes">Inodes</a></td>
+</tr>
+<tr>
+<td>Welches Verzeichnis belegt den Platz?</td>
+<td><code>du -sh</code>, <code>du -h -d 1</code></td>
+<td><a href="#du">du</a></td>
+</tr>
+<tr>
+<td>Ist ein ext in Ordnung?</td>
+<td><code>umount</code>, dann <code>fsck</code> bzw. <code>e2fsck -f</code>; nur schauen mit <code>-n</code></td>
+<td><a href="#fsck">fsck</a></td>
+</tr>
+<tr>
+<td>Einstellungen eines ext ansehen oder ändern?</td>
+<td><code>tune2fs -l</code>, <code>-c</code>, <code>-i</code>, <code>-L</code>, <code>-j</code>, <code>-m</code></td>
+<td><a href="#tune2fs">tune2fs</a></td>
+</tr>
+<tr>
+<td>Ist ein XFS in Ordnung?</td>
+<td><code>umount</code>, dann <code>xfs_repair -n</code>; reparieren mit <code>xfs_repair</code></td>
+<td><a href="#xfs-repair">xfs_repair</a></td>
+</tr>
+<tr>
+<td>Was steckt in einem XFS, wie zerstückelt ist es?</td>
+<td><code>xfs_db</code>; <code>xfs_db -r -c frag</code></td>
+<td><a href="#xfs-db">xfs_db</a></td>
+</tr>
+<tr>
+<td>Ein XFS neu ordnen?</td>
+<td><code>xfs_fsr</code>, eingehängt</td>
+<td><a href="#xfs-fsr">xfs_fsr</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Ein eingehängtes Dateisystem prüfen oder reparieren.</strong> — Die Reparatur kann es zerstören. Erst <code>umount</code>.</li>
+<li><strong><code>fsck</code> für ein XFS.</strong> — <code>fsck.xfs</code> tut nichts; richtig ist <code>xfs_repair</code>.</li>
+<li><strong>„clean“ für geprüft halten.</strong> — Ohne <code>-f</code> hört e2fsck dann auf.</li>
+<li><strong><code>-n</code> und <code>-y</code> verwechseln.</strong> — <code>-n</code> ändert nichts, <code>-y</code> repariert alles.</li>
+<li><strong><code>No space left on device</code> trotz freiem Platz.</strong> — Die Inodes sind aus: <code>df -i</code>.</li>
+<li><strong><code>df</code> und <code>du</code> verwechseln.</strong> — <code>df</code> zeigt Dateisysteme, <code>du</code> Verzeichnisse und Dateien.</li>
+<li><strong><code>Size</code> ≠ <code>Used</code> + <code>Avail</code> für einen Fehler halten.</strong> — Das ist die Reserve für root.</li>
+<li class="erg-stoff erg-punkt"><strong><code>du -s</code> und <code>du -S</code> verwechseln.</strong> — <code>-s</code> ist die Summe, <code>-S</code> lässt Unterverzeichnisse weg. <span class="merker-erg">Ergänzung</span></li>
+<li><strong><code>xfs_fsr</code> auf ein ausgehängtes XFS anwenden.</strong> — Es arbeitet nur eingehängt.</li>
+<li><strong>Nach <code>tune2fs -c</code> die Prüfung beim nächsten Start erwarten.</strong> — Geprüft wird erst, wenn <code>Mount count</code> den Höchstwert erreicht.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a> am Anfang, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu zwei Sätze:</p>
+<ul>
+<li><strong>Zustand:</strong> Prüfen und reparieren nur ausgehängt, <code>xfs_fsr</code> nur eingehängt.</li>
+<li><strong>Gleicher Buchstabe, andere Bedeutung:</strong> <code>df -i</code> Inodes, <code>tune2fs -i</code> Zeitabstand; <code>tune2fs -c</code> Einhängevorgänge, <code>du -c</code> Summe, <code>xfs_db -c</code> ein Befehl; <code>fsck -N</code> nur der Plan, <code>fsck -n</code> ohne Änderung.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Partitionen und Dateisysteme anlegen</div></a><a class="blatt blatt--weiter" href="a104_lt_03-dateisysteme-ein-und-aushaengen.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Dateisysteme ein- und aushängen</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: ein Dateisystem im Betrieb</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf in sieben Schritten</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#df">Freien Platz überwachen: df</a><a href="#inodes">Inodes überwachen: df -i</a><a href="#du">Platzfresser finden: du</a><a href="#fsck">Prüfen und reparieren: fsck und e2fsck</a><a href="#fsck-verteiler" class="stufe3">fsck: der Verteiler</a><a href="#e2fsck" class="stufe3">e2fsck: prüfen mit -f und -n</a><a href="#reparieren" class="stufe3">Reparieren: im Dialog, mit -y oder -p</a><a href="#tune2fs">ext-Dateisysteme einstellen: tune2fs</a><a href="#xfs">XFS prüfen, untersuchen und neu ordnen</a><a href="#xfs-repair" class="stufe3">xfs_repair: prüfen und reparieren</a><a href="#xfs-db" class="stufe3">xfs_db: hineinschauen</a><a href="#xfs-fsr" class="stufe3">xfs_fsr: neu ordnen</a><a href="#entscheidungshilfe">Entscheidungshilfe: welches Werkzeug wofür</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Platz</b><span><code>df</code> zeigt Dateisysteme, <code>du</code> Verzeichnisse; <code>-h</code> macht Zahlen lesbar.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Inodes</b><span>Bei ext steht ihre Zahl fest; <code>df -i</code> zeigt, ob sie ausgehen.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Prüfen</b><span>Nur ausgehängt. <code>fsck</code> ruft <code>e2fsck</code>; <code>-f</code> erzwingt, <code>-n</code> schaut, <code>-y</code> und <code>-p</code> reparieren.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Einstellen</b><span><code>tune2fs</code> ändert Prüfgrenzen, Label und Reserve und fügt ein Journal hinzu.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>XFS</b><span><code>xfs_repair</code> prüft und repariert, <code>xfs_db</code> schaut hinein, <code>xfs_fsr</code> ordnet neu.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">freier Platz</div><div class="legende-text">„free disk space“, <code>df</code></div></div><div class="legende-zeile"><div class="legende-ding">belegter Platz</div><div class="legende-text">„disk usage“, <code>du</code></div></div><div class="legende-zeile"><div class="legende-ding">Inodes ausgegangen</div><div class="legende-text">„out of inodes“, <code>df -i</code></div></div><div class="legende-zeile"><div class="legende-ding">prüfen</div><div class="legende-text">„check the integrity“, „consistency check“</div></div><div class="legende-zeile"><div class="legende-ding">Verteiler</div><div class="legende-text">„front end“</div></div><div class="legende-zeile"><div class="legende-ding">sauber ausgehängt</div><div class="legende-text">„clean“</div></div><div class="legende-zeile"><div class="legende-ding">erzwingen</div><div class="legende-text">„force a check“, <code>-f</code></div></div><div class="legende-zeile"><div class="legende-ding">Prüfgrenzen</div><div class="legende-text">„maximum mount count“, „check interval“</div></div><div class="legende-zeile"><div class="legende-ding">Reserve für root</div><div class="legende-text">„reserved blocks“</div></div><div class="legende-zeile"><div class="legende-ding">Fragmentierung</div><div class="legende-text">„fragmentation“, „defragment“</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

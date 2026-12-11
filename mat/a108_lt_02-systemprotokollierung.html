@@ -1,0 +1,1382 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-3)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Systemprotokollierung · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_108.html">Bereich 108</a><span>›</span>Systemprotokollierung</nav><p class="auftakt-etikett">Lerntext · Bereich 108</p><h1 class="auftakt-titel">Systemprotokollierung</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>108.2 Systemprotokollierung (rsyslog einrichten · Facilities, Prioritäten und Aktionen · Journal abfragen und filtern · Journal dauerhaft speichern und begrenzen · alte Journaldaten löschen · Journal aus einem Rettungssystem lesen · Zusammenspiel von rsyslog und journald · logrotate · Kenntnis von syslog und syslog-ng · /etc/rsyslog.conf · /var/log/ · logger · logrotate · /etc/logrotate.conf · /etc/logrotate.d/ · journalctl · systemd-cat · /etc/systemd/journald.conf · /var/log/journal/)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>4</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>14 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 108: Grundlegende Systemdienste</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 108</div><a href="../Bereich_108.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a108_lt_01-systemzeit-verwalten.html">Systemzeit verwalten</a><a href="a108_lt_02-systemprotokollierung.html" class="hier">Systemprotokollierung</a><a href="a108_lt_03-grundlagen-von-mail-transfer-agents.html">Grundlagen von Mail Transfer Agents</a><a href="a108_lt_04-drucker-und-druckvorgaenge-verwalten.html">Drucker und Druckvorgänge verwalten</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a108_ka_01-systemzeit-verwalten.html">Systemzeit verwalten</a><a href="a108_ka_02-systemprotokollierung.html">Systemprotokollierung</a><a href="a108_ka_03-grundlagen-von-mail-transfer-agents.html">Grundlagen von Mail Transfer Agents</a><a href="a108_ka_04-drucker-und-druckvorgaenge-verwalten.html">Drucker und Druckvorgänge verwalten</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a108_mu_01-systemzeit-verwalten-level1.html">Systemzeit verwalten – Level 1</a><a href="a108_mu_01-systemzeit-verwalten-level2.html">Systemzeit verwalten – Level 2</a><a href="a108_mu_02-systemprotokollierung-level1.html">Systemprotokollierung – Level 1</a><a href="a108_mu_02-systemprotokollierung-level2.html">Systemprotokollierung – Level 2</a><a href="a108_mu_03-grundlagen-von-mail-transfer-agents-level1.html">Grundlagen von Mail Transfer Agents – Level 1</a><a href="a108_mu_03-grundlagen-von-mail-transfer-agents-level2.html">Grundlagen von Mail Transfer Agents – Level 2</a><a href="a108_mu_04-drucker-und-druckvorgaenge-verwalten-level1.html">Drucker und Druckvorgänge verwalten – Level 1</a><a href="a108_mu_04-drucker-und-druckvorgaenge-verwalten-level2.html">Drucker und Druckvorgänge verwalten – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#gesamtbild">Das Gesamtbild: der Weg einer Meldung</a></li><li><a href="#absender">Selbst eine Meldung schicken: logger und systemd-cat</a></li><li><a href="#journalctl">Das Journal abfragen: journalctl</a></li><li><a href="#speichern">Das Journal speichern und aufräumen</a></li><li><a href="#zusammenspiel">rsyslog und journald zusammen</a></li><li><a href="#rsyslog">rsyslog: Meldungen sortieren</a></li><li><a href="#logrotate">logrotate: alte Protokolle wegräumen</a></li><li><a href="#nicht-verwechseln">Nicht verwechseln</a></li><li><a href="#fehlersuche">Wenn eine Meldung nicht ankommt</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Ein Dienst startet nicht, ein Anmeldeversuch schlägt fehl, eine Platte meldet Fehler. Linux schreibt all das als <strong>Meldung</strong> (message) mit Uhrzeit und Absender auf. Diese Protokolle (logs) sind der erste Ort, an dem du bei jedem Problem nachsiehst. Heute sammeln zwei Dienste die Meldungen: <strong>systemd-journald</strong> in einem Journal und <strong>rsyslog</strong> in Textdateien unter <code>/var/log</code>. Dazu räumt <strong>logrotate</strong> die Textdateien regelmäßig auf.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>den Weg einer Meldung vom Programm bis in die Datei erklären — <a href="#gesamtbild">Gesamtbild</a></li>
+<li>mit <code>logger</code> und <code>systemd-cat</code> selbst eine Meldung schicken — <a href="#absender">Absender</a></li>
+<li>das Journal mit <code>journalctl</code> abfragen und filtern — <a href="#journalctl">journalctl</a></li>
+<li>das Journal dauerhaft speichern, begrenzen, aufräumen und aus einem Rettungssystem lesen — <a href="#speichern">Speichern</a></li>
+<li>sagen, wie rsyslog und journald zusammenarbeiten — <a href="#zusammenspiel">Zusammenspiel</a></li>
+<li>rsyslog-Regeln aus Facility, Priorität und Aktion lesen und schreiben, Protokolldateien unter <code>/var/log</code> lesen — <a href="#rsyslog">rsyslog</a></li>
+<li>logrotate einstellen — <a href="#logrotate">logrotate</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p>Die Beispiele zeigen einen <strong>Lehrbuch-Rechner</strong> <code>pc1</code> mit Debian 13; das Konto heißt <code>anna</code>. <code>sudo</code> vor einem Befehl führt ihn als root aus, dem Verwalterkonto.</p>
+<p>Debian 13 bringt rsyslog nicht mehr mit; ohne ihn fehlen die Textdateien unter <a href="#var-log">/var/log</a>. Auf dem Lehrbuch-Rechner ist er nachinstalliert (<code>sudo apt install rsyslog</code>, <a href="a102_lt_04-debian-paketverwaltung-verwenden.html">102.4</a>). Versionen, Namen, Zeiten und Zahlen weichen bei dir ab; Aufbau und Bedeutung sind gleich.</p>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Das Gesamtbild: der Weg einer Meldung</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, wie die Teile zusammengehören; jedes Kapitel sagt, welche der Schritte ①–⑦ aus der Grafik unten es zeigt.</p>
+<p>Der Vergleich durch den ganzen Text ist die <strong>Poststelle einer Firma</strong> mit fünf Rollen. Ein <strong>Absender</strong> gibt eine Hausmitteilung ab. Die <strong>Poststelle</strong> nimmt alles an, vermerkt Zeit und Absender und trägt die Mitteilung in ihr Buch ein. Ein <strong>Sortierer</strong> legt Kopien nach Abteilung des Absenders und Dringlichkeit in <strong>Fächer</strong>. Der <strong>Hausmeister</strong> räumt fällige Fächer aus und wirft die ältesten Mitteilungen weg.</p>
+<p>Der Vergleich endet bei den Einzelheiten: Für Größengrenzen, das Netz und das Rettungssystem hat die Poststelle kein Gegenstück.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 330" role="img" aria-label="Der Weg einer Meldung in sieben Schritten. 1: Ein Programm, der Kernel oder ein Dienst meldet etwas, von Hand mit logger oder systemd-cat. 2: systemd-journald nimmt alle Meldungen an. 3: journald speichert sie im Journal, flüchtig unter /run/log/journal oder dauerhaft unter /var/log/journal. 4: journalctl liest und filtert das Journal. 5: rsyslog bekommt eine Kopie. 6: rsyslog prüft seine Regeln aus Facility und Priorität und schreibt in Dateien unter /var/log oder schickt an einen anderen Rechner. 7: logrotate rotiert die Dateien.">
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="20" width="170" height="70" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="105" y="42" font-weight="700">① Absender</text>
+<text x="105" y="60" font-size="11" fill="#C4CAD9">Programm · Kernel · Dienst</text>
+<text x="105" y="77" font-size="11" fill="#C4CAD9">logger · systemd-cat</text>
+<rect x="250" y="20" width="180" height="70" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="340" y="42" font-weight="700">② systemd-journald</text>
+<text x="340" y="60" font-size="11" fill="#C4CAD9">nimmt fast alles an</text>
+<text x="340" y="77" font-size="11" fill="#C4CAD9">die Poststelle</text>
+<line x1="190" y1="55" x2="246" y2="55" stroke="#E8EDF5" stroke-width="2" marker-end="url(#pf108b)"/>
+<rect x="250" y="130" width="180" height="70" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="340" y="152" font-weight="700">③ Journal (ihr Buch)</text>
+<text x="340" y="170" font-size="11" fill="#C4CAD9">/run/log/journal (flüchtig)</text>
+<text x="340" y="187" font-size="11" fill="#C4CAD9">/var/log/journal (dauerhaft)</text>
+<line x1="340" y1="90" x2="340" y2="126" stroke="#7FC8A9" stroke-width="2" marker-end="url(#pf108b)"/>
+<rect x="20" y="130" width="170" height="70" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="105" y="152" font-weight="700">④ journalctl</text>
+<text x="105" y="170" font-size="11" fill="#C4CAD9">lesen · filtern</text>
+<text x="105" y="187" font-size="11" fill="#C4CAD9">aufräumen (--vacuum)</text>
+<line x1="250" y1="165" x2="194" y2="165" stroke="#7FC8A9" stroke-width="2" marker-end="url(#pf108b)"/>
+<rect x="490" y="20" width="170" height="70" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="575" y="42" font-weight="700">⑤ rsyslog</text>
+<text x="575" y="60" font-size="11" fill="#C4CAD9">bekommt eine Kopie</text>
+<text x="575" y="77" font-size="11" fill="#C4CAD9">der Sortierer</text>
+<line x1="430" y1="55" x2="486" y2="55" stroke="#C9A24B" stroke-width="2" marker-end="url(#pf108b)"/>
+<rect x="490" y="130" width="170" height="70" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="575" y="152" font-weight="700">⑥ Regeln</text>
+<text x="575" y="170" font-size="11" fill="#C4CAD9">facility.priority aktion</text>
+<text x="575" y="187" font-size="11" fill="#C4CAD9">/var/log/… · @@rechner</text>
+<line x1="575" y1="90" x2="575" y2="126" stroke="#C9A24B" stroke-width="2" marker-end="url(#pf108b)"/>
+<rect x="490" y="240" width="170" height="70" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="575" y="262" font-weight="700">⑦ logrotate</text>
+<text x="575" y="280" font-size="11" fill="#C4CAD9">syslog → syslog.1 → .2.gz</text>
+<text x="575" y="297" font-size="11" fill="#C4CAD9">der Hausmeister</text>
+<line x1="575" y1="200" x2="575" y2="236" stroke="#E9AE93" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#pf108b)"/>
+<text x="250" y="262" font-size="11" fill="#C4CAD9">grün: journald, immer da</text>
+<text x="250" y="280" font-size="11" fill="#C4CAD9">gold: rsyslog, nur wenn installiert</text>
+<text x="250" y="298" font-size="11" fill="#C4CAD9">rot: logrotate räumt die Textdateien auf</text>
+</g>
+<defs><marker id="pf108b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+</svg>
+<figcaption>Der Weg einer Meldung. Grün der Teil von journald (② bis ④), gold und rot der Teil von rsyslog und logrotate (⑤ bis ⑦). Gestrichelt: logrotate ist kein Schritt der Meldung, es räumt die Dateien von selbst auf.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Gattung</strong>, andere ein <strong>bestimmtes Programm</strong>, eine <strong>Datei</strong>, einen <strong>Ort</strong> oder eine <strong>Eigenschaft</strong> einer Meldung. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Absender</p><p class="steckbrief-text"><strong>Programm, Kernel oder Dienst</strong>, der eine Meldung schickt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Absender</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Meldung (log message)<span class="steckbrief-art">Datensatz</span></p><p class="steckbrief-text">Zeit, Rechner, Absender, Text</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>eine Hausmitteilung</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Protokolldatei (log file)</p><p class="steckbrief-text"><strong>Datei</strong> mit Meldungen, eine je Zeile</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>ein Fach</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">syslog<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Das alte Verfahren, Meldungen zu sammeln, und der Name des ersten Dienstes dafür</p></section><section class="steckbrief"><p class="steckbrief-titel">rsyslog · syslog-ng<span class="steckbrief-art">bestimmte Programme</span></p><p class="steckbrief-text">Heutige syslog-Dienste; rsyslog ist verbreitet, syslog-ng eine Alternative</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Sortierer</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Facility (facility)<span class="steckbrief-art">Eigenschaft</span></p><p class="steckbrief-text">Aus welchem Bereich die Meldung kommt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Abteilung des Absenders</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Priorität (priority, severity)<span class="steckbrief-art">Eigenschaft</span></p><p class="steckbrief-text">Wie dringend die Meldung ist</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Dringlichkeitsvermerk des Absenders</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Regel (rule)</p><p class="steckbrief-text"><strong>Zeile</strong> in rsyslog: Selektor plus Aktion</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Sortieranweisung</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">systemd-journald<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Dienst von systemd, nimmt fast alle Meldungen an</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Poststelle</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Journal<span class="steckbrief-art">Datenbestand</span></p><p class="steckbrief-text">Die Meldungen von journald in binären Dateien (binary: kein lesbarer Text, ein eigenes Format)</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>das Buch der Poststelle</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>journalctl</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Liest das Journal</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>im Buch der Poststelle nachschlagen</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>logger</code> · <code>systemd-cat</code><span class="steckbrief-art">Befehle</span></p><p class="steckbrief-text">Meldung von Hand schicken · Text oder Befehlsausgabe ins Journal</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>selbst eine Mitteilung abgeben</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">logrotate<span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Benennt fällige Protokolldateien um, packt und löscht alte</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Hausmeister</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/dev/log</code><span class="steckbrief-art">Socket</span></p><p class="steckbrief-text">Besondere Datei, in die Programme ihre Meldungen einwerfen</p></section><section class="steckbrief"><p class="steckbrief-titel">Maschinen-Kennung (machine ID)<span class="steckbrief-art">Kennung</span></p><p class="steckbrief-text">32 Zeichen, eindeutig je Installation</p></section></div>
+<p>Der Name <strong>syslog</strong> steht für vier Dinge: das Verfahren, den ersten Dienst, die Datei <code>/var/log/syslog</code> und eine Facility. Welches gemeint ist, zeigt erst der Zusammenhang.</p>
+<p>Zwei Paare setzt man leicht gleich. <strong>journald und rsyslog</strong> sind zwei getrennte Dienste: journald läuft auf jedem systemd-System, rsyslog nur, wenn er installiert ist, und bekommt seine Meldungen von journald. <strong>Facility und Priorität</strong> sind zwei verschiedene Eigenschaften jeder Meldung: woher sie kommt und wie dringend sie ist.</p>
+<h3 id="ablauf">Der Ablauf: eine Meldung auf ihrem Weg</h3>
+<p>Die Übersicht ordnet die sieben Schritte aus der Grafik. Schritte sind die Stationen der Meldung (①–⑦ wie in der Grafik), Kapitel sind die Abschnitte dieses Textes.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">①</span><div class="staffel-inhalt"><p class="staffel-wer">Programm, Kernel, Dienst</p><p class="staffel-text">Meldet etwas, mit Facility und Priorität</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sshd</code> meldet eine Anmeldung, Facility <code>auth</code>, Priorität <code>info</code></dd></div><div><dt>Mehr in</dt><dd><a href="#absender">Absender</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">②</span><div class="staffel-inhalt"><p class="staffel-wer">systemd-journald</p><p class="staffel-text">Nimmt die Meldung an und ergänzt Zeit, Absender, Dienst</p><dl class="steckbrief-fakten"><div><dt>Mehr in</dt><dd><a href="#journalctl">journalctl</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">③</span><div class="staffel-inhalt"><p class="staffel-wer">systemd-journald</p><p class="staffel-text">Schreibt sie ins Journal, flüchtig oder dauerhaft</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/var/log/journal/…</code></dd></div><div><dt>Mehr in</dt><dd><a href="#speichern">Speichern</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">④</span><div class="staffel-inhalt"><p class="staffel-wer"><code>journalctl</code></p><p class="staffel-text">Liest und filtert das Journal</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>journalctl -u ssh</code></dd></div><div><dt>Mehr in</dt><dd><a href="#journalctl">journalctl</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑤</span><div class="staffel-inhalt"><p class="staffel-wer">rsyslog</p><p class="staffel-text">Bekommt eine Kopie (nur wenn installiert)</p><dl class="steckbrief-fakten"><div><dt>Mehr in</dt><dd><a href="#zusammenspiel">Zusammenspiel</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑥</span><div class="staffel-inhalt"><p class="staffel-wer">rsyslog</p><p class="staffel-text">Sucht die passenden Regeln und führt ihre Aktionen aus</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>auth,authpriv.* /var/log/auth.log</code></dd></div><div><dt>Mehr in</dt><dd><a href="#rsyslog">rsyslog</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑦</span><div class="staffel-inhalt"><p class="staffel-wer">logrotate</p><p class="staffel-text">Läuft täglich und rotiert jede Textdatei, die nach ihrer Einstellung dran ist</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>auth.log</code> → <code>auth.log.1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#logrotate">logrotate</a></dd></div></dl></div></li></ol>
+<p>Kommt eine Meldung nicht dort an, wo du sie suchst, hilft nach den Kapiteln die <a href="#fehlersuche">Fehlersuche</a>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Absender → journald (Poststelle, schreibt in ihr Buch, das Journal; lesen mit <code>journalctl</code>) → rsyslog (Sortierer, Regeln <code>facility.priority aktion</code>) → <code>/var/log/…</code> (Fächer) → logrotate (Hausmeister).</p>
+</blockquote>
+<h2 id="absender" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Selbst eine Meldung schicken: <code>logger</code> und <code>systemd-cat</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ① im <a href="#gesamtbild">Gesamtbild</a>: wie du selbst eine Meldung abschickst. Damit prüfst du später im Kapitel <a href="#eigene-regel">rsyslog</a>, ob eine Regel wirkt.</p>
+<p>Ein Skript soll melden, dass die Sicherung fertig ist — oder du willst testen, ob eine neue Regel greift. Dafür schickst du selbst eine Meldung ab.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 230" role="img" aria-label="Zwei Wege, selbst eine Meldung abzuschicken. Oben: logger mit einem Text als Argument wirft die Meldung in den Socket /dev/log, dort nimmt sie journald an, die Poststelle, und schreibt sie ins Journal. Unten: systemd-cat schickt seine Standardeingabe oder die Ausgabe eines Befehls direkt an journald. Gestrichelt: Nur wenn rsyslog installiert ist, landet die Meldung zusätzlich in /var/log/syslog.">
+<defs><marker id="pf108c0" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="28" font-size="11" fill="#C4CAD9">Zwei Befehle schicken selbst eine Meldung; beide landen bei journald</text>
+<rect x="20" y="55" width="170" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="105" y="76" font-family="monospace" font-size="11.5">logger "Text"</text>
+<text x="105" y="93" font-size="11" fill="#C4CAD9">Text als Argument</text>
+<rect x="230" y="55" width="110" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="285" y="76" font-family="monospace" font-size="11.5">/dev/log</text>
+<text x="285" y="93" font-size="11" fill="#C4CAD9">Socket</text>
+<rect x="380" y="55" width="140" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="450" y="76" font-weight="700">journald</text>
+<text x="450" y="93" font-size="11" fill="#C4CAD9">die Poststelle</text>
+<rect x="560" y="55" width="100" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="610" y="76" font-weight="700">Journal</text>
+<text x="610" y="93" font-size="11" fill="#C4CAD9">ihr Buch</text>
+<rect x="20" y="140" width="170" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="105" y="161" font-family="monospace" font-size="11.5">systemd-cat</text>
+<text x="105" y="178" font-size="11" fill="#C4CAD9">Standardeingabe · Befehl</text>
+<rect x="530" y="140" width="130" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="595" y="161" font-family="monospace" font-size="11.5">/var/log/syslog</text>
+<text x="595" y="178" font-size="11" fill="#C4CAD9">nur mit rsyslog</text>
+<text x="340" y="218" font-size="11" fill="#C4CAD9">gestrichelt: nur wenn rsyslog installiert ist (⑤ ⑥)</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="190" y1="80" x2="226" y2="80" stroke="#E8EDF5" marker-end="url(#pf108c0)"/>
+<line x1="340" y1="80" x2="376" y2="80" stroke="#E8EDF5" marker-end="url(#pf108c0)"/>
+<line x1="520" y1="80" x2="556" y2="80" stroke="#7FC8A9" marker-end="url(#pf108c0)"/>
+<path d="M190 165 L420 165 L420 109" stroke="#E8EDF5" marker-end="url(#pf108c0)"/>
+<path d="M480 105 L480 165 L526 165" stroke="#C9A24B" stroke-dasharray="5 4" marker-end="url(#pf108c0)"/>
+</g>
+</svg>
+<figcaption>Oben der Weg von <code>logger</code> über den Socket <code>/dev/log</code>, unten der von <code>systemd-cat</code>. Beide Meldungen nimmt journald an (Schritt ②).</figcaption>
+</figure>
+
+<p>Dafür gibt es zwei Befehle: <code>logger</code> wirft eine Meldung in den Socket <code>/dev/log</code>, <code>systemd-cat</code> reicht sie ohne Socket direkt an journald. Beide nimmt journald an (②); wie du sie dort liest, zeigt <a href="#journalctl">journalctl</a>.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie schicke ich selbst eine Meldung? — <a href="#logger">logger</a></li>
+<li>Wie schicke ich Text oder die Ausgabe eines Befehls ins Journal? — <a href="#systemd-cat">systemd-cat</a></li>
+</ul>
+<h3 id="logger">Eine Meldung von Hand: <code>logger</code></h3>
+<p>In der Grafik oben ist das der obere Weg: <code>logger</code> wirft eine Meldung über <code>/dev/log</code> ein, genauso wie ein Programm. So siehst du, wo sie landet — und später testest du damit jede Regel.</p>
+<p>Auf dem Lehrbuch-Rechner mit rsyslog steht die Meldung zusätzlich in der Textdatei <code>/var/log/syslog</code>; wie sie dorthin kommt, zeigen <a href="#zusammenspiel">⑤</a> und <a href="#rsyslog">⑥</a>. Dort schauen wir nach, weil <code>tail</code> (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#head-tail">103.2 › head und tail</a>) die einfachste Probe ist; die Datei gehört root, daher <code>sudo</code> (<a href="#var-log">/var/log</a>). Die Beispiele zu <code>logger</code> brauchen deshalb rsyslog. Ohne rsyslog fehlt die Datei; dann zeigt <a href="#journalctl"><code>journalctl</code></a> die Meldung.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>logger "TEXT"</code></span></div><div class="befehl-text">eine Meldung abschicken</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>logger -t NAME "TEXT"</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">mit eigenem Absendernamen (<em>tag</em>)</div></div></div>
+<p><strong>Praxis 1: eine Meldung abschicken und wiederfinden</strong></p>
+<p>Wir schicken eine Meldung ab und schauen ans Ende von <code>/var/log/syslog</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">logger &quot;Sicherung fertig&quot;</span></span></code></pre></div>
+<!--lab sleep 1-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo tail -n 1 /var/log/syslog</span></span>
+<span class="t-zeile t-aus">2026-12-04T16:06:14.450191+01:00 pc1 anna: Sicherung fertig</span></code></pre></div>
+<ul>
+<li><strong><code>logger</code> meldet nichts.</strong> Ob die Meldung angekommen ist, zeigt erst die Datei; <code>tail -n 1</code> zeigt ihre letzte Zeile.</li>
+</ul>
+<p>So ist jede Zeile gebaut:</p>
+<div class="legende"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>2026-12-04T16:…+01:00</code></div><div class="legende-text">Zeitpunkt mit Bruchteilen der Sekunde und Abstand zu UTC; ältere Systeme schreiben <code>Dec  4 10:55:01</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>pc1</code></div><div class="legende-text">der Rechner, von dem die Meldung kommt</div></div><div class="legende-zeile"><div class="legende-ding"><code>anna:</code></div><div class="legende-text">der Absender; bei <code>logger</code> der Benutzername, bei Diensten der Programmname mit Prozessnummer, etwa <code>sshd[612]:</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>Sicherung fertig</code></div><div class="legende-text">der Text</div></div></div>
+<p><strong>Praxis 2: mit eigenem Absendernamen</strong></p>
+<p>Mit <code>-t</code> gibst du der Meldung einen eigenen Absendernamen. Das ist praktisch in Skripten, damit man ihre Zeilen später wiederfindet.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">logger -t sicherung &quot;Sicherung gestartet&quot;</span></span></code></pre></div>
+<!--lab sleep 1-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo tail -n 1 /var/log/syslog</span></span>
+<span class="t-zeile t-aus">2026-12-04T16:06:15.460953+01:00 pc1 sicherung: Sicherung gestartet</span></code></pre></div>
+<ul>
+<li><strong><code>sicherung:</code></strong> steht jetzt als Absender da.</li>
+<li><strong><code>logger</code> kann auch Facility und Priorität setzen</strong> (<code>-p</code>); das kommt im Kapitel <a href="#eigene-regel">rsyslog</a>, wenn beide erklärt sind.</li>
+</ul>
+<h3 id="systemd-cat">Ins Journal schreiben: <code>systemd-cat</code></h3>
+<p>In der Grafik oben ist das der untere Weg, direkt zu journald.</p>
+<p><code>logger</code> schickt eine Meldung als Argument. <strong><code>systemd-cat</code></strong> schickt dagegen alles ins Journal, was auf seiner Standardeingabe ankommt (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#pipe">103.4 › Pipes</a>). Oder es startet einen Befehl und schickt dessen Ausgabe, Zeile für Zeile, mit dem Befehl als Absender.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>echo "Sicherung gestartet" \| systemd-cat</code></span></div><div class="befehl-text">Text von der Standardeingabe ins Journal</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemd-cat df -h /</code></span></div><div class="befehl-text">Ausgabe eines Befehls ins Journal</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>echo "Platte fast voll" \| systemd-cat -p warning</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Priorität setzen (<a href="#prioritaet">Priorität</a>); ohne <code>-p</code> gilt <code>info</code></div></div></div>
+<p><strong>Praxis 1: Text über die Pipe</strong></p>
+<p>Wir schicken einen Text und lesen mit <code>sudo journalctl -n 1</code> die letzte Meldung des Journals (erwartete Ausgabe; <code>-n</code> mehr in <a href="#journalctl">journalctl</a>).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;Sicherung gestartet&quot; | systemd-cat</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo journalctl -n 1</span></span>
+<span class="t-zeile t-aus">Dec 04 11:02:15 pc1 cat[2210]: Sicherung gestartet</span></code></pre></div>
+<ul>
+<li><strong>Als Absender steht <code>cat</code> da:</strong> <code>systemd-cat</code> ohne Befehl startet intern <code>cat</code>, das die Eingabe weiterreicht.</li>
+</ul>
+<p><strong>Praxis 2: die Ausgabe eines Befehls</strong></p>
+<p><code>df -h</code> zeigt den belegten Platz der Dateisysteme, gut lesbar in K, M, G; seine Ausgabe soll ins Journal (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemd-cat df -h /</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo journalctl -n 2</span></span>
+<span class="t-zeile t-aus">Dec 04 11:03:40 pc1 df[2231]: Filesystem      Size  Used Avail Use% Mounted on</span>
+<span class="t-zeile t-aus">Dec 04 11:03:40 pc1 df[2231]: /dev/sda3        30G  7.9G   21G  28% /</span></code></pre></div>
+<ul>
+<li><strong>Zeile für Zeile,</strong> mit <code>df</code> als Absender.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfall bei <code>systemd-cat</code>.</p>
+<ul>
+<li><strong><code>systemd-cat "Text"</code></strong> schickt nicht den Text, sondern versucht, einen Befehl namens <code>Text</code> zu starten. Text gehört über die Pipe hinein — oder du nimmst <code>logger "Text"</code>.</li>
+</ul>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Wie schicke ich eine Meldung?</div><div class="legende-text"><code>logger "Text"</code>, <code>logger -t name "Text"</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie schreibe ich selbst hinein?</div><div class="legende-text"><code>echo "Text" \| systemd-cat</code>, <code>systemd-cat befehl</code></div></div></div>
+</blockquote>
+
+<p><strong>Kurz-Check</strong></p>
+<ol>
+<li>Wie schickst du eine Testmeldung mit dem Absendernamen <code>sicherung</code>?</li>
+<li>Warum schickt <code>systemd-cat "Text"</code> keinen Text ins Journal?</li>
+</ol>
+<details>
+<summary>Antworten</summary>
+<ol>
+<li><code>logger -t sicherung "Text"</code>.</li>
+<li>Es hält <code>Text</code> für einen Befehl. Text gehört über die Pipe hinein: <code>echo "Text" | systemd-cat</code>.</li>
+</ol>
+</details>
+<h2 id="journalctl" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Das Journal abfragen: <code>journalctl</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ② und ④ im <a href="#gesamtbild">Gesamtbild</a>: journald nimmt fast alle Meldungen an, <code>journalctl</code> liest sie. Erste Befehle dazu kennst du aus <a href="a101_lt_02-das-system-starten.html#journalctl">101.2 › journalctl</a>.</p>
+<p>Auf Debian 13 gibt es ohne rsyslog keine Textdateien — trotzdem ist jede Meldung da, im <strong>Journal</strong> von <strong>systemd-journald</strong>. Gelesen wird es mit <strong><code>journalctl</code></strong>, und seine Filter finden unter Tausenden Meldungen die eine, die du suchst.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 230" role="img" aria-label="Links oben systemd-cat, das Meldungen ins Journal schreibt. Darunter das Journal, binär und nur mit journalctl lesbar. Vom Journal geht es durch vier Filter, die sich beliebig kombinieren lassen: -b welcher Start, -p err wie dringend, --since und --until wann, -u ssh welcher Dienst. Rechts das Ergebnis: die Treffer, die alle Filter erfüllen.">
+<defs><marker id="pf108c4" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="20" width="140" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="90" y="41" font-family="monospace" font-size="11.5">systemd-cat</text>
+<text x="90" y="58" font-size="11" fill="#C4CAD9">schreibt hinein</text>
+<rect x="20" y="120" width="140" height="70" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="90" y="146" font-weight="700">Journal</text>
+<text x="90" y="164" font-size="11" fill="#C4CAD9">binär, nur mit</text>
+<text x="90" y="180" font-size="11" fill="#C4CAD9">journalctl lesbar</text>
+<text x="345" y="94" font-size="11" fill="#C4CAD9">Filter, beliebig kombinierbar</text>
+<rect x="190" y="105" width="310" height="110" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<g text-anchor="start">
+<text x="210" y="134" font-family="monospace" font-size="11.5">-b</text><text x="350" y="134" font-size="11" fill="#C4CAD9">welcher Start</text>
+<text x="210" y="158" font-family="monospace" font-size="11.5">-p err</text><text x="350" y="158" font-size="11" fill="#C4CAD9">wie dringend</text>
+<text x="210" y="182" font-family="monospace" font-size="11.5">--since / --until</text><text x="350" y="182" font-size="11" fill="#C4CAD9">wann</text>
+<text x="210" y="206" font-family="monospace" font-size="11.5">-u ssh</text><text x="350" y="206" font-size="11" fill="#C4CAD9">welcher Dienst</text>
+</g>
+<rect x="530" y="120" width="130" height="70" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="595" y="146" font-weight="700">Treffer</text>
+<text x="595" y="164" font-size="11" fill="#C4CAD9">erfüllen alle</text>
+<text x="595" y="180" font-size="11" fill="#C4CAD9">Filter</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="90" y1="70" x2="90" y2="116" stroke="#7FC8A9" marker-end="url(#pf108c4)"/>
+<line x1="160" y1="155" x2="186" y2="155" stroke="#7FC8A9" marker-end="url(#pf108c4)"/>
+<line x1="500" y1="155" x2="526" y2="155" stroke="#C4CAD9" marker-end="url(#pf108c4)"/>
+</g>
+</svg>
+<figcaption>Das Journal sammelt alles; <code>journalctl</code> siebt es mit Filtern. Gibst du mehrere an, muss jede Meldung alle erfüllen.</figcaption>
+</figure>
+
+<p>journald ist die Poststelle, das Journal ihr Buch. Der Dienst nimmt fast jede Meldung an; nicht dabei sind Meldungen, die ein Dienst selbst in eigene Dateien schreibt, etwa der Webserver Apache nach <code>/var/log/apache2/</code>. Programme schicken ihre Meldungen über den Socket <code>/dev/log</code>, eine besondere Datei, in die sie Meldungen einwerfen (<a href="#zusammenspiel">Zusammenspiel</a>). Dazu kommen der Kernel und alles, was ein Dienst auf Standard- und Fehlerausgabe schreibt (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#kanaele">103.4 › Kanäle</a>).</p>
+<p>journald speichert sie mit Zusatzangaben wie Dienst, Prozessnummer und Priorität in <strong>binären</strong> Dateien (binary): Das ist kein lesbarer Text, <code>less</code> zeigt nur Zeichensalat. Lesen kann man das Journal deshalb nur mit <code>journalctl</code>. Der Vorteil der Zusatzangaben: Du filterst nach Start, Dienst, Priorität und Zeit, ohne zu wissen, in welcher Datei etwas steht.</p>
+<p><code>journalctl</code> ohne Option zeigt das ganze Journal, soweit du es sehen darfst (<a href="#wer-sieht-was">Wer sieht was</a>), <strong>älteste Meldung zuerst</strong>, im Blätterprogramm (pager) <code>less</code> (q beendet). Die Zeilen sind gebaut wie in <code>/var/log/syslog</code> (<a href="#logger">Zeilenaufbau</a>), nur mit der Zeit in der Kurzform <code>Dec 04 08:02:11</code>.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wer darf welche Meldungen sehen? — <a href="#wer-sieht-was">Wer sieht was</a></li>
+<li>Wie finde ich die richtige Meldung? — <a href="#filtern">Filtern</a></li>
+</ul>
+<h3 id="wer-sieht-was">Wer was sieht</h3>
+<p>Jedes Konto sieht mit <code>journalctl</code> seine eigenen Meldungen. Alle Meldungen sehen root und die Mitglieder der Gruppe <code>systemd-journal</code>, außerdem der Gruppen <code>adm</code> und <code>wheel</code> (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#gruppen">104.5 › Gruppen</a>). In die Gruppe kommt ein Konto mit <code>sudo usermod -aG systemd-journal anna</code>, wirksam nach der nächsten Anmeldung (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#zusatzgruppen">107.1 › Zusatzgruppen</a>). Die Beispiele benutzen <code>sudo</code>.</p>
+<h3 id="filtern">Filtern</h3>
+<p>In der Grafik oben sind das die Filter in der Mitte. Die vier aus dem Lernziel sind Start, Priorität, Zeit und Dienst. Filter lassen sich kombinieren; dann muss jede Meldung alle erfüllen.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl -b</code> · <code>journalctl -b -1</code></span></div><div class="befehl-text">Meldungen seit diesem Start · des vorigen Starts (boot)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl -p err</code></span></div><div class="befehl-text">diese Priorität und wichtiger; acht Stufen von <code>emerg</code> (0) bis <code>debug</code> (7), die kleinere Zahl ist wichtiger (<a href="#prioritaet">Priorität</a>); auch als Zahl: <code>-p 3</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl --since "2026-12-04 09:00" --until "2026-12-04 10:00"</code></span></div><div class="befehl-text">Zeitraum; Datum allein heißt 00:00 Uhr; auch <code>today</code>, <code>yesterday</code>, <code>"1 hour ago"</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl -u ssh.service</code></span></div><div class="befehl-text">nur dieser Dienst (unit); <code>.service</code> darf fehlen</div></div></div>
+<p><strong>Praxis 1: ein Dienst</strong></p>
+<p>Wir sehen uns die Meldungen des SSH-Servers an (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo journalctl -u ssh</span></span>
+<span class="t-zeile t-aus">Dec 04 08:02:11 pc1 systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...</span>
+<span class="t-zeile t-aus">Dec 04 08:02:11 pc1 sshd[612]: Server listening on 0.0.0.0 port 22.</span>
+<span class="t-zeile t-aus">Dec 04 08:02:11 pc1 systemd[1]: Started ssh.service - OpenBSD Secure Shell server.</span>
+<span class="t-zeile t-aus">Dec 04 09:14:37 pc1 sshd-session[1840]: Accepted password for anna from 192.168.1.30 port 51544 ssh2</span></code></pre></div>
+<ul>
+<li><strong><code>systemd[1]: Starting</code> und <code>Started</code>:</strong> Zu einem Dienst gehören auch die Meldungen, die systemd über ihn schreibt.</li>
+<li><strong><code>sshd[612]</code>:</strong> Der SSH-Server heißt als Programm <code>sshd</code>, als Dienst auf Debian <code>ssh.service</code>, auf Red Hat <code>sshd.service</code>.</li>
+<li><strong><code>sshd-session[1840]</code>:</strong> Seit OpenSSH 9.8 meldet sich jede Anmeldung so.</li>
+</ul>
+<p><strong>Praxis 2: nur Fehler seit diesem Start</strong></p>
+<p>Jetzt <code>sudo journalctl -b -p err</code>: nur Fehler und Schlimmeres seit diesem Start (erwartete Ausgabe).</p>
+<p><strong>Was erwartest du?</strong> Kommen in der Ausgabe Meldungen mit der Priorität <code>warning</code> vor?</p>
+<details>
+<summary>Antwort</summary>
+<p>Nein: <code>-p err</code> zeigt <code>err</code> und Wichtigeres; <code>warning</code> (4) ist weniger wichtig als <code>err</code> (3).</p>
+</details>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo journalctl -b -p err</span></span>
+<span class="t-zeile t-aus">Dec 04 08:02:09 pc1 kernel: ACPI Error: AE_NOT_FOUND, While resolving a named reference package element (20240827/dspkginit-438)</span>
+<span class="t-zeile t-aus">Dec 04 09:20:02 pc1 systemd[1]: Failed to start backup.service - Nächtliche Sicherung.</span></code></pre></div>
+<ul>
+<li><strong>Beide Zeilen haben die Priorität <code>err</code> oder wichtiger:</strong> ein Fehler des Kernels und ein Dienst, der nicht startete.</li>
+<li><strong>Warnungen und Hinweise fallen weg.</strong></li>
+</ul>
+<p><strong>Praxis 3: Filter kombinieren</strong></p>
+<p>Für die Zeit versteht <code>journalctl</code> auch Wörter (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo journalctl -u ssh --since today</span></span>
+<span class="t-zeile t-aus">Dec 04 08:02:11 pc1 systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...</span>
+<span class="t-zeile t-aus">Dec 04 08:02:11 pc1 sshd[612]: Server listening on 0.0.0.0 port 22.</span>
+<span class="t-zeile t-aus">Dec 04 08:02:11 pc1 systemd[1]: Started ssh.service - OpenBSD Secure Shell server.</span>
+<span class="t-zeile t-aus">Dec 04 09:14:37 pc1 sshd-session[1840]: Accepted password for anna from 192.168.1.30 port 51544 ssh2</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo journalctl -u ssh --since &quot;1 hour ago&quot; -p warning</span></span>
+<span class="t-zeile t-aus">-- No entries --</span></code></pre></div>
+<ul>
+<li><strong><code>today</code></strong> heißt „seit heute 00:00“, ebenso gibt es <code>yesterday</code> und Angaben wie <code>"1 hour ago"</code>.</li>
+<li><strong><code>-- No entries --</code>:</strong> Keine Meldung passt — der SSH-Server hat in der letzten Stunde nichts Wichtiges gemeldet.</li>
+</ul>
+<p>Für den Alltag kommen Befehle dazu, die die Ansicht steuern. <code>-n</code> hast du schon im Beispiel zu <a href="#systemd-cat">systemd-cat</a> gesehen, <code>-e</code> kommt beim <a href="#rettung">Rettungssystem</a>; <code>-f</code> und <code>-r</code> haben hier kein eigenes Beispiel; sie stehen zum Nachschlagen und werden wie alles Plus gelernt.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl -f</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">neue Meldungen laufend zeigen (<em>follow</em>), wie <code>tail -f</code>; Ende mit Strg+C</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl -n 20</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">nur die letzten 20 Meldungen; ohne Zahl 10</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl -r</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">neueste Meldung zuerst (<em>reverse</em>)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl -e</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">im Blätterprogramm (pager) gleich ans Ende springen</div></div></div>
+<p>Dazu kommen weitere Filter (Plus); auch sie haben kein eigenes Beispiel und stehen zum Nachschlagen da:</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl -k</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">nur Meldungen des Kernels aus diesem Start</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl --list-boots</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Liste der Starts mit Nummer (0 = dieser, -1 = voriger), Kennung und Zeitraum (<a href="a101_lt_02-das-system-starten.html#journalctl">101.2</a>)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl /usr/sbin/sshd</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Pfad eines Programms: nur seine Meldungen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl _PID=612</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">nach einem Feld des Journals: <code>_PID=</code> Prozessnummer (die Zahl in <code>sshd[612]:</code>), <code>PRIORITY=3</code> Priorität als Zahl, <code>SYSLOG_FACILITY=10</code> Facility als Zahl (10 = <code>authpriv</code>, <a href="#facility">Facility</a>)</div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfall bei <code>journalctl</code>.</p>
+<ul>
+<li><strong><code>-b -1</code> geht nur,</strong> wenn das Journal frühere Starts aufhebt, also dauerhaft gespeichert ist (<a href="#speichern">Speichern</a>).</li>
+</ul>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Wer sieht was?</div><div class="legende-text">jedes Konto seine eigenen Meldungen; alle: root und die Gruppe <code>systemd-journal</code> (auch <code>adm</code>, <code>wheel</code>)</div></div><div class="legende-zeile"><div class="legende-ding">Wie finde ich die richtige Meldung?</div><div class="legende-text"><code>-b</code> Start, <code>-p</code> Priorität, <code>--since</code>/<code>--until</code> Zeit, <code>-u</code> Dienst; kombinierbar</div></div></div>
+</blockquote>
+
+<p><strong>Kurz-Check</strong></p>
+<ol>
+<li>Welcher Befehl zeigt nur Fehler und Schlimmeres seit dem aktuellen Start?</li>
+<li>Wer sieht mit <code>journalctl</code> alle Meldungen?</li>
+</ol>
+<details>
+<summary>Antworten</summary>
+<ol>
+<li><code>sudo journalctl -b -p err</code> (ohne <code>sudo</code> nur die eigenen Meldungen).</li>
+<li>root und die Mitglieder der Gruppe <code>systemd-journal</code> (auch <code>adm</code>, <code>wheel</code>); jedes andere Konto nur seine eigenen.</li>
+</ol>
+</details>
+<section class="erg-stoff erg-abschnitt"><h3 id="journalctl-ergaenzung">journalctl <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Tasten im Blätterprogramm:</strong> Bild auf/ab, <code>&lt;</code> an den Anfang, <code>&gt;</code> ans Ende, <code>/</code> und <code>?</code> suchen vorwärts und rückwärts, <code>n</code> und <code>N</code> springen zum nächsten Treffer.</li>
+<li><strong>Weitere Felder:</strong> <code>_UID=</code> (Benutzernummer), <code>_BOOT_ID=</code>, <code>_TRANSPORT=</code> (wie die Meldung kam: <code>syslog</code>, <code>journal</code>, <code>stdout</code>, <code>kernel</code> …). Felder ohne Unterstrich wie <code>PRIORITY=</code> setzt der Absender, Felder mit Unterstrich ergänzt journald.</li>
+<li><strong>Felder kombinieren:</strong> Verschiedene Felder müssen alle passen (UND). Dasselbe Feld zweimal, etwa <code>_PID=1 _PID=612</code>, heißt: eines von beiden (ODER); ein einzelnes <code>+</code> zwischen zwei Gruppen ebenso.</li>
+<li><strong>Bereich von Prioritäten:</strong> <code>-p warning..crit</code> zeigt nur die Stufen 4 bis 2.</li>
+</ul>
+</section><h2 id="speichern" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Das Journal speichern und aufräumen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ③ und ④ im <a href="#gesamtbild">Gesamtbild</a>: wo das Journal liegt, wie groß es werden darf und wie man es aus einem fremden System liest.</p>
+<p>Nach einem Neustart sind die Meldungen von gestern weg — oder das Journal füllt die Platte. Beides stellst du ein: journald speichert <strong>flüchtig</strong> im Arbeitsspeicher oder <strong>dauerhaft</strong> auf der Platte, und es räumt alte Dateien selbst weg.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 320" role="img" aria-label="Oben der Lebenslauf einer Journaldatei: Eine Meldung von Kernel oder Diensten kommt in die aktive Datei, die gerade beschrieben wird. Ist sie voll, wird sie archiviert. Archivierte Dateien werden gelöscht, die älteste zuerst: automatisch, wenn SystemMaxUse= erreicht ist, oder von Hand mit journalctl --vacuum. Unten ein Rahmen: Storage= bestimmt, wo die Dateien liegen, unter /run/log/journal im Arbeitsspeicher, nach dem Neustart weg, oder unter /var/log/journal auf der Platte, wo sie bleiben. Daneben journalctl -D, das das Journal einer fremden Platte liest.">
+<defs><marker id="pf108c5" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="20" width="130" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="85" y="43" font-weight="700">Meldung</text>
+<text x="85" y="62" font-size="11" fill="#C4CAD9">Kernel, Dienste</text>
+<rect x="180" y="20" width="140" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="250" y="43" font-weight="700">aktive Datei</text>
+<text x="250" y="62" font-size="11" fill="#C4CAD9">wird beschrieben</text>
+<rect x="350" y="20" width="140" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="420" y="43" font-weight="700">archiviert</text>
+<text x="420" y="62" font-size="11" fill="#C4CAD9">voll: abgeschlossen</text>
+<rect x="520" y="20" width="140" height="56" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="590" y="43" font-weight="700">gelöscht</text>
+<text x="590" y="62" font-size="11" fill="#C4CAD9">älteste zuerst</text>
+<rect x="350" y="120" width="140" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="420" y="140">automatisch</text>
+<text x="420" y="158" font-family="monospace" font-size="11" fill="#C4CAD9">SystemMaxUse=</text>
+<rect x="520" y="120" width="140" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="590" y="140">von Hand</text>
+<text x="590" y="158" font-family="monospace" font-size="11" fill="#C4CAD9">--vacuum-…</text>
+<rect x="20" y="200" width="640" height="105" rx="10" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="40" y="222" text-anchor="start" font-weight="700">Storage= bestimmt, wo die Dateien liegen</text>
+<rect x="40" y="236" width="250" height="54" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="165" y="257" font-family="monospace" font-size="11.5">/run/log/journal</text>
+<text x="165" y="276" font-size="11" fill="#C4CAD9">Arbeitsspeicher, nach Neustart weg</text>
+<rect x="310" y="236" width="170" height="54" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="395" y="257" font-family="monospace" font-size="11.5">/var/log/journal</text>
+<text x="395" y="276" font-size="11" fill="#C4CAD9">Platte, bleibt</text>
+<rect x="500" y="236" width="145" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="572" y="257" font-family="monospace" font-size="11.5">journalctl -D</text>
+<text x="572" y="276" font-size="11" fill="#C4CAD9">fremde Platte lesen</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="150" y1="48" x2="176" y2="48" stroke="#E8EDF5" marker-end="url(#pf108c5)"/>
+<line x1="320" y1="48" x2="346" y2="48" stroke="#7FC8A9" marker-end="url(#pf108c5)"/>
+<line x1="490" y1="48" x2="516" y2="48" stroke="#5E6A80" marker-end="url(#pf108c5)"/>
+<path d="M420 120 L420 100 L560 100 L560 80" stroke="#E9AE93" marker-end="url(#pf108c5)"/>
+<line x1="620" y1="120" x2="620" y2="80" stroke="#E9AE93" marker-end="url(#pf108c5)"/>
+<line x1="250" y1="76" x2="250" y2="198" stroke="#7FC8A9" stroke-width="1" stroke-dasharray="3 3"/>
+</g>
+</svg>
+<figcaption>Oben der Lebenslauf einer Journaldatei, unten ihr Ort. Die vier Teile — Ort, Grenze, Aufräumen von Hand, fremde Platte — sind die vier Unterabschnitte.</figcaption>
+</figure>
+
+<p>Wie die Grafik oben zeigt, schreibt journald jede Meldung in eine <strong>aktive</strong> Datei, etwa <code>/var/log/journal/…/system.journal</code>. Ist sie voll oder alt genug, schließt er sie ab — sie wird <strong>archiviert</strong> (archived) — und beginnt eine neue. Das ist journalds eigene Rotation, wie ein volles Buch der Poststelle, das ins Regal kommt; logrotate fasst das Journal nicht an.</p>
+<p>Archivierte Dateien verschwinden wieder: journald löscht sie automatisch, die ältesten zuerst, sobald die Grenze <code>SystemMaxUse=</code> erreicht ist (weitere Grenzen in der <a href="#speichern-ergaenzung">Ergänzung</a>); von Hand geht es mit <code>journalctl --vacuum-…</code>. Ort (<code>Storage=</code>) und Grenze stehen in <strong><code>/etc/systemd/journald.conf</code></strong> (fehlt sie, siehe die Box am Kapitelende).</p>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Wo liegt das Journal? — <a href="#storage">Storage=</a></li>
+<li>Wie groß darf es werden? — <a href="#groesse">Größe</a></li>
+<li>Wie räume ich von Hand auf? — <a href="#vacuum">Vacuum</a></li>
+<li>Wie lese ich das Journal eines kaputten Rechners? — <a href="#rettung">Rettungssystem</a></li>
+</ul>
+<h3 id="storage">Flüchtig oder dauerhaft: <code>Storage=</code></h3>
+<p>In der Grafik oben ist das der Rahmen unten. Das steuert <strong><code>Storage=</code></strong>.</p>
+<p>In <code>journald.conf</code> sind alle Einstellungen als Kommentar mit ihrem Vorgabewert eingetragen. Wer eine ändert, entfernt das <code>#</code> und setzt den Wert, mit einem Editor als root, etwa <code>sudo nano /etc/systemd/journald.conf</code> (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#andere-editoren">103.8 › Editoren</a>).</p>
+<div class="legende"><div class="legende-kopf"><span>Wert von Storage=</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>volatile</code></div><div class="legende-text">nur im Arbeitsspeicher, unter <code>/run/log/journal/</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>persistent</code></div><div class="legende-text">auf der Platte, unter <code>/var/log/journal/</code>; legt den Ordner an, wenn er fehlt</div></div><div class="legende-zeile"><div class="legende-ding"><code>auto</code></div><div class="legende-text">auf der Platte, <strong>wenn</strong> <code>/var/log/journal/</code> existiert, sonst im Arbeitsspeicher; Vorgabe</div></div><div class="legende-zeile"><div class="legende-ding"><code>none</code></div><div class="legende-text">nichts speichern; Weiterleiten an rsyslog (<a href="#zusammenspiel">Zusammenspiel</a>) geht trotzdem</div></div></div>
+<p><strong>Praxis 1: zwei geänderte Werte</strong></p>
+<p>Der Auszug zeigt zwei geänderte Werte; die Grenze <code>SystemMaxUse=</code> kommt im nächsten Abschnitt.</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/systemd/journald.conf — Auszug, Lehrbuch-Rechner</span></div><pre><code class="language-bash">[Journal]
+Storage=persistent
+SystemMaxUse=500M
+#RuntimeMaxUse=
+</code></pre></div>
+<ul>
+<li><strong><code>#RuntimeMaxUse=</code>:</strong> Das <code>#</code> macht die Zeile zum Kommentar; es gilt weiter der Vorgabewert.</li>
+</ul>
+<p>Erst ein Neustart von journald liest die geänderte Datei:</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo systemctl restart systemd-journald</code></span></div><div class="befehl-text"><code>journald.conf</code> neu einlesen; nach jeder Änderung nötig</div></div></div>
+<p><strong>Praxis 2: dauerhaft machen bei <code>Storage=auto</code></strong></p>
+<p>Fehlt der Ordner, etwa nach einer Minimalinstallation, bleibt das Journal flüchtig. Weil <code>auto</code> nur prüft, ob es den Ordner gibt, genügen zwei Befehle — ohne die Datei anzufassen:</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkdir /var/log/journal</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl restart systemd-journald</span></span></code></pre></div>
+<p>Darunter legt journald einen Ordner an, der wie die <strong>Maschinen-Kennung</strong> heißt (erwartete Ausgabe):</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /var/log/journal/</span></span>
+<span class="t-zeile t-aus">3f2a9c71d04e4b8e9a6c2b15e7d80f44</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/machine-id</span></span>
+<span class="t-zeile t-aus">3f2a9c71d04e4b8e9a6c2b15e7d80f44</span></code></pre></div>
+<ul>
+<li><strong>Die Maschinen-Kennung</strong> (machine ID) in <code>/etc/machine-id</code> ist eine eindeutige Kennung aus 32 Hexadezimalzeichen, die bei der Installation entsteht. Das Journal legt seine Dateien in einen Ordner mit diesem Namen.</li>
+</ul>
+<h3 id="groesse">Wie groß es werden darf</h3>
+<p>In der Grafik oben ist das der Kasten „automatisch“.</p>
+<p>Zwei Einträge in <code>journald.conf</code> begrenzen den Platz; wie viel gerade belegt ist, zeigt <code>journalctl</code>.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>journald.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>SystemMaxUse=500M</code></span></div><div class="befehl-text">das dauerhafte Journal darf höchstens so viel belegen; dann löscht journald die ältesten Dateien</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>RuntimeMaxUse=100M</code></span></div><div class="befehl-text">dasselbe für das flüchtige Journal</div></div></div>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo journalctl --disk-usage</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">zeigt, wie viel das Journal gerade belegt</div></div></div>
+<p>Ein Beispiel (erwartete Ausgabe):</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo journalctl --disk-usage</span></span>
+<span class="t-zeile t-aus">Archived and active journals take up 56.0M in the file system.</span></code></pre></div>
+<ul>
+<li><strong><code>56.0M</code>:</strong> aktive und archivierte Dateien zusammen.</li>
+</ul>
+<h3 id="vacuum">Alte Daten löschen: <code>--vacuum</code></h3>
+<p>In der Grafik oben ist das der Kasten „von Hand“.</p>
+<p>Die <code>--vacuum</code>-Optionen löschen archivierte Dateien, die älteste zuerst, bis die Bedingung erfüllt ist. Sie räumen <strong>einmal</strong> auf; eine dauerhafte Grenze setzt <code>SystemMaxUse=</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo journalctl --vacuum-size=100M</code></span></div><div class="befehl-text">löschen, bis höchstens 100 MiB übrig sind (Einheiten <code>K</code>, <code>M</code>, <code>G</code>)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo journalctl --vacuum-time=2weeks</code></span></div><div class="befehl-text">löschen, bis nichts Älteres als zwei Wochen übrig ist (auch <code>10d</code>, <code>1months</code>)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo journalctl --vacuum-files=5</code></span></div><div class="befehl-text">löschen, bis höchstens fünf archivierte Dateien übrig sind</div></div></div>
+<p>Ein Beispiel (erwartete Ausgabe, gekürzt):</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo journalctl --vacuum-size=40M</span></span>
+<span class="t-zeile t-aus">Deleted archived journal /var/log/journal/3f2a9c71d04e4b8e9a6c2b15e7d80f44/system@9b1f04c2a6d84e0f8c3a7e5d2b1c4f60-0000000000001a2b-0006196a0a1b2c3d.journal (8.0M).</span>
+<span class="t-zeile t-aus">Deleted archived journal /var/log/journal/3f2a9c71d04e4b8e9a6c2b15e7d80f44/system@9b1f04c2a6d84e0f8c3a7e5d2b1c4f60-0000000000003c4d-0006196b4c5d6e7f.journal (8.0M).</span>
+<span class="t-zeile t-aus">Vacuuming done, freed 16.0M of archived journals from /var/log/journal/3f2a9c71d04e4b8e9a6c2b15e7d80f44.</span></code></pre></div>
+<ul>
+<li><strong>Jede Zeile <code>Deleted archived journal</code></strong> ist eine gelöschte Datei mit ihrer Größe; die letzte Zeile zählt zusammen.</li>
+<li><strong>Die gerade beschriebene Datei</strong> bleibt immer stehen.</li>
+</ul>
+<h3 id="rettung">Aus dem Rettungssystem: <code>journalctl -D</code></h3>
+<p>In der Grafik oben ist das der Kasten unten rechts.</p>
+<p>Ein Rechner startet nicht mehr. Du startest ihn von einem Rettungsmedium, etwa einem Live-USB-Stick, und hängst seine Platte unter <code>/mnt</code> ein (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3 › mount</a>). Ein einfaches <code>journalctl</code> zeigt jetzt das Journal des <strong>Rettungssystems</strong>: Es sucht unter <code>/var/log/journal/</code> nach dem Ordner mit der <strong>eigenen</strong> Maschinen-Kennung. Das Journal des kranken Rechners liegt aber unter <code>/mnt/var/log/journal/</code> und trägt eine andere Kennung.</p>
+<p>Also nennst du das Verzeichnis ausdrücklich:</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo journalctl -D /mnt/var/log/journal</code></span></div><div class="befehl-text">liest alle Journaldateien in diesem Verzeichnis und in den Ordnern der Maschinen-Kennung darunter (<em>directory</em>, lang <code>--directory=</code>)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl --file DATEI</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">liest eine einzelne Journaldatei; so geht es auch mit einer Kopie des Journals auf einem anderen Rechner</div></div></div>
+<p>Mit <code>-e</code> springst du gleich ans Ende:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span></div><pre><code class="language-bash">sudo journalctl -D /mnt/var/log/journal -e
+</code></pre></div>
+<ul>
+<li><strong>Die letzten Meldungen vor dem Ausfall</strong> stehen jetzt unten auf dem Bildschirm.</li>
+<li><strong>Die Filter gelten wie sonst.</strong> Vorsicht: Der Start mit dem Ausfall ist der letzte in diesem Journal, <code>-b -0</code>; <code>-b -1</code> ist hier der vorletzte, denn der Start des Rettungssystems steht nicht darin.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Wo liegt das Journal?</div><div class="legende-text"><code>Storage=</code> in <code>journald.conf</code>: <code>volatile</code> (<code>/run/log/journal</code>), <code>persistent</code> (<code>/var/log/journal</code>, legt an), <code>auto</code> (dauerhaft, wenn der Ordner da ist), <code>none</code>; danach <code>systemctl restart systemd-journald</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie groß darf es werden?</div><div class="legende-text"><code>SystemMaxUse=</code>, <code>RuntimeMaxUse=</code>; belegt: <code>journalctl --disk-usage</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie räume ich von Hand auf?</div><div class="legende-text"><code>journalctl --vacuum-size/-time/-files</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie lese ich ein fremdes Journal?</div><div class="legende-text"><code>journalctl -D /mnt/var/log/journal</code></div></div></div>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian 13 speichert schon ohne Änderung dauerhaft, weil es <code>/var/log/journal</code> anlegt. ⚠️ vor Einsatz verifizieren: Neuere systemd-Fassungen legen die Vorlage nur noch unter <code>/usr/lib/systemd/journald.conf</code> ab; fehlt <code>/etc/systemd/journald.conf</code>, legt man sie mit der Zeile <code>[Journal]</code> selbst an (Quelle unklar, Stand 04.12.2026).</p>
+</blockquote>
+
+<p><strong>Kurz-Check</strong></p>
+<ol>
+<li>Was tust du bei <code>Storage=auto</code>, damit das Journal dauerhaft wird?</li>
+<li>Wie liest du im Rettungssystem das Journal der Platte unter <code>/mnt</code>?</li>
+</ol>
+<details>
+<summary>Antworten</summary>
+<ol>
+<li><code>sudo mkdir /var/log/journal</code>, dann <code>sudo systemctl restart systemd-journald</code>.</li>
+<li><code>sudo journalctl -D /mnt/var/log/journal</code>.</li>
+</ol>
+</details>
+<section class="erg-stoff erg-abschnitt"><h3 id="speichern-ergaenzung">Speichern <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Vorgabe der Größe:</strong> Ohne <code>SystemMaxUse=</code> nimmt journald höchstens 10 % des Dateisystems, aber nicht mehr als 4 GiB.</li>
+<li><strong>Weitere Grenzen:</strong> <code>SystemKeepFree=</code> (so viel Platz bleibt frei, Vorgabe 15 %), <code>SystemMaxFileSize=</code> (Größe einer einzelnen Datei), <code>SystemMaxFiles=</code> (Zahl der Dateien), <code>MaxRetentionSec=</code> (Höchstalter).</li>
+<li><strong>Abschließen erzwingen:</strong> <code>journalctl --rotate</code> archiviert die aktiven Dateien; zusammen mit <code>--vacuum-…</code> lässt sich so alles löschen. <code>--flush</code> schreibt das flüchtige Journal auf die Platte, <code>--verify</code> prüft die Dateien auf Beschädigung.</li>
+<li><strong>Dateinamen:</strong> <code>system.journal</code> für das System, <code>user-1000.journal</code> je angemeldetem Konto; eine beschädigte Datei bekommt ein <code>~</code> angehängt.</li>
+<li><strong>Ergänzungsdateien:</strong> Statt <code>journald.conf</code> zu ändern, kann man eine eigene Datei unter <code>/etc/systemd/journald.conf.d/*.conf</code> anlegen.</li>
+<li><strong><code>-m</code></strong> führt die Journale mehrerer Rechner zusammen, <strong><code>--root</code></strong> liest unter dem Wurzelverzeichnis eines anderen Systems.</li>
+<li>In neueren systemd-Fassungen als der von Debian 13 ist <code>persistent</code> schon die Vorgabe.</li>
+</ul>
+</section><h2 id="zusammenspiel" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">rsyslog und journald zusammen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ⑤ im <a href="#gesamtbild">Gesamtbild</a>: Wie rsyslog an die Meldungen kommt, wenn journald sie zuerst annimmt. rsyslog selbst und seine Datei <code>rsyslog.conf</code> folgen in <a href="#rsyslog">⑥</a>.</p>
+<p>Dieselbe Meldung steht im Journal und in <code>/var/log/syslog</code> — wie kommt sie an beide Orte? Sie landet zuerst im <strong>Journal</strong>; <strong>rsyslog</strong> bekommt eine <strong>Kopie</strong>, auf einem von zwei Wegen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 230" role="img" aria-label="Ein Programm, etwa logger, wirft seine Meldung in den Socket /dev/log. Dort nimmt sie journald an, die Poststelle, und schreibt sie ins Journal, das Buch der Poststelle. Rechts rsyslog, der Sortierer, bekommt eine Kopie auf einem von zwei Wegen: Weg 1, journald reicht sie mit ForwardToSyslog=yes weiter. Weg 2, rsyslog liest das Journal selbst mit dem Modul imjournal.">
+<defs><marker id="pf108c6" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="30" font-size="11" fill="#C4CAD9">Fast jede Meldung landet zuerst bei journald; rsyslog bekommt eine Kopie</text>
+<rect x="20" y="80" width="130" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="85" y="101" font-weight="700">Programm</text>
+<text x="85" y="118" font-size="11" fill="#C4CAD9">etwa logger</text>
+<rect x="170" y="80" width="110" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="225" y="101" font-family="monospace" font-size="11.5">/dev/log</text>
+<text x="225" y="118" font-size="11" fill="#C4CAD9">Socket</text>
+<rect x="300" y="80" width="150" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="375" y="101" font-weight="700">journald</text>
+<text x="375" y="118" font-size="11" fill="#C4CAD9">Poststelle</text>
+<rect x="300" y="165" width="150" height="46" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="375" y="185" font-weight="700">Journal</text>
+<text x="375" y="202" font-size="11" fill="#C4CAD9">Buch der Poststelle</text>
+<rect x="520" y="80" width="140" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="590" y="101" font-weight="700">rsyslog</text>
+<text x="590" y="118" font-size="11" fill="#C4CAD9">Sortierer</text>
+<text x="485" y="70" font-size="11" fill="#C4CAD9">Weg 1: ForwardToSyslog=yes</text>
+<text x="522" y="222" font-size="11" fill="#C4CAD9">Weg 2: rsyslog liest selbst (imjournal)</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="150" y1="105" x2="166" y2="105" stroke="#E8EDF5" marker-end="url(#pf108c6)"/>
+<line x1="280" y1="105" x2="296" y2="105" stroke="#E8EDF5" marker-end="url(#pf108c6)"/>
+<line x1="375" y1="130" x2="375" y2="161" stroke="#7FC8A9" marker-end="url(#pf108c6)"/>
+<line x1="450" y1="98" x2="516" y2="98" stroke="#C9A24B" marker-end="url(#pf108c6)"/>
+<path d="M454 188 L590 188 L590 134" stroke="#C9A24B" stroke-dasharray="5 4" marker-end="url(#pf108c6)"/>
+</g>
+</svg>
+<figcaption>Erst journald, dann rsyslog. Welchen der zwei Wege eine Distribution nimmt, steht in der Box unten.</figcaption>
+</figure>
+
+<p><code>/dev/log</code> kennst du aus <a href="#logger">logger</a>: ein <strong>Socket</strong> (socket), also eine besondere Datei, über die Programme einander Daten schicken. Programme, die das syslog-Verfahren benutzen — auch <code>logger</code> —, schreiben ihre Meldungen dorthin.</p>
+<p>Der Kernel meldet über <code>/dev/kmsg</code>, die Schnittstelle zu seinem Ringpuffer (<a href="a101_lt_02-das-system-starten.html#dmesg">101.2 › dmesg</a>). Auf systemd-Systemen liest journald beide Stellen, <code>/dev/log</code> und <code>/dev/kmsg</code>; was dort ankommt, nimmt also zuerst die Poststelle an.</p>
+<p>Der Sortierer rsyslog bekommt seine Kopie entweder von journald gereicht oder holt sie sich aus dem Journal. <code>ForwardToSyslog=</code> ist in systemd von Haus aus <code>no</code>; die Distributionen sorgen selbst dafür, dass rsyslog seine Kopie bekommt. Wie, zeigt die Box unten.</p>
+<div class="befehle befehle--datei"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>ForwardToSyslog=yes</code></span></div><div class="befehl-text">Weg 1, in <code>journald.conf</code>: journald gibt jede Meldung an einen Socket weiter, an dem rsyslog lauscht</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>module(load="imjournal")</code></span></div><div class="befehl-text">Weg 2, in <code>rsyslog.conf</code>: rsyslog liest selbst die Journaldateien, mit diesem Zusatzbaustein (Modul); dafür darf <code>Storage=</code> nicht <code>none</code> sein</div></div></div>
+<p>Warum beides? Das Journal ist reichhaltig und bequem zu filtern. Textdateien lesen dagegen alle Werkzeuge, und rsyslog schickt Meldungen leicht an einen zentralen Protokollrechner.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Erst journald (immer, <code>/dev/log</code>), dann rsyslog (wenn installiert): per <code>ForwardToSyslog=yes</code> oder per <code>imjournal</code>.</p>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Red Hat installiert rsyslog mit und lässt es das Journal mit <code>imjournal</code> lesen; so entstehen <code>/var/log/messages</code> und <code>/var/log/secure</code>. Debian installiert rsyslog seit Version 12 nicht mehr. Wer rsyslog nachinstalliert (<code>sudo apt install rsyslog</code>), bekommt die Textdateien zusätzlich; ⚠️ vor Einsatz verifizieren: Debian schaltet dafür die Weiterleitung an rsyslog ein (Quelle unklar, Stand 04.12.2026).</p>
+</blockquote>
+
+<p><strong>Kurz-Check</strong></p>
+<ol>
+<li>Wer nimmt eine Meldung von <code>logger</code> zuerst an?</li>
+<li>Auf welchen zwei Wegen bekommt rsyslog seine Kopie?</li>
+</ol>
+<details>
+<summary>Antworten</summary>
+<ol>
+<li>journald, über den Socket <code>/dev/log</code>.</li>
+<li><code>ForwardToSyslog=yes</code> in <code>journald.conf</code> oder das Modul <code>imjournal</code> in <code>rsyslog.conf</code>.</li>
+</ol>
+</details>
+<section class="erg-stoff erg-abschnitt"><h3 id="zusammenspiel-ergaenzung">Zusammenspiel <span class="merker-erg">Ergänzung</span></h3>
+<p>journald kann Meldungen auch anders weiterleiten: <code>ForwardToConsole=yes</code> mit <code>TTYPath=/dev/tty5</code> schreibt sie auf eine Konsole, <code>ForwardToWall=yes</code> (Vorgabe für Notfälle) an alle angemeldeten Benutzer, <code>ForwardToKMsg=</code> in den Ringpuffer des Kernels.</p>
+</section><h2 id="rsyslog" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">rsyslog: Meldungen sortieren</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ⑥ im <a href="#gesamtbild">Gesamtbild</a>: Die Kopie aus ⑤ kommt hier an — welche Meldung in welche Datei kommt und wie du die Dateien liest.</p>
+<p>Ein Sicherungsskript soll seine Meldungen in eine eigene Datei schreiben, nicht zwischen alle anderen. Das entscheidet <strong>rsyslog</strong>: Er prüft jede Meldung gegen seine <strong>Regeln</strong>, und eine Regel sagt: Diese Meldungen kommen in jenes Fach.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 225" role="img" aria-label="Links eine Meldung mit drei Angaben: Facility local0, Priorität warning, Text Platte fast voll. In der Mitte eine Regel aus zwei Teilen: links der Selektor local0.*, rechts die Aktion sicherung.log. Rechts die zwei möglichen Ziele: eine Datei unter /var/log oder ein anderer Rechner, mit @ per UDP oder @@ per TCP. Darunter: Passt der Selektor zu Facility und Priorität der Meldung, führt rsyslog die Aktion aus; eine Meldung kann auf mehrere Regeln passen.">
+<defs><marker id="pf108c2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="40" width="200" height="110" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="120" y="64" font-weight="700">Meldung</text>
+<text x="120" y="88" font-size="11" fill="#C4CAD9">Facility: local0</text>
+<text x="120" y="108" font-size="11" fill="#C4CAD9">Priorität: warning</text>
+<text x="120" y="128" font-size="11" fill="#C4CAD9">Text: Platte fast voll</text>
+<rect x="250" y="40" width="250" height="110" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="375" y="64" font-weight="700">Regel</text>
+<rect x="265" y="80" width="105" height="56" rx="4" fill="none" stroke="#C9A24B" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="317" y="101" font-size="11">Selektor</text>
+<text x="317" y="122" font-family="monospace" font-size="11">local0.*</text>
+<rect x="382" y="80" width="105" height="56" rx="4" fill="none" stroke="#C9A24B" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="434" y="101" font-size="11">Aktion</text>
+<text x="434" y="122" font-family="monospace" font-size="11">sicherung.log</text>
+<rect x="530" y="30" width="130" height="52" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="595" y="52">Datei</text>
+<text x="595" y="70" font-family="monospace" font-size="11" fill="#C4CAD9">/var/log/…</text>
+<rect x="530" y="108" width="130" height="52" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="595" y="130">anderer Rechner</text>
+<text x="595" y="148" font-family="monospace" font-size="11" fill="#C4CAD9">@ UDP · @@ TCP</text>
+<text x="340" y="185" font-size="11" fill="#C4CAD9">Passt der Selektor zu Facility und Priorität der Meldung, führt rsyslog die Aktion aus.</text>
+<text x="340" y="205" font-size="11" fill="#C4CAD9">Eine Meldung kann auf mehrere Regeln passen und landet dann mehrfach.</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="220" y1="95" x2="246" y2="95" stroke="#E8EDF5" marker-end="url(#pf108c2)"/>
+<line x1="500" y1="80" x2="526" y2="60" stroke="#C9A24B" marker-end="url(#pf108c2)"/>
+<line x1="500" y1="110" x2="526" y2="130" stroke="#C9A24B" marker-end="url(#pf108c2)"/>
+</g>
+</svg>
+<figcaption>Eine Regel besteht aus Selektor (welche Meldungen?) und Aktion (wohin damit?). Der Selektor prüft die beiden Angaben, die jede Meldung trägt: Facility und Priorität.</figcaption>
+</figure>
+
+<p>Im Vergleich mit der Poststelle ist rsyslog der Sortierer und jede Datei ein Fach. Jede Meldung trägt zwei Angaben: die <strong>Facility</strong> (woher sie kommt) und die <strong>Priorität</strong> (wie dringend sie ist).</p>
+<p>Eine Regel (rule) hat zwei Teile: links der <strong>Selektor</strong> (selector) — welche Meldungen? —, rechts die <strong>Aktion</strong> (action) — was damit tun?</p>
+<p>Das Programm heißt <code>rsyslogd</code>, der Dienst <code>rsyslog</code> (Paket ebenso); ob er läuft, zeigt <code>systemctl status rsyslog</code>. Seine Regeln stehen in <strong><code>/etc/rsyslog.conf</code></strong> — Grundeinstellungen und Regeln, selten ändern — und in <strong><code>/etc/rsyslog.d/*.conf</code></strong>, eine Datei je Zweck; <code>rsyslog.conf</code> bindet sie ein. Eigene Regeln kommen dort in eine eigene Datei, so bleibt <code>rsyslog.conf</code> unverändert.</p>
+<p><strong>syslog</strong> ist das klassische Verfahren unter Unix, Meldungen mit Facility und Priorität zu sammeln, und der Name des ersten Dienstes dafür. <strong>rsyslog</strong> und <strong>syslog-ng</strong> sind heutige syslog-Dienste; beide verstehen die Regeln im syslog-Format. Für die Prüfung lernst du rsyslog im Einzelnen; von syslog und syslog-ng genügt, dass es sie gibt und dass sie dieselbe Aufgabe haben.</p>
+<p>Das Kapitel beantwortet neun Fragen:</p>
+<ul>
+<li>Wie ist eine Regel gebaut? — <a href="#regel">Regel lesen</a></li>
+<li>Woher kommt eine Meldung? — <a href="#facility">Facility</a></li>
+<li>Wie dringend ist sie? — <a href="#prioritaet">Priorität</a></li>
+<li>Wie fasse ich mehrere zusammen? — <a href="#selektor">Zeichen im Selektor</a></li>
+<li>Wohin geht sie? — <a href="#aktionen">Aktionen</a></li>
+<li>Wie schreibe und teste ich eine eigene Regel? — <a href="#eigene-regel">Eigene Regel</a></li>
+<li>Wo landen die Meldungen? — <a href="#var-log">/var/log</a></li>
+<li>Welche Datei enthält was? — <a href="#dateien">Dateien</a></li>
+<li>Wie lese ich sie? — <a href="#lesen">Lesen</a></li>
+</ul>
+<h3 id="regel">Eine Regel lesen</h3>
+<p>In der Grafik oben ist das der Kasten in der Mitte. Jede Zeile ist eine Regel, gebaut als <code>FACILITY.PRIORITÄT  AKTION</code>. So sehen die Regeln eines Lehrbuch-Rechners aus (aus <code>/etc/rsyslog.conf</code> oder <code>/etc/rsyslog.d/</code>):</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Regeln von rsyslog — Lehrbuch-Rechner</span></div><pre><code class="language-bash">auth,authpriv.*                 /var/log/auth.log
+*.*;auth,authpriv.none          -/var/log/syslog
+kern.*                          -/var/log/kern.log
+mail.*                          -/var/log/mail.log
+mail.err                        /var/log/mail.err
+*.emerg                         :omusrmsg:*
+</code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Regeln</div><div class="legende-kopf"><span>Regel</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>auth,authpriv.*  /var/log/auth.log</code></div><div class="legende-text">alle Meldungen über Anmeldung und Rechte, jede Priorität → <code>auth.log</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>*.*;auth,authpriv.none  -/var/log/syslog</code></div><div class="legende-text">alles <strong>außer</strong> Anmeldungen → <code>syslog</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>kern.*  -/var/log/kern.log</code></div><div class="legende-text">alles vom Kernel → <code>kern.log</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>mail.*  -/var/log/mail.log</code></div><div class="legende-text">alles vom Mailserver → <code>mail.log</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>mail.err  /var/log/mail.err</code></div><div class="legende-text">Fehler des Mailservers und Schlimmeres zusätzlich → <code>mail.err</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>*.emerg  :omusrmsg:*</code></div><div class="legende-text">Notfälle an alle angemeldeten Benutzer auf den Bildschirm — Ergänzung (<a href="#rsyslog-ergaenzung">mehr</a>)</div></div></div>
+<ul>
+<li><strong>Eine Meldung kann auf mehrere Regeln passen</strong> und landet dann in mehreren Dateien: Ein Fehler des Mailservers steht in <code>syslog</code>, <code>mail.log</code> und <code>mail.err</code>.</li>
+</ul>
+<h3 id="facility">Facility: woher die Meldung kommt</h3>
+<p>In der Grafik oben ist das die erste Angabe auf der Meldung links.</p>
+<p>Die <strong>Facility</strong> sagt, aus welchem Bereich des Systems eine Meldung stammt. Der Absender legt sie fest. Die Nummern brauchst du selten; das Journal speichert die Facility als Zahl (Feld <code>SYSLOG_FACILITY=</code>). Die Textzeile in <code>/var/log</code> zeigt weder Facility noch Priorität — sie entscheiden nur, in welches Fach die Meldung kommt.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Facility</th>
+<th>Nr.</th>
+<th>Bereich</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kern</code></td>
+<td>0</td>
+<td>Kernel</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>1</td>
+<td>gewöhnliche Programme; Vorgabe von <code>logger</code></td>
+</tr>
+<tr>
+<td><code>mail</code></td>
+<td>2</td>
+<td>Mailserver</td>
+</tr>
+<tr>
+<td><code>daemon</code></td>
+<td>3</td>
+<td>Hintergrunddienste ohne eigene Facility</td>
+</tr>
+<tr>
+<td><code>auth</code> · <code>authpriv</code></td>
+<td>4 · 10</td>
+<td>Anmeldung und Rechte · dasselbe mit vertraulichen Angaben</td>
+</tr>
+<tr>
+<td><code>syslog</code></td>
+<td>5</td>
+<td>der syslog-Dienst selbst</td>
+</tr>
+<tr>
+<td><code>lpr</code> · <code>news</code> · <code>uucp</code></td>
+<td>6 · 7 · 8</td>
+<td>Drucken · Newsgruppen · alte Dateiübertragung</td>
+</tr>
+<tr>
+<td><code>cron</code></td>
+<td>9</td>
+<td>zeitgesteuerte Aufträge (<a href="a107_lt_02-systemaufgaben-per-zeitplanung-automatisieren.html">107.2</a>)</td>
+</tr>
+<tr>
+<td><code>local0</code> bis <code>local7</code></td>
+<td>16–23</td>
+<td>frei für eigene Zwecke, etwa eigene Skripte</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ein Beispiel: <code>sshd</code> meldet eine Anmeldung mit der Facility <code>auth</code> (4). Die Regel <code>auth,authpriv.*  /var/log/auth.log</code> aus <a href="#regel">Eine Regel lesen</a> legt sie deshalb in <code>auth.log</code>. In <code>syslog</code> steht sie nicht: Die Regel dort schließt <code>auth</code> aus.</p>
+<h3 id="prioritaet">Priorität: wie dringend sie ist</h3>
+<p>In der Grafik oben ist das die zweite Angabe auf der Meldung.</p>
+<p>Die <strong>Priorität</strong> (priority, severity) sagt, wie dringend eine Meldung ist. Es gibt acht Stufen; die <strong>kleinere Zahl ist wichtiger</strong>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Priorität</th>
+<th>Nummer</th>
+<th>heißt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>emerg</code></td>
+<td>0</td>
+<td>System nicht mehr benutzbar</td>
+</tr>
+<tr>
+<td><code>alert</code></td>
+<td>1</td>
+<td>sofort handeln</td>
+</tr>
+<tr>
+<td><code>crit</code></td>
+<td>2</td>
+<td>kritischer Zustand, etwa Hardware-Fehler</td>
+</tr>
+<tr>
+<td><code>err</code></td>
+<td>3</td>
+<td>Fehler</td>
+</tr>
+<tr>
+<td><code>warning</code></td>
+<td>4</td>
+<td>Warnung</td>
+</tr>
+<tr>
+<td><code>notice</code></td>
+<td>5</td>
+<td>normal, aber erwähnenswert</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>6</td>
+<td>Information</td>
+</tr>
+<tr>
+<td><code>debug</code></td>
+<td>7</td>
+<td>Meldungen zur Fehlersuche</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ein Selektor mit einer Priorität meint <strong>diese und alle wichtigeren</strong>: <code>mail.warning</code> trifft <code>warning</code>, <code>err</code>, <code>crit</code>, <code>alert</code> und <code>emerg</code> — die Stufen 4 bis 0. So bekommst du mit einer Zeile auch alles Schlimmere.</p>
+<h3 id="selektor">Die Zeichen im Selektor</h3>
+<p>In der Grafik oben ist das der linke Teil der Regel.</p>
+<p>Facility und Priorität verbindet ein Punkt; weitere Zeichen fassen mehrere zusammen oder schließen aus.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Zeichen</th>
+<th>wofür</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code></td>
+<td>trennt Facility und Priorität</td>
+<td><code>mail.err</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>alle Prioritäten bzw. alle Facilities</td>
+<td><code>kern.*</code>, <code>*.emerg</code></td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>mehrere Facilities mit derselben Priorität</td>
+<td><code>auth,authpriv.*</code></td>
+</tr>
+<tr>
+<td><code>;</code></td>
+<td>mehrere Selektoren in einer Regel</td>
+<td><code>*.*;auth.none</code></td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>diese Facilities ausschließen</td>
+<td><code>auth,authpriv.none</code></td>
+</tr>
+<tr>
+<td><code>=</code></td>
+<td><strong>nur</strong> diese Priorität, nicht die wichtigeren</td>
+<td><code>mail.=err</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ein Beispiel mit mehreren Zeichen ist <code>*.*;auth,authpriv.none</code> aus <a href="#regel">Eine Regel lesen</a>. <code>*.*</code> heißt: alle Facilities, jede Priorität. <code>;</code> beginnt einen zweiten Selektor. <code>auth,authpriv.none</code> nimmt diese beiden Facilities wieder heraus. Zusammen: alles außer Anmeldungen.</p>
+<h3 id="aktionen">Aktionen: was mit der Meldung passiert</h3>
+<p>In der Grafik oben sind das der rechte Teil der Regel und die Ziele ganz rechts.</p>
+<p>Die Aktion sagt, wohin die Meldung geht: in eine Datei oder zu einem anderen Rechner. Ein zentraler Protokollrechner sammelt die Meldungen vieler Rechner; du suchst dann an einem Ort. Dafür schickt rsyslog sie übers Netz, an <strong>Port 514</strong> — die Nummer, unter der rsyslog auf dem Zielrechner Meldungen annimmt (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#ports">109.1 › Ports</a>).</p>
+<p>Mit <strong>UDP</strong> gehen die Meldungen einfach los; eine verlorene merkt niemand. <strong>TCP</strong> baut eine Verbindung auf und stellt die Zustellung sicher (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#tcp-udp">109.1 › TCP und UDP</a>). Soll keine Meldung verloren gehen, nimmst du TCP. Der Empfänger muss Meldungen aus dem Netz annehmen (<a href="#rsyslog-ergaenzung">Ergänzung</a>).</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in einer Regel</div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>mail.err  /var/log/mail.err</code></span></div><div class="befehl-text">in diese Datei schreiben</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>*.*  -/var/log/syslog</code></span></div><div class="befehl-text">in diese Datei schreiben, ohne nach jeder Zeile das Schreiben auf die Platte zu erzwingen — schneller, beim Absturz geht das Letzte verloren</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>*.*  @logserver</code></span></div><div class="befehl-text">an rsyslog auf einem anderen Rechner schicken, per UDP an Port 514</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>*.*  @@logserver:514</code></span></div><div class="befehl-text">dasselbe per TCP; ohne <code>:Port</code> gilt 514</div></div></div>
+<h3 id="eigene-regel">Eine eigene Regel</h3>
+<p>Jetzt schreibst du selbst eine Regel und schickst eine Testmeldung hindurch.</p>
+<p>Die Handgriffe sind: 1. Regel in eine eigene Datei unter <code>/etc/rsyslog.d/</code> schreiben, 2. <code>sudo systemctl restart rsyslog</code>, 3. mit <code>logger -p FACILITY.PRIORITÄT</code> testen. Die Zahl vorn im Dateinamen legt die Reihenfolge fest: rsyslog liest die Dateien in <code>/etc/rsyslog.d/</code> alphabetisch.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo systemctl restart rsyslog</code></span></div><div class="befehl-text">Regeln neu lesen; nach jeder Änderung nötig (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#dienste">101.3 › Dienste</a>)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>logger -p FACILITY.PRIORITÄT "TEXT"</code></span></div><div class="befehl-text">Testmeldung mit Facility und Priorität; ohne <code>-p</code> gilt <code>user.notice</code></div></div></div>
+<p><strong>Praxis 1: eine eigene Datei für ein Skript</strong></p>
+<p>Ein Sicherungsskript soll seine Meldungen in eine eigene Datei schreiben. Es benutzt die freie Facility <code>local0</code>; <code>sudo tee</code> schreibt die Regel als root in die Datei (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#tee">103.4 › tee</a>).</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'local0.*  /var/log/sicherung.log' | sudo tee /etc/rsyslog.d/60-sicherung.conf</span></span>
+<span class="t-zeile t-aus">local0.*  /var/log/sicherung.log</span></code></pre></div>
+<ul>
+<li><strong><code>tee</code> zeigt die Zeile,</strong> die es schreibt.</li>
+<li><strong><code>sudo echo … &gt; datei</code> ginge nicht:</strong> Die Umleitung <code>&gt;</code> macht deine eigene Shell, ohne root-Rechte.</li>
+</ul>
+<p>Dann Handgriff 2:</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl restart rsyslog</span></span></code></pre></div>
+<p>Jetzt schickt <code>logger -p</code> eine Meldung mit Facility <code>local0</code> und Priorität <code>warning</code>:</p>
+<!--lab sudo pkill -x rsyslogd; sleep 2; sudo rsyslogd; sleep 2-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">logger -p local0.warning -t sicherung &quot;Platte fast voll&quot;</span></span></code></pre></div>
+<!--lab sleep 1-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo cat /var/log/sicherung.log</span></span>
+<span class="t-zeile t-aus">2026-12-04T16:06:20.501411+01:00 pc1 sicherung: Platte fast voll</span></code></pre></div>
+<ul>
+<li><strong>Die Meldung steht in der neuen Datei,</strong> weil <code>local0.*</code> jede Priorität von <code>local0</code> trifft; die Datei legt rsyslog beim ersten Treffer selbst an.</li>
+<li><strong>Sie steht zusätzlich in <code>/var/log/syslog</code>,</strong> denn <code>*.*</code> trifft sie dort ebenso.</li>
+<li><strong>Ohne <code>-p</code></strong> schickt <code>logger</code> mit <code>user.notice</code>.</li>
+</ul>
+<p><strong>Praxis 2: nur Fehler und Schlimmeres</strong></p>
+<p>Nun eine zweite Regel <code>local0.err</code>, in eine eigene Datei.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'local0.err  /var/log/sicherung-fehler.log' | sudo tee /etc/rsyslog.d/61-sicherung-fehler.conf</span></span>
+<span class="t-zeile t-aus">local0.err  /var/log/sicherung-fehler.log</span></code></pre></div>
+<p>Dann wieder Handgriff 2 (<code>sudo systemctl restart rsyslog</code>) und zwei Testmeldungen, eine Warnung und eine kritische:</p>
+<!--lab sudo pkill -x rsyslogd; sleep 2; sudo rsyslogd; sleep 2-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">logger -p local0.warning -t sicherung &quot;Platte zu 90 % voll&quot;</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">logger -p local0.crit -t sicherung &quot;Platte voll, Sicherung abgebrochen&quot;</span></span></code></pre></div>
+<p><strong>Was erwartest du?</strong> Welche der beiden Meldungen steht danach in <code>sicherung-fehler.log</code>?</p>
+<details>
+<summary>Antwort</summary>
+<p>Nur die kritische; die Warnung ist weniger wichtig als <code>err</code>.</p>
+</details>
+<!--lab sleep 1-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo cat /var/log/sicherung-fehler.log</span></span>
+<span class="t-zeile t-aus">2026-12-04T16:06:25.539441+01:00 pc1 sicherung: Platte voll, Sicherung abgebrochen</span></code></pre></div>
+<ul>
+<li><strong>Nur die kritische Meldung steht darin:</strong> <code>crit</code> (2) ist wichtiger als <code>err</code> (3), <code>warning</code> (4) nicht.</li>
+</ul>
+<h3 id="var-log">Wo die Meldungen landen: <code>/var/log</code></h3>
+<p>Deine eigene Regel schreibt nach <code>/var/log/sicherung.log</code>. Ab Werk schreiben die Regeln aus <a href="#regel">Eine Regel lesen</a> in einige feste Dateien unter <code>/var/log</code>. Die Grafik zeigt die drei wichtigsten; die nächsten zwei Abschnitte sagen, was darin steht und wie du es liest.</p>
+<p>Ein Dienst startet nicht, und du willst wissen, warum. Die Antwort steht fast immer in einem <strong>Protokoll</strong> unter <strong><code>/var/log</code></strong> — wenn du weißt, in welcher Datei.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Links der Absender: ein Programm, ein Dienst oder logger. Er schickt eine Meldung an rsyslog in der Mitte, den Sortierer. rsyslog legt sie in Fächer unter /var/log: syslog für fast alles, auth.log für Anmeldungen und sudo, kern.log für den Kernel. Unten: Gelesen werden die Fächer mit less, tail, tail -f, grep und zless.">
+<defs><marker id="pf108c1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="60" width="170" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="105" y="84" font-weight="700">Absender</text>
+<text x="105" y="104" font-size="11" fill="#C4CAD9">Programm · Dienst · logger</text>
+<rect x="250" y="60" width="170" height="60" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="335" y="84" font-weight="700">rsyslog</text>
+<text x="335" y="104" font-size="11" fill="#C4CAD9">der Sortierer</text>
+<rect x="480" y="20" width="180" height="46" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="570" y="39" font-family="monospace" font-size="11.5">/var/log/syslog</text>
+<text x="570" y="56" font-size="11" fill="#C4CAD9">fast alles</text>
+<rect x="480" y="80" width="180" height="46" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="570" y="99" font-family="monospace" font-size="11.5">/var/log/auth.log</text>
+<text x="570" y="116" font-size="11" fill="#C4CAD9">Anmeldungen, sudo</text>
+<rect x="480" y="140" width="180" height="46" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="570" y="159" font-family="monospace" font-size="11.5">/var/log/kern.log</text>
+<text x="570" y="176" font-size="11" fill="#C4CAD9">Kernel</text>
+<rect x="250" y="205" width="410" height="36" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="455" y="228" font-size="11.5">lesen: sudo less · tail -n · tail -f · grep · zless</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="190" y1="90" x2="246" y2="90" stroke="#E8EDF5" marker-end="url(#pf108c1)"/>
+<line x1="420" y1="90" x2="476" y2="45" stroke="#C9A24B" marker-end="url(#pf108c1)"/>
+<line x1="420" y1="90" x2="476" y2="103" stroke="#C9A24B" marker-end="url(#pf108c1)"/>
+<line x1="420" y1="90" x2="476" y2="161" stroke="#C9A24B" marker-end="url(#pf108c1)"/>
+<line x1="570" y1="186" x2="570" y2="201" stroke="#C4CAD9" marker-end="url(#pf108c1)"/>
+</g>
+</svg>
+<figcaption>Vereinfacht: Eine Meldung kommt beim Sortierer rsyslog an und landet in einem Fach unter <code>/var/log</code>; dort liest du sie. Den Umweg über journald hat das Kapitel <a href="#zusammenspiel">Zusammenspiel</a> gezeigt. Red Hat nennt die Fächer <code>messages</code> und <code>secure</code>.</figcaption>
+</figure>
+
+<p>Jede Datei unter <code>/var/log</code> ist ein Fach der Poststelle. Es sind Textdateien, eine Meldung je Zeile; du liest sie mit den Werkzeugen aus <a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#ansehen">103.2</a>. Sie gehören root und der Gruppe <code>adm</code>; andere dürfen sie nicht lesen (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#gruppen">104.5 › Gruppen</a>), daher <code>sudo</code>.</p>
+<h3 id="dateien">Wo die Protokolle liegen</h3>
+<p>In der Grafik zu <code>/var/log</code> sind das die Fächer rechts. Jede Datei sammelt die Meldungen eines Bereichs:</p>
+<div class="legende"><div class="legende-kopf"><span>Datei</span><span>Inhalt</span></div><div class="legende-zeile"><div class="legende-ding"><code>/var/log/syslog</code> (Red Hat: <code>/var/log/messages</code>)</div><div class="legende-text">fast alles, außer Anmeldungen</div></div><div class="legende-zeile"><div class="legende-ding"><code>/var/log/auth.log</code> (Red Hat: <code>/var/log/secure</code>)</div><div class="legende-text">Anmeldungen, <code>sudo</code>, <code>ssh</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>/var/log/kern.log</code></div><div class="legende-text">Meldungen des Kernels (Debian)</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>/var/log/mail.log</code></div><div class="legende-text">Meldungen des Mailservers (<a href="a108_lt_03-grundlagen-von-mail-transfer-agents.html">108.3</a>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>/var/log/syslog.1</code>, <code>/var/log/syslog.2.gz</code> …</div><div class="legende-text">ältere Fassungen, von logrotate umbenannt (<a href="#logrotate">logrotate</a>)</div></div></div>
+<p>Fehlt rsyslog, gibt es <code>syslog</code>, <code>auth.log</code> und <code>kern.log</code> nicht — so auf Debian 13 ab Werk (<a href="#zusammenspiel">Zusammenspiel</a>). Dann liest du die Meldungen mit <a href="#journalctl"><code>journalctl</code></a>.</p>
+<h3 id="lesen">Protokolle lesen</h3>
+<p>In der Grafik zu <code>/var/log</code> ist das der Kasten unten. Gelesen wird mit den Werkzeugen aus 103.2. Bei der Fehlersuche ist <code>tail -f</code> das wichtigste: In einem Fenster läuft es, im zweiten startest du den Dienst, der Probleme macht, und siehst seine Meldungen sofort.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo less /var/log/syslog</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">blättern und suchen (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#less">103.2 › less</a>)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo tail -n 20 /var/log/syslog</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">die letzten Zeilen (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#head-tail">103.2 › head und tail</a>)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo tail -f /var/log/syslog</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">neue Zeilen laufend mitlesen, Ende mit Strg+C</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo grep sshd /var/log/auth.log</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">nur Zeilen mit einem Wort (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo zless /var/log/syslog.2.gz</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">gepackte ältere Dateien lesen; <code>zless</code> ist <code>less</code> für <code>.gz</code>-Dateien, ebenso gibt es <code>zcat</code> (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#zcat">103.2 › zcat</a>)</div></div></div>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian (mit rsyslog) schreibt <code>/var/log/syslog</code>, <code>/var/log/auth.log</code>, <code>/var/log/kern.log</code>. Red Hat installiert rsyslog mit und schreibt <code>/var/log/messages</code> für fast alles und <code>/var/log/secure</code> für Anmeldungen.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Wie ist eine Regel gebaut?</div><div class="legende-text"><code>facility.priority  aktion</code> in <code>/etc/rsyslog.conf</code> oder <code>/etc/rsyslog.d/*.conf</code></div></div><div class="legende-zeile"><div class="legende-ding">Woher kommt die Meldung?</div><div class="legende-text">Facility: <code>kern</code>, <code>user</code>, <code>mail</code>, <code>daemon</code>, <code>auth</code>, <code>authpriv</code>, <code>cron</code>, <code>local0</code>–<code>local7</code> …</div></div><div class="legende-zeile"><div class="legende-ding">Wie dringend ist sie?</div><div class="legende-text">Priorität <code>emerg</code> (0) bis <code>debug</code> (7); gilt samt allen wichtigeren</div></div><div class="legende-zeile"><div class="legende-ding">Mehrere zusammenfassen?</div><div class="legende-text"><code>*</code> alle, <code>,</code> mehrere Facilities, <code>;</code> mehrere Selektoren, <code>none</code> aus, <code>=</code> nur genau diese</div></div><div class="legende-zeile"><div class="legende-ding">Wohin geht sie?</div><div class="legende-text">Datei, mit <code>-</code> davor ohne Warten; <code>@</code> per UDP, <code>@@</code> per TCP</div></div><div class="legende-zeile"><div class="legende-ding">Eigene Regel testen?</div><div class="legende-text"><code>sudo systemctl restart rsyslog</code>, dann <code>logger -p local0.warning "Text"</code></div></div><div class="legende-zeile"><div class="legende-ding">Wo liegen die Protokolle?</div><div class="legende-text"><code>/var/log/syslog</code> bzw. <code>messages</code>, <code>/var/log/auth.log</code> bzw. <code>secure</code>, <code>/var/log/kern.log</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie lese ich sie?</div><div class="legende-text"><code>sudo less</code>, <code>tail -n</code>, <code>tail -f</code>, <code>grep</code>, <code>zless</code></div></div></div>
+</blockquote>
+
+<p><strong>Kurz-Check</strong></p>
+<ol>
+<li>In welcher Datei suchst du auf Red Hat nach Anmeldungen und <code>sudo</code>?</li>
+<li>Welche Prioritäten trifft <code>mail.err</code>, welche <code>mail.=err</code>?</li>
+</ol>
+<details>
+<summary>Antworten</summary>
+<ol>
+<li><code>/var/log/secure</code> (Debian: <code>/var/log/auth.log</code>).</li>
+<li><code>mail.err</code>: <code>err</code>, <code>crit</code>, <code>alert</code>, <code>emerg</code> · <code>mail.=err</code>: nur <code>err</code>.</li>
+</ol>
+</details>
+<section class="erg-stoff erg-abschnitt"><h3 id="rsyslog-ergaenzung">rsyslog <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Aufbau von <code>rsyslog.conf</code>:</strong> oben <strong>Module</strong> (<code>module(load="imuxsock")</code> nimmt Meldungen am Socket an, <code>imklog</code> liest den Kernel, <code>imudp</code>/<code>imtcp</code> nehmen Meldungen aus dem Netz an), dann <strong>globale Einstellungen</strong> (<code>$FileOwner</code>, <code>$FileCreateMode</code> für neu angelegte Dateien), am Ende die <strong>Regeln</strong> und <code>$IncludeConfig /etc/rsyslog.d/*.conf</code>.</li>
+<li><strong>Zentraler Protokollrechner:</strong> Damit der Empfänger Meldungen annimmt, lädt er <code>imtcp</code> und lauscht auf Port 514, alte Schreibweise <code>$ModLoad imtcp</code> und <code>$InputTCPServerRun 514</code>; die Firewall muss den Port freigeben.</li>
+<li><strong>Vorlagen und Filter:</strong> <code>$template</code> baut Dateinamen aus Eigenschaften wie <code>%HOSTNAME%</code>, etwa eine Datei je Absender-Rechner. Filter wie <code>if $fromhost-ip == '192.168.1.30' then …</code> wählen nach anderen Eigenschaften als Facility und Priorität; <code>&amp; stop</code> beendet danach die Bearbeitung.</li>
+<li><strong><code>:omusrmsg:*</code></strong> schickt die Meldung auf den Bildschirm aller angemeldeten Benutzer, <code>:omusrmsg:root</code> nur an root.</li>
+<li><strong>RELP</strong> (Reliable Event Logging Protocol) ist ein Protokoll von rsyslog, das die Zustellung zwischen Rechnern noch sicherer macht als TCP.</li>
+<li><strong>Alte Namen:</strong> <code>panic</code>, <code>error</code>, <code>warn</code> sind veraltete Namen für <code>emerg</code>, <code>err</code>, <code>warning</code>; <code>security</code> für <code>auth</code>. Früher las ein eigener Dienst <code>klogd</code> die Kernelmeldungen; rsyslog tut es selbst mit <code>imklog</code>.</li>
+</ul>
+</section><section class="erg-stoff erg-abschnitt"><h3 id="protokolle-ergaenzung">Protokolle <span class="merker-erg">Ergänzung</span></h3>
+<p>Manche Dateien in <code>/var/log</code> sind binär und werden mit eigenen Befehlen gelesen: <code>wtmp</code> (alle Anmeldungen, mit <code>last</code>), <code>btmp</code> (gescheiterte Anmeldungen, <code>lastb</code>), <code>lastlog</code> (letzte Anmeldung je Konto, <code>lastlog</code>). Debian 13 ersetzt sie durch <code>wtmpdb</code> und <code>lastlog2</code>. Viele Dienste schreiben zusätzlich eigene Dateien in eigene Ordner, etwa <code>/var/log/cups/</code> (<a href="a108_lt_04-drucker-und-druckvorgaenge-verwalten.html">108.4</a>) oder <code>/var/log/apache2/</code>. Den Ringpuffer des Kernels liest <code>dmesg</code> (<a href="a101_lt_02-das-system-starten.html#dmesg">101.2 › dmesg</a>).</p>
+</section><h2 id="logrotate" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">logrotate: alte Protokolle wegräumen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ⑦ im <a href="#gesamtbild">Gesamtbild</a>: wie alte Textdateien unter <code>/var/log</code> verschwinden, bevor sie die Platte füllen.</p>
+<p>Protokolle wachsen jeden Tag. Ohne Aufräumen füllen sie irgendwann die Platte; deshalb <strong>rotiert</strong> sie <strong>logrotate</strong>: Es benennt eine fällige Datei um, legt eine neue leere an, packt ältere Fassungen und löscht die ältesten.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 240" role="img" aria-label="Oben die Rotation in einer Reihe: syslog, die aktuelle Datei, neu und leer angelegt mit create; syslog.1, noch ungepackt; syslog.2.gz bis syslog.4.gz, gepackt mit compress, rotate 4 behält vier alte Fassungen; ganz rechts gelöscht, die älteste. Bei jeder Rotation rückt jede Datei eine Stelle nach rechts. Unten links /etc/logrotate.conf mit den Vorgaben für alle, sie bindet mit include /etc/logrotate.d ein, unten rechts, mit einem Abschnitt je Protokoll.">
+<defs><marker id="pf108c3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="28" font-size="11" fill="#C4CAD9">Bei jeder Rotation rückt jede Datei eine Stelle nach rechts</text>
+<rect x="20" y="50" width="90" height="46" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="65" y="78" font-family="monospace" font-size="11.5">syslog</text>
+<rect x="125" y="50" width="90" height="46" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="170" y="78" font-family="monospace" font-size="11.5">syslog.1</text>
+<rect x="230" y="50" width="100" height="46" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="280" y="78" font-family="monospace" font-size="11.5">syslog.2.gz</text>
+<rect x="345" y="50" width="100" height="46" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="395" y="78" font-family="monospace" font-size="11.5">syslog.3.gz</text>
+<rect x="460" y="50" width="100" height="46" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="510" y="78" font-family="monospace" font-size="11.5">syslog.4.gz</text>
+<rect x="590" y="50" width="70" height="46" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="625" y="78" font-size="11" fill="#C4CAD9">gelöscht</text>
+<text x="65" y="120" font-size="11" fill="#C4CAD9">neu, leer (create)</text>
+<text x="170" y="120" font-size="11" fill="#C4CAD9">noch ungepackt</text>
+<text x="395" y="120" font-size="11" fill="#C4CAD9">gepackt (compress)</text>
+<text x="395" y="136" font-size="11" fill="#C4CAD9">rotate 4: vier alte Fassungen</text>
+<text x="625" y="120" font-size="11" fill="#C4CAD9">die älteste</text>
+<rect x="20" y="170" width="280" height="46" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="160" y="190" font-family="monospace" font-size="11.5">/etc/logrotate.conf</text>
+<text x="160" y="207" font-size="11" fill="#C4CAD9">Vorgaben für alle</text>
+<rect x="370" y="170" width="290" height="46" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="515" y="190" font-family="monospace" font-size="11.5">/etc/logrotate.d/</text>
+<text x="515" y="207" font-size="11" fill="#C4CAD9">ein Abschnitt je Protokoll</text>
+<text x="335" y="183" font-family="monospace" font-size="10.5" fill="#C4CAD9">include</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="110" y1="73" x2="121" y2="73" stroke="#E9AE93" marker-end="url(#pf108c3)"/>
+<line x1="215" y1="73" x2="226" y2="73" stroke="#E9AE93" marker-end="url(#pf108c3)"/>
+<line x1="330" y1="73" x2="341" y2="73" stroke="#E9AE93" marker-end="url(#pf108c3)"/>
+<line x1="445" y1="73" x2="456" y2="73" stroke="#E9AE93" marker-end="url(#pf108c3)"/>
+<line x1="560" y1="73" x2="586" y2="73" stroke="#E9AE93" marker-end="url(#pf108c3)"/>
+<line x1="230" y1="104" x2="560" y2="104" stroke="#5E6A80" stroke-width="1"/>
+<line x1="300" y1="196" x2="366" y2="196" stroke="#C4CAD9" marker-end="url(#pf108c3)"/>
+</g>
+</svg>
+<figcaption>Oben, was bei einer Rotation mit <code>weekly</code>, <code>rotate 4</code>, <code>create</code>, <code>compress</code> und <code>delaycompress</code> passiert. Unten, wo das eingestellt wird. logrotate läuft täglich von selbst.</figcaption>
+</figure>
+
+<p>logrotate ist der Hausmeister der Poststelle. Es läuft jeden Tag von selbst und prüft je Datei, ob sie nach <code>daily</code>, <code>weekly</code> oder <code>monthly</code> fällig ist. Den täglichen Lauf startet auf systemd-Systemen der Timer <code>logrotate.timer</code>, sonst cron (<a href="a107_lt_02-systemaufgaben-per-zeitplanung-automatisieren.html#timer">107.2 › Timer</a>). Was es tut, steht in <code>/etc/logrotate.conf</code> und in <code>/etc/logrotate.d/</code>.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Was passiert bei einer Rotation? — <a href="#rotation">Rotation</a></li>
+<li>Wo stehen die Vorgaben? — <a href="#logrotate-conf">logrotate.conf</a></li>
+<li>Wie bekommt ein Protokoll eigene Regeln? — <a href="#logrotate-d">logrotate.d</a></li>
+</ul>
+<h3 id="rotation">Was bei einer Rotation passiert</h3>
+<p>In der Grafik oben ist das die obere Reihe. Bei jeder Rotation wird jede Datei um eins weitergeschoben: Die älteste fällt weg, <code>syslog</code> wird <code>syslog.1</code>, und eine neue, leere <code>syslog</code> entsteht. So sieht <code>/var/log</code> nach einigen Wochen aus (erwartete Ausgabe):</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /var/log/syslog*</span></span>
+<span class="t-zeile t-aus">/var/log/syslog    /var/log/syslog.2.gz  /var/log/syslog.4.gz</span>
+<span class="t-zeile t-aus">/var/log/syslog.1  /var/log/syslog.3.gz</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Datei</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>syslog</code></div><div class="legende-text">die aktuelle Datei, in die rsyslog schreibt</div></div><div class="legende-zeile"><div class="legende-ding"><code>syslog.1</code></div><div class="legende-text">die vorige Fassung, noch ungepackt</div></div><div class="legende-zeile"><div class="legende-ding"><code>syslog.2.gz</code> bis <code>syslog.4.gz</code></div><div class="legende-text">ältere Fassungen, mit gzip gepackt; je höher die Zahl, desto älter</div></div></div>
+<ul>
+<li><strong>Bei der nächsten Rotation</strong> fällt <code>syslog.4.gz</code> weg, <code>syslog.3.gz</code> wird <code>syslog.4.gz</code> und so weiter.</li>
+</ul>
+<h3 id="logrotate-conf">Die Vorgaben: <code>/etc/logrotate.conf</code></h3>
+<p>In der Grafik oben ist das der Kasten unten links: die Vorgaben für alle Protokolle. Die Datei bindet <code>/etc/logrotate.d/</code> ein; du änderst sie selten.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/logrotate.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>weekly</code></span></div><div class="befehl-text">einmal in der Woche rotieren; ebenso <code>daily</code>, <code>monthly</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>rotate 4</code></span></div><div class="befehl-text">vier alte Fassungen behalten, die fünfte löschen; mit <code>weekly</code> reichen die Protokolle so vier Wochen zurück</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>create</code></span></div><div class="befehl-text">nach dem Umbenennen eine neue, leere Datei anlegen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>compress</code></span></div><div class="befehl-text">alte Fassungen mit gzip packen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>include /etc/logrotate.d</code></span></div><div class="befehl-text">alle Dateien in diesem Ordner einlesen</div></div></div>
+<p>So sieht die Hauptdatei eines Lehrbuch-Rechners aus:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/logrotate.conf — Lehrbuch-Rechner</span></div><pre><code class="language-bash"># einmal in der Woche rotieren
+weekly
+# vier alte Fassungen behalten
+rotate 4
+# nach dem Rotieren eine neue, leere Datei anlegen
+create
+# alte Fassungen packen
+#compress
+# weitere Einstellungen der Pakete einlesen
+include /etc/logrotate.d
+</code></pre></div>
+<ul>
+<li><strong><code>#compress</code>:</strong> hier mit <code>#</code> ausgeschaltet; die Pakete schalten es in ihren Abschnitten selbst ein.</li>
+</ul>
+<h3 id="logrotate-d">Ein Abschnitt je Protokoll: <code>/etc/logrotate.d/</code></h3>
+<p>In der Grafik oben ist das der Kasten unten rechts. Jedes Paket legt dort eine Datei mit seinen Abschnitten an.</p>
+<p>Ein Abschnitt nennt eine oder mehrere Dateien. Dahinter steht in geschweiften Klammern <code>{ }</code>, was für sie gilt. Angaben im Abschnitt gehen den Vorgaben aus <code>logrotate.conf</code> vor. Für ein eigenes Protokoll legst du genauso eine eigene Datei an.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in einem Abschnitt</div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>missingok</code></span></div><div class="befehl-text">fehlt eine Datei, ist das kein Fehler</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>notifempty</code></span></div><div class="befehl-text">eine leere Datei nicht rotieren</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>delaycompress</code></span></div><div class="befehl-text">die jüngste alte Fassung (<code>.1</code>) noch ungepackt lassen, erst ab <code>.2</code> packen; nur zusammen mit <code>compress</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>postrotate</code> … <code>endscript</code></span></div><div class="befehl-text">Befehle, die nach dem Rotieren laufen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><code>sharedscripts</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text"><code>postrotate</code> nur einmal für alle Dateien des Abschnitts ausführen, nicht je Datei</div></div></div>
+<p><strong>Praxis 1: der Abschnitt für rsyslog</strong></p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/logrotate.d/rsyslog — Lehrbuch-Rechner</span></div><pre><code class="language-bash">/var/log/syslog
+/var/log/auth.log
+{
+        rotate 4
+        weekly
+        missingok
+        notifempty
+        compress
+        delaycompress
+        sharedscripts
+        postrotate
+                /usr/lib/rsyslog/rsyslog-rotate
+        endscript
+}
+</code></pre></div>
+<ul>
+<li><strong><code>postrotate</code>:</strong> Ein Programm schreibt in die Datei, die es geöffnet hat, nicht in ihren Namen. Ohne Anstoß schriebe rsyslog deshalb weiter in die umbenannte <code>syslog.1</code>. Hier sagt ein Skript rsyslog, dass es die neue Datei öffnen soll.</li>
+<li><strong><code>delaycompress</code>:</strong> Manche Programme schreiben noch einen Moment in die alte Datei; ungepackt geht das gut. Deshalb ist in der Liste oben <code>syslog.1</code> ungepackt.</li>
+<li><strong><code>sharedscripts</code>:</strong> Das Skript läuft einmal für beide Dateien.</li>
+</ul>
+<p><strong>Praxis 2: ein eigenes Protokoll rotieren</strong></p>
+<p>Für die Datei aus der <a href="#eigene-regel">eigenen Regel</a> legen wir eine Datei unter <code>/etc/logrotate.d/</code> an, mit einem Editor als root, etwa <code>sudo nano /etc/logrotate.d/sicherung</code> (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#andere-editoren">103.8 › Editoren</a>).</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/logrotate.d/sicherung</span></div><pre><code class="language-bash">/var/log/sicherung.log {
+        weekly
+        rotate 4
+        compress
+        missingok
+        notifempty
+        postrotate
+                /usr/lib/rsyslog/rsyslog-rotate
+        endscript
+}
+</code></pre></div>
+<ul>
+<li><strong><code>postrotate</code></strong> lässt rsyslog nach dem Umbenennen die neue Datei öffnen, wie im Abschnitt für rsyslog oben.</li>
+<li><strong>Mehr ist nicht nötig;</strong> der nächste tägliche Lauf liest die Datei mit.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Was passiert bei einer Rotation?</div><div class="legende-text"><code>syslog</code> → <code>syslog.1</code> → <code>syslog.2.gz</code> …; die älteste fällt weg</div></div><div class="legende-zeile"><div class="legende-ding">Wo stehen die Vorgaben?</div><div class="legende-text"><code>/etc/logrotate.conf</code>: <code>weekly</code>, <code>rotate 4</code>, <code>create</code>, <code>compress</code>, <code>include /etc/logrotate.d</code></div></div><div class="legende-zeile"><div class="legende-ding">Eigene Regeln je Protokoll?</div><div class="legende-text"><code>/etc/logrotate.d/</code>: ein Abschnitt <code>/pfad/datei { … }</code>, etwa mit <code>delaycompress</code> und <code>postrotate … endscript</code></div></div></div>
+</blockquote>
+<p><strong>Kurz-Check</strong></p>
+<ol>
+<li>Wie viele alte Fassungen bleiben bei <code>rotate 4</code>, und welche ist die älteste?</li>
+<li>Wozu steht <code>postrotate</code> … <code>endscript</code> im Abschnitt für rsyslog?</li>
+</ol>
+<details>
+<summary>Antworten</summary>
+<ol>
+<li>Vier; die älteste trägt die höchste Zahl, etwa <code>syslog.4.gz</code>.</li>
+<li>rsyslog öffnet danach die neue Datei; sonst schreibt er in <code>syslog.1</code> weiter.</li>
+</ol>
+</details>
+<h2 id="nicht-verwechseln" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Nicht verwechseln</span></h2>
+<p>Diese Paare aus den Kapiteln verwechselt man leicht. Die zwei wichtigsten — journald und rsyslog, Facility und Priorität — stehen schon im <a href="#wer-ist-wer">Gesamtbild</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mail.err</code> und <code>mail.=err</code></td>
+<td><code>err</code> und wichtiger</td>
+<td>nur <code>err</code></td>
+</tr>
+<tr>
+<td><code>@</code> und <code>@@</code></td>
+<td>an anderen Rechner per UDP</td>
+<td>per TCP</td>
+</tr>
+<tr>
+<td><code>/run/log/journal</code> und <code>/var/log/journal</code></td>
+<td>flüchtig, weg nach dem Neustart</td>
+<td>dauerhaft auf der Platte</td>
+</tr>
+<tr>
+<td><code>logger</code> und <code>systemd-cat</code></td>
+<td>eine Meldung als Argument, über <code>/dev/log</code>: ins Journal und, wenn installiert, zu rsyslog</td>
+<td>Standardeingabe oder Ausgabe eines Befehls, ohne Socket direkt an journald (rsyslog bekommt wie bei allem eine Kopie)</td>
+</tr>
+<tr>
+<td><code>rotate 4</code> und <code>weekly</code></td>
+<td>wie viele alte Dateien bleiben</td>
+<td>wie oft rotiert wird</td>
+</tr>
+<tr>
+<td><code>--vacuum-size=</code> und <code>SystemMaxUse=</code></td>
+<td>einmal von Hand aufräumen</td>
+<td>dauerhafte Grenze in <code>journald.conf</code></td>
+</tr>
+<tr>
+<td><code>journalctl -D</code> und <code>--file</code></td>
+<td>ein ganzes Journal-Verzeichnis</td>
+<td>eine einzelne Journaldatei</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fehlersuche" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Wenn eine Meldung nicht ankommt</span></h2>
+<p>Kommt eine Meldung nicht an, gehst du vom Symptom aus: Wo fehlt sie, oder wo steht sie falsch? Die Zeichen ①–⑦ nennen den Schritt im <a href="#gesamtbild">Gesamtbild</a>, an dem es hakt.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>so sieht es aus</th>
+<th>was du tippst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>fehlt im Journal:</strong> dein Befehl schickt nichts (①)</td>
+<td><code>systemd-cat "Text"</code> meldet einen Fehler, statt den Text zu schicken</td>
+<td><code>echo "Text" \| systemd-cat</code> oder <code>logger "Text"</code> (<a href="#systemd-cat">systemd-cat</a>)</td>
+</tr>
+<tr>
+<td><strong>fehlt im Journal:</strong> die Meldung eines Programms kommt nicht an (① ②)</td>
+<td><code>sudo journalctl -u DIENST</code> zeigt nichts Neues</td>
+<td>Gegenprobe: <code>logger "Test"</code>, dann <code>sudo journalctl -n 1</code>. Erscheint die Testmeldung, nimmt journald an, und es liegt am Programm (<a href="#logger">logger</a>, <a href="#journalctl">journalctl</a>)</td>
+</tr>
+<tr>
+<td><strong>fehlt im Journal:</strong> du siehst nur deine eigenen Meldungen (④)</td>
+<td><code>journalctl</code> ohne <code>sudo</code> zeigt die Meldungen der Dienste nicht</td>
+<td><code>sudo journalctl …</code> oder das Konto in die Gruppe <code>systemd-journal</code> aufnehmen (<a href="#wer-sieht-was">Wer sieht was</a>)</td>
+</tr>
+<tr>
+<td><strong>fehlt im Journal:</strong> ältere Meldungen sind weg (③)</td>
+<td>nach einem Neustart sind die alten Meldungen weg; <code>journalctl -b -1</code> findet nichts</td>
+<td>bei <code>Storage=auto</code>: <code>sudo mkdir /var/log/journal</code>, dann <code>sudo systemctl restart systemd-journald</code> (<a href="#storage">Storage=</a>)</td>
+</tr>
+<tr>
+<td><strong>fehlt im Journal:</strong> im Rettungssystem (④)</td>
+<td><code>journalctl</code> zeigt nur die Meldungen des Rettungssystems</td>
+<td><code>sudo journalctl -D /mnt/var/log/journal</code> (<a href="#rettung">Rettungssystem</a>)</td>
+</tr>
+<tr>
+<td><strong>fehlt in der Datei:</strong> rsyslog fehlt (⑤)</td>
+<td><code>/var/log/syslog</code> gibt es nicht</td>
+<td>prüfen mit <code>systemctl status rsyslog</code>; die Meldungen mit <code>journalctl</code> lesen (<a href="#journalctl">journalctl</a>) oder rsyslog installieren: <code>sudo apt install rsyslog</code></td>
+</tr>
+<tr>
+<td><strong>fehlt in der Datei:</strong> die Regel greift nicht (⑥)</td>
+<td>die Testmeldung steht im Journal, aber nicht in der Datei der Regel</td>
+<td><code>sudo systemctl restart rsyslog</code>, dann <code>logger -p FACILITY.PRIORITÄT "Test"</code> (<a href="#eigene-regel">Eigene Regel</a>)</td>
+</tr>
+<tr>
+<td><strong>landet woanders:</strong> Anmeldungen fehlen in <code>syslog</code> (⑥)</td>
+<td><code>sshd</code>-Meldungen stehen nicht in <code>/var/log/syslog</code></td>
+<td>nichts, das ist gewollt: <code>*.*;auth,authpriv.none</code> schließt sie aus; sie stehen in <code>/var/log/auth.log</code> (<a href="#regel">Regel lesen</a>)</td>
+</tr>
+<tr>
+<td><strong>landet zu oft:</strong> auch Schlimmeres in der Datei (⑥)</td>
+<td>in der Datei zu <code>mail.err</code> stehen auch <code>crit</code> und <code>alert</code></td>
+<td>für nur <code>err</code> den Selektor <code>mail.=err</code> schreiben (<a href="#selektor">Zeichen im Selektor</a>)</td>
+</tr>
+<tr>
+<td><strong>Datei bleibt leer:</strong> nach der Rotation (⑦)</td>
+<td>nach der Rotation bleibt <code>syslog</code> leer; die neuen Meldungen stehen weiter in <code>syslog.1</code></td>
+<td>im Abschnitt unter <code>/etc/logrotate.d/</code> <code>postrotate</code>, die Zeile <code>/usr/lib/rsyslog/rsyslog-rotate</code> und <code>endscript</code> eintragen (<a href="#logrotate-d">logrotate.d</a>)</td>
+</tr>
+<tr>
+<td><strong>Platte voll:</strong> das Journal wächst (③)</td>
+<td><code>sudo journalctl --disk-usage</code> zeigt viel belegten Platz</td>
+<td>einmal: <code>sudo journalctl --vacuum-size=100M</code>; dauerhaft: <code>SystemMaxUse=</code> in <code>journald.conf</code>, dann <code>sudo systemctl restart systemd-journald</code> (<a href="#vacuum">Vacuum</a>, <a href="#groesse">Größe</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, Pfad oder eine Option tippst. Kern verlangt das Lernziel, Plus gehört zum Alltag und wird ebenso gelernt; Plus-Zeilen sind farbig hinterlegt. Jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a108_ka_02-systemprotokollierung.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Regeln von rsyslog · logrotate · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/var/log/</code></td>
+<td>die Protokolldateien</td>
+<td><a href="#var-log">/var/log</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/var/log/syslog</code> · <code>/var/log/messages</code></td>
+<td>allgemeine Meldungen: Debian · Red Hat</td>
+<td><a href="#var-log">/var/log</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/var/log/auth.log</code> · <code>/var/log/secure</code></td>
+<td>Anmeldungen, <code>sudo</code>: Debian · Red Hat</td>
+<td><a href="#var-log">/var/log</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/var/log/kern.log</code></td>
+<td>Meldungen des Kernels (Debian)</td>
+<td><a href="#var-log">/var/log</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/var/log/mail.log</code></td>
+<td>Meldungen des Mailservers</td>
+<td><a href="#var-log">/var/log</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>syslog</code> → <code>syslog.1</code> → <code>syslog.2.gz</code> …</td>
+<td>Rotationsschema von logrotate; die höchste Zahl ist die älteste</td>
+<td><a href="#logrotate">logrotate</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/rsyslog.conf</code></td>
+<td>Hauptkonfiguration von rsyslog mit den Regeln</td>
+<td><a href="#rsyslog">rsyslog</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/etc/rsyslog.d/*.conf</code></td>
+<td>weitere Regeln, eingebunden aus <code>rsyslog.conf</code></td>
+<td><a href="#rsyslog">rsyslog</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>/etc/logrotate.conf</code></td>
+<td>Vorgaben von logrotate, <code>include /etc/logrotate.d</code></td>
+<td><a href="#logrotate">logrotate</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/logrotate.d/</code></td>
+<td>eine Datei je Paket mit eigenen Abschnitten</td>
+<td><a href="#logrotate">logrotate</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/systemd/journald.conf</code></td>
+<td>Einstellungen von journald: <code>Storage=</code>, <code>SystemMaxUse=</code>, <code>ForwardToSyslog=</code></td>
+<td><a href="#speichern">Speichern</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/var/log/journal/</code></td>
+<td>dauerhaftes Journal, darunter ein Ordner je Maschinen-Kennung</td>
+<td><a href="#speichern">Speichern</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/run/log/journal/</code></td>
+<td>flüchtiges Journal im Arbeitsspeicher</td>
+<td><a href="#speichern">Speichern</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/machine-id</code></td>
+<td>Kennung der Installation, Ordnername im Journal</td>
+<td><a href="#rettung">Rettungssystem</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/dev/log</code></td>
+<td>Socket, an den Programme ihre Meldungen schicken</td>
+<td><a href="#zusammenspiel">Zusammenspiel</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>wofür</span></div><div class="legende-zeile"><div class="legende-ding"><code>logger "Text"</code></div><div class="legende-text">Meldung von Hand ins Protokoll</div></div><div class="legende-zeile"><div class="legende-ding"><code>logger -p local0.warning "Text"</code></div><div class="legende-text">mit Facility und Priorität</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>logger -t sicherung "Text"</code></div><div class="legende-text">mit eigener Kennung <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>echo "Text" | systemd-cat</code> · <code>systemd-cat befehl</code></div><div class="legende-text">Text bzw. Ausgabe eines Befehls ins Journal</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>systemd-cat -p warning</code></div><div class="legende-text">mit Priorität <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>journalctl</code></div><div class="legende-text">ganzes Journal, älteste zuerst</div></div><div class="legende-zeile"><div class="legende-ding"><code>journalctl -b</code> · <code>-b -1</code></div><div class="legende-text">dieser Start · der vorige</div></div><div class="legende-zeile"><div class="legende-ding"><code>journalctl -p err</code></div><div class="legende-text">Priorität <code>err</code> und wichtiger</div></div><div class="legende-zeile"><div class="legende-ding"><code>journalctl --since "2026-12-04 09:00" --until "…"</code></div><div class="legende-text">Zeitraum; auch <code>today</code>, <code>yesterday</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>journalctl -u ssh.service</code></div><div class="legende-text">ein Dienst</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>journalctl -f</code> · <code>-n 20</code> · <code>-r</code> · <code>-e</code></div><div class="legende-text">laufend mitlesen · letzte 20 · neueste zuerst · ans Ende <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>journalctl -k</code> · <code>--list-boots</code></div><div class="legende-text">nur Kernel · Liste der Starts <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>journalctl _PID=612</code> · <code>/usr/sbin/sshd</code></div><div class="legende-text">nach Feld · nach Programm <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>journalctl --disk-usage</code></div><div class="legende-text">Platz des Journals <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>journalctl --vacuum-size=100M</code> · <code>--vacuum-time=2weeks</code> · <code>--vacuum-files=5</code></div><div class="legende-text">alte Journaldateien löschen</div></div><div class="legende-zeile"><div class="legende-ding"><code>journalctl -D /mnt/var/log/journal</code></div><div class="legende-text">Journal eines anderen Systems lesen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>journalctl --file DATEI</code></div><div class="legende-text">eine Journaldatei lesen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>sudo systemctl restart systemd-journald</code></div><div class="legende-text"><code>journald.conf</code> neu einlesen</div></div><div class="legende-zeile"><div class="legende-ding"><code>sudo systemctl restart rsyslog</code></div><div class="legende-text">Regeln neu einlesen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>sudo less</code> · <code>tail -f</code> · <code>grep</code> · <code>zless</code> auf <code>/var/log/…</code></div><div class="legende-text">Protokolle lesen, mitlesen, durchsuchen, gepackte lesen <span class="merker-plus">Plus</span></div></div></div>
+<p><strong>journald und das Zusammenspiel</strong></p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Storage=volatile</code> · <code>persistent</code> · <code>auto</code> · <code>none</code></div><div class="legende-text">nur RAM · Platte, legt <code>/var/log/journal</code> an · Platte, wenn der Ordner da ist (Vorgabe) · nichts speichern</div></div><div class="legende-zeile"><div class="legende-ding"><code>SystemMaxUse=</code> · <code>RuntimeMaxUse=</code></div><div class="legende-text">Höchstgröße des dauerhaften · des flüchtigen Journals</div></div><div class="legende-zeile"><div class="legende-ding"><code>ForwardToSyslog=yes</code> · Modul <code>imjournal</code></div><div class="legende-text">journald gibt an rsyslog weiter · rsyslog liest das Journal selbst; Vorgabe von <code>ForwardToSyslog=</code> ist <code>no</code></div></div><div class="legende-zeile"><div class="legende-ding">syslog · syslog-ng · rsyslog</div><div class="legende-text">drei syslog-Dienste; im Einzelnen gelernt wird rsyslog</div></div></div>
+<p><strong>Regeln von rsyslog</strong></p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>facility.priority aktion</code></div><div class="legende-text">Regel: Selektor links, Aktion rechts</div></div><div class="legende-zeile"><div class="legende-ding"><code>kern user mail daemon auth authpriv syslog lpr news uucp cron local0</code>–<code>local7</code></div><div class="legende-text">die Facilities</div></div><div class="legende-zeile"><div class="legende-ding"><code>emerg 0</code> · <code>alert 1</code> · <code>crit 2</code> · <code>err 3</code> · <code>warning 4</code> · <code>notice 5</code> · <code>info 6</code> · <code>debug 7</code></div><div class="legende-text">die Prioritäten, wichtigste zuerst</div></div><div class="legende-zeile"><div class="legende-ding"><code>mail.err</code></div><div class="legende-text"><code>err</code> <strong>und alles Wichtigere</strong></div></div><div class="legende-zeile"><div class="legende-ding"><code>mail.=err</code></div><div class="legende-text"><strong>nur</strong> <code>err</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>*.info</code> · <code>auth,authpriv.*</code></div><div class="legende-text"><code>*</code> = alle · <code>,</code> = mehrere Facilities</div></div><div class="legende-zeile"><div class="legende-ding"><code>*.*;auth,authpriv.none</code></div><div class="legende-text"><code>;</code> trennt Selektoren, <code>.none</code> schließt aus</div></div><div class="legende-zeile"><div class="legende-ding"><code>/var/log/syslog</code> · <code>-/var/log/syslog</code></div><div class="legende-text">in Datei schreiben · ohne Warten auf die Platte</div></div><div class="legende-zeile"><div class="legende-ding"><code>@rechner</code> · <code>@@rechner:514</code></div><div class="legende-text">an anderen Rechner per UDP · per TCP</div></div></div>
+<p><strong>logrotate</strong></p>
+<div class="legende"><div class="legende-kopf"><span>Direktive</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>daily</code> · <code>weekly</code> · <code>monthly</code></div><div class="legende-text">wie oft rotiert wird</div></div><div class="legende-zeile"><div class="legende-ding"><code>rotate 4</code></div><div class="legende-text">vier alte Dateien behalten, die fünfte löschen</div></div><div class="legende-zeile"><div class="legende-ding"><code>create</code></div><div class="legende-text">nach dem Umbenennen eine neue, leere Datei anlegen</div></div><div class="legende-zeile"><div class="legende-ding"><code>compress</code> · <code>delaycompress</code></div><div class="legende-text">alte Dateien mit gzip packen · erst ab der zweiten</div></div><div class="legende-zeile"><div class="legende-ding"><code>missingok</code> · <code>notifempty</code></div><div class="legende-text">fehlende Datei ist kein Fehler · leere nicht rotieren</div></div><div class="legende-zeile"><div class="legende-ding"><code>postrotate</code> … <code>endscript</code></div><div class="legende-text">Befehle nach dem Rotieren</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>sharedscripts</code></div><div class="legende-text"><code>postrotate</code> nur einmal für alle Dateien des Abschnitts <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>include /etc/logrotate.d</code></div><div class="legende-text">weitere Dateien einlesen</div></div></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>mail.err</code> heißt nicht „nur err“</strong> — es heißt <code>err</code> und wichtiger; nur <code>err</code> ist <code>mail.=err</code>.</li>
+<li><strong>Kleinere Zahl = wichtiger</strong> — <code>emerg</code> ist 0, <code>debug</code> ist 7.</li>
+<li><strong><code>@</code> und <code>@@</code></strong> — ein <code>@</code> = UDP, zwei = TCP.</li>
+<li><strong><code>/run/log/journal</code> gegen <code>/var/log/journal</code></strong> — flüchtig gegen dauerhaft.</li>
+<li><strong><code>Storage=auto</code></strong> — legt <code>/var/log/journal</code> nicht selbst an; <code>persistent</code> tut es.</li>
+<li><strong><code>--vacuum-*</code></strong> — löscht nur abgeschlossene (archivierte) Journaldateien, nicht die gerade beschriebene.</li>
+<li><strong><code>journald.conf</code> geändert</strong> — wirkt erst nach <code>systemctl restart systemd-journald</code>.</li>
+<li><strong><code>rotate 4</code></strong> — zählt Dateien, nicht Wochen.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>journalctl</code> geht nur als root</td>
+<td>jedes Konto sieht seine eigenen Meldungen; alle sieht root und die Gruppe <code>systemd-journal</code> (auch <code>adm</code>, <code>wheel</code>)</td>
+<td><a href="#journalctl">journalctl</a></td>
+</tr>
+<tr>
+<td><code>volatile</code> speichert unter <code>/var/run/journal</code></td>
+<td>unter <code>/run/log/journal</code></td>
+<td><a href="#speichern">Speichern</a></td>
+</tr>
+<tr>
+<td>das Journal werde nie rotiert</td>
+<td>journald rotiert selbst: Eine volle Datei wird abgeschlossen (archiviert); nur logrotate braucht es nicht</td>
+<td><a href="#vacuum">Vacuum</a></td>
+</tr>
+<tr>
+<td>Facility 4 und 10 heißen beide <code>auth, authpriv</code>; <code>ntp</code>, <code>console</code> als Facility</td>
+<td><code>auth</code> (4) und <code>authpriv</code> (10) sind zwei Facilities; <code>ntp</code> und <code>console</code> sind in rsyslog keine</td>
+<td><a href="#facility">Facility</a></td>
+</tr>
+<tr>
+<td><code>panic</code>, <code>error</code>, <code>warn</code> gleichwertig neben den anderen</td>
+<td>veraltete Namen für <code>emerg</code>, <code>err</code>, <code>warning</code></td>
+<td><a href="#prioritaet">Priorität</a></td>
+</tr>
+<tr>
+<td><code>notifyempty</code></td>
+<td><code>notifempty</code></td>
+<td><a href="#logrotate">logrotate</a></td>
+</tr>
+<tr>
+<td><code>logger</code> schreibt nach <code>/var/log/syslog</code></td>
+<td>nur, wenn rsyslog läuft; sonst landet die Meldung nur im Journal</td>
+<td><a href="#zusammenspiel">Zusammenspiel</a></td>
+</tr>
+<tr>
+<td>logrotate läuft nur über <code>/etc/cron.daily/logrotate</code></td>
+<td>beides kommt vor: ohne systemd über cron, mit systemd meist über den Timer <code>logrotate.timer</code></td>
+<td><a href="#logrotate">logrotate</a></td>
+</tr>
+<tr>
+<td><code>ForwardToSyslog=yes</code> sei die Vorgabe</td>
+<td>Vorgabe ist <code>no</code>; die Distribution sorgt dafür, dass rsyslog seine Kopie bekommt</td>
+<td><a href="#zusammenspiel">Zusammenspiel</a></td>
+</tr>
+<tr>
+<td><code>journalctl -k</code> sei dasselbe wie <code>dmesg</code></td>
+<td><code>-k</code> zeigt die Kernelmeldungen dieses Starts aus dem Journal; <code>dmesg</code> liest den Ringpuffer</td>
+<td><a href="#journalctl">journalctl</a></td>
+</tr>
+<tr>
+<td>Felder als <code>_FELD=wert_</code></td>
+<td><code>_PID=612</code> (ergänzt journald), <code>PRIORITY=3</code> (setzt der Absender), ohne Unterstrich am Ende</td>
+<td><a href="#journalctl">journalctl</a></td>
+</tr>
+<tr>
+<td><code>journal.conf.d/</code></td>
+<td><code>/etc/systemd/journald.conf.d/</code></td>
+<td><a href="#speichern-ergaenzung">Speichern</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>mail.err</code> für „nur Fehler“ halten.</strong> — Es trifft auch <code>crit</code>, <code>alert</code>, <code>emerg</code>; nur <code>err</code> ist <code>mail.=err</code>.</li>
+<li><strong>Prioritäten falsch herum zählen.</strong> — 0 (<code>emerg</code>) ist das Wichtigste, 7 (<code>debug</code>) das Unwichtigste.</li>
+<li><strong>Regel geändert, rsyslog nicht neu gestartet.</strong> — Die alte Regel gilt weiter.</li>
+<li><strong><code>journald.conf</code> geändert, journald nicht neu gestartet.</strong> — Ebenso.</li>
+<li><strong><code>@</code> und <code>@@</code> verwechseln.</strong> — <code>@</code> schickt per UDP, <code>@@</code> per TCP.</li>
+<li><strong>Bei <code>Storage=auto</code> auf ein dauerhaftes Journal hoffen.</strong> — Ohne <code>/var/log/journal</code> bleibt es flüchtig; <code>-b -1</code> findet dann nichts.</li>
+<li><strong>Im Rettungssystem nur <code>journalctl</code> tippen.</strong> — Das zeigt das Journal des Rettungssystems; nötig ist <code>-D /mnt/var/log/journal</code>.</li>
+<li><strong><code>--vacuum-size</code> für eine dauerhafte Grenze halten.</strong> — Dafür ist <code>SystemMaxUse=</code>.</li>
+<li><strong><code>rotate 4</code> für vier Wochen halten.</strong> — Es zählt Dateien; die Zeit ergibt sich erst mit <code>weekly</code>.</li>
+<li><strong><code>postrotate</code> vergessen.</strong> — rsyslog schreibt in die umbenannte Datei weiter.</li>
+<li><strong>Auf Debian 13 <code>/var/log/syslog</code> suchen.</strong> — Ohne rsyslog gibt es sie nicht; <code>journalctl</code> nehmen.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen samt Fallen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, Irrtümer aus dem Alltag unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Merkpunkte:</p>
+<ul>
+<li><strong>Prioritäten in Reihenfolge:</strong> <code>emerg alert crit err warning notice info debug</code> — 0 bis 7.</li>
+<li><strong>Selektor lesen:</strong> Facility vor dem Punkt, Priorität dahinter; ohne <code>=</code> gilt sie samt allen wichtigeren.</li>
+<li><strong>Journal-Orte:</strong> <code>/run/log/journal</code> flüchtig, <code>/var/log/journal</code> dauerhaft, darunter die Maschinen-Kennung.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a108_lt_01-systemzeit-verwalten.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Systemzeit verwalten</div></a><a class="blatt blatt--weiter" href="a108_lt_03-grundlagen-von-mail-transfer-agents.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Grundlagen von Mail Transfer Agents</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#gesamtbild">Das Gesamtbild: der Weg einer Meldung</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: eine Meldung auf ihrem Weg</a><a href="#absender">Selbst eine Meldung schicken: logger und systemd-cat</a><a href="#logger" class="stufe3">Eine Meldung von Hand: logger</a><a href="#systemd-cat" class="stufe3">Ins Journal schreiben: systemd-cat</a><a href="#journalctl">Das Journal abfragen: journalctl</a><a href="#wer-sieht-was" class="stufe3">Wer was sieht</a><a href="#filtern" class="stufe3">Filtern</a><a href="#speichern">Das Journal speichern und aufräumen</a><a href="#storage" class="stufe3">Flüchtig oder dauerhaft: Storage=</a><a href="#groesse" class="stufe3">Wie groß es werden darf</a><a href="#vacuum" class="stufe3">Alte Daten löschen: --vacuum</a><a href="#rettung" class="stufe3">Aus dem Rettungssystem: journalctl -D</a><a href="#zusammenspiel">rsyslog und journald zusammen</a><a href="#rsyslog">rsyslog: Meldungen sortieren</a><a href="#regel" class="stufe3">Eine Regel lesen</a><a href="#facility" class="stufe3">Facility: woher die Meldung kommt</a><a href="#prioritaet" class="stufe3">Priorität: wie dringend sie ist</a><a href="#selektor" class="stufe3">Die Zeichen im Selektor</a><a href="#aktionen" class="stufe3">Aktionen: was mit der Meldung passiert</a><a href="#eigene-regel" class="stufe3">Eine eigene Regel</a><a href="#var-log" class="stufe3">Wo die Meldungen landen: /var/log</a><a href="#dateien" class="stufe3">Wo die Protokolle liegen</a><a href="#lesen" class="stufe3">Protokolle lesen</a><a href="#logrotate">logrotate: alte Protokolle wegräumen</a><a href="#rotation" class="stufe3">Was bei einer Rotation passiert</a><a href="#logrotate-conf" class="stufe3">Die Vorgaben: /etc/logrotate.conf</a><a href="#logrotate-d" class="stufe3">Ein Abschnitt je Protokoll: /etc/logrotate.d/</a><a href="#nicht-verwechseln">Nicht verwechseln</a><a href="#fehlersuche">Wenn eine Meldung nicht ankommt</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Zwei Sammler</b><span>journald nimmt alles an (Journal, <code>journalctl</code>), rsyslog schreibt Textdateien unter <code>/var/log</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Testen</b><span><code>logger -p local0.warning "Text"</code>, ins Journal <code>systemd-cat</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Filtern</b><span><code>journalctl -b</code>, <code>-p</code>, <code>--since</code>/<code>--until</code>, <code>-u</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Speichern</b><span><code>Storage=</code> in <code>journald.conf</code>, <code>/var/log/journal</code> dauerhaft, <code>SystemMaxUse=</code>, <code>--vacuum-*</code>, <code>-D</code> im Rettungssystem.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Regeln</b><span><code>facility.priority aktion</code>; Priorität samt wichtigeren, <code>=</code> genau, <code>-</code> ohne Warten, <code>@</code>/<code>@@</code> an andere Rechner.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Aufräumen</b><span>logrotate mit <code>/etc/logrotate.conf</code> und <code>/etc/logrotate.d/</code>.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Protokoll, Meldung</div><div class="legende-text">„log", „log message"</div></div><div class="legende-zeile"><div class="legende-ding">Herkunft, Dringlichkeit</div><div class="legende-text">„facility", „priority", „severity"</div></div><div class="legende-zeile"><div class="legende-ding">Ziel einer Regel</div><div class="legende-text">„action"</div></div><div class="legende-zeile"><div class="legende-ding">Journal-Dienst</div><div class="legende-text">„systemd-journald", „journal"</div></div><div class="legende-zeile"><div class="legende-ding">dauerhaftes Journal</div><div class="legende-text">„persistent journal", „/var/log/journal"</div></div><div class="legende-zeile"><div class="legende-ding">aufräumen</div><div class="legende-text">„vacuum"</div></div><div class="legende-zeile"><div class="legende-ding">Rettungssystem</div><div class="legende-text">„rescue system", „journalctl -D"</div></div><div class="legende-zeile"><div class="legende-ding">rotieren</div><div class="legende-text">„logrotate", „log rotation"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

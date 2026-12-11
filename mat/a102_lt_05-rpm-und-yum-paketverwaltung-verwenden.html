@@ -1,0 +1,1413 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-4)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RPM- und YUM-Paketverwaltung verwenden · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_102.html">Bereich 102</a><span>›</span>RPM- und YUM-Paketverwaltung verwenden</nav><p class="auftakt-etikett">Lerntext · Bereich 102</p><h1 class="auftakt-titel">RPM- und YUM-Paketverwaltung verwenden</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>102.5 RPM- und YUM-Paketverwaltung verwenden (rpm · rpm2cpio · /etc/yum.conf · /etc/yum.repos.d/ · yum · zypper · dnf)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>3</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>13 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 102: Installation und Paketverwaltung</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 102</div><a href="../Bereich_102.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_lt_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="a102_lt_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_lt_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_lt_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html" class="hier">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_lt_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ka_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="a102_ka_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_ka_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ka_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ka_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ka_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ue_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen<span class="merker-erg" title="Ergänzung">Ergänzung</span></a><a href="a102_ue_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_ue_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ue_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ue_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ue_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a102_mu_01-festplattenaufteilung-planen-level1.html">Festplattenaufteilung planen – Level 1</a><a href="a102_mu_01-festplattenaufteilung-planen-level2.html">Festplattenaufteilung planen – Level 2</a><a href="a102_mu_02-einen-bootmanager-installieren-level1.html">Einen Bootmanager installieren – Level 1</a><a href="a102_mu_02-einen-bootmanager-installieren-level2.html">Einen Bootmanager installieren – Level 2</a><a href="a102_mu_03-shared-libraries-verwalten-level1.html">Shared Libraries verwalten – Level 1</a><a href="a102_mu_03-shared-libraries-verwalten-level2.html">Shared Libraries verwalten – Level 2</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level1.html">Debian-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level2.html">Debian-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level1.html">RPM- und YUM-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level2.html">RPM- und YUM-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level1.html">Linux als Virtualisierungsgast – Level 1</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level2.html">Linux als Virtualisierungsgast – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: dieselbe Lieferkette bei Red Hat und SUSE</a></li><li><a href="#paket">RPM-Pakete</a></li><li><a href="#quellen">Paketquellen: /etc/yum.repos.d/ und /etc/yum.conf</a></li><li><a href="#yum">Installieren und pflegen mit yum</a></li><li><a href="#yum-auskunft">Suchen und Auskunft mit yum</a></li><li><a href="#rpm">rpm: Paketdateien installieren und abfragen</a></li><li><a href="#rpm2cpio">Inhalt auspacken: rpm2cpio</a></li><li><a href="#zypper">zypper: Pakete bei openSUSE</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Red Hat Enterprise Linux, seine Nachbauten Rocky Linux und AlmaLinux, Fedora und openSUSE verpacken Software nicht als <code>.deb</code>, sondern als <strong>RPM-Pakete</strong>. Die Idee ist dieselbe wie bei Debian (<a href="a102_lt_04-debian-paketverwaltung-verwenden.html">102.4</a>): Ein Werkzeug der oberen Ebene holt Pakete aus Paketquellen und löst Abhängigkeiten auf, ein Werkzeug der unteren Ebene installiert einzelne Paketdateien und führt Buch. Nur die Namen sind andere — und die fragt die Prüfung genau ab.</p>
+<p>Das Bild bleibt der <strong>Versandhandel</strong> aus 102.4: Lager, Katalog, Händler, Monteur und seine Inventarliste. Bei Red Hat heißt der Händler <code>yum</code> bzw. <code>dnf</code>, bei openSUSE <code>zypper</code>; der Monteur ist überall <code>rpm</code>.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>die Teile der RPM-Paketverwaltung und ihre Debian-Gegenstücke nennen — <a href="#gesamtbild">Gesamtbild</a></li>
+<li>den Namen einer RPM-Datei lesen — <a href="#paket">RPM-Pakete</a></li>
+<li>Paketquellen in <code>/etc/yum.repos.d/</code> und <code>/etc/yum.conf</code> lesen — <a href="#quellen">Paketquellen</a></li>
+<li>mit <code>yum</code> (heute <code>dnf</code>) installieren, aktualisieren, entfernen und Auskunft holen — <a href="#yum">yum</a>, <a href="#yum-auskunft">Auskunft</a></li>
+<li>mit <code>rpm</code> Paketdateien installieren, abfragen und prüfen — <a href="#rpm">rpm</a></li>
+<li>den Inhalt eines Pakets mit <code>rpm2cpio</code> auspacken — <a href="#rpm2cpio">rpm2cpio</a></li>
+<li>dasselbe mit <code>zypper</code> unter openSUSE — <a href="#zypper">zypper</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p>Alle Paketbefehle von Debian, Red Hat und openSUSE nebeneinander: <a href="glob_paketverwaltung-im-vergleich.html">Auf einen Blick › Paketverwaltung im Vergleich</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an zwei <strong>Lehrbuch-Rechnern</strong>: Rocky Linux 9 (Red-Hat-Familie) und openSUSE, beide auf einem PC mit x86_64-Prozessor. Software installieren darf nur root; <code>sudo</code> vor einem Befehl führt ihn als root aus (<a href="a102_lt_01-festplattenaufteilung-planen.html#worum-geht-es">102.1 › Worum geht es?</a>). Die Terminal-Kästen stammen aus solchen Maschinen im Labor; Versionsnummern und Download-Zeiten sehen bei dir anders aus. Die Beispielpakete sind <code>wget</code> (lädt Dateien aus dem Netz), <code>httpd-tools</code> (Hilfsprogramme des Webservers Apache) und unter openSUSE <code>tree</code>.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: woher die Beispiele kommen</summary>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red Hat</td>
+<td>PC mit x86_64, Rocky Linux 9</td>
+<td>Maschine <code>lpic-rocky-x86</code> in OrbStack auf einem Mac; x86_64 wird nachgebildet (Rosetta)</td>
+</tr>
+<tr>
+<td>openSUSE</td>
+<td>PC mit x86_64, openSUSE</td>
+<td>Maschine <code>lpic-suse-x86</code>, ebenso</td>
+</tr>
+<tr>
+<td>Ausgangszustand</td>
+<td>Beispielpakete nicht installiert</td>
+<td>dasselbe; vor jedem Lauf entfernt, Zwischenspeicher leer</td>
+</tr>
+<tr>
+<td>Stand der Kästen</td>
+<td>—</td>
+<td>erster Lauf 28.11.; Kästen mit ⚠️ füllt der zweite Lauf</td>
+</tr>
+<tr>
+<td>Übungen</td>
+<td>—</td>
+<td>weitere Pakete (<code>zip</code>, <code>tree</code>); die Labor-Gänge stehen in den <a href="a102_ue_05-rpm-und-yum-paketverwaltung-verwenden.html">Übungen</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern für Auswahl- und Lückenfragen. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a102_ka_05-rpm-und-yum-paketverwaltung-verwenden.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Befehle (yum/dnf, rpm, zypper) · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/yum.repos.d/*.repo</code></td>
+<td>Paketquellen: Abschnitt <code>[id]</code> mit <code>name</code>, <code>baseurl</code>/<code>mirrorlist</code>, <code>enabled</code>, <code>gpgcheck</code>, <code>gpgkey</code></td>
+<td><a href="#quellen">Paketquellen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/yum.conf</code></td>
+<td>Hauptkonfiguration von yum, Abschnitt <code>[main]</code>; seit Red Hat 8 ein Link auf <code>/etc/dnf/dnf.conf</code></td>
+<td><a href="#quellen">Paketquellen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Paketdatei</td>
+<td><code>name-version-release.architektur.rpm</code>; <code>noarch</code> = für jede Architektur, <code>.src.rpm</code> = Quellcode</td>
+<td><a href="#paket">RPM-Pakete</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/var/cache/dnf</code></td>
+<td>Zwischenspeicher von dnf (früher <code>/var/cache/yum</code>); leeren mit <code>yum clean</code></td>
+<td><a href="#yum">yum</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Befehle: yum und dnf (Red Hat)</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>yum install PAKET</code></td>
+<td>installieren samt Abhängigkeiten; Rückfrage <code>[y/N]</code></td>
+<td><a href="#yum">yum</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>yum update</code> · <code>yum update PAKET</code></td>
+<td>alle bzw. ein Paket aktualisieren; = <code>yum upgrade</code></td>
+<td><a href="#yum">yum</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>yum remove PAKET</code></td>
+<td>entfernen, samt Paketen, die davon abhängen (nach Rückfrage)</td>
+<td><a href="#rpm-entfernen">Entfernen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>yum reinstall PAKET</code></td>
+<td>dieselbe Version noch einmal installieren</td>
+<td><a href="#yum">yum</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>yum search WORT</code></td>
+<td>Pakete mit dem Wort in Name oder Zusammenfassung</td>
+<td><a href="#yum-auskunft">Auskunft</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>yum info PAKET</code></td>
+<td>Version, Größe, Quelle, Beschreibung</td>
+<td><a href="#yum-auskunft">Auskunft</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>yum list installed</code> · <code>yum list available</code></td>
+<td>installierte · zusätzlich verfügbare Pakete; dnf auch <code>dnf list --installed</code></td>
+<td><a href="#yum-auskunft">Auskunft</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>yum provides DATEI</code></td>
+<td>welches Paket liefert die Datei, auch nicht installiert; = <code>yum whatprovides</code></td>
+<td><a href="#yum-auskunft">Auskunft</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>dnf …</code></td>
+<td>Nachfolger von yum; <code>yum</code> ist ein Link auf <code>dnf</code>, dieselben Unterbefehle</td>
+<td><a href="#yum">yum</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>yum provides 'libfoo.so.1()(64bit)'</code></td>
+<td>welches Paket liefert eine Bibliothek, etwa nach „Failed dependencies“</td>
+<td><a href="#rpm-installieren">rpm</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>yum check-update</code></td>
+<td>nur zeigen, was sich aktualisieren ließe</td>
+<td><a href="#yum">yum</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>yum clean packages</code> · <code>metadata</code> · <code>all</code></td>
+<td>geladene Pakete · Metadaten · beides aus dem Zwischenspeicher löschen</td>
+<td><a href="#yum">yum</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>yum repolist</code> · <code>yum repolist all</code></td>
+<td>eingeschaltete · alle Quellen; dnf auch <code>--enabled</code>, <code>--disabled</code></td>
+<td><a href="#quellen">Paketquellen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>yum-config-manager --add-repo URL</code> · <code>--enable ID</code> · <code>--disable ID</code></td>
+<td>Quelle anlegen · ein- · ausschalten; dnf: <code>dnf config-manager --add-repo</code>, <code>--set-enabled</code>, <code>--set-disabled</code></td>
+<td><a href="#quellen">Paketquellen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>dnf install ./DATEI.rpm</code></td>
+<td>lokale Paketdatei samt Abhängigkeiten aus den Quellen; früher <code>yum localinstall</code></td>
+<td><a href="#rpm-installieren">rpm</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>dnf repoquery -l PAKET</code></td>
+<td>Dateiliste eines Pakets aus den Quellen, auch nicht installiert</td>
+<td><a href="#yum-auskunft">Auskunft</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Befehle: rpm (Red Hat und openSUSE)</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rpm -i DATEI.rpm</code></td>
+<td>installieren</td>
+<td><a href="#rpm-installieren">rpm</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>rpm -U DATEI.rpm</code></td>
+<td>aktualisieren; installiert auch, wenn nichts da ist</td>
+<td><a href="#rpm-installieren">rpm</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>rpm -e PAKET</code></td>
+<td>entfernen (<code>--erase</code>) — Paketname, nicht Datei; verweigert, solange andere es brauchen</td>
+<td><a href="#rpm-entfernen">Entfernen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>rpm --reinstall DATEI.rpm</code> · <code>rpm -U --replacepkgs DATEI.rpm</code></td>
+<td>dieselbe Version noch einmal installieren</td>
+<td><a href="#rpm-installieren">rpm</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>rpm -q PAKET</code> · <code>rpm -qa</code></td>
+<td>installiert? in welcher Version · alle installierten</td>
+<td><a href="#rpm-q">Abfragen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>rpm -qi PAKET</code></td>
+<td>Angaben: Version, Release, Installationsdatum, Signatur</td>
+<td><a href="#rpm-q">Abfragen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>rpm -ql PAKET</code> · <code>rpm -qf DATEI</code></td>
+<td>Dateien eines Pakets · welches Paket hat die Datei; nur installierte</td>
+<td><a href="#rpm-q">Abfragen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>rpm -qR PAKET</code></td>
+<td>Abhängigkeiten (<code>--requires</code>)</td>
+<td><a href="#rpm-q">Abfragen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>rpm -qpi</code> · <code>-qpl</code> · <code>-qpR DATEI.rpm</code></td>
+<td>dieselben Fragen an eine Paketdatei (<code>-p</code> = package file)</td>
+<td><a href="#rpm-datei">Paketdatei</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>rpm -V PAKET</code></td>
+<td>Dateien gegen die Datenbank prüfen; keine Ausgabe = unverändert</td>
+<td><a href="#rpm-v">Integrität</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>rpm -K DATEI.rpm</code></td>
+<td>Prüfsumme und Signatur einer Paketdatei prüfen (<code>--checksig</code>)</td>
+<td><a href="#rpm-datei">Paketdatei</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>rpm --import SCHLÜSSEL</code></td>
+<td>öffentlichen GPG-Schlüssel aufnehmen</td>
+<td><a href="#rpm-v">Integrität</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>rpm2cpio DATEI.rpm | cpio -idmv</code></td>
+<td>Inhalt auspacken, ohne zu installieren</td>
+<td><a href="#rpm2cpio">rpm2cpio</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>rpm -ivh</code> · <code>rpm -Uvh</code></td>
+<td>mit Meldungen (<code>-v</code>) und Fortschritt als <code>#</code> (<code>-h</code>)</td>
+<td><a href="#rpm-installieren">rpm</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>rpm -F DATEI.rpm</code></td>
+<td>nur aktualisieren, was schon installiert ist (freshen)</td>
+<td><a href="#rpm-installieren">rpm</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Befehle: zypper (openSUSE)</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zypper refresh</code> (<code>ref</code>)</td>
+<td>Metadaten aller Quellen sofort neu laden; sonst frischt zypper von selbst auf</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>zypper search WORT</code> (<code>se</code>)</td>
+<td>suchen</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>zypper info PAKET</code> (<code>if</code>)</td>
+<td>Angaben</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>zypper install PAKET</code> (<code>in</code>)</td>
+<td>installieren; <code>zypper in -f PAKET</code> noch einmal installieren</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>zypper update</code> (<code>up</code>)</td>
+<td>alle bzw. ein Paket aktualisieren</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>zypper remove PAKET</code> (<code>rm</code>)</td>
+<td>entfernen, Pakete, die davon abhängen, nach Rückfrage mit</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>zypper search --provides DATEI</code></td>
+<td>welches Paket liefert die Datei, auch nicht installiert; vergleicht Teilstücke</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>zypper install ./DATEI.rpm</code></td>
+<td>lokale Paketdatei samt Abhängigkeiten</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>zypper search -i</code> · <code>-u</code></td>
+<td>nur installierte · nur nicht installierte Pakete</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>zypper list-updates</code> (<code>lu</code>)</td>
+<td>verfügbare Aktualisierungen zeigen</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>zypper repos</code> (<code>lr</code>)</td>
+<td>Quellen auflisten</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>zypper addrepo URL NAME</code> (<code>ar</code>) · <code>zypper removerepo NAME</code> (<code>rr</code>)</td>
+<td>Quelle hinzufügen · entfernen</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>zypper modifyrepo -e NAME</code> · <code>-d NAME</code> (<code>mr</code>)</td>
+<td>Quelle ein- · ausschalten</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rpm -V</code>-Zeichen</td>
+<td><code>S</code> Größe · <code>M</code> Rechte · <code>5</code> Prüfsumme · <code>T</code> Zeit · <code>.</code> = bestanden · <code>c</code> = Konfigurationsdatei · <code>missing</code> = fehlt</td>
+<td><a href="#rpm-v">Integrität</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Rückfrage von yum/dnf</td>
+<td><code>[y/N]</code>: großes <code>N</code> = Vorgabe; Enter allein bricht ab</td>
+<td><a href="#yum">yum</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Rückfrage von zypper</td>
+<td><code>(y)</code> = Vorgabe; Enter allein installiert</td>
+<td><a href="#zypper">zypper</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Abschnitt in <code>.repo</code></td>
+<td><code>[baseos]</code> = Kennung der Quelle (repo id)</td>
+<td><a href="#quellen">Paketquellen</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Buchstaben bei rpm</td>
+<td>Reihenfolge egal: <code>-qpl</code> = <code>-qlp</code>, <code>-ivh</code> = <code>-hiv</code></td>
+<td><a href="#rpm">rpm</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>rpm -i</code> und Abhängigkeiten</strong> — rpm holt nichts; Meldung „Failed dependencies“.</li>
+<li><strong><code>rpm -ql DATEI.rpm</code> ohne <code>-p</code></strong> — fragt die Datenbank nach einem Paket dieses Namens; für eine Paketdatei braucht es <code>-qpl</code>.</li>
+<li><strong><code>yum provides</code> gegen <code>rpm -qf</code></strong> — nur <code>yum provides</code> kennt nicht installierte Pakete.</li>
+<li><strong><code>rpm -U</code> gegen <code>-F</code></strong> — <code>-U</code> installiert auch, wenn nichts da ist; <code>-F</code> nicht.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>zypper ist ein Werkzeug Red-Hat-kompatibler Distributionen.</td>
+<td>zypper gehört zu openSUSE und SUSE Linux Enterprise; beide nutzen RPM, sind aber keine Red-Hat-Ableger.</td>
+<td><a href="#zypper">zypper</a></td>
+</tr>
+<tr>
+<td>dnf ist das Werkzeug von Fedora.</td>
+<td>Seit RHEL 8 ist dnf auch bei Red Hat, Rocky und Alma der Standard; <code>yum</code> ist dort ein Link auf <code>dnf</code>.</td>
+<td><a href="#yum">yum</a></td>
+</tr>
+<tr>
+<td><code>Is this ok [y/d/N]:</code></td>
+<td>So fragt das alte yum (Red Hat und CentOS 7); <code>d</code> lädt nur herunter. dnf fragt <code>[y/N]</code>.</td>
+<td><a href="#yum">yum</a></td>
+</tr>
+<tr>
+<td>Quellen trägt man am Ende von <code>/etc/yum.conf</code> ein.</td>
+<td>Vorgesehen ist eine <code>.repo</code>-Datei in <code>/etc/yum.repos.d/</code>.</td>
+<td><a href="#quellen">Paketquellen</a></td>
+</tr>
+<tr>
+<td><code>dnf config-manager --add_repo</code></td>
+<td>Dokumentiert ist <code>--add-repo</code> mit Bindestrich.</td>
+<td><a href="#quellen">Paketquellen</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: dieselbe Lieferkette bei Red Hat und SUSE</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, wer bei Red Hat und openSUSE was tut, wenn ein Programm installiert wird. Die Schritte und ihre Nummern sind dieselben wie in <a href="a102_lt_04-debian-paketverwaltung-verwenden.html#gesamtbild">102.4 › Das Gesamtbild</a>; jedes Kapitel danach nennt seinen Schritt.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 340" role="img" aria-label="Zwei Ebenen. Oben yum beziehungsweise dnf bei Red Hat und zypper bei openSUSE. Schritt 1: In /etc/yum.repos.d stehen die Paketquellen als .repo-Dateien, hier änderst du. Schritt 2: dnf und zypper laden die Metadaten der Quellen von selbst, wenn sie veraltet sind; zypper refresh lädt sie sofort. Schritt 3: yum search und yum info suchen darin. Schritt 4: yum install löst die Abhängigkeiten auf und lädt die .rpm-Dateien nach /var/cache/dnf (zypper: /var/cache/zypp). Unten rpm. Schritt 5: rpm packt aus, richtet ein und trägt in seine Datenbank ein. Eine lokale .rpm-Datei geht mit rpm -i direkt zu Schritt 5. Schritt 6: rpm gibt Auskunft mit rpm -q und prüft mit rpm -V; nur für installierte Pakete. Daneben auf der oberen Ebene yum provides: welches Paket der Quellen enthält eine Datei.">
+<defs><marker id="pfeil1025" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" font-weight="700" fill="#E8EDF5">
+<text x="20" y="22">obere Ebene: yum/dnf (Red Hat), zypper (openSUSE) — Quellen und Abhängigkeiten</text>
+<text x="20" y="214">untere Ebene: rpm — Paketdateien und Datenbank, keine Quellen</text>
+</g>
+<g fill="none" stroke-width="2">
+<rect x="20" y="40" width="140" height="70" rx="5" stroke="#7FC8A9"/>
+<rect x="185" y="40" width="140" height="70" rx="5" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="350" y="40" width="140" height="70" rx="5" stroke="#E9AE93"/>
+<rect x="515" y="40" width="145" height="70" rx="5" stroke="#E9AE93"/>
+<rect x="515" y="140" width="145" height="42" rx="5" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="185" y="140" width="305" height="42" rx="5" stroke="#E9AE93"/>
+<rect x="20" y="232" width="200" height="56" rx="5" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="270" y="232" width="200" height="56" rx="5" stroke="#E9AE93"/>
+<rect x="515" y="232" width="145" height="56" rx="5" stroke="#E9AE93"/>
+</g>
+<g font-family="sans-serif" font-size="13" text-anchor="middle" fill="#E8EDF5">
+<text x="90" y="60">1 Quellen</text><text x="255" y="60">2 Metadaten</text><text x="420" y="60">3 suchen</text><text x="587" y="60">4 auflösen, laden</text>
+<text x="370" y="252">5 auspacken, einrichten</text><text x="587" y="252">6 Auskunft</text>
+</g>
+<g font-family="monospace" font-size="10" text-anchor="middle" fill="#E8EDF5">
+<text x="90" y="80">/etc/yum.repos.d/</text><text x="90" y="94">*.repo</text>
+<text x="255" y="80">meist von selbst</text><text x="255" y="94">zypper refresh</text>
+<text x="420" y="80">yum search, info</text><text x="420" y="94">zypper search</text>
+<text x="587" y="80">yum install</text><text x="587" y="94">zypper install</text>
+<text x="337" y="158">yum provides */DATEI</text><text x="337" y="172" font-family="sans-serif" font-size="10" fill="#C4CAD9">welches Paket der Quellen enthält sie?</text><text x="587" y="158" font-size="9">dnf: /var/cache/dnf/</text><text x="587" y="172" font-size="9">zypper: /var/cache/zypp/</text>
+<text x="120" y="256">lokale Datei</text><text x="120" y="272">paket.rpm</text>
+<text x="370" y="272">rpm (rpm -i, -U)</text>
+<text x="587" y="272">rpm -q… · rpm -V</text>
+</g>
+<g font-family="sans-serif" font-size="10" text-anchor="middle" fill="#C4CAD9">
+<text x="370" y="306">trägt in die Inventarliste ein (RPM-Datenbank)</text>
+<text x="587" y="306">nur installierte Pakete</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1025)">
+<line x1="160" y1="75" x2="183" y2="75"/>
+<line x1="325" y1="75" x2="348" y2="75"/>
+<line x1="490" y1="75" x2="513" y2="75"/>
+<line x1="587" y1="110" x2="587" y2="138"/>
+<polyline points="540,182 540,210 400,210 400,230"/>
+<line x1="220" y1="260" x2="268" y2="260" stroke-dasharray="4 3"/>
+<line x1="470" y1="260" x2="513" y2="260"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="226" y="252">rpm -i</text>
+<text x="20" y="330">grün: hier änderst du · orange: Befehl · grau: Datei · Kasten 2 gestrichelt: meist von selbst · Pfeil gestrichelt: ohne yum</text>
+</g>
+</svg>
+<figcaption>Dieselbe Kette wie bei Debian: oben yum/dnf bzw. zypper mit Quellen und Abhängigkeiten, unten rpm mit Paketdateien und Datenbank.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Gattung</strong>, andere ein <strong>bestimmtes Programm</strong>, einen <strong>Befehl</strong>, eine <strong>Datei</strong> oder einen <strong>Ort</strong>. Die Übersicht ordnet sie und setzt das Bild des Versandhandels fort.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">RPM-Paket, Paketdatei (RPM Package Manager)</p><p class="steckbrief-text"><strong>Datei</strong> <code>.rpm</code> mit Programmdateien, Angaben (Name, Version, Abhängigkeiten), Skripten und Signatur</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>wget-1.21.1-11.el9_8.x86_64.rpm</code></dd></div><div><dt>Im Bild</dt><dd>der Karton mit Lieferschein und Aufbauanleitung</dd></div><div><dt>Mehr in</dt><dd><a href="#paket">RPM-Pakete</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Repository, Paketquelle<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Server mit Paketen und Metadaten</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Rocky BaseOS, AppStream</dd></div><div><dt>Im Bild</dt><dd>das Lager</dd></div><div><dt>Mehr in</dt><dd><a href="#quellen">Paketquellen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Abhängigkeit (dependency)</p><p class="steckbrief-text"><strong>Feld</strong> <code>Requires</code> — ein Paket braucht andere Pakete oder Bibliotheken</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>httpd-tools</code> braucht <code>apr</code></dd></div><div><dt>Im Bild</dt><dd>Zubehör, ohne das nichts geht</dd></div><div><dt>Mehr in</dt><dd><a href="#rpm-datei">rpm</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>.repo</code>-Datei</p><p class="steckbrief-text"><strong>Datei</strong> in <code>/etc/yum.repos.d/</code>: beschreibt eine oder mehrere Quellen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>rocky.repo</code></dd></div><div><dt>Im Bild</dt><dd>ein Eintrag in der Liste der Lager</dd></div><div><dt>Mehr in</dt><dd><a href="#quellen">Paketquellen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/yum.conf</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Grundeinstellungen von yum/dnf</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>gpgcheck=1</code></dd></div><div><dt>Im Bild</dt><dd>die Geschäftsbedingungen</dd></div><div><dt>Mehr in</dt><dd><a href="#quellen">Paketquellen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Metadaten (repodata)<span class="steckbrief-art">Dateien</span></p><p class="steckbrief-text">Verzeichnis aller Pakete einer Quelle</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>im Zwischenspeicher (cache) <code>/var/cache/dnf</code></dd></div><div><dt>Im Bild</dt><dd>der Katalog</dd></div><div><dt>Mehr in</dt><dd><a href="#yum">yum</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>yum</code>, <code>dnf</code> (YellowDog Updater, Modified · Dandified YUM)</p><p class="steckbrief-text"><strong>bestimmtes Programm</strong> der oberen Ebene bei Red Hat, unter zwei Namen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>yum install wget</code></dd></div><div><dt>Im Bild</dt><dd>der Versandhändler</dd></div><div><dt>Mehr in</dt><dd><a href="#yum">yum</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>zypper</code></p><p class="steckbrief-text"><strong>bestimmtes Programm</strong> der oberen Ebene bei openSUSE</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>zypper install tree</code></dd></div><div><dt>Im Bild</dt><dd>der Versandhändler bei SUSE</dd></div><div><dt>Mehr in</dt><dd><a href="#zypper">zypper</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>rpm</code></p><p class="steckbrief-text"><strong>bestimmtes Programm</strong> der unteren Ebene: installiert <code>.rpm</code>-Dateien, führt die RPM-Datenbank</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>rpm -i</code>, <code>rpm -q</code></dd></div><div><dt>Im Bild</dt><dd>der Monteur</dd></div><div><dt>Mehr in</dt><dd><a href="#rpm">rpm</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Signatur, GPG-Schlüssel<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Digitale Unterschrift jedes Pakets; geprüft mit dem öffentlichen Schlüssel des Herstellers</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>RPM-GPG-KEY-Rocky-9</code></dd></div><div><dt>Im Bild</dt><dd>das Siegel auf dem Karton</dd></div><div><dt>Mehr in</dt><dd><a href="#rpm-v">Signaturen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">RPM-Datenbank<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Die Aufzeichnungen von rpm über alles Installierte</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/var/lib/rpm</code></dd></div><div><dt>Im Bild</dt><dd>die Inventarliste</dd></div><div><dt>Mehr in</dt><dd><a href="#rpm">rpm</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>rpm2cpio</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Macht aus einer <code>.rpm</code> ein cpio-Archiv zum Auspacken</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>rpm2cpio datei.rpm</code></dd></div><div><dt>Im Bild</dt><dd>den Karton öffnen, ohne aufzubauen</dd></div><div><dt>Mehr in</dt><dd><a href="#rpm2cpio">rpm2cpio</a></dd></div></dl></section></div>
+<p>Leicht gleichgesetzt werden <code>rpm</code> (Paketdateien, keine Quellen) und <code>yum</code>/<code>dnf</code> (Quellen, Abhängigkeiten).</p>
+<h3 id="ablauf">Der Ablauf beim Installieren</h3>
+<p>Die Übersicht ordnet die Installation in dieselben sechs Schritte wie bei Debian:</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">1</span><div class="staffel-inhalt"><p class="staffel-wer">du</p><p class="staffel-text">Trägst Paketquellen ein</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/etc/yum.repos.d/rocky.repo</code></dd></div><div><dt>Mehr in</dt><dd><a href="#quellen">Paketquellen</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">2</span><div class="staffel-inhalt"><p class="staffel-wer">dnf bzw. zypper</p><p class="staffel-text">Lädt die Metadaten der Quellen von selbst, wenn sie veraltet sind; sofort von Hand mit <code>zypper refresh</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>zypper refresh</code></dd></div><div><dt>Mehr in</dt><dd><a href="#yum">yum</a>, <a href="#zypper">zypper</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer">du mit yum</p><p class="staffel-text">Suchst ein Paket und liest seine Angaben</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>yum search wget</code></dd></div><div><dt>Mehr in</dt><dd><a href="#yum-auskunft">Auskunft</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">4</span><div class="staffel-inhalt"><p class="staffel-wer">yum/dnf</p><p class="staffel-text">Löst Abhängigkeiten auf, fragt nach, lädt die <code>.rpm</code>-Dateien (nach <code>/var/cache/dnf</code>)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo yum install wget</code></dd></div><div><dt>Mehr in</dt><dd><a href="#yum">yum</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">5</span><div class="staffel-inhalt"><p class="staffel-wer">rpm</p><p class="staffel-text">Packt aus, führt Skripte aus, trägt in die Datenbank ein; vorher prüft dnf die Signatur</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>Installing</code>, <code>Running scriptlet</code></dd></div><div><dt>Mehr in</dt><dd><a href="#yum">yum</a>, <a href="#rpm">rpm</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">6</span><div class="staffel-inhalt"><p class="staffel-wer">rpm; für nicht installierte Pakete yum</p><p class="staffel-text">Gibt Auskunft und prüft Dateien</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>rpm -qi wget</code>, <code>rpm -V wget</code>, <code>yum provides</code></dd></div><div><dt>Mehr in</dt><dd><a href="#rpm">rpm</a>, <a href="#yum-auskunft">Auskunft</a></dd></div></dl></div></li></ol>
+<p>Dieselbe Aufgabe in den drei Familien (alle Befehle als Tafel: <a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a>):</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Aufgabe</th>
+<th>Debian</th>
+<th>Red Hat</th>
+<th>openSUSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paketformat, untere Ebene</td>
+<td><code>.deb</code>, <code>dpkg</code></td>
+<td><code>.rpm</code>, <code>rpm</code></td>
+<td><code>.rpm</code>, <code>rpm</code></td>
+</tr>
+<tr>
+<td>obere Ebene</td>
+<td><code>apt-get</code>, <code>apt</code></td>
+<td><code>yum</code>, <code>dnf</code></td>
+<td><code>zypper</code></td>
+</tr>
+<tr>
+<td>Quellen</td>
+<td><code>/etc/apt/sources.list</code></td>
+<td><code>/etc/yum.repos.d/*.repo</code></td>
+<td><code>zypper repos</code>, <code>/etc/zypp/repos.d/</code></td>
+</tr>
+<tr>
+<td>Listen laden</td>
+<td><code>apt-get update</code></td>
+<td>von selbst</td>
+<td>von selbst; sofort: <code>zypper refresh</code></td>
+</tr>
+<tr>
+<td>suchen</td>
+<td><code>apt-cache search</code></td>
+<td><code>yum search</code></td>
+<td><code>zypper search</code></td>
+</tr>
+<tr>
+<td>Angaben</td>
+<td><code>apt-cache show</code>, <code>dpkg -s</code></td>
+<td><code>yum info</code>, <code>rpm -qi</code></td>
+<td><code>zypper info</code></td>
+</tr>
+<tr>
+<td>installieren</td>
+<td><code>apt-get install</code></td>
+<td><code>yum install</code></td>
+<td><code>zypper install</code></td>
+</tr>
+<tr>
+<td>aktualisieren</td>
+<td><code>apt-get upgrade</code></td>
+<td><code>yum update</code></td>
+<td><code>zypper update</code></td>
+</tr>
+<tr>
+<td>entfernen</td>
+<td><code>apt-get remove</code>, <code>purge</code></td>
+<td><code>yum remove</code></td>
+<td><code>zypper remove</code></td>
+</tr>
+<tr>
+<td>installierte Pakete</td>
+<td><code>dpkg -l</code></td>
+<td><code>rpm -qa</code></td>
+<td><code>rpm -qa</code></td>
+</tr>
+<tr>
+<td>Abhängigkeiten</td>
+<td><code>apt-cache depends</code></td>
+<td><code>rpm -qR</code></td>
+<td><code>rpm -qR</code></td>
+</tr>
+<tr>
+<td>Datei installieren</td>
+<td><code>dpkg -i</code></td>
+<td><code>rpm -i</code></td>
+<td><code>rpm -i</code></td>
+</tr>
+<tr>
+<td>Dateien eines Pakets</td>
+<td><code>dpkg -L</code></td>
+<td><code>rpm -ql</code></td>
+<td><code>rpm -ql</code></td>
+</tr>
+<tr>
+<td>Paket zu einer Datei</td>
+<td><code>dpkg -S</code></td>
+<td><code>rpm -qf</code></td>
+<td><code>rpm -qf</code></td>
+</tr>
+<tr>
+<td>… auch nicht installiert</td>
+<td><code>apt-file search</code></td>
+<td><code>yum provides</code></td>
+<td><code>zypper se --provides</code></td>
+</tr>
+<tr>
+<td>prüfen</td>
+<td><code>dpkg -V</code></td>
+<td><code>rpm -V</code></td>
+<td><code>rpm -V</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Was die übrigen Aufgaben mit den Schritten zu tun haben:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Aufgabe</th>
+<th>Befehl</th>
+<th>Schritte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lokale <code>.rpm</code>-Datei installieren</td>
+<td><code>sudo rpm -i DATEI.rpm</code></td>
+<td>nur 5 — ohne Abhängigkeiten</td>
+</tr>
+<tr>
+<td>… mit Abhängigkeiten</td>
+<td><code>sudo dnf install ./DATEI.rpm</code> (<a href="#rpm-installieren">rpm</a>)</td>
+<td>4 und 5</td>
+</tr>
+<tr>
+<td>alles aktualisieren</td>
+<td><code>sudo yum update</code></td>
+<td>2, 4, 5</td>
+</tr>
+<tr>
+<td>entfernen</td>
+<td><code>sudo yum remove PAKET</code></td>
+<td>4 und 5 rückwärts</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rpm</code> und <code>yum</code>/<code>dnf</code></td>
+<td>untere Ebene: Paketdatei, löst keine Abhängigkeiten auf</td>
+<td>obere Ebene: Quellen, Abhängigkeiten; lässt RPM installieren</td>
+</tr>
+<tr>
+<td><code>rpm -e</code> und <code>yum remove</code></td>
+<td>verweigert, wenn andere Pakete es brauchen</td>
+<td>entfernt die Pakete, die davon abhängen, nach Rückfrage mit</td>
+</tr>
+<tr>
+<td><code>rpm -K</code> und <code>rpm -V</code></td>
+<td>prüft eine Paketdatei (Signatur)</td>
+<td>prüft die installierten Dateien</td>
+</tr>
+<tr>
+<td><code>rpm -qf</code> und <code>yum provides</code></td>
+<td>nur installierte Pakete</td>
+<td>alle Pakete der Quellen</td>
+</tr>
+<tr>
+<td><code>rpm -ql</code> und <code>rpm -qpl</code></td>
+<td>installiertes Paket (Datenbank)</td>
+<td>Paketdatei</td>
+</tr>
+<tr>
+<td><code>rpm -U</code> und <code>rpm -F</code></td>
+<td>aktualisiert, installiert auch neu</td>
+<td>aktualisiert nur, was schon da ist</td>
+</tr>
+<tr>
+<td><code>/etc/yum.conf</code> und <code>/etc/yum.repos.d/</code></td>
+<td>Grundeinstellungen</td>
+<td>die Quellen</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>.repo</code> → Metadaten → <code>yum install</code> (Zubehör, Lieferung) → <code>rpm</code> (auspacken, Datenbank). Bei SUSE heißt der Händler <code>zypper</code>.</p>
+</blockquote>
+<h2 id="paket" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">RPM-Pakete</span></h2>
+<p><strong>Wo wir stehen.</strong> Vor Schritt 1 im <a href="#gesamtbild">Gesamtbild</a>: der Karton, um den sich alles dreht.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>RPM-Paket</strong> ist eine Datei mit der Endung <code>.rpm</code> (RPM Package Manager). Sie enthält die Dateien eines Programms, Angaben über das Paket — Name, Version, Abhängigkeiten —, Skripte für das Einrichten und eine digitale Unterschrift (Signatur).</p>
+</blockquote>
+<p>Am Namen liest du ab, ob ein Paket zu deinem System passt (Architektur, <code>el9</code>) und welche Fassung neuer ist. Er folgt einem festen Schema; anders als bei Debian trennen Bindestriche und Punkte:</p>
+<div class="legende"><div class="legende-kopf"><span>Teil von wget-1.21.1-11.el9_8.x86_64.rpm</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>wget</code></div><div class="legende-text">der Paketname</div></div><div class="legende-zeile"><div class="legende-ding"><code>1.21.1</code></div><div class="legende-text">die Version des Programms</div></div><div class="legende-zeile"><div class="legende-ding"><code>11.el9_8</code></div><div class="legende-text">das Release: die elfte Paketfassung dieser Version, gebaut für Enterprise Linux 9 (<code>_8</code>: als Nachbesserung zur Unterversion 9.8)</div></div><div class="legende-zeile"><div class="legende-ding"><code>x86_64</code></div><div class="legende-text">die Architektur; <code>noarch</code> passt auf jeden Prozessor</div></div><div class="legende-zeile"><div class="legende-ding"><code>.rpm</code></div><div class="legende-text">die Endung; ein Quellcode-Paket endet auf <code>.src.rpm</code></div></div></div>
+<p>Ein Paket aus Rocky passt in der Regel nicht in openSUSE: Beide benutzen RPM, aber Bibliotheken und Paketnamen unterscheiden sich.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Das Werkzeug <code>rpm</code> (<a href="#rpm">rpm</a>) installiert eine <strong>Datei</strong> (<code>rpm -i wget-1.21.1-11.el9_8.x86_64.rpm</code>); abgefragt und entfernt wird über den <strong>Paketnamen</strong> (<code>rpm -q wget</code>, <code>rpm -e wget</code>). Mit dem langen Dateinamen meldet <code>rpm -e</code>, das Paket sei nicht installiert.</p>
+</blockquote>
+<h2 id="quellen" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Paketquellen: <code>/etc/yum.repos.d/</code> und <code>/etc/yum.conf</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 1 im <a href="#gesamtbild">Gesamtbild</a>: woher yum die Pakete holt.</p>
+<p><strong>Kurz vorweg.</strong> Jede Paketquelle steht als Abschnitt in einer <code>.repo</code>-Datei im Ordner <code>/etc/yum.repos.d/</code>. Die Grundeinstellungen für alle Quellen stehen in <code>/etc/yum.conf</code>. Eine neue Quelle ist eine neue <code>.repo</code>-Datei.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc/yum.repos.d</span></span>
+<span class="t-zeile t-aus">rocky-addons.repo</span>
+<span class="t-zeile t-aus">rocky-devel.repo</span>
+<span class="t-zeile t-aus">rocky-extras.repo</span>
+<span class="t-zeile t-aus">rocky-security.repo</span>
+<span class="t-zeile t-aus">rocky.repo</span></code></pre></div>
+<p>Jede Datei kann mehrere Quellen enthalten. Der Anfang von <code>rocky.repo</code>:</p>
+<!--kurz 22-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/yum.repos.d/rocky.repo</span></span>
+<span class="t-zeile t-aus"># rocky.repo</span>
+<span class="t-zeile t-aus">#</span>
+<span class="t-zeile t-aus"># The mirrorlist system uses the connecting IP address of the client and the</span>
+<span class="t-zeile t-aus"># update status of each mirror to pick current mirrors that are geographically</span>
+<span class="t-zeile t-aus"># close to the client.  You should use this for Rocky updates unless you are</span>
+<span class="t-zeile t-aus"># manually picking other mirrors.</span>
+<span class="t-zeile t-aus">#</span>
+<span class="t-zeile t-aus"># If the mirrorlist does not work for you, you can try the commented out</span>
+<span class="t-zeile t-aus"># baseurl line instead.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">[baseos]</span>
+<span class="t-zeile t-aus">name=Rocky Linux $releasever - BaseOS</span>
+<span class="t-zeile t-aus">mirrorlist=https://mirrors.rockylinux.org/mirrorlist?arch=$basearch&amp;repo=BaseOS-$releasever$rltype</span>
+<span class="t-zeile t-aus">#baseurl=http://dl.rockylinux.org/$contentdir/$releasever/BaseOS/$basearch/os/</span>
+<span class="t-zeile t-aus">gpgcheck=1</span>
+<span class="t-zeile t-aus">enabled=1</span>
+<span class="t-zeile t-aus">countme=1</span>
+<span class="t-zeile t-aus">metadata_expire=6h</span>
+<span class="t-zeile t-aus">gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-Rocky-9</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">[baseos-debuginfo]</span>
+<span class="t-zeile t-aus">name=Rocky Linux $releasever - BaseOS - Debug</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>[baseos]</code></div><div class="legende-text">die Kennung der Quelle (repo id), in eckigen Klammern</div></div><div class="legende-zeile"><div class="legende-ding"><code>name=</code></div><div class="legende-text">ein lesbarer Name</div></div><div class="legende-zeile"><div class="legende-ding"><code>mirrorlist=</code> · <code>baseurl=</code></div><div class="legende-text">woher die Pakete kommen: eine Liste von Spiegelservern (mirrors, Kopien des Hauptservers) bzw. eine feste Adresse. Rocky nutzt die Liste; <code>baseurl=</code> steht als Kommentar daneben</div></div><div class="legende-zeile"><div class="legende-ding"><code>enabled=1</code></div><div class="legende-text">Quelle eingeschaltet; <code>0</code> = aus</div></div><div class="legende-zeile"><div class="legende-ding"><code>gpgcheck=1</code></div><div class="legende-text">Signatur jedes Pakets prüfen</div></div><div class="legende-zeile"><div class="legende-ding"><code>gpgkey=</code></div><div class="legende-text">wo der Schlüssel liegt, mit dem geprüft wird</div></div></div>
+<p>Zeilen mit <code>#</code> sind Kommentare. Die Grundeinstellungen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /etc/yum.conf</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 12 Sep 12 01:19 /etc/yum.conf -&gt; dnf/dnf.conf</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/dnf/dnf.conf</span></span>
+<span class="t-zeile t-aus">[main]</span>
+<span class="t-zeile t-aus">gpgcheck=1</span>
+<span class="t-zeile t-aus">installonly_limit=3</span>
+<span class="t-zeile t-aus">clean_requirements_on_remove=True</span>
+<span class="t-zeile t-aus">best=True</span>
+<span class="t-zeile t-aus">skip_if_unavailable=False</span></code></pre></div>
+<p><code>/etc/yum.conf</code> ist auf Rocky 9 ein Link auf <code>/etc/dnf/dnf.conf</code>. Darin steht der Abschnitt <code>[main]</code> mit Einstellungen für alle Quellen, etwa <code>gpgcheck=1</code> oder <code>installonly_limit=3</code> (so viele Kernel bleiben installiert). Quellen könnten auch hier stehen, vorgesehen sind sie aber in <code>/etc/yum.repos.d/</code>.</p>
+<p>Quellen anzeigen und verwalten (Plus). <code>yum</code> ist der Händler der Red-Hat-Familie (<a href="#yum">yum</a>); die beiden <code>config-manager</code> stammen aus dem Paket <code>dnf-plugins-core</code>:</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>wirkt</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>yum repolist</code></div><div class="legende-text">eingeschaltete Quellen; <code>yum repolist all</code> auch die ausgeschalteten (dnf auch <code>--enabled</code>, <code>--disabled</code>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>yum-config-manager --add-repo URL</code></div><div class="legende-text">legt aus einer <code>.repo</code>-Datei im Netz eine Quelle an <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>yum-config-manager --enable ID</code> · <code>--disable ID</code></div><div class="legende-text">schaltet eine Quelle ein oder aus (<code>enabled=</code>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>dnf config-manager --add-repo URL</code> · <code>--set-enabled ID</code> · <code>--set-disabled ID</code></div><div class="legende-text">dasselbe mit dnf <span class="merker-plus">Plus</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">yum repolist</span></span>
+<span class="t-zeile t-aus">repo id                         repo name</span>
+<span class="t-zeile t-aus">appstream                       Rocky Linux 9 - AppStream</span>
+<span class="t-zeile t-aus">baseos                          Rocky Linux 9 - BaseOS</span>
+<span class="t-zeile t-aus">extras                          Rocky Linux 9 - Extras</span></code></pre></div>
+<p>Die Liste nennt Kennung und Namen jeder eingeschalteten Quelle — die Kennungen aus den eckigen Klammern.</p>
+<h2 id="yum" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Installieren und pflegen mit <code>yum</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte 2, 4 und 5 im <a href="#gesamtbild">Gesamtbild</a>: Metadaten holen, bestellen, aufbauen.</p>
+<p><strong>Kurz vorweg.</strong> <code>yum</code> (YellowDog Updater, Modified) ist der Händler der Red-Hat-Familie. Seit Red Hat 8 heißt sein Nachfolger <code>dnf</code> (Dandified YUM); <code>yum</code> gibt es weiter, als zweiten Namen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /usr/bin/yum</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 5 Sep 12 01:19 /usr/bin/yum -&gt; dnf-3</span></code></pre></div>
+<p><code>yum</code> ist ein Link auf <code>dnf-3</code>, das eigentliche Programm. Beide Namen meinen dasselbe Programm mit denselben Unterbefehlen; du tippst <code>yum</code> oder <code>dnf</code>. Manche Unterbefehle wie <code>download</code> und <code>config-manager</code> kommen aus dem Zusatzpaket <code>dnf-plugins-core</code>; ist es installiert, gehen sie unter beiden Namen.</p>
+<p><strong>Theorie</strong> (im Labor nicht vorführbar): Auf älteren Systemen (Red Hat und CentOS 7) ist <code>yum</code> ein eigenes Programm. Seine Rückfrage lautet <code>Is this ok [y/d/N]:</code> — <code>d</code> lädt die Pakete nur herunter —, lokale Dateien installiert <code>yum localinstall DATEI.rpm</code>, und der Zwischenspeicher liegt in <code>/var/cache/yum</code>; nach Red Hat Enterprise Linux 7, System Administrator's Guide, Kapitel 9 (29.11.2026).</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>yum</code></strong> (heute <strong><code>dnf</code></strong>) ist die Paketverwaltung der oberen Ebene bei Red Hat, Rocky, Alma und Fedora. Es kennt die Paketquellen, löst Abhängigkeiten auf und lässt <code>rpm</code> die Pakete installieren.</p>
+</blockquote>
+<p>Anders als <code>apt-get</code> braucht yum keinen eigenen Befehl, um die Metadaten zu holen (Schritt 2): Sind sie älter als eingestellt, lädt dnf sie vor dem nächsten Befehl von selbst.</p>
+<!--dialog
+y
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo yum install wget</span></span>
+<span class="t-zeile t-aus">Rocky Linux 9 - BaseOS                                              6.5 MB/s | 5.5 MB     00:00</span>
+<span class="t-zeile t-aus">Rocky Linux 9 - AppStream                                           6.7 MB/s |  13 MB     00:01</span>
+<span class="t-zeile t-aus">Rocky Linux 9 - Extras                                               28 kB/s |  17 kB     00:00</span>
+<span class="t-zeile t-aus">Dependencies resolved.</span>
+<span class="t-zeile t-aus">====================================================================================================</span>
+<span class="t-zeile t-aus"> Package           Architecture        Version                         Repository              Size</span>
+<span class="t-zeile t-aus">====================================================================================================</span>
+<span class="t-zeile t-aus">Installing:</span>
+<span class="t-zeile t-aus"> wget              x86_64              1.21.1-11.el9_8                 appstream              767 k</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Transaction Summary</span>
+<span class="t-zeile t-aus">====================================================================================================</span>
+<span class="t-zeile t-aus">Install  1 Package</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Total download size: 767 k</span>
+<span class="t-zeile t-aus">Installed size: 3.1 M</span>
+<span class="t-zeile t-aus">Is this ok [y/N]: y</span>
+<span class="t-zeile t-aus">Downloading Packages:</span>
+<span class="t-zeile t-aus">wget-1.21.1-11.el9_8.x86_64.rpm                                     3.1 MB/s | 767 kB     00:00</span>
+<span class="t-zeile t-aus">----------------------------------------------------------------------------------------------------</span>
+<span class="t-zeile t-aus">Total                                                               1.7 MB/s | 767 kB     00:00</span>
+<span class="t-zeile t-aus">Running transaction check</span>
+<span class="t-zeile t-aus">Transaction check succeeded.</span>
+<span class="t-zeile t-aus">Running transaction test</span>
+<span class="t-zeile t-aus">Transaction test succeeded.</span>
+<span class="t-zeile t-aus">Running transaction</span>
+<span class="t-zeile t-aus">  Preparing        :                                                                            1/1</span>
+<span class="t-zeile t-aus">  Installing       : wget-1.21.1-11.el9_8.x86_64                                                1/1</span>
+<span class="t-zeile t-aus">  Running scriptlet: wget-1.21.1-11.el9_8.x86_64                                                1/1</span>
+<span class="t-zeile t-aus">  Verifying        : wget-1.21.1-11.el9_8.x86_64                                                1/1</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Installed:</span>
+<span class="t-zeile t-aus">  wget-1.21.1-11.el9_8.x86_64</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Complete!</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Rocky Linux 9 - BaseOS …</code> mit Größe und Tempo</div><div class="legende-text">Schritt 2: dnf lädt Metadaten, falls der Zwischenspeicher leer oder veraltet ist</div></div><div class="legende-zeile"><div class="legende-ding"><code>Dependencies resolved.</code></div><div class="legende-text">Schritt 4: Abhängigkeiten berechnet</div></div><div class="legende-zeile"><div class="legende-ding">Tabelle <code>Installing:</code></div><div class="legende-text">das Paket mit Architektur, Version, Quelle und Größe; fehlt Zubehör, folgt <code>Installing dependencies:</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>Is this ok [y/N]:</code></div><div class="legende-text">Rückfrage; großes <code>N</code> ist die Vorgabe — nur <code>y</code> installiert</div></div><div class="legende-zeile"><div class="legende-ding"><code>Downloading Packages:</code></div><div class="legende-text">Schritt 4: laden</div></div><div class="legende-zeile"><div class="legende-ding"><code>Running transaction</code> · <code>Installing</code> · <code>Running scriptlet</code> · <code>Verifying</code></div><div class="legende-text">Schritt 5: rpm installiert, führt die Skripte aus und prüft</div></div><div class="legende-zeile"><div class="legende-ding"><code>Complete!</code></div><div class="legende-text">fertig</div></div></div>
+<p>Die übrigen Unterbefehle für den Alltag:</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>wirkt</span></div><div class="legende-zeile"><div class="legende-ding"><code>yum update</code></div><div class="legende-text">alle installierten Pakete aktualisieren</div></div><div class="legende-zeile"><div class="legende-ding"><code>yum update PAKET</code></div><div class="legende-text">nur dieses Paket aktualisieren; <code>upgrade</code> ist derselbe Befehl</div></div><div class="legende-zeile"><div class="legende-ding"><code>yum remove PAKET</code></div><div class="legende-text">entfernen, samt Paketen, die davon abhängen (nach Rückfrage)</div></div><div class="legende-zeile"><div class="legende-ding"><code>yum reinstall PAKET</code></div><div class="legende-text">ein installiertes Paket noch einmal installieren, etwa nach gelöschten Dateien</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>yum check-update</code></div><div class="legende-text">nur zeigen, was sich aktualisieren ließe <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>yum clean packages</code> · <code>yum clean metadata</code> · <code>yum clean all</code></div><div class="legende-text">aus dem Zwischenspeicher (cache) <code>/var/cache/dnf</code> die geladenen Pakete · die Metadaten · beides löschen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>dnf install ./DATEI.rpm</code></div><div class="legende-text">lokale Paketdatei installieren und Abhängigkeiten aus den Quellen holen; <code>./</code> = im aktuellen Ordner (<a href="#rpm-installieren">rpm</a>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-y</code></div><div class="legende-text">Rückfrage vorab mit Ja beantworten <span class="merker-plus">Plus</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">yum check-update</span></span>
+<span class="t-zeile t-aus">Rocky Linux 9 - BaseOS                          7.4 MB/s | 6.7 MB     00:00</span>
+<span class="t-zeile t-aus">Rocky Linux 9 - AppStream                       8.5 MB/s |  14 MB     00:01</span>
+<span class="t-zeile t-aus">Rocky Linux 9 - Extras                           37 kB/s |  17 kB     00:00</span>
+<span class="t-zeile t-aus">Last metadata expiration check: 0:00:01 ago on Sat Nov 28 18:00:38 2026.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">curl.x86_64                      7.76.1-44.el9_9.1                        baseos</span>
+<span class="t-zeile t-aus">dhcp-client.x86_64               12:4.4.2-22.b1.el9_9.1.rocky.0.1         baseos</span>
+<span class="t-zeile t-aus">dhcp-common.noarch               12:4.4.2-22.b1.el9_9.1.rocky.0.1         baseos</span>
+<span class="t-zeile t-aus">expat.x86_64                     2.5.0-9.el9_9.8                          baseos</span>
+<span class="t-zeile t-aus">libcurl.x86_64                   7.76.1-44.el9_9.1                        baseos</span>
+<span class="t-zeile t-aus">openssh.x86_64                   9.9p1-17.el9_9.rocky.0.1                 baseos</span>
+<span class="t-zeile t-aus">openssh-clients.x86_64           9.9p1-17.el9_9.rocky.0.1                 baseos</span>
+<span class="t-zeile t-aus">systemd.x86_64                   252-79.el9_9.1.rocky.0.1                 baseos</span>
+<span class="t-zeile t-aus">systemd-libs.x86_64              252-79.el9_9.1.rocky.0.1                 baseos</span>
+<span class="t-zeile t-aus">systemd-pam.x86_64               252-79.el9_9.1.rocky.0.1                 baseos</span>
+<span class="t-zeile t-aus">systemd-rpm-macros.noarch        252-79.el9_9.1.rocky.0.1                 baseos</span>
+<span class="t-zeile t-aus">systemd-udev.x86_64              252-79.el9_9.1.rocky.0.1                 baseos</span>
+<span class="t-zeile t-aus">vim-minimal.x86_64               2:8.2.2637-44.el9_9                      baseos</span></code></pre></div>
+<p>Je Paket steht eine Zeile mit Name und Architektur, neuer Version und Quelle.</p>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian kennt neben <code>remove</code> auch <code>purge</code> (<a href="a102_lt_04-debian-paketverwaltung-verwenden.html#entfernen">102.4 › Entfernen</a>); Red Hat und openSUSE kennen kein <code>purge</code> (<a href="#rpm-entfernen">Entfernen</a>).</p>
+</blockquote>
+<h2 id="yum-auskunft" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Suchen und Auskunft mit <code>yum</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 3 im <a href="#gesamtbild">Gesamtbild</a>, dazu Schritt 6 für Pakete, die noch nicht installiert sind.</p>
+<p><strong>Kurz vorweg.</strong> <code>yum</code> durchsucht die Metadaten aller Quellen — es findet installierte und nicht installierte Pakete. Vier Unterbefehle:</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>beantwortet</span></div><div class="legende-zeile"><div class="legende-ding"><code>yum search WORT</code></div><div class="legende-text">welche Pakete haben das Wort in Name oder Zusammenfassung</div></div><div class="legende-zeile"><div class="legende-ding"><code>yum info PAKET</code></div><div class="legende-text">Version, Größe, Quelle, Beschreibung</div></div><div class="legende-zeile"><div class="legende-ding"><code>yum list installed</code> · <code>yum list available</code></div><div class="legende-text">was installiert ist · was es zusätzlich gibt; mit Paketname nur dieses; dnf auch <code>dnf list --installed</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>yum provides DATEI</code></div><div class="legende-text">welches Paket liefert die Datei; auch <code>yum whatprovides</code></div></div></div>
+<!--kurz 6-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">yum search wget</span></span>
+<span class="t-zeile t-aus">Last metadata expiration check: 0:00:02 ago on Sat Nov 28 18:00:38 2026.</span>
+<span class="t-zeile t-aus">========================== Name Exactly Matched: wget ==========================</span>
+<span class="t-zeile t-aus">wget.x86_64 : A utility for retrieving files using the HTTP or FTP protocols</span></code></pre></div>
+<!--kurz 12-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">yum info wget</span></span>
+<span class="t-zeile t-aus">Last metadata expiration check: 0:00:03 ago on Sat Nov 28 18:00:38 2026.</span>
+<span class="t-zeile t-aus">Installed Packages</span>
+<span class="t-zeile t-aus">Name         : wget</span>
+<span class="t-zeile t-aus">Version      : 1.21.1</span>
+<span class="t-zeile t-aus">Release      : 11.el9_8</span>
+<span class="t-zeile t-aus">Architecture : x86_64</span>
+<span class="t-zeile t-aus">Size         : 3.1 M</span>
+<span class="t-zeile t-aus">Source       : wget-1.21.1-11.el9_8.src.rpm</span>
+<span class="t-zeile t-aus">Repository   : @System</span>
+<span class="t-zeile t-aus">From repo    : appstream</span>
+<span class="t-zeile t-aus">Summary      : A utility for retrieving files using the HTTP or FTP protocols</span>
+<span class="t-zeile t-aus">URL          : http://www.gnu.org/software/wget/</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p>Bei einem installierten Paket steht <code>Installed Packages</code> darüber und <code>Repository : @System</code>; bei einem nicht installierten <code>Available Packages</code> und der Name der Quelle. <code>Release</code> ist der Teil hinter der Version im Dateinamen.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">yum list installed wget</span></span>
+<span class="t-zeile t-aus">Installed Packages</span>
+<span class="t-zeile t-aus">wget.x86_64                      1.21.1-11.el9_8                      @appstream</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">yum provides /usr/bin/ab</span></span>
+<span class="t-zeile t-aus">Last metadata expiration check: 0:00:03 ago on Sat Nov 28 18:00:38 2026.</span>
+<span class="t-zeile t-aus">httpd-tools-2.4.62-13.el9_8.9.x86_64 : Tools for use with the Apache HTTP Server</span>
+<span class="t-zeile t-aus">Repo        : appstream</span>
+<span class="t-zeile t-aus">Matched from:</span>
+<span class="t-zeile t-aus">Filename    : /usr/bin/ab</span></code></pre></div>
+<p><code>yum list installed</code> zeigt Name mit Architektur, Version und <code>@</code> vor der Quelle, aus der es installiert wurde. <code>yum provides</code> findet zur Datei <code>/usr/bin/ab</code> das Paket <code>httpd-tools</code>, obwohl es nicht installiert ist. <code>rpm -qf</code> dagegen kennt nur die Datenbank des Rechners.</p>
+<p>Die Dateien eines Pakets aus den Quellen zeigt <code>dnf repoquery -l PAKET</code> (Plus), auch für nicht installierte Pakete.</p>
+<h2 id="rpm" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text"><code>rpm</code>: Paketdateien installieren und abfragen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 5 im <a href="#gesamtbild">Gesamtbild</a> von Hand, dazu Schritt 6: die Auskunft aus der RPM-Datenbank.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>rpm</code></strong> ist das Paketwerkzeug der unteren Ebene bei Red Hat und openSUSE. Es installiert, aktualisiert und entfernt einzelne <code>.rpm</code>-Dateien und führt die RPM-Datenbank über alles Installierte. Abhängigkeiten prüft es, löst sie aber nicht auf.</p>
+</blockquote>
+<p><strong>Kurz vorweg.</strong> <code>rpm</code> hat zwei Arten von Optionen. Eine Hauptoption sagt, <em>was</em> es tun soll:</p>
+<div class="legende"><div class="legende-kopf"><span>Hauptoption</span><span>tut</span></div><div class="legende-zeile"><div class="legende-ding"><code>-i</code></div><div class="legende-text">installieren (install)</div></div><div class="legende-zeile"><div class="legende-ding"><code>-U</code></div><div class="legende-text">aktualisieren (upgrade)</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-F</code></div><div class="legende-text">nur Vorhandenes aktualisieren (freshen) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>-e</code></div><div class="legende-text">entfernen (erase)</div></div><div class="legende-zeile"><div class="legende-ding"><code>-q</code></div><div class="legende-text">abfragen (query)</div></div><div class="legende-zeile"><div class="legende-ding"><code>-V</code></div><div class="legende-text">installierte Dateien prüfen (verify)</div></div><div class="legende-zeile"><div class="legende-ding"><code>-K</code></div><div class="legende-text">Signatur einer Paketdatei prüfen</div></div></div>
+<p>Weitere Buchstaben verfeinern das (<code>-v</code>, <code>-h</code>, <code>-l</code>, <code>-f</code>, <code>-p</code>); ihre Reihenfolge ist egal: <code>-qpl</code> = <code>-qlp</code>, <code>-ivh</code> = <code>-hiv</code>. Abfragen beginnen immer mit <code>-q</code>.</p>
+<h3 id="rpm-datei">Eine Paketdatei ansehen</h3>
+<p>Eine Paketdatei holt <code>dnf download</code> ins aktuelle Verzeichnis (Ergänzung: ein Hilfsmittel für die Beispiele):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dnf download httpd-tools</span></span>
+<span class="t-zeile t-aus">Last metadata expiration check: 0:00:04 ago on Sat Nov 28 18:00:38 2026.</span>
+<span class="t-zeile t-aus">httpd-tools-2.4.62-13.el9_8.9.x86_64.rpm        528 kB/s |  81 kB     00:00</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls</span></span>
+<span class="t-zeile t-aus">httpd-tools-2.4.62-13.el9_8.9.x86_64.rpm</span></code></pre></div>
+<p>Fragen an eine Datei statt an die Datenbank tragen zusätzlich <code>-p</code> (package file). Der Stern <code>*</code> steht in den folgenden Befehlen für alles zwischen Paketname und <code>.rpm</code>, damit du Version und Architektur nicht abtippen musst (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#globbing">103.3 › Globbing</a>):</p>
+<!--kurz 12-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -qpi httpd-tools-*.rpm</span></span>
+<span class="t-zeile t-aus">Name        : httpd-tools</span>
+<span class="t-zeile t-aus">Version     : 2.4.62</span>
+<span class="t-zeile t-aus">Release     : 13.el9_8.9</span>
+<span class="t-zeile t-aus">Architecture: x86_64</span>
+<span class="t-zeile t-aus">Install Date: (not installed)</span>
+<span class="t-zeile t-aus">Group       : Unspecified</span>
+<span class="t-zeile t-aus">Size        : 202665</span>
+<span class="t-zeile t-aus">License     : ASL 2.0</span>
+<span class="t-zeile t-aus">Signature   : RSA/SHA256, Thu Oct 22 23:07:35 2026, Key ID 702d426d350d275d</span>
+<span class="t-zeile t-aus">Source RPM  : httpd-2.4.62-13.el9_8.9.src.rpm</span>
+<span class="t-zeile t-aus">Build Date  : Thu Oct 22 23:03:38 2026</span>
+<span class="t-zeile t-aus">Build Host  : ord1-prod-x86build007.svc.aws.rockylinux.org</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p><code>-qpi</code> zeigt die Angaben (information): Name, Version, Release, Architektur, Größe, Lizenz, Signatur, Herkunft. Die enthaltenen Dateien (<code>-l</code>, list) und die Abhängigkeiten (<code>-R</code>, requires):</p>
+<!--kurz 6-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -qpl httpd-tools-*.rpm</span></span>
+<span class="t-zeile t-aus">/usr/bin/ab</span>
+<span class="t-zeile t-aus">/usr/bin/htdbm</span>
+<span class="t-zeile t-aus">/usr/bin/htdigest</span>
+<span class="t-zeile t-aus">/usr/bin/htpasswd</span>
+<span class="t-zeile t-aus">/usr/bin/httxt2dbm</span>
+<span class="t-zeile t-aus">/usr/bin/logresolve</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<!--kurz 8-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -qpR httpd-tools-*.rpm</span></span>
+<span class="t-zeile t-aus">libapr-1.so.0()(64bit)</span>
+<span class="t-zeile t-aus">libaprutil-1.so.0()(64bit)</span>
+<span class="t-zeile t-aus">libc.so.6()(64bit)</span>
+<span class="t-zeile t-aus">libc.so.6(GLIBC_2.14)(64bit)</span>
+<span class="t-zeile t-aus">libc.so.6(GLIBC_2.2.5)(64bit)</span>
+<span class="t-zeile t-aus">libc.so.6(GLIBC_2.3)(64bit)</span>
+<span class="t-zeile t-aus">libc.so.6(GLIBC_2.3.4)(64bit)</span>
+<span class="t-zeile t-aus">libc.so.6(GLIBC_2.34)(64bit)</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p><code>-qpR</code> nennt jede Abhängigkeit, hier Bibliotheken wie <code>libapr-1.so.0()(64bit)</code>; ebenso können Paketnamen oder Dateien darin stehen. Ob die Datei echt ist, prüft <code>-K</code>; es vergleicht Prüfsumme und Signatur. Den Schlüssel von Rocky hat das System schon in seiner Datenbank (<a href="#rpm-v">Signaturen</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -K httpd-tools-*.rpm</span></span>
+<span class="t-zeile t-aus">httpd-tools-2.4.62-13.el9_8.9.x86_64.rpm: digests signatures OK</span></code></pre></div>
+<p><code>digests signatures OK</code> heißt: unverändert und vom Hersteller unterschrieben. Fehlt der Schlüssel des Herstellers in der Datenbank, kann <code>-K</code> die Signatur nicht bestätigen.</p>
+<h3 id="rpm-installieren">Installieren, aktualisieren, entfernen</h3>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>wirkt</span></div><div class="legende-zeile"><div class="legende-ding"><code>rpm -i DATEI.rpm</code></div><div class="legende-text">installieren (install)</div></div><div class="legende-zeile"><div class="legende-ding"><code>rpm -U DATEI.rpm</code></div><div class="legende-text">aktualisieren (upgrade); ist nichts da, installiert es neu; die alte Version verschwindet</div></div><div class="legende-zeile"><div class="legende-ding"><code>rpm -e PAKET</code></div><div class="legende-text">entfernen (erase) — mit Paketname, nicht Dateiname</div></div><div class="legende-zeile"><div class="legende-ding"><code>rpm --reinstall DATEI.rpm</code></div><div class="legende-text">dieselbe Version noch einmal installieren (reinstall)</div></div><div class="legende-zeile"><div class="legende-ding"><code>rpm -U --replacepkgs DATEI.rpm</code></div><div class="legende-text">dasselbe auf dem älteren Weg: aktualisieren, auch wenn die Version schon installiert ist</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-v</code> · <code>-h</code></div><div class="legende-text">mehr Meldungen (verbose) · Fortschritt als <code>#</code> (hash); üblich <code>rpm -Uvh</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>rpm -F DATEI.rpm</code></div><div class="legende-text">nur aktualisieren, wenn eine ältere Version installiert ist (freshen) <span class="merker-plus">Plus</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo rpm -ivh httpd-tools-*.rpm</span></span>
+<span class="t-zeile t-aus">error: Failed dependencies:</span>
+<span class="t-zeile t-aus">    libapr-1.so.0()(64bit) is needed by httpd-tools-2.4.62-13.el9_8.9.x86_64</span>
+<span class="t-zeile t-aus">    libaprutil-1.so.0()(64bit) is needed by httpd-tools-2.4.62-13.el9_8.9.x86_64</span></code></pre></div>
+<p>rpm installiert nicht: „Failed dependencies“, darunter jede fehlende Abhängigkeit mit <code>is needed by</code>. Hier fehlen zwei Bibliotheken. Welches Paket eine davon liefert, beantwortet <code>yum provides</code> auch für eine Bibliothek (Plus); die Anführungszeichen schützen die Klammern vor der Shell (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#quoting">103.1 › Quoting</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">yum provides 'libapr-1.so.0()(64bit)'</span></span></code></pre></div>
+<p>⚠️ vor Einsatz verifizieren: Ausgabe folgt mit dem zweiten Labor-Lauf; erwartet wird das Paket <code>apr</code> (Stand 29.11.2026).</p>
+<p>Einfacher ist die obere Ebene: <code>dnf install</code> mit der lokalen Datei holt alle fehlenden Abhängigkeiten aus den Quellen. <code>./DATEI.rpm</code> heißt: die Datei im Ordner, in dem du gerade bist (<code>./</code> = hier):</p>
+<!--dialog
+y
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo dnf install ./httpd-tools-*.rpm</span></span>
+<span class="t-zeile t-aus">Last metadata expiration check: 0:00:14 ago on Sat Nov 28 18:00:29 2026.</span>
+<span class="t-zeile t-aus">Dependencies resolved.</span>
+<span class="t-zeile t-aus">====================================================================================================</span>
+<span class="t-zeile t-aus"> Package                   Architecture    Version                      Repository             Size</span>
+<span class="t-zeile t-aus">====================================================================================================</span>
+<span class="t-zeile t-aus">Installing:</span>
+<span class="t-zeile t-aus"> httpd-tools               x86_64          2.4.62-13.el9_8.9            @commandline           81 k</span>
+<span class="t-zeile t-aus">Installing dependencies:</span>
+<span class="t-zeile t-aus"> apr                       x86_64          1.7.0-12.el9_3               appstream             122 k</span>
+<span class="t-zeile t-aus"> apr-util                  x86_64          1.6.1-23.el9_8.1             appstream              94 k</span>
+<span class="t-zeile t-aus"> apr-util-bdb              x86_64          1.6.1-23.el9_8.1             appstream              12 k</span>
+<span class="t-zeile t-aus">Installing weak dependencies:</span>
+<span class="t-zeile t-aus"> apr-util-openssl          x86_64          1.6.1-23.el9_8.1             appstream              14 k</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Transaction Summary</span>
+<span class="t-zeile t-aus">====================================================================================================</span>
+<span class="t-zeile t-aus">Install  5 Packages</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Total size: 324 k</span>
+<span class="t-zeile t-aus">Total download size: 243 k</span>
+<span class="t-zeile t-aus">Installed size: 740 k</span>
+<span class="t-zeile t-aus">Is this ok [y/N]: y</span>
+<span class="t-zeile t-aus">Downloading Packages:</span>
+<span class="t-zeile t-aus">(1/4): apr-util-bdb-1.6.1-23.el9_8.1.x86_64.rpm                     107 kB/s |  12 kB     00:00</span>
+<span class="t-zeile t-aus">(2/4): apr-util-1.6.1-23.el9_8.1.x86_64.rpm                         586 kB/s |  94 kB     00:00</span>
+<span class="t-zeile t-aus">(3/4): apr-1.7.0-12.el9_3.x86_64.rpm                                714 kB/s | 122 kB     00:00</span>
+<span class="t-zeile t-aus">(4/4): apr-util-openssl-1.6.1-23.el9_8.1.x86_64.rpm                 239 kB/s |  14 kB     00:00</span>
+<span class="t-zeile t-aus">----------------------------------------------------------------------------------------------------</span>
+<span class="t-zeile t-aus">Total                                                               504 kB/s | 243 kB     00:00</span>
+<span class="t-zeile t-aus">Running transaction check</span>
+<span class="t-zeile t-aus">Transaction check succeeded.</span>
+<span class="t-zeile t-aus">Running transaction test</span>
+<span class="t-zeile t-aus">Transaction test succeeded.</span>
+<span class="t-zeile t-aus">Running transaction</span>
+<span class="t-zeile t-aus">  Preparing        :                                                                            1/1</span>
+<span class="t-zeile t-aus">  Installing       : apr-1.7.0-12.el9_3.x86_64                                                  1/5</span>
+<span class="t-zeile t-aus">  Installing       : apr-util-bdb-1.6.1-23.el9_8.1.x86_64                                       2/5</span>
+<span class="t-zeile t-aus">  Installing       : apr-util-openssl-1.6.1-23.el9_8.1.x86_64                                   3/5</span>
+<span class="t-zeile t-aus">  Installing       : apr-util-1.6.1-23.el9_8.1.x86_64                                           4/5</span>
+<span class="t-zeile t-aus">  Installing       : httpd-tools-2.4.62-13.el9_8.9.x86_64                                       5/5</span>
+<span class="t-zeile t-aus">  Running scriptlet: httpd-tools-2.4.62-13.el9_8.9.x86_64                                       5/5</span>
+<span class="t-zeile t-aus">  Verifying        : apr-1.7.0-12.el9_3.x86_64                                                  1/5</span>
+<span class="t-zeile t-aus">  Verifying        : apr-util-1.6.1-23.el9_8.1.x86_64                                           2/5</span>
+<span class="t-zeile t-aus">  Verifying        : apr-util-bdb-1.6.1-23.el9_8.1.x86_64                                       3/5</span>
+<span class="t-zeile t-aus">  Verifying        : apr-util-openssl-1.6.1-23.el9_8.1.x86_64                                   4/5</span>
+<span class="t-zeile t-aus">  Verifying        : httpd-tools-2.4.62-13.el9_8.9.x86_64                                       5/5</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Installed:</span>
+<span class="t-zeile t-aus">  apr-1.7.0-12.el9_3.x86_64                      apr-util-1.6.1-23.el9_8.1.x86_64</span>
+<span class="t-zeile t-aus">  apr-util-bdb-1.6.1-23.el9_8.1.x86_64           apr-util-openssl-1.6.1-23.el9_8.1.x86_64</span>
+<span class="t-zeile t-aus">  httpd-tools-2.4.62-13.el9_8.9.x86_64</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Complete!</span></code></pre></div>
+<p>dnf nennt die Datei als Quelle (<code>@commandline</code>) und installiert unter anderem die Bibliotheken <code>apr</code> und <code>apr-util</code> mit. Dieselbe Datei noch einmal einspielen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo rpm -Uvh --replacepkgs httpd-tools-*.rpm</span></span>
+<span class="t-zeile t-aus">Verifying...                          ########################################</span>
+<span class="t-zeile t-aus">Preparing...                          ########################################</span>
+<span class="t-zeile t-aus">Updating / installing...</span>
+<span class="t-zeile t-aus">httpd-tools-2.4.62-13.el9_8.9         ########################################</span>
+<span class="t-zeile t-aus">Cleaning up / removing...</span>
+<span class="t-zeile t-aus">httpd-tools-2.4.62-13.el9_8.9         ########################################</span></code></pre></div>
+<p>Ohne <code>--replacepkgs</code> lehnt rpm ab, weil das Paket schon installiert ist. Gleichwertig ist <code>rpm --reinstall DATEI.rpm</code>; beide Wege zeigt <a href="a102_ue_05-rpm-und-yum-paketverwaltung-verwenden.html">Übung 102.5.06</a>.</p>
+<h3 id="rpm-q">Abfragen: <code>rpm -q</code></h3>
+<p>Ohne <code>-p</code> fragen alle Abfragen die RPM-Datenbank, also nur installierte Pakete. <code>rpm -q PAKET</code> sagt, ob ein Paket installiert ist und in welcher Version; <code>rpm -qa</code> (all) listet alle, mit <code>grep</code> gefiltert (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -q wget</span></span>
+<span class="t-zeile t-aus">wget-1.21.1-11.el9_8.x86_64</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -q zip</span></span>
+<span class="t-zeile t-aus">package zip is not installed</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -qa | grep httpd</span></span>
+<span class="t-zeile t-aus">httpd-tools-2.4.62-13.el9_8.9.x86_64</span></code></pre></div>
+<p>Ein nicht installiertes Paket meldet <code>package zip is not installed</code>.</p>
+<!--kurz 12-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -qi wget</span></span>
+<span class="t-zeile t-aus">Name        : wget</span>
+<span class="t-zeile t-aus">Version     : 1.21.1</span>
+<span class="t-zeile t-aus">Release     : 11.el9_8</span>
+<span class="t-zeile t-aus">Architecture: x86_64</span>
+<span class="t-zeile t-aus">Install Date: Sat Nov 28 18:00:31 2026</span>
+<span class="t-zeile t-aus">Group       : Unspecified</span>
+<span class="t-zeile t-aus">Size        : 3215346</span>
+<span class="t-zeile t-aus">License     : GPLv3+</span>
+<span class="t-zeile t-aus">Signature   : RSA/SHA256, Wed Sep  2 01:19:27 2026, Key ID 702d426d350d275d</span>
+<span class="t-zeile t-aus">Source RPM  : wget-1.21.1-11.el9_8.src.rpm</span>
+<span class="t-zeile t-aus">Build Date  : Tue Sep  1 23:38:50 2026</span>
+<span class="t-zeile t-aus">Build Host  : ord1-prod-x86build006.svc.aws.rockylinux.org</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Feld</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Name</code>, <code>Version</code>, <code>Release</code>, <code>Architecture</code></div><div class="legende-text">die Teile des Dateinamens</div></div><div class="legende-zeile"><div class="legende-ding"><code>Install Date</code></div><div class="legende-text">wann installiert</div></div><div class="legende-zeile"><div class="legende-ding"><code>Signature</code></div><div class="legende-text">mit welchem Schlüssel unterschrieben; <code>(none)</code> = nicht unterschrieben</div></div><div class="legende-zeile"><div class="legende-ding"><code>Source RPM</code></div><div class="legende-text">das Quellcode-Paket, aus dem es gebaut wurde</div></div></div>
+<p>Dateien und Herkunft:</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>zeigt</span></div><div class="legende-zeile"><div class="legende-ding"><code>rpm -ql PAKET</code></div><div class="legende-text">alle Dateien des Pakets (list)</div></div><div class="legende-zeile"><div class="legende-ding"><code>rpm -qf DATEI</code></div><div class="legende-text">welches Paket die Datei geliefert hat (file)</div></div><div class="legende-zeile"><div class="legende-ding"><code>rpm -qR PAKET</code></div><div class="legende-text">Abhängigkeiten (requires)</div></div></div>
+<!--kurz 6-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -ql wget</span></span>
+<span class="t-zeile t-aus">/etc/wgetrc</span>
+<span class="t-zeile t-aus">/usr/bin/wget</span>
+<span class="t-zeile t-aus">/usr/lib/.build-id</span>
+<span class="t-zeile t-aus">/usr/lib/.build-id/43</span>
+<span class="t-zeile t-aus">/usr/lib/.build-id/43/6dd008e003ea5e6963c81aba2f17ba91ae8e71</span>
+<span class="t-zeile t-aus">/usr/share/doc/wget</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -qf /usr/bin/wget</span></span>
+<span class="t-zeile t-aus">wget-1.21.1-11.el9_8.x86_64</span></code></pre></div>
+<p><code>rpm -qf</code> nennt zur Programmdatei den vollen Paketnamen.</p>
+<h3 id="rpm-v">Integrität und Signaturen: <code>rpm -V</code>, <code>rpm --import</code></h3>
+<p><code>rpm -V</code> (verify) prüft die Integrität (integrity) eines Pakets: Es vergleicht seine Dateien mit der Datenbank und zeigt nur Abweichungen; keine Ausgabe heißt: alles unverändert.</p>
+<p>Im echten Leben fällt so etwas nach einer Panne auf: Eine Datei fehlt, oder jemand hat eine geändert. Hier im Labor beschädigen wir <code>wget</code> absichtlich, damit <code>rpm -V</code> etwas zu melden hat. Seine Konfigurationsdatei <code>/etc/wgetrc</code> bekommt eine Zeile: <code>sudo tee -a</code> hängt sie als root an (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#tee">103.4 › tee</a>). Dann fehlt das Programm: <code>rm</code> löscht es (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#loeschen">103.3 › Löschen</a>).</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo '# Test' | sudo tee -a /etc/wgetrc</span></span>
+<span class="t-zeile t-aus"># Test</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo rm /usr/bin/wget</span></span></code></pre></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -V wget</span></span>
+<span class="t-zeile t-aus">S.5....T.  c /etc/wgetrc</span>
+<span class="t-zeile t-aus">missing     /usr/bin/wget</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeichen</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>S</code></div><div class="legende-text">Größe (size) anders</div></div><div class="legende-zeile"><div class="legende-ding"><code>5</code></div><div class="legende-text">Prüfsumme anders</div></div><div class="legende-zeile"><div class="legende-ding"><code>M</code></div><div class="legende-text">Rechte oder Dateityp (mode) anders</div></div><div class="legende-zeile"><div class="legende-ding"><code>T</code></div><div class="legende-text">Änderungszeit (time) anders</div></div><div class="legende-zeile"><div class="legende-ding"><code>.</code></div><div class="legende-text">diese Prüfung ist bestanden</div></div><div class="legende-zeile"><div class="legende-ding"><code>c</code></div><div class="legende-text">Konfigurationsdatei</div></div><div class="legende-zeile"><div class="legende-ding"><code>missing</code></div><div class="legende-text">Datei fehlt</div></div></div>
+<p><code>S.5....T.  c /etc/wgetrc</code>: Größe, Prüfsumme und Zeit der Konfigurationsdatei weichen ab — erlaubt, sie wurde geändert. <code>missing /usr/bin/wget</code>: das Programm fehlt. Repariert wird mit <code>yum reinstall</code>:</p>
+<!--kurz -2-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo yum reinstall -y wget</span></span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Complete!</span></code></pre></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -V wget</span></span>
+<span class="t-zeile t-aus">S.5....T.  c /etc/wgetrc</span></code></pre></div>
+<p>Jetzt meldet <code>rpm -V</code> nur noch die geänderte Konfigurationsdatei; <code>reinstall</code> überschreibt sie nicht.</p>
+<p>Signaturen prüft rpm mit öffentlichen GPG-Schlüsseln. Ein Schlüssel wird mit <code>rpm --import</code> aufgenommen; die aufgenommenen Schlüssel stehen als Pseudo-Pakete <code>gpg-pubkey</code> in der Datenbank:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-Rocky-9</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -q gpg-pubkey</span></span>
+<span class="t-zeile t-aus">gpg-pubkey-350d275d-6279464b</span></code></pre></div>
+<h3 id="rpm-entfernen">Entfernen</h3>
+<p><code>rpm -e</code> verweigert das Entfernen, solange ein anderes Paket das zu entfernende braucht:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo rpm -e apr</span></span>
+<span class="t-zeile t-aus">error: Failed dependencies:</span>
+<span class="t-zeile t-aus">    libapr-1.so.0()(64bit) is needed by (installed) apr-util-1.6.1-23.el9_8.1.x86_64</span>
+<span class="t-zeile t-aus">    libapr-1.so.0()(64bit) is needed by (installed) httpd-tools-2.4.62-13.el9_8.9.x86_64</span></code></pre></div>
+<p><code>apr</code> wird unter anderem von <code>apr-util</code> und <code>httpd-tools</code> gebraucht („is needed by (installed)“). Ein Paket, das niemand braucht, entfernt rpm still:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo rpm -e httpd-tools</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm -q httpd-tools</span></span>
+<span class="t-zeile t-aus">package httpd-tools is not installed</span></code></pre></div>
+<p><code>yum remove</code> dagegen nimmt die Pakete, die davon abhängen, nach Rückfrage mit, und es sichert geänderte Konfigurationsdateien:</p>
+<!--dialog
+y
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo yum remove wget</span></span>
+<span class="t-zeile t-aus">Dependencies resolved.</span>
+<span class="t-zeile t-aus">====================================================================================================</span>
+<span class="t-zeile t-aus"> Package           Architecture        Version                        Repository               Size</span>
+<span class="t-zeile t-aus">====================================================================================================</span>
+<span class="t-zeile t-aus">Removing:</span>
+<span class="t-zeile t-aus"> wget              x86_64              1.21.1-11.el9_8                @appstream              3.1 M</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Transaction Summary</span>
+<span class="t-zeile t-aus">====================================================================================================</span>
+<span class="t-zeile t-aus">Remove  1 Package</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Freed space: 3.1 M</span>
+<span class="t-zeile t-aus">Is this ok [y/N]: y</span>
+<span class="t-zeile t-aus">Running transaction check</span>
+<span class="t-zeile t-aus">Transaction check succeeded.</span>
+<span class="t-zeile t-aus">Running transaction test</span>
+<span class="t-zeile t-aus">Transaction test succeeded.</span>
+<span class="t-zeile t-aus">Running transaction</span>
+<span class="t-zeile t-aus">  Preparing        :                                                                            1/1</span>
+<span class="t-zeile t-aus">  Erasing          : wget-1.21.1-11.el9_8.x86_64                                                1/1</span>
+<span class="t-zeile t-aus">warning: /etc/wgetrc saved as /etc/wgetrc.rpmsave</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">  Verifying        : wget-1.21.1-11.el9_8.x86_64                                                1/1</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Removed:</span>
+<span class="t-zeile t-aus">  wget-1.21.1-11.el9_8.x86_64</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Complete!</span></code></pre></div>
+<p>Die Warnung <code>/etc/wgetrc saved as /etc/wgetrc.rpmsave</code> zeigt die gesicherte Konfiguration.</p>
+<h2 id="rpm2cpio" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Inhalt auspacken: <code>rpm2cpio</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Neben dem <a href="#gesamtbild">Gesamtbild</a>: den Karton öffnen, ohne aufzubauen.</p>
+<p>Manchmal braucht man eine einzelne Datei aus einem Paket, ohne es zu installieren. <strong><code>rpm2cpio</code></strong> wandelt eine <code>.rpm</code>-Datei in ein cpio-Archiv um und gibt es auf der Standardausgabe aus. Die Pipe reicht es an <code>cpio</code> weiter, das Archive auspackt (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#cpio">103.3 › cpio</a>):</p>
+<!--kurz 6-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rpm2cpio httpd-tools-*.rpm | cpio -idmv</span></span>
+<span class="t-zeile t-aus">./usr/bin/ab</span>
+<span class="t-zeile t-aus">./usr/bin/htdbm</span>
+<span class="t-zeile t-aus">./usr/bin/htdigest</span>
+<span class="t-zeile t-aus">./usr/bin/htpasswd</span>
+<span class="t-zeile t-aus">./usr/bin/httxt2dbm</span>
+<span class="t-zeile t-aus">./usr/bin/logresolve</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>rpm2cpio DATEI.rpm</code></div><div class="legende-text">gibt den Inhalt der Paketdatei als cpio-Archiv aus</div></div><div class="legende-zeile"><div class="legende-ding"><code>|</code></div><div class="legende-text">reicht das Archiv an <code>cpio</code> weiter</div></div><div class="legende-zeile"><div class="legende-ding"><code>cpio -i</code></div><div class="legende-text">auspacken (in)</div></div><div class="legende-zeile"><div class="legende-ding"><code>-d</code></div><div class="legende-text">Verzeichnisse anlegen</div></div><div class="legende-zeile"><div class="legende-ding"><code>-m</code></div><div class="legende-text">Änderungszeit der Dateien behalten</div></div><div class="legende-zeile"><div class="legende-ding"><code>-v</code></div><div class="legende-text">jede Datei nennen</div></div></div>
+<p>Die Dateien landen unterhalb des aktuellen Verzeichnisses, mit ihren Pfaden aus dem Paket:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls usr/bin</span></span>
+<span class="t-zeile t-aus">ab</span>
+<span class="t-zeile t-aus">htdbm</span>
+<span class="t-zeile t-aus">htdigest</span>
+<span class="t-zeile t-aus">htpasswd</span>
+<span class="t-zeile t-aus">httxt2dbm</span>
+<span class="t-zeile t-aus">logresolve</span></code></pre></div>
+<p>Am System ändert sich nichts: Kein Eintrag in der RPM-Datenbank, keine Datei unter <code>/usr</code>.</p>
+<h2 id="zypper" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text"><code>zypper</code>: Pakete bei openSUSE</span></h2>
+<p><strong>Wo wir stehen.</strong> Die Schritte 2 bis 5 im <a href="#gesamtbild">Gesamtbild</a>, mit dem Händler von openSUSE. Der Monteur bleibt <code>rpm</code>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>zypper</code></strong> ist die Paketverwaltung der oberen Ebene bei openSUSE und SUSE Linux Enterprise. Es kennt Quellen, löst Abhängigkeiten auf und lässt <code>rpm</code> installieren. Fast jeder Unterbefehl hat eine Kurzform.</p>
+</blockquote>
+<p><strong>Kurz vorweg.</strong> Für den Alltag reichen sechs Unterbefehle — <code>refresh</code>, <code>search</code>, <code>info</code>, <code>install</code>, <code>remove</code>, <code>update</code> —, jeder mit Kurzform; die Tabelle am Ende des Abschnitts fasst alle zusammen. Die Metadaten frischt zypper wie dnf von selbst auf: vor dem Lesen, für jede Quelle mit eingeschalteter automatischer Auffrischung (auto-refresh), sobald sie veraltet sind. Sofort und von Hand lädt sie <strong><code>zypper refresh</code></strong>; es entspricht <code>apt-get update</code>.</p>
+<!--maschine lpic-suse-x86-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo zypper refresh</span></span>
+<span class="t-zeile t-aus">Refreshing service 'openSUSE'.</span>
+<span class="t-zeile t-aus">Repository 'repo-openh264 (16.0)' is up to date.</span>
+<span class="t-zeile t-aus">Repository 'repo-oss (16.0)' is up to date.</span>
+<span class="t-zeile t-aus">All repositories have been refreshed.</span></code></pre></div>
+<p>Suchen und Angaben:</p>
+<!--kurz 8-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">zypper search tree</span></span>
+<span class="t-zeile t-aus">Loading repository data...</span>
+<span class="t-zeile t-aus">Reading installed packages...</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">S  | Name                             | Summary                                                                  | Type</span>
+<span class="t-zeile t-aus">---+----------------------------------+--------------------------------------------------------------------------+--------</span>
+<span class="t-zeile t-aus">   | budgie-wallstreet                | Wallstreet applet                                                        | package</span>
+<span class="t-zeile t-aus">   | cherrytree                       | A hierarchical note taking application                                   | package</span>
+<span class="t-zeile t-aus">   | cherrytree-lang                  | Translations for package cherrytree                                      | package</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p>Jede Zeile nennt Name, Zusammenfassung und Art (<code>package</code>).</p>
+<!--kurz 12-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">zypper info tree</span></span>
+<span class="t-zeile t-aus">Loading repository data...</span>
+<span class="t-zeile t-aus">Reading installed packages...</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Information for package tree:</span>
+<span class="t-zeile t-aus">-----------------------------</span>
+<span class="t-zeile t-aus">Repository     : repo-oss (16.0)</span>
+<span class="t-zeile t-aus">Name           : tree</span>
+<span class="t-zeile t-aus">Version        : 2.2.1-160000.2.2</span>
+<span class="t-zeile t-aus">Arch           : x86_64</span>
+<span class="t-zeile t-aus">Vendor         : SUSE LLC &lt;https://www.suse.com/&gt;</span>
+<span class="t-zeile t-aus">Installed Size : 148.8 KiB</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p>Installieren — die Rückfrage lautet <code>Continue? [y/n/v/...? shows all options] (y)</code>. Anders als bei yum ist die Vorgabe <code>y</code>: Enter allein installiert.</p>
+<!--dialog
+y
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo zypper install tree</span></span>
+<span class="t-zeile t-aus">Refreshing service 'openSUSE'.</span>
+<span class="t-zeile t-aus">Loading repository data...</span>
+<span class="t-zeile t-aus">Reading installed packages...</span>
+<span class="t-zeile t-aus">Resolving package dependencies...</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">The following NEW package is going to be installed:</span>
+<span class="t-zeile t-aus">  tree</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">1 new package to install.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Package download size:    84.2 KiB</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Package install size change:</span>
+<span class="t-zeile t-aus">              |     148.8 KiB  required by packages that will be installed</span>
+<span class="t-zeile t-aus">   148.8 KiB  |  -      0 B    released by packages that will be removed</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Backend:  classic_rpmtrans</span>
+<span class="t-zeile t-aus">Continue? [y/n/v/...? shows all options] (y): y</span>
+<span class="t-zeile t-aus">Preloading Packages [..</span>
+<span class="t-zeile t-aus">Preloading: tree-2.2.1-160000.2.2.x86_64.rpm [done]</span>
+<span class="t-zeile t-aus">.done]</span>
+<span class="t-zeile t-aus">Retrieving: tree-2.2.1-160000.2.2.x86_64 (repo-oss (16.0)) (1/1),  84.2 KiB</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Checking for file conflicts: [..done]</span>
+<span class="t-zeile t-aus">(1/1) Installing: tree-2.2.1-160000.2.2.x86_64 [..done]</span>
+<span class="t-zeile t-aus">Running post-transaction scripts [...done]</span></code></pre></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">zypper search -i tree</span></span>
+<span class="t-zeile t-aus">Loading repository data...</span>
+<span class="t-zeile t-aus">Reading installed packages...</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">S  | Name | Summary                | Type</span>
+<span class="t-zeile t-aus">---+------+------------------------+--------</span>
+<span class="t-zeile t-aus">i+ | tree | File listing as a tree | package</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">zypper search --provides /usr/bin/tree</span></span>
+<span class="t-zeile t-aus">Loading repository data...</span>
+<span class="t-zeile t-aus">Reading installed packages...</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">S  | Name        | Summary                                                        | Type</span>
+<span class="t-zeile t-aus">---+-------------+----------------------------------------------------------------+--------</span>
+<span class="t-zeile t-aus">i+ | tree        | File listing as a tree                                         | package</span>
+<span class="t-zeile t-aus">   | tree-sitter | An incremental parsing system for programming tools            | package</span>
+<span class="t-zeile t-aus">   | treefetch   | A lightning-fast system fetch tool made with Rust              | package</span>
+<span class="t-zeile t-aus">   | treeline    | Versatile Tree-Style Outliner for Defining Custom Data Schemas | package</span>
+<span class="t-zeile t-aus">   | TreeMaker   | Tool for the Design of Origami Bases                           | package</span></code></pre></div>
+<p><code>-i</code> zeigt nur installierte Pakete; die erste Spalte <code>S</code> zeigt den Zustand: <code>i</code> bzw. <code>i+</code> = installiert (<code>+</code>: von dir ausdrücklich gewünscht), leer = nicht installiert. <code>--provides</code> findet das Paket zu einer Datei, auch wenn es nicht installiert ist. Wie jede zypper-Suche vergleicht es Teilstücke: <code>/usr/bin/tree</code> steckt auch in <code>/usr/bin/tree-sitter</code> und ähnlichen Namen.</p>
+<!--dialog
+y
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo zypper remove tree</span></span>
+<span class="t-zeile t-aus">Reading installed packages...</span>
+<span class="t-zeile t-aus">Resolving package dependencies...</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">The following package is going to be REMOVED:</span>
+<span class="t-zeile t-aus">  tree</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">1 package to remove.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Package install size change:</span>
+<span class="t-zeile t-aus">              |         0 B    required by packages that will be installed</span>
+<span class="t-zeile t-aus">  -148.8 KiB  |  -  148.8 KiB  released by packages that will be removed</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Backend:  classic_rpmtrans</span>
+<span class="t-zeile t-aus">Continue? [y/n/v/...? shows all options] (y): y</span>
+<span class="t-zeile t-aus">(1/1) Removing: tree-2.2.1-160000.2.2.x86_64 [..done]</span>
+<span class="t-zeile t-aus">Running post-transaction scripts [...done]</span></code></pre></div>
+<!--maschine-->
+
+<p>Die Unterbefehle mit Kurzformen:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Kurzform</th>
+<th>wirkt</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zypper refresh</code></td>
+<td><code>ref</code></td>
+<td>Metadaten aller Quellen sofort neu laden</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>zypper search WORT</code></td>
+<td><code>se</code></td>
+<td>suchen</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>zypper info PAKET</code></td>
+<td><code>if</code></td>
+<td>Angaben</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>zypper install PAKET</code></td>
+<td><code>in</code></td>
+<td>installieren; <code>zypper in -f PAKET</code> noch einmal installieren</td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>zypper install ./DATEI.rpm</code></td>
+<td><code>in</code></td>
+<td>lokale Paketdatei mit Abhängigkeiten aus den Quellen</td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>zypper update</code></td>
+<td><code>up</code></td>
+<td>alles bzw. ein Paket aktualisieren</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>zypper remove PAKET</code></td>
+<td><code>rm</code></td>
+<td>entfernen, Pakete, die davon abhängen, nach Rückfrage mit</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>zypper search --provides DATEI</code></td>
+<td><code>se --provides</code></td>
+<td>Paket zu einer Datei; vergleicht Teilstücke</td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>zypper search -i</code> · <code>-u</code></td>
+<td><code>se -i</code> · <code>se -u</code></td>
+<td>nur installierte · nur nicht installierte</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>zypper list-updates</code></td>
+<td><code>lu</code></td>
+<td>verfügbare Aktualisierungen zeigen</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>zypper repos</code></td>
+<td><code>lr</code></td>
+<td>Quellen auflisten</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>zypper addrepo URL NAME</code> · <code>removerepo NAME</code></td>
+<td><code>ar</code> · <code>rr</code></td>
+<td>Quelle hinzufügen · entfernen; <code>ar -f</code> frischt automatisch auf</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>zypper modifyrepo -e NAME</code> · <code>-d NAME</code></td>
+<td><code>mr</code></td>
+<td>Quelle ein- · ausschalten</td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>rpm -i</code> auf ein Paket mit fehlender Abhängigkeit.</strong> — „Failed dependencies“; <code>dnf install ./DATEI.rpm</code> nehmen.</li>
+<li><strong><code>rpm -e</code> mit dem Dateinamen.</strong> — <code>rpm -e</code> will den Paketnamen (<code>httpd-tools</code>), nicht die Datei.</li>
+<li><strong><code>rpm -ql DATEI.rpm</code> ohne <code>-p</code>.</strong> — Ohne <code>-p</code> fragt rpm die Datenbank.</li>
+<li><strong>Mit <code>rpm -qf</code> ein nicht installiertes Paket suchen.</strong> — Dafür <code>yum provides</code>.</li>
+<li><strong><code>rpm -F</code>, wenn das Paket noch nicht installiert ist.</strong> — Es passiert nichts; <code>-U</code> nehmen.</li>
+<li><strong>Enter bei <code>Is this ok [y/N]</code>.</strong> — Die Vorgabe ist <code>N</code>: abgebrochen.</li>
+<li><strong>Quelle in <code>/etc/yum.conf</code> statt in <code>/etc/yum.repos.d/</code> eintragen.</strong> — Geht, ist aber nicht vorgesehen.</li>
+<li><strong><code>yum</code> und <code>dnf</code> für verschiedene Programme halten.</strong> — <code>yum</code> ist ein Link auf <code>dnf</code>.</li>
+<li><strong>zypper zur Red-Hat-Familie zählen.</strong> — Es gehört zu SUSE.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu ein Satz: Bei <code>rpm</code> entscheidet der erste Buchstabe nach dem Strich, was passiert (<code>-i</code>, <code>-U</code>, <code>-F</code>, <code>-e</code>, <code>-q</code>, <code>-V</code>, <code>-K</code>), die folgenden verfeinern.</p>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a102_lt_04-debian-paketverwaltung-verwenden.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Debian-Paketverwaltung verwenden</div></a><a class="blatt blatt--weiter" href="a102_lt_06-linux-als-virtualisierungsgast.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Linux als Virtualisierungsgast</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: dieselbe Lieferkette bei Red Hat und SUSE</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf beim Installieren</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#paket">RPM-Pakete</a><a href="#quellen">Paketquellen: /etc/yum.repos.d/ und /etc/yum.conf</a><a href="#yum">Installieren und pflegen mit yum</a><a href="#yum-auskunft">Suchen und Auskunft mit yum</a><a href="#rpm">rpm: Paketdateien installieren und abfragen</a><a href="#rpm-datei" class="stufe3">Eine Paketdatei ansehen</a><a href="#rpm-installieren" class="stufe3">Installieren, aktualisieren, entfernen</a><a href="#rpm-q" class="stufe3">Abfragen: rpm -q</a><a href="#rpm-v" class="stufe3">Integrität und Signaturen: rpm -V, rpm --import</a><a href="#rpm-entfernen" class="stufe3">Entfernen</a><a href="#rpm2cpio">Inhalt auspacken: rpm2cpio</a><a href="#zypper">zypper: Pakete bei openSUSE</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Zwei Ebenen</b><span><code>yum</code>/<code>dnf</code> bzw. <code>zypper</code> kennen Quellen und Abhängigkeiten; <code>rpm</code> installiert Paketdateien und führt die Datenbank.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Quellen</b><span><code>.repo</code>-Dateien in <code>/etc/yum.repos.d/</code>; Grundeinstellungen in <code>/etc/yum.conf</code> (= <code>/etc/dnf/dnf.conf</code>).</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>yum</b><span><code>install</code>, <code>update</code>, <code>remove</code>, <code>reinstall</code>, <code>search</code>, <code>info</code>, <code>list</code>, <code>provides</code>; <code>dnf</code> ist derselbe Händler.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>rpm</b><span><code>-i</code>/<code>-U</code>/<code>-F</code>/<code>-e</code>, noch einmal <code>--reinstall</code>; Abfragen mit <code>-q</code> (<code>-qa</code>, <code>-qi</code>, <code>-ql</code>, <code>-qf</code>, <code>-qR</code>, <code>-p</code> für Dateien); <code>-V</code> prüft, <code>-K</code> und <code>--import</code> für Signaturen.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Auspacken</b><span><code>rpm2cpio DATEI.rpm | cpio -idmv</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>zypper</b><span><code>ref</code>, <code>se</code>, <code>in</code>, <code>rm</code>, <code>up</code>, <code>se --provides</code> bei openSUSE.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Paketdatei</div><div class="legende-text">„.rpm", „RPM package", „noarch", „.src.rpm"</div></div><div class="legende-zeile"><div class="legende-ding">Quellen</div><div class="legende-text">„/etc/yum.repos.d/", „.repo", „baseurl", „enabled", „gpgcheck"</div></div><div class="legende-zeile"><div class="legende-ding">Grundeinstellungen</div><div class="legende-text">„/etc/yum.conf"</div></div><div class="legende-zeile"><div class="legende-ding">Händler Red Hat</div><div class="legende-text">„yum", „dnf"</div></div><div class="legende-zeile"><div class="legende-ding">Händler SUSE</div><div class="legende-text">„zypper"</div></div><div class="legende-zeile"><div class="legende-ding">installieren, aktualisieren, entfernen</div><div class="legende-text">„rpm -i", „rpm -U", „rpm -F", „rpm -e", „rpm --reinstall"</div></div><div class="legende-zeile"><div class="legende-ding">abfragen</div><div class="legende-text">„rpm -q", „-qa", „-qi", „-ql", „-qf", „-qR", „-qp"</div></div><div class="legende-zeile"><div class="legende-ding">prüfen</div><div class="legende-text">„rpm -V", „rpm -K", „rpm --import"</div></div><div class="legende-zeile"><div class="legende-ding">auspacken</div><div class="legende-text">„rpm2cpio", „cpio -idmv"</div></div><div class="legende-zeile"><div class="legende-ding">Paket zu einer Datei</div><div class="legende-text">„rpm -qf", „yum provides", „zypper se --provides"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

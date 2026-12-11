@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-4)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Einen Bootmanager installieren · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_102.html">Bereich 102</a><span>›</span>Einen Bootmanager installieren</nav><p class="auftakt-etikett">Übungen · Bereich 102</p><h1 class="auftakt-titel">Einen Bootmanager installieren</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Umgebung</dt><dd>VMware-VM <code>lpic-vm</code> (Debian 13, UEFI), Benutzer <code>sebastian</code> mit sudo; Aufgabe 102.2.08 braucht eine leere Übungsplatte (<code>/dev/sda</code>)</dd></div><div class="auftakt-fakt"><dt>Syllabus</dt><dd>102.2 Einen Bootmanager installieren</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>10 Aufgaben</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 102: Installation und Paketverwaltung</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 102</div><a href="../Bereich_102.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext"><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_lt_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="a102_lt_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_lt_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_lt_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_lt_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ka_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="a102_ka_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_ka_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ka_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ka_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ka_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen" open><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ue_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen<span class="merker-erg" title="Ergänzung">Ergänzung</span></a><a href="a102_ue_02-einen-bootmanager-installieren.html" class="hier">Einen Bootmanager installieren</a><a href="a102_ue_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ue_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ue_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ue_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a102_mu_01-festplattenaufteilung-planen-level1.html">Festplattenaufteilung planen – Level 1</a><a href="a102_mu_01-festplattenaufteilung-planen-level2.html">Festplattenaufteilung planen – Level 2</a><a href="a102_mu_02-einen-bootmanager-installieren-level1.html">Einen Bootmanager installieren – Level 1</a><a href="a102_mu_02-einen-bootmanager-installieren-level2.html">Einen Bootmanager installieren – Level 2</a><a href="a102_mu_03-shared-libraries-verwalten-level1.html">Shared Libraries verwalten – Level 1</a><a href="a102_mu_03-shared-libraries-verwalten-level2.html">Shared Libraries verwalten – Level 2</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level1.html">Debian-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level2.html">Debian-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level1.html">RPM- und YUM-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level2.html">RPM- und YUM-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level1.html">Linux als Virtualisierungsgast – Level 1</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level2.html">Linux als Virtualisierungsgast – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><blockquote>
+<p><strong>Einrichtung.</strong> Die Aufgaben 102.2.01 bis 102.2.03 lesen nur. Die Aufgaben 102.2.04 und 102.2.05 ändern <code>/etc/default/grub</code> bzw. <code>/etc/grub.d/40_custom</code> und stellen den alten Stand am Ende wieder her; die echte <code>/boot/grub/grub.cfg</code> bleibt unberührt. Die Aufgaben 102.2.06 und 102.2.07 finden beim Neustart im GRUB-Menü statt. Aufgabe 102.2.08 schreibt auf die Übungsplatte <code>sda</code>. <strong>Vorher einen Snapshot der VM anlegen.</strong> Ein Arbeitsverzeichnis genügt:</p>
+<p><code>bash
+mkdir -p ~/labor1022 &amp;&amp; cd ~/labor1022</code></p>
+<p><strong>Die Labor-Gänge des Lerntexts stehen hier.</strong> Wo die Laborkiste die Ausgaben geliefert hat (Aufgaben 01, 04, 05, 07, 08), stehen sie in der Lösung, mit Erklärung. Sonst steht unter den Befehlen, was zu sehen sein muss. Die Laborkiste heißt manches anders als der Lehrbuch-PC im Lerntext (<code>nvme0n1</code> statt <code>sda</code>, <code>hd2</code> statt <code>hd0</code>, <code>aa64</code> statt <code>x64</code>); die Übersetzung steht im <a href="a102_lt_02-einen-bootmanager-installieren.html#worum-geht-es">Lerntext</a>.</p>
+</blockquote>
+<hr>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 102.2.01 [Easy]: Welcher GRUB, welche Dateien?</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1022</code></p>
+<p>Stelle fest, welche GRUB-Version installiert ist und ob es GRUB 2 oder GRUB Legacy ist. Welche Dateien liegen in <code>/boot/grub</code>, und wie heißt GRUB selbst als Programm in der ESP? Prüfe außerdem, ob am Rückfallpfad <code>EFI/BOOT/</code> dieselbe Datei liegt, die der Booteintrag für Debian startet.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><code>grub-install</code> kennt eine Option für die Version — und liegt in <code>/usr/sbin</code>. Die ESP ist unter <code>/boot/efi</code> eingehängt und nur für root lesbar. Ob zwei Dateien denselben Inhalt haben, zeigen Prüfsummen (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#pruefsummen">103.2 › Prüfsummen</a>).</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grub-install --version</span></span>
+<span class="t-zeile t-aus">grub-install (GRUB) 2.12-9+deb13u2</span></code></pre></div>
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /boot/grub</span></span>
+<span class="t-zeile t-aus">arm64-efi</span>
+<span class="t-zeile t-aus">fonts</span>
+<span class="t-zeile t-aus">grub.cfg</span>
+<span class="t-zeile t-aus">grubenv</span>
+<span class="t-zeile t-aus">locale</span>
+<span class="t-zeile t-aus">unicode.pf2</span></code></pre></div>
+
+<p>Version 2.12 — also GRUB 2; GRUB Legacy meldete sich mit <code>0.97</code>. In <code>/boot/grub</code> liegen <code>grub.cfg</code>, das Modulverzeichnis <code>arm64-efi</code> (auf dem Lehrbuch-PC <code>x86_64-efi</code> bzw. <code>i386-pc</code>), <code>fonts</code>, <code>locale</code>, <code>grubenv</code> und <code>unicode.pf2</code>. Ohne <code>sudo</code> meldet die Shell <code>grub-install: command not found</code>, weil <code>/usr/sbin</code> für normale Benutzer unter Debian nicht im Suchpfad steht.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ls /boot/efi/EFI/debian</span></span>
+<span class="t-zeile t-aus">BOOTAA64.CSV</span>
+<span class="t-zeile t-aus">fbaa64.efi</span>
+<span class="t-zeile t-aus">grub.cfg</span>
+<span class="t-zeile t-aus">grubaa64.efi</span>
+<span class="t-zeile t-aus">mmaa64.efi</span>
+<span class="t-zeile t-aus">shimaa64.efi</span></code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>was</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grubaa64.efi</code></td>
+<td>GRUB selbst, als EFI-Programm für arm64 (Lehrbuch-PC: <code>grubx64.efi</code>)</td>
+</tr>
+<tr>
+<td><code>shimaa64.efi</code></td>
+<td>der Vorlader für Secure Boot; ihn nennt der Booteintrag, er startet GRUB</td>
+</tr>
+<tr>
+<td><code>mmaa64.efi</code>, <code>fbaa64.efi</code>, <code>BOOTAA64.CSV</code></td>
+<td>Schlüsselverwaltung und Rückfallhelfer von shim</td>
+</tr>
+<tr>
+<td><code>grub.cfg</code></td>
+<td>der Wegweiser zur großen <code>/boot/grub/grub.cfg</code></td>
+</tr>
+</tbody>
+</table>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ls /boot/efi/EFI/BOOT</span></span>
+<span class="t-zeile t-aus">BOOTAA64.EFI</span>
+<span class="t-zeile t-aus">fbaa64.efi</span>
+<span class="t-zeile t-aus">grubaa64.efi</span>
+<span class="t-zeile t-aus">mmaa64.efi</span></code></pre></div>
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo sha256sum /boot/efi/EFI/BOOT/BOOTAA64.EFI /boot/efi/EFI/debian/shimaa64.efi</span></span>
+<span class="t-zeile t-aus">e5446d2a09dfae3fa476e7635e3d25733afefa3c821932c0684e1f57b60a4744  /boot/efi/EFI/BOOT/BOOTAA64.EFI</span>
+<span class="t-zeile t-aus">e5446d2a09dfae3fa476e7635e3d25733afefa3c821932c0684e1f57b60a4744  /boot/efi/EFI/debian/shimaa64.efi</span></code></pre></div>
+
+<p><code>BOOTAA64.EFI</code> hat dieselbe Prüfsumme wie <code>shimaa64.efi</code>: dieselbe Datei, nur unter dem genormten Namen des Rückfallpfads (Lehrbuch-PC: <code>BOOTX64.EFI</code>). So startet die Platte auch, wenn das NVRAM nichts von Debian weiß.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 102.2.02 [Easy]: Den ersten Menüeintrag lesen</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1022</code></p>
+<p>Lies in <code>/boot/grub/grub.cfg</code> den ersten Menüeintrag. Beantworte: Welchen Kernel lädt er? Wo liegt laut Kernelparameter das Wurzeldateisystem? Woraus liest GRUB die Kernel-Datei — und welcher Partition gehört die UUID dort?</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><code>grep</code> mit <code>^</code> und einer Option für die Zeilen danach. Für die UUID gibt es unter <code>/dev/disk</code> ein Verzeichnis mit Verweisen.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grep -A 11 "^menuentry 'Debian" /boot/grub/grub.cfg</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /dev/disk/by-uuid/</span></span></code></pre></div>
+
+<p><strong>Erwartetes Ergebnis:</strong> Die <code>linux</code>-Zeile lädt <code>/vmlinuz-6.12.117+deb13-arm64</code> mit <code>root=/dev/mapper/lpic--vm--vg-root ro quiet</code>. Die <code>search</code>-Zeile sucht die UUID <code>cce6c3d9-…</code> und macht sie zu GRUBs <code>root</code>. In <code>/dev/disk/by-uuid/</code> zeigt der Verweis mit dieser UUID auf <code>nvme0n1p3</code> — die <code>/boot</code>-Partition.</p>
+<p>Deshalb steht der Kernel als <code>/vmlinuz-…</code> ohne <code>/boot</code> da: GRUB liest aus der <code>/boot</code>-Partition für sich allein. <code>root=</code> dagegen gilt dem Kernel und nennt das Wurzeldateisystem.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 102.2.03 [Medium]: Was startet ohne Eingriff?</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1022</code></p>
+<p>Welcher Menüeintrag startet, wenn niemand eingreift, und nach wie vielen Sekunden? Welche Kernelparameter bekommen die normalen Einträge zusätzlich? Liste alle Titel der Menüeinträge auf und nenne die Ausweichwege, die das Menü bietet.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Die Einstellungen beginnen alle mit <code>GRUB</code>. Für die Titel hilft <code>grep -o</code> mit einem Muster, das bis zum nächsten Hochkomma reicht.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep '^GRUB' /etc/default/grub</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grep -o "menuentry '[^']*'" /boot/grub/grub.cfg</span></span></code></pre></div>
+
+<p><strong>Erwartetes Ergebnis:</strong> <code>GRUB_DEFAULT=0</code> — der erste Eintrag, „Debian GNU/Linux“, startet. <code>GRUB_TIMEOUT=5</code> — nach 5 Sekunden. <code>GRUB_CMDLINE_LINUX_DEFAULT="quiet"</code> gilt für die normalen Einträge; <code>GRUB_CMDLINE_LINUX</code> ist leer. Die Titel: „Debian GNU/Linux“, je Kernel (<code>6.12.117</code>, <code>6.12.107</code>) ein normaler Eintrag und einer mit <code>(recovery mode)</code>, dazu „UEFI Firmware Settings“.</p>
+<p>Ausweichwege: der ältere Kernel <code>6.12.107</code> und die Wiederherstellungs-Einträge im Untermenü „Advanced options“.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 102.2.04 [Medium]: Eine Einstellung probehalber ändern</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1022</code></p>
+<p>Ändere die Wartezeit in den Einstellungen auf 10 Sekunden. Schreibe die Konfiguration in eine Probedatei <code>/tmp/probe.cfg</code> statt an ihren echten Platz, und zeige: Die Probe enthält die neue Wartezeit, die echte <code>grub.cfg</code> noch die alte. Sieh dir zum Vergleich den Anfang der Konfiguration ohne <code>-o</code> an. Stelle danach den alten Wert wieder her.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><code>sed -i</code> ersetzt in der Datei. <code>grub-mkconfig</code> nimmt mit <code>-o</code> eine Ausgabedatei; ohne <code>-o</code> schreibt es auf den Bildschirm. Beide Dateien darf nur root lesen. Die Probedatei ist der Labor-Umweg für <code>update-grub</code> (<a href="a102_lt_02-einen-bootmanager-installieren.html#aendern">Lerntext › Eine Einstellung ändern</a>).</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><p>Erst die Einstellung ändern:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo sed -i 's/^GRUB_TIMEOUT=5/GRUB_TIMEOUT=10/' /etc/default/grub</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep '^GRUB_TIMEOUT' /etc/default/grub</span></span>
+<span class="t-zeile t-aus">GRUB_TIMEOUT=10</span></code></pre></div>
+
+<p>Dann statt <code>update-grub</code> die Probe schreiben. Ohne <code>2&gt;/dev/null</code> sind die Meldungen zu sehen — dieselben, die <code>update-grub</code> zeigt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grub-mkconfig -o /tmp/probe.cfg</span></span>
+<span class="t-zeile t-aus">Generating grub configuration file ...</span>
+<span class="t-zeile t-aus">Found background image: .background_cache.png</span>
+<span class="t-zeile t-aus">Found linux image: /boot/vmlinuz-6.12.117+deb13-arm64</span>
+<span class="t-zeile t-aus">Found initrd image: /boot/initrd.img-6.12.117+deb13-arm64</span>
+<span class="t-zeile t-aus">Found linux image: /boot/vmlinuz-6.12.107+deb13-arm64</span>
+<span class="t-zeile t-aus">Found initrd image: /boot/initrd.img-6.12.107+deb13-arm64</span>
+<span class="t-zeile t-aus">Warning: os-prober will not be executed to detect other bootable partitions.</span>
+<span class="t-zeile t-aus">Systems on them will not be added to the GRUB boot configuration.</span>
+<span class="t-zeile t-aus">Check GRUB_DISABLE_OS_PROBER documentation entry.</span>
+<span class="t-zeile t-aus">Adding boot menu entry for UEFI Firmware Settings ...</span>
+<span class="t-zeile t-aus">done</span></code></pre></div>
+
+<ul>
+<li><code>Generating grub configuration file ...</code> — es geht los.</li>
+<li><code>Found background image</code> — <code>05_debian_theme</code> hat das Hintergrundbild gefunden.</li>
+<li><code>Found linux image</code> und <code>Found initrd image</code>, je zweimal — <code>10_linux</code> hat beide Kernel in <code>/boot</code> gefunden, mit ihren Startabbildern.</li>
+<li>Die Warnung zu os-prober — andere Systeme werden nicht gesucht, weil <code>GRUB_DISABLE_OS_PROBER</code> nicht auf <code>false</code> steht.</li>
+<li><code>Adding boot menu entry for UEFI Firmware Settings</code> — der Eintrag aus <code>30_uefi-firmware</code>.</li>
+<li><code>done</code> — fertig.</li>
+</ul>
+<p>Probe und echte Datei vergleichen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grub-mkconfig -o /tmp/probe.cfg 2&gt;/dev/null</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grep 'set timeout=' /tmp/probe.cfg</span></span>
+<span class="t-zeile t-aus">  set timeout=30</span>
+<span class="t-zeile t-aus">    set timeout=10</span>
+<span class="t-zeile t-aus">    set timeout=10</span></code></pre></div>
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grep 'set timeout=' /boot/grub/grub.cfg</span></span>
+<span class="t-zeile t-aus">  set timeout=30</span>
+<span class="t-zeile t-aus">    set timeout=5</span>
+<span class="t-zeile t-aus">    set timeout=5</span></code></pre></div>
+
+<p>In der Probe steht <code>timeout=10</code>, in der echten <code>grub.cfg</code> weiter <code>timeout=5</code>: Sie ist noch die alte Fassung, beim nächsten Start wartete GRUB 5 Sekunden. Warum drei Zeilen? Zweimal steht der eingestellte Wert — einmal für GRUB-Versionen, die <code>GRUB_TIMEOUT_STYLE</code> kennen, einmal als Rückfall für ältere. <code>timeout=30</code> gilt nur, wenn der vorige Start nicht sauber zu Ende kam; GRUB merkt sich das in <code>grubenv</code>, und Debian lässt dann mehr Zeit zum Wählen.</p>
+<p>Zum Vergleich ohne <code>-o</code> — nur Bildschirm, geschrieben wird nichts. <code>2&gt;/dev/null</code> wirft die Meldungen weg, <code>head -n 3</code> zeigt die ersten drei Zeilen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grub-mkconfig 2&gt;/dev/null | head -n 3</span></span>
+<span class="t-zeile t-aus">#</span>
+<span class="t-zeile t-aus"># DO NOT EDIT THIS FILE</span>
+<span class="t-zeile t-aus">#</span></code></pre></div>
+
+<p>Zum Schluss den alten Wert zurück:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo sed -i 's/^GRUB_TIMEOUT=10/GRUB_TIMEOUT=5/' /etc/default/grub</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep '^GRUB_TIMEOUT' /etc/default/grub</span></span>
+<span class="t-zeile t-aus">GRUB_TIMEOUT=5</span></code></pre></div>
+
+<p>Im echten Leben stünde statt der Probe <code>sudo update-grub</code>. Wer das ausprobiert, ruft es nach dem Zurückschreiben noch einmal auf; sonst bliebe <code>timeout=10</code> in <code>grub.cfg</code>.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 102.2.05 [Hard]: Ein eigener Eintrag für den Rettungsmodus</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1022</code></p>
+<p>Lege einen eigenen Menüeintrag „Debian (Rettungsmodus)“ an, der Debian mit <code>systemd.unit=rescue.target</code> startet. Such dafür die UUID von <code>/boot</code> heraus. Prüfe mit einer Probedatei, dass der Eintrag in der neuen <code>grub.cfg</code> steht. Stelle <code>40_custom</code> danach wieder her.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Eigene Einträge gehören ans Ende von <code>/etc/grub.d/40_custom</code>. Die UUIDs aller Dateisysteme stehen als Verweise in <code>/dev/disk/by-uuid/</code>; das Wurzeldateisystem steht im ersten Menüeintrag der echten <code>grub.cfg</code>. Vorher eine Sicherung der Datei anlegen.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><p>Sicherung anlegen:</p>
+<pre><code class="language-bash">sudo cp /etc/grub.d/40_custom 40_custom.sicher</code></pre>
+
+<p>Die UUID von <code>/boot</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /dev/disk/by-uuid/</span></span>
+<span class="t-zeile t-aus">total 0</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 10 Nov 25 13:07 7ee63c91-a48c-494b-bbbd-d3ed95c71580 -&gt; ../../dm-2</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 10 Nov 25 13:07 99efda73-0b6f-4243-a85a-828bcd78206a -&gt; ../../dm-0</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 15 Nov 25 13:07 D4C8-F3D2 -&gt; ../../nvme0n1p2</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 10 Nov 25 13:07 bf97f9a7-9345-4792-907b-fabfff772bee -&gt; ../../dm-1</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 15 Nov 25 13:07 cce6c3d9-fa6d-4606-bdf8-452a26118c42 -&gt; ../../nvme0n1p3</span></code></pre></div>
+
+<p>Der Verweis auf <code>nvme0n1p3</code>, also <code>/boot</code>, heißt <code>cce6c3d9-fa6d-4606-bdf8-452a26118c42</code>. Das ist die UUID des <strong>Dateisystems</strong>, die auch in der fstab steht; <code>blkid</code> zeigt dieselbe (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#uuid-label">104.3 › UUID und Label</a>). <code>dm-0</code> bis <code>dm-2</code> sind die drei logischen Volumes (<a href="a102_lt_01-festplattenaufteilung-planen.html#lvm">102.1 › LVM</a>).</p>
+<p>Mit einem Editor als root (etwa <code>sudo nano /etc/grub.d/40_custom</code>) diese Zeilen ans Ende anfügen. Statt <code>set root=(hd0,gpt2)</code> wie im Lerntext sucht der Eintrag <code>/boot</code> über die UUID:</p>
+<pre><code class="language-bash">menuentry 'Debian (Rettungsmodus)' {
+  search --no-floppy --fs-uuid --set=root cce6c3d9-fa6d-4606-bdf8-452a26118c42
+  linux /vmlinuz root=/dev/mapper/lpic--vm--vg-root ro systemd.unit=rescue.target
+  initrd /initrd.img
+}</code></pre>
+
+<!--lab printf '%s\n' "menuentry 'Debian (Rettungsmodus)' {" "  search --no-floppy --fs-uuid --set=root cce6c3d9-fa6d-4606-bdf8-452a26118c42" "  linux /vmlinuz root=/dev/mapper/lpic--vm--vg-root ro systemd.unit=rescue.target" "  initrd /initrd.img" "}" | sudo tee -a /etc/grub.d/40_custom >/dev/null-->
+
+<p>Die Datei danach, die Probe und alle Zeilen, die mit <code>menuentry</code> beginnen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/grub.d/40_custom</span></span>
+<span class="t-zeile t-aus">#!/bin/sh</span>
+<span class="t-zeile t-aus">exec tail -n +3 $0</span>
+<span class="t-zeile t-aus"># This file provides an easy way to add custom menu entries.  Simply type the</span>
+<span class="t-zeile t-aus"># menu entries you want to add after this comment.  Be careful not to change</span>
+<span class="t-zeile t-aus"># the 'exec tail' line above.</span>
+<span class="t-zeile t-aus">menuentry 'Debian (Rettungsmodus)' {</span>
+<span class="t-zeile t-aus">  search --no-floppy --fs-uuid --set=root cce6c3d9-fa6d-4606-bdf8-452a26118c42</span>
+<span class="t-zeile t-aus">  linux /vmlinuz root=/dev/mapper/lpic--vm--vg-root ro systemd.unit=rescue.target</span>
+<span class="t-zeile t-aus">  initrd /initrd.img</span>
+<span class="t-zeile t-aus">}</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grub-mkconfig -o /tmp/probe.cfg 2&gt;/dev/null</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grep '^menuentry' /tmp/probe.cfg</span></span>
+<span class="t-zeile t-aus">menuentry 'Debian GNU/Linux' --class debian --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-99efda73-0b6f-4243-a85a-828bcd78206a' {</span>
+<span class="t-zeile t-aus">menuentry 'Debian (Rettungsmodus)' {</span></code></pre></div>
+
+<p>Der eigene Eintrag steht in der neuen <code>grub.cfg</code>. <code>grep</code> zeigt nur zwei Zeilen, weil <code>^menuentry</code> nur Zeilen ohne Einrückung findet; die Einträge im Untermenü und „UEFI Firmware Settings“ stehen in <code>grub.cfg</code> eingerückt. Im Menü stünde der neue Eintrag an vierter Stelle: nach „Debian GNU/Linux“, „Advanced options …“ und „UEFI Firmware Settings“, denn <code>40_custom</code> läuft nach <code>30_uefi-firmware</code>.</p>
+<p>Zum Schluss den alten Stand zurück:</p>
+<pre><code class="language-bash">sudo cp 40_custom.sicher /etc/grub.d/40_custom</code></pre>
+
+<p>Die echte <code>grub.cfg</code> wurde nie geändert. Fehlt <code>root=</code>, findet der Kernel sein Wurzeldateisystem nicht. Wer den Eintrag behält und <code>update-grub</code> aufruft, muss wissen: Debian ruft <code>update-grub</code> nach jedem Kernel-Update selbst auf.</p>
+<p><strong>Variante:</strong> Ein Eintrag „Debian (alter Kernel)“ geht genauso, mit <code>linux /vmlinuz.old …</code> und <code>initrd /initrd.img.old</code> — die Verweise auf den vorigen Kernel in <code>/boot</code>.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 102.2.06 [Medium]: Einmal im Rettungsmodus starten</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Neustart, GRUB-Menü</p>
+<p>Starte die Laborkiste genau einmal im Rettungsmodus, ohne eine Datei zu ändern. Starte danach wieder normal.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Das Menü erscheint 5 Sekunden lang; eine Pfeiltaste hält den Countdown an. Eine Taste öffnet den Eintrag zum Bearbeiten, eine Tastenkombination startet ihn.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo reboot</span></span></code></pre></div>
+
+<p>Im Menü: ↓ und ↑ drücken (Countdown steht), auf „Debian GNU/Linux“ <code>e</code> drücken, mit den Pfeiltasten ans Ende der Zeile <code>linux …</code> gehen, ein Leerzeichen und <code>systemd.unit=rescue.target</code> tippen, dann Strg+X.</p>
+<p><strong>Erwartetes Ergebnis:</strong> Der Kernel startet mit dem zusätzlichen Parameter. systemd bringt nur ein Minimalsystem hoch und verlangt das root-Passwort für die Wartung. Ist das root-Konto gesperrt (kein Passwort vergeben), meldet es das und lässt nicht hinein — dann im Menü neu starten. Beim nächsten Start ohne Eingriff startet Debian wieder normal: Die Änderung mit <code>e</code> galt nur für diesen einen Start.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 102.2.07 [Medium]: In der GRUB-Kommandozeile umsehen</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Neustart, GRUB-Menü</p>
+<p>Öffne beim Start die GRUB-Kommandozeile. Finde heraus, unter welchem GRUB-Namen die Systemplatte und die <code>/boot</code>-Partition erscheinen, und lass dir den Inhalt von <code>/boot</code> zeigen. Kehre dann ins Menü zurück und starte normal.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Im Menü öffnet eine Taste die Kommandozeile. Zwei Variablen nennen Ort und Ordner von GRUB; <code>ls</code> zeigt Geräte und Dateien.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><p>Im Menü <code>c</code> drücken, dann eintippen:</p>
+<table>
+<thead>
+<tr>
+<th>Eingabe</th>
+<th>wozu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>echo $root $prefix</code></td>
+<td>Ort und Ordner von GRUB</td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>alle Geräte</td>
+</tr>
+<tr>
+<td><code>ls (hd2,gpt3)/</code></td>
+<td>Inhalt der <code>/boot</code>-Partition</td>
+</tr>
+</tbody>
+</table>
+<p>Danach Esc, im Menü Enter. Abschrift der ersten beiden Befehle in der Laborkiste:</p>
+<pre><code class="language-ausgabe">   Minimale BASH-ähnliche Zeilenbearbeitung wird unterstützt. Für das erste Wort listet TAB die möglichen
+   Befehlsvervollständigungen auf. Ansonsten werden mit TAB die möglichen Geräte-oder Dateivervollständigungen
+   angezeigt. Um less(1)-ähnliche Paginierung zu aktivieren, "set pager=1". Beenden ist jederzeit mit ESC möglich.
+
+grub&gt; echo $root $prefix
+hd2,gpt3 (hd2,gpt3)/grub
+grub&gt; ls
+(proc) (memdisk) (hd0) (hd0,gpt3) (hd0,gpt2) (hd0,gpt1) (hd1) (hd2) (hd2,gpt4) (hd2,gpt3) (hd2,gpt2) (hd2,gpt1) (cd0)
+(lvm/lpic--vm--vg-home) (lvm/lpic--vm--vg-swap_1) (lvm/lpic--vm--vg-root)</code></pre>
+
+<p><strong><code>echo $root $prefix</code></strong> zeigt zwei Variablen:</p>
+<ul>
+<li><code>root</code> ist <code>hd2,gpt3</code> — das Gerät, aus dem GRUB liest. Gesetzt hat es schon der Wegweiser in der ESP mit <code>search.fs_uuid</code> (<a href="a102_lt_02-einen-bootmanager-installieren.html#start-uefi">Start mit UEFI</a>). Die <code>search</code>-Zeile im Menüeintrag läuft erst, wenn man den Eintrag startet.</li>
+<li><code>prefix</code> ist <code>(hd2,gpt3)/grub</code> — dort liegen GRUBs eigene Dateien.</li>
+</ul>
+<p>Was hier im Labor auffällt:</p>
+<ul>
+<li><strong>Im Labor ist die Systemplatte <code>hd2</code>, nicht <code>hd0</code>.</strong> Auf einem Rechner mit nur einer Platte wäre sie <code>hd0</code>. Unter Linux heißt sie <code>nvme0n1</code>, die Übungsplatten <code>sda</code> und <code>sdb</code>. Die Firmware zählt die beiden SATA-Platten zuerst; GRUB übernimmt ihre Reihenfolge. <code>(hd0)</code> ist also <code>sda</code>, <code>(hd1)</code> ist <code>sdb</code>.</li>
+<li><strong><code>hd0</code> hat drei Partitionen.</strong> Als die Fotos entstanden, lagen auf der Übungsplatte <code>sda</code> noch drei Partitionen vom Nachmachen der Lernziele 104.1 bis 104.3.</li>
+<li><strong><code>(hd2,gpt1)</code> bis <code>(hd2,gpt4)</code></strong> sind die vier Partitionen der Systemplatte, <code>gpt3</code> ist <code>/boot</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>unter Linux</th>
+<th>unter GRUB 2 (im Labor)</th>
+<th>GRUB Legacy, gleiche Lage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/dev/nvme0n1p3</code> (<code>/boot</code>)</td>
+<td><code>(hd2,gpt3)</code></td>
+<td>— (GRUB Legacy kennt kein GPT und kein UEFI)</td>
+</tr>
+<tr>
+<td><code>/dev/sda1</code></td>
+<td><code>(hd0,gpt1)</code> bzw. <code>(hd0,1)</code></td>
+<td><code>(hd0,0)</code></td>
+</tr>
+<tr>
+<td><code>/dev/sdb</code></td>
+<td><code>(hd1)</code></td>
+<td><code>(hd1)</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>ls (hd2,gpt3)/</code> zeigt <code>vmlinuz-…</code>, <code>initrd.img-…</code>, <code>grub/</code> und die übrigen Dateien aus <code>/boot</code> — ohne <code>/boot</code> davor, weil GRUB die Partition für sich allein liest.</p>
+<p><strong>Weiter: von Hand starten.</strong> Wer statt Esc die Befehle aus dem Lerntext eintippt, startet die Laborkiste von Hand — mit <code>hd2</code> statt <code>hd0</code> und dem logischen Volume als <code>root=</code>:</p>
+<!-- FOTO 4: Abschrift von ls (hd2,gpt3)/, linux, initrd folgt -->
+<p>⚠️ vor Einsatz verifizieren: Abschrift aus <code>lpic-vm</code> steht aus (Stand 25.11.2026).</p>
+<ol>
+<li><code>ls (hd2,gpt3)/</code> — nachsehen, wie Kernel und Startabbild heißen.</li>
+<li><code>linux /vmlinuz root=/dev/mapper/lpic--vm--vg-root ro</code> — den Kernel laden und ihm sagen, wo <code>/</code> liegt.</li>
+<li><code>initrd /initrd.img</code> — das Startabbild laden.</li>
+<li><code>boot</code> — los.</li>
+</ol></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 102.2.08 [Hard]: Ein Ersatz-Bootloader auf <code>sda</code></h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1022</code>, leere Übungsplatte <code>/dev/sda</code></p>
+<p>Mach die Übungsplatte <code>sda</code> zu einer Ausweich-Startplatte: GPT mit einer ESP (200 MiB) und einer Partition für das Boot-Verzeichnis (500 MiB), Dateisysteme anlegen, unter <code>/mnt/esp</code> und <code>/mnt/boot</code> einhängen, GRUB auf den Rückfallpfad installieren, ohne die Booteinträge der Firmware anzufassen, und eine Konfiguration schreiben. Häng zum Schluss alles aus.</p>
+<p>Wer auf <code>sda</code> noch Partitionen aus 104.1 bis 104.3 braucht, nimmt <code>sdb</code> und ersetzt in allen Befehlen <code>sda</code> durch <code>sdb</code>; die Ausgaben unten stammen von <code>sda</code>.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Partitionieren mit <code>gdisk</code> (Typ <code>EF00</code> für die ESP). Bei <code>grub-install</code> müssen in der Laborkiste drei Optionen dabei sein, sonst trifft es die Systemplatte: ESP-Verzeichnis, Boot-Verzeichnis, kein NVRAM — dazu der Rückfallpfad. Die Konfiguration schreibt hier nicht <code>update-grub</code>.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><p>Die Übungsplatte <code>sda</code> bekommt einen eigenen, vollständigen GRUB: eigene ESP, eigenes Boot-Verzeichnis, Installation auf den Rückfallpfad. Genau so baut man eine zweite Platte als Ausweich-Startplatte (<a href="a102_lt_02-einen-bootmanager-installieren.html#ausweichen">Ausweichen</a>).</p>
+<blockquote>
+<p><strong>STOLPERSTELLE:</strong> Vor dem Nachmachen:</p>
+<ol>
+<li>Einen Snapshot der VM anlegen.</li>
+<li>Mit <code>lsblk /dev/sda</code> prüfen, dass die Platte leer ist (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#lsblk">104.1 › lsblk</a>).</li>
+<li>Reste aus 104.1 bis 104.3 lösen: Eingehängtes unter <code>/mnt/…</code> mit <code>sudo umount</code> (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#umount">104.3 › umount</a>), Swap auf <code>sda2</code> mit <code>sudo swapoff /dev/sda2</code> — oder neu starten.</li>
+<li>Eine Volumengruppe <code>uebung</code> aus 102.1 mit <code>sudo vgremove uebung</code> und <code>sudo pvremove /dev/sda /dev/sdb</code> entfernen. Bleiben Partitionen stehen: <code>sudo wipefs -a /dev/sda</code> (<a href="a102_lt_01-festplattenaufteilung-planen.html#lvm-ergaenzung">102.1 › LVM von Hand</a>).</li>
+<li><strong>Im Labor immer <code>--efi-directory</code>, <code>--boot-directory</code> und <code>--no-nvram</code> mit angeben.</strong> Ohne sie schreibt <code>grub-install</code> in die ESP und das NVRAM der Systemplatte. Bei einer echten Reparatur der Startplatte ist genau das gewollt; hier nicht.</li>
+</ol>
+</blockquote>
+<p>Erst die Platte prüfen, dann mit <code>gdisk</code> zwei Partitionen anlegen (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#gdisk">104.1 › gdisk</a>): eine ESP mit 200 MiB und dem Typ <code>EF00</code>, dazu 500 MiB für das Boot-Verzeichnis mit dem Typ <code>8300</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk /dev/sda</span></span>
+<span class="t-zeile t-aus">NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sda    8:0    0   5G  0 disk</span></code></pre></div>
+
+<!--dialog
+n
+Enter
+Enter
++200M
+EF00
+n
+Enter
+Enter
++500M
+Enter
+p
+w
+Y
+-->
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo gdisk /dev/sda</span></span>
+<span class="t-zeile t-aus">GPT fdisk (gdisk) version 1.0.10</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Partition table scan:</span>
+<span class="t-zeile t-aus">  MBR: not present</span>
+<span class="t-zeile t-aus">  BSD: not present</span>
+<span class="t-zeile t-aus">  APM: not present</span>
+<span class="t-zeile t-aus">  GPT: not present</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Creating new GPT entries in memory.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (? for help): n</span>
+<span class="t-zeile t-aus">Partition number (1-128, default 1):</span>
+<span class="t-zeile t-aus">First sector (34-10485726, default = 2048) or {+-}size{KMGTP}:</span>
+<span class="t-zeile t-aus">Last sector (2048-10485726, default = 10483711) or {+-}size{KMGTP}: +200M</span>
+<span class="t-zeile t-aus">Current type is 8300 (Linux filesystem)</span>
+<span class="t-zeile t-aus">Hex code or GUID (L to show codes, Enter = 8300): EF00</span>
+<span class="t-zeile t-aus">Changed type of partition to 'EFI system partition'</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (? for help): n</span>
+<span class="t-zeile t-aus">Partition number (2-128, default 2):</span>
+<span class="t-zeile t-aus">First sector (34-10485726, default = 411648) or {+-}size{KMGTP}:</span>
+<span class="t-zeile t-aus">Last sector (411648-10485726, default = 10483711) or {+-}size{KMGTP}: +500M</span>
+<span class="t-zeile t-aus">Current type is 8300 (Linux filesystem)</span>
+<span class="t-zeile t-aus">Hex code or GUID (L to show codes, Enter = 8300):</span>
+<span class="t-zeile t-aus">Changed type of partition to 'Linux filesystem'</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (? for help): p</span>
+<span class="t-zeile t-aus">Disk /dev/sda: 10485760 sectors, 5.0 GiB</span>
+<span class="t-zeile t-aus">Model: VMware Virtual S</span>
+<span class="t-zeile t-aus">Sector size (logical/physical): 512/512 bytes</span>
+<span class="t-zeile t-aus">Disk identifier (GUID): 4D2079BC-BD11-4361-8A3B-2D6FF581476B</span>
+<span class="t-zeile t-aus">Partition table holds up to 128 entries</span>
+<span class="t-zeile t-aus">Main partition table begins at sector 2 and ends at sector 33</span>
+<span class="t-zeile t-aus">First usable sector is 34, last usable sector is 10485726</span>
+<span class="t-zeile t-aus">Partitions will be aligned on 2048-sector boundaries</span>
+<span class="t-zeile t-aus">Total free space is 9052093 sectors (4.3 GiB)</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Number  Start (sector)    End (sector)  Size       Code  Name</span>
+<span class="t-zeile t-aus">   1            2048          411647   200.0 MiB   EF00  EFI system partition</span>
+<span class="t-zeile t-aus">   2          411648         1435647   500.0 MiB   8300  Linux filesystem</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (? for help): w</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Final checks complete. About to write GPT data. THIS WILL OVERWRITE EXISTING</span>
+<span class="t-zeile t-aus">PARTITIONS!!</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Do you want to proceed? (Y/N): Y</span>
+<span class="t-zeile t-aus">OK; writing new GUID partition table (GPT) to /dev/sda.</span>
+<span class="t-zeile t-aus">The operation has completed successfully.</span></code></pre></div>
+<!--lab sudo udevadm settle-->
+
+<p>Die ESP bekommt FAT32 (<code>-F 32</code>, <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#vfat">104.1 › VFAT</a>), die zweite Partition ext4 (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#ext4">104.1 › ext4</a>). Beide werden unter <code>/mnt</code> eingehängt (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3 › mount</a>):</p>
+<!--kurz 2-->
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.vfat -F 32 /dev/sda1</span></span>
+<span class="t-zeile t-aus">mkfs.fat 4.2 (2021-01-31)</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.ext4 /dev/sda2</span></span>
+<span class="t-zeile t-aus">mke2fs 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">Creating filesystem with 512000 1k blocks and 128016 inodes</span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkdir /mnt/esp /mnt/boot</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount /dev/sda1 /mnt/esp</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount /dev/sda2 /mnt/boot</span></span></code></pre></div>
+
+<p>Jetzt die Installation. Der Befehl ist lang, deshalb Teil für Teil:</p>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>heißt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo grub-install</code></td>
+<td>GRUB installieren, als root</td>
+</tr>
+<tr>
+<td><code>--removable</code></td>
+<td>auf den Rückfallpfad <code>EFI/BOOT/</code> — so findet jede Firmware ihn ohne Booteintrag</td>
+</tr>
+<tr>
+<td><code>--no-nvram</code></td>
+<td>das NVRAM nicht anfassen; die Booteinträge der Maschine bleiben, wie sie sind. <code>--removable</code> lässt das NVRAM in der Regel schon aus; <code>--no-nvram</code> sichert das zusätzlich ab.</td>
+</tr>
+<tr>
+<td><code>--efi-directory=/mnt/esp</code></td>
+<td>die ESP ist die gerade eingehängte Partition <code>sda1</code></td>
+</tr>
+<tr>
+<td><code>--boot-directory=/mnt/boot</code></td>
+<td>die GRUB-Dateien kommen nach <code>sda2</code></td>
+</tr>
+</tbody>
+</table>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grub-install --removable --no-nvram --efi-directory=/mnt/esp --boot-directory=/mnt/boot</span></span>
+<span class="t-zeile t-aus">Installing for arm64-efi platform.</span>
+<span class="t-zeile t-aus">Installation finished. No error reported.</span></code></pre></div>
+
+<p>GRUB meldet die Plattform und das Ende ohne Fehler. Was es angelegt hat, zeigen <code>find</code> für die ESP (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#find">103.3 › find</a>) und <code>ls</code> für das Boot-Verzeichnis:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo find /mnt/esp -type f</span></span>
+<span class="t-zeile t-aus">/mnt/esp/EFI/BOOT/BOOTAA64.EFI</span>
+<span class="t-zeile t-aus">/mnt/esp/EFI/BOOT/grubaa64.efi</span>
+<span class="t-zeile t-aus">/mnt/esp/EFI/BOOT/mmaa64.efi</span>
+<span class="t-zeile t-aus">/mnt/esp/EFI/BOOT/BOOTAA64.CSV</span>
+<span class="t-zeile t-aus">/mnt/esp/EFI/BOOT/grub.cfg</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /mnt/boot/grub</span></span>
+<span class="t-zeile t-aus">arm64-efi</span>
+<span class="t-zeile t-aus">fonts</span>
+<span class="t-zeile t-aus">grubenv</span>
+<span class="t-zeile t-aus">locale</span></code></pre></div>
+
+<ul>
+<li><strong>In der ESP</strong> liegen die <code>.efi</code>-Programme unter <code>EFI/BOOT/</code>, mit <code>BOOTAA64.EFI</code> auf dem Rückfallpfad. Dazu kommt wieder ein Wegweiser <code>grub.cfg</code>, der auf das Boot-Verzeichnis zeigt — diesmal auf <code>sda2</code>.</li>
+<li><strong>Im Boot-Verzeichnis</strong> liegen Module, Schriften und Übersetzungen — aber noch <strong>keine große <code>grub.cfg</code></strong>. Den Wegweiser in der ESP hat <code>grub-install</code> angelegt, die große nicht.</li>
+</ul>
+<p>Der Wegweiser in der ESP:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo cat /mnt/esp/EFI/BOOT/grub.cfg</span></span>
+<span class="t-zeile t-aus">search.fs_uuid 50482ae8-348e-4aa9-b5a1-e86967c31fab root hd0,gpt2</span>
+<span class="t-zeile t-aus">set prefix=($root)'/grub'</span>
+<span class="t-zeile t-aus">configfile $prefix/grub.cfg</span></code></pre></div>
+
+<p>Er sucht das Dateisystem mit der UUID von <code>sda2</code>, also das neue Boot-Verzeichnis. Von dort will er <code>/grub/grub.cfg</code> laden. Diese Datei gibt es aber noch nicht. <code>hd0,gpt2</code> am Ende der ersten Zeile ist nur ein Hinweis, wo GRUB zuerst sucht. Stimmt er nicht, findet die UUID die Partition trotzdem.</p>
+<p>Die <code>grub.cfg</code> schreibt erst <code>grub-mkconfig</code>. Hier passt <code>update-grub</code> nicht: Es schreibt immer nach <code>/boot/grub/grub.cfg</code>, also auf die Systemplatte. Für die Ersatzplatte braucht man die lange Form mit eigenem Ziel hinter <code>-o</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grub-mkconfig -o /mnt/boot/grub/grub.cfg 2&gt;/dev/null</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /mnt/boot/grub</span></span>
+<span class="t-zeile t-aus">arm64-efi</span>
+<span class="t-zeile t-aus">fonts</span>
+<span class="t-zeile t-aus">grub.cfg</span>
+<span class="t-zeile t-aus">grubenv</span>
+<span class="t-zeile t-aus">locale</span></code></pre></div>
+
+<p>Jetzt liegt <code>grub.cfg</code> neben den Modulen. Ihre Einträge suchen <code>/boot</code> der Systemplatte über die UUID — dieser Ersatz-Bootloader sollte also das vorhandene Debian starten, auch wenn die ESP der Systemplatte einmal kaputt wäre. Die Einträge nennen aber feste Kernelversionen. Nach einem Kernel-Update ruft Debian von selbst nur <code>update-grub</code> auf. Das erneuert die <code>grub.cfg</code> der Systemplatte, nicht die auf <code>sda2</code>. Deshalb nach jedem Kernel-Update selbst <code>sda2</code> unter <code>/mnt/boot</code> einhängen und <code>sudo grub-mkconfig -o /mnt/boot/grub/grub.cfg</code> wiederholen. Sonst zeigt der Ersatz auf gelöschte Kernel.</p>
+<p>⚠️ vor Einsatz verifizieren: Ein echter Start von <code>sda</code> ist im Labor noch nicht ausprobiert (Stand 25.11.2026).</p>
+<p>Zum Schluss aushängen (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#umount">104.3 › umount</a>) und die Einhängepunkte entfernen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo umount /mnt/esp /mnt/boot</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo rmdir /mnt/esp /mnt/boot</span></span></code></pre></div></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 102.2.09 [Medium]: Eine <code>menu.lst</code> prüfen</h3><p><strong>Szenario:</strong> Ein alter Server startet mit GRUB Legacy. <code>/boot</code> ist die erste Partition der ersten Platte, <code>/</code> die zweite (<code>/dev/sda2</code>). In <code>/boot/grub/menu.lst</code> steht:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/boot/grub/menu.lst</span></div><pre><code class="language-bash">default 1
+timeout 10
+
+title Debian
+    root (hd0,1)
+    linux /vmlinuz root=/dev/sda2 ro
+    initrd /initrd.img
+</code></pre></div>
+<p><strong>Deine Aufgabe:</strong> Finde die drei Fehler und schreibe die richtigen Zeilen.</p></div><div class="karte-fuss"><details data-rolle="musterloesung"><summary>Musterlösung</summary><div class="klappinhalt"><p><strong>Antwort:</strong> <code>default 0</code>, <code>root (hd0,0)</code>, <code>kernel /vmlinuz root=/dev/sda2 ro</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Zeile</th>
+<th>Fehler</th>
+<th>richtig</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default 1</code></td>
+<td>Es gibt nur einen Eintrag; GRUB Legacy zählt ab 0.</td>
+<td><code>default 0</code></td>
+</tr>
+<tr>
+<td><code>root (hd0,1)</code></td>
+<td>Legacy zählt Partitionen ab 0; <code>(hd0,1)</code> ist die zweite.</td>
+<td><code>root (hd0,0)</code></td>
+</tr>
+<tr>
+<td><code>linux /vmlinuz …</code></td>
+<td><code>linux</code> ist der Befehl von GRUB 2; Legacy lädt mit <code>kernel</code>.</td>
+<td><code>kernel /vmlinuz root=/dev/sda2 ro</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>root=/dev/sda2</code> stimmt: Das ist der Kernelparameter für das Wurzeldateisystem. Bei GRUB Legacy gilt die Änderung beim nächsten Start — ohne <code>grub-mkconfig</code>.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 102.2.10 [Hard]: Welcher Ausweg?</h3><p><strong>Szenario:</strong> Fünf Server, fünf Probleme:</p>
+<ol>
+<li>Nach einem Kernel-Update bleibt ein Debian-Server beim Start hängen.</li>
+<li>Auf einem BIOS-Rechner wurde Windows nachinstalliert; seitdem startet nur noch Windows.</li>
+<li>Ein BIOS-Rechner zeigt nach dem Umbau der Partitionen nur <code>grub rescue&gt;</code>.</li>
+<li>Eine UEFI-Startplatte wurde in einen anderen Rechner eingebaut; die Firmware findet nichts zum Starten.</li>
+<li>Auf einem Rocky-Linux-Server wurde <code>GRUB_TIMEOUT</code> geändert, aber das Menü wartet wie vorher.</li>
+</ol>
+<p><strong>Deine Aufgabe:</strong> Nenne für jeden Fall den Ausweg mit dem passenden Befehl oder der passenden Taste.</p></div><div class="karte-fuss"><details data-rolle="musterloesung"><summary>Musterlösung</summary><div class="klappinhalt"><p><strong>Antwort:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fall</th>
+<th>Ausweg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Im Menü unter „Advanced options“ den älteren Kernel wählen.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Vom Rettungsmedium starten, das Linux-System einhängen, <code>grub-install --boot-directory=/mnt/boot /dev/sda</code> (oder per <code>chroot</code>), danach <code>update-grub</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>set prefix=(hdX,Y)/boot/grub</code> (eigenes <code>/boot</code>: <code>…/grub</code>), <code>set root=(hdX,Y)</code>, <code>insmod normal</code>, <code>normal</code>; danach im System <code>grub-install</code> und <code>update-grub</code>.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Die Firmware sucht ohne Booteintrag <code>EFI/BOOT/BOOTX64.EFI</code>. Vorsorge: GRUB zusätzlich mit <code>grub-install --removable</code> auf den Rückfallpfad legen; im Notfall im Startmenü der Firmware die Platte wählen oder vom Rettungsmedium <code>grub-install</code> ausführen.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>grub2-mkconfig -o /boot/grub2/grub.cfg</code> — Red Hat kennt kein <code>update-grub</code>.</td>
+</tr>
+</tbody>
+</table></div></details></div></article><nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a102_ue_01-festplattenaufteilung-planen.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Festplattenaufteilung planen</div></a><a class="blatt blatt--weiter" href="a102_ue_03-shared-libraries-verwalten.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Shared Libraries verwalten</div></a></nav></main></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

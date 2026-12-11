@@ -1,0 +1,762 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-3)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bereich 108 – Grundlegende Systemdienste · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="index.html">Start</a><span>›</span>Bereich 108</nav><p class="auftakt-etikett">Bereich 108 · 12/60 (102) der Prüfung</p><h1 class="auftakt-titel">Bereich 108 – <em>Grundlegende Systemdienste</em></h1><p class="auftakt-anriss">Systemzeit, Logging, MTA, Drucken</p><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Prüfungsgewicht</dt><dd>12 von 60 Punkten der Prüfung 102-500</dd></div><div class="auftakt-fakt"><dt>Syllabus-Domäne</dt><dd>Essential System Services</dd></div><div class="auftakt-fakt"><dt>Material</dt><dd>16 Seiten</dd></div></dl><nav class="auftakt-karten" aria-label="Bereiche"><a class="auftakt-karte" href="Bereich_101.html" style="--c:var(--pal-3)"><b>Bereich 101 · Systemarchitektur</b><span>Hardware, Bootvorgang, Runlevel und Targets</span></a><a class="auftakt-karte" href="Bereich_102.html" style="--c:var(--pal-4)"><b>Bereich 102 · Installation und Paketverwaltung</b><span>Plattenlayout, GRUB, Bibliotheken, dpkg/apt, rpm/dnf/zypper, Virtualisierung</span></a><a class="auftakt-karte" href="Bereich_103.html" style="--c:var(--pal-5)"><b>Bereich 103 · GNU- und Unix-Befehle</b><span>Kommandozeile, Filter, Dateien, Pipes, Prozesse, Regex, vi</span></a><a class="auftakt-karte" href="Bereich_104.html" style="--c:var(--pal-6)"><b>Bereich 104 · Geraete, Dateisysteme, FHS</b><span>Partitionen, Dateisysteme, mount, Rechte, Links, FHS</span></a><a class="auftakt-karte" href="Bereich_105.html" style="--c:var(--pal-7)"><b>Bereich 105 · Shells und Shell-Skripte</b><span>Shell-Umgebung, Skripte</span></a><a class="auftakt-karte" href="Bereich_107.html" style="--c:var(--pal-2)"><b>Bereich 107 · Administrative Aufgaben</b><span>Benutzer, Zeitplanung, Lokalisierung</span></a><a class="auftakt-karte hier" href="Bereich_108.html" style="--c:var(--pal-3)"><b>Bereich 108 · Grundlegende Systemdienste</b><span>Systemzeit, Logging, MTA, Drucken</span></a><a class="auftakt-karte" href="Bereich_109.html" style="--c:var(--pal-4)"><b>Bereich 109 · Netzwerk-Grundlagen</b><span>Protokolle, Konfiguration, Fehlersuche, DNS</span></a></nav></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 108: Grundlegende Systemdienste</summary><div class="nav-wechsler-liste"><a href="Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 108</div><a href="Bereich_108.html" class="hier">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a108_lt_01-systemzeit-verwalten.html">Systemzeit verwalten</a><a href="mat/a108_lt_02-systemprotokollierung.html">Systemprotokollierung</a><a href="mat/a108_lt_03-grundlagen-von-mail-transfer-agents.html">Grundlagen von Mail Transfer Agents</a><a href="mat/a108_lt_04-drucker-und-druckvorgaenge-verwalten.html">Drucker und Druckvorgänge verwalten</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a108_ka_01-systemzeit-verwalten.html">Systemzeit verwalten</a><a href="mat/a108_ka_02-systemprotokollierung.html">Systemprotokollierung</a><a href="mat/a108_ka_03-grundlagen-von-mail-transfer-agents.html">Grundlagen von Mail Transfer Agents</a><a href="mat/a108_ka_04-drucker-und-druckvorgaenge-verwalten.html">Drucker und Druckvorgänge verwalten</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a108_mu_01-systemzeit-verwalten-level1.html">Systemzeit verwalten – Level 1</a><a href="mat/a108_mu_01-systemzeit-verwalten-level2.html">Systemzeit verwalten – Level 2</a><a href="mat/a108_mu_02-systemprotokollierung-level1.html">Systemprotokollierung – Level 1</a><a href="mat/a108_mu_02-systemprotokollierung-level2.html">Systemprotokollierung – Level 2</a><a href="mat/a108_mu_03-grundlagen-von-mail-transfer-agents-level1.html">Grundlagen von Mail Transfer Agents – Level 1</a><a href="mat/a108_mu_03-grundlagen-von-mail-transfer-agents-level2.html">Grundlagen von Mail Transfer Agents – Level 2</a><a href="mat/a108_mu_04-drucker-und-druckvorgaenge-verwalten-level1.html">Drucker und Druckvorgänge verwalten – Level 1</a><a href="mat/a108_mu_04-drucker-und-druckvorgaenge-verwalten-level2.html">Drucker und Druckvorgänge verwalten – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="mat/glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="mat/glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="mat/glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="mat/glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#warum-du-das-lernst">Warum du das lernst</a></li><li><a href="#lernziele">Lernziele</a></li><li><a href="#themen-in-diesem-bereich">Themen in diesem Bereich</a></li><li><a href="#empfohlener-lernweg">Empfohlener Lernweg</a></li><li><a href="#selbstcheck">Selbstcheck</a></li><li><a href="#materialien">Materialien</a></li><li><a href="#abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</a></li></ol></nav><h2 id="warum-du-das-lernst">Warum du das lernst</h2>
+<p>Ein Linux-Rechner tut vieles, ohne dass jemand zusieht: Er hält die Uhr genau, schreibt mit, was passiert, verschickt Meldungen per Mail und druckt. Diese Dienste laufen im Hintergrund und fallen erst auf, wenn sie streiken — dann wird die Uhrzeit falsch, ein Protokoll fehlt, eine Mail an root kommt nie an oder ein Auftrag hängt in der Warteschlange. Dieser Bereich zeigt die vier Dienste der Reihe nach: die Systemzeit (108.1), die Protokollierung (108.2), den Mailversand (108.3) und das Drucken (108.4).</p>
+<p>Jeder Lerntext hat sein eigenes Bild: zwei Uhren und eine Zeitansage für die Zeit, eine Poststelle für die Protokolle, die Briefpost für Mails und ein Copyshop für das Drucken. Alle arbeiten am <strong>Lehrbuch-Rechner</strong> <code>pc1</code> mit dem Konto <code>anna</code>.</p>
+<h3 id="die-woerter-die-du-hier-zum-ersten-mal-triffst">Die Wörter, die du hier zum ersten Mal triffst</h3>
+<p>Ein Rechner hat eine <strong>Hardware-Uhr</strong> und eine <strong>Systemuhr</strong>; ein <strong>Zeitdienst</strong> wie <strong>ntpd</strong>, <strong>chronyd</strong> oder <strong>systemd-timesyncd</strong> stellt sie über <strong>NTP</strong> nach. Meldungen nimmt <strong>systemd-journald</strong> ins <strong>Journal</strong> auf, <strong>rsyslog</strong> sortiert sie nach <strong>Facility</strong> und <strong>Priorität</strong> in Dateien unter <code>/var/log</code>, und <strong>logrotate</strong> räumt alte Dateien weg. Ein <strong>MTA</strong> wie <strong>Postfix</strong>, <strong>Exim</strong> oder <strong>sendmail</strong> befördert Mails; <strong>Aliase</strong> und <strong><code>~/.forward</code></strong> leiten sie um. <strong>CUPS</strong> nimmt Druckaufträge an, hält sie in <strong>Warteschlangen</strong> und schickt sie über eine <strong>Geräte-URI</strong> zum Drucker.</p>
+<h2 id="lernziele">Lernziele</h2>
+<p>Nach diesem Bereich kannst du:</p>
+<ul>
+<li>Systemuhr und Hardware-Uhr unterscheiden, beide anzeigen und stellen, die Zeitzone setzen</li>
+<li>einen Zeitdienst einordnen und mit <code>ntpq -p</code> oder <code>chronyc</code> prüfen, die Uhr einmal sofort stellen</li>
+<li>Protokolle unter <code>/var/log</code> lesen, mit <code>logger</code> testen, Regeln von rsyslog lesen und schreiben</li>
+<li>logrotate einrichten und das Journal mit <code>journalctl</code> filtern, speichern und aufräumen</li>
+<li>die gängigen MTAs nennen, Mails mit <code>mail</code> schicken und lesen, die Warteschlange mit <code>mailq</code> ansehen</li>
+<li>Aliase in <code>/etc/aliases</code> mit <code>newaliases</code> einrichten und Post mit <code>~/.forward</code> weiterleiten</li>
+<li>mit CUPS eine Warteschlange anlegen, drucken, Aufträge ansehen, entfernen und verschieben, Druckprobleme eingrenzen</li>
+</ul>
+<h2 id="themen-in-diesem-bereich">Themen in diesem Bereich</h2>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>K</th>
+<th>Thema</th>
+<th>Typ</th>
+<th>Gewicht</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>108.1 Systemzeit verwalten</td>
+<td>Kernstoff</td>
+<td>3</td>
+<td>Lerntext, Karteikarten, Multiple Choice</td>
+</tr>
+<tr>
+<td>2</td>
+<td>108.2 Systemprotokollierung</td>
+<td>Kernstoff</td>
+<td>4</td>
+<td>Lerntext, Karteikarten, Multiple Choice</td>
+</tr>
+<tr>
+<td>3</td>
+<td>108.3 Grundlagen von Mail Transfer Agents</td>
+<td>Kernstoff</td>
+<td>3</td>
+<td>Lerntext, Karteikarten, Multiple Choice</td>
+</tr>
+<tr>
+<td>4</td>
+<td>108.4 Drucker und Druckvorgänge verwalten</td>
+<td>Kernstoff</td>
+<td>2</td>
+<td>Lerntext, Karteikarten, Multiple Choice</td>
+</tr>
+</tbody>
+</table></div>
+<p>Übungen folgen.</p>
+<h2 id="empfohlener-lernweg">Empfohlener Lernweg</h2>
+<ol>
+<li>Überblick (diese Seite) → 2. Verstehen (Lerntexte) → 3. Vertiefen (Karteikarten) → 4. Anwenden (Übungen) → 5. Testen (Multiple Choice, Ziel ≥ 80 %)</li>
+</ol>
+<p>Die vier Lerntexte stehen für sich; die Reihenfolge 108.1 bis 108.4 ist trotzdem sinnvoll, weil 108.3 und 108.4 die Protokolle aus 108.2 benutzen. Was die Sandbox nicht vorführen kann (Hardware-Uhr, Zeitdienste, das Journal eines echten Systems, Netzdrucker), steht als erwartete Ausgabe da. Unterschiede bei Red Hat stehen in den Boxen „So machen es Debian und Red Hat“.</p>
+<h2 id="selbstcheck">Selbstcheck</h2>
+<ul>
+<li>[ ] Ich weiß, warum nach <code>date -s</code> noch <code>hwclock --systohc</code> fällig ist, und was <code>timedatectl set-time</code> anders macht.</li>
+<li>[ ] Ich setze die Zeitzone mit <code>timedatectl set-timezone</code> und ohne, mit <code>ln -sf</code> auf <code>/etc/localtime</code>.</li>
+<li>[ ] Ich lese die Ausgabe von <code>ntpq -p</code> und <code>chronyc sources</code> und erkenne die gewählte Quelle.</li>
+<li>[ ] Ich schreibe eine rsyslog-Regel mit Facility, Priorität und Aktion und teste sie mit <code>logger -p</code>.</li>
+<li>[ ] Ich erkläre <code>weekly</code>, <code>rotate 4</code>, <code>compress</code>, <code>delaycompress</code> und <code>postrotate</code> in logrotate.</li>
+<li>[ ] Ich filtere das Journal nach Start, Priorität, Zeit und Dienst und mache es mit <code>Storage=</code> dauerhaft.</li>
+<li>[ ] Ich lege einen Alias in <code>/etc/aliases</code> an, rufe <code>newaliases</code> auf und weiß, wann <code>~/.forward</code> reicht.</li>
+<li>[ ] Ich lege mit <code>lpadmin</code> eine Warteschlange an, drucke mit <code>lpr -P</code> und <code>lp -d</code> und entferne Aufträge mit <code>lprm</code> und <code>cancel</code>.</li>
+<li>[ ] Ich unterscheide <code>cupsreject</code> und <code>cupsdisable</code> und finde Fehler in <code>/var/log/cups/error_log</code>.</li>
+<li>[ ] Selbsttest mit ≥ 80 % bestanden</li>
+</ul>
+<blockquote>
+<p><strong>Merksatz:</strong> Die Uhr hält NTP genau, die Meldungen sammelt journald und sortiert rsyslog, die Post befördert der MTA und die Druckaufträge CUPS — jeder Dienst hat seine Datei unter <code>/etc</code> und seine Spur unter <code>/var/log</code>.</p>
+</blockquote><h2 id="materialien">Materialien</h2><div class="gattung"><div class="gattung-titel">Lerntext – lesen und verstehen</div><div class="materialliste"><a class="material" href="mat/a108_lt_01-systemzeit-verwalten.html">Systemzeit verwalten</a><a class="material" href="mat/a108_lt_02-systemprotokollierung.html">Systemprotokollierung</a><a class="material" href="mat/a108_lt_03-grundlagen-von-mail-transfer-agents.html">Grundlagen von Mail Transfer Agents</a><a class="material" href="mat/a108_lt_04-drucker-und-druckvorgaenge-verwalten.html">Drucker und Druckvorgänge verwalten</a></div></div><div class="gattung"><div class="gattung-titel">Karteikarten – aktiv abfragen</div><div class="materialliste"><a class="material" href="mat/a108_ka_01-systemzeit-verwalten.html">Systemzeit verwalten</a><a class="material" href="mat/a108_ka_02-systemprotokollierung.html">Systemprotokollierung</a><a class="material" href="mat/a108_ka_03-grundlagen-von-mail-transfer-agents.html">Grundlagen von Mail Transfer Agents</a><a class="material" href="mat/a108_ka_04-drucker-und-druckvorgaenge-verwalten.html">Drucker und Druckvorgänge verwalten</a></div></div><div class="gattung"><div class="gattung-titel">Selbsttest – Multiple Choice, Ziel 80 %</div><div class="materialliste"><a class="material" href="mat/a108_mu_01-systemzeit-verwalten-level1.html">Systemzeit verwalten – Level 1</a><a class="material" href="mat/a108_mu_01-systemzeit-verwalten-level2.html">Systemzeit verwalten – Level 2</a><a class="material" href="mat/a108_mu_02-systemprotokollierung-level1.html">Systemprotokollierung – Level 1</a><a class="material" href="mat/a108_mu_02-systemprotokollierung-level2.html">Systemprotokollierung – Level 2</a><a class="material" href="mat/a108_mu_03-grundlagen-von-mail-transfer-agents-level1.html">Grundlagen von Mail Transfer Agents – Level 1</a><a class="material" href="mat/a108_mu_03-grundlagen-von-mail-transfer-agents-level2.html">Grundlagen von Mail Transfer Agents – Level 2</a><a class="material" href="mat/a108_mu_04-drucker-und-druckvorgaenge-verwalten-level1.html">Drucker und Druckvorgänge verwalten – Level 1</a><a class="material" href="mat/a108_mu_04-drucker-und-druckvorgaenge-verwalten-level2.html">Drucker und Druckvorgänge verwalten – Level 2</a></div></div><div class="gattung"><div class="gattung-titel">Übergreifend – Nachschlagen und Prüfen</div><div class="materialliste"><a class="material" href="mat/glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a class="material" href="mat/glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a class="material" href="mat/glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a class="material" href="mat/glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></div><div class="quellenbox"><h2>Offizielle Quellen</h2><blockquote>
+<p>Kuratierte Linkliste der offiziellen Quellen (LPI LPIC-1 Exam Objectives Version 5.0 (101-500, 102-500), lpi.org) für diesen Bereich. Speist die Quellenbox auf der Bereichsseite im HTML. <strong>Nur offizielle Quellen</strong> — keine Drittanbieter, keine Dumps (Regel 5, CLAUDE.md).</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Thema</th>
+<th>Quelle</th>
+<th>URL</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bereich 108 gesamt</td>
+<td>LPI, LPIC-1 Exam 102 Objectives, Version 5.0</td>
+<td>https://www.lpi.org/our-certifications/exam-102-objectives/</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>LPI-Lernmaterial 108.1, Lektionen 1–2 — nur Umfangsabgleich, keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/102-500/108/108.1/</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>LPI-Lernmaterial 108.2, Lektionen 1–2 — nur Umfangsabgleich, keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/102-500/108/108.2/</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.3</td>
+<td>LPI-Lernmaterial 108.3, Lektion 1 — nur Umfangsabgleich, keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/102-500/108/108.3/</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>LPI-Lernmaterial 108.4, Lektion 1 — nur Umfangsabgleich, keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/102-500/108/108.4/</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td><code>hwclock(8)</code> (util-linux)</td>
+<td>https://man7.org/linux/man-pages/man8/hwclock.8.html</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td><code>timedatectl(1)</code>, <code>systemd-timesyncd.service(8)</code></td>
+<td>https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td><code>chrony.conf(5)</code>, <code>chronyc(1)</code></td>
+<td>https://chrony-project.org/documentation.html</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td><code>ntp.conf(5)</code>, <code>ntpd(8)</code>, <code>ntpq(1)</code>, <code>ntpdate(8)</code> (NTPsec)</td>
+<td>https://docs.ntpsec.org/latest/</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>Debian 12/13 Release Notes (systemd-timesyncd Standard, ntpsec, tzdata-legacy, 64-Bit-<code>time_t</code>)</td>
+<td>https://www.debian.org/releases/trixie/release-notes/</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>Red Hat: Zeitsynchronisierung mit chrony (RHEL 9)</td>
+<td>https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_basic_system_settings/configuring-time-synchronization_configuring-basic-system-settings</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td><code>rsyslog.conf(5)</code>, <code>logger(1)</code>, <code>logrotate(8)</code> (Debian trixie)</td>
+<td>https://manpages.debian.org/trixie/rsyslog/rsyslog.conf.5.en.html</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td><code>journalctl(1)</code>, <code>journald.conf(5)</code>, <code>systemd-journald.service(8)</code>, <code>systemd-cat(1)</code> (systemd 257, Debian trixie)</td>
+<td>https://manpages.debian.org/trixie/systemd/journald.conf.5.en.html</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>Debian 12 Release Notes 5.1.7 („rsyslog no longer installed by default")</td>
+<td>https://www.debian.org/releases/bookworm/release-notes/</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.3</td>
+<td><code>sendmail(1)</code>, <code>aliases(5)</code>, <code>local(8)</code> (Postfix)</td>
+<td>https://www.postfix.org/documentation.html</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.3</td>
+<td><code>exim4(8)</code>, <code>mailx(1)</code> (bsd-mailx), <code>mail(1)</code> (mailutils) (Debian trixie)</td>
+<td>https://manpages.debian.org/trixie/exim4-base/exim4.8.en.html</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td><code>cupsd.conf(5)</code>, <code>lpadmin(8)</code>, <code>lpr(1)</code>, <code>lpq(1)</code>, <code>lprm(1)</code>, <code>lp(1)</code>, <code>lpstat(1)</code>, <code>cancel(1)</code>, <code>lpoptions(1)</code>, <code>lpmove(8)</code>, <code>cupsaccept(8)</code>, <code>cupsenable(8)</code> (CUPS 2.4, Debian trixie)</td>
+<td>https://manpages.debian.org/trixie/cups-client/lpadmin.8.en.html</td>
+<td>04.12.2026</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>CUPS-Druckoptionen</td>
+<td>https://openprinting.github.io/cups/doc/options.html</td>
+<td>04.12.2026</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Prüfbarkeit (Block 11):</strong> In der Sandbox (Ubuntu 24.04, ohne systemd als PID 1) echt: <code>date</code>, Zonendateien, <code>rsyslogd -n</code>, <code>logger</code>, <code>logrotate</code>, Postfix lokal mit <code>mail</code>/<code>mailq</code>/<code>newaliases</code>/<code>~/.forward</code>, <code>cupsd</code> mit Warteschlange auf <code>file:/dev/null</code>. Als erwartete Ausgabe (Format an Manpage): <code>hwclock</code>, <code>timedatectl</code>, <code>chronyc</code>, <code>ntpq</code>, <code>ntpdate</code>, alles mit journald. Distributions-Boxen auf <code>lpic-deb-x86</code>/<code>lpic-rocky-x86</code> (Prüfaufträge im Lernplan).</p>
+</blockquote>
+<h2 id="abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</h2>
+<blockquote>
+<p>Gefunden beim Umfangsabgleich nach Grundregeln A7 (Block 11, 04.12.2026). Alle sechs Lektionen im Browser aus dem Seitenquelltext gelesen, alle 26 Hinweiskästen vollständig. Die Stufe richtet sich nach dem LPI-Material, die <strong>Richtigkeit</strong> nach Manpage und Labortest (Q1). Richtigstellungen stehen auf der Stufe ihres Themas und zusätzlich neutral unter „Fallen" in der Prüfungsspur.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Lernziel</th>
+<th>Stelle im LPI-Material</th>
+<th>Aussage dort (sinngemäß)</th>
+<th>Richtig ist</th>
+<th>Im Lerntext</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>108.1</td>
+<td>L1, Local vs. Universal Time</td>
+<td>die Systemuhr könne in UTC oder Ortszeit laufen</td>
+<td>die Systemzeit zählt immer UTC; die Wahl UTC/Ortszeit betrifft die Hardware-Uhr (<code>hwclock(8)</code>, <code>timedatectl set-local-rtc</code>)</td>
+<td>Kern K108.1-01</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L1, <code>date</code>-Optionen</td>
+<td><code>--rfc-3339</code> ohne Argument</td>
+<td>Argument Pflicht: <code>--rfc-3339=date|seconds|ns</code></td>
+<td>Erg K108.1-71</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L1, Using date</td>
+<td><code>+%Y%m%d -s …</code> setze nur das Datum, <code>+%T -s …</code> nur die Zeit; das Format steuere das Lesen</td>
+<td><code>+FORMAT</code> steuert nur die Ausgabe; <code>-s "20111125"</code> setzt das Datum <strong>und</strong> 00:00:00 (Sandbox-Test)</td>
+<td>Kern K108.1-04, Plus K108.1-42</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L1, Lösung „Monat auf Februar"</td>
+<td><code>date +%m -s "2"</code></td>
+<td>setzt die Uhrzeit auf 02:00, der Monat bleibt (eine Zahl allein ist eine Stunde; Sandbox-Test)</td>
+<td>— (nicht übernommen)</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L1, Lösung</td>
+<td><code>hwclock -systohc</code></td>
+<td><code>hwclock --systohc</code> (kurz <code>-w</code>); <code>-s</code> wäre <code>--hctosys</code></td>
+<td>Kern K108.1-06</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L1, Lösung <code>--debug</code>-Aufgabe</td>
+<td>Korrektur mit <code>--set</code></td>
+<td>die Aufgabe will nur anzeigen: <code>--date</code>; <code>--set</code> stellt die Uhr</td>
+<td>Erg K108.1-73</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L1, Using hwclock</td>
+<td><code>hwclock --set --date</code> erwarte UTC</td>
+<td>das Argument ist Ortszeit, auch bei RTC in UTC (<code>hwclock(8)</code>)</td>
+<td>Kern K108.1-08</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L1, Using hwclock</td>
+<td>Ausgabe <code>Fri 12 Apr 2019 6:15:19 AM EST -0.56 seconds</code></td>
+<td>veraltet; heute ISO 8601 in Ortszeit (<code>2019-04-12 06:15:19.…-05:00</code>)</td>
+<td>Kern K108.1-05</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L1, Zone ohne timedatectl</td>
+<td><code>ln -s /usr/share/zoneinfo/Canada/Eastern /etc/localtime</code> als Benutzer</td>
+<td>root und <code>-f</code> nötig (<code>/etc/localtime</code> gibt es schon); <code>Canada/*</code> ist ein alter Name, auf Debian 13 nur mit <code>tzdata-legacy</code> — besser <code>America/Toronto</code></td>
+<td>Kern K108.1-15</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L1, Zone ohne timedatectl</td>
+<td>nach dem Ändern der Zone <code>hwclock --systohc</code></td>
+<td>bei RTC in UTC unnötig: die Zone ändert die UTC-Zeit nicht</td>
+<td>Kern K108.1-09</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L1, <code>/etc/timezone</code></td>
+<td>wird nicht überall genutzt</td>
+<td>stimmt; auf Debian 13 legt tzdata sie nur noch an, wenn sie schon existiert ⚠️ Prüfauftrag <code>ls /etc/timezone</code> in <code>lpic-deb-x86</code></td>
+<td>Kern K108.1-16</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L1, <code>set-ntp</code>-Ausgabe</td>
+<td>Felder <code>NTP enabled</code>, <code>NTP synchronized</code>, <code>DST active</code></td>
+<td>altes Format vor systemd 239; heute <code>System clock synchronized</code>, <code>NTP service</code>, <code>RTC in local TZ</code></td>
+<td>Kern K108.1-10</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L1, Note 2038</td>
+<td>die Unix-Zeit brauche heute 32 Bit</td>
+<td>64-Bit-Systeme nutzen 64-Bit-<code>time_t</code>; Debian 13 außer i386 (Release Notes)</td>
+<td>Erg K108.1-74</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L1, set-time</td>
+<td>timedatectl nehmen, wenn NTP nicht verfügbar ist</td>
+<td><code>set-time</code> wird abgelehnt, solange die Synchronisierung an ist → vorher <code>set-ntp false</code> ⚠️ Meldung im Labor prüfen</td>
+<td>Kern K108.1-11</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, timedatectl</td>
+<td>timedatectl implementiere SNTP</td>
+<td>timedatectl bedient nur; SNTP macht <code>systemd-timesyncd</code>; <code>set-ntp</code> schaltet den ersten vorhandenen Zeitdienst (auch chronyd)</td>
+<td>Plus K108.1-44/-45</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, Lösung SNTP</td>
+<td>SNTP stelle die Zeit nur sprunghaft</td>
+<td>timesyncd springt bei großer, zieht bei kleiner Abweichung langsam nach (<code>systemd-timesyncd(8)</code>)</td>
+<td>Plus K108.1-45</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, NTP Daemon</td>
+<td>NTP über TCP-Port 123</td>
+<td>UDP-Port 123 (<code>ntp.conf(5)</code>, <code>chrony.conf(5)</code>)</td>
+<td>Kern K108.1-17</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, Insane Time</td>
+<td>ab 17 Minuten Abweichung ändere der Daemon nichts</td>
+<td>ntpd beendet sich über der Panikschwelle von 1 000 s, außer mit <code>-g</code> (die gezeigte Unit startet <code>ntpd -g</code>); chrony kennt die Regel nicht</td>
+<td>Kern K108.1-21, Erg K108.1-84</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, Begriffe</td>
+<td>Jitter = Abweichung seit der letzten Abfrage</td>
+<td>Jitter = Streuung der letzten Messwerte, nicht der Offset (<code>ntpq(1)</code>)</td>
+<td>Erg K108.1-77</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, ntpq</td>
+<td><code>reach</code> zähle erfolgreiche Verbindungen hoch</td>
+<td>oktales Schieberegister der letzten acht Anfragen, 377 = alle beantwortet</td>
+<td>Erg K108.1-80</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, Summary</td>
+<td><code>ntpq -p</code> zeige die Historie der letzten Abfragen</td>
+<td>Liste der Zeitquellen mit Zustand (<code>ntpq(1)</code> <code>-p</code>)</td>
+<td>Kern K108.1-22</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, Lösung Tabelle</td>
+<td>Abfrageintervall in Spalte <code>when</code></td>
+<td><code>when</code> = Zeit seit dem letzten Paket; Intervall in <code>poll</code></td>
+<td>Erg K108.1-80</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, chrony</td>
+<td><code>chrony ntpdata</code>, Lösung „chrony tracking"</td>
+<td><code>chronyc ntpdata</code>, <code>chronyc tracking</code></td>
+<td>Plus K108.1-49</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, chrony</td>
+<td><code>chronyc sources</code> beginnt mit <code>210 Number of sources</code>; Ausgabe ins Konfig-Listing kopiert; <code>iburst iburst</code></td>
+<td>alte Ausgabe bzw. Kopierfehler</td>
+<td>Plus K108.1-50</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, chrony</td>
+<td>Konfiguration „meist" <code>/etc/chrony.conf</code></td>
+<td>Red Hat und upstream: <code>/etc/chrony.conf</code>; <strong>Debian: <code>/etc/chrony/chrony.conf</code></strong></td>
+<td>Kern K108.1-24/-25</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, ntp.conf</td>
+<td>Standardzeilen <code>server N.centos.pool.ntp.org iburst</code></td>
+<td>für Pools ist <code>pool</code> die passende Zeile; ntpd gibt es auf RHEL/Rocky seit 8 nicht mehr (chrony)</td>
+<td>Kern K108.1-19/-25</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, ntpdate</td>
+<td><code>ntpdate</code> als normales Werkzeug</td>
+<td>veraltet; bei NTPsec ein Ersatzskript, Pakete <code>ntp</code>/<code>ntpdate</code> sind Übergangspakete ⚠️ <code>apt show ntp ntpdate</code> auf Debian 13</td>
+<td>Kern K108.1-21</td>
+</tr>
+<tr>
+<td>108.1</td>
+<td>L2, systemctl-Ausgaben</td>
+<td><code>/lib/systemd/system/…</code></td>
+<td>heute <code>/usr/lib/systemd/system</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L1, Facility-Tabelle</td>
+<td>4 und 10 beide „auth, authpriv", 9 und 15 beide „cron"; <code>ntp</code>, <code>security</code>, <code>console</code> als Schlüsselwörter</td>
+<td>4 = <code>auth</code>, 10 = <code>authpriv</code>; <code>security</code> ist veraltet (= <code>auth</code>); <code>ntp</code>, <code>console</code> sind keine rsyslog-Schlüsselwörter (<code>rsyslog.conf(5)</code>)</td>
+<td>Kern K108.2-06</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L1, Prioritäten</td>
+<td><code>panic</code>, <code>error</code>, <code>warn</code> gleichrangig neben den anderen</td>
+<td>veraltete Aliase (<code>rsyslog.conf(5)</code>)</td>
+<td>Kern K108.2-07</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L1, System Logging</td>
+<td>rsyslogd arbeite mit klogd zusammen</td>
+<td>rsyslog liest Kernelmeldungen selbst (Modul <code>imklog</code>); klogd gehört zum alten sysklogd</td>
+<td>Erg K108.2-72</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L1, Kleinkram</td>
+<td><code>/etc/rsylog.conf</code>, <code>/etc/ryslog.d/</code></td>
+<td>Tippfehler</td>
+<td>—</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L1, Log Types</td>
+<td><code>/var/log/wtmp</code> lese man mit <code>who</code></td>
+<td><code>who</code> liest ohne Argument utmp (die gerade Angemeldeten); wtmp liest <code>last</code> (<code>who(1)</code>)</td>
+<td>Erg K108.2-75</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L1, Log Types</td>
+<td><code>last</code>, <code>lastb</code>, <code>lastlog</code></td>
+<td>auf Debian 13 ersetzt durch <code>wtmpdb</code>, <code>lastlog2</code> (Release Notes 5.1.9)</td>
+<td>Erg K108.2-75</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L1, logger</td>
+<td><code>logger</code> schreibe nach <code>/var/log/syslog</code></td>
+<td>nur, wenn rsyslog installiert ist; sonst landet die Meldung im Journal (Debian ab 12 ohne rsyslog)</td>
+<td>Kern K108.2-11, -33</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L1, logrotate</td>
+<td><code>rotate 4</code> heiße vier Wochen</td>
+<td><code>rotate</code> zählt alte Dateien; erst mit <code>weekly</code> ergeben sich vier Wochen (<code>logrotate(8)</code>)</td>
+<td>Kern K108.2-31</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L1, logrotate</td>
+<td>Aufruf über <code>/etc/cron.daily/logrotate</code></td>
+<td>auf Debian 12/13 und Rocky 9 startet ihn <code>logrotate.timer</code> ⚠️ <code>systemctl list-timers logrotate.timer</code></td>
+<td>Kern K108.2-28</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L1, Lösung</td>
+<td><code>notifyempty</code></td>
+<td><code>notifempty</code></td>
+<td>Kern K108.2-31</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L1, Regelauszug „Debian 10"</td>
+<td>Regeln mit <code>daemon.log</code>, <code>user.log</code>, <code>debug</code>, <code>messages</code></td>
+<td>veraltet; aktuelle Debian-Vorlage kürzer ⚠️ <code>/etc/rsyslog.conf</code> auf Debian 13 nach <code>apt install rsyslog</code> prüfen</td>
+<td>Kern K108.2-03</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L2, Querying</td>
+<td><code>journalctl</code> nur als root oder mit sudo</td>
+<td>jedes Konto liest seine eigenen Meldungen; alle lesen root und die Gruppen <code>systemd-journal</code>, <code>adm</code>, <code>wheel</code> (<code>journalctl(1)</code>)</td>
+<td>Kern K108.2-14</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L2, Storage</td>
+<td>Vorgabe <code>auto</code></td>
+<td>stimmt für systemd 257 (Debian 13); neuere systemd-Fassungen nehmen <code>persistent</code></td>
+<td>Kern K108.2-20</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L2, Lösung</td>
+<td><code>volatile</code> speichere unter <code>/var/run/journal</code></td>
+<td><code>/run/log/journal</code> (<code>systemd-journald.service(8)</code>)</td>
+<td>Kern K108.2-21</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L2, Konfiguration</td>
+<td>Drop-ins <code>journal.conf.d/*.conf</code></td>
+<td><code>/etc/systemd/journald.conf.d/*.conf</code></td>
+<td>Erg K108.2-84</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L2, Basics</td>
+<td>das Journal brauche keine Rotation</td>
+<td>journald rotiert seine Dateien selbst (nach Größe und Zeit); richtig: kein logrotate nötig</td>
+<td>Kern K108.2-13</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L2, Größe</td>
+<td><code>SystemMaxFileSize=</code> = 1/8 von MaxUse</td>
+<td>dazu Obergrenze 128 MiB (<code>journald.conf(5)</code>)</td>
+<td>Erg K108.2-80</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L2, Lösung</td>
+<td>Nachrichten eines Benutzers: <code>_ID=&lt;user-id&gt;</code></td>
+<td><code>_UID=</code></td>
+<td>Erg K108.2-78</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L2, Feldsyntax</td>
+<td>Felder als <code>_&lt;feld&gt;=&lt;wert&gt;_</code></td>
+<td>Benutzerfelder ohne Unterstrich (<code>PRIORITY=</code>), vertrauenswürdige mit einem (<code>_PID=</code>)</td>
+<td>Plus K108.2-51</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L2, Weiterleitung</td>
+<td><code>ForwardToSyslog=yes</code> ohne Vorgabe</td>
+<td>Vorgabe ist aus (nur an wall wird weitergeleitet, <code>journald.conf(5)</code>)</td>
+<td>Kern K108.2-26</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L2, <code>-k</code></td>
+<td><code>journalctl -k</code> entspreche <code>dmesg</code></td>
+<td><code>-k</code> zeigt nur den aktuellen Start (<code>--boot=0</code>), aus dem Journal</td>
+<td>Plus K108.2-49</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L2, <code>-b -1</code></td>
+<td>Meldung „Specifying boot ID has no effect, no persistent journal was found"</td>
+<td>Wortlaut älterer systemd-Fassungen; heute abweichend</td>
+<td>Kern K108.2-15</td>
+</tr>
+<tr>
+<td>108.2</td>
+<td>L2, Units</td>
+<td>Unit-Typ <code>snapshot</code>, Dateien unter <code>/lib/systemd/system</code></td>
+<td>Snapshot-Units gibt es nicht mehr; heute <code>/usr/lib/systemd/system</code> (gehört zu 101.3)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>108.3</td>
+<td>L1, MX</td>
+<td>der MX-Eintrag enthalte die IP-Adresse des MTA</td>
+<td>er enthält einen Rechnernamen und eine Vorrangzahl (kleiner = bevorzugt); die Adresse liefert der A-/AAAA-Eintrag (RFC 1035, 3.3.9)</td>
+<td>Erg K108.3-74</td>
+</tr>
+<tr>
+<td>108.3</td>
+<td>L1, Lösung Anhang</td>
+<td><code>mail -a datei</code> hängt eine Datei an</td>
+<td>nur bei s-nail (Rocky); bei Debians <code>bsd-mailx</code> und <code>mailutils</code> setzt <code>-a</code> eine Kopfzeile, Anhang bei mailutils <code>-A</code></td>
+<td>Erg K108.3-80</td>
+</tr>
+<tr>
+<td>108.3</td>
+<td>L1, mailq</td>
+<td><code>mailq</code> als root</td>
+<td>bei Postfix darf jedes Konto die Warteschlange sehen (<code>authorized_mailq_users</code>, Vorgabe alle)</td>
+<td>Kern K108.3-07</td>
+</tr>
+<tr>
+<td>108.3</td>
+<td>L1, newaliases</td>
+<td>ohne <code>newaliases</code> wirke eine Änderung nie</td>
+<td>stimmt für Sendmail und Postfix; Exim liest <code>/etc/aliases</code> bei jeder Zustellung neu, dort tut <code>newaliases</code> nichts (<code>exim4(8)</code>)</td>
+<td>Kern K108.3-10</td>
+</tr>
+<tr>
+<td>108.3</td>
+<td>L1, mail</td>
+<td><code>mail</code> sei meist ein Verweis auf <code>mailx</code> aus dem Paket mailx</td>
+<td>RHEL/Rocky 9 liefern s-nail, Debian <code>bsd-mailx</code>/<code>mailutils</code></td>
+<td>Kern K108.3-13</td>
+</tr>
+<tr>
+<td>108.3</td>
+<td>L1, <code>.forward</code></td>
+<td>die Datei dürfe nur für den Eigentümer schreibbar sein</td>
+<td>Sendmail-Verhalten; Postfix verlangt, dass der Empfänger sie lesen kann (<code>local(8)</code>)</td>
+<td>Erg (Fußnote K108.3-11)</td>
+</tr>
+<tr>
+<td>108.3</td>
+<td>L1, SMTP von Hand</td>
+<td><code>Subject:</code> müsse in der ersten Zeile nach <code>DATA</code> stehen</td>
+<td>Kopfzeilen in beliebiger Reihenfolge; entscheidend ist die Leerzeile vor dem Text (RFC 5322)</td>
+<td>Erg K108.3-72</td>
+</tr>
+<tr>
+<td>108.3</td>
+<td>L1, mail</td>
+<td>„Hereline"</td>
+<td>in Bash heißt <code>&lt;&lt;&lt;</code> here string</td>
+<td>—</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, Managing Print Jobs</td>
+<td><code>lp -o</code> zeige die Warteschlangen</td>
+<td><code>lpstat -o</code>; bei <code>lp</code> ist <code>-o</code> eine Druckoption</td>
+<td>Plus K108.4-46</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, Installing a Printer</td>
+<td><code>lpadmin -p … -v socket://… -m everywhere</code></td>
+<td><code>everywhere</code> braucht eine <code>ipp://</code>-URI (Labor: „IPP Everywhere driver requires an IPP connection")</td>
+<td>Kern K108.4-14</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, Installing a Printer</td>
+<td>Beispiel ohne <code>-E</code></td>
+<td>ohne <code>-E</code> ist die Warteschlange angehalten und nimmt nichts an (Labor; <code>lpadmin(8)</code>)</td>
+<td>Kern K108.4-14</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, Web Interface</td>
+<td><code>Order deny,allow</code> verweigere standardmäßig bis zur Anmeldung</td>
+<td><code>deny,allow</code> erlaubt standardmäßig; geschützt wird über <code>AuthType</code> und <code>Require</code> (<code>cupsd.conf(5)</code>)</td>
+<td>Erg K108.4-76</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, Optionen</td>
+<td><code>landscape</code> drehe 90° im Uhrzeigersinn</td>
+<td>gegen den Uhrzeigersinn (<code>orientation-requested=4</code>, <code>lp(1)</code>)</td>
+<td>Erg K108.4-75</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, Optionen</td>
+<td><code>-o two-sided-long-edge</code></td>
+<td><code>-o sides=two-sided-long-edge</code> (<code>lp(1)</code>)</td>
+<td>Erg K108.4-75</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, Summary</td>
+<td><code>lpadmin</code>, <code>lpoptions</code>, <code>lpstat</code>, <code>lp</code>, <code>cancel</code>, <code>lpinfo</code> seien alte LPD-Befehle</td>
+<td>aus LPD (BSD) stammen nur <code>lpr</code>, <code>lpq</code>, <code>lprm</code>, <code>lpc</code>; <code>lp</code>, <code>lpstat</code>, <code>cancel</code> sind System-V-Stil, <code>lpadmin</code>, <code>lpoptions</code>, <code>lpinfo</code> CUPS-eigen</td>
+<td>Kern K108.4-07</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, lpinfo</td>
+<td>der Befehl <code>lpinfo</code> sei abgekündigt</td>
+<td>abgekündigt sind Treiber und Backends, nicht der Befehl (<code>lpinfo(8)</code>)</td>
+<td>Erg K108.4-78</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, lpq</td>
+<td>ein Benutzer sehe die Aufträge, die er geschickt hat</td>
+<td><code>lpq</code> zeigt alle Aufträge des Standardziels (<code>lpq(1)</code>; Labor)</td>
+<td>Kern K108.4-09</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, lprm</td>
+<td><code>lprm -</code> lösche alle Aufträge der Warteschlange</td>
+<td><code>lprm -</code> bricht alle Aufträge ab; das darf in der Vorgabe nur ein Verwalter, ein normales Konto bekommt „Forbidden", auch bei nur eigenen Aufträgen (Labor 04.12., <code>cupsd.conf</code>, <code>lprm.c</code>)</td>
+<td>Plus K108.4-42</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, lpmove</td>
+<td>braucht erhöhte Rechte</td>
+<td>eigene Aufträge darf der Besitzer verschieben, fremde nur der Verwalter (Labor)</td>
+<td>Plus K108.4-49</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, lpoptions</td>
+<td><code>lpoptions -d</code> setze den Standarddrucker des Systems</td>
+<td>als normales Konto nur den eigenen (<code>~/.cups/lpoptions</code>), als root für alle (<code>lpoptions(1)</code>)</td>
+<td>Plus K108.4-48</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, lpr</td>
+<td>Standarddrucker stehe in <code>printers.conf</code></td>
+<td>zuerst gelten <code>LPDEST</code>/<code>PRINTER</code>, dann <code>lpoptions</code>, dann der Systemstandard (<code>lpr(1)</code>)</td>
+<td>Kern K108.4-08</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, Web Interface</td>
+<td><code>@SYSTEM</code> = Nutzer mit Admin-Rechten</td>
+<td>die Gruppen aus <code>SystemGroup</code> in <code>cups-files.conf</code> (Debian <code>lpadmin</code>, Red Hat <code>sys</code>/<code>root</code>/<code>wheel</code>)</td>
+<td>Plus K108.4-58</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, Protokolle</td>
+<td><code>access_log</code> protokolliere die Weboberfläche</td>
+<td>jede Anfrage an CUPS (auch Druckaufträge); Red Hat schreibt standardmäßig ins Journal ⚠️ Rocky prüfen</td>
+<td>Plus K108.4-54</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, Fedora</td>
+<td>Dienst nach der Installation mit <code>start</code></td>
+<td><code>systemctl enable --now cups</code>, sonst läuft er nach einem Neustart nicht</td>
+<td>Kern K108.4-20</td>
+</tr>
+<tr>
+<td>108.4</td>
+<td>L1, Kleinkram</td>
+<td><code>$ scheduler is running</code> (Prompt vor Ausgabe), <code>EDTi</code>, Job-Nummern 4/20 im selben Beispiel</td>
+<td>Tippfehler</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div></div><nav class="weiterblaettern" aria-label="Blättern"><span></span><a class="blatt blatt--weiter" href="mat/a108_lt_01-systemzeit-verwalten.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Systemzeit verwalten</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#warum-du-das-lernst">Warum du das lernst</a><a href="#die-woerter-die-du-hier-zum-ersten-mal-triffst" class="stufe3">Die Wörter, die du hier zum ersten Mal triffst</a><a href="#lernziele">Lernziele</a><a href="#themen-in-diesem-bereich">Themen in diesem Bereich</a><a href="#empfohlener-lernweg">Empfohlener Lernweg</a><a href="#selbstcheck">Selbstcheck</a><a href="#materialien">Materialien</a><a href="#abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

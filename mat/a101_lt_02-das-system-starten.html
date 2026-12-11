@@ -1,0 +1,1205 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-3)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Das System starten · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_101.html">Bereich 101</a><span>›</span>Das System starten</nav><p class="auftakt-etikett">Lerntext · Bereich 101</p><h1 class="auftakt-titel">Das System starten</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>101.2 Das System starten (BIOS/UEFI · Bootloader · Kernel-Optionen · initramfs · init · SysVinit · systemd · Upstart (Kenntnis) · dmesg · journalctl)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>3</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>13 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 101: Systemarchitektur</summary><div class="nav-wechsler-liste"><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 101</div><a href="../Bereich_101.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="a101_lt_02-das-system-starten.html" class="hier">Das System starten</a><a href="a101_lt_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a101_ka_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="a101_ka_02-das-system-starten.html">Das System starten</a><a href="a101_ka_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a101_ue_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="a101_ue_02-das-system-starten.html">Das System starten</a><a href="a101_ue_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a101_mu_01-hardware-ermitteln-und-konfigurieren-level1.html">Hardware-Einstellungen ermitteln und konfigurieren – Level 1</a><a href="a101_mu_01-hardware-ermitteln-und-konfigurieren-level2.html">Hardware-Einstellungen ermitteln und konfigurieren – Level 2</a><a href="a101_mu_02-das-system-starten-level1.html">Das System starten – Level 1</a><a href="a101_mu_02-das-system-starten-level2.html">Das System starten – Level 2</a><a href="a101_mu_03-runlevel-und-ziele-wechseln-level1.html">Runlevel und Ziele wechseln, herunterfahren – Level 1</a><a href="a101_mu_03-runlevel-und-ziele-wechseln-level2.html">Runlevel und Ziele wechseln, herunterfahren – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#gesamtbild">Das Gesamtbild: vom Einschalten bis zur Anmeldung</a></li><li><a href="#firmware">Firmware: BIOS und UEFI</a></li><li><a href="#kernelparameter">Bootloader und Kernelparameter</a></li><li><a href="#initramfs">Das Startabbild: initramfs</a></li><li><a href="#init">init: der erste Prozess</a></li><li><a href="#protokolle">Startmeldungen prüfen: dmesg und journalctl</a></li><li><a href="#nicht-verwechseln">Nicht verwechseln</a></li><li><a href="#fehlersuche">Wenn der Start hängen bleibt</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Zwischen dem Druck auf den Einschaltknopf und dem Anmeldebildschirm vergehen ein paar Sekunden. In dieser Zeit reichen mehrere Programme die Arbeit weiter, in sieben Schritten. Wer diese Kette kennt, kann beim Start eingreifen, etwa um einen kaputten Rechner im Rettungsmodus (rescue mode) zu starten, und kann nachlesen, was beim Start schiefging.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>den Start in sieben Schritten erklären, mit BIOS und mit UEFI — <a href="#gesamtbild">Gesamtbild</a>, <a href="#firmware">Firmware</a></li>
+<li>dem Bootloader Befehle und dem Kernel Optionen mitgeben — <a href="#kernelparameter">Kernelparameter</a></li>
+<li>erklären, wozu das Startabbild (initramfs) da ist — <a href="#initramfs">initramfs</a></li>
+<li>init, SysVinit, systemd und Upstart einordnen — <a href="#init">init</a></li>
+<li>die Meldungen des Starts mit <code>dmesg</code> und <code>journalctl</code> lesen — <a href="#protokolle">Startmeldungen</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Der Lehrbuch-Rechner.</strong> Erklärt wird an einem <strong>Lehrbuch-PC</strong>, denselben benutzen 101.1, 102.1 und 102.2: x86_64-Prozessor, UEFI als Firmware, Debian und eine Platte <code>/dev/sda</code>. Darauf liegen drei Partitionen: die ESP <code>sda1</code> (unter <code>/boot/efi</code>; was die ESP ist, steht unter <a href="#bios-uefi">Firmware</a>), <code>/boot</code> auf <code>sda2</code> und <code>/</code> auf <code>sda3</code>. Du arbeitest mit einem normalen Benutzerkonto.</p>
+<p>Die Terminal-Kästen zeigen einen zweiten Rechner: eine <strong>virtuelle Maschine</strong> (VM) mit Debian 13 auf einem arm64-Prozessor, dieselbe wie in 101.1. Sie startet nur per UEFI. Ihre Systemplatte heißt <code>/dev/nvme0n1</code>, ihr <code>/</code> liegt auf einem logischen Volume (<a href="a102_lt_01-festplattenaufteilung-planen.html#lvm">102.1 › LVM</a>), und Kernel und Startabbild tragen <code>arm64</code> statt <code>amd64</code> im Namen.</p>
+<p>Wo der Lehrbuch-PC anders aussieht, steht es unter dem Kasten. Versionen, Namen, Zeiten und Zahlen weichen bei dir ab; Aufbau und Bedeutung sind gleich.</p>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Das Gesamtbild: vom Einschalten bis zur Anmeldung</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Start ist eine Staffel: Mehrere Programme reichen die Arbeit nacheinander weiter. Dieselben sieben Schritte stehen in <a href="a102_lt_01-festplattenaufteilung-planen.html#gesamtbild">102.1</a> und <a href="a102_lt_02-einen-bootmanager-installieren.html#gesamtbild">102.2</a>; dieser Text geht alle sieben durch, vor allem ⑤ bis ⑦. Über der Staffel steht, wo du eingreifst, darunter, wo du nachliest; jedes Kapitel sagt, welche der Schritte ①–⑦ aus der Grafik unten es zeigt.</p>
+<p>Der Vergleich durch den ganzen Text ist ein <strong>Haus</strong>, das morgens aufgeschlossen wird; dasselbe Haus tragen 101.1 und 102.1; 102.2 kommt ohne Vergleich aus. Zuerst prüft der <strong>Pförtner</strong> (die Firmware) das Haus und lässt den <strong>Boten</strong> (den Bootloader) herein. Der Bote bringt nach seinem Laufzettel (<code>grub.cfg</code>) den <strong>Hausverwalter</strong> (den Kernel) mit seiner <strong>Werkzeugtasche</strong> (dem Startabbild).</p>
+<p>Mit dem Werkzeug aus der Tasche schließt der Hausverwalter das eigentliche Haus auf, dann legt er die Tasche weg. Danach macht der <strong>Hausmeister</strong> (init, heute systemd) das Haus bewohnbar: Er startet alle Dienste. In diesem Text endet der Vergleich bei den Orten auf der Platte (MBR, ESP, Wurzeldateisystem) und beim Journal; dort zählen die genauen Fachwörter.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 330" role="img" aria-label="Sieben Schritte nebeneinander: 1 Firmware prüft die Hardware, 2 Firmware findet den Startort, 3 Bootloader startet, 4 Menü aus grub.cfg, 5 Kernel und Startabbild laden, 6 Wurzel einhängen und init starten, 7 systemd startet die Dienste bis zur Anmeldung. Darüber: Firmware-Setup bei 1 und 2, Tasten e und c bei 4 und 5, Kernelparameter wirken in 6 und 7. Darunter: dmesg zeigt die Meldungen des Kernels aus den Schritten 6 und 7, journalctl -b die Meldungen von Kernel und Diensten aus denselben Schritten. Der Vergleich: Pförtner, Bote, Laufzettel, Hausverwalter mit Werkzeugtasche, Hausmeister.">
+<defs><marker id="pfeil1012" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="11" text-anchor="middle">
+<path d="M20 72 L20 62 L195 62 L195 72" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="107" y="54" fill="#7FC8A9">Firmware-Setup</text>
+<path d="M298 72 L298 62 L473 62 L473 72" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="385" y="54" fill="#C9A24B">Tasten e, c im Menü</text>
+<path d="M484 72 L484 62 L660 62 L660 72" fill="none" stroke="#C4CAD9" stroke-width="2"/><text x="572" y="54" fill="#C4CAD9">Kernelparameter wirken</text>
+</g>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="84" width="82" height="70" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="61" y="104" font-size="14">①</text><text x="61" y="124">Firmware</text><text x="61" y="140" fill="#C4CAD9" font-size="10">prüft (POST)</text>
+<rect x="113" y="84" width="82" height="70" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="154" y="104" font-size="14">②</text><text x="154" y="124">Startort</text><text x="154" y="140" fill="#C4CAD9" font-size="10">NVRAM / MBR</text>
+<rect x="206" y="84" width="82" height="70" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="247" y="104" font-size="14">③</text><text x="247" y="124">Bootloader</text><text x="247" y="140" fill="#C4CAD9" font-size="10">GRUB startet</text>
+<rect x="299" y="84" width="82" height="70" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="340" y="104" font-size="14">④</text><text x="340" y="124">Menü</text><text x="340" y="140" fill="#C4CAD9" font-size="10">grub.cfg</text>
+<rect x="392" y="84" width="82" height="70" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="433" y="104" font-size="14">⑤</text><text x="433" y="124">Kernel +</text><text x="433" y="140" fill="#C4CAD9" font-size="10">Startabbild laden</text>
+<rect x="485" y="84" width="82" height="70" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="526" y="104" font-size="14">⑥</text><text x="526" y="124">/ einhängen</text><text x="526" y="140" fill="#C4CAD9" font-size="10">init starten</text>
+<rect x="578" y="84" width="82" height="70" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="619" y="104" font-size="14">⑦</text><text x="619" y="124">systemd</text><text x="619" y="140" fill="#C4CAD9" font-size="10">bis Anmeldung</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" marker-end="url(#pfeil1012)">
+<line x1="102" y1="119" x2="111" y2="119"/><line x1="195" y1="119" x2="204" y2="119"/><line x1="288" y1="119" x2="297" y2="119"/><line x1="381" y1="119" x2="390" y2="119"/><line x1="474" y1="119" x2="483" y2="119"/><line x1="567" y1="119" x2="576" y2="119"/>
+</g>
+<g font-family="sans-serif" font-size="10" text-anchor="middle" fill="#C4CAD9" font-style="italic">
+<text x="107" y="174">der Pförtner</text><text x="247" y="174">der Bote</text><text x="340" y="174">sein Laufzettel</text><text x="433" y="174">Hausverwalter</text><text x="433" y="188">+ Werkzeugtasche</text><text x="619" y="174">der Hausmeister</text>
+</g>
+<g font-family="monospace" font-size="11" text-anchor="middle">
+<path d="M485 214 L485 224 L660 224 L660 214" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="572" y="242" fill="#E9AE93">dmesg</text>
+<path d="M485 262 L485 272 L660 272 L660 262" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="572" y="290" fill="#E9AE93">journalctl -b</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="20" y="242">nachlesen, was der Kernel meldete:</text>
+<text x="20" y="290">nachlesen, was Kernel und Dienste meldeten:</text>
+</g>
+<g font-family="sans-serif" font-size="10.5" fill="#C4CAD9"><text x="20" y="318">grün: hier stellst du dauerhaft ein · gold: nur vorübergehend, für diesen Start · orange: Befehl · grau: läuft von selbst</text></g>
+</svg>
+<figcaption>Die Staffel des Starts. Oben: wo du eingreifst. Unten: wo du nachliest. Darunter der Vergleich für jeden Läufer. Die Farben gelten für alle Grafiken dieses Textes; Abweichungen nennt der Text unter der jeweiligen Grafik.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Gattung</strong>, andere ein <strong>bestimmtes Programm</strong>, eine <strong>Technik</strong>, einen <strong>Ort</strong>, eine <strong>Datei</strong>, einen <strong>Zustand</strong> oder einen <strong>Befehl</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Firmware: BIOS, UEFI<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Startsoftware der Hauptplatine; prüft die Hardware und startet den Bootloader</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Pförtner</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">POST (power-on self-test)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Selbsttest der Hardware direkt nach dem Einschalten</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Runde des Pförtners</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">MBR · NVRAM · ESP</p><p class="steckbrief-text"><strong>Orte,</strong> an denen die Firmware den Bootloader findet: BIOS im MBR; UEFI über den Booteintrag (boot entry) im NVRAM, der auf eine Datei in der ESP zeigt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>— · das Notizbuch des Pförtners · —</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Bootloader (boot loader), GRUB</p><p class="steckbrief-text"><strong>Gattung</strong> und <strong>bestimmtes Programm:</strong> lädt Kernel und Startabbild, übergibt die Kernelparameter</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Bote</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>grub.cfg</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Das Menü von GRUB mit seinen Einträgen; die Tasten <code>e</code> und <code>c</code> im Menü ändern es für einen Start</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Laufzettel des Boten</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Kernelparameter (kernel parameters, kernel command line)</p><p class="steckbrief-text"><strong>Anweisungen,</strong> die der Bootloader dem Kernel mitgibt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>was der Bote ausrichtet</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Kernel<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Das zentrale Programm von Linux; erkennt die Hardware und startet init</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Hausverwalter</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Startabbild: initramfs (initial RAM file system), initrd<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Kleines Dateisystem mit Treibern und Werkzeugen, das der Kernel zuerst benutzt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Werkzeugtasche</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Wurzeldateisystem (root filesystem)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Das Dateisystem, das unter <code>/</code> liegt; alle anderen hängen darunter</p></section><section class="steckbrief"><p class="steckbrief-titel">einhängen (mount)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Ein Dateisystem an ein Verzeichnis anschließen, sodass seine Dateien dort erscheinen; ausführlich in <a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3</a></p></section><section class="steckbrief"><p class="steckbrief-titel">init<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Das Programm mit der Prozessnummer 1; startet alle anderen</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Stelle des Hausmeisters</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">systemd · SysVinit · Upstart</p><p class="steckbrief-text"><strong>bestimmte Programme,</strong> die init sein können: heute · früher · früher bei Ubuntu</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Hausmeister</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Dienst (service, daemon)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Programm, das im Hintergrund läuft und eine Aufgabe erledigt, etwa Netzwerk, Druck oder Anmeldung</p></section><section class="steckbrief"><p class="steckbrief-titel">Runlevel · Ziel (target)<span class="steckbrief-art">Zustand</span></p><p class="steckbrief-text">Die Betriebsart, die init ansteuert: bei SysVinit eine Nummer von 0 bis 6, bei systemd ein Name; wechseln zeigt <a href="a101_lt_03-runlevel-und-ziele-wechseln.html#gesamtbild">101.3</a></p></section><section class="steckbrief"><p class="steckbrief-titel">Kernel-Ringpuffer (kernel ring buffer)</p><p class="steckbrief-text"><strong>Ort</strong> im Arbeitsspeicher mit den Meldungen des Kernels</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Notizblock des Hausverwalters</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Journal</p><p class="steckbrief-text"><strong>Dateien</strong> von systemd mit allen Meldungen: Kernel und Dienste</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>dmesg</code> · <code>journalctl</code></p><p class="steckbrief-text"><strong>Befehle,</strong> die Ringpuffer bzw. Journal lesen</p></section></div>
+<p>Zwei Paare setzt man leicht gleich. <strong>init und systemd:</strong> init ist die Rolle (erstes Programm), systemd das Programm, das sie heute spielt. <strong>Kernel und Startabbild:</strong> beide lädt der Bootloader, aber nur der Kernel ist ein Programm; das Startabbild ist ein Dateisystem, das er kurz benutzt.</p>
+<h3 id="ablauf">Der Ablauf: vom Einschalten bis zur Anmeldung</h3>
+<p>Die Übersicht ordnet die sieben Schritte aus der Grafik. Schritte sind die Stationen des Starts (①–⑦ wie in der Grafik), Kapitel sind die Abschnitte dieses Textes; die Beispiele tragen die Namen des Lehrbuch-PCs.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">①</span><div class="staffel-inhalt"><p class="staffel-wer">Firmware</p><p class="staffel-text">Prüft die Hardware (POST)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>UEFI des PCs</dd></div><div><dt>Mehr in</dt><dd><a href="#firmware">Firmware</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">②</span><div class="staffel-inhalt"><p class="staffel-wer">Firmware</p><p class="staffel-text"><strong>UEFI:</strong> liest den Booteintrag im NVRAM · <strong>BIOS:</strong> lädt den Bootcode aus dem MBR</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Eintrag „debian“ → ESP <code>sda1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#firmware">Firmware</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">③</span><div class="staffel-inhalt"><p class="staffel-wer">Firmware → Bootloader</p><p class="staffel-text">Startet GRUB</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>EFI/debian/grubx64.efi</code></dd></div><div><dt>Mehr in</dt><dd><a href="#firmware">Firmware</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">④</span><div class="staffel-inhalt"><p class="staffel-wer">Bootloader</p><p class="staffel-text">Liest <code>grub.cfg</code>, zeigt das Menü; hier kann man eingreifen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/boot/grub/grub.cfg</code></dd></div><div><dt>Mehr in</dt><dd><a href="#kernelparameter">Kernelparameter</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑤</span><div class="staffel-inhalt"><p class="staffel-wer">Bootloader → Kernel</p><p class="staffel-text">Lädt Kernel und Startabbild, übergibt die Kernelparameter</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>vmlinuz-…</code>, <code>initrd.img-…</code>, <code>root=/dev/sda3</code></dd></div><div><dt>Mehr in</dt><dd><a href="#kernelparameter">Kernelparameter</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑥</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel mit Startabbild</p><p class="staffel-text">Erkennt die Hardware, hängt mit Hilfe des Startabbilds <code>/</code> ein (erst nur lesend), startet init</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/dev/sda3</code>, <code>/sbin/init</code></dd></div><div><dt>Mehr in</dt><dd><a href="#initramfs">initramfs</a>, <a href="#init">init</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑦</span><div class="staffel-inhalt"><p class="staffel-wer">init (systemd)</p><p class="staffel-text">Liest <code>/etc/fstab</code> (die Liste der Dateisysteme, <a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#fstab">104.3</a>), hängt den Rest ein, schaltet den Auslagerungsspeicher (Swap) ein, startet die Dienste bis zum Standardziel (default target) und zur Anmeldung</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>graphical.target</code>, Anmeldebildschirm</dd></div><div><dt>Mehr in</dt><dd><a href="#init">init</a></dd></div></dl></div></li></ol>
+<p>Alle sieben Schritte laufen von selbst. Eingreifen kannst du an drei Stellen: im Firmware-Setup mit der Startreihenfolge (① ②), im GRUB-Menü für einen einzigen Start (④) und dauerhaft mit <code>/etc/default/grub</code> und <code>update-grub</code> (④ ⑤). Was beim Start geschah, liest du hinterher mit <code>dmesg</code> und <code>journalctl</code> nach (⑥ ⑦).</p>
+<p>Bleibt der Start hängen, gehst du dieselben Schritte durch; die Übersicht dazu steht nach den Kapiteln unter <a href="#fehlersuche">Wenn der Start hängen bleibt</a>.</p>
+<p>Die Kapitel folgen den Schritten: ①–③ die Firmware, ④ und ⑤ Bootloader und Kernelparameter, ⑤ und ⑥ das Startabbild, ⑥ und ⑦ init. Zuletzt liest das Kapitel über die Startmeldungen ⑥ und ⑦ noch einmal nach.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Firmware → Bootloader → Kernel mit Startabbild → init (systemd) → Dienste → Anmeldung.</p>
+</blockquote>
+<h2 id="firmware" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Firmware: BIOS und UEFI</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ①–③ im <a href="#gesamtbild">Gesamtbild</a>: vom Einschalten bis zum Bootloader. Was dabei mit GRUB geschieht, zeigt <a href="a102_lt_02-einen-bootmanager-installieren.html#bootloader">102.2 › Vom Einschalten zum Kernel</a>; hier steht der Teil der Firmware.</p>
+<p>Der Rechner startet von der Platte und nicht vom eingesteckten Stick. Wer legt fest, wovon er startet, und wie findet er dort den Bootloader?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 290" role="img" aria-label="Schritte 1 bis 3: Die Firmware prüft die Hardware (POST) und probiert die Startgeräte in der Reihenfolge aus dem Firmware-Setup. Oberer Weg BIOS: Es liest den MBR, Sektor 0 der Platte, und führt dessen Bootcode aus; der lädt die zweite Stufe von GRUB aus /boot. Unterer Weg UEFI: Es liest den Booteintrag debian im NVRAM; der zeigt auf EFI/debian/grubx64.efi in der ESP sda1; dieses EFI-Programm ist GRUB. Mit Secure Boot startet UEFI nur signierte EFI-Programme.">
+<defs><marker id="pf1012a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="30" width="150" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="95" y="52" font-weight="700">Firmware-Setup</text>
+<text x="95" y="70" font-size="11" fill="#C4CAD9">Startreihenfolge</text>
+<rect x="20" y="110" width="150" height="90" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="95" y="134" font-weight="700">① Firmware</text>
+<text x="95" y="154" font-size="11" fill="#C4CAD9">prüft (POST)</text>
+<text x="95" y="176" font-size="11" fill="#C4CAD9">BIOS oder UEFI</text>
+<text x="248" y="86" font-size="11" fill="#C4CAD9" font-weight="700">BIOS</text>
+<text x="248" y="234" font-size="11" fill="#C4CAD9" font-weight="700">UEFI</text>
+<rect x="280" y="70" width="170" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="365" y="92" font-weight="700">② MBR, Sektor 0</text>
+<text x="365" y="110" font-size="10.5" fill="#C4CAD9">Bootcode, 440 Byte</text>
+<rect x="490" y="70" width="170" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="575" y="92" font-weight="700">③ GRUB, 2. Stufe</text>
+<text x="575" y="110" font-family="monospace" font-size="10.5" fill="#C4CAD9">aus /boot</text>
+<rect x="280" y="190" width="170" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="365" y="212" font-weight="700">② NVRAM</text>
+<text x="365" y="230" font-size="10.5" fill="#C4CAD9">Booteintrag „debian“</text>
+<rect x="490" y="190" width="170" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="575" y="212" font-weight="700">③ ESP sda1</text>
+<text x="575" y="230" font-family="monospace" font-size="10">EFI/debian/grubx64.efi</text>
+<text x="470" y="270" font-size="10.5" fill="#C4CAD9">Secure Boot: UEFI startet nur signierte EFI-Programme</text>
+<text x="95" y="270" font-size="11" fill="#C4CAD9">der Pförtner</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="95" y1="80" x2="95" y2="106" stroke="#7FC8A9" marker-end="url(#pf1012a)"/>
+<path d="M170 140 L220 140 L220 95 L276 95" stroke="#C4CAD9" marker-end="url(#pf1012a)"/>
+<path d="M170 170 L220 170 L220 215 L276 215" stroke="#C4CAD9" marker-end="url(#pf1012a)"/>
+<line x1="450" y1="95" x2="486" y2="95" stroke="#C4CAD9" marker-end="url(#pf1012a)"/>
+<line x1="450" y1="215" x2="486" y2="215" stroke="#C4CAD9" marker-end="url(#pf1012a)"/>
+</g>
+</svg>
+<figcaption>Wie die Firmware den Bootloader findet (Schritte ①–③): grün wie im Gesamtbild die dauerhafte Einstellung, grau was von selbst läuft. Oben der Weg des BIOS, unten der von UEFI.</figcaption>
+</figure>
+
+<p>Die <strong>Firmware</strong> muss den Anfang des Bootloaders finden, und dafür gibt es zwei Wege.</p>
+<p>Das BIOS liest eine feste Stelle der Platte, den MBR. UEFI liest einen Booteintrag aus seinem eigenen Speicher, dem NVRAM; der zeigt auf eine Datei in der ESP. Im Vergleich ist die Firmware der Pförtner: Er prüft das Haus und lässt den Boten herein; den Booteintrag hat er in seinem Notizbuch. Im Alltag änderst du hier höchstens im Firmware-Setup die Startreihenfolge; alles andere läuft von selbst.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Die <strong>Firmware</strong> ist die Startsoftware auf der Hauptplatine. Sie läuft nach dem Einschalten als Erstes, prüft die Hardware und startet einen Bootloader. Es gibt zwei Arten: das alte <strong>BIOS</strong> (Basic Input/Output System) und das heutige <strong>UEFI</strong> (Unified Extensible Firmware Interface).</p>
+</blockquote>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Was prüft die Firmware, und wo sucht sie? — <a href="#post">POST und Startreihenfolge</a></li>
+<li>Wie findet sie den Bootloader? — <a href="#bios-uefi">BIOS und UEFI</a></li>
+<li>Was ist Secure Boot? — <a href="#secure-boot">Secure Boot</a></li>
+</ul>
+<h3 id="post">Was prüft die Firmware, und wo sucht sie?</h3>
+<p>In der Grafik oben ist das der Kasten ① mit dem Firmware-Setup darüber.</p>
+<p>Zuerst prüft die Firmware, ob Prozessor, Arbeitsspeicher und Grafik da sind und antworten: der <strong>POST</strong> (power-on self-test). Dann sucht sie ein Startgerät in der Reihenfolge, die im Firmware-Setup eingestellt ist (<a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html#firmware">101.1 › Firmware-Setup</a>).</p>
+<h3 id="bios-uefi">Wie findet sie den Bootloader?</h3>
+<p>In der Grafik oben sind das die beiden Wege nach rechts: oben der des BIOS, unten der von UEFI. Wie die Firmware auf dem Startgerät den Bootloader findet, unterscheidet die beiden Arten:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>BIOS</th>
+<th>UEFI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sucht</td>
+<td>den ersten Sektor (512 Byte) der Startplatte, den <strong>MBR</strong> (Master Boot Record)</td>
+<td>einen <strong>Booteintrag</strong> in ihrem NVRAM, einem Speicher, der ohne Strom erhalten bleibt</td>
+</tr>
+<tr>
+<td>findet dort</td>
+<td>440 Byte <strong>Bootcode</strong> (bootstrap code, die erste Stufe des Bootloaders) und die Partitionstabelle</td>
+<td>den Pfad zu einem <strong>EFI-Programm</strong> (EFI application) in der <strong>ESP</strong> (EFI System Partition), einer FAT-Partition (unter Linux <code>/boot/efi</code>)</td>
+</tr>
+<tr>
+<td>startet</td>
+<td>den Bootcode; er lädt die zweite Stufe des Bootloaders von der Platte</td>
+<td>das EFI-Programm, etwa <code>EFI/debian/grubx64.efi</code></td>
+</tr>
+<tr>
+<td>Bootcode im MBR</td>
+<td>wird ausgeführt</td>
+<td>bleibt ungenutzt (eine GPT-Platte hat dort nur einen Schutz-MBR)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Auf dem Lehrbuch-PC steht im NVRAM ein Booteintrag „debian“. Er zeigt auf <code>EFI/debian/grubx64.efi</code> in der ESP, der Partition <code>sda1</code>; mit Secure Boot startet davor der Zwischenlader <code>shimx64.efi</code> (<a href="#firmware-ergaenzung">Ergänzung</a>).</p>
+<p><strong>Theorie</strong> (in der VM nicht vorführbar): BIOS-Start, die VM startet per UEFI auf arm64; nach GRUB-Handbuch „BIOS installation“ (27.11.2026).</p>
+<h3 id="secure-boot">Was ist Secure Boot?</h3>
+<p>In der Grafik oben ist das die Zeile unten rechts.</p>
+<p><strong>Secure Boot</strong> ist eine Einstellung von UEFI: Die Firmware startet dann nur EFI-Programme mit einer gültigen Signatur. Große Distributionen wie Debian und Red Hat sind dafür signiert.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>BIOS → MBR → Bootcode → Bootloader. UEFI → NVRAM → ESP → EFI-Programm → Bootloader.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="firmware-ergaenzung">Firmware <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>Findet UEFI keinen passenden Booteintrag, startet es den Rückfallpfad <code>EFI/BOOT/BOOTX64.EFI</code>. Die Booteinträge zeigt <code>efibootmgr</code> (<a href="a102_lt_02-einen-bootmanager-installieren.html#start-uefi">102.2 › UEFI</a>).</li>
+<li>Mit Secure Boot startet die Firmware bei Linux zuerst den signierten Zwischenlader <code>shimx64.efi</code>, der GRUB lädt. Ob Secure Boot an ist, zeigt:</li>
+</ul>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mokutil --sb-state</span></span>
+<span class="t-zeile t-aus">SecureBoot disabled</span></code></pre></div>
+<p>In der VM ist Secure Boot aus; sie startet trotzdem über <code>shimaa64.efi</code> (so heißt der Zwischenlader auf arm64), das dann nichts prüft.</p>
+<ul>
+<li>Viele UEFI-Rechner können über ein CSM (Compatibility Support Module) noch wie ein BIOS starten.</li>
+<li>Mehrere Systeme auf einem Rechner: Unter UEFI legt jedes System seinen eigenen Ordner in der ESP an (<code>EFI/debian/</code>, <code>EFI/Microsoft/</code> …) und seinen eigenen Booteintrag im NVRAM. Ein zweites System überschreibt deshalb nicht den Bootloader des ersten; es setzt sich höchstens in der Startreihenfolge nach vorn, und das erste bleibt über das Startmenü der Firmware erreichbar. Beim BIOS teilen sich alle den einen MBR: Wer zuletzt seinen Bootcode dorthin schreibt, bestimmt, was startet.</li>
+</ul>
+</section><h2 id="kernelparameter" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Bootloader und Kernelparameter</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ④ und ⑤ im <a href="#gesamtbild">Gesamtbild</a>: GRUB zeigt sein Menü und lädt den Kernel. Wie man GRUB einstellt und bedient, zeigt <a href="a102_lt_02-einen-bootmanager-installieren.html#menue">102.2</a> ausführlich. Hier geht es um den Bootloader selbst und um das, was er dem Kernel mitgibt: die Kernelparameter.</p>
+<p>Der Rechner soll einmal ohne grafische Oberfläche starten, oder er kommt nicht mehr bis zur Anmeldung. Dafür muss man dem Kernel schon vor dem Start etwas mitteilen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 230" role="img" aria-label="Dauerhafter Weg oben: /etc/default/grub, hier ändert man, dann update-grub aufrufen, das schreibt grub.cfg, GRUB liest sie beim nächsten Start. Einmaliger Weg unten: im GRUB-Menü Taste e, Zeile linux ändern, Strg+X. GRUB liest grub.cfg beim Start (oder die im Menü geänderte Zeile) und startet damit den Kernel, der die Parameter in /proc/cmdline zeigt.">
+<defs><marker id="pfeilkp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="10" y="20" width="150" height="54" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="85" y="42">/etc/default/grub</text><text x="85" y="60" font-size="10" fill="#C4CAD9">GRUB_CMDLINE_LINUX</text>
+<rect x="180" y="20" width="110" height="54" rx="5" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="235" y="42">update-grub</text><text x="235" y="60" font-size="10" fill="#C4CAD9">du rufst es auf</text>
+<rect x="310" y="20" width="130" height="54" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="375" y="42">grub.cfg</text><text x="375" y="60" font-size="10" fill="#C4CAD9">Zeile linux …</text>
+<rect x="460" y="20" width="90" height="54" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="505" y="42">GRUB</text><text x="505" y="60" font-size="10" fill="#C4CAD9">Bootloader</text><rect x="460" y="100" width="90" height="50" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="505" y="122">Kernel</text><text x="505" y="138" font-size="10" fill="#C4CAD9">⑤</text>
+<rect x="570" y="100" width="100" height="50" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="620" y="121">/proc/</text><text x="620" y="137">cmdline</text>
+<rect x="180" y="130" width="260" height="54" rx="5" fill="none" stroke="#C9A24B" stroke-width="2" stroke-dasharray="5 4"/><text x="310" y="152">Menü: e → Zeile linux ändern → Strg+X</text><text x="310" y="170" font-size="10" fill="#C4CAD9">nur dieser eine Start</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeilkp)">
+<line x1="160" y1="47" x2="178" y2="47"/><line x1="290" y1="47" x2="308" y2="47"/><line x1="440" y1="47" x2="458" y2="47"/><line x1="505" y1="74" x2="505" y2="98"/><line x1="440" y1="156" x2="480" y2="152"/><line x1="550" y1="125" x2="568" y2="125"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9"><text x="10" y="214">grün: hier änderst du · orange: rufst du auf · grau: wird erzeugt oder gelesen · gold gestrichelt: nur für diesen Start</text></g>
+</svg>
+<figcaption>Zwei Wege zu Kernelparametern: dauerhaft über /etc/default/grub und update-grub, einmalig mit der Taste e. Nachsehen in /proc/cmdline. Farben wie im Gesamtbild, gold gestrichelt: nur für diesen Start.</figcaption>
+</figure>
+
+<p>Der <strong>Bootloader</strong> GRUB holt den Kernel und gibt ihm <strong>Kernelparameter</strong> mit: kurze Anweisungen, etwa wo <code>/</code> liegt. Im Vergleich ist GRUB der Bote, und die Kernelparameter sind das, was er dem Hausverwalter ausrichtet.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>Bootloader (boot loader)</strong> ist das Programm, das die Firmware startet und das dann Linux lädt. Er holt Kernel und Startabbild von der Platte in den Arbeitsspeicher, gibt dem Kernel die Kernelparameter mit und startet ihn. Unter Linux ist das fast immer <strong>GRUB 2</strong>.</p>
+</blockquote>
+<p>Warum ein eigenes Programm? Ein BIOS lädt nur den ersten Sektor der Platte und führt dessen Bootcode aus; ein Dateisystem kennt es nicht. UEFI muss nur FAT lesen können. Kernel und Startabbild liegen aber in <code>/boot</code>, meist auf ext4. GRUB kann diese Dateisysteme lesen. Dazu zeigt er ein Menü, in dem man einen Eintrag wählt oder für einen Start ändert.</p>
+<p>GRUB schreibt die Kernelparameter in die Zeile, die den Kernel lädt. Die Übersicht zeigt, wo du sie für einen Start änderst, wo dauerhaft und wo du nachsiehst:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taste <code>e</code> im GRUB-Menü</td>
+<td><strong>Taste</strong></td>
+<td>öffnet den Eintrag; die Änderung gilt nur für diesen Start</td>
+<td>ja, für einen Start</td>
+</tr>
+<tr>
+<td><code>/etc/default/grub</code>, Zeile <code>GRUB_CMDLINE_LINUX</code></td>
+<td><strong>Datei,</strong> Einstellung</td>
+<td>Parameter für jeden Start</td>
+<td><strong>ja</strong>, dauerhaft</td>
+</tr>
+<tr>
+<td><code>update-grub</code></td>
+<td><strong>Befehl</strong></td>
+<td>schreibt die Einstellung in <code>/boot/grub/grub.cfg</code></td>
+<td>— du rufst ihn auf</td>
+</tr>
+<tr>
+<td><code>/proc/cmdline</code></td>
+<td><strong>Datei</strong> des Kernels</td>
+<td>zeigt, mit welchen Parametern er gestartet ist</td>
+<td>nein, nur lesen</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>Kernelparameter (kernel parameters, kernel command line)</strong> sind Anweisungen, die der Bootloader dem Kernel beim Start mitgibt, als Wort (<code>quiet</code>) oder als <code>name=wert</code> (<code>root=/dev/sda3</code>). Sie stehen in der Zeile <code>linux</code> eines Menüeintrags hinter dem Kernel.</p>
+</blockquote>
+<p>Du änderst nur <code>/etc/default/grub</code> oder drückst im Menü <code>e</code>. Den Rest erledigen <code>update-grub</code> und GRUB.</p>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Wie starte ich einmal anders? — <a href="#taste-e">Taste e</a></li>
+<li>Wie gilt ein Parameter bei jedem Start? — <a href="#dauerhaft">dauerhaft</a></li>
+<li>Mit welchen Parametern läuft der Kernel gerade? — <a href="#proc-cmdline">/proc/cmdline</a></li>
+<li>Welche Parameter muss ich kennen? — <a href="#parameter">wichtige Kernelparameter</a></li>
+</ul>
+<h3 id="taste-e">Einmal anders starten: Taste <code>e</code></h3>
+<p>In der Grafik oben ist das der gold gestrichelte Weg unten.</p>
+<p>Im GRUB-Menü wählt man mit den Pfeiltasten einen Eintrag. Die Tasten, die die Lernziele „Befehle an den Bootloader“ nennen:</p>
+<div class="legende"><div class="legende-kopf"><span>Taste</span><span>wirkt</span></div><div class="legende-zeile"><div class="legende-ding">Pfeiltasten, Enter</div><div class="legende-text">Eintrag wählen, starten</div></div><div class="legende-zeile"><div class="legende-ding"><code>e</code></div><div class="legende-text">Eintrag bearbeiten</div></div><div class="legende-zeile"><div class="legende-ding">Strg+X oder F10</div><div class="legende-text">den bearbeiteten Eintrag starten</div></div><div class="legende-zeile"><div class="legende-ding">Esc, im Editor</div><div class="legende-text">zurück ins Menü, Änderung verwerfen</div></div><div class="legende-zeile"><div class="legende-ding"><code>c</code></div><div class="legende-text">GRUB-Kommandozeile <code>grub&gt;</code> (<a href="a102_lt_02-einen-bootmanager-installieren.html#shell">102.2 › Kommandozeile</a>)</div></div><div class="legende-zeile"><div class="legende-ding">Shift halten (BIOS) oder Esc drücken (UEFI), während GRUB lädt</div><div class="legende-text">ein verstecktes Menü hervorholen</div></div></div>
+<p>Nach <code>e</code> geht man in die Zeile, die mit <code>linux</code> beginnt, und hängt am Ende den Parameter an. Auf dem Lehrbuch-PC, um einmal ohne grafische Oberfläche zu starten:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Zeile linux im Editor von GRUB — Lehrbuch-PC</span></div><pre><code class="language-bash">linux /vmlinuz-6.12.117+deb13-amd64 root=/dev/sda3 ro quiet systemd.unit=multi-user.target
+</code></pre></div>
+<p>Strg+X startet so.</p>
+<h3 id="dauerhaft">Dauerhaft: <code>/etc/default/grub</code></h3>
+<p>In der Grafik oben ist das der obere Weg: <code>/etc/default/grub</code> → <code>update-grub</code> → <code>grub.cfg</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>grep CMDLINE /etc/default/grub</code></span></div><div class="befehl-text">die Zeilen für Kernelparameter zeigen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo update-grub</code></span></div><div class="befehl-text"><code>grub.cfg</code> neu schreiben; <code>sudo</code> führt den Befehl mit den Rechten von root aus (<a href="#dmesg">dmesg</a>)</div></div></div>
+<p>Die Handgriffe:</p>
+<ol>
+<li>In <code>/etc/default/grub</code> den Parameter in <code>GRUB_CMDLINE_LINUX</code> eintragen.</li>
+<li><code>sudo update-grub</code> aufrufen.</li>
+<li>Neu starten und mit <code>cat /proc/cmdline</code> nachsehen (<a href="#proc-cmdline">unten</a>).</li>
+</ol>
+<p><strong>Praxis 1: die Zeilen ansehen</strong></p>
+<p>Soll ein Parameter bei jedem Start gelten, gehört er in <code>/etc/default/grub</code>. Dort stehen zwei Zeilen dafür. <code>grep</code> zeigt nur die Zeilen, die einen Text enthalten (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep CMDLINE /etc/default/grub</span></span>
+<span class="t-zeile t-aus">GRUB_CMDLINE_LINUX_DEFAULT=&quot;quiet&quot;</span>
+<span class="t-zeile t-aus">GRUB_CMDLINE_LINUX=&quot;&quot;</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>GRUB_CMDLINE_LINUX_DEFAULT</code></div><div class="legende-text">Parameter nur für die normalen Einträge, nicht für den Wiederherstellungs-Eintrag; Debian setzt hier <code>quiet</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>GRUB_CMDLINE_LINUX</code></div><div class="legende-text">Parameter für alle Linux-Einträge; hier leer</div></div></div>
+<p><strong>Praxis 2: einen Parameter eintragen</strong></p>
+<p>Einen Parameter trägst du zwischen die Anführungszeichen ein; mehrere trennt ein Leerzeichen. Auf dem Lehrbuch-PC, um ACPI bei jedem Start abzuschalten:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/default/grub — geänderte Zeile (Lehrbuch-PC)</span></div><pre><code class="language-bash">GRUB_CMDLINE_LINUX=&quot;acpi=off&quot;
+</code></pre></div>
+<p><strong>Praxis 3: <code>grub.cfg</code> neu schreiben</strong></p>
+<p>Danach schreibt <code>update-grub</code> die <code>grub.cfg</code> neu; erst der nächste Start sieht den Parameter:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span></div><pre><code class="language-bash">sudo update-grub
+</code></pre></div>
+<p><code>update-grub</code> ist unter Debian die Kurzform von <code>grub-mkconfig -o /boot/grub/grub.cfg</code>; beide meinen dasselbe. Mehr zu den Handgriffen steht in <a href="a102_lt_02-einen-bootmanager-installieren.html#aendern">102.2 › Eine Einstellung ändern</a>, zum Ausprobieren gibt es <a href="a102_ue_02-einen-bootmanager-installieren.html">Übung 102.2.04</a>.</p>
+<h3 id="proc-cmdline">Nachsehen: <code>/proc/cmdline</code></h3>
+<p>In der Grafik oben ist das der Kasten rechts unten.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>cat /proc/cmdline</code></span></div><div class="befehl-text">die Kernelparameter des laufenden Starts zeigen</div></div></div>
+<p>Mit welchen Parametern der laufende Kernel gestartet ist, steht in <code>/proc/cmdline</code> (<a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html#proc">101.1 › /proc</a>). <code>cat</code> gibt eine Datei aus (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#cat-dateien-ausgeben">103.2 › cat</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /proc/cmdline</span></span>
+<span class="t-zeile t-aus">BOOT_IMAGE=/vmlinuz-6.12.117+deb13-arm64 root=/dev/mapper/lpic--vm--vg-root ro quiet</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>BOOT_IMAGE=/vmlinuz-…</code></div><div class="legende-text">die Kerneldatei; GRUB fügt das selbst ein</div></div><div class="legende-zeile"><div class="legende-ding"><code>root=/dev/mapper/…</code></div><div class="legende-text">wo <code>/</code> liegt; in der VM ein logisches Volume, auf dem Lehrbuch-PC <code>root=/dev/sda3</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>ro</code></div><div class="legende-text"><code>/</code> zuerst nur lesend einhängen; systemd hängt es später beschreibbar ein</div></div><div class="legende-zeile"><div class="legende-ding"><code>quiet</code></div><div class="legende-text">wenige Meldungen auf dem Bildschirm; stammt aus <code>GRUB_CMDLINE_LINUX_DEFAULT</code></div></div></div>
+<h3 id="parameter">Wichtige Kernelparameter</h3>
+<p>In der Grafik oben stehen sie in der Zeile <code>linux …</code> von <code>grub.cfg</code>. Die Übersicht ist zum Nachschlagen:</p>
+<div class="legende"><div class="legende-kopf"><span>Parameter</span><span>wirkt</span></div><div class="legende-zeile"><div class="legende-ding"><code>root=/dev/sda3</code></div><div class="legende-text">das Wurzeldateisystem; auch <code>root=UUID=…</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>ro</code> · <code>rw</code></div><div class="legende-text"><code>/</code> zuerst nur lesend · gleich beschreibbar</div></div><div class="legende-zeile"><div class="legende-ding"><code>init=/bin/bash</code></div><div class="legende-text">statt init startet eine Shell als Prozess 1, ohne Passwortfrage — der letzte Notausgang, etwa bei vergessenem root-Passwort. Weil <code>ro</code> dabeisteht, ist <code>/</code> nur lesbar: <code>rw</code> anhängen oder in der Shell <code>mount -o remount,rw /</code> (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#optionen">104.3 › Einhängeoptionen</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>systemd.unit=rescue.target</code></div><div class="legende-text">systemd startet ein anderes Ziel statt des Standardziels, hier den Rettungsmodus (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#gesamtbild">101.3</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>single</code>, <code>1</code> oder <code>S</code></div><div class="legende-text">Einzelbenutzermodus (single user mode), der Rettungsmodus: nur root, ohne Netz; vor der Shell fragt er nach dem root-Passwort (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#rescue">101.3 › Einzelbenutzermodus</a>). Unter systemd dasselbe wie <code>rescue.target</code></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>quiet</code></div><div class="legende-text">wenige Meldungen beim Start <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>rootflags=</code></div><div class="legende-text">Einhängeoptionen für <code>/</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>acpi=off</code></div><div class="legende-text">ACPI (Advanced Configuration and Power Interface: Energieverwaltung und Gerätesteuerung der Hardware) abschalten, bei Startproblemen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>mem=512M</code></div><div class="legende-text">der Kernel benutzt nur so viel Arbeitsspeicher <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>maxcpus=2</code></div><div class="legende-text">höchstens so viele Prozessorkerne; <code>maxcpus=0</code> wirkt wie <code>nosmp</code>: nur ein Kern <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>vga=ask</code></div><div class="legende-text">Bildschirmmodus wählen; veraltet, wirkt nur beim BIOS-Start <span class="merker-plus">Plus</span></div></div></div>
+<p>Drei davon hast du oben schon benutzt: <code>systemd.unit=</code> beim einmaligen Start mit <code>e</code>, <code>acpi=off</code> in <code>/etc/default/grub</code>, <code>root=</code>, <code>ro</code> und <code>quiet</code> in <code>/proc/cmdline</code>.</p>
+<p>Einmal mit einem anderen Parameter starten und danach <code>/proc/cmdline</code> lesen: <a href="a101_ue_02-das-system-starten.html">Übungen</a>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Eine Änderung mit <code>e</code> ist nach dem nächsten Neustart weg. Dauerhaft wirkt nur <code>/etc/default/grub</code> mit anschließendem <code>update-grub</code>.</p>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Beide tragen dauerhafte Parameter in <code>/etc/default/grub</code> ein. Debian schreibt dann mit <code>update-grub</code> bzw. <code>grub-mkconfig -o /boot/grub/grub.cfg</code> neu, Red Hat mit <code>grub2-mkconfig -o /boot/grub2/grub.cfg</code>.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="kernelparameter-ergaenzung">Kernelparameter <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><code>nomodeset</code> (Grafik ohne Treiber für den Bildmodus) und <code>video=</code> ersetzen heute <code>vga=</code>; <code>loglevel=</code> und <code>panic=</code> steuern Meldungen und Neustart nach einem Absturz.</li>
+<li><code>mem=</code> begrenzt nur den Kernel, der den Parameter bekommt; wie viel Speicher eine virtuelle Maschine hat, legt der Hypervisor fest.</li>
+<li>Red Hat legt die Menüeinträge in <code>/boot/loader/entries/</code> ab. Neben <code>/etc/default/grub</code> mit <code>grub2-mkconfig</code> ändert dort <code>grubby --update-kernel=ALL --args=…</code> die Parameter aller Kernel bequem auf einmal (<a href="a102_lt_02-einen-bootmanager-installieren.html#einstellen-ergaenzung">102.2</a>).</li>
+</ul>
+</section><h2 id="initramfs" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Das Startabbild: initramfs</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ⑤ und ⑥ im <a href="#gesamtbild">Gesamtbild</a>: GRUB hat Kernel und Startabbild geladen. Jetzt muss der Kernel das echte <code>/</code> finden.</p>
+<p>Um die Platte mit <code>/</code> zu lesen, braucht der Kernel einen Treiber. Dieser Treiber liegt aber auf eben dieser Platte.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 210" role="img" aria-label="Links der Kernel, der außerhalb des Startabbilds läuft; er startet das Programm init im Startabbild im Arbeitsspeicher. Das lädt Treiber, findet die Platte und hängt das echte Wurzeldateisystem von sda3 ein, zuerst nur lesend. Dann Wechsel: das echte /sbin/init auf der Platte startet als Prozess 1, das Startabbild wird freigegeben.">
+<defs><marker id="pfeilinit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9"><text x="146" y="22">im Arbeitsspeicher: das Startabbild</text><text x="430" y="22">auf der Platte: das echte /</text></g>
+<rect x="140" y="32" width="254" height="130" rx="8" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="424" y="32" width="242" height="130" rx="8" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="30" y="56" width="100" height="70" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="80" y="82">Kernel</text><text x="80" y="100" font-size="10" fill="#C4CAD9">startet /init</text><text x="80" y="146" font-size="10" fill="#C4CAD9" font-family="sans-serif">liegt nicht im Abbild</text>
+<rect x="150" y="56" width="110" height="70" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="205" y="82">/init</text><text x="205" y="100" font-size="10" fill="#C4CAD9">lädt Treiber</text>
+<rect x="280" y="56" width="100" height="70" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="330" y="82">findet /</text><text x="330" y="100" font-size="10" fill="#C4CAD9">hängt ein (ro)</text>
+<rect x="450" y="56" width="190" height="70" rx="5" fill="none" stroke="#C4CAD9" stroke-width="2"/><text x="545" y="82">/sbin/init = systemd</text><text x="545" y="100" font-size="10" fill="#C4CAD9">Prozess 1, ⑦</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" marker-end="url(#pfeilinit)"><line x1="130" y1="91" x2="148" y2="91"/><line x1="260" y1="91" x2="278" y2="91"/><line x1="380" y1="91" x2="448" y2="91"/></g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9"><text x="414" y="82" text-anchor="middle">Wechsel</text><text x="20" y="190">Danach gibt der Kernel den Speicher des Startabbilds frei.</text></g>
+</svg>
+<figcaption>Schritt ⑥ im Einzelnen: Das Startabbild bringt den Kernel bis zum echten /, dann übernimmt /sbin/init. Gold gestrichelt wie im Gesamtbild: nur vorübergehend, grau: läuft von selbst.</figcaption>
+</figure>
+
+<p>Das <strong>Startabbild</strong> ist die Werkzeugtasche, die der Bote dem Hausverwalter mitbringt. Darin steckt genau das, was der Kernel braucht, um <code>/</code> einzuhängen.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Der <strong>Kernel</strong> ist das zentrale Programm von Linux. Er verwaltet Prozessor, Arbeitsspeicher und Geräte; alle anderen Programme laufen unter seiner Aufsicht. Beim Start entpackt er sich, erkennt die Hardware, lädt Treiber und schreibt seine Meldungen in den <a href="#dmesg">Ringpuffer</a>. Dann braucht er das Wurzeldateisystem, um das erste Programm zu starten.</p>
+</blockquote>
+<p>Der Kernel steht vor einem Henne-Ei-Problem. Um <code>/</code> einzuhängen, braucht er vielleicht einen Treiber für die Platte oder ein Werkzeug für LVM. Diese liegen aber als Kernelmodule (nachladbare Treiber, <a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html#module">101.1 › Kernelmodule</a>) und Programme auf <code>/</code>. Die Lösung ist das <strong>Startabbild</strong>, das der Bootloader gleich mit lädt. Darin stehen genau die Treiber und Werkzeuge, die der Start braucht.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Das <strong>initramfs</strong> (initial RAM file system) ist ein kleines Dateisystem im Arbeitsspeicher, das der Kernel beim Start zuerst als <code>/</code> benutzt. Es enthält Treiber und Werkzeuge, um das echte Wurzeldateisystem zu finden und einzuhängen. Die ältere Bauart desselben Gedankens heißt <strong>initrd</strong> (initial RAM disk); der Name lebt in Dateinamen weiter.</p>
+</blockquote>
+<p>Das Programm im Startabbild heißt <code>/init</code>. Nicht verwechseln mit dem echten <code>/sbin/init</code> auf der Platte: <code>/init</code> hängt das echte <code>/</code> ein und übergibt dann an <code>/sbin/init</code>. Das übernimmt die Prozessnummer 1 und läuft weiter.</p>
+<p>Du tippst hier nichts. Der Bootloader lädt das Startabbild von selbst, und ein Kernel-Update baut ein neues; von Hand neu bauen zeigt die <a href="#initramfs-ergaenzung">Ergänzung</a>.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wo liegen Kernel und Startabbild? — <a href="#boot-dateien">/boot</a></li>
+<li>Was passiert, wenn <code>/</code> nicht gefunden wird? — <a href="#notfall-shell">Notfall-Shell</a></li>
+</ul>
+<h3 id="boot-dateien">Wo liegen Kernel und Startabbild?</h3>
+<p>In der Grafik oben liegen Kernel und Startabbild schon im Arbeitsspeicher; vorher liegen sie als Dateien in <code>/boot</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls /boot</code></span></div><div class="befehl-text">Kernel, Startabbild und Ordner von GRUB auflisten</div></div></div>
+<p>Kernel und Startabbild liegen nebeneinander in <code>/boot</code>. <code>ls</code> listet sie (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › ls</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /boot</span></span>
+<span class="t-zeile t-aus">System.map-6.12.107+deb13-arm64</span>
+<span class="t-zeile t-aus">System.map-6.12.117+deb13-arm64</span>
+<span class="t-zeile t-aus">config-6.12.107+deb13-arm64</span>
+<span class="t-zeile t-aus">config-6.12.117+deb13-arm64</span>
+<span class="t-zeile t-aus">efi</span>
+<span class="t-zeile t-aus">grub</span>
+<span class="t-zeile t-aus">initrd.img</span>
+<span class="t-zeile t-aus">initrd.img-6.12.107+deb13-arm64</span>
+<span class="t-zeile t-aus">initrd.img-6.12.117+deb13-arm64</span>
+<span class="t-zeile t-aus">initrd.img.old</span>
+<span class="t-zeile t-aus">lost+found</span>
+<span class="t-zeile t-aus">vmlinuz</span>
+<span class="t-zeile t-aus">vmlinuz-6.12.107+deb13-arm64</span>
+<span class="t-zeile t-aus">vmlinuz-6.12.117+deb13-arm64</span>
+<span class="t-zeile t-aus">vmlinuz.old</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Eintrag</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>vmlinuz-VERSION</code></div><div class="legende-text">der Kernel; auf x86 komprimiert, daher das <code>z</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>initrd.img-VERSION</code></div><div class="legende-text">das Startabbild; unter Debian heißt es <code>initrd</code>, obwohl es ein initramfs ist</div></div><div class="legende-zeile"><div class="legende-ding"><code>efi</code>, <code>grub</code></div><div class="legende-text">Einhängepunkt der ESP, Ordner von GRUB</div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>config-…</code>, <code>System.map-…</code></div><div class="legende-text">Einstellungen und Symboltabelle des Kernels (<a href="a102_lt_02-einen-bootmanager-installieren.html#boot-inhalt">102.2 › /boot</a>) <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>vmlinuz</code>, <code>initrd.img</code> ohne Version</div><div class="legende-text">Links auf den neuesten Kernel; <code>.old</code> auf den davor <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>lost+found</code></div><div class="legende-text">Fundsachen des Dateisystems ext4 <span class="merker-erg">Ergänzung</span></div></div></div>
+<p>Je Kernelversion gibt es ein eigenes Startabbild. Ein Kernel-Update baut es von selbst; von Hand musst du es nur nach Änderungen bauen, die schon beim Start wirken sollen (Ergänzung unten).</p>
+<h3 id="notfall-shell">Was passiert, wenn <code>/</code> nicht gefunden wird?</h3>
+<p>In der Grafik oben bleibt der Start dann im gold gestrichelten Startabbild stehen, vor dem Wechsel.</p>
+<p>Stimmt <code>root=</code> nicht, oder fehlt im Startabbild der Treiber für die Platte, bleibt der Start im Startabbild stehen. Debian meldet etwa <code>ALERT! /dev/sda3 does not exist. Dropping to a shell!</code> und zeigt die Eingabe <code>(initramfs)</code>: eine kleine Notfall-Shell.</p>
+<p>Dort zeigt <code>ls /dev</code>, welche Platten der Kernel erkannt hat (<a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html#dev">101.1 › /dev</a>). Fehlt die Platte, fehlt meist ihr Treiber im Startabbild; ist sie da, stimmt meist <code>root=</code> nicht. Dann neu starten und <code>root=</code> im GRUB-Menü mit <code>e</code> berichtigen (<a href="#taste-e">Taste e</a>).</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Das Startabbild ist die Werkzeugtasche des Hausverwalters: Er braucht sie nur, bis das echte <code>/</code> eingehängt ist, dann legt er sie weg.</p>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian nennt das Startabbild <code>/boot/initrd.img-VERSION</code>, Red Hat <code>/boot/initramfs-VERSION.img</code>.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="initramfs-ergaenzung">initramfs <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>Technisch ist das Startabbild ein gepacktes cpio-Archiv (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#cpio">103.3 › cpio</a>); der Name initrd stammt aus der Zeit, als es eine RAM-Disk war.</li>
+<li>Startabbild neu bauen: <code>update-initramfs -u</code> (Debian), <code>dracut -f</code> (Red Hat); ältere Systeme hatten <code>mkinitrd</code>. Nötig etwa nach einer Modulsperre (<a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html#module">101.1 › Kernelmodule</a>).</li>
+<li>Den Inhalt zeigt <code>lsinitramfs</code>; <code>$(uname -r)</code> setzt die laufende Kernelversion ein (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#befehlssubstitution">103.4 › Befehlssubstitution</a>):</li>
+</ul>
+<!--kurz 8-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsinitramfs /boot/initrd.img-$(uname -r)</span></span>
+<span class="t-zeile t-aus">.</span>
+<span class="t-zeile t-aus">usr</span>
+<span class="t-zeile t-aus">usr/lib</span>
+<span class="t-zeile t-aus">usr/lib/modules</span>
+<span class="t-zeile t-aus">usr/lib/modules/6.12.117+deb13-arm64</span>
+<span class="t-zeile t-aus">usr/lib/modules/6.12.117+deb13-arm64/kernel</span>
+<span class="t-zeile t-aus">usr/lib/modules/6.12.117+deb13-arm64/kernel/arch</span>
+<span class="t-zeile t-aus">usr/lib/modules/6.12.117+deb13-arm64/kernel/arch/arm64</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p>Die Liste hat über 2 000 Einträge. Darunter stehen das Programm <code>init</code>, die Skripte in <code>scripts/</code>, Treiber für Platten unter <code>usr/lib/modules/…/drivers/</code> (<code>nvme</code>, <code>ata</code>) und das Werkzeug <code>usr/sbin/lvm</code> — genau das, was die VM braucht, um ihr <code>/</code> auf LVM zu finden.</p>
+<ul>
+<li><code>/init</code> wechselt mit <code>switch_root</code> auf das echte <code>/</code> und löscht dabei den Inhalt des Startabbilds. Mit dem Kernelparameter <code>break=premount</code> (Debian) oder <code>rd.break</code> (Red Hat) hält der Start absichtlich in der Notfall-Shell an.</li>
+<li>Bei Red Hat läuft im Startabbild schon systemd (<code>initrd.target</code>).</li>
+</ul>
+</section><h2 id="init" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">init: der erste Prozess</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ⑥ und ⑦ im <a href="#gesamtbild">Gesamtbild</a>: <code>/</code> ist eingehängt, jetzt läuft das erste Programm von der Platte. Es startet alles Weitere, bis man sich anmelden kann.</p>
+<p>Nach dem Start laufen Dutzende Programme im Hintergrund: Netzwerk, Zeitplaner, Anmeldung. Irgendein Programm muss sie alle starten, in der richtigen Reihenfolge.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="Schritte 6 und 7: Der Kernel startet /sbin/init als Prozess 1; heute ist das systemd. systemd liest /etc/fstab, hängt die übrigen Dateisysteme ein, schaltet Swap ein und startet die Dienste, etwa cron und ssh, bis das Standardziel erreicht ist, meist graphical.target; dann wartet die Anmeldung. ps -p 1 zeigt Prozess 1, systemctl get-default das Standardziel. Darunter die drei Programme, die init sein können: SysVinit startet Skripte nacheinander, Upstart reagiert auf Ereignisse, systemd startet Units parallel nach Abhängigkeiten.">
+<defs><marker id="pf1012b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="50" width="110" height="70" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="75" y="80" font-weight="700">Kernel</text>
+<text x="75" y="100" font-size="13">⑥</text>
+<rect x="160" y="50" width="160" height="70" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="240" y="76" font-family="monospace" font-weight="700">/sbin/init</text>
+<text x="240" y="96" font-size="11" fill="#C4CAD9">Prozess 1 = systemd</text>
+<text x="240" y="112" font-size="12">⑥ → ⑦</text>
+<rect x="350" y="40" width="150" height="90" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="425" y="62" font-family="monospace" font-size="11">/etc/fstab</text>
+<text x="425" y="82" font-size="11" fill="#C4CAD9">einhängen, Swap</text>
+<text x="425" y="104" font-size="11" fill="#C4CAD9">Dienste starten</text>
+<text x="425" y="120" font-family="monospace" font-size="10.5" fill="#C4CAD9">cron · ssh · …</text>
+<rect x="530" y="50" width="130" height="70" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="595" y="76" font-weight="700">Standardziel</text>
+<text x="595" y="96" font-family="monospace" font-size="10.5" fill="#C4CAD9">graphical.target</text>
+<text x="595" y="112" font-size="10.5" fill="#C4CAD9">→ Anmeldung</text>
+<text x="240" y="30" font-size="11" fill="#C4CAD9">der Hausmeister</text>
+<text x="240" y="150" font-family="monospace" font-size="11" fill="#E9AE93">ps -p 1</text>
+<text x="595" y="150" font-family="monospace" font-size="11" fill="#E9AE93">systemctl get-default</text>
+<text x="340" y="186" font-size="11" fill="#C4CAD9">Wer init sein kann</text>
+<rect x="20" y="200" width="200" height="70" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="120" y="224" font-weight="700">SysVinit</text>
+<text x="120" y="244" font-size="11" fill="#C4CAD9">Skripte nacheinander</text>
+<text x="120" y="260" font-size="10.5" fill="#C4CAD9">Runlevel 0–6</text>
+<rect x="240" y="200" width="200" height="70" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="340" y="224" font-weight="700">Upstart</text>
+<text x="340" y="244" font-size="11" fill="#C4CAD9">reagiert auf Ereignisse</text>
+<text x="340" y="260" font-size="10.5" fill="#C4CAD9">abgelöst</text>
+<rect x="460" y="200" width="200" height="70" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="560" y="224" font-weight="700">systemd</text>
+<text x="560" y="244" font-size="11" fill="#C4CAD9">Units parallel</text>
+<text x="560" y="260" font-size="10.5" fill="#C4CAD9">Ziele (targets)</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="130" y1="85" x2="156" y2="85" stroke="#C4CAD9" marker-end="url(#pf1012b)"/>
+<line x1="320" y1="85" x2="346" y2="85" stroke="#C4CAD9" marker-end="url(#pf1012b)"/>
+<line x1="500" y1="85" x2="526" y2="85" stroke="#C4CAD9" marker-end="url(#pf1012b)"/>
+</g>
+</svg>
+<figcaption>Das erste Programm (Schritte ⑥ und ⑦): grau wie im Gesamtbild, was von selbst läuft, orange die Befehle zum Nachsehen. Unten die drei Programme, die die Rolle init spielen können.</figcaption>
+</figure>
+
+<p>Das erste Programm von der Platte heißt <strong>init</strong>. Es startet alle anderen und läuft, bis der Rechner aus ist.</p>
+<p>Im Vergleich ist es der Hausmeister, der das Haus bewohnbar macht. Er startet die <strong>Dienste</strong> (service, daemon): Programme, die im Hintergrund eine Aufgabe erledigen, etwa <code>cron</code> (führt Aufträge zu festen Zeiten aus) oder <code>ssh</code> (Anmeldung über das Netz).</p>
+<p>Für dieses Programm gibt es mehrere Namen. Alle meinen dasselbe laufende Programm, je aus einem anderen Blick; nachsehen kannst du mit <code>ps -p 1</code>:</p>
+<div class="legende"><div class="legende-kopf"><span>Name</span><span>was er meint</span></div><div class="legende-zeile"><div class="legende-ding">init</div><div class="legende-text">die Rolle: das Programm, das alle anderen startet</div></div><div class="legende-zeile"><div class="legende-ding">Prozess 1, PID 1</div><div class="legende-text">seine Prozessnummer</div></div><div class="legende-zeile"><div class="legende-ding"><code>/sbin/init</code></div><div class="legende-text">der Pfad, unter dem es gestartet wird</div></div><div class="legende-zeile"><div class="legende-ding">systemd</div><div class="legende-text">das Programm, das die Rolle heute spielt</div></div></div>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>init</strong> ist das Programm mit der Prozessnummer (PID) 1. Es startet alle Dienste und läuft, bis der Rechner ausgeschaltet wird. Ohne Startabbild startet der Kernel es direkt; mit Startabbild übergibt <code>/init</code> aus dem Startabbild an das echte <code>/sbin/init</code> (<a href="#initramfs">oben</a>). Welches Programm init ist, hängt vom System ab: heute meist <strong>systemd</strong>, früher <strong>SysVinit</strong> oder <strong>Upstart</strong>.</p>
+</blockquote>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Welches Programm ist init? — <a href="#pid1">Prozess 1</a></li>
+<li>Was unterscheidet SysVinit, Upstart und systemd? — <a href="#init-arten">drei Programme</a></li>
+<li>Wann ist der Start fertig? — <a href="#start-fertig">Standardziel</a></li>
+</ul>
+<h3 id="pid1">Welches Programm ist init?</h3>
+<p>In der Grafik oben ist das der Kasten <code>/sbin/init</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ps -p 1</code></span></div><div class="befehl-text">den Prozess mit der Nummer 1 zeigen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls -l /sbin/init</code></span></div><div class="befehl-text">zeigen, worauf der Link <code>/sbin/init</code> zeigt</div></div></div>
+<p><code>ps -p 1</code> zeigt den Prozess mit der Nummer 1 (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#ps">103.5 › ps</a>); <code>ls -l</code> zeigt, worauf ein symbolischer Link zeigt (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -p 1</span></span>
+<span class="t-zeile t-aus">    PID TTY          TIME CMD</span>
+<span class="t-zeile t-aus">      1 ?        00:00:06 systemd</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /sbin/init</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 22 Apr 13  2026 /sbin/init -&gt; ../lib/systemd/systemd</span></code></pre></div>
+<p>Prozess 1 heißt <code>systemd</code>. <code>/sbin/init</code>, der klassische Ort von init, ist ein Link auf das Programm systemd: Wer <code>/sbin/init</code> startet, startet systemd.</p>
+<h3 id="init-arten">Was unterscheidet SysVinit, Upstart und systemd?</h3>
+<p>In der Grafik oben sind das die drei Kästen unten.</p>
+<p>Drei Programme können die Rolle init spielen. Die Lernziele verlangen SysVinit und systemd, Upstart nur als Kenntnis:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>SysVinit</th>
+<th>Upstart</th>
+<th>systemd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arbeitsweise</td>
+<td>startet Skripte <strong>nacheinander</strong></td>
+<td>reagiert auf <strong>Ereignisse</strong> (Gerät da, Netz da) und startet dabei ebenfalls vieles gleichzeitig</td>
+<td>startet <strong>Units</strong> nach ihren Abhängigkeiten, vieles <strong>gleichzeitig</strong></td>
+</tr>
+<tr>
+<td>Zustände</td>
+<td><strong>Runlevel</strong> 0–6</td>
+<td>Runlevel, nachgebildet</td>
+<td><strong>Ziele (targets)</strong>, etwa <code>graphical.target</code></td>
+</tr>
+<tr>
+<td>Konfiguration</td>
+<td><code>/etc/inittab</code>, Skripte in <code>/etc/init.d/</code></td>
+<td>Jobs (<a href="#init-ergaenzung">Ergänzung</a>)</td>
+<td>Unit-Dateien in <code>/usr/lib/systemd/system/</code> und <code>/etc/systemd/system/</code></td>
+</tr>
+<tr>
+<td>Beispiel für einen Dienst</td>
+<td>Skript <code>/etc/init.d/cron</code></td>
+<td>—</td>
+<td>Unit-Datei <code>cron.service</code></td>
+</tr>
+<tr>
+<td>heute</td>
+<td>alte Systeme, wenige Distributionen</td>
+<td>von systemd abgelöst, früher Ubuntu</td>
+<td>Debian, Red Hat, Ubuntu, openSUSE</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Theorie</strong> (in der VM nicht vorführbar): SysVinit und Upstart, die VM läuft mit systemd; nach <code>man 5 inittab</code> und <code>man 8 init</code> (sysvinit) (27.11.2026).</p>
+<p>Die Wörter der Tabelle: Ein <strong>Runlevel</strong> ist bei SysVinit eine Betriebsart mit einer Nummer von 0 bis 6, etwa 1 für den Einzelbenutzermodus oder 5 für den Betrieb mit grafischer Oberfläche. Ein <strong>Ziel</strong> ist dasselbe bei systemd, mit Namen statt Nummer, etwa <code>rescue.target</code>. Eine <strong>Unit</strong> ist alles, was systemd verwaltet, je mit einer eigenen Datei: ein Dienst (<code>.service</code>), ein Einhängepunkt (<code>.mount</code>), ein Ziel (<code>.target</code>). Wie man Runlevel und Ziele wechselt, zeigt <a href="a101_lt_03-runlevel-und-ziele-wechseln.html#gesamtbild">101.3</a>.</p>
+<h3 id="start-fertig">Wann ist der Start fertig?</h3>
+<p>In der Grafik oben ist das der Kasten rechts, das Standardziel.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl get-default</code></span></div><div class="befehl-text">das Standardziel zeigen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl set-default ZIEL</code></span></div><div class="befehl-text">das Standardziel ändern; zum Nachschlagen (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#standardziel">101.3</a>)</div></div></div>
+<p>Für den Start zählt: systemd hängt in Schritt ⑦ laut <code>/etc/fstab</code> die übrigen Dateisysteme ein (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#fstab">104.3 › fstab</a>), schaltet den Auslagerungsspeicher (Swap) ein und startet die Dienste. Der Start ist fertig, wenn das <strong>Standardziel</strong> erreicht ist und die Anmeldung wartet. Welches Ziel das ist, zeigt <code>systemctl get-default</code>. <code>systemctl</code> ist das Steuerprogramm von systemd; ändern lässt sich das Standardziel mit <code>systemctl set-default</code> (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#standardziel">101.3 › Standardziel</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl get-default</span></span>
+<span class="t-zeile t-aus">graphical.target</span></code></pre></div>
+<p>Die VM hat eine grafische Oberfläche, deshalb ist ihr Standardziel <code>graphical.target</code>. Am Ende des Starts steht auf einem Server eine Text-Anmeldung (das Programm getty), auf einem Desktop der Anmeldebildschirm.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>init = Rolle (PID 1), systemd = das Programm, das sie heute spielt. SysVinit: Skripte nacheinander. systemd: Units parallel. Upstart: Ereignisse.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="init-ergaenzung">init <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>Wie lange der Start dauerte, zeigt <code>systemd-analyze</code>:</li>
+</ul>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemd-analyze</span></span>
+<span class="t-zeile t-aus">Startup finished in 5.875s (kernel) + 2.722s (userspace) = 8.598s</span>
+<span class="t-zeile t-aus">graphical.target reached after 2.722s in userspace.</span></code></pre></div>
+<p><code>(kernel)</code> ist die Zeit von Schritt ⑥, vom Kernelstart bis zum Start von systemd, <code>(userspace)</code> die von Schritt ⑦ bis zum Standardziel. Welche Units am längsten brauchten, listet <code>systemd-analyze blame</code>; <code>systemd-analyze critical-chain</code> zeigt die Kette, auf die der Start gewartet hat.
+- Upstart war von Ubuntu 6.10 bis 14.10 Standard und lief auch in RHEL 6. Seine Jobs lagen in <code>/etc/init/</code>. systemd unterstützte früher Snapshots; die gibt es seit 2015 nicht mehr.</p>
+</section><h2 id="protokolle" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Startmeldungen prüfen: dmesg und journalctl</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ⑥ und ⑦ im <a href="#gesamtbild">Gesamtbild</a>, nachträglich gelesen: Was haben Kernel und Dienste beim Start gemeldet?</p>
+<p>Beim Start lief eine Fehlermeldung über den Bildschirm, zu schnell zum Lesen. Wo steht sie hinterher?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 220" role="img" aria-label="Der Kernel schreibt in den Ringpuffer, den dmesg liest. Kernel und Dienste schreiben an systemd-journald, das das Journal in /var/log/journal führt; journalctl liest es. Wo rsyslog installiert ist, gibt journald die Meldungen weiter, rsyslog schreibt /var/log/syslog oder /var/log/messages.">
+<defs><marker id="pfeillog" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="10" y="20" width="110" height="50" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="65" y="50">Kernel</text>
+<rect x="10" y="120" width="110" height="50" rx="5" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="65" y="150">Dienste</text>
+<rect x="170" y="20" width="140" height="50" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="240" y="42">Ringpuffer</text><text x="240" y="58" font-size="10" fill="#C4CAD9">Arbeitsspeicher</text>
+<rect x="170" y="120" width="140" height="50" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="240" y="142">journald</text><text x="240" y="158" font-size="10" fill="#C4CAD9">/var/log/journal</text>
+<rect x="360" y="20" width="110" height="50" rx="5" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="415" y="50">dmesg</text>
+<rect x="360" y="120" width="110" height="50" rx="5" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="415" y="150">journalctl</text>
+<rect x="510" y="120" width="160" height="50" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="5 4"/><text x="590" y="142">rsyslog</text><text x="590" y="158" font-size="10" fill="#C4CAD9">/var/log/syslog</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeillog)">
+<line x1="120" y1="45" x2="168" y2="45"/><line x1="120" y1="145" x2="168" y2="145"/><line x1="100" y1="70" x2="180" y2="118"/><line x1="310" y1="45" x2="358" y2="45"/><line x1="310" y1="145" x2="358" y2="145"/><path d="M240 170 L240 190 L590 190 L590 172" stroke-dasharray="4 3"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9"><text x="10" y="212">orange: Befehle zum Lesen · grau: Speicher · gestrichelt: nur mit rsyslog (Debian: ab 12 nicht vorinstalliert)</text></g>
+</svg>
+<figcaption>Zwei Wege zu den Startmeldungen: dmesg liest nur den Kernel, journalctl alles. Farben wie im Gesamtbild: orange die Befehle, grau, was von selbst geschrieben wird.</figcaption>
+</figure>
+
+<p>Die <strong>Startmeldungen</strong> landen an zwei Stellen, auf manchen Systemen an dreien. Zu jeder gehört ein Weg, sie zu lesen.</p>
+<p>Alles auf einmal zeigt <code>journalctl -b</code>; nur den Kernel zeigt <code>dmesg</code>. Im Vergleich ist der Ringpuffer der Notizblock des Hausverwalters: Er schreibt mit, bis das Blatt voll ist, und fängt nach jedem Neustart von vorn an. Geschrieben wird von selbst; du tippst nur die Befehle zum Lesen.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernel-Ringpuffer</td>
+<td><strong>Ort</strong> im Arbeitsspeicher, feste Größe</td>
+<td>nur Kernelmeldungen; ist er voll, fallen die ältesten heraus; nach dem Neustart leer</td>
+</tr>
+<tr>
+<td><code>dmesg</code></td>
+<td><strong>Befehl</strong></td>
+<td>liest den Ringpuffer</td>
+</tr>
+<tr>
+<td>Journal</td>
+<td><strong>Dateien</strong> von systemd (Dienst journald)</td>
+<td>Kernel und Dienste; dauerhaft auch frühere Starts</td>
+</tr>
+<tr>
+<td><code>journalctl</code></td>
+<td><strong>Befehl</strong></td>
+<td>liest das Journal, mit Filtern</td>
+</tr>
+<tr>
+<td><code>/var/log/messages</code>, <code>/var/log/syslog</code></td>
+<td><strong>Dateien</strong></td>
+<td>Textprotokolle eines Protokolldienstes wie rsyslog</td>
+</tr>
+</tbody>
+</table></div>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Was meldete der Kernel? — <a href="#dmesg">dmesg</a></li>
+<li>Was meldeten Kernel und Dienste, auch früher? — <a href="#journalctl">journalctl</a></li>
+</ul>
+<h3 id="dmesg">dmesg: der Ringpuffer des Kernels</h3>
+<p>In der Grafik oben ist das die obere Reihe: Kernel → Ringpuffer → <code>dmesg</code>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Der <strong>Kernel-Ringpuffer (kernel ring buffer)</strong> ist ein Speicherbereich, in den der Kernel seine Meldungen schreibt: erkannte Hardware, geladene Treiber, Fehler. <strong><code>dmesg</code></strong> gibt ihn aus.</p>
+</blockquote>
+<p>Den Ringpuffer gibt es vom ersten Augenblick des Kernelstarts an, noch bevor eine Platte eingehängt ist. Deshalb stehen dort auch die Meldungen aus der Zeit, in der noch kein Dienst Protokolldateien schreiben konnte.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>dmesg</code></span></div><div class="befehl-text">den Kernel-Ringpuffer ausgeben; unter Debian nur mit root</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>dmesg -H</code> (<code>--human</code>)</span><span class="merker-plus">Plus</span></div><div class="befehl-text">lesbar: Zeitabstände, Farben, mit Blättern; ausprobieren in den <a href="a101_ue_02-das-system-starten.html">Übungen</a></div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>dmesg -C</code> (<code>--clear</code>)</span><span class="merker-plus">Plus</span></div><div class="befehl-text">Ringpuffer leeren; das Journal behält die Meldungen; ausprobieren in den <a href="a101_ue_02-das-system-starten.html">Übungen</a></div></div></div>
+<p><strong>Praxis 1: als normaler Benutzer</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dmesg</span></span>
+<span class="t-zeile t-aus">dmesg: read kernel buffer failed: Operation not permitted</span></code></pre></div>
+<p><strong>Praxis 2: mit <code>sudo</code></strong></p>
+<p>Debian erlaubt das nur root, dem Administratorkonto. Mit <code>sudo</code>, das einen Befehl mit den Rechten von root ausführt:</p>
+<!--kurz 5-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo dmesg</span></span>
+<span class="t-zeile t-aus">[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x610f0000]</span>
+<span class="t-zeile t-aus">[    0.000000] Linux version 6.12.117+deb13-arm64 (debian-kernel@lists.debian.org) (aarch64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP Debian 6.12.117-1 (2026-11-12)</span>
+<span class="t-zeile t-aus">[    0.000000] KASLR disabled due to lack of seed</span>
+<span class="t-zeile t-aus">[    0.000000] efi: EFI v2.7 by EDK II</span>
+<span class="t-zeile t-aus">[    0.000000] efi: ACPI 2.0=0x17c060000 SMBIOS 3.0=0x17c010000 MEMATTR=0x17ec5f698 MOKvar=0x17f580000 INITRD=0x17bdee698 MEMRESERVE=0x17c112c98</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>[    0.000000]</code></div><div class="legende-text">Zeit in Sekunden seit dem Kernelstart</div></div><div class="legende-zeile"><div class="legende-ding">Text dahinter</div><div class="legende-text">die Meldung; vorn oft der Treiber oder Teil des Kernels, der sie schreibt</div></div></div>
+<p>Die ersten Zeilen sind die ersten Sekunden des Starts. Die Liste wird lang, schon nach einem Start über tausend Zeilen; ein Treiber oder Gerät lässt sich mit <code>grep</code> herausfiltern.</p>
+<h3 id="journalctl">journalctl: das Journal von systemd</h3>
+<p>In der Grafik oben ist das die untere Reihe: Kernel und Dienste → journald → <code>journalctl</code>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Das <strong>Journal</strong> ist die Protokollsammlung von systemd: Meldungen des Kernels und aller Dienste, mit Zeit und Herkunft. <strong><code>journalctl</code></strong> liest es. Als normaler Benutzer sieht man nur die eigenen Meldungen, mit <code>sudo</code> alle.</p>
+</blockquote>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl -b</code> (<code>--boot</code>)</span></div><div class="befehl-text">nur die Meldungen dieses Starts; <code>-b 0</code> ist dasselbe</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl -k</code> (<code>--dmesg</code>)</span></div><div class="befehl-text">nur die Kernelmeldungen dieses Starts</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl --list-boots</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">die gespeicherten Starts auflisten</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl -b -1</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">die Meldungen des vorigen Starts</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>journalctl -D VERZEICHNIS</code> (<code>--directory=</code>)</span><span class="merker-plus">Plus</span></div><div class="befehl-text">ein Journal aus einem anderen Verzeichnis lesen, etwa <code>journalctl -D /mnt/var/log/journal</code> von einer eingehängten Platte; zum Nachschlagen</div></div></div>
+<p><strong>Praxis 1: dieser Start</strong></p>
+<p>Die Meldungen dieses Starts zeigt <code>-b</code> (<em>boot</em>):</p>
+<!--kurz 4-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo journalctl -b</span></span>
+<span class="t-zeile t-aus">Nov 27 17:04:51 lpic-vm kernel: Booting Linux on physical CPU 0x0000000000 [0x610f0000]</span>
+<span class="t-zeile t-aus">Nov 27 17:04:51 lpic-vm kernel: Linux version 6.12.117+deb13-arm64 (debian-kernel@lists.debian.org) (aarch64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP Debian 6.12.117-1 (2026-11-12)</span>
+<span class="t-zeile t-aus">Nov 27 17:04:51 lpic-vm kernel: KASLR disabled due to lack of seed</span>
+<span class="t-zeile t-aus">Nov 27 17:04:51 lpic-vm kernel: efi: EFI v2.7 by EDK II</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Nov 27 17:04:51</code></div><div class="legende-text">Datum und Uhrzeit</div></div><div class="legende-zeile"><div class="legende-ding"><code>lpic-vm</code></div><div class="legende-text">der Rechnername</div></div><div class="legende-zeile"><div class="legende-ding"><code>kernel:</code></div><div class="legende-text">wer die Meldung schrieb: der Kernel, ein Dienst mit Prozessnummer, etwa <code>systemd[1]:</code></div></div></div>
+<p><strong>Praxis 2: nur der Kernel</strong></p>
+<p>Nur die Meldungen des Kernels, also dasselbe wie <code>dmesg</code>, aber mit Uhrzeit, zeigt <code>-k</code>:</p>
+<!--kurz 3-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo journalctl -k</span></span>
+<span class="t-zeile t-aus">Nov 27 17:04:51 lpic-vm kernel: Booting Linux on physical CPU 0x0000000000 [0x610f0000]</span>
+<span class="t-zeile t-aus">Nov 27 17:04:51 lpic-vm kernel: Linux version 6.12.117+deb13-arm64 (debian-kernel@lists.debian.org) (aarch64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP Debian 6.12.117-1 (2026-11-12)</span>
+<span class="t-zeile t-aus">Nov 27 17:04:51 lpic-vm kernel: KASLR disabled due to lack of seed</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p><strong>Praxis 3: die Liste der Starts</strong></p>
+<p>Das Journal hält auch frühere Starts fest, wenn es dauerhaft gespeichert wird. Die Liste der Starts:</p>
+<!--kurz -4-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo journalctl --list-boots</span></span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-aus"> -3 5494bd15a68743da8ec8b64d0032e994 Wed 2026-11-25 13:07:41 CET Wed 2026-11-25 15:58:03 CET</span>
+<span class="t-zeile t-aus"> -2 6ed9d1d3c63e48b983020c0ebe1d1c06 Wed 2026-11-25 15:58:14 CET Fri 2026-11-27 16:56:54 CET</span>
+<span class="t-zeile t-aus"> -1 65f0e1606b0240fa97c04121ce56b36a Fri 2026-11-27 17:00:30 CET Fri 2026-11-27 17:00:58 CET</span>
+<span class="t-zeile t-aus">  0 60a9ff6db97c45968b8129b6f4d74a87 Fri 2026-11-27 17:04:51 CET Fri 2026-11-27 22:06:06 CET</span></code></pre></div>
+<p>Die erste Spalte zählt rückwärts: <code>0</code> ist dieser Start, <code>-1</code> der davor. Dahinter steht die Boot-ID, eine eindeutige Kennung des Starts, dann Anfang und Ende.</p>
+<p><strong>Praxis 4: der vorige Start</strong></p>
+<p>Die Meldungen des vorigen Starts:</p>
+<!--kurz 3-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo journalctl -b -1</span></span>
+<span class="t-zeile t-aus">Nov 27 17:00:30 lpic-vm kernel: Booting Linux on physical CPU 0x0000000000 [0x610f0000]</span>
+<span class="t-zeile t-aus">Nov 27 17:00:30 lpic-vm kernel: Linux version 6.12.117+deb13-arm64 (debian-kernel@lists.debian.org) (aarch64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP Debian 6.12.117-1 (2026-11-12)</span>
+<span class="t-zeile t-aus">Nov 27 17:00:30 lpic-vm kernel: KASLR disabled due to lack of seed</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<p>Ob es frühere Starts gibt, hängt vom Speicherort ab. Gibt es das Verzeichnis <code>/var/log/journal/</code>, speichert systemd das Journal dort auf der Platte; dann gibt es auch frühere Starts. Fehlt es, bleibt das Journal in <code>/run/log/journal/</code> im Arbeitsspeicher und ist nach dem Neustart weg. Debian 13 legt <code>/var/log/journal/</code> an; <code>/run/log/journal/</code> dient dort nur ganz am Anfang des Starts als Zwischenablage.</p>
+<p>Startmeldungen lesen und den Ringpuffer leeren: <a href="a101_ue_02-das-system-starten.html">Übungen</a>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>dmesg</code> = nur Kernel, nur seit dem Start (unter Debian nur für root). <code>journalctl -b</code> = alles dieses Starts, <code>-k</code> = nur Kernel, <code>-b -1</code> = der Start davor.</p>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Red Hat schreibt zusätzlich die Textdatei <code>/var/log/messages</code> (über rsyslog). Debian schrieb früher <code>/var/log/syslog</code>; seit Debian 12 ist rsyslog nicht mehr vorinstalliert, ohne es gibt es nur das Journal. Mit rsyslog bleiben die Dateien in <code>/var/log</code> erhalten und lassen sich mit <code>less</code> lesen (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#ansehen">103.2 › Ansehen</a>).</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="startmeldungen-ergaenzung">Startmeldungen <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>Weitere Optionen von <code>dmesg</code>: <code>-T</code> rechnet die Sekunden in eine Uhrzeit um (nach einem Ruhezustand oder in VMs oft daneben; verlässlich ist <code>journalctl -k</code>), <code>-w</code> neue Meldungen abwarten, <code>-c</code> erst zeigen, dann leeren, <code>-l err</code> nur Fehler.</li>
+<li>Weitere Filter von <code>journalctl</code>, ausführlich in <a href="a108_lt_02-systemprotokollierung.html">Lernziel 108.2</a>: <code>-p err</code> nur Fehler und Schlimmeres, <code>-u ssh</code> nur ein Dienst, <code>-f</code> mitlesen, <code>-n 20</code> die letzten 20, <code>--since "1 hour ago"</code>.</li>
+<li>Ohne <code>sudo</code> sehen Mitglieder der Gruppen <code>adm</code> und <code>systemd-journal</code> alle Meldungen. Ob <code>dmesg</code> root braucht, regelt der Kernelwert <code>kernel.dmesg_restrict</code>.</li>
+<li>Ob das Journal dauerhaft ist, regelt <code>Storage=</code> in <code>/etc/systemd/journald.conf</code>. Weitere Startprotokolle: <code>/var/log/boot.log</code> (Meldungen auf dem Bildschirm), <code>/var/log/kern.log</code> (Kernel, mit rsyslog).</li>
+</ul>
+</section><h2 id="nicht-verwechseln" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Nicht verwechseln</span></h2>
+<p>Diese Paare aus den Kapiteln verwechselt man leicht. Die zwei wichtigsten — init und systemd, Kernel und Startabbild — stehen schon im <a href="#wer-ist-wer">Gesamtbild</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BIOS und UEFI</td>
+<td>alt; führt den Bootcode im MBR aus</td>
+<td>neu; startet ein EFI-Programm aus der ESP laut Eintrag im NVRAM; Bootcode im MBR bleibt ungenutzt</td>
+</tr>
+<tr>
+<td>Taste <code>e</code> und <code>GRUB_CMDLINE_LINUX</code></td>
+<td>Kernelparameter für diesen einen Start</td>
+<td>dauerhaft, nach <code>update-grub</code></td>
+</tr>
+<tr>
+<td>Startabbild und Wurzeldateisystem</td>
+<td>kleines Dateisystem im Arbeitsspeicher, nur für den Start</td>
+<td>das echte <code>/</code> auf der Platte</td>
+</tr>
+<tr>
+<td><code>dmesg</code> und <code>journalctl</code></td>
+<td>nur der Kernel, nur seit diesem Start, im Arbeitsspeicher</td>
+<td>Kernel und Dienste, auch frühere Starts, auf der Platte</td>
+</tr>
+<tr>
+<td>Rettungsmodus, <code>(initramfs)</code> und <code>grub rescue&gt;</code></td>
+<td>Minimalsystem von Linux (<code>single</code>, <code>rescue.target</code>)</td>
+<td>Notfall-Shell des Startabbilds · Notfall-Eingabe von GRUB (<a href="a102_lt_02-einen-bootmanager-installieren.html#rescue">102.2 › grub rescue</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fehlersuche" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Wenn der Start hängen bleibt</span></h2>
+<p>Bleibt der Start hängen oder fehlt etwas, gehst du die Schritte des <a href="#ablauf">Gesamtbilds</a> durch. Jede Zeile führt in ihr Kapitel.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>so sieht es aus</th>
+<th>was du tippst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>das GRUB-Menü erscheint nicht</td>
+<td>der Rechner startet gleich durch</td>
+<td>beim Laden von GRUB Shift halten (BIOS) oder Esc drücken (UEFI) (<a href="#taste-e">Taste e</a>)</td>
+</tr>
+<tr>
+<td>der Start bleibt im Startabbild stehen</td>
+<td><code>ALERT! /dev/sda3 does not exist. Dropping to a shell!</code>, dann <code>(initramfs)</code></td>
+<td><code>ls /dev</code>: Fehlt die Platte, fehlt meist ihr Treiber im Startabbild; ist sie da, neu starten und <code>root=</code> mit <code>e</code> berichtigen (<a href="#notfall-shell">Notfall-Shell</a>)</td>
+</tr>
+<tr>
+<td>nach <code>init=/bin/bash</code> lässt sich nichts ändern</td>
+<td>Dateien lassen sich nicht schreiben, <code>/</code> ist nur lesbar</td>
+<td><code>mount -o remount,rw /</code> (<a href="#parameter">Kernelparameter</a>)</td>
+</tr>
+<tr>
+<td>ein Parameter aus <code>/etc/default/grub</code> wirkt nicht</td>
+<td><code>cat /proc/cmdline</code> zeigt ihn nicht</td>
+<td><code>sudo update-grub</code>, dann neu starten (<a href="#dauerhaft">dauerhaft</a>)</td>
+</tr>
+<tr>
+<td><code>dmesg</code> geht nicht</td>
+<td><code>dmesg: read kernel buffer failed: Operation not permitted</code></td>
+<td><code>sudo dmesg</code> (<a href="#dmesg">dmesg</a>)</td>
+</tr>
+<tr>
+<td>die Meldungen des missglückten Starts fehlen</td>
+<td><code>dmesg</code> zeigt nur den jetzigen Start</td>
+<td><code>sudo journalctl --list-boots</code>, dann <code>sudo journalctl -b -1</code>; geht nur mit dauerhaftem Journal (<a href="#journalctl">journalctl</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern für Auswahl- und Lückenfragen. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a101_ka_02-das-system-starten.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Kernelparameter · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MBR (Sektor 0, 512 Byte)</td>
+<td>BIOS-Start: Partitionstabelle und Bootcode (440 Byte), die erste Stufe des Bootloaders</td>
+<td><a href="#firmware">Firmware</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>NVRAM</td>
+<td>UEFI-Start: die Booteinträge der Firmware</td>
+<td><a href="#firmware">Firmware</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>ESP, unter Linux <code>/boot/efi</code></td>
+<td>UEFI-Start: EFI-Programme, etwa <code>EFI/debian/grubx64.efi</code></td>
+<td><a href="#firmware">Firmware</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/boot/vmlinuz-VERSION</code></td>
+<td>der Kernel</td>
+<td><a href="#initramfs">initramfs</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/boot/initrd.img-VERSION</code></td>
+<td>das Startabbild (Red Hat: <code>initramfs-VERSION.img</code>)</td>
+<td><a href="#initramfs">initramfs</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/default/grub</code></td>
+<td>dauerhafte Kernelparameter: <code>GRUB_CMDLINE_LINUX</code> (alle Einträge), <code>GRUB_CMDLINE_LINUX_DEFAULT</code> (nur die normalen; Debian: <code>quiet</code>)</td>
+<td><a href="#kernelparameter">Kernelparameter</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/proc/cmdline</code></td>
+<td>die Kernelparameter des laufenden Starts</td>
+<td><a href="#kernelparameter">Kernelparameter</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/sbin/init</code></td>
+<td>das erste Programm, PID 1; heute ein Link auf systemd</td>
+<td><a href="#init">init</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Kernel-Ringpuffer</td>
+<td>Meldungen des Kernels seit dem Start, im Arbeitsspeicher</td>
+<td><a href="#dmesg">dmesg</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/var/log/journal/</code></td>
+<td>Journal, dauerhaft auf der Platte</td>
+<td><a href="#journalctl">journalctl</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/run/log/journal/</code></td>
+<td>Journal, flüchtig (weg nach dem Neustart)</td>
+<td><a href="#journalctl">journalctl</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>/var/log/messages</code></td>
+<td>Textprotokoll bei Red Hat</td>
+<td><a href="#protokolle">Startmeldungen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/var/log/syslog</code></td>
+<td>Textprotokoll bei Debian mit rsyslog</td>
+<td><a href="#protokolle">Startmeldungen</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Wer tut was?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>was er tut</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td>Selbsttest der Hardware nach dem Einschalten (power-on self-test), Schritt 1</td>
+<td><a href="#firmware">Firmware</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Secure Boot</td>
+<td>UEFI startet nur signierte EFI-Programme</td>
+<td><a href="#firmware">Firmware</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>initramfs, initrd</td>
+<td>Startabbild: Treiber und Werkzeuge, um <code>/</code> einzuhängen</td>
+<td><a href="#initramfs">initramfs</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>(initramfs)</code></td>
+<td>Notfall-Shell des Startabbilds, wenn <code>/</code> nicht gefunden wird</td>
+<td><a href="#initramfs">initramfs</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>SysVinit</td>
+<td>init alter Art: Runlevel, <code>/etc/inittab</code>, Skripte in <code>/etc/init.d</code> nacheinander</td>
+<td><a href="#init">init</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>systemd</td>
+<td>init heute: Units nach Abhängigkeiten, parallel; Ziele statt Runlevel</td>
+<td><a href="#init">init</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Upstart</td>
+<td>init früher bei Ubuntu, arbeitet mit Ereignissen; abgelöst</td>
+<td><a href="#init">init</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Standardziel (default target)</td>
+<td>wo der Start endet, meist <code>graphical.target</code>; zeigt <code>systemctl get-default</code></td>
+<td><a href="#init">init</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dmesg</code></td>
+<td>Kernel-Ringpuffer lesen; unter Debian nur mit root</td>
+<td><a href="#dmesg">dmesg</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>dmesg -H</code> (<code>--human</code>)</td>
+<td>lesbar, mit Blättern</td>
+<td><a href="#dmesg">dmesg</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>dmesg -C</code> (<code>--clear</code>)</td>
+<td>Ringpuffer leeren</td>
+<td><a href="#dmesg">dmesg</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>journalctl -b</code> (<code>--boot</code>)</td>
+<td>Journal dieses Starts</td>
+<td><a href="#journalctl">journalctl</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>journalctl -k</code> (<code>--dmesg</code>)</td>
+<td>nur die Kernelmeldungen dieses Starts, wie <code>dmesg</code></td>
+<td><a href="#journalctl">journalctl</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>journalctl --list-boots</code></td>
+<td>Liste der Starts</td>
+<td><a href="#journalctl">journalctl</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>journalctl -b -1</code></td>
+<td>Meldungen des vorigen Starts</td>
+<td><a href="#journalctl">journalctl</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>journalctl -D VERZEICHNIS</code> (<code>--directory</code>)</td>
+<td>Journal eines anderen Systems lesen, etwa von einer eingehängten Platte</td>
+<td><a href="#journalctl">journalctl</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>update-grub</code> = <code>grub-mkconfig -o /boot/grub/grub.cfg</code></td>
+<td>nach einer Änderung in <code>/etc/default/grub</code> die <code>grub.cfg</code> neu schreiben; Red Hat: <code>grub2-mkconfig -o /boot/grub2/grub.cfg</code> (<a href="a102_lt_02-einen-bootmanager-installieren.html#grub-mkconfig">102.2</a>)</td>
+<td><a href="#dauerhaft">dauerhaft</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kernelparameter und Tasten im GRUB-Menü</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Eingabe</th>
+<th>wirkt</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e</code></td>
+<td>Eintrag bearbeiten</td>
+<td><a href="#taste-e">Taste e</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Strg+X oder F10</td>
+<td>bearbeiteten Eintrag starten</td>
+<td><a href="#taste-e">Taste e</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Esc im Editor</td>
+<td>zurück ins Menü, Änderung verwerfen</td>
+<td><a href="#taste-e">Taste e</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>GRUB-Kommandozeile <code>grub&gt;</code></td>
+<td><a href="#taste-e">Taste e</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Shift halten (BIOS) oder Esc (UEFI), während GRUB lädt</td>
+<td>verstecktes Menü hervorholen</td>
+<td><a href="#taste-e">Taste e</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>root=/dev/sda3</code></td>
+<td>wo das Wurzeldateisystem liegt</td>
+<td><a href="#parameter">Kernelparameter</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>ro</code></td>
+<td><code>/</code> zuerst nur lesend einhängen</td>
+<td><a href="#parameter">Kernelparameter</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>init=/bin/bash</code></td>
+<td>statt init eine Shell starten (Notfall); <code>/</code> ist dann noch nur lesbar</td>
+<td><a href="#parameter">Kernelparameter</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>systemd.unit=rescue.target</code></td>
+<td>systemd startet ein anderes Ziel</td>
+<td><a href="#parameter">Kernelparameter</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>single</code>, <code>1</code>, <code>S</code></td>
+<td>Einzelbenutzermodus (Rettungsmodus)</td>
+<td><a href="#parameter">Kernelparameter</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>quiet</code></td>
+<td>wenig Meldungen</td>
+<td><a href="#parameter">Kernelparameter</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>rw</code></td>
+<td><code>/</code> gleich beschreibbar</td>
+<td><a href="#parameter">Kernelparameter</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>rootflags=</code></td>
+<td>Einhängeoptionen für <code>/</code></td>
+<td><a href="#parameter">Kernelparameter</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>acpi=off</code></td>
+<td>ACPI aus</td>
+<td><a href="#parameter">Kernelparameter</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>mem=512M</code></td>
+<td>Speicher des Kernels begrenzen</td>
+<td><a href="#parameter">Kernelparameter</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>maxcpus=2</code></td>
+<td>Prozessorkerne begrenzen; <code>maxcpus=0</code> wirkt wie <code>nosmp</code></td>
+<td><a href="#parameter">Kernelparameter</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>vga=ask</code></td>
+<td>Bildschirmmodus wählen (veraltet, nur BIOS)</td>
+<td><a href="#parameter">Kernelparameter</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>init hat immer die Prozessnummer 1</td>
+<td><code>ps -p 1</code></td>
+<td><a href="#init">init</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Zeitstempel von <code>dmesg</code> = Sekunden seit dem Kernelstart</td>
+<td><code>[    2.731445]</code></td>
+<td><a href="#dmesg">dmesg</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-b 0</code> = dieser Start, <code>-b -1</code> = der davor</td>
+<td><code>journalctl -b -1</code></td>
+<td><a href="#journalctl">journalctl</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Taste <code>e</code> gilt nur für diesen einen Start</td>
+<td>dauerhaft: <code>/etc/default/grub</code> + <code>update-grub</code></td>
+<td><a href="#kernelparameter">Kernelparameter</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong>Die fstab liest nicht der Kernel</strong>, sondern init (systemd) in Schritt 7.</li>
+<li><strong><code>init=/bin/bash</code> mit <code>ro</code></strong>: <code>/</code> ist schreibgeschützt; <code>rw</code> anhängen oder <code>mount -o remount,rw /</code>.</li>
+<li><strong><code>dmesg</code> als normaler Benutzer</strong> meldet unter Debian „Operation not permitted“; auf anderen Systemen kann es gehen.</li>
+<li><strong>Frühere Starts</strong> zeigt <code>journalctl</code> nur bei dauerhaftem Journal.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Der Kernel hängt die Dateisysteme aus <code>/etc/fstab</code> ein.</td>
+<td>Der Kernel hängt nur <code>/</code> ein; die fstab liest init in Schritt 7.</td>
+<td><a href="#init">init</a></td>
+</tr>
+<tr>
+<td>Upstart startet die Dienste parallel.</td>
+<td>Stimmt, das tut auch systemd. Das Merkmal von Upstart sind die <strong>Ereignisse</strong>.</td>
+<td><a href="#init">init</a></td>
+</tr>
+<tr>
+<td><code>--list-boots</code> zeigt einen „identification hash“.</td>
+<td>Gemeint ist die Boot-ID, eine Kennung des Starts.</td>
+<td><a href="#journalctl">journalctl</a></td>
+</tr>
+<tr>
+<td><code>mem=</code> begrenzt den Speicher eines Gastsystems.</td>
+<td><code>mem=</code> begrenzt den Speicher des Kernels, der den Parameter bekommt.</td>
+<td><a href="#parameter">Kernelparameter</a></td>
+</tr>
+<tr>
+<td><code>vga=ask</code> fragt nach dem Bildschirmmodus.</td>
+<td>Nur beim BIOS-Start, und veraltet.</td>
+<td><a href="#parameter">Kernelparameter</a></td>
+</tr>
+<tr>
+<td>systemd kann Snapshots anlegen.</td>
+<td>Snapshots gibt es seit 2015 nicht mehr.</td>
+<td><a href="#init-ergaenzung">init (Ergänzung)</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Glauben, der Kernel lese <code>/etc/fstab</code>.</strong> — Er hängt nur <code>/</code> ein; die fstab liest systemd in Schritt ⑦.</li>
+<li><strong>Einen Parameter mit <code>e</code> setzen und eine dauerhafte Änderung erwarten.</strong> — Dauerhaft: <code>/etc/default/grub</code> und <code>update-grub</code>.</li>
+<li><strong><code>/etc/default/grub</code> ändern und <code>update-grub</code> vergessen.</strong> — Der nächste Start sieht nichts davon.</li>
+<li><strong><code>dmesg</code> als normaler Benutzer.</strong> — Unter Debian „Operation not permitted“; <code>sudo dmesg</code>.</li>
+<li><strong>Nach <code>init=/bin/bash</code> das root-Passwort ändern wollen.</strong> — <code>/</code> ist noch nur lesbar; erst <code>mount -o remount,rw /</code>.</li>
+<li><strong>Frühere Starts in <code>dmesg</code> suchen.</strong> — Der Ringpuffer beginnt mit jedem Start neu; frühere Starts zeigt <code>journalctl -b -1</code>, wenn das Journal dauerhaft ist.</li>
+<li><strong>init und systemd für zwei Dinge halten.</strong> — init ist die Rolle, systemd das Programm.</li>
+<li><strong><code>(initramfs)</code> mit <code>grub rescue&gt;</code> verwechseln.</strong> — Das erste ist die Notfall-Shell des Startabbilds (Schritt ⑥), das zweite die von GRUB (Schritte ③ und ④).</li>
+<li><strong><code>/var/log/syslog</code> auf einem frisch installierten Debian (ab 12) suchen.</strong> — Ohne rsyslog gibt es nur das Journal.</li>
+<li><strong><code>/init</code> im Startabbild und <code>/sbin/init</code> gleichsetzen.</strong> — <code>/init</code> läuft nur kurz in Schritt ⑥ und übergibt dann an das echte <code>/sbin/init</code>.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen samt Fallen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, Irrtümer aus dem Alltag unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Merkpunkte:</p>
+<ul>
+<li><strong>Kette:</strong> BIOS/UEFI → Bootloader → Kernel + initramfs → init → Dienste.</li>
+<li><strong>Kernelparameter:</strong> einmalig mit <code>e</code>, dauerhaft in <code>GRUB_CMDLINE_LINUX</code>; nachsehen in <code>/proc/cmdline</code>.</li>
+<li><strong>Protokolle:</strong> <code>dmesg</code> = Kernel-Ringpuffer; <code>journalctl -b</code> dieser Start, <code>-k</code> nur Kernel.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Hardware-Einstellungen ermitteln und konfigurieren</div></a><a class="blatt blatt--weiter" href="a101_lt_03-runlevel-und-ziele-wechseln.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#gesamtbild">Das Gesamtbild: vom Einschalten bis zur Anmeldung</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: vom Einschalten bis zur Anmeldung</a><a href="#firmware">Firmware: BIOS und UEFI</a><a href="#post" class="stufe3">Was prüft die Firmware, und wo sucht sie?</a><a href="#bios-uefi" class="stufe3">Wie findet sie den Bootloader?</a><a href="#secure-boot" class="stufe3">Was ist Secure Boot?</a><a href="#kernelparameter">Bootloader und Kernelparameter</a><a href="#taste-e" class="stufe3">Einmal anders starten: Taste e</a><a href="#dauerhaft" class="stufe3">Dauerhaft: /etc/default/grub</a><a href="#proc-cmdline" class="stufe3">Nachsehen: /proc/cmdline</a><a href="#parameter" class="stufe3">Wichtige Kernelparameter</a><a href="#initramfs">Das Startabbild: initramfs</a><a href="#boot-dateien" class="stufe3">Wo liegen Kernel und Startabbild?</a><a href="#notfall-shell" class="stufe3">Was passiert, wenn / nicht gefunden wird?</a><a href="#init">init: der erste Prozess</a><a href="#pid1" class="stufe3">Welches Programm ist init?</a><a href="#init-arten" class="stufe3">Was unterscheidet SysVinit, Upstart und systemd?</a><a href="#start-fertig" class="stufe3">Wann ist der Start fertig?</a><a href="#protokolle">Startmeldungen prüfen: dmesg und journalctl</a><a href="#dmesg" class="stufe3">dmesg: der Ringpuffer des Kernels</a><a href="#journalctl" class="stufe3">journalctl: das Journal von systemd</a><a href="#nicht-verwechseln">Nicht verwechseln</a><a href="#fehlersuche">Wenn der Start hängen bleibt</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Sieben Schritte</b><span>Firmware prüft, findet den Startort, startet GRUB; GRUB lädt Kernel und Startabbild; Kernel hängt <code>/</code> ein; systemd startet den Rest.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>BIOS und UEFI</b><span>BIOS führt den Bootcode im MBR aus; UEFI startet ein EFI-Programm aus der ESP laut NVRAM.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Kernelparameter</b><span><code>root=</code>, <code>ro</code>, <code>init=</code>, <code>systemd.unit=</code>, <code>single</code>; einmalig mit <code>e</code>, dauerhaft in <code>/etc/default/grub</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>initramfs</b><span>Werkzeugtasche des Kernels, um <code>/</code> einzuhängen; Debian <code>initrd.img-…</code>, Red Hat <code>initramfs-….img</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>init</b><span>Prozess 1; heute systemd, früher SysVinit (nacheinander) und Upstart (Ereignisse).</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Startmeldungen</b><span><code>dmesg</code> liest den Ringpuffer, <code>journalctl -b</code>/<code>-k</code> das Journal.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Schreibweise in der Prüfung</span></div><div class="legende-zeile"><div class="legende-ding">Selbsttest</div><div class="legende-text">„POST“, „power-on self-test“</div></div><div class="legende-zeile"><div class="legende-ding">Startprogramm der Hauptplatine</div><div class="legende-text">„BIOS“, „UEFI“, „firmware“</div></div><div class="legende-zeile"><div class="legende-ding">Bootloader</div><div class="legende-text">„boot loader“, „GRUB“</div></div><div class="legende-zeile"><div class="legende-ding">Kernelparameter</div><div class="legende-text">„kernel parameters“, „kernel options“, „kernel command line“</div></div><div class="legende-zeile"><div class="legende-ding">Startabbild</div><div class="legende-text">„initramfs“, „initrd“, „initial RAM disk“</div></div><div class="legende-zeile"><div class="legende-ding">Wurzeldateisystem</div><div class="legende-text">„root filesystem“</div></div><div class="legende-zeile"><div class="legende-ding">erster Prozess</div><div class="legende-text">„init“, „PID 1“</div></div><div class="legende-zeile"><div class="legende-ding">Einzelbenutzermodus</div><div class="legende-text">„single user mode“, „rescue mode“</div></div><div class="legende-zeile"><div class="legende-ding">Standardziel</div><div class="legende-text">„default target“</div></div><div class="legende-zeile"><div class="legende-ding">Kernel-Ringpuffer</div><div class="legende-text">„kernel ring buffer“, „dmesg“</div></div><div class="legende-zeile"><div class="legende-ding">Journal</div><div class="legende-text">„systemd journal“, „journalctl“</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

@@ -1,0 +1,1398 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-6)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dateisysteme ein- und aushängen · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_104.html">Bereich 104</a><span>›</span>Dateisysteme ein- und aushängen</nav><p class="auftakt-etikett">Lerntext · Bereich 104</p><h1 class="auftakt-titel">Dateisysteme ein- und aushängen</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>104.3 Dateisysteme ein- und aushängen (/etc/fstab · /media/ · mount · umount · blkid · lsblk · Labels · UUIDs · systemd-Mount-Units)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>3</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>14 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 104: Geraete, Dateisysteme, FHS</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 104</div><a href="../Bereich_104.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html" class="hier">Dateisysteme ein- und aushängen</a><a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_lt_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ka_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_ka_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ka_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ka_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ka_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ka_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ue_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ue_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level1.html">Partitionen und Dateisysteme anlegen – Level 1</a><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level2.html">Partitionen und Dateisysteme anlegen – Level 2</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level1.html">Die Integrität von Dateisystemen sichern – Level 1</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level2.html">Die Integrität von Dateisystemen sichern – Level 2</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level1.html">Dateisysteme ein- und aushängen – Level 1</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level2.html">Dateisysteme ein- und aushängen – Level 2</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level1.html">Dateiberechtigungen und Eigentum verwalten – Level 1</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level2.html">Dateiberechtigungen und Eigentum verwalten – Level 2</a><a href="a104_mu_06-harte-und-symbolische-links-level1.html">Harte und symbolische Links – Level 1</a><a href="a104_mu_06-harte-und-symbolische-links-level2.html">Harte und symbolische Links – Level 2</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level1.html">Systemdateien finden und richtig ablegen – Level 1</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level2.html">Systemdateien finden und richtig ablegen – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: vom Dateisystem in den Verzeichnisbaum</a></li><li><a href="#mount">Einhängen: mount</a></li><li><a href="#umount">Aushängen: umount</a></li><li><a href="#optionen">Einhängeoptionen: -o</a></li><li><a href="#uuid-label">UUID und Label</a></li><li><a href="#fstab">Beim Start einhängen: /etc/fstab</a></li><li><a href="#user">Wechseldatenträger für Benutzer: user und /media</a></li><li><a href="#mount-units">systemd: Mount-Units</a></li><li><a href="#entscheidungshilfe-welches-werkzeug-wofuer">Entscheidungshilfe: welches Werkzeug wofür</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Windows gibt jeder Partition einen Laufwerksbuchstaben: C:, D:, E:. Linux kennt nur <strong>einen</strong> Verzeichnisbaum, der bei <code>/</code> beginnt (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#fhs">104.7 › FHS</a>). Jedes weitere Dateisystem, etwa eine zweite Partition oder ein USB-Stick, wird an ein Verzeichnis dieses Baums angeschlossen. Das heißt <strong>Einhängen (mount)</strong>, das Lösen <strong>Aushängen (unmount)</strong>: Schritt 4 der Kette aus <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#gesamtbild">104.1</a>.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>erklären, wie ein Dateisystem in den Baum kommt, von Hand und beim Start — <a href="#gesamtbild">Gesamtbild</a></li>
+<li>ein Dateisystem mit <code>mount</code> einhängen und nachsehen, was eingehängt ist — <a href="#mount">mount</a>, <a href="#was-ist-eingehaengt">Was ist eingehängt?</a></li>
+<li>es mit <code>umount</code> aushängen, auch nach <code>target is busy</code> — <a href="#umount">umount</a></li>
+<li>mit Optionen einhängen, etwa nur lesbar — <a href="#optionen">Optionen</a></li>
+<li>Dateisysteme über UUID und Label finden und einhängen — <a href="#uuid-label">UUID und Label</a></li>
+<li>eine Zeile in <code>/etc/fstab</code> schreiben und testen — <a href="#fstab">fstab</a></li>
+<li>normalen Benutzern einen USB-Stick freigeben und <code>/media</code> einordnen — <a href="#user">Wechseldatenträger</a>, <a href="#media">/media</a></li>
+<li>systemd-Mount-Units lesen und eine eigene anlegen — <a href="#mount-units">Mount-Units</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Laborkiste.</strong> Der Text erklärt an einem <strong>Lehrbuch-PC</strong> mit Debian. Neben der Systemplatte hat er die Platte <code>/dev/sda</code> aus <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#lsblk">104.1</a> mit drei Dateisystemen: <code>sda1</code> ext4 mit dem Label <code>daten</code>, <code>sda2</code> vfat mit dem Label <code>STICK</code> und <code>sda3</code> ext4 mit dem Label <code>sicherung</code>. Befehle mit Administratorrechten stehen mit <code>sudo</code> davor; das führt sie als root aus (Lernziel 110.1). Die Terminal-Kästen zeigen echte Ausgaben der <strong>Laborkiste</strong>, einer virtuellen Maschine; dort heißen einige Dinge anders.</p>
+<details>
+<summary>Lehrbuch-PC und Laborkiste: die Namen übersetzt</summary>
+<p>Gemeint ist immer dasselbe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-PC</th>
+<th>Laborkiste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rechner</td>
+<td>ein PC mit Debian</td>
+<td>virtuelle Maschine (VM) <code>lpic-vm</code> unter VMware auf einem Mac mit Apple-Prozessor; Debian 13, englische Spracheinstellung</td>
+</tr>
+<tr>
+<td>Systemplatte</td>
+<td>trägt <code>/</code>, <code>/boot</code> und <code>/home</code></td>
+<td>NVMe-SSD <code>nvme0n1</code>; <code>/</code> und <code>/home</code> liegen darauf als logische Volumes, darum <code>/dev/mapper/lpic--vm--vg-root</code> in <code>mount</code> und fstab (<a href="a102_lt_01-festplattenaufteilung-planen.html#lvm">102.1 › LVM</a>)</td>
+</tr>
+<tr>
+<td>Platte <code>/dev/sda</code></td>
+<td>eine zweite Platte mit <code>daten</code>, <code>STICK</code> und <code>sicherung</code></td>
+<td>eine Übungsplatte mit 5 GiB; die ersten beiden Kästen im <a href="#ablauf">Ablauf</a> teilen sie neu auf, was aus 104.1 und 104.2 darauf lag, geht verloren</td>
+</tr>
+<tr>
+<td>UUID von <code>daten</code> und <code>STICK</code></td>
+<td>von <code>mkfs</code> gewürfelt</td>
+<td>mit <code>mkfs.ext4 -U</code> bzw. <code>mkfs.vfat -i</code> vorgegeben, damit sie mit dem Text übereinstimmen</td>
+</tr>
+<tr>
+<td>USB-Stick</td>
+<td>ein echter Stick</td>
+<td>die Partition <code>sda2</code> mit dem vfat <code>STICK</code></td>
+</tr>
+<tr>
+<td>Benutzer</td>
+<td>ein normales Konto mit <code>sudo</code></td>
+<td><code>sebastian</code></td>
+</tr>
+<tr>
+<td>zweiter Benutzer</td>
+<td>ein anderes Konto</td>
+<td><code>nobody</code>, mit <code>sudo -u nobody</code></td>
+</tr>
+<tr>
+<td>Zeile in die fstab schreiben</td>
+<td>im Editor als root, etwa <code>sudo vi /etc/fstab</code></td>
+<td><code>echo</code> mit <code>sudo tee -a /etc/fstab</code>, weil sich ein Editor im Kasten nicht zeigen lässt</td>
+</tr>
+<tr>
+<td>Unit-Datei schreiben</td>
+<td>im Editor als root</td>
+<td>lag fertig bereit; der Kasten zeigt sie mit <code>cat</code></td>
+</tr>
+<tr>
+<td>nach den Abschnitten Optionen, UUID und Label, fstab</td>
+<td>—</td>
+<td><code>daten</code> wird wieder ausgehängt, damit die nächsten Kästen passen</td>
+</tr>
+<tr>
+<td>am Ende</td>
+<td>fstab-Zeilen und Mount-Unit bleiben; dafür legt man sie an</td>
+<td>alles wird zurückgenommen (<a href="#aufraeumen">Aufräumen</a>), weil die Übungsplatte später neu aufgeteilt wird; sonst wartet der nächste Start auf <code>daten</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> stehen in den <a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Übungen</a>: Kennungen ansehen, Einhängen und Verdecken, <code>target is busy</code>, nur lesen, eine fstab-Zeile, ein Stick für Benutzer, eine eigene Mount-Unit.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, eine Option oder einen Pfad tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a104_ka_03-dateisysteme-ein-und-aushaengen.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · fstab-Zeile und Optionen · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/fstab</code></td>
+<td>die Soll-Liste für den Start: eine Zeile je Dateisystem, sechs Felder</td>
+<td><a href="#fstab">fstab</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Einhängepunkt</td>
+<td>ein vorhandenes Verzeichnis; was darin lag, ist verdeckt, solange etwas eingehängt ist</td>
+<td><a href="#mount">mount</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/mnt</code></td>
+<td>Einhängepunkte für das, was der Administrator von Hand einhängt</td>
+<td><a href="#media">/media</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/media/BENUTZER/LABEL</code></td>
+<td>dort hängt der Desktop Wechseldatenträger ein; Red Hat: <code>/run/media/BENUTZER/LABEL</code></td>
+<td><a href="#media">/media</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>im Dateisystem selbst</td>
+<td>Label und UUID, vergeben bei <code>mkfs</code></td>
+<td><a href="#uuid-label">UUID und Label</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/systemd/system/</code></td>
+<td>eigene Mount-Units, etwa <code>mnt-sicherung.mount</code></td>
+<td><a href="#eine-eigene-mount-unit">Eigene Mount-Unit</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/etc/systemd/system/multi-user.target.wants/</code></td>
+<td>der Link, den <code>systemctl enable</code> anlegt</td>
+<td><a href="#eine-eigene-mount-unit">Eigene Mount-Unit</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/proc/mounts</code></td>
+<td>die Ist-Liste des Kernels: was gerade eingehängt ist</td>
+<td><a href="#was-ist-eingehaengt">Was ist eingehängt?</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/etc/mtab</code></td>
+<td>heute ein symbolischer Link auf <code>/proc/self/mounts</code></td>
+<td><a href="#was-ist-eingehaengt">Was ist eingehängt?</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/dev/disk/by-uuid/</code>, <code>/dev/disk/by-label/</code>, <code>/dev/disk/by-id/</code></td>
+<td>symbolische Links auf die Gerätedateien, etwa <code>daten -&gt; ../../sda1</code></td>
+<td><a href="#blkid-kennungen-anzeigen">blkid</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>merken</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mount GERÄT VERZ</code></td>
+<td>einhängen; den Typ erkennt <code>mount</code> meist selbst</td>
+<td>braucht root, außer mit <code>user</code> in der fstab</td>
+<td><a href="#mount">mount</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>mount -t TYP GERÄT VERZ</code></td>
+<td>den Typ vorgeben</td>
+<td>—</td>
+<td><a href="#mount">mount</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>mount -o OPT,OPT GERÄT VERZ</code></td>
+<td>mit Optionen einhängen</td>
+<td>Komma, kein Leerzeichen</td>
+<td><a href="#optionen">Optionen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>mount</code></td>
+<td>alle eingehängten Dateisysteme zeigen</td>
+<td><code>GERÄT on VERZ type TYP (OPTIONEN)</code></td>
+<td><a href="#was-ist-eingehaengt">Was ist eingehängt?</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>mount -a</code></td>
+<td>alle fstab-Zeilen ohne <code>noauto</code> einhängen</td>
+<td>der Test nach jeder Änderung</td>
+<td><a href="#fstab">fstab</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>mount VERZ</code>, <code>mount GERÄT</code></td>
+<td>einhängen; den Rest liest <code>mount</code> aus der fstab</td>
+<td>nur mit fstab-Zeile</td>
+<td><a href="#fstab">fstab</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>mount LABEL=daten VERZ</code>, <code>mount UUID=… VERZ</code></td>
+<td>über Label bzw. UUID einhängen</td>
+<td>kurz <code>mount -L daten VERZ</code>, <code>mount -U … VERZ</code></td>
+<td><a href="#mit-label-und-uuid-einhaengen">Label und UUID</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>umount VERZ</code>, <code>umount GERÄT</code></td>
+<td>aushängen</td>
+<td><code>umount</code>, nicht <code>unmount</code></td>
+<td><a href="#umount">umount</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>blkid</code>, <code>blkid GERÄT</code></td>
+<td><code>LABEL</code>, <code>UUID</code> und <code>TYPE</code> zeigen</td>
+<td>mit <code>sudo</code></td>
+<td><a href="#blkid-kennungen-anzeigen">blkid</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>lsblk</code></td>
+<td>Baum der Platten mit Einhängepunkten</td>
+<td>Spalte <code>MOUNTPOINTS</code></td>
+<td><a href="#eine-eigene-zeile-eintragen">fstab</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>mount -t ext4</code></td>
+<td>nur diesen Typ auflisten; mehrere mit Komma</td>
+<td>ohne Gerät filtert <code>-t</code></td>
+<td><a href="#was-ist-eingehaengt">Was ist eingehängt?</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>mount -o remount,ro VERZ</code></td>
+<td>Optionen ändern, ohne auszuhängen</td>
+<td>—</td>
+<td><a href="#optionen">Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>mount -r</code>, <code>mount -w</code></td>
+<td>dasselbe wie <code>-o ro</code>, <code>-o rw</code></td>
+<td>nicht <code>-ro</code></td>
+<td><a href="#optionen">Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>lsof VERZ</code></td>
+<td>wer hält das Dateisystem fest?</td>
+<td>bei <code>target is busy</code></td>
+<td><a href="#umount">umount</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>lsblk -f</code></td>
+<td>dazu <code>FSTYPE</code>, <code>LABEL</code>, <code>UUID</code></td>
+<td>ohne <code>sudo</code></td>
+<td><a href="#blkid-kennungen-anzeigen">blkid</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>blkid -L NAME</code>, <code>blkid -U UUID</code></td>
+<td>das Gerät zu einer Kennung</td>
+<td>—</td>
+<td><a href="#blkid-kennungen-anzeigen">blkid</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>findmnt</code>, <code>findmnt VERZ</code></td>
+<td>eingehängte Dateisysteme als Baum bzw. eines</td>
+<td>—</td>
+<td><a href="#was-ist-eingehaengt">Was ist eingehängt?</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>findmnt --verify</code></td>
+<td>die fstab prüfen, ohne einzuhängen</td>
+<td>—</td>
+<td><a href="#fstab">fstab</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl daemon-reload</code></td>
+<td>fstab und Unit-Dateien neu einlesen</td>
+<td>hängt nichts ein</td>
+<td><a href="#fstab">fstab</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl start NAME.mount</code>, <code>stop</code></td>
+<td>sofort ein- bzw. aushängen</td>
+<td>gilt bis zum Neustart</td>
+<td><a href="#eine-eigene-mount-unit">Eigene Mount-Unit</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl enable NAME.mount</code></td>
+<td>bei jedem Start einhängen</td>
+<td>nicht sofort</td>
+<td><a href="#eine-eigene-mount-unit">Eigene Mount-Unit</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl status NAME.mount</code></td>
+<td>Zustand und Herkunft zeigen</td>
+<td><code>(/etc/fstab; generated)</code> = aus der fstab</td>
+<td><a href="#mount-units">Mount-Units</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>fstab-Zeile und Optionen</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Feld oder Option</th>
+<th>wirkt</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GERÄT EINHÄNGEPUNKT TYP OPTIONEN DUMP PASS</code></td>
+<td>die sechs Felder, genau in dieser Reihenfolge</td>
+<td><a href="#fstab">fstab</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Feld 1</td>
+<td><code>/dev/sda1</code>, <code>UUID=…</code> oder <code>LABEL=…</code></td>
+<td><a href="#fstab">fstab</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Feld 5, dump</td>
+<td><code>0</code>: kein Sichern mit <code>dump</code></td>
+<td><a href="#fstab">fstab</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Feld 6, pass</td>
+<td><code>1</code> Wurzel, <code>2</code> andere, <code>0</code> keine Prüfung</td>
+<td><a href="#fstab">fstab</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>defaults</code></td>
+<td>= <code>rw,suid,dev,exec,auto,nouser,async</code></td>
+<td><a href="#optionen">Optionen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>ro</code>, <code>rw</code></td>
+<td>nur lesen; lesen und schreiben</td>
+<td><a href="#optionen">Optionen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>auto</code>, <code>noauto</code></td>
+<td>beim Start und bei <code>mount -a</code> einhängen bzw. nicht</td>
+<td><a href="#optionen">Optionen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>user</code>, <code>users</code>, <code>nouser</code></td>
+<td>Benutzer dürfen einhängen; aushängen: nur derselbe · jeder · nur root</td>
+<td><a href="#user">Wechseldatenträger</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>exec</code>/<code>noexec</code>, <code>suid</code>/<code>nosuid</code>, <code>dev</code>/<code>nodev</code></td>
+<td>Programme, SUID-Bits, Gerätedateien wirken bzw. nicht</td>
+<td><a href="#optionen">Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>relatime</code>, <code>noatime</code></td>
+<td>Zugriffszeit selten bzw. nie schreiben</td>
+<td><a href="#optionen">Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sync</code>, <code>async</code></td>
+<td>sofort bzw. gepuffert schreiben</td>
+<td><a href="#optionen">Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>nofail</code></td>
+<td>der Start läuft weiter, wenn das Gerät fehlt</td>
+<td><a href="#fstab">fstab</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>errors=remount-ro</code></td>
+<td>bei einem Fehler nur noch lesbar (ext)</td>
+<td><a href="#fstab">fstab</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>UUID=… none swap sw 0 0</code></td>
+<td>Swap beim Start einschalten</td>
+<td><a href="#fstab">fstab</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>#</code> am Zeilenanfang</td>
+<td>Kommentar</td>
+<td><a href="#fstab">fstab</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>von Hand eingehängt gilt bis <code>umount</code> oder Neustart</td>
+<td>dauerhaft: fstab-Zeile oder <code>systemctl enable</code></td>
+<td><a href="#werkzeug-schritt">Gesamtbild</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Gerätenamen können sich ändern, Label und UUID nicht</td>
+<td><code>/dev/sda1</code> heißt morgen vielleicht <code>/dev/sdb1</code></td>
+<td><a href="#uuid-label">UUID und Label</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>die UUID würfelt <code>mkfs</code>, das Label vergibst du</td>
+<td><code>mkfs.ext4 -L daten</code>, bei vfat <code>-n</code></td>
+<td><a href="#uuid-label">UUID und Label</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>user</code> und <code>users</code> schließen <code>noexec,nosuid,nodev</code> ein</td>
+<td><code>findmnt</code> zeigt sie, obwohl die Zeile nur <code>user</code> nennt</td>
+<td><a href="#user">Wechseldatenträger</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Stick für Benutzer</td>
+<td><code>LABEL=STICK /mnt/stick vfat noauto,user 0 0</code>, dann <code>mount /mnt/stick</code></td>
+<td><a href="#user">Wechseldatenträger</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>systemd macht aus jeder fstab-Zeile eine Unit</td>
+<td><code>/boot</code> → <code>boot.mount</code>; die Swap-Zeile → <code>.swap</code></td>
+<td><a href="#mount-units">Mount-Units</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Name einer Mount-Unit</td>
+<td>Pfad ohne den ersten <code>/</code>, jeder weitere <code>/</code> → <code>-</code>, Endung <code>.mount</code>: <code>/mnt/sicherung</code> → <code>mnt-sicherung.mount</code></td>
+<td><a href="#mount-units">Mount-Units</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Inhalt einer Mount-Unit</td>
+<td><code>[Unit]</code> <code>Description=</code> · <code>[Mount]</code> <code>What=</code>, <code>Where=</code>, <code>Type=</code>, <code>Options=</code> · <code>[Install]</code> <code>WantedBy=multi-user.target</code></td>
+<td><a href="#eine-eigene-mount-unit">Eigene Mount-Unit</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>nach jeder fstab-Änderung</td>
+<td><code>systemctl daemon-reload</code>, <code>findmnt --verify</code>, <code>mount -a</code></td>
+<td><a href="#fstab">fstab</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>.automount</code></td>
+<td>gleicher Name wie die <code>.mount</code>, die daneben liegen muss; <code>[Automount]</code> mit <code>Where=</code>; hängt beim ersten Zugriff ein</td>
+<td><a href="#eine-eigene-mount-unit">Eigene Mount-Unit</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>relatime</code></td>
+<td>die Zugriffszeit wird nur geschrieben, wenn sie älter ist als die letzte Änderung oder als 24 Stunden</td>
+<td><a href="#optionen">Optionen</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>unmount</code></strong> — falsch: Der Befehl heißt <code>umount</code>.</li>
+<li><strong><code>mount -ro</code>, <code>mount -rw</code></strong> — falsch: <code>-r</code> bzw. <code>-o ro</code>, <code>-w</code> bzw. <code>-o rw</code>. <code>-ro</code> liest <code>mount</code> als <code>-r</code> und <code>-o</code>, und <code>-o</code> schluckt das nächste Wort.</li>
+<li><strong><code>noauto</code></strong> — nicht beim Start und nicht bei <code>mount -a</code>, aber von Hand.</li>
+<li><strong>„<code>pass</code> ist meist <code>0</code>“</strong> — falsch: Wurzel <code>1</code>, andere zu prüfende <code>2</code>; <code>0</code> nur ohne Prüfung (XFS, Btrfs, Swap).</li>
+<li><strong>fstab-Zeile mit vier Feldern, Option <code>errors</code> ohne Wert</strong> — <code>errors</code> braucht einen Wert, etwa <code>errors=remount-ro</code>. Fehlen Feld 5 und 6, gelten sie als <code>0</code>; die Wurzel soll aber <code>pass</code> <code>1</code> haben.</li>
+<li><strong>„Jedes Lesen schreibt die Zugriffszeit“</strong> — falsch: Vorgabe ist <code>relatime</code>.</li>
+<li><strong>„<code>user</code> erlaubt nur das Einhängen“</strong> — unvollständig: <code>user</code> schließt <code>noexec</code>, <code>nosuid</code>, <code>nodev</code> ein, und aushängen darf nur derselbe Benutzer; bei <code>users</code> jeder.</li>
+<li><strong><code>mount UUID=… VERZ</code> als normaler Benutzer</strong> — falsch: Ohne fstab-Zeile mit <code>user</code> braucht <code>mount</code> root.</li>
+<li><strong>„<code>umount -a</code> hängt aus, was in der fstab steht“</strong> — falsch: alle eingehängten Dateisysteme.</li>
+<li><strong>Gerätename in der fstab</strong> — nach dem Umstecken womöglich falsch; besser <code>UUID=</code> oder <code>LABEL=</code>.</li>
+<li><strong>„Mit der GUID der Platte wählt man, was eingehängt wird“</strong> — falsch: Dazu dient die UUID des Dateisystems (<code>UUID=</code>).</li>
+<li><strong>„<code>systemctl daemon-reload</code> startet systemd neu“</strong> — falsch: Es liest fstab und Unit-Dateien neu und hängt nichts ein.</li>
+<li><strong>„<code>enable</code> hängt dauerhaft und sofort ein“</strong> — falsch: <code>enable</code> wirkt ab dem nächsten Start; sofort hängt <code>start</code> ein.</li>
+<li><strong>„<code>What=</code> muss <code>/dev/disk/by-uuid/…</code> sein“</strong> — falsch: Jeder Gerätepfad geht, auch <code>/dev/disk/by-label/sicherung</code>.</li>
+<li><strong>Name der Mount-Unit frei gewählt</strong> — systemd lehnt sie ab: <code>/mnt/sicherung</code> → <code>mnt-sicherung.mount</code>.</li>
+<li><strong>„Wechseldatenträger landen immer unter <code>/media/BENUTZER</code>“</strong> — Red Hat, Rocky und openSUSE nehmen <code>/run/media/BENUTZER</code>.</li>
+</ul>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: vom Dateisystem in den Verzeichnisbaum</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, wie die Stücke zusammengehören; jedes Kapitel danach nennt seinen Schritt. Das Bild: drei Dateisysteme der Platte <code>sda</code> und vier Wege, auf denen sie in den Baum kommen, sofort (4) oder bei jedem Start (7).</p>
+<figure class="schema">
+<svg viewBox="0 0 680 320" role="img" aria-label="Oben der Verzeichnisbaum: die Wurzel /, darunter /mnt und darunter die drei Einhängepunkte /mnt/daten, /mnt/stick und /mnt/sicherung. Unten die drei Dateisysteme der Platte sda: sda1 mit ext4 daten, sda2 mit vfat STICK, sda3 mit ext4 sicherung. Pfeile führen von jedem Dateisystem hoch zu seinem Einhängepunkt. daten: von Hand mit mount, Schritt 4, und über die fstab-Zeile bei jedem Start, Schritt 7. STICK: ein normaler Benutzer hängt es ein, dank der Option user, Schritt 4. sicherung: über die Mount-Unit mnt-sicherung.mount, sofort mit systemctl start, Schritt 4, und bei jedem Start nach systemctl enable, Schritt 7. Durchgezogene Pfeile wirken sofort, gestrichelte bei jedem Start.">
+<defs><marker id="pfeil1043" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g stroke="#5E6A80" stroke-width="1.5" fill="none">
+<line x1="340" y1="40" x2="340" y2="60"/>
+<line x1="340" y1="86" x2="130" y2="110"/>
+<line x1="340" y1="86" x2="340" y2="110"/>
+<line x1="340" y1="86" x2="555" y2="110"/>
+</g>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="310" y="14" width="60" height="26" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="340" y="32" font-size="12">/</text>
+<rect x="300" y="60" width="80" height="26" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="340" y="78">/mnt</text>
+<rect x="50" y="110" width="160" height="42" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="130" y="128">/mnt/daten</text><text x="130" y="144" font-size="10" fill="#C4CAD9">fstab: … 0 2</text>
+<rect x="260" y="110" width="160" height="42" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="340" y="128">/mnt/stick</text><text x="340" y="144" font-size="10" fill="#C4CAD9">fstab: noauto,user</text>
+<rect x="470" y="110" width="170" height="42" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="555" y="128">/mnt/sicherung</text><text x="555" y="144" font-size="10" fill="#C4CAD9">mnt-sicherung.mount</text>
+<rect x="50" y="240" width="160" height="42" rx="3" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="130" y="257">sda1</text><text x="130" y="273" font-size="10" fill="#C4CAD9">ext4 daten</text>
+<rect x="260" y="240" width="160" height="42" rx="3" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="340" y="257">sda2</text><text x="340" y="273" font-size="10" fill="#C4CAD9">vfat STICK</text>
+<rect x="470" y="240" width="170" height="42" rx="3" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="555" y="257">sda3</text><text x="555" y="273" font-size="10" fill="#C4CAD9">ext4 sicherung</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1043)">
+<line x1="100" y1="238" x2="100" y2="155"/>
+<line x1="340" y1="238" x2="340" y2="155"/>
+<line x1="505" y1="238" x2="505" y2="155"/>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#pfeil1043)">
+<line x1="170" y1="238" x2="170" y2="155"/>
+<line x1="585" y1="238" x2="585" y2="155"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#E9AE93">
+<text x="106" y="200">④ mount</text>
+<text x="176" y="200" fill="#7FC8A9">⑦ fstab</text>
+<text x="346" y="200">④ als Benutzer</text>
+<text x="511" y="200">④ start</text>
+<text x="591" y="200">⑦ enable</text>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="340" y="298" text-anchor="middle">Platte sda</text>
+<text x="20" y="314">durchgezogen: sofort, bis zum Neustart (④) · gestrichelt: bei jedem Start (⑦)</text>
+</g>
+</svg>
+<figcaption>Drei Dateisysteme, drei Einhängepunkte, vier Wege. daten hängt von Hand mit mount ein (4) und über seine fstab-Zeile bei jedem Start (7). STICK hängt ein normaler Benutzer ein, dank der Option user (4). sicherung kommt über die Mount-Unit: systemctl start hängt sofort ein (4), systemctl enable bei jedem Start (7). Rot: ein Befehl, den du aufrufst. Grün: die fstab, in der du änderst. Grau: die Dateisysteme, die nur eingehängt werden.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen einen <strong>Befehl</strong>, eine <strong>Datei</strong> oder einen <strong>Ort</strong>, andere eine <strong>Kennung</strong>, eine <strong>Einstellung</strong> oder eine <strong>Gattung</strong>. Die Übersicht ordnet sie; das Bild ist ein Haus.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Verzeichnisbaum (directory tree)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Der eine Baum ab <code>/</code>, in dem jedes eingehängte Dateisystem erscheint</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/</code>, <code>/mnt</code></dd></div><div><dt>Im Bild</dt><dd>das Haus</dd></div><div><dt>Mehr in</dt><dd><a href="#mount">mount</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Einhängen (mount), <code>mount</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Schließt ein Dateisystem an ein Verzeichnis an</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>mount /dev/sda1 /mnt/daten</code></dd></div><div><dt>Im Bild</dt><dd>ein Zimmer an eine Tür anschließen</dd></div><div><dt>Mehr in</dt><dd><a href="#mount">mount</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Einhängepunkt (mount point)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Ein vorhandenes Verzeichnis, an dem das Dateisystem erscheint</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/mnt/daten</code></dd></div><div><dt>Im Bild</dt><dd>die Tür</dd></div><div><dt>Mehr in</dt><dd><a href="#mount">mount</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Aushängen (unmount), <code>umount</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Löst die Verbindung; scheitert, solange jemand das Dateisystem benutzt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>umount /mnt/daten</code></dd></div><div><dt>Im Bild</dt><dd>das Zimmer wieder abkoppeln</dd></div><div><dt>Mehr in</dt><dd><a href="#umount">umount</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>lsof</code> (list open files)<span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Zeigt, wer ein Dateisystem benutzt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>lsof /mnt/daten</code></dd></div><div><dt>Im Bild</dt><dd>wer noch im Zimmer steht</dd></div><div><dt>Mehr in</dt><dd><a href="#umount">umount</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Einhängeoption (mount option)<span class="steckbrief-art">Einstellung</span></p><p class="steckbrief-text">Wie eingehängt wird</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ro</code>, <code>noexec</code>, <code>defaults</code></dd></div><div><dt>Im Bild</dt><dd>die Hausordnung des Zimmers</dd></div><div><dt>Mehr in</dt><dd><a href="#optionen">Optionen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Gerätename (device name)</p><p class="steckbrief-text"><strong>Datei</strong> unter <code>/dev</code>; kann sich beim Umstecken ändern</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/dev/sda1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#uuid-label">UUID und Label</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">UUID, Label</p><p class="steckbrief-text"><strong>Kennungen</strong> im Dateisystem: eine gewürfelte Nummer, ein selbst vergebener Name</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>UUID=4f3c9a52-…</code>, <code>LABEL=daten</code></dd></div><div><dt>Im Bild</dt><dd>Seriennummer und Namensschild des Zimmers</dd></div><div><dt>Mehr in</dt><dd><a href="#uuid-label">UUID und Label</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>blkid</code> (block device identifier)<span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Liest Label, UUID und Typ</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>blkid /dev/sda1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#blkid-kennungen-anzeigen">blkid</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/proc/mounts</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Die Ist-Liste des Kernels: was gerade eingehängt ist; <code>findmnt</code> zeigt sie</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/dev/sda1 /mnt/daten ext4 rw,relatime 0 0</code></dd></div><div><dt>Mehr in</dt><dd><a href="#was-ist-eingehaengt">Was ist eingehängt?</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/fstab</code> (file system table)<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Die Soll-Liste für den Start, sechs Felder je Zeile</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>LABEL=daten /mnt/daten ext4 defaults 0 2</code></dd></div><div><dt>Im Bild</dt><dd>der Belegungsplan</dd></div><div><dt>Mehr in</dt><dd><a href="#fstab">fstab</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Wechseldatenträger (removable media)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Datenträger zum Anstecken und Abziehen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>USB-Stick, DVD</dd></div><div><dt>Mehr in</dt><dd><a href="#user">Wechseldatenträger</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Option <code>user</code></p><p class="steckbrief-text"><strong>Einstellung</strong> in der fstab: normale Benutzer dürfen einhängen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>LABEL=STICK /mnt/stick vfat noauto,user 0 0</code></dd></div><div><dt>Im Bild</dt><dd>ein Schlüssel für jeden Bewohner</dd></div><div><dt>Mehr in</dt><dd><a href="#user">Wechseldatenträger</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/mnt</code>, <code>/media</code><span class="steckbrief-art">Orte</span></p><p class="steckbrief-text"><code>/mnt</code> für Eingehängtes von Hand, <code>/media/BENUTZER/LABEL</code> für Wechseldatenträger am Desktop</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/mnt/daten</code>, <code>/media/cdrom0</code></dd></div><div><dt>Mehr in</dt><dd><a href="#media">/media</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">systemd<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Der erste Prozess; hängt beim Start nach der fstab ein</p><dl class="steckbrief-fakten"><div><dt>Im Bild</dt><dd>der Hausmeister</dd></div><div><dt>Mehr in</dt><dd><a href="#mount-units">Mount-Units</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Unit, Mount-Unit (mount unit)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Was systemd verwaltet; eine Mount-Unit ist die Art für einen Einhängepunkt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>boot.mount</code>, <code>mnt-sicherung.mount</code></dd></div><div><dt>Im Bild</dt><dd>ein Auftrag an den Hausmeister</dd></div><div><dt>Mehr in</dt><dd><a href="#mount-units">Mount-Units</a></dd></div></dl></section></div>
+<p>Zwei Paare hält man leicht für dasselbe: Einhängepunkt (ein gewöhnliches Verzeichnis) und Dateisystem (der Inhalt, der dort erscheint); Unit (die Gattung) und Mount-Unit (eine Art davon, nur für Einhängepunkte).</p>
+<h3 id="ablauf">Der Ablauf in sieben Schritten</h3>
+<p>Der Weg von der leeren Platte zum laufenden System ist eine Staffel mit denselben Schritten wie in <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#gesamtbild">104.1 › Das Gesamtbild</a>. Dieser Text schaut auf Schritt 4, das Einhängen, und Schritt 7, das Einhängen beim Start:</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr staffel-nr--breit">vorher</span><div class="staffel-inhalt"><p class="staffel-wer"><code>lsblk</code>, <code>blkid</code></p><p class="staffel-text">Nachsehen, was da ist und wie es heißt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>lsblk -f /dev/sda</code></dd></div><div><dt>Mehr in</dt><dd><a href="#uuid-label">UUID und Label</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">1</span><div class="staffel-inhalt"><p class="staffel-wer"><code>parted … mklabel</code></p><p class="staffel-text">Eine leere <strong>Partitionstabelle</strong> anlegen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sda</code>: GPT</dd></div><div><dt>Mehr in</dt><dd><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#parted">104.1 › parted</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">2</span><div class="staffel-inhalt"><p class="staffel-wer"><code>parted … mkpart</code></p><p class="staffel-text"><strong>Partitionen</strong> eintragen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sda1</code> bis <code>sda3</code></dd></div><div><dt>Mehr in</dt><dd><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#parted">104.1 › parted</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer"><code>mkfs.TYP</code></p><p class="staffel-text">Ein <strong>Dateisystem</strong> anlegen; es bekommt UUID und Label</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>daten</code>, <code>STICK</code>, <code>sicherung</code></dd></div><div><dt>Mehr in</dt><dd><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mkfs">104.1 › mkfs</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr"><strong>4</strong></span><div class="staffel-inhalt"><p class="staffel-wer"><code>mount</code>, <code>umount</code>; ein Benutzer dank <code>user</code>; <code>systemctl start</code></p><p class="staffel-text"><strong>einhängen</strong>, rückwärts aushängen; gilt bis zum Neustart</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>mount /dev/sda1 /mnt/daten</code></dd></div><div><dt>Mehr in</dt><dd><a href="#mount">mount</a>, <a href="#umount">umount</a>, <a href="#optionen">Optionen</a>, <a href="#user">Benutzer</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">5</span><div class="staffel-inhalt"><p class="staffel-wer"><code>df</code>, <code>du</code></p><p class="staffel-text"><strong>benutzen und überwachen</strong> — nur eingehängt</p><dl class="steckbrief-fakten"><div><dt>Mehr in</dt><dd><a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html#df">104.2 › df</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">6</span><div class="staffel-inhalt"><p class="staffel-wer"><code>fsck</code>, <code>xfs_repair</code></p><p class="staffel-text"><strong>prüfen und reparieren</strong> — nur ausgehängt</p><dl class="steckbrief-fakten"><div><dt>Mehr in</dt><dd><a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html#fsck">104.2 › fsck</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr"><strong>7</strong></span><div class="staffel-inhalt"><p class="staffel-wer">systemd</p><p class="staffel-text"><strong>beim Start</strong> <code>/etc/fstab</code> lesen: aus jeder Zeile eine Mount-Unit machen, laut <code>pass</code> prüfen, einhängen, Swap einschalten</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>LABEL=daten /mnt/daten ext4 defaults 0 2</code></dd></div><div><dt>Mehr in</dt><dd><a href="#fstab">fstab</a>, <a href="#mount-units">Mount-Units</a></dd></div></dl></div></li></ol>
+<p>Was <code>mount</code> von Hand einhängt (4), ist nach einem Neustart nicht mehr eingehängt. Dauerhaft macht es Schritt 7; selbst tust du dafür nur eines: eine Zeile in <code>/etc/fstab</code> eintragen oder eine Mount-Unit aktivieren. Beim Start prüft systemd (6) vor dem Einhängen (4), beides innerhalb von Schritt 7; die Wurzel <code>/</code> hat dann schon der Kernel eingehängt (<a href="a102_lt_01-festplattenaufteilung-planen.html#ablauf">102.1 › Der Ablauf</a>). Das sind nicht die Startschritte aus 102.1. Den Schwerpunkt auf 1 bis 3 legt <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#gesamtbild">104.1</a>, auf 5 und 6 <a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html#gesamtbild">104.2</a>.</p>
+<p>⚠️ vor Einsatz verifizieren: Dass systemd beim Start jede Zeile mit <code>pass</code> ≠ 0 direkt vor ihrem eigenen Einhängen prüft, belegen weder systemd.mount(5) noch das Labor; Grundlage ist der Quelltext von systemd (Stand 26.11.2026).</p>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: systemd liest <code>pass</code> nur als „prüfen ja oder nein“; die Reihenfolge zwischen <code>1</code> und <code>2</code> verwirft es, nur <code>/</code> prüft es vor allen anderen (systemd-fstab-generator(8)). Die klassische Lesart <code>1</code> Wurzel, <code>2</code> andere, <code>0</code> keine Prüfung bleibt richtig.</p>
+<p>Die Schritte 1 bis 3 für die Platte <code>sda</code>, mit den Befehlen aus <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#parted">104.1 › parted</a> und <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mkfs">104.1 › mkfs</a>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo parted /dev/sda mklabel gpt</span></span>
+<span class="t-zeile t-aus">Information: You may need to update /etc/fstab.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo parted /dev/sda mkpart daten 1MiB 1025MiB</span></span>
+<span class="t-zeile t-aus">Information: You may need to update /etc/fstab.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo parted /dev/sda mkpart stick 1025MiB 1537MiB</span></span>
+<span class="t-zeile t-aus">Information: You may need to update /etc/fstab.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo parted /dev/sda mkpart sicherung 1537MiB 2561MiB</span></span>
+<span class="t-zeile t-aus">Information: You may need to update /etc/fstab.</span></code></pre></div>
+<!--lab sudo udevadm settle-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.ext4 -q -L daten -U 4f3c9a52-7b1e-4d6a-9c2b-0e5f8a1d3b77 /dev/sda1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.vfat -n STICK -i 1A2B3C4D /dev/sda2</span></span>
+<span class="t-zeile t-aus">mkfs.fat 4.2 (2021-01-31)</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.ext4 -q -L sicherung /dev/sda3</span></span></code></pre></div>
+<!--lab sudo udevadm settle-->
+
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>-q</code></div><div class="legende-text">still, ohne Meldungen</div></div><div class="legende-zeile"><div class="legende-ding"><code>-U UUID</code> (ext4), <code>-i NUMMER</code> (vfat)</div><div class="legende-text">die UUID vorgeben, die <code>mkfs</code> sonst würfelt</div></div></div>
+<p><code>daten</code>, <code>stick</code> und <code>sicherung</code> aus <code>mkpart</code> sind die Namen der <strong>Partitionen</strong>. <code>mount</code> und die fstab benutzen das <strong>Label</strong> des Dateisystems aus <code>mkfs</code> (<code>-L</code>, bei vfat <code>-n</code>).</p>
+<h3 id="werkzeug-schritt">Welcher Weg gilt wie lange?</h3>
+<p>Das Bild oben zeigt die vier Wege; die Übersicht nennt dazu, wer einhängt und wie lange es gilt:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Weg</th>
+<th>Schritt</th>
+<th>wer hängt ein</th>
+<th>gilt bis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mount GERÄT VERZ</code></td>
+<td>4</td>
+<td>root, von Hand</td>
+<td><code>umount</code> oder Neustart</td>
+</tr>
+<tr>
+<td>Zeile in <code>/etc/fstab</code></td>
+<td>7</td>
+<td>systemd, über eine erzeugte Mount-Unit</td>
+<td>dauerhaft: bei jedem Start</td>
+</tr>
+<tr>
+<td>fstab-Zeile mit <code>noauto,user</code></td>
+<td>4</td>
+<td>ein normaler Benutzer: <code>mount /mnt/stick</code></td>
+<td><code>umount</code>; beim Start nicht</td>
+</tr>
+<tr>
+<td>Stick einstecken am Desktop</td>
+<td>4</td>
+<td>die Desktop-Umgebung</td>
+<td>Aushängen</td>
+</tr>
+<tr>
+<td>eigene Mount-Unit, <code>systemctl start</code></td>
+<td>4</td>
+<td>systemd</td>
+<td><code>systemctl stop</code> oder Neustart</td>
+</tr>
+<tr>
+<td>eigene Mount-Unit, <code>systemctl enable</code></td>
+<td>7</td>
+<td>systemd</td>
+<td>dauerhaft: ab dem nächsten Start</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Einhängepunkt und Dateisystem</td>
+<td><code>/mnt/daten</code>: ein Verzeichnis, die Tür</td>
+<td><code>daten</code> auf <code>sda1</code>: das Zimmer dahinter</td>
+</tr>
+<tr>
+<td><code>/etc/fstab</code> und <code>/proc/mounts</code></td>
+<td>Soll-Liste für den Start; du änderst sie</td>
+<td>Ist-Liste: was gerade eingehängt ist; der Kernel führt sie</td>
+</tr>
+<tr>
+<td><code>mount</code> und fstab-Zeile</td>
+<td>hängt sofort ein, bis zum Neustart (4)</td>
+<td>hängt bei jedem Start ein (7)</td>
+</tr>
+<tr>
+<td><code>mount -a</code> und <code>systemctl daemon-reload</code></td>
+<td>hängt jetzt alle fstab-Zeilen ohne <code>noauto</code> ein</td>
+<td>lässt systemd die fstab neu lesen; hängt nichts ein</td>
+</tr>
+<tr>
+<td><code>systemctl start</code> und <code>enable</code></td>
+<td>hängt sofort ein (4)</td>
+<td>hängt ab dem nächsten Start bei jedem Start ein (7)</td>
+</tr>
+<tr>
+<td><code>noauto</code> und <code>nofail</code></td>
+<td>beim Start gar nicht einhängen</td>
+<td>einhängen; fehlt das Gerät, läuft der Start weiter</td>
+</tr>
+<tr>
+<td><code>user</code> und <code>users</code></td>
+<td>aushängen darf nur, wer eingehängt hat (und root)</td>
+<td>aushängen darf jeder</td>
+</tr>
+<tr>
+<td><code>/mnt</code> und <code>/media</code></td>
+<td>für das, was der Administrator von Hand einhängt</td>
+<td>dort hängt der Desktop Wechseldatenträger ein</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>③ Dateisystem mit Label und UUID → ④ <code>mount</code> an einen Einhängepunkt, bis zum Neustart → ⑦ Zeile <code>LABEL=…</code> oder <code>UUID=…</code> in <code>/etc/fstab</code>: systemd macht eine Mount-Unit daraus, prüft laut <code>pass</code> und hängt bei jedem Start ein.</p>
+</blockquote>
+<h2 id="mount" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Einhängen: <code>mount</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 im <a href="#gesamtbild">Gesamtbild</a>: Ein Dateisystem wird an einen Einhängepunkt angeschlossen. Labor-Gang: <a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Übungen 104.3.02 und 03</a>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>Einhängen (mount)</strong> schließt ein Dateisystem an ein vorhandenes Verzeichnis an, den <strong>Einhängepunkt (mount point)</strong>. Bis zum Aushängen zeigt das Verzeichnis den Inhalt des Dateisystems; was vorher darin lag, ist verdeckt.</p>
+</blockquote>
+<p>Der Einhängepunkt muss vorher existieren. Für Dateisysteme, die man von Hand einhängt, ist <code>/mnt</code> vorgesehen (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#oberste-ebene">104.7 › oberste Ebene</a>). Der Kasten legt <code>/mnt/daten</code> an und darin mit <code>touch</code> eine leere Datei (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#anlegen">103.3 › touch</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkdir /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo touch /mnt/daten/darunter.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /mnt/daten</span></span>
+<span class="t-zeile t-aus">darunter.txt</span></code></pre></div>
+<p>Jetzt hängt <strong><code>mount GERÄT VERZEICHNIS</code></strong> das ext4 <code>daten</code> dort ein. GERÄT ist die Gerätedatei der Partition (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#lsblk">104.1 › Gerätenamen</a>), VERZEICHNIS der Einhängepunkt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount /dev/sda1 /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /mnt/daten</span></span>
+<span class="t-zeile t-aus">lost+found</span></code></pre></div>
+<p><code>darunter.txt</code> ist verschwunden; <code>lost+found</code> legt <code>mkfs</code> in jedem ext-Dateisystem an. Die alte Datei ist nicht gelöscht, nur verdeckt. Nach dem Aushängen ist sie wieder da (<a href="#umount">umount</a>).</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Einhängen verdeckt, Aushängen deckt wieder auf.</p>
+</blockquote>
+<p>Den Typ hat <code>mount</code> selbst erkannt. Mit <strong><code>-t TYP</code></strong> gibt man ihn vor, falls die Erkennung nicht klappt: <code>sudo mount -t ext4 /dev/sda1 /mnt/daten</code>.</p>
+<p>Einhängen darf nur root, außer die fstab erlaubt es (<a href="#user">Wechseldatenträger</a>). Ohne <code>sudo</code> kommt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mount /dev/sda3 /mnt/daten</span></span>
+<span class="t-zeile t-aus">mount: /mnt/daten: must be superuser to use mount.</span>
+<span class="t-zeile t-aus">       dmesg(1) may have more information after failed mount system call.</span></code></pre></div>
+<p>Es zählt die erste Zeile: Nur der Superuser darf <code>mount</code> so benutzen (<em>must be superuser</em>).</p>
+<h3 id="was-ist-eingehaengt">Was ist eingehängt?</h3>
+<p><strong>Kurz vorweg.</strong> Was gerade eingehängt ist, führt der Kernel in einer Liste, der <strong>Ist-Liste</strong>. Du siehst sie unter vier Namen; alle zeigen dieselbe Liste, und du tippst <code>findmnt</code>:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>findmnt</code>, <code>findmnt VERZ</code></div><div class="legende-text">im Alltag: ob und wie etwas eingehängt ist</div></div><div class="legende-zeile"><div class="legende-ding"><code>mount</code> ohne Argumente</div><div class="legende-text">die ältere Form, eine lange Liste</div></div><div class="legende-zeile"><div class="legende-ding"><code>/proc/mounts</code></div><div class="legende-text">die Liste als Datei, für <code>grep</code> und Skripte</div></div><div class="legende-zeile"><div class="legende-ding"><code>/etc/mtab</code></div><div class="legende-text">alter Name, heute ein Link darauf; nur wiedererkennen</div></div></div>
+<p><strong><code>mount</code> ohne Argumente</strong> zeigt alle eingehängten Dateisysteme. Die Liste ist lang, denn dazu gehören besondere Dateisysteme ohne Platte wie <code>proc</code> und <code>sysfs</code>; der Kasten zeigt die ersten Zeilen:</p>
+<!--kurz 6-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mount</span></span>
+<span class="t-zeile t-aus">sysfs on /sys type sysfs (rw,nosuid,nodev,noexec,relatime)</span>
+<span class="t-zeile t-aus">proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)</span>
+<span class="t-zeile t-aus">udev on /dev type devtmpfs (rw,nosuid,relatime,size=1943260k,nr_inodes=485815,mode=755,inode64)</span>
+<span class="t-zeile t-aus">devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=600,ptmxmode=000)</span>
+<span class="t-zeile t-aus">tmpfs on /run type tmpfs (rw,nosuid,nodev,noexec,relatime,size=400788k,mode=755,inode64)</span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-root on / type ext4 (rw,relatime,errors=remount-ro)</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Jede Zeile hat die Form <code>GERÄT on EINHÄNGEPUNKT type TYP (OPTIONEN)</code></div><div class="legende-kopf"><span>Teil</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding">GERÄT</div><div class="legende-text">das Gerät; in der letzten Zeile das der Wurzel</div></div><div class="legende-zeile"><div class="legende-ding"><code>on</code> EINHÄNGEPUNKT</div><div class="legende-text">wo es erscheint, hier <code>/</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>type</code> TYP</div><div class="legende-text">der Dateisystemtyp</div></div><div class="legende-zeile"><div class="legende-ding">(OPTIONEN)</div><div class="legende-text">die Einhängeoptionen (<a href="#optionen">Optionen</a>)</div></div></div>
+<p>Mit <strong><code>-t TYP</code></strong> ohne Gerät filtert <code>mount</code> die Liste; mehrere Typen trennt ein Komma, etwa <code>-t ext4,vfat</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mount -t ext4</span></span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-root on / type ext4 (rw,relatime,errors=remount-ro)</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p3 on /boot type ext4 (rw,relatime)</span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-home on /home type ext4 (rw,relatime)</span>
+<span class="t-zeile t-aus">/dev/sda1 on /mnt/daten type ext4 (rw,relatime)</span></code></pre></div>
+<p>Übrig bleiben die ext4, darunter <code>daten</code> unter <code>/mnt/daten</code>.</p>
+<p>Übersichtlicher ist <strong><code>findmnt</code></strong>: ohne Argument ein Baum aller Einhängepunkte, mit einem Einhängepunkt nur dieser:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">findmnt /mnt/daten</span></span>
+<span class="t-zeile t-aus">TARGET     SOURCE    FSTYPE OPTIONS</span>
+<span class="t-zeile t-aus">/mnt/daten /dev/sda1 ext4   rw,relatime</span></code></pre></div>
+<p><code>TARGET</code> ist der Einhängepunkt, <code>SOURCE</code> das Gerät, <code>FSTYPE</code> der Typ und <code>OPTIONS</code> die wirksamen Optionen.</p>
+<p>Die Liste selbst liegt in <strong><code>/proc/mounts</code></strong>; den Inhalt von <code>/proc</code> erzeugt der Kernel beim Lesen (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#oberste-ebene">104.7 › oberste Ebene</a>). <strong><code>/etc/mtab</code></strong> ist heute ein symbolischer Link darauf (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6 › symbolische Links</a>), genauer auf <code>/proc/self/mounts</code>. <code>grep</code> (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>) zieht die Zeilen der Platte heraus:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep sda /proc/mounts</span></span>
+<span class="t-zeile t-aus">/dev/sda1 /mnt/daten ext4 rw,relatime 0 0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /etc/mtab</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 19 Nov 16 17:25 /etc/mtab -&gt; ../proc/self/mounts</span></code></pre></div>
+<p>Die Zeile aus <code>/proc/mounts</code> hat schon die Form einer fstab-Zeile, mit zwei Nullen am Ende (<a href="#fstab">fstab</a>). <code>ls -l</code> zeigt <code>/etc/mtab</code> als Link: <code>l</code> vorn, <code>-&gt;</code> vor dem Ziel.</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>mount GERÄT VERZ</code></div><div class="legende-text">einhängen, Typ erkennen</div></div><div class="legende-zeile"><div class="legende-ding"><code>mount -t TYP GERÄT VERZ</code></div><div class="legende-text">Typ vorgeben</div></div><div class="legende-zeile"><div class="legende-ding"><code>mount</code></div><div class="legende-text">alle eingehängten Dateisysteme</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>mount -t TYP</code></div><div class="legende-text">nur diese Typen auflisten <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>findmnt</code>, <code>findmnt VERZ</code></div><div class="legende-text">Einhängepunkte als Baum bzw. einer <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>/proc/mounts</code>, <code>/etc/mtab</code></div><div class="legende-text">Ist-Liste des Kernels bzw. Link darauf <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>mount -l</code>, <code>-v</code>, <code>--mkdir</code>, <code>--bind</code>, <code>-o loop</code></div><div class="legende-text">siehe Ergänzung <span class="merker-erg">Ergänzung</span></div></div></div>
+<section class="erg-stoff erg-abschnitt"><h3 id="mount-weitere-formen-ergaenzung"><code>mount</code>: weitere Formen <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><code>mount --bind QUELLE ZIEL</code> zeigt ein Verzeichnis ein zweites Mal an anderer Stelle. <code>mount -o loop datei.iso /mnt/iso</code> hängt eine Abbilddatei ein, als wäre sie eine Platte.</li>
+<li><code>mount -l</code> zeigt in der Liste auch die Labels, <code>mount -v</code> erzählt, was es tut, <code>mount --mkdir</code> legt den Einhängepunkt an. Das kleine <code>-l</code> hat nichts mit dem großen <code>-L</code> zu tun, das über ein Label einhängt (<a href="#uuid-label">UUID und Label</a>).</li>
+<li>Ohne fstab und ohne root hängt <code>udisksctl mount -b GERÄT</code> so ein wie der Desktop (<a href="#media">/media</a>).</li>
+</ul>
+</section><h2 id="umount" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Aushängen: <code>umount</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 rückwärts im <a href="#gesamtbild">Gesamtbild</a>; ausgehängt sein muss ein Dateisystem etwa vor dem Prüfen (<a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html#fsck">104.2 › fsck</a>). Labor-Gang: <a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Übung 104.3.04</a>.</p>
+<p><strong>Kurz vorweg.</strong> <code>umount</code> hängt aus, <code>lsof</code> zeigt, wer das Dateisystem noch benutzt, <code>cd</code> holt die eigene Shell heraus. Die Handgriffe:</p>
+<ol>
+<li><code>sudo umount /mnt/daten</code> tippen. Meldet es nichts, ist <code>daten</code> ausgehängt.</li>
+<li>Meldet es <code>target is busy</code>: Mit <code>sudo lsof /mnt/daten</code> nachsehen, wer es festhält.</li>
+<li>Die eigene Shell mit <code>cd</code> herausholen, ein Programm beenden (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#signale">103.5 › Signale</a>); dann noch einmal <code>umount</code>.</li>
+</ol>
+<p><strong><code>umount</code></strong> — ohne n nach dem u — nimmt den Einhängepunkt oder das Gerät:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo umount /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /mnt/daten</span></span>
+<span class="t-zeile t-aus">darunter.txt</span></code></pre></div>
+<p><code>darunter.txt</code> ist wieder zu sehen; das ext4 ist nicht mehr erreichbar, bis es wieder eingehängt wird.</p>
+<p>Aushängen klappt nur, wenn niemand das Dateisystem benutzt: Kein Programm hat dort eine Datei offen, keine Shell steht darin. Der Kasten hängt wieder ein, wechselt mit <code>cd</code> hinein (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#pfade">103.3 › Pfade</a>) und versucht es:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount /dev/sda1 /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo umount /mnt/daten</span></span>
+<span class="t-zeile t-aus">umount: /mnt/daten: target is busy.</span></code></pre></div>
+<p><code>target is busy</code> heißt: Das Ziel ist beschäftigt, hier durch die eigene Shell. <strong><code>lsof</code></strong> (<em>list open files</em>) nennt mit dem Einhängepunkt alle Prozesse, die dort etwas offen haben; mit <code>sudo</code> sieht es auch die Prozesse anderer Benutzer:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo lsof /mnt/daten</span></span>
+<span class="t-zeile t-aus">COMMAND   PID      USER  FD   TYPE DEVICE SIZE/OFF NODE NAME</span>
+<span class="t-zeile t-aus">bash    12245 sebastian cwd    DIR    8,1     4096    2 /mnt/daten</span>
+<span class="t-zeile t-aus">sudo    12514      root cwd    DIR    8,1     4096    2 /mnt/daten</span>
+<span class="t-zeile t-aus">sudo    12516      root cwd    DIR    8,1     4096    2 /mnt/daten</span>
+<span class="t-zeile t-aus">lsof    12517      root cwd    DIR    8,1     4096    2 /mnt/daten</span>
+<span class="t-zeile t-aus">lsof    12518      root cwd    DIR    8,1     4096    2 /mnt/daten</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Spalte</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>COMMAND</code>, <code>PID</code></div><div class="legende-text">das Programm und seine Prozessnummer (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#prozesse">103.5 › Prozesse</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>USER</code></div><div class="legende-text">der Benutzer, dem der Prozess gehört</div></div><div class="legende-zeile"><div class="legende-ding"><code>FD</code></div><div class="legende-text">wie der Prozess das Dateisystem benutzt; <code>cwd</code> = sein aktuelles Verzeichnis (<em>current working directory</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>NAME</code></div><div class="legende-text">der Pfad</div></div></div>
+<p>Die erste Zeile ist die eigene Shell (<code>bash</code>); <code>sudo</code> und <code>lsof</code> wurden aus ihr gestartet und stehen deshalb ebenfalls darin. <code>cd</code> ohne Ziel wechselt ins Heimatverzeichnis, danach klappt das Aushängen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo umount /mnt/daten</span></span></code></pre></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Der Befehl heißt <code>umount</code>, nicht <code>unmount</code>. Und <code>target is busy</code> heißt fast immer: Eine Shell steht im Einhängepunkt, oder ein Programm hat dort eine Datei offen.</p>
+</blockquote>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>umount VERZ</code>, <code>umount GERÄT</code></div><div class="legende-text">aushängen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>lsof VERZ</code></div><div class="legende-text">Prozesse, die das Dateisystem benutzen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>umount -l</code>, <code>-f</code>, <code>-r</code>, <code>-a</code>; <code>fuser -m</code></div><div class="legende-text">siehe Ergänzung <span class="merker-erg">Ergänzung</span></div></div></div>
+<section class="erg-stoff erg-abschnitt"><h3 id="umount-weitere-optionen-ergaenzung"><code>umount</code>: weitere Optionen <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><code>umount -l</code> (<em>lazy</em>) nimmt das Dateisystem sofort aus dem Baum und räumt auf, sobald niemand mehr darauf zugreift. <code>umount -f</code> erzwingt das Aushängen eines nicht erreichbaren Netzlaufwerks. <code>umount -r</code> hängt, wenn das Aushängen scheitert, nur lesbar wieder ein.</li>
+<li><code>umount -a</code> hängt <strong>alle eingehängten</strong> Dateisysteme aus — nicht nur die aus der fstab.</li>
+<li><code>umount GERÄT</code> gilt laut Manpage als veraltet: Es scheitert, wenn das Gerät an mehreren Stellen eingehängt ist. Besser den Einhängepunkt nennen.</li>
+<li><code>fuser -m VERZ</code> nennt wie <code>lsof</code> die Prozesse, die ein Dateisystem benutzen; <code>fuser -km</code> beendet sie.</li>
+<li>In der Ausgabe von <code>lsof</code> stehen <code>sudo</code> und <code>lsof</code> je zweimal, weil beide intern einen zweiten Prozess starten.</li>
+</ul>
+</section><h2 id="optionen" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Einhängeoptionen: <code>-o</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 im <a href="#gesamtbild">Gesamtbild</a>, mit Einstellungen; dieselben Optionen stehen in Feld 4 der <a href="#fstab">fstab</a> und wirken dann in Schritt 7. Labor-Gang: <a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Übung 104.3.05</a>.</p>
+<p><strong>Einhängeoptionen (mount options)</strong> legen fest, wie ein Dateisystem eingehängt wird. <strong><code>mount -o OPTION,OPTION</code></strong> übergibt sie, durch Komma getrennt und ohne Leerzeichen. <strong><code>ro</code></strong> (<em>read-only</em>) hängt nur lesbar ein; dann kann selbst root nicht schreiben:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount -o ro /dev/sda1 /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo touch /mnt/daten/neu.txt</span></span>
+<span class="t-zeile t-aus">touch: cannot touch '/mnt/daten/neu.txt': Read-only file system</span></code></pre></div>
+<p><strong><code>remount</code></strong> ändert die Optionen eines eingehängten Dateisystems, ohne es auszuhängen. Zurück auf <strong><code>rw</code></strong> (<em>read-write</em>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount -o remount,rw /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo touch /mnt/daten/neu.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">findmnt /mnt/daten</span></span>
+<span class="t-zeile t-aus">TARGET     SOURCE    FSTYPE OPTIONS</span>
+<span class="t-zeile t-aus">/mnt/daten /dev/sda1 ext4   rw,relatime</span></code></pre></div>
+<p><code>touch</code> klappt, <code>findmnt</code> zeigt wieder <code>rw</code>. Statt <code>-o ro</code> geht auch <strong><code>mount -r</code></strong>, statt <code>-o rw</code> auch <strong><code>mount -w</code></strong>. Beide Schreibweisen meinen dasselbe; nur <code>ro</code> und <code>rw</code> gehen auch in die fstab, darum tippst du <code>-o ro</code>.</p>
+<p><strong><code>noexec</code></strong> verbietet, Programme aus dem Dateisystem zu starten. Zum Test kopiert <code>cp</code> (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#cp-mv">103.3 › cp</a>) das Programm <code>echo</code> hinein; die Kopie läuft:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo cp /usr/bin/echo /mnt/daten/</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">/mnt/daten/echo Hallo</span></span>
+<span class="t-zeile t-aus">Hallo</span></code></pre></div>
+<p>Mit <code>noexec</code> läuft dieselbe Kopie nicht mehr, obwohl sie das Recht <code>x</code> hat (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#chmod">104.5 › chmod</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount -o remount,noexec /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">/mnt/daten/echo Hallo</span></span>
+<span class="t-zeile t-aus">bash: /mnt/daten/echo: Permission denied</span></code></pre></div>
+<p>Danach wird <code>daten</code> wieder ausgehängt.</p>
+<!--lab sudo umount /mnt/daten-->
+
+<p><strong>Die Optionen im Überblick.</strong> Sie gelten für <code>mount -o</code> und für Feld 4 der <a href="#fstab">fstab</a>; <code>auto</code>, <code>noauto</code>, <code>user</code> und <code>nofail</code> wirken nur in der fstab. Viele kommen paarweise, an und aus:</p>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>ro</code>, <code>rw</code></div><div class="legende-text">nur lesen bzw. lesen und schreiben</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>remount</code></div><div class="legende-text">Optionen eines eingehängten Dateisystems ändern (nur mit <code>mount -o</code>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>mount -r</code>, <code>mount -w</code></div><div class="legende-text">kurz für <code>-o ro</code> bzw. <code>-o rw</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>defaults</code></div><div class="legende-text">ein Bündel aus sieben Optionen: <code>rw,suid,dev,exec,auto,nouser,async</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>auto</code>, <code>noauto</code></div><div class="legende-text">beim Start und bei <a href="#fstab"><code>mount -a</code></a> einhängen bzw. nicht</div></div><div class="legende-zeile"><div class="legende-ding"><code>user</code>, <code>users</code>, <code>nouser</code></div><div class="legende-text">normale Benutzer dürfen einhängen bzw. nicht (<a href="#user">Wechseldatenträger</a>)</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>exec</code>, <code>noexec</code></div><div class="legende-text">Programme starten erlaubt bzw. verboten <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>suid</code>, <code>nosuid</code></div><div class="legende-text">SUID- und SGID-Bits wirken bzw. werden übergangen (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#sonderrechte">104.5 › Sonderrechte</a>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>dev</code>, <code>nodev</code></div><div class="legende-text">Gerätedateien wie <code>/dev/sda</code> auf dem Dateisystem wirken bzw. nicht <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>relatime</code>, <code>noatime</code></div><div class="legende-text">Zugriffszeit nur gelegentlich bzw. nie schreiben <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>sync</code>, <code>async</code></div><div class="legende-text">sofort bzw. gepuffert auf die Platte schreiben <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>nofail</code></div><div class="legende-text">Start nicht anhalten, wenn das Gerät fehlt (<a href="#fstab">fstab</a>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>errors=remount-ro</code></div><div class="legende-text">bei einem Fehler nur noch lesbar (ext) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>owner</code>, <code>group</code>, <code>uid=</code>, <code>gid=</code>, <code>umask=</code>, <code>_netdev</code>, <code>x-systemd.…</code></div><div class="legende-text">siehe Ergänzung <span class="merker-erg">Ergänzung</span></div></div></div>
+<p><strong>Zugriffszeit.</strong> Jede Datei hat eine Zugriffszeit (<em>atime</em>): wann sie zuletzt gelesen wurde (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#nach-zeit">103.3 › Zeit</a>). Die Vorgabe <strong><code>relatime</code></strong> schreibt sie nur, wenn sie älter ist als die letzte Änderung oder als 24 Stunden; das spart Schreibzugriffe. <strong><code>noatime</code></strong> schreibt sie nie.</p>
+<section class="erg-stoff erg-abschnitt"><h3 id="einhaengeoptionen-ergaenzung">Einhängeoptionen <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><code>owner</code> und <code>group</code> erlauben das Einhängen nur dem Eigentümer bzw. der Gruppe der Gerätedatei; sie schließen <code>nosuid</code> und <code>nodev</code> ein.</li>
+<li><code>uid=</code>, <code>gid=</code> und <code>umask=</code> (auch <code>fmask=</code>, <code>dmask=</code>) legen bei vfat und exFAT fest, wem die Dateien gehören und welche Rechte sie zeigen.</li>
+<li><code>_netdev</code> wartet beim Start auf das Netz; <code>x-systemd.…</code>-Optionen steuern systemd (<a href="#mount-units">Mount-Units</a>).</li>
+<li><code>strictatime</code> aktualisiert die Zugriffszeit bei jedem Lesen, <code>lazytime</code> hält Zeitstempel im Speicher. <code>relatime</code> ist seit Linux 2.6.30 die Vorgabe.</li>
+</ul>
+</section><h2 id="uuid-label" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">UUID und Label</span></h2>
+<p><strong>Wo wir stehen.</strong> Die Brücke von Schritt 3 zu Schritt 7 im <a href="#gesamtbild">Gesamtbild</a>: Die Kennungen entstehen beim Anlegen und werden beim Start gebraucht. Labor-Gang: <a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Übung 104.3.01</a>.</p>
+<p><strong>Kurz vorweg.</strong> Ein Dateisystem hat mehrere Namen. Alle meinen dasselbe Dateisystem; von Hand tippst du meist den Gerätenamen, in die fstab schreibst du <code>LABEL=</code> oder <code>UUID=</code>:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>/dev/sda1</code></div><div class="legende-text">von Hand: <code>mount /dev/sda1 …</code>, <code>blkid /dev/sda1</code>; kann sich beim Umstecken ändern</div></div><div class="legende-zeile"><div class="legende-ding"><code>LABEL=daten</code>, kurz <code>-L daten</code></div><div class="legende-text">in der fstab und bei <code>mount</code>; das Label vergibst du bei <code>mkfs</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>UUID=4f3c9a52-…</code>, kurz <code>-U 4f3c9a52-…</code></div><div class="legende-text">in der fstab und bei <code>mount</code>; die UUID würfelt <code>mkfs</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>/dev/disk/by-label/daten</code>, <code>/dev/disk/by-uuid/…</code></div><div class="legende-text">Links auf <code>/dev/sda1</code>, etwa für <code>What=</code> einer Mount-Unit</div></div></div>
+<figure class="schema">
+<svg viewBox="0 0 680 340" role="img" aria-label="Oben drei Namen: LABEL=daten in Grün, das Label, das du bei mkfs vergibst; UUID=4f3c9a52-… in Grau, die UUID, die mkfs würfelt; /dev/disk/by-label/daten in Grau, ein Link, den das System anlegt. Alle drei führen auf den Gerätenamen /dev/sda1 in der Mitte: mount und blkid suchen zu Label und UUID das Gerät, der Link zeigt auf ../../sda1. Von /dev/sda1 führt ein Pfeil hinunter zum Dateisystem daten, ext4. Rechts daneben gestrichelt: Nach dem Umstecken kann derselbe Gerätename /dev/sdb1 heißen; Label und UUID bleiben gleich.">
+<defs><marker id="pfeil1043name" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="20" width="200" height="56" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="120" y="43">LABEL=daten</text><text x="120" y="63" font-family="sans-serif" font-size="10" fill="#C4CAD9">Label · du vergibst es</text>
+<rect x="240" y="20" width="200" height="56" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="340" y="43">UUID=4f3c9a52-…</text><text x="340" y="63" font-family="sans-serif" font-size="10" fill="#C4CAD9">UUID · mkfs würfelt sie</text>
+<rect x="460" y="20" width="200" height="56" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="560" y="43">/dev/disk/by-label/daten</text><text x="560" y="63" font-family="sans-serif" font-size="10" fill="#C4CAD9">Link · legt das System an</text>
+<rect x="240" y="150" width="200" height="56" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="340" y="173">/dev/sda1</text><text x="340" y="193" font-family="sans-serif" font-size="10" fill="#C4CAD9">Gerätename · nach der Lage</text>
+<rect x="490" y="150" width="170" height="56" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="575" y="173">/dev/sdb1</text><text x="575" y="193" font-family="sans-serif" font-size="10" fill="#C4CAD9">nach dem Umstecken</text>
+<rect x="200" y="270" width="280" height="56" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="340" y="293">Dateisystem daten</text><text x="340" y="313" font-family="sans-serif" font-size="10" fill="#C4CAD9">ext4 · ein und dasselbe</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1043name)">
+<line x1="120" y1="78" x2="290" y2="148"/>
+<line x1="340" y1="78" x2="340" y2="148"/>
+<line x1="560" y1="78" x2="390" y2="148"/>
+<line x1="340" y1="208" x2="340" y2="268"/>
+</g>
+<line x1="442" y1="178" x2="488" y2="178" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="4 3"/>
+<g font-family="sans-serif" font-size="10">
+<text x="96" y="124" fill="#E9AE93">mount, blkid -L</text>
+<text x="346" y="118" fill="#E9AE93">mount, blkid -U</text>
+<text x="486" y="124" fill="#C4CAD9">zeigt auf ../../sda1</text>
+<text x="575" y="224" text-anchor="middle" fill="#C4CAD9">Label und UUID bleiben</text>
+</g>
+</svg>
+<figcaption>Vier Namen, ein Dateisystem. Label und UUID stehen im Dateisystem selbst; mount und blkid suchen dazu das Gerät, der Link unter /dev/disk/ zeigt direkt darauf. Nur der Gerätename hängt von der Lage der Platte ab. Grün: hier vergibst du etwas. Rot: Befehle, die du aufrufst. Grau: wird gelesen oder erzeugt.</figcaption>
+</figure>
+
+<p><strong>Warum der Gerätename nicht reicht.</strong> Kommt eine Platte dazu oder ändert sich die Reihenfolge beim Start, heißt dasselbe Dateisystem morgen vielleicht <code>/dev/sdb1</code> (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#lsblk">104.1 › Gerätenamen</a>). Eine fstab-Zeile mit Gerätenamen hängt dann das falsche Dateisystem ein oder keines.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Die <strong>UUID</strong> (<em>Universally Unique Identifier</em>) ist eine weltweit eindeutige Nummer, die <code>mkfs</code> beim Anlegen zufällig vergibt. Das <strong>Label</strong> ist ein Name, den du selbst vergibst, bei <code>mkfs</code> mit <code>-L</code>, bei vfat mit <code>-n</code> (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#ext4">104.1 › ext4</a>). Beide stehen im Dateisystem selbst und überstehen das Umstecken einer Platte.</p>
+</blockquote>
+<h3 id="blkid-kennungen-anzeigen"><code>blkid</code>: Kennungen anzeigen</h3>
+<p><strong><code>blkid</code></strong> (<em>block device identifier</em>) liest Label, UUID und Typ aus den Dateisystemen: ohne Argument von allen Geräten, mit einem Gerät nur von diesem. Wie <code>fdisk</code> braucht es <code>sudo</code> (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#fdisk">104.1 › fdisk</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo blkid /dev/sda1 /dev/sda2</span></span>
+<span class="t-zeile t-aus">/dev/sda1: LABEL=&quot;daten&quot; UUID=&quot;4f3c9a52-7b1e-4d6a-9c2b-0e5f8a1d3b77&quot; BLOCK_SIZE=&quot;4096&quot; TYPE=&quot;ext4&quot; PARTLABEL=&quot;daten&quot; PARTUUID=&quot;41e68020-561e-4df6-8926-a8ae21a27bba&quot;</span>
+<span class="t-zeile t-aus">/dev/sda2: LABEL_FATBOOT=&quot;STICK&quot; LABEL=&quot;STICK&quot; UUID=&quot;1A2B-3C4D&quot; BLOCK_SIZE=&quot;512&quot; TYPE=&quot;vfat&quot; PARTLABEL=&quot;stick&quot; PARTUUID=&quot;52c09d84-f9ab-4936-92d1-ca9e1136adf9&quot;</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Feld</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>LABEL</code></div><div class="legende-text">das Label; <code>LABEL_FATBOOT</code> ist bei FAT dieselbe Angabe aus dem Startsektor</div></div><div class="legende-zeile"><div class="legende-ding"><code>UUID</code></div><div class="legende-text">die UUID; bei FAT eine kürzere Seriennummer (<em>volume ID</em>) aus acht Hex-Ziffern</div></div><div class="legende-zeile"><div class="legende-ding"><code>TYPE</code></div><div class="legende-text">der Dateisystemtyp</div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>BLOCK_SIZE</code>, <code>PARTLABEL</code>, <code>PARTUUID</code></div><div class="legende-text">Blockgröße; Name und GUID der GPT-<strong>Partition</strong>, nicht des Dateisystems <span class="merker-erg">Ergänzung</span></div></div></div>
+<p>Umgekehrt findet <strong><code>blkid -L LABEL</code></strong> bzw. <strong><code>blkid -U UUID</code></strong> das Gerät zu einer Kennung:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo blkid -L daten</span></span>
+<span class="t-zeile t-aus">/dev/sda1</span></code></pre></div>
+<p><strong><code>lsblk -f</code></strong> zeigt Typ, Label und UUID ohne <code>sudo</code>, als Baum (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#lsblk">104.1 › lsblk</a>). <code>MOUNTPOINTS</code> bleibt leer, weil gerade nichts eingehängt ist:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk -f /dev/sda</span></span>
+<span class="t-zeile t-aus">NAME   FSTYPE FSVER LABEL     UUID                                 FSAVAIL FSUSE% MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sda</span>
+<span class="t-zeile t-aus">├─sda1 ext4   1.0   daten     4f3c9a52-7b1e-4d6a-9c2b-0e5f8a1d3b77</span>
+<span class="t-zeile t-aus">├─sda2 vfat   FAT32 STICK     1A2B-3C4D</span>
+<span class="t-zeile t-aus">└─sda3 ext4   1.0   sicherung e2788684-0df8-49a7-806b-24d6f6ae844d</span></code></pre></div>
+<p>Für jede Kennung legt das System außerdem symbolische Links unter <code>/dev/disk/</code> an (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6 › symbolische Links</a>), etwa in <code>by-label/</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /dev/disk/by-label/</span></span>
+<span class="t-zeile t-aus">total 0</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 10 Nov 24 18:46 STICK -&gt; ../../sda2</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 10 Nov 24 18:46 daten -&gt; ../../sda1</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 10 Nov 24 18:46 sicherung -&gt; ../../sda3</span></code></pre></div>
+<p>Links vom Pfeil <code>-&gt;</code> steht das Label, rechts das Ziel: <code>../../sda1</code> ist <code>/dev/sda1</code>. Ebenso gibt es <code>/dev/disk/by-uuid/</code> und <code>/dev/disk/by-id/</code>.</p>
+<h3 id="mit-label-und-uuid-einhaengen">Mit Label und UUID einhängen</h3>
+<p><code>mount</code> nimmt statt des Geräts auch <strong><code>LABEL=…</code></strong> oder <strong><code>UUID=…</code></strong>, kurz <strong><code>-L</code></strong> bzw. <strong><code>-U</code></strong>. <code>mount LABEL=daten …</code> und <code>mount -L daten …</code> sind derselbe Befehl; du tippst die Form mit <code>=</code>, denn nur sie geht auch in der fstab. Vorsicht: <code>-L</code> und <code>-U</code> tun bei jedem Befehl etwas anderes.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th><code>-L …</code></th>
+<th><code>-U …</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mkfs.ext4</code></td>
+<td>vergibt das Label</td>
+<td>gibt die UUID vor</td>
+</tr>
+<tr>
+<td><code>blkid</code></td>
+<td>sucht das Gerät zum Label</td>
+<td>sucht das Gerät zur UUID</td>
+</tr>
+<tr>
+<td><code>mount</code></td>
+<td>hängt über das Label ein</td>
+<td>hängt über die UUID ein</td>
+</tr>
+</tbody>
+</table></div>
+<p>Der Kasten hängt <code>daten</code> erst über das Label ein, dann über die UUID; das Gerät sucht <code>mount</code> selbst:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount LABEL=daten /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">findmnt /mnt/daten</span></span>
+<span class="t-zeile t-aus">TARGET     SOURCE    FSTYPE OPTIONS</span>
+<span class="t-zeile t-aus">/mnt/daten /dev/sda1 ext4   rw,relatime</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo umount /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount -U 4f3c9a52-7b1e-4d6a-9c2b-0e5f8a1d3b77 /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">findmnt /mnt/daten</span></span>
+<span class="t-zeile t-aus">TARGET     SOURCE    FSTYPE OPTIONS</span>
+<span class="t-zeile t-aus">/mnt/daten /dev/sda1 ext4   rw,relatime</span></code></pre></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>In Konfigurationsdateien stehen UUID oder Label, nicht der Gerätename.</p>
+</blockquote>
+<p>Danach wird <code>daten</code> wieder ausgehängt.</p>
+<!--lab sudo umount /mnt/daten-->
+
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>blkid</code>, <code>blkid GERÄT</code></div><div class="legende-text">Label, UUID und Typ anzeigen</div></div><div class="legende-zeile"><div class="legende-ding"><code>lsblk</code></div><div class="legende-text">Baum der Geräte mit Einhängepunkten</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>lsblk -f</code></div><div class="legende-text">dazu Typ, Label und UUID <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>mount LABEL=NAME VERZ</code>, <code>mount -L NAME VERZ</code></div><div class="legende-text">über das Label einhängen</div></div><div class="legende-zeile"><div class="legende-ding"><code>mount UUID=… VERZ</code>, <code>mount -U … VERZ</code></div><div class="legende-text">über die UUID einhängen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>blkid -L NAME</code>, <code>blkid -U UUID</code></div><div class="legende-text">Gerät zu einer Kennung <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>/dev/disk/by-uuid/</code>, <code>/dev/disk/by-label/</code>, <code>/dev/disk/by-id/</code></div><div class="legende-text">Links auf die Gerätedateien <span class="merker-plus">Plus</span></div></div></div>
+<section class="erg-stoff erg-abschnitt"><h3 id="partuuid-und-partlabel-ergaenzung">PARTUUID und PARTLABEL <span class="merker-erg">Ergänzung</span></h3>
+<p><code>PARTUUID</code> und <code>PARTLABEL</code> aus der Ausgabe von <code>blkid</code> bezeichnen die GPT-<strong>Partition</strong>, nicht das Dateisystem darin. Sie bleiben auch nach einem neuen <code>mkfs</code> gleich. In der fstab geht <code>PARTUUID=…</code> wie <code>UUID=…</code>. Die GUID der ganzen Platte (<code>PTUUID</code>) dient dagegen nicht zum Einhängen.</p>
+</section><h2 id="fstab" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Beim Start einhängen: <code>/etc/fstab</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 7 im <a href="#gesamtbild">Gesamtbild</a>: Was nach jedem Start eingehängt sein soll, steht in einer Liste, die systemd beim Start abarbeitet. Labor-Gang: <a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Übung 104.3.06</a>.</p>
+<p><strong>Kurz vorweg.</strong> Du änderst nur eine Datei: <code>/etc/fstab</code>. Danach tippst du drei Befehle, die neu laden, prüfen und testen: <code>sudo systemctl daemon-reload</code>, <code>sudo findmnt --verify</code> und <code>sudo mount -a</code>. Dauerhaft macht es die Zeile; beim Start macht systemd aus ihr von selbst eine Mount-Unit.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 384" role="img" aria-label="Oben die Datei /etc/fstab in Grün, die Soll-Liste, hier änderst du. Drei Befehle in Rot lesen sie. Links findmnt --verify: prüft jede Zeile, hängt nichts ein und meldet etwa 0 errors. In der Mitte mount -a: hängt sofort ein, was fehlt. Rechts systemctl daemon-reload: systemd übersetzt die fstab neu, beim Start geschieht das von selbst; daraus entstehen Mount-Units wie mnt-daten.mount, erzeugt. Unten das Ergebnis: daten ist unter /mnt/daten eingehängt und steht in der Ist-Liste /proc/mounts. mount -a führt sofort dorthin, die Mount-Unit gestrichelt erst beim nächsten Start.">
+<defs><marker id="pfeil1043fstab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="240" y="20" width="200" height="56" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="340" y="43">/etc/fstab</text><text x="340" y="63" font-family="sans-serif" font-size="10" fill="#C4CAD9">Soll-Liste · hier änderst du</text>
+<rect x="20" y="140" width="190" height="56" rx="5" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="115" y="163">findmnt --verify</text><text x="115" y="183" font-family="sans-serif" font-size="10" fill="#C4CAD9">prüft, hängt nichts ein</text>
+<rect x="245" y="140" width="190" height="56" rx="5" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="340" y="163">mount -a</text><text x="340" y="183" font-family="sans-serif" font-size="10" fill="#C4CAD9">hängt jetzt ein, was fehlt</text>
+<rect x="470" y="140" width="190" height="56" rx="5" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="565" y="163">systemctl daemon-reload</text><text x="565" y="183" font-family="sans-serif" font-size="10" fill="#C4CAD9">systemd übersetzt neu</text>
+<rect x="470" y="250" width="190" height="56" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="565" y="273">mnt-daten.mount</text><text x="565" y="293" font-family="sans-serif" font-size="10" fill="#C4CAD9">Mount-Unit · erzeugt</text>
+<rect x="190" y="318" width="270" height="56" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="325" y="341">daten unter /mnt/daten</text><text x="325" y="361" font-family="sans-serif" font-size="10" fill="#C4CAD9">eingehängt · steht in /proc/mounts</text>
+<text x="115" y="222" font-size="10" fill="#C4CAD9">0 errors, 1 warning</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1043fstab)">
+<line x1="300" y1="78" x2="140" y2="138"/>
+<line x1="340" y1="78" x2="340" y2="138"/>
+<line x1="380" y1="78" x2="540" y2="138"/>
+<line x1="565" y1="198" x2="565" y2="248"/>
+<line x1="340" y1="198" x2="340" y2="316"/>
+<line x1="520" y1="308" x2="463" y2="336" stroke-dasharray="5 4"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="20" y="100">alle drei lesen die fstab</text>
+<text x="557" y="227" text-anchor="end">erzeugt; beim Start von selbst</text>
+<text x="348" y="262">sofort</text>
+<text x="530" y="332">beim nächsten Start</text>
+<text x="20" y="290">durchgezogen: jetzt</text>
+<text x="20" y="304">gestrichelt: beim nächsten Start</text>
+</g>
+</svg>
+<figcaption>Eine Datei, zwei Wege zum Einhängen. mount -a liest die fstab selbst und hängt sofort ein. systemctl daemon-reload hängt nichts ein: systemd übersetzt nur neu, eingehängt wird nach der Mount-Unit beim nächsten Start. findmnt --verify liest nur. Grün: hier änderst du. Rot: Befehle, die du aufrufst. Grau: wird erzeugt. Gold: das Ergebnis.</figcaption>
+</figure>
+
+<p><strong><code>/etc/fstab</code></strong> (<em>file system table</em>) hat eine Zeile je Dateisystem mit sechs Feldern, getrennt durch Leerzeichen oder Tabulatoren. <code>#</code> am Zeilenanfang leitet einen Kommentar ein. So legt sie der Debian-Installer an:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/fstab</span></span>
+<span class="t-zeile t-aus"># /etc/fstab: static file system information.</span>
+<span class="t-zeile t-aus">#</span>
+<span class="t-zeile t-aus"># Use 'blkid' to print the universally unique identifier for a</span>
+<span class="t-zeile t-aus"># device; this may be used with UUID= as a more robust way to name devices</span>
+<span class="t-zeile t-aus"># that works even if disks are added and removed. See fstab(5).</span>
+<span class="t-zeile t-aus">#</span>
+<span class="t-zeile t-aus"># systemd generates mount units based on this file, see systemd.mount(5).</span>
+<span class="t-zeile t-aus"># Please run 'systemctl daemon-reload' after making changes here.</span>
+<span class="t-zeile t-aus">#</span>
+<span class="t-zeile t-aus"># &lt;file system&gt; &lt;mount point&gt;   &lt;type&gt;  &lt;options&gt;       &lt;dump&gt;  &lt;pass&gt;</span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-root /               ext4    errors=remount-ro 0       1</span>
+<span class="t-zeile t-aus"># /boot was on /dev/nvme0n1p3 during installation</span>
+<span class="t-zeile t-aus">UUID=cce6c3d9-fa6d-4606-bdf8-452a26118c42 /boot           ext4    defaults        0       2</span>
+<span class="t-zeile t-aus"># /boot/efi was on /dev/nvme0n1p2 during installation</span>
+<span class="t-zeile t-aus">UUID=D4C8-F3D2  /boot/efi       vfat    umask=0077      0       1</span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-home /home           ext4    defaults        0       2</span>
+<span class="t-zeile t-aus">/dev/mapper/lpic--vm--vg-swap_1 none            swap    sw              0       0</span>
+<span class="t-zeile t-aus">/dev/sr0        /media/cdrom0   udf,iso9660 user,noauto     0       0</span></code></pre></div>
+<p>Die sechs Felder, an der Zeile für <code>/boot</code>:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Name</th>
+<th>im Beispiel</th>
+<th>bedeutet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Gerät (<em>file system</em>)</td>
+<td><code>UUID=cce6…8c42</code></td>
+<td>was eingehängt wird: Gerätedatei, <code>UUID=…</code> oder <code>LABEL=…</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Einhängepunkt (<em>mount point</em>)</td>
+<td><code>/boot</code></td>
+<td>wohin; bei Swap <code>none</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Typ (<em>type</em>)</td>
+<td><code>ext4</code></td>
+<td>Dateisystemtyp; <code>auto</code> = erkennen, <code>swap</code> für Swap</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Optionen (<em>options</em>)</td>
+<td><code>defaults</code></td>
+<td>Einhängeoptionen (<a href="#optionen">Optionen</a>); nie leer</td>
+</tr>
+<tr>
+<td>5</td>
+<td>dump</td>
+<td><code>0</code></td>
+<td>für das alte Sicherungsprogramm <code>dump</code>; heute fast immer <code>0</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>pass</td>
+<td><code>2</code></td>
+<td>Prüfung beim Start (<a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html#fsck">104.2 › fsck</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Kommentare oben nennen <code>blkid</code> und <code>UUID=</code>, die Mount-Units von systemd und <code>systemctl daemon-reload</code> nach jeder Änderung; die Zeile <code># &lt;file system&gt; …</code> nennt die sechs Felder.</p>
+<p><strong>Das Feld <code>pass</code></strong> sagt, ob und in welcher Reihenfolge <code>fsck</code> beim Start prüft:</p>
+<div class="legende"><div class="legende-kopf"><span>Wert</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>1</code></div><div class="legende-text">das Wurzeldateisystem, zuerst</div></div><div class="legende-zeile"><div class="legende-ding"><code>2</code></div><div class="legende-text">alle anderen, die geprüft werden sollen</div></div><div class="legende-zeile"><div class="legende-ding"><code>0</code></div><div class="legende-text">keine Prüfung; üblich bei XFS, Btrfs und Swap, für die <code>fsck</code> nichts tut</div></div></div>
+<p>Drei weitere Zeilen zeigen Typisches:</p>
+<ul>
+<li>Die Wurzelzeile trägt <strong><code>errors=remount-ro</code></strong>: Bei einem Fehler wird das Dateisystem nur noch lesbar eingehängt.</li>
+<li>Die <strong>Swap-Zeile</strong> hat den Einhängepunkt <code>none</code>, den Typ <code>swap</code> und die Option <code>sw</code>, einen Platzhalter wie <code>defaults</code>. Beim Start wird der Swap eingeschaltet (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#swap">104.1 › Swap</a>).</li>
+<li>Das DVD-Laufwerk <code>/dev/sr0</code> steht mit <code>user,noauto</code> da (<a href="#user">Wechseldatenträger</a>).</li>
+</ul>
+<h3 id="eine-eigene-zeile-eintragen">Eine eigene Zeile eintragen</h3>
+<p><code>daten</code> soll bei jedem Start unter <code>/mnt/daten</code> erscheinen. Die Zeile <code>LABEL=daten /mnt/daten ext4 defaults 0 2</code> heißt: das Label statt des Gerätenamens, der Einhängepunkt, der Typ, die Vorgabe-Optionen, kein dump, prüfen nach der Wurzel.</p>
+<p><strong>Handgriff 1: sichern.</strong> <code>sudo cp /etc/fstab /etc/fstab.bak</code> (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#cp-mv">103.3 › cp</a>) hebt den alten Stand auf, falls etwas schiefgeht. Der Befehl gibt nichts aus.</p>
+<p><strong>Handgriff 2: die Zeile eintragen</strong>, als root im Editor, etwa mit <code>sudo vi /etc/fstab</code> (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#vi">103.8 › vi</a>). Der Kasten hängt sie stattdessen an: <code>echo</code> gibt die Zeile aus, <code>sudo tee -a</code> hängt sie an die Datei (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#tee">103.4 › tee</a>); ohne <code>-a</code> wäre die fstab überschrieben:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'LABEL=daten /mnt/daten ext4 defaults 0 2' | sudo tee -a /etc/fstab</span></span>
+<span class="t-zeile t-aus">LABEL=daten /mnt/daten ext4 defaults 0 2</span></code></pre></div>
+<p><strong>Handgriff 3: neu laden.</strong> systemd übersetzt die fstab in Mount-Units (<a href="#mount-units">Mount-Units</a>) und benutzt bis zum Neuladen die alte Fassung. <strong><code>systemctl daemon-reload</code></strong> lädt sie neu; <code>systemctl</code> steuert systemd (Lernziel 101.3). Beim nächsten Start geschieht das von selbst:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl daemon-reload</span></span></code></pre></div>
+<p><strong>Handgriff 4: prüfen.</strong> Ein Tippfehler in der fstab kann den Start anhalten: systemd wartet auf das Gerät und landet im Notfallmodus. <strong><code>findmnt --verify</code></strong> prüft jede Zeile, ohne einzuhängen:</p>
+<!--dialog
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo findmnt --verify</span></span>
+<span class="t-zeile t-aus">/media/cdrom0</span>
+<span class="t-zeile t-aus">   [W] cannot detect on-disk filesystem type (No medium found)</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">0 parse errors, 0 errors, 1 warning</span></code></pre></div>
+<p>Die letzte Zeile zählt zusammen: 0 Lesefehler (<em>parse errors</em>), 0 Fehler, 1 Warnung. Die Warnung <code>[W]</code> gilt dem DVD-Laufwerk ohne Scheibe (<code>No medium found</code>) und ist harmlos; die neue Zeile ist in Ordnung.</p>
+<p><strong>Handgriff 5: testen.</strong> <strong><code>mount -a</code></strong> (<em>all</em>) hängt alle Zeilen ohne <code>noauto</code> ein, die noch fehlen, so wie beim Start:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount -a</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">findmnt /mnt/daten</span></span>
+<span class="t-zeile t-aus">TARGET     SOURCE    FSTYPE OPTIONS</span>
+<span class="t-zeile t-aus">/mnt/daten /dev/sda1 ext4   rw,relatime</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk /dev/sda</span></span>
+<span class="t-zeile t-aus">NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sda      8:0    0    5G  0 disk</span>
+<span class="t-zeile t-aus">├─sda1   8:1    0    1G  0 part /mnt/daten</span>
+<span class="t-zeile t-aus">├─sda2   8:2    0  512M  0 part</span>
+<span class="t-zeile t-aus">└─sda3   8:3    0    1G  0 part</span></code></pre></div>
+<p><code>mount -a</code> meldet nichts, also keinen Fehler. <code>findmnt</code> zeigt <code>daten</code> unter <code>/mnt/daten</code>, und <strong><code>lsblk</code></strong> zeigt den Einhängepunkt in der Spalte <code>MOUNTPOINTS</code>. Gerät und Verzeichnis hat <code>mount</code> aus der fstab genommen. Eingehängt ist <code>daten</code> damit bis zum Neustart; danach hängt systemd es nach der Zeile ein.</p>
+<p>Steht ein Dateisystem in der fstab, genügt zum Einhängen der Einhängepunkt <strong>oder</strong> das Gerät; den Rest liest <code>mount</code> aus der Zeile:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo umount /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount /mnt/daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">findmnt /mnt/daten</span></span>
+<span class="t-zeile t-aus">TARGET     SOURCE    FSTYPE OPTIONS</span>
+<span class="t-zeile t-aus">/mnt/daten /dev/sda1 ext4   rw,relatime</span></code></pre></div>
+<p>Für Platten, die nicht immer da sind, gibt es <strong><code>nofail</code></strong>: Fehlt das Gerät beim Start, läuft der Start ohne es weiter.</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl, Option</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>mount -a</code></div><div class="legende-text">alle fstab-Einträge ohne <code>noauto</code> einhängen</div></div><div class="legende-zeile"><div class="legende-ding"><code>mount VERZ</code>, <code>mount GERÄT</code></div><div class="legende-text">Rest aus der fstab lesen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>systemctl daemon-reload</code></div><div class="legende-text">geänderte fstab für systemd neu laden <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>findmnt --verify</code></div><div class="legende-text">fstab prüfen, ohne einzuhängen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>nofail</code></div><div class="legende-text">Start nicht anhalten, wenn das Gerät fehlt <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">Swap-Zeile <code>… none swap sw 0 0</code></div><div class="legende-text">Swap beim Start einschalten <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>fstab-Zeile: Gerät, Einhängepunkt, Typ, Optionen, dump, pass. Danach <code>systemctl daemon-reload</code>, <code>findmnt --verify</code> und <code>mount -a</code>.</p>
+</blockquote>
+<p>Für den nächsten Abschnitt wird <code>daten</code> wieder ausgehängt; die Zeile bleibt.</p>
+<!--lab sudo umount /mnt/daten-->
+
+<section class="erg-stoff erg-abschnitt"><h3 id="fstab-ergaenzung">fstab <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>Ein Leerzeichen im Pfad schreibt man in der fstab als <code>\040</code>.</li>
+<li>Zeilen mit dem Typ <code>tmpfs</code> legen ein Dateisystem im Arbeitsspeicher an, etwa für <code>/tmp</code>.</li>
+<li>Der Debian-Installer gibt der EFI-Systempartition (<code>/boot/efi</code>, vfat) <code>pass</code> <code>1</code>; sie wird dann zusammen mit der Wurzel zuerst geprüft. <code>umask=0077</code> lässt nur root zugreifen. Die Kommentarzeile <code># /boot was on … during installation</code> notiert, welches Gerät bei der Installation gemeint war.</li>
+</ul>
+</section><h2 id="user" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Wechseldatenträger für Benutzer: <code>user</code> und <code>/media</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 im <a href="#gesamtbild">Gesamtbild</a>, diesmal ohne root; <code>noauto</code> nimmt die Zeile aus Schritt 7 heraus. Labor-Gang: <a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Übungen 104.3.07 und 08</a>.</p>
+<p><strong>Kurz vorweg.</strong> Am Desktop steckst du einen Stick ein, und er erscheint von selbst unter <a href="#media">/media</a>. Ohne Desktop trägt root einmal eine fstab-Zeile mit <code>noauto,user</code> ein; danach hängt ein Benutzer mit <code>mount /mnt/stick</code> ein und mit <code>umount /mnt/stick</code> aus, ohne <code>sudo</code>. Die Handgriffe ohne Desktop:</p>
+<ol>
+<li>Als root den Einhängepunkt anlegen: <code>sudo mkdir /mnt/stick</code>.</li>
+<li>Als root die Zeile eintragen und <code>sudo systemctl daemon-reload</code> aufrufen (<a href="#fstab">fstab</a>).</li>
+<li>Als Benutzer einhängen: <code>mount /mnt/stick</code>.</li>
+<li>Als Benutzer aushängen: <code>umount /mnt/stick</code>.</li>
+</ol>
+<p>Ein <strong>Wechseldatenträger (removable media)</strong> ist ein Datenträger, den man im Betrieb ansteckt und abzieht: USB-Stick, SD-Karte, DVD. Die Option <strong><code>user</code></strong> erlaubt normalen Benutzern, genau diesen fstab-Eintrag einzuhängen. <strong><code>noauto</code></strong> verhindert, dass der Start einen Stick einhängen will, der gar nicht steckt. So steht das DVD-Laufwerk in Debians fstab: <code>/dev/sr0 /media/cdrom0 udf,iso9660 user,noauto 0 0</code>; Feld 3 nennt zwei mögliche Typen, die Dateisysteme von DVD und CD.</p>
+<p>Der Kasten erledigt die Handgriffe 1 und 2 für das vfat <code>STICK</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkdir /mnt/stick</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'LABEL=STICK /mnt/stick vfat noauto,user 0 0' | sudo tee -a /etc/fstab</span></span>
+<span class="t-zeile t-aus">LABEL=STICK /mnt/stick vfat noauto,user 0 0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl daemon-reload</span></span></code></pre></div>
+<p>Die Zeile nennt das Gerät <code>LABEL=STICK</code>, den Einhängepunkt <code>/mnt/stick</code>, den Typ <code>vfat</code> und die Optionen <code>noauto,user</code>; <code>0 0</code> heißt kein dump, keine Prüfung. Jetzt Handgriff 3, als normaler Benutzer <strong>ohne</strong> <code>sudo</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mount /mnt/stick</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">findmnt /mnt/stick</span></span>
+<span class="t-zeile t-aus">TARGET     SOURCE    FSTYPE OPTIONS</span>
+<span class="t-zeile t-aus">/mnt/stick /dev/sda2 vfat   rw,nosuid,nodev,noexec,relatime,uid=1000,gid=1000,fmask=0002,dmask=0002,allow_utime=0020,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>rw</code>, <code>relatime</code></div><div class="legende-text">die Vorgaben</div></div><div class="legende-zeile"><div class="legende-ding"><code>nosuid</code>, <code>nodev</code>, <code>noexec</code></div><div class="legende-text">kommen von <code>user</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>uid=1000,gid=1000</code>, <code>fmask=0002</code> … <code>errors=remount-ro</code></div><div class="legende-text">Einstellungen für vfat: Eigentümer, Rechte, Zeichensätze</div></div></div>
+<p><code>user</code> schließt <strong><code>noexec</code></strong>, <strong><code>nosuid</code></strong> und <strong><code>nodev</code></strong> ein, auch wenn die Zeile sie nicht nennt: Über seinen Stick soll ein Benutzer kein Programm mit root-Rechten einschleusen. FAT kennt keine Eigentümer (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#vfat">104.1 › VFAT</a>); darum gehören alle Dateien dem Benutzer, der eingehängt hat, und er kann schreiben:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch /mnt/stick/notiz.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /mnt/stick</span></span>
+<span class="t-zeile t-aus">total 0</span>
+<span class="t-zeile t-aus">-rwxrwxr-x 1 sebastian sebastian 0 Nov 24 18:46 notiz.txt</span></code></pre></div>
+<p><code>ls -l</code> zeigt diesen Benutzer als Eigentümer und Gruppe der neuen Datei; das kommt aus <code>uid=</code> und <code>gid=</code>, nicht aus dem Dateisystem.</p>
+<p><strong>Wer darf aushängen?</strong> Mit <code>user</code> nur derselbe Benutzer und root. Der Kasten versucht es zuerst als anderes Konto; <code>sudo -u KONTO</code> führt einen Befehl als dieses Konto aus (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#eigentum">104.5 › Eigentum</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo -u nobody umount /mnt/stick</span></span>
+<span class="t-zeile t-aus">umount: /mnt/stick: must be superuser to unmount.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">umount /mnt/stick</span></span></code></pre></div>
+<p>Das andere Konto scheitert mit <code>must be superuser to unmount</code>; der Benutzer, der eingehängt hat, hängt ohne Meldung aus.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>wer einhängt</th>
+<th>wer aushängt</th>
+<th>schließt ein</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nouser</code> (Vorgabe)</td>
+<td>nur root</td>
+<td>nur root</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>jeder Benutzer</td>
+<td>nur dieser Benutzer (und root)</td>
+<td><code>noexec,nosuid,nodev</code></td>
+</tr>
+<tr>
+<td><code>users</code></td>
+<td>jeder Benutzer</td>
+<td>jeder Benutzer</td>
+<td><code>noexec,nosuid,nodev</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>user</code> lässt Benutzer einhängen — und schließt <code>noexec</code>, <code>nosuid</code>, <code>nodev</code> ein.</p>
+</blockquote>
+<p>Wer doch Programme vom Stick starten will, schreibt <code>exec</code> <strong>hinter</strong> <code>user</code>: <code>user,exec</code>. Die spätere Option hebt die eingeschlossene wieder auf.</p>
+<h3 id="media"><code>/media</code>: Desktop hängt selbst ein</h3>
+<p>Mit grafischer Oberfläche geht es ohne fstab-Zeile: Steckt man einen Stick ein, hängt die Desktop-Umgebung ihn für den angemeldeten Benutzer ein, unter <strong><code>/media/BENUTZER/LABEL</code></strong>. Ohne Label steht dort die UUID. <code>/media</code> ist im Verzeichnisbaum genau dafür vorgesehen, <code>/mnt</code> für das, was der Administrator von Hand einhängt (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#oberste-ebene">104.7 › oberste Ebene</a>).</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Verzeichnis</th>
+<th>wofür</th>
+<th>wer hängt ein</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/media/BENUTZER/LABEL</code></td>
+<td>Wechseldatenträger</td>
+<td>die Desktop-Umgebung, von selbst</td>
+</tr>
+<tr>
+<td><code>/mnt</code></td>
+<td>was man von Hand einhängt</td>
+<td>der Administrator</td>
+</tr>
+</tbody>
+</table></div>
+<p>Auf dem Lehrbuch-PC liegt in <code>/media</code> nur das DVD-Laufwerk:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /media</span></span>
+<span class="t-zeile t-aus">total 4</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root    6 Nov 16 17:21 cdrom -&gt; cdrom0</span>
+<span class="t-zeile t-aus">drwxr-xr-x 2 root root 4096 Nov 16 17:21 cdrom0</span></code></pre></div>
+<p><code>cdrom0</code> ist der Einhängepunkt aus der fstab, <code>cdrom</code> ein Link darauf. <code>/media/BENUTZER</code> entsteht erst mit dem ersten Stick.</p>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian und Ubuntu hängen Wechseldatenträger unter <code>/media/BENUTZER/</code> ein. Red Hat, Rocky und openSUSE nehmen <code>/run/media/BENUTZER/</code>; <code>/run</code> liegt im Arbeitsspeicher und ist nach jedem Neustart leer (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#temporaer">104.7 › temporäre Dateien</a>). Die Option <code>user</code> in der fstab wirkt auf allen gleich. ⚠️ vor Einsatz verifizieren: beide Pfade sind noch nicht mit einem echten Stick geprüft.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="wechseldatentraeger-ergaenzung">Wechseldatenträger <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>Am Desktop hängt der Dienst udisks2 ein, im Auftrag des angemeldeten Benutzers.</li>
+<li>Auch die Rechte stammen bei vfat aus den Optionen: <code>fmask=0002</code> gibt jeder Datei <code>rwxrwxr-x</code>, die Maske nimmt nur den anderen das Schreibrecht, wie eine umask (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#umask">104.5 › umask</a>). Das <code>x</code> bedeutet hier nichts, weil <code>noexec</code> gilt.</li>
+</ul>
+</section><h2 id="mount-units" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">systemd: Mount-Units</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 7 im <a href="#gesamtbild">Gesamtbild</a>: Die fstab arbeitet heute systemd ab; bei einer eigenen Mount-Unit gehört <code>systemctl start</code> zu Schritt 4 und <code>enable</code> zu Schritt 7. Labor-Gang: <a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Übung 104.3.09</a>.</p>
+<p><strong>Kurz vorweg.</strong> Mount-Units entstehen auf zwei Wegen. Aus jeder fstab-Zeile erzeugt systemd sie von selbst; dort änderst du nur die fstab. Eine eigene schreibst du als Datei in <code>/etc/systemd/system/</code>, benannt nach dem Einhängepunkt. systemd selbst ist Stoff von <a href="a101_lt_03-runlevel-und-ziele-wechseln.html#ziele">101.3 › Ziele</a>; hier reicht das Nötigste.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 372" role="img" aria-label="Zwei Quellen für Mount-Units, beide in Grün, weil du dort änderst. Links eine fstab-Zeile LABEL=daten /mnt/daten. Daraus erzeugt systemd beim Start oder nach daemon-reload die Mount-Unit mnt-daten.mount; nach ihr hängt systemd bei jedem Start ein. Rechts die eigene Datei mnt-sicherung.mount in /etc/systemd/system. Nach systemctl daemon-reload kennt systemd die Unit mnt-sicherung.mount. systemctl start hängt sie sofort ein, bis stop oder Neustart. systemctl enable legt einen Link in multi-user.target.wants an; über ihn hängt systemd sie bei jedem Start ein. Durchgezogen: sofort. Gestrichelt: bei jedem Start.">
+<defs><marker id="pfeil1043unit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="20" width="280" height="62" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="160" y="44">LABEL=daten /mnt/daten …</text><text x="160" y="66" font-family="sans-serif" font-size="10" fill="#C4CAD9">eine Zeile in /etc/fstab</text>
+<rect x="380" y="20" width="280" height="62" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="520" y="44">mnt-sicherung.mount</text><text x="520" y="66" font-family="sans-serif" font-size="10" fill="#C4CAD9">eigene Datei in /etc/systemd/system/</text>
+<rect x="20" y="150" width="280" height="56" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="160" y="173">mnt-daten.mount</text><text x="160" y="193" font-family="sans-serif" font-size="10" fill="#C4CAD9">Mount-Unit · erzeugt (generated)</text>
+<rect x="380" y="150" width="280" height="56" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="520" y="173">mnt-sicherung.mount</text><text x="520" y="193" font-family="sans-serif" font-size="10" fill="#C4CAD9">Mount-Unit · aus deiner Datei</text>
+<rect x="20" y="270" width="200" height="56" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="120" y="293" font-family="sans-serif">bei jedem Start</text><text x="120" y="313" font-family="sans-serif" font-size="10" fill="#C4CAD9">eingehängt</text>
+<rect x="250" y="270" width="190" height="56" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="345" y="293" font-family="sans-serif" font-size="11">Link in</text><text x="345" y="313" font-size="10" fill="#C4CAD9">multi-user.target.wants/</text>
+<rect x="470" y="270" width="190" height="56" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="565" y="293" font-family="sans-serif">sofort</text><text x="565" y="313" font-family="sans-serif" font-size="10" fill="#C4CAD9">eingehängt, bis stop oder Neustart</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1043unit)">
+<line x1="160" y1="84" x2="160" y2="148"/>
+<line x1="520" y1="84" x2="520" y2="148"/>
+<line x1="600" y1="208" x2="600" y2="268"/>
+<line x1="120" y1="208" x2="120" y2="268" stroke-dasharray="5 4"/>
+<line x1="470" y1="208" x2="370" y2="268" stroke-dasharray="5 4"/>
+<line x1="248" y1="298" x2="224" y2="298" stroke-dasharray="4 3"/>
+</g>
+<g font-family="sans-serif" font-size="10">
+<text x="168" y="112" fill="#C4CAD9">beim Start oder nach</text>
+<text x="168" y="126" fill="#E9AE93">daemon-reload</text>
+<text x="528" y="120" fill="#E9AE93">systemctl daemon-reload</text>
+<text x="608" y="242" fill="#E9AE93">start</text>
+<text x="408" y="236" text-anchor="end" fill="#E9AE93">enable</text>
+<text x="128" y="242" fill="#C4CAD9">beim Start</text>
+<text x="20" y="356" fill="#C4CAD9">durchgezogen: sofort · gestrichelt: bei jedem Start</text>
+</g>
+</svg>
+<figcaption>Zwei Quellen, dieselbe Art Unit. Aus der fstab-Zeile erzeugt systemd die Unit selbst. Die eigene Datei liest es nach daemon-reload; dann hängt start sofort ein, und enable legt einen Link an, über den systemd bei jedem Start einhängt. Grün: hier änderst du. Rot: Befehle, die du aufrufst. Grau: wird erzeugt. Gold: das Ergebnis.</figcaption>
+</figure>
+
+<p><strong>systemd</strong> ist der erste Prozess des Systems und stößt beim Start alles Weitere an (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#prozesse">103.5 › Prozesse</a>). Was es verwaltet, heißt <strong>Unit</strong>: Dienste, Zeitpläne, Einhängepunkte. Die Endung des Namens sagt die Art, <code>.mount</code> für einen Einhängepunkt, <code>.swap</code> für Swap.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>Mount-Unit (mount unit)</strong> beschreibt für systemd einen Einhängepunkt. systemd erzeugt sie beim Start aus jeder fstab-Zeile; man kann sie auch selbst als Datei schreiben. Ihr Name ist der Pfad des Einhängepunkts ohne den ersten <code>/</code>, jeder weitere <code>/</code> wird <code>-</code>, dazu die Endung <code>.mount</code>.</p>
+</blockquote>
+<div class="legende"><div class="legende-kopf"><span>Einhängepunkt</span><span>Mount-Unit</span></div><div class="legende-zeile"><div class="legende-ding"><code>/boot</code></div><div class="legende-text"><code>boot.mount</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>/boot/efi</code></div><div class="legende-text"><code>boot-efi.mount</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>/mnt/daten</code></div><div class="legende-text"><code>mnt-daten.mount</code></div></div></div>
+<p><strong><code>systemctl status</code></strong> zeigt Zustand und Herkunft einer Unit, hier der für <code>/boot</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl status boot.mount</span></span>
+<span class="t-zeile t-aus">● boot.mount - /boot</span>
+<span class="t-zeile t-aus">     Loaded: loaded (/etc/fstab; generated)</span>
+<span class="t-zeile t-aus">     Active: active (mounted) since Tue 2026-11-24 18:37:15 CET; 9min ago</span>
+<span class="t-zeile t-aus"> Invocation: 1a115739dfbe451cbcfe39a1fd5d005c</span>
+<span class="t-zeile t-aus">      Where: /boot</span>
+<span class="t-zeile t-aus">       What: /dev/nvme0n1p3</span>
+<span class="t-zeile t-aus">       Docs: man:fstab(5)</span>
+<span class="t-zeile t-aus">             man:systemd-fstab-generator(8)</span>
+<span class="t-zeile t-aus">      Tasks: 0 (limit: 4559)</span>
+<span class="t-zeile t-aus">     Memory: 360K (peak: 1.7M)</span>
+<span class="t-zeile t-aus">        CPU: 9ms</span>
+<span class="t-zeile t-aus">     CGroup: /system.slice/boot.mount</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Warning: some journal files were not opened due to insufficient permissions.</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>● boot.mount - /boot</code></div><div class="legende-text">Name der Unit und ihre Beschreibung</div></div><div class="legende-zeile"><div class="legende-ding"><code>Loaded: loaded (/etc/fstab; generated)</code></div><div class="legende-text">die Herkunft: aus der fstab erzeugt (<em>generated</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>Active: active (mounted)</code></div><div class="legende-text">eingehängt, seit dem genannten Zeitpunkt</div></div><div class="legende-zeile"><div class="legende-ding"><code>Where:</code>, <code>What:</code></div><div class="legende-text">Einhängepunkt und Gerät</div></div><div class="legende-zeile"><div class="legende-ding"><code>Docs:</code></div><div class="legende-text">die Manpages <code>fstab(5)</code> und <code>systemd-fstab-generator(8)</code></div></div><div class="legende-zeile"><div class="legende-ding">die übrigen Zeilen</div><div class="legende-text">Verwaltungsangaben; die <code>Warning</code> heißt: Protokollmeldungen zeigt <code>status</code> erst mit <code>sudo</code></div></div></div>
+<h3 id="eine-eigene-mount-unit">Eine eigene Mount-Unit</h3>
+<p><strong>Kurz vorweg.</strong> Statt einer fstab-Zeile kann man eine Unit-Datei schreiben. Ihr Name taucht in drei Formen auf; alle meinen dieselbe Unit, bei <code>systemctl</code> tippst du <code>mnt-sicherung.mount</code>:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>/etc/systemd/system/mnt-sicherung.mount</code></div><div class="legende-text">beim Schreiben der Datei; eigene Units gehören nach <code>/etc/systemd/system/</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>mnt-sicherung.mount</code></div><div class="legende-text">bei <code>systemctl start</code>, <code>stop</code>, <code>enable</code> und <code>status</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>/mnt/sicherung</code></div><div class="legende-text">in der Datei als <code>Where=</code>; aus diesem Pfad entsteht der Name</div></div></div>
+<p>Die Handgriffe:</p>
+<ol>
+<li>Die Datei als root im Editor schreiben, etwa mit <code>sudo vi /etc/systemd/system/mnt-sicherung.mount</code>.</li>
+<li><code>sudo systemctl daemon-reload</code>: systemd liest die neue Datei.</li>
+<li><code>sudo systemctl start mnt-sicherung.mount</code>: jetzt einhängen, bis <code>stop</code> oder Neustart.</li>
+<li><code>sudo systemctl enable mnt-sicherung.mount</code>: bei jedem Start einhängen.</li>
+</ol>
+<p>Die Handgriffe 3 und 4 sind unabhängig voneinander. Das ext4 <code>sicherung</code> soll unter <code>/mnt/sicherung</code> erscheinen; die Datei muss deshalb <code>mnt-sicherung.mount</code> heißen, sonst lehnt systemd sie ab. <code>cat</code> zeigt sie:</p>
+<!--lab printf '[Unit]\nDescription=Sicherungsplatte\n\n[Mount]\nWhat=/dev/disk/by-label/sicherung\nWhere=/mnt/sicherung\nType=ext4\nOptions=defaults,noatime\n\n[Install]\nWantedBy=multi-user.target\n' | sudo tee /etc/systemd/system/mnt-sicherung.mount >/dev/null-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/systemd/system/mnt-sicherung.mount</span></span>
+<span class="t-zeile t-aus">[Unit]</span>
+<span class="t-zeile t-aus">Description=Sicherungsplatte</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">[Mount]</span>
+<span class="t-zeile t-aus">What=/dev/disk/by-label/sicherung</span>
+<span class="t-zeile t-aus">Where=/mnt/sicherung</span>
+<span class="t-zeile t-aus">Type=ext4</span>
+<span class="t-zeile t-aus">Options=defaults,noatime</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">[Install]</span>
+<span class="t-zeile t-aus">WantedBy=multi-user.target</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Abschnitte stehen in eckigen Klammern, darunter Zeilen <code>Schlüssel=Wert</code></div><div class="legende-kopf"><span>Abschnitt, Schlüssel</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>[Unit]</code> <code>Description=</code></div><div class="legende-text">Beschreibung für <code>systemctl status</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>[Mount]</code> <code>What=</code></div><div class="legende-text">was eingehängt wird, wie Feld 1 der fstab; hier über den Link aus <code>/dev/disk/by-label/</code> (<a href="#uuid-label">UUID und Label</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>[Mount]</code> <code>Where=</code></div><div class="legende-text">wohin, wie Feld 2; muss zum Namen der Unit passen</div></div><div class="legende-zeile"><div class="legende-ding"><code>[Mount]</code> <code>Type=</code></div><div class="legende-text">der Typ, wie Feld 3</div></div><div class="legende-zeile"><div class="legende-ding"><code>[Mount]</code> <code>Options=</code></div><div class="legende-text">die Optionen, wie Feld 4</div></div><div class="legende-zeile"><div class="legende-ding"><code>[Install]</code> <code>WantedBy=</code></div><div class="legende-text">zu welchem Ziel die Unit beim Start gehört; <code>multi-user.target</code> = normaler Start</div></div></div>
+<p>Es folgen die Handgriffe 2 und 3, dazu ein Blick auf das Ergebnis:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl daemon-reload</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl start mnt-sicherung.mount</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">findmnt /mnt/sicherung</span></span>
+<span class="t-zeile t-aus">TARGET         SOURCE    FSTYPE OPTIONS</span>
+<span class="t-zeile t-aus">/mnt/sicherung /dev/sda3 ext4   rw,noatime</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl status mnt-sicherung.mount</span></span>
+<span class="t-zeile t-aus">● mnt-sicherung.mount - Sicherungsplatte</span>
+<span class="t-zeile t-aus">     Loaded: loaded (/etc/systemd/system/mnt-sicherung.mount; disabled; preset: enabled)</span>
+<span class="t-zeile t-aus">     Active: active (mounted) since Tue 2026-11-24 18:46:23 CET; 499ms ago</span>
+<span class="t-zeile t-aus"> Invocation: 7b9ad248d3e74129979f77b49f446bc4</span>
+<span class="t-zeile t-aus">      Where: /mnt/sicherung</span>
+<span class="t-zeile t-aus">       What: /dev/sda3</span>
+<span class="t-zeile t-aus">      Tasks: 0 (limit: 4559)</span>
+<span class="t-zeile t-aus">     Memory: 296K (peak: 1.7M)</span>
+<span class="t-zeile t-aus">        CPU: 3ms</span>
+<span class="t-zeile t-aus">     CGroup: /system.slice/mnt-sicherung.mount</span></code></pre></div>
+<p>Den Einhängepunkt hat systemd selbst angelegt. <code>OPTIONS</code> zeigt <code>noatime</code>, wie <code>Options=</code> verlangt. <code>Loaded:</code> nennt diesmal die Unit-Datei und <code>disabled</code>: nicht aktiviert, nach einem Neustart also nicht eingehängt. Das ändert <strong><code>enable</code></strong>, Handgriff 4:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl enable mnt-sicherung.mount</span></span>
+<span class="t-zeile t-aus">Created symlink '/etc/systemd/system/multi-user.target.wants/mnt-sicherung.mount' → '/etc/systemd/system/mnt-sicherung.mount'.</span></code></pre></div>
+<p><code>enable</code> legt einen symbolischen Link in <code>multi-user.target.wants/</code> an, dem Ziel aus <code>WantedBy=</code>. Er wirkt ab dem nächsten Start; sofort hängt nur <code>start</code> ein, <code>systemctl stop</code> hängt aus.</p>
+<p><strong>Automount.</strong> Eine Unit mit der Endung <strong><code>.automount</code></strong> und demselben Namen hängt erst ein, wenn jemand auf den Einhängepunkt zugreift, praktisch für Netzlaufwerke und selten benutzte Platten. Daneben muss die gleichnamige <code>.mount</code>-Unit liegen; sie beschreibt, was eingehängt wird. Die <code>.automount</code>-Datei braucht nur <code>[Automount]</code> mit <code>Where=</code>, dazu meist <code>[Install]</code>. Aktiviert wird dann die <code>.automount</code>-Unit: <code>systemctl enable mnt-sicherung.automount</code>.</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl, Datei</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding">Mount-Unit, Name = Pfad mit <code>-</code> (<code>mnt-daten.mount</code>)</div><div class="legende-text">Einhängepunkt als systemd-Unit</div></div><div class="legende-zeile"><div class="legende-ding"><code>[Mount]</code> mit <code>What=</code>, <code>Where=</code>, <code>Type=</code>, <code>Options=</code></div><div class="legende-text">Inhalt einer Mount-Unit</div></div><div class="legende-zeile"><div class="legende-ding">fstab-Zeilen werden beim Start zu Mount-Units</div><div class="legende-text"><code>status</code> zeigt <code>(/etc/fstab; generated)</code></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>systemctl daemon-reload</code></div><div class="legende-text">Units und fstab neu einlesen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>systemctl start</code>, <code>stop</code>, <code>status</code>, <code>enable</code></div><div class="legende-text">ein- und aushängen, ansehen, beim Start einhängen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>.automount</code></div><div class="legende-text">erst beim Zugriff einhängen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>systemd-escape</code>, <code>enable --now</code>, <code>local-fs.target</code>, <code>systemctl list-units -t mount</code></div><div class="legende-text">siehe Ergänzung <span class="merker-erg">Ergänzung</span></div></div></div>
+<section class="erg-stoff erg-abschnitt"><h3 id="mount-units-ergaenzung">Mount-Units <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>Sonderzeichen im Pfad werden maskiert: Aus <code>/mnt/meine-daten</code> wird <code>mnt-meine\x2ddaten.mount</code>, weil <code>-</code> sonst als <code>/</code> gelesen würde. <code>systemd-escape -p --suffix=mount /mnt/meine-daten</code> rechnet das aus.</li>
+<li>Units aus der fstab hängen an <code>local-fs.target</code> (bzw. <code>remote-fs.target</code> für Netzlaufwerke). <code>systemctl list-units -t mount</code> listet alle Mount-Units.</li>
+<li>Die Übersetzung der fstab erledigt das Programm <code>systemd-fstab-generator</code>, beim Start und bei jedem <code>daemon-reload</code>.</li>
+<li><code>systemctl enable --now</code> aktiviert eine Unit und startet sie sofort; <code>systemctl disable</code> ist das Gegenstück zu <code>enable</code> und entfernt den Link wieder (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#dienste">101.3 › Dienste</a>).</li>
+<li>In der fstab schaltet die Option <code>x-systemd.automount</code> dasselbe Verhalten ein wie eine <code>.automount</code>-Unit.</li>
+</ul>
+</section><section class="erg-stoff erg-abschnitt"><h3 id="aufraeumen">Aufräumen <span class="merker-erg">Ergänzung</span></h3>
+<p>Im Alltag bleiben fstab-Zeilen und Mount-Units stehen; dafür legt man sie an. In der Laborkiste wird die Übungsplatte später neu aufgeteilt, etwa in <a href="a102_lt_02-einen-bootmanager-installieren.html#grub-install-uefi">102.2 › Mit UEFI</a>. Dann gäbe es <code>daten</code> nicht mehr, und weil die Zeile kein <code>nofail</code> hat, wartete der nächste Start auf das Gerät. Darum nimmt der Kasten in umgekehrter Reihenfolge zurück, was <a href="#fstab">fstab</a>, <a href="#user">Wechseldatenträger</a> und <a href="#mount-units">Mount-Units</a> angelegt haben:</p>
+<div class="legende"><div class="legende-kopf"><span>Teil</span><span>zurück mit</span></div><div class="legende-zeile"><div class="legende-ding">eingehängtes <code>sicherung</code> unter <code>/mnt/sicherung</code></div><div class="legende-text"><code>systemctl stop</code></div></div><div class="legende-zeile"><div class="legende-ding">Link in <code>multi-user.target.wants/</code></div><div class="legende-text"><code>systemctl disable</code></div></div><div class="legende-zeile"><div class="legende-ding">Datei <code>/etc/systemd/system/mnt-sicherung.mount</code></div><div class="legende-text"><code>rm</code> (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#loeschen">103.3 › rm</a>)</div></div><div class="legende-zeile"><div class="legende-ding">Zeilen <code>LABEL=daten …</code> und <code>LABEL=STICK …</code> in <code>/etc/fstab</code></div><div class="legende-text"><code>sed -i</code> mit <code>d</code> (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#sed">103.2 › sed</a>), oder <code>sudo cp /etc/fstab.bak /etc/fstab</code></div></div><div class="legende-zeile"><div class="legende-ding">was systemd aus Datei und fstab gemacht hat</div><div class="legende-text"><code>systemctl daemon-reload</code></div></div></div>
+<p>Hängt <code>daten</code> oder <code>STICK</code> noch, zuerst <code>sudo umount /mnt/daten</code> bzw. <code>umount /mnt/stick</code>.</p>
+<p>⚠️ vor Einsatz verifizieren — wird beim nächsten Lauf von lpic_vm_fuellen.sh gefüllt</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl stop mnt-sicherung.mount</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl disable mnt-sicherung.mount</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo rm /etc/systemd/system/mnt-sicherung.mount</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo sed -i -e '/^LABEL=daten /d' -e '/^LABEL=STICK /d' /etc/fstab</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl daemon-reload</span></span></code></pre></div>
+<p>In der <code>sed</code>-Zeile löscht <code>-e '/^LABEL=daten /d'</code> jede Zeile, die mit <code>LABEL=daten</code> und einem Leerzeichen beginnt, ebenso das zweite <code>-e</code> für <code>LABEL=STICK</code>; <code>-i</code> schreibt in die Datei. <code>^</code> verankert das Muster am Zeilenanfang (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#anker-anfang-und-ende-der-zeile">103.7 › Anker</a>); so trifft es keine Zeile des Installers.</p>
+</section><h2 id="entscheidungshilfe-welches-werkzeug-wofuer" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Entscheidungshilfe: welches Werkzeug wofür</span></h2>
+<div class="legende"><div class="legende-kopf"><span>Aufgabe</span><span>nimm</span></div><div class="legende-zeile"><div class="legende-ding">von Hand einhängen</div><div class="legende-text"><code>mount GERÄT VERZ</code>, mit <code>-t</code> und <code>-o</code></div></div><div class="legende-zeile"><div class="legende-ding">aushängen</div><div class="legende-text"><code>umount VERZ</code>; bei <code>target is busy</code> erst <code>lsof VERZ</code></div></div><div class="legende-zeile"><div class="legende-ding">was ist eingehängt?</div><div class="legende-text"><code>findmnt</code>, <code>mount</code>, <code>/proc/mounts</code></div></div><div class="legende-zeile"><div class="legende-ding">Label und UUID finden</div><div class="legende-text"><code>blkid</code>, <code>lsblk -f</code></div></div><div class="legende-zeile"><div class="legende-ding">dauerhaft einhängen</div><div class="legende-text">Zeile in <code>/etc/fstab</code>, dann <code>systemctl daemon-reload</code>, <code>findmnt --verify</code>, <code>mount -a</code></div></div><div class="legende-zeile"><div class="legende-ding">Stick für Benutzer</div><div class="legende-text">fstab-Zeile mit <code>noauto,user</code></div></div><div class="legende-zeile"><div class="legende-ding">per systemd einhängen</div><div class="legende-text">Datei <code>/etc/systemd/system/mnt-sicherung.mount</code>, dann <code>systemctl daemon-reload</code> und <code>start</code> bzw. <code>enable</code></div></div></div>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>unmount</code> tippen.</strong> — Den Befehl gibt es nicht; er heißt <code>umount</code>.</li>
+<li><strong>Den Einhängepunkt nicht anlegen.</strong> — <code>mount</code> meldet <code>mount point does not exist</code>; erst <code>mkdir</code>.</li>
+<li><strong>Sich über verschwundene Dateien wundern.</strong> — Sie liegen im Einhängepunkt, nur verdeckt.</li>
+<li><strong>Aushängen, während die Shell darin steht.</strong> — <code>target is busy</code>; erst <code>cd</code> heraus, mit <code>lsof</code> nachsehen.</li>
+<li><strong><code>-ro</code> statt <code>-r</code> oder <code>-o ro</code> schreiben.</strong> — <code>-o</code> schluckt das nächste Wort.</li>
+<li><strong><code>mount -U …</code> ohne Verzeichnis und ohne fstab-Zeile.</strong> — <code>can't find … in /etc/fstab</code>; ohne Zeile Gerät und Verzeichnis nennen.</li>
+<li><strong>Gerätenamen in die fstab schreiben.</strong> — Nach dem Umstecken passt der Name nicht mehr; <code>UUID=</code> oder <code>LABEL=</code> nehmen.</li>
+<li><strong>Die Felder der fstab vertauschen.</strong> — Gerät, Einhängepunkt, Typ, Optionen, dump, pass.</li>
+<li><strong><code>pass</code> bei XFS auf <code>2</code> setzen.</strong> — Harmlos, aber sinnlos: <code>fsck</code> tut für XFS nichts; üblich ist <code>0</code>.</li>
+<li><strong>Die fstab ohne Sicherung ändern und nicht testen.</strong> — Ein Fehler hält den nächsten Start an; vorher <code>cp</code>, nachher <code>findmnt --verify</code> und <code>mount -a</code>.</li>
+<li><strong><code>user</code> und <code>users</code> verwechseln.</strong> — Bei <code>user</code> hängt nur derselbe Benutzer aus, bei <code>users</code> jeder.</li>
+<li><strong>Sich wundern, dass ein Programm vom Stick nicht startet.</strong> — <code>user</code> schließt <code>noexec</code> ein.</li>
+<li><strong>Den Namen einer Mount-Unit frei wählen.</strong> — systemd lehnt sie ab; <code>/mnt/sicherung</code> → <code>mnt-sicherung.mount</code>.</li>
+<li><strong><code>enable</code> oder <code>daemon-reload</code> für sofortiges Einhängen halten.</strong> — <code>enable</code> wirkt erst beim nächsten Start, <code>daemon-reload</code> liest nur neu; sofort hängen <code>systemctl start</code> bzw. <code>mount -a</code> ein.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a> am Anfang, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu zwei Sätze:</p>
+<ul>
+<li><strong>Zwei Bündel:</strong> <code>defaults</code> = <code>rw,suid,dev,exec,auto,nouser,async</code>; <code>user</code> schließt <code>noexec</code>, <code>nosuid</code>, <code>nodev</code> ein.</li>
+<li><strong>Unit-Name:</strong> <code>/mnt/sicherung</code> → <code>mnt-sicherung.mount</code>, als Datei in <code>/etc/systemd/system/</code>.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Die Integrität von Dateisystemen sichern</div></a><a class="blatt blatt--weiter" href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Dateiberechtigungen und Eigentum verwalten</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: vom Dateisystem in den Verzeichnisbaum</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf in sieben Schritten</a><a href="#werkzeug-schritt" class="stufe3">Welcher Weg gilt wie lange?</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#mount">Einhängen: mount</a><a href="#was-ist-eingehaengt" class="stufe3">Was ist eingehängt?</a><a href="#umount">Aushängen: umount</a><a href="#optionen">Einhängeoptionen: -o</a><a href="#uuid-label">UUID und Label</a><a href="#blkid-kennungen-anzeigen" class="stufe3">blkid: Kennungen anzeigen</a><a href="#mit-label-und-uuid-einhaengen" class="stufe3">Mit Label und UUID einhängen</a><a href="#fstab">Beim Start einhängen: /etc/fstab</a><a href="#eine-eigene-zeile-eintragen" class="stufe3">Eine eigene Zeile eintragen</a><a href="#user">Wechseldatenträger für Benutzer: user und /media</a><a href="#media" class="stufe3">/media: Desktop hängt selbst ein</a><a href="#mount-units">systemd: Mount-Units</a><a href="#eine-eigene-mount-unit" class="stufe3">Eine eigene Mount-Unit</a><a href="#entscheidungshilfe-welches-werkzeug-wofuer">Entscheidungshilfe: welches Werkzeug wofür</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Ein Baum</b><span>Jedes Dateisystem erscheint an einem Einhängepunkt; was dort lag, ist verdeckt.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>mount und umount</b><span><code>mount GERÄT VERZ</code> hängt ein, <code>umount</code> aus; <code>target is busy</code> heißt: Jemand benutzt es noch, <code>lsof</code> sagt wer.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Optionen</b><span><code>-o ro</code>, <code>noexec</code>, <code>remount</code>; dieselben stehen in Feld 4 der fstab.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>UUID und Label</b><span>überstehen das Umstecken; <code>blkid</code> und <code>lsblk -f</code> zeigen sie.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>fstab</b><span>sechs Felder, <code>pass</code> regelt die Prüfung; <code>noauto,user</code> für Sticks; danach <code>daemon-reload</code> und <code>mount -a</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>systemd</b><span>macht aus jeder fstab-Zeile eine Mount-Unit; eigene Units heißen wie ihr Pfad.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Einhängen, Aushängen</div><div class="legende-text">„mount", „unmount" (Befehl <code>umount</code>)</div></div><div class="legende-zeile"><div class="legende-ding">Einhängepunkt</div><div class="legende-text">„mount point"</div></div><div class="legende-zeile"><div class="legende-ding"><code>target is busy</code></div><div class="legende-text">„device is busy" (ältere Meldung)</div></div><div class="legende-zeile"><div class="legende-ding">fstab-Felder</div><div class="legende-text">„file system, mount point, type, options, dump, pass"</div></div><div class="legende-zeile"><div class="legende-ding"><code>pass</code></div><div class="legende-text">„fsck order", „fs_passno"</div></div><div class="legende-zeile"><div class="legende-ding">Label, UUID</div><div class="legende-text">„LABEL=", „UUID="</div></div><div class="legende-zeile"><div class="legende-ding">vom Benutzer einhängbar</div><div class="legende-text">„user mountable", Option <code>user</code></div></div><div class="legende-zeile"><div class="legende-ding">Wechseldatenträger</div><div class="legende-text">„removable media", <code>/media</code></div></div><div class="legende-zeile"><div class="legende-ding">Mount-Unit</div><div class="legende-text">„systemd mount unit", <code>.mount</code></div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

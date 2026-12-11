@@ -1,0 +1,806 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-5)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bereich 103 – GNU- und Unix-Befehle · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="index.html">Start</a><span>›</span>Bereich 103</nav><p class="auftakt-etikett">Bereich 103 · 26/60 (101) der Prüfung</p><h1 class="auftakt-titel">Bereich 103 – <em>GNU- und Unix-Befehle</em></h1><p class="auftakt-anriss">Kommandozeile, Filter, Dateien, Pipes, Prozesse, Regex, vi</p><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Prüfungsgewicht</dt><dd>26 von 60 Punkten der Prüfung 101-500</dd></div><div class="auftakt-fakt"><dt>Syllabus-Domäne</dt><dd>GNU and Unix Commands</dd></div><div class="auftakt-fakt"><dt>Material</dt><dd>40 Seiten</dd></div></dl><nav class="auftakt-karten" aria-label="Bereiche"><a class="auftakt-karte" href="Bereich_101.html" style="--c:var(--pal-3)"><b>Bereich 101 · Systemarchitektur</b><span>Hardware, Bootvorgang, Runlevel und Targets</span></a><a class="auftakt-karte" href="Bereich_102.html" style="--c:var(--pal-4)"><b>Bereich 102 · Installation und Paketverwaltung</b><span>Plattenlayout, GRUB, Bibliotheken, dpkg/apt, rpm/dnf/zypper, Virtualisierung</span></a><a class="auftakt-karte hier" href="Bereich_103.html" style="--c:var(--pal-5)"><b>Bereich 103 · GNU- und Unix-Befehle</b><span>Kommandozeile, Filter, Dateien, Pipes, Prozesse, Regex, vi</span></a><a class="auftakt-karte" href="Bereich_104.html" style="--c:var(--pal-6)"><b>Bereich 104 · Geraete, Dateisysteme, FHS</b><span>Partitionen, Dateisysteme, mount, Rechte, Links, FHS</span></a><a class="auftakt-karte" href="Bereich_105.html" style="--c:var(--pal-7)"><b>Bereich 105 · Shells und Shell-Skripte</b><span>Shell-Umgebung, Skripte</span></a><a class="auftakt-karte" href="Bereich_107.html" style="--c:var(--pal-2)"><b>Bereich 107 · Administrative Aufgaben</b><span>Benutzer, Zeitplanung, Lokalisierung</span></a><a class="auftakt-karte" href="Bereich_108.html" style="--c:var(--pal-3)"><b>Bereich 108 · Grundlegende Systemdienste</b><span>Systemzeit, Logging, MTA, Drucken</span></a><a class="auftakt-karte" href="Bereich_109.html" style="--c:var(--pal-4)"><b>Bereich 109 · Netzwerk-Grundlagen</b><span>Protokolle, Konfiguration, Fehlersuche, DNS</span></a></nav></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 103: GNU- und Unix-Befehle</summary><div class="nav-wechsler-liste"><a href="Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 103</div><a href="Bereich_103.html" class="hier">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a103_lt_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="mat/a103_lt_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="mat/a103_lt_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="mat/a103_lt_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="mat/a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="mat/a103_lt_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="mat/a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="mat/a103_lt_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a103_ka_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="mat/a103_ka_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="mat/a103_ka_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="mat/a103_ka_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="mat/a103_ka_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="mat/a103_ka_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="mat/a103_ka_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="mat/a103_ka_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a103_ue_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="mat/a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="mat/a103_ue_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="mat/a103_ue_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="mat/a103_ue_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="mat/a103_ue_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="mat/a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="mat/a103_ue_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">16</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a103_mu_01-auf-der-kommandozeile-arbeiten-level1.html">Auf der Kommandozeile arbeiten – Level 1</a><a href="mat/a103_mu_01-auf-der-kommandozeile-arbeiten-level2.html">Auf der Kommandozeile arbeiten – Level 2</a><a href="mat/a103_mu_02-textstroeme-mit-filtern-verarbeiten-level1.html">Textströme mit Filtern verarbeiten – Level 1</a><a href="mat/a103_mu_02-textstroeme-mit-filtern-verarbeiten-level2.html">Textströme mit Filtern verarbeiten – Level 2</a><a href="mat/a103_mu_03-grundlegende-dateiverwaltung-level1.html">Grundlegende Dateiverwaltung – Level 1</a><a href="mat/a103_mu_03-grundlegende-dateiverwaltung-level2.html">Grundlegende Dateiverwaltung – Level 2</a><a href="mat/a103_mu_04-streams-pipes-und-umleitungen-level1.html">Streams, Pipes und Umleitungen – Level 1</a><a href="mat/a103_mu_04-streams-pipes-und-umleitungen-level2.html">Streams, Pipes und Umleitungen – Level 2</a><a href="mat/a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level1.html">Prozesse erzeugen, überwachen und beenden – Level 1</a><a href="mat/a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level2.html">Prozesse erzeugen, überwachen und beenden – Level 2</a><a href="mat/a103_mu_06-prozess-prioritaeten-aendern-level1.html">Prozess-Prioritäten ändern – Level 1</a><a href="mat/a103_mu_06-prozess-prioritaeten-aendern-level2.html">Prozess-Prioritäten ändern – Level 2</a><a href="mat/a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level1.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 1</a><a href="mat/a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level2.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 2</a><a href="mat/a103_mu_08-grundlegende-dateibearbeitung-level1.html">Grundlegende Dateibearbeitung – Level 1</a><a href="mat/a103_mu_08-grundlegende-dateibearbeitung-level2.html">Grundlegende Dateibearbeitung – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="mat/glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="mat/glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="mat/glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="mat/glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#warum-du-das-lernst">Warum du das lernst</a></li><li><a href="#lernziele">Lernziele</a></li><li><a href="#themen-in-diesem-bereich">Themen in diesem Bereich</a></li><li><a href="#empfohlener-lernweg">Empfohlener Lernweg</a></li><li><a href="#selbstcheck">Selbstcheck</a></li><li><a href="#materialien">Materialien</a></li><li><a href="#abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</a></li></ol></nav><h2 id="warum-du-das-lernst">Warum du das lernst</h2>
+<p>Dies ist der mit Abstand schwerste Bereich der Prüfung 101 — fast die Hälfte aller Punkte. Der Grund ist einfach: Alles andere setzt ihn voraus. Wer Pakete verwaltet, Dienste startet, Dateisysteme einhängt oder ein Netzwerk einrichtet, tut das mit genau diesen Befehlen. Ein Linux-Server ohne Kommandozeile ist wie ein Auto, bei dem man nur außen herumgehen darf.</p>
+<p>Der Bereich lässt sich wie eine Werkstatt lesen. Zuerst lernst du, wie du mit dem Werkzeugkasten überhaupt umgehst: Wie eine Befehlszeile aufgebaut ist, wie du Hilfe bekommst, wie du der Shell beibringst, ein Zeichen wörtlich zu nehmen. Dann kommen die Werkzeuge selbst — kleine Programme, die jeweils genau eine Sache tun: zählen, sortieren, ausschneiden, ersetzen. Und zuletzt lernst du, sie zusammenzustecken: Was das eine ausgibt, nimmt das nächste entgegen. Diese Verkettung ist die eigentliche Idee hinter Unix, und sie ist der Grund, warum dieselben Befehle seit fünfzig Jahren funktionieren.</p>
+<h3 id="die-woerter-die-du-hier-zum-ersten-mal-triffst">Die Wörter, die du hier zum ersten Mal triffst</h3>
+<p>Eine <strong>Shell</strong> nimmt getippte Befehle entgegen und führt sie aus — das Programm, mit dem du eigentlich sprichst, wenn du vor einem schwarzen Fenster sitzt. Eine <strong>Variable</strong> ist ein benannter Platzhalter für einen Text, und manche davon vererbt die Shell an Programme, die sie startet. <strong>Quoting</strong> nennt man den Trick, mit dem du der Shell sagst, dass sie ein Zeichen in Ruhe lassen soll. Ein <strong>Filter</strong> ist ein Programm, das Text hineinbekommt, etwas damit macht und Text wieder herausgibt. Ein <strong>Stream</strong> ist dieser Textfluss selbst, eine <strong>Pipe</strong> die Leitung zwischen zwei Programmen. Ein <strong>Prozess</strong> ist ein laufendes Programm, ein <strong>Signal</strong> die Nachricht, mit der man ihm etwas mitteilt. Und ein <strong>regulärer Ausdruck</strong> beschreibt nicht ein Wort, sondern eine Form — „irgendeine vierstellige Zahl" statt „2026".</p>
+<h2 id="lernziele">Lernziele</h2>
+<p>Nach diesem Bereich kannst du:</p>
+<ul>
+<li>eine Befehlszeile richtig lesen und schreiben, Variablen setzen und vererben, Zeichen vor der Shell schützen und dir im System selbst Hilfe holen</li>
+<li>Textdateien anzeigen, zählen, sortieren, entdoppeln, Spalten herausschneiden und Inhalte mit <code>sed</code> ersetzen</li>
+<li>Dateien und Verzeichnisse anlegen, kopieren, verschieben, löschen, archivieren und komprimieren</li>
+<li>Ein- und Ausgaben umleiten und Programme über Pipes verketten</li>
+<li>Prozesse starten, beobachten, in den Hintergrund schicken, beenden und ihre Priorität ändern</li>
+<li>Textdateien mit regulären Ausdrücken durchsuchen</li>
+<li>Dateien mit <code>vi</code> bearbeiten, speichern und den Editor wieder verlassen</li>
+</ul>
+<h2 id="themen-in-diesem-bereich">Themen in diesem Bereich</h2>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>K</th>
+<th>Thema</th>
+<th>Typ</th>
+<th>Gewicht</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>103.1 Auf der Kommandozeile arbeiten</td>
+<td>Kernstoff</td>
+<td>4</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>2</td>
+<td>103.2 Textströme mit Filtern verarbeiten</td>
+<td>Kernstoff</td>
+<td>2</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>3</td>
+<td>103.3 Grundlegende Dateiverwaltung</td>
+<td>Kernstoff</td>
+<td>4</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>4</td>
+<td>103.4 Streams, Pipes und Umleitungen</td>
+<td>Kernstoff</td>
+<td>4</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>5</td>
+<td>103.5 Prozesse erzeugen, überwachen und beenden</td>
+<td>Kernstoff</td>
+<td>4</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>6</td>
+<td>103.6 Prozess-Prioritäten ändern</td>
+<td>Kernstoff</td>
+<td>2</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>7</td>
+<td>103.7 Textdateien mit regulären Ausdrücken durchsuchen</td>
+<td>Kernstoff</td>
+<td>3</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>8</td>
+<td>103.8 Grundlegende Dateibearbeitung</td>
+<td>Kernstoff</td>
+<td>3</td>
+<td>nutzbar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="empfohlener-lernweg">Empfohlener Lernweg</h2>
+<ol>
+<li>Überblick (diese Seite) → 2. Verstehen (Lerntexte) → 3. Vertiefen (Karteikarten) → 4. Anwenden (Übungen) → 5. Testen (Multiple Choice, Ziel ≥ 80 %)</li>
+</ol>
+<p>Für diesen Bereich lohnt eine Besonderheit: <strong>Tippe jeden Befehl aus dem Lerntext selbst ab</strong>, bevor du zu den Karteikarten gehst. Die Prüfung verlangt Lückenantworten — exakt eingetippte Befehle, Optionen und Pfade. Was man nur gelesen hat, tippt man unter Zeitdruck nicht richtig.</p>
+<h2 id="selbstcheck">Selbstcheck</h2>
+<ul>
+<li>[ ] Ich kann erklären, in welcher Reihenfolge die Shell einen eingegebenen Namen auflöst — und warum <code>which</code> dabei weniger sieht als <code>type</code>.</li>
+<li>[ ] Ich weiß, wann <code>'…'</code>, <code>"…"</code> und <code>\</code> jeweils das Richtige sind.</li>
+<li>[ ] Ich kann eine Variable so setzen, dass ein gestartetes Skript sie sieht — und begründen, warum das umgekehrt nicht funktioniert.</li>
+<li>[ ] Ich finde die Handbuchseite zu einer Konfigurationsdatei, nicht nur die zum gleichnamigen Befehl.</li>
+<li>[ ] Ich kann aus einer CSV-Datei eine Häufigkeitsliste bauen und erklären, warum <code>uniq</code> ohne <code>sort</code> nichts zusammenfasst.</li>
+<li>[ ] Ich weiß, warum <code>sort</code> ohne <code>-n</code> die Zahl 10 vor die 2 setzt.</li>
+<li>[ ] Ich kenne das einzige Werkzeug dieses Lernziels, das die Originaldatei überschreibt.</li>
+<li>[ ] Ich weiß, warum derselbe <code>cp -r</code>-Befehl beim zweiten Aufruf ein anderes Ergebnis liefert.</li>
+<li>[ ] Ich kann mit <code>find</code> nach Name, Typ, Größe und Alter suchen und erklären, warum <code>-size -1M</code> fast nichts findet.</li>
+<li>[ ] Ich unterscheide Archivieren von Komprimieren und kenne die Schalter <code>-z</code>, <code>-j</code>, <code>-J</code> von <code>tar</code>.</li>
+<li>[ ] Ich kann begründen, warum <code>&gt; datei 2&gt;&amp;1</code> beide Kanäle in die Datei schreibt, <code>2&gt;&amp;1 &gt; datei</code> aber nicht.</li>
+<li>[ ] Ich weiß, wann ich <code>tee</code>, <code>$( … )</code> oder <code>xargs</code> brauche — und wie <code>find -print0 | xargs -0</code> mit Leerzeichen umgeht.</li>
+<li>[ ] Ich lese in <code>ps aux</code> und <code>ps -ef</code> die Spalten PID, PPID und STAT und weiß, warum sich ein Zombie nicht mit <code>kill -9</code> beenden lässt.</li>
+<li>[ ] Ich kann einen laufenden Befehl mit Strg+Z und <code>bg</code> in den Hintergrund schicken und erklären, warum <code>kill %1</code> etwas anderes ist als <code>kill 1</code>.</li>
+<li>[ ] Ich weiß, warum ein Hintergrundjob beim Schließen des Terminals stirbt — und wie <code>nohup</code>, <code>screen</code> und <code>tmux</code> das verhindern.</li>
+<li>[ ] Ich weiß, dass ein höherer Nice-Wert eine niedrigere Priorität bedeutet, und kenne die Vorgabe von <code>nice</code> ohne Zahl.</li>
+<li>[ ] Ich kann begründen, warum ein normaler Benutzer einen Nice-Wert erhöhen, aber nicht wieder senken darf.</li>
+<li>[ ] Ich weiß, welche Zeichen in einfachen regulären Ausdrücken einen Backslash brauchen und welche Option erweiterte Ausdrücke einschaltet.</li>
+<li>[ ] Ich kann eine Konfigurationsdatei ohne Kommentare und Leerzeilen anzeigen und mit <code>grep -rl</code> die Datei finden, in der eine Einstellung steht.</li>
+<li>[ ] Ich komme in vi in jeden Modus und wieder heraus und verlasse vi mit und ohne Speichern.</li>
+<li>[ ] Selbsttest mit ≥ 80 % bestanden</li>
+</ul>
+<blockquote>
+<p><strong>Merksatz:</strong> Kleine Werkzeuge, die jeweils eine Sache können, und eine Shell, die sie verbindet — das ist Unix, und das ist der halbe Prüfungsstoff der 101.</p>
+</blockquote><h2 id="materialien">Materialien</h2><div class="gattung"><div class="gattung-titel">Lerntext – lesen und verstehen</div><div class="materialliste"><a class="material" href="mat/a103_lt_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a class="material" href="mat/a103_lt_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a class="material" href="mat/a103_lt_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a class="material" href="mat/a103_lt_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a class="material" href="mat/a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a class="material" href="mat/a103_lt_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a class="material" href="mat/a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a class="material" href="mat/a103_lt_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></div><div class="gattung"><div class="gattung-titel">Karteikarten – aktiv abfragen</div><div class="materialliste"><a class="material" href="mat/a103_ka_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a class="material" href="mat/a103_ka_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a class="material" href="mat/a103_ka_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a class="material" href="mat/a103_ka_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a class="material" href="mat/a103_ka_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a class="material" href="mat/a103_ka_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a class="material" href="mat/a103_ka_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a class="material" href="mat/a103_ka_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></div><div class="gattung"><div class="gattung-titel">Übungen – anwenden</div><div class="materialliste"><a class="material" href="mat/a103_ue_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a class="material" href="mat/a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a class="material" href="mat/a103_ue_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a class="material" href="mat/a103_ue_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a class="material" href="mat/a103_ue_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a class="material" href="mat/a103_ue_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a class="material" href="mat/a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a class="material" href="mat/a103_ue_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></div><div class="gattung"><div class="gattung-titel">Selbsttest – Multiple Choice, Ziel 80 %</div><div class="materialliste"><a class="material" href="mat/a103_mu_01-auf-der-kommandozeile-arbeiten-level1.html">Auf der Kommandozeile arbeiten – Level 1</a><a class="material" href="mat/a103_mu_01-auf-der-kommandozeile-arbeiten-level2.html">Auf der Kommandozeile arbeiten – Level 2</a><a class="material" href="mat/a103_mu_02-textstroeme-mit-filtern-verarbeiten-level1.html">Textströme mit Filtern verarbeiten – Level 1</a><a class="material" href="mat/a103_mu_02-textstroeme-mit-filtern-verarbeiten-level2.html">Textströme mit Filtern verarbeiten – Level 2</a><a class="material" href="mat/a103_mu_03-grundlegende-dateiverwaltung-level1.html">Grundlegende Dateiverwaltung – Level 1</a><a class="material" href="mat/a103_mu_03-grundlegende-dateiverwaltung-level2.html">Grundlegende Dateiverwaltung – Level 2</a><a class="material" href="mat/a103_mu_04-streams-pipes-und-umleitungen-level1.html">Streams, Pipes und Umleitungen – Level 1</a><a class="material" href="mat/a103_mu_04-streams-pipes-und-umleitungen-level2.html">Streams, Pipes und Umleitungen – Level 2</a><a class="material" href="mat/a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level1.html">Prozesse erzeugen, überwachen und beenden – Level 1</a><a class="material" href="mat/a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level2.html">Prozesse erzeugen, überwachen und beenden – Level 2</a><a class="material" href="mat/a103_mu_06-prozess-prioritaeten-aendern-level1.html">Prozess-Prioritäten ändern – Level 1</a><a class="material" href="mat/a103_mu_06-prozess-prioritaeten-aendern-level2.html">Prozess-Prioritäten ändern – Level 2</a><a class="material" href="mat/a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level1.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 1</a><a class="material" href="mat/a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level2.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 2</a><a class="material" href="mat/a103_mu_08-grundlegende-dateibearbeitung-level1.html">Grundlegende Dateibearbeitung – Level 1</a><a class="material" href="mat/a103_mu_08-grundlegende-dateibearbeitung-level2.html">Grundlegende Dateibearbeitung – Level 2</a></div></div><div class="gattung"><div class="gattung-titel">Übergreifend – Nachschlagen und Prüfen</div><div class="materialliste"><a class="material" href="mat/glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a class="material" href="mat/glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a class="material" href="mat/glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a class="material" href="mat/glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></div><div class="quellenbox"><h2>Offizielle Quellen</h2><blockquote>
+<p>Kuratierte Linkliste der offiziellen Quellen (LPI LPIC-1 Exam Objectives Version 5.0 (101-500, 102-500), lpi.org) für diesen Bereich. Speist die Quellenbox auf der Bereichsseite im HTML. <strong>Nur offizielle Quellen</strong> — keine Drittanbieter, keine Dumps (Regel 5, CLAUDE.md).</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Thema</th>
+<th>Quelle</th>
+<th>URL</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bereich 103 gesamt</td>
+<td>LPI, LPIC-1 Exam 101 Objectives, Version 5.0</td>
+<td>https://www.lpi.org/our-certifications/exam-101-objectives/</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.1</td>
+<td>GNU Bash Reference Manual (Shell-Variablen, Quoting, History, Builtins)</td>
+<td>https://www.gnu.org/software/bash/manual/bash.html</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.1</td>
+<td><code>man 1 bash</code>, <code>man 1 man</code>, <code>man 1 uname</code>, <code>man 1 env</code> — Handbuchseiten des Systems</td>
+<td>— (lokal auf <code>lpic-deb</code>)</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.1</td>
+<td><code>man 5 manpath</code> / <code>/etc/manpath.config</code> — Sektions-Suchreihenfolge</td>
+<td>— (lokal auf <code>lpic-deb</code>)</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.2</td>
+<td>GNU Coreutils Manual (cat, cut, head, tail, nl, od, paste, sort, split, tr, uniq, wc, Prüfsummen)</td>
+<td>https://www.gnu.org/software/coreutils/manual/coreutils.html</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.2</td>
+<td>GNU sed Manual</td>
+<td>https://www.gnu.org/software/sed/manual/sed.html</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.2</td>
+<td><code>man 1 less</code>, <code>man 1 zcat</code>, <code>man 1 bzip2</code>, <code>man 1 xz</code> — Handbuchseiten des Systems</td>
+<td>— (lokal auf <code>lpic-deb</code>)</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.1</td>
+<td>LPI-Lernmaterial 103.1, Lektionen 1 und 2 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND); für Plus zusätzlich 103.3–103.5, 103.7, 105.1 und 105.2 durchgesehen</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/103/103.1/</td>
+<td>22.11.2026</td>
+</tr>
+<tr>
+<td>103.2</td>
+<td>LPI-Lernmaterial 103.2, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND); für Plus zusätzlich 103.3–103.5, 103.7, 105.1 und 105.2 durchgesehen</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/103/103.2/</td>
+<td>22.11.2026</td>
+</tr>
+<tr>
+<td>103.3</td>
+<td>GNU Coreutils Manual (ls, touch, mkdir, cp, mv, rm, rmdir, dd)</td>
+<td>https://www.gnu.org/software/coreutils/manual/coreutils.html</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.3</td>
+<td>GNU Findutils Manual (<code>find</code>: Tests, Operatoren, Aktionen, Größen- und Zeitrundung)</td>
+<td>https://www.gnu.org/software/findutils/manual/html_mono/find.html</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.3</td>
+<td>GNU tar Manual · GNU cpio Manual</td>
+<td>https://www.gnu.org/software/tar/manual/ · https://www.gnu.org/software/cpio/manual/</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.3</td>
+<td>GNU Bash Reference Manual, Abschnitt „Filename Expansion" und „Brace Expansion"</td>
+<td>https://www.gnu.org/software/bash/manual/bash.html</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.3</td>
+<td><code>man 1 file</code>, <code>man 1 gzip</code>, <code>man 1 bzip2</code>, <code>man 1 xz</code> — Handbuchseiten des Systems</td>
+<td>— (lokal auf <code>lpic-deb</code>)</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.3</td>
+<td>LPI-Lernmaterial 103.3, Lektionen 1 und 2 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/103/103.3/</td>
+<td>19.11.2026</td>
+</tr>
+<tr>
+<td>103.4</td>
+<td>LPI-Lernmaterial 103.4, Lektionen 1 und 2 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/103/103.4/</td>
+<td>19.11.2026</td>
+</tr>
+<tr>
+<td>103.4</td>
+<td>GNU Bash Reference Manual, Abschnitte „Redirections", „Pipelines", „Command Substitution"</td>
+<td>https://www.gnu.org/software/bash/manual/bash.html</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.4</td>
+<td>GNU Findutils Manual, <code>xargs</code> (inkl. <code>-0</code>, <code>-I</code>, <code>-r</code>)</td>
+<td>https://www.gnu.org/software/findutils/manual/html_mono/find.html</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.4</td>
+<td>GNU Coreutils Manual, <code>tee</code></td>
+<td>https://www.gnu.org/software/coreutils/manual/coreutils.html</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.4</td>
+<td><code>man 1 dash</code> — Verhalten von <code>&amp;&gt;</code> unter <code>/bin/sh</code> auf Debian</td>
+<td>— (lokal auf <code>lpic-deb</code>)</td>
+<td>16.11.2026</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td>procps-ng: <code>man 1 ps</code>, <code>man 1 top</code>, <code>man 1 free</code>, <code>man 1 uptime</code>, <code>man 1 watch</code>, <code>man 1 pgrep</code></td>
+<td>https://gitlab.com/procps-ng/procps</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td><code>man 7 signal</code> — Signalnummern je Architektur, nicht abfangbare Signale</td>
+<td>https://man7.org/linux/man-pages/man7/signal.7.html</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td><code>man 1 killall</code> (psmisc), <code>man 1 nohup</code> (coreutils), <code>man 5 proc</code> (<code>/proc/loadavg</code>)</td>
+<td>— (lokal auf <code>lpic-deb</code>)</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td>GNU Bash Reference Manual, Abschnitt „Job Control"</td>
+<td>https://www.gnu.org/software/bash/manual/bash.html</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td><code>man 1 tmux</code>, <code>man 1 screen</code></td>
+<td>— (lokal auf <code>lpic-deb</code>)</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td>LPI-Lernmaterial 103.5, Lektionen 1 und 2 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/103/103.5/</td>
+<td>19.11.2026</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td><code>man 1 top</code> (procps-ng): <code>avail Mem</code>, <code>PR</code> mit <code>rt</code>, Tasten <code>t</code>, <code>m</code>, <code>W</code>, Lage der Konfigurationsdatei</td>
+<td>https://man7.org/linux/man-pages/man1/top.1.html</td>
+<td>19.11.2026</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td>tmux-Änderungsliste (CHANGES), Abschnitt „CHANGES FROM 3.2a TO 3.3": Zugriffsliste <code>server-access</code></td>
+<td>https://github.com/tmux/tmux/blob/master/CHANGES</td>
+<td>19.11.2026</td>
+</tr>
+<tr>
+<td>103.6</td>
+<td>LPI-Lernmaterial 103.6, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/103/103.6/</td>
+<td>19.11.2026</td>
+</tr>
+<tr>
+<td>103.6</td>
+<td><code>man 1 ps</code> (procps-ng): Felder <code>pri</code> („Higher number means higher priority"), <code>ni</code>, <code>cls</code>, <code>rtprio</code></td>
+<td>https://man7.org/linux/man-pages/man1/ps.1.html</td>
+<td>19.11.2026</td>
+</tr>
+<tr>
+<td>103.6</td>
+<td><code>man 1 nice</code> (GNU coreutils), <code>man 1 renice</code> (util-linux; absolute Angabe, <code>POSIXLY_CORRECT</code>, Rechte)</td>
+<td>https://man7.org/linux/man-pages/man1/renice.1.html</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.6</td>
+<td><code>man 2 setpriority</code>, <code>man 7 sched</code> — Nice-Bereich, Rechte, RLIMIT_NICE</td>
+<td>https://man7.org/linux/man-pages/man7/sched.7.html</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.6</td>
+<td><code>man 1 taskset</code>, <code>man 1 ionice</code> (Ergänzungen)</td>
+<td>— (lokal auf <code>lpic-deb</code>)</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td><code>man 7 regex</code> — POSIX-BRE und -ERE</td>
+<td>https://man7.org/linux/man-pages/man7/regex.7.html</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>GNU Grep Manual (Optionen, BRE/ERE, Rückgabewerte, <code>egrep</code>/<code>fgrep</code>)</td>
+<td>https://www.gnu.org/software/grep/manual/grep.html</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>GNU sed Manual, Abschnitte „Regular Expressions" und „The s Command"</td>
+<td>https://www.gnu.org/software/sed/manual/sed.html</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.8</td>
+<td><code>man 1 vim</code>, <code>:help</code> in vim (Modi, Befehle, Meldungen E37/E45/E212)</td>
+<td>https://vimhelp.org/</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.8</td>
+<td>POSIX <code>vi</code> — Normmodus und Befehle</td>
+<td>https://pubs.opengroup.org/onlinepubs/9799919799/utilities/vi.html</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.8</td>
+<td><code>man 1 nano</code>; GNU Emacs Manual, Abschnitte „Exiting" und „Saving"</td>
+<td>https://www.gnu.org/software/emacs/manual/html_node/emacs/</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.8</td>
+<td><code>man 1 update-alternatives</code>, <code>man 1 select-editor</code>, <code>man 1 sensible-editor</code> (Debian)</td>
+<td>— (lokal auf <code>lpic-deb</code>)</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>LPI-Lernmaterial 103.7, Lektionen 1 und 2 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/103/103.7/</td>
+<td>19.11.2026</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>GNU Findutils Manual, Abschnitt „Regular Expressions" (<code>-regex</code>, <code>-iregex</code>, <code>-regextype</code>)</td>
+<td>https://www.gnu.org/software/findutils/manual/html_mono/find.html</td>
+<td>19.11.2026</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>GNU sed Manual, Abschnitte „Commands" (<code>a</code>, <code>c</code>, <code>r</code>, <code>w</code>) und „The s Command" (Schalter <code>e</code>, <code>p</code>)</td>
+<td>https://www.gnu.org/software/sed/manual/sed.html</td>
+<td>19.11.2026</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td><code>man 1 less</code> — Suchmuster, <code>&amp;</code>-Filter, Strg+K an der Suchzeile</td>
+<td>— (lokal auf <code>lpic-deb</code>)</td>
+<td>19.11.2026</td>
+</tr>
+<tr>
+<td>103.8</td>
+<td>LPI-Lernmaterial 103.8, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/103/103.8/</td>
+<td>19.11.2026</td>
+</tr>
+<tr>
+<td>103.8</td>
+<td><code>:help</code> in vim: <code>visual-mode</code>, <code>registers</code>, <code>mark-motions</code>, <code>recording</code>, <code>:visual</code>, <code>:edit</code>, <code>swap-file</code>, <code>vi-differences</code></td>
+<td>https://vimhelp.org/</td>
+<td>19.11.2026</td>
+</tr>
+<tr>
+<td>103.8</td>
+<td>nano 6.2: Hilfezeilen (Strg+G) und <code>man 1 nano</code> — Strg+T (Execute), Alt+A, Alt+6, Alt+U, Alt+E</td>
+<td>— (lokal auf <code>lpic-deb</code>)</td>
+<td>19.11.2026</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Hinweis zur Prüfbarkeit:</strong> Jeder Befehl und jede Ausgabe im Material der Themen 103.1 und 103.2 wurde am 16.11.2026 auf einem Debian-basierten System (Bash 5.1.16, GNU coreutils) real ausgeführt. Ausgaben sind gekürzt, aber nicht verändert.</p>
+<p><strong>103.1 und 103.2, Überarbeitung 6a (22.11.2026):</strong> Alle Terminal-Kästen der neuen Lerntexte, Karten und Übungen liefen frisch in der Ubuntu-22.04-Umgebung (Bash 5.1.16, coreutils 8.32, GNU sed 4.8, less 590, util-linux 2.37.2) auf den Dateien von <code>labor-setup.sh 103.1 103.2</code>. Die Sitzung startete mit <code>env -i</code> und nur <code>PATH</code>, <code>USER</code>, <code>SHELL</code>, <code>HOME</code>, <code>LANG</code>, <code>LC_ALL</code>, <code>TERM</code>, damit <code>env</code> eine überschaubare Umgebung zeigt; <code>PATH</code> ist der Debian-Vorgabewert für normale Benutzer. Benutzer, Rechner und Home-Verzeichnis sind durch <code>anna</code>, <code>lpic-deb</code> und <code>/home/anna</code> ersetzt; im Bauteil von <code>uname -a</code> steht deshalb <code>Ubuntu</code>. Verlauf (<code>history</code>, <code>!n</code>, <code>!!</code>, Strg+R), <code>less</code>, <code>tail -f</code> und das Ausrufezeichen in doppelten Anführungszeichen liefen in einem Pseudo-Terminal mit Debians <code>/etc/skel/.bashrc</code>; die Bildschirme sind mitgeschnitten. Handbuchseiten sind in der Umgebung nicht installiert, die <code>whatis</code>-Datenbank aber schon: <code>apropos</code> und <code>whatis</code> sind echt, der Anfang von <code>man 8 apt</code> stammt aus dem Lauf vom 16.11.2026. ⚠️-Marker: <code>uname -a</code> auf Debian, <code>type -a which</code> auf Rocky.</p>
+<p><strong>103.3 und 103.4:</strong> ebenso am 16.11.2026 ausgeführt (Ubuntu 22.04 als Debian-Familie: Bash 5.1.16, coreutils 8.32, findutils, GNU tar 1.34, GNU cpio 2.13, xz 5.2.5, file 5.41). Der Benutzername der Laborumgebung ist in den Ausgaben durch <code>anna</code> ersetzt. Befehle mit Root-Pfaden (<code>/root</code>, <code>/dev/sda</code>) liefen mit gleichwertigen Übungspfaden bzw. an einem Platten-Image mit echter MBR-Partitionstabelle; auf <code>lpic-vm</code> nachvollziehbar. <code>sudo tee</code> war in der Laborumgebung nicht ausführbar (kein sudo); belegt ist der Unterschied zwischen Shell-Umleitung und <code>tee</code> ohne Root-Rechte. Neuere coreutils (Debian 13) können Meldungstexte leicht anders formulieren.</p>
+<p><strong>103.3 und 103.4, Nachrüstung Stufen (19.11.2026):</strong> Die neu hinzugekommenen Beispiele liefen in derselben Ubuntu-22.04-Umgebung (zusätzlich findutils 4.8.0, OpenSSH). Rückfragen (<code>rm -i</code>, <code>rm -ri</code>, <code>mv -i</code>), <code>/proc/self/fd</code> und <code>/proc/&lt;PID&gt;/fd</code> liefen in einem Pseudo-Terminal, damit Kanal 0 bis 2 wie am echten Terminal auf <code>/dev/pts/0</code> zeigen; die PIDs sind klein (eigener PID-Namensraum). Das Beispiel <code>cat bericht.txt | ssh anna@lpic-deb "cat &gt; …"</code> lief gegen einen lokal gestarteten <code>sshd</code> mit Schlüsselanmeldung als Stellvertreter für <code>lpic-deb</code>. Eigentümer von <code>/dev/null</code> ist in der Ausgabe ausgelassen (<code>…</code>), weil die Laborumgebung dort <code>nobody nogroup</code> statt <code>root root</code> zeigt. <code>dd … status=progress</code> aktualisiert seine Fortschrittszeile am Terminal an Ort und Stelle; abgedruckt ist der letzte Stand vor der Schlussstatistik.</p>
+<p><strong>103.5–103.8:</strong> am 18.11.2026 ausgeführt in derselben Ubuntu-22.04-Umgebung (Bash 5.1.16, procps-ng 3.3.17, psmisc, util-linux 2.37.2, coreutils 8.32, GNU grep 3.7, GNU sed 4.8, tmux 3.2a, GNU screen 4.09, vim 8.2, nano 6.2). Interaktive Abläufe — Strg+Z, <code>bg</code>/<code>fg</code>, <code>top</code>-Tasten, Trennen von <code>tmux</code>/<code>screen</code>, vi-Tastenfolgen — liefen in einem Pseudo-Terminal; Bildschirminhalte sind mit einem Terminal-Emulator mitgeschnitten. Benutzername durch <code>anna</code>, Rechnername durch <code>lpic-deb</code> ersetzt. Die PIDs sind klein, weil die Laborumgebung einen eigenen PID-Namensraum hat; auf <code>lpic-deb</code> sind sie größer. Ausgaben von <code>ps aux</code>/<code>ps -ef</code> sind auf die Übungsprozesse gefiltert, weil die ungefilterte Liste Prozesse der Laborumgebung enthält. Wettbewerbsversuche zum Nice-Wert mit <code>taskset</code> auf einem Kern. Nicht ausführbar waren: Rocky-Linux-Befehle (⚠️-Marker im Text), Emacs (nicht installiert, ⚠️), <code>crontab -e</code> (kein Cron-Spool), Befehle als root (negative Nice-Werte sind als verweigerte Versuche belegt).</p>
+<p><strong>103.5 und 103.6, Nachrüstung Stufen (19.11.2026):</strong> Die neu hinzugekommenen Beispiele liefen in derselben Ubuntu-22.04-Umgebung (Bash 5.1.16, procps-ng 3.3.17, util-linux 2.37.2, tmux 3.2a, GNU screen 4.09.00). Damit <code>ps</code> nur die Übungsprozesse zeigt, liefen sie in eigenen Benutzer-, PID- und Rechnernamen-Namensräumen: Benutzer und Rechner erscheinen dadurch echt als <code>anna</code> und <code>lpic-deb</code>, PID 1 ist ein kleines Init-Programm (<code>init</code>, Befehlszeile <code>/sbin/init</code>). Tastenbedienung von <code>top</code>, <code>screen</code> und <code>tmux</code> lief in einem Pseudo-Terminal und wurde mit einem Terminal-Emulator mitgeschnitten; der Zustand (Fenster, Panes, Sitzungen, Puffer) wurde zusätzlich über <code>tmux list-windows</code>/<code>list-panes</code>/<code>show-buffer</code> und <code>screen -ls</code> geprüft. Nicht ausführbar waren: Echtzeitprozesse (setzen braucht <code>CAP_SYS_NICE</code>; in der Laborumgebung sind keine sichtbar), das Verbinden eines zweiten Benutzers mit einer tmux-Sitzung (kein zweiter Benutzer) und die Rocky-Prüfungen — die Stellen tragen ⚠️-Marker.</p>
+<p><strong>103.7 und 103.8, Nachrüstung Stufen (19.11.2026):</strong> Die neu hinzugekommenen Beispiele liefen in derselben Ubuntu-22.04-Umgebung (Bash 5.1.16, GNU grep 3.7, GNU sed 4.8, GNU findutils 4.8.0, less 590, glibc 2.35 mit den Locales <code>C.UTF-8</code> und <code>en_US.UTF-8</code>, vim 8.2, nano 6.2) auf frisch angelegten Übungsdateien (<code>labor-setup.sh 103.7 103.8</code>). <code>less</code>, vim und nano liefen in einem Pseudo-Terminal; Bildschirminhalte sind mit einem Terminal-Emulator mitgeschnitten. Jeder vim-Lauf startete auf einer frischen Kopie von <code>obst.txt</code> ohne <code>~/.viminfo</code>, damit der Cursor in Zeile 1, Spalte 1 stand (mit <code>~/.viminfo</code> springt vim an die zuletzt bearbeitete Stelle). Die Auslagerungsdatei entstand mit <code>:preserve</code> und <code>kill -9</code>; in der Meldung ist der Benutzername durch <code>anna</code> ersetzt, die Zeilen mit Pfad, Rechnername und Prozessnummer sind ausgelassen (<code>…</code>). Nicht ausführbar waren: Handbuchseiten (in der Laborumgebung nicht installiert; die Suche in <code>less</code> ist an <code>grep --help | less</code> gezeigt), Emacs (nicht installierbar, ⚠️ bleibt), die Rechtschreibprüfung von nano (Programm <code>spell</code> fehlt; belegt ist die Fehlermeldung).</p>
+</blockquote>
+<h2 id="abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</h2>
+<blockquote>
+<p>Gefunden beim Umfangsabgleich nach Grundregeln A7. Die Stufe eines Befehls richtet sich nach dem LPI-Material, die <strong>Richtigkeit</strong> nach Manpage und Labortest (Q1). Geprüft am 19.11.2026 in der Laborumgebung (Ubuntu 22.04, GNU findutils 4.8.0, Bash 5.1.16, GNU tar 1.34; für 103.5/103.6 procps-ng 3.3.17, util-linux 2.37.2, tmux 3.2a, GNU screen 4.09.00; für 103.7/103.8 GNU grep 3.7, GNU sed 4.8, less 590, vim 8.2, nano 6.2).</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Lernziel</th>
+<th>Stelle im LPI-Material</th>
+<th>Aussage dort (sinngemäß)</th>
+<th>Richtig ist</th>
+<th>Im Lerntext</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>103.1</td>
+<td>Lektion 1, Hinweiskasten zu <code>type</code></td>
+<td><code>hash -d</code> leert die Hash-Tabelle</td>
+<td><code>hash -d</code> braucht einen Namen und entfernt nur diesen Eintrag; ohne Namen: <code>hash: -d: option requires an argument</code>, Rückgabewert 1 (Labor). Die ganze Tabelle leert <code>hash -r</code></td>
+<td>Ergänzung „Suchreihenfolge“ (<code>hash -r</code>)</td>
+</tr>
+<tr>
+<td>103.1</td>
+<td>Lektion 1, „hashed“</td>
+<td>Der Eintrag „hashed“ verschwindet erst nach einem Neustart</td>
+<td>Die Hash-Tabelle gehört zur laufenden Shell; jede neue Shell beginnt leer. Labor: in der Elternshell <code>uname is hashed</code>, in <code>bash -c 'type uname'</code> <code>uname is /usr/bin/uname</code></td>
+<td>Abschnitt PATH, Hash-Tabelle</td>
+</tr>
+<tr>
+<td>103.1</td>
+<td>Lektion 1, <code>uname</code> und Zusammenfassung</td>
+<td><code>uname</code> zeigt Distribution und deren Version</td>
+<td><code>uname</code> meldet nur Kernel und Hardware. Den Namen der Distribution enthält bei Ubuntu nur der Bau-Text des Kernels (<code>-v</code>); die Distribution steht in <code>/etc/os-release</code></td>
+<td>STOLPERSTELLE bei <code>uname</code></td>
+</tr>
+<tr>
+<td>103.1</td>
+<td>Lösung zu Lektion 1, Offene Übung</td>
+<td>Kernelversion mit <code>uname -v</code>, Architektur mit <code>uname -i</code></td>
+<td>Die Versionsnummer liefert <code>-r</code> (<em>release</em>), <code>-v</code> den Bau-Text. Die Architektur liefert <code>-m</code>; <code>-i</code> und <code>-p</code> sind laut Handbuch nicht portabel und melden auf manchen Systemen <code>unknown</code></td>
+<td>Tabelle der <code>uname</code>-Optionen</td>
+</tr>
+<tr>
+<td>103.1</td>
+<td>Lektion 1, <code>apropos</code></td>
+<td><code>apropos kernel</code> hilft, den Befehl <code>uname</code> zu finden</td>
+<td>Getroffen wird <code>uname (2)</code>, der Systemaufruf, nicht der Befehl <code>uname (1)</code>. Labor: <code>apropos kernel</code> liefert nur <code>uname (2)</code>, <code>olduname (2)</code>, <code>oldolduname (2)</code></td>
+<td>Abschnitt <code>man</code>, Sektionen</td>
+</tr>
+<tr>
+<td>103.1</td>
+<td>Lektion 2, Überschriften zu Variablen</td>
+<td><code>name=wert</code> legt eine Umgebungsvariable an</td>
+<td>Die Zuweisung legt eine Shell-Variable an; zur Umgebungsvariablen wird sie erst mit <code>export</code> (die Lektion zeigt das selbst). Labor: <code>printenv name</code> vor <code>export</code> leer</td>
+<td>Abschnitte Variablen und Umgebung</td>
+</tr>
+<tr>
+<td>103.1</td>
+<td>Lektion 2, <code>set</code> und <code>unset</code></td>
+<td><code>set</code> ist das Gegenstück zu <code>unset</code></td>
+<td>Variablen setzt man durch Zuweisung. <code>set</code> ohne Argumente listet Variablen und Funktionen, mit Argumenten setzt es Shell-Optionen</td>
+<td>Abschnitt Umgebung</td>
+</tr>
+<tr>
+<td>103.1</td>
+<td>Lösung zu Lektion 2, <code>unset PATH</code></td>
+<td>Ohne <code>PATH</code> scheitert jeder Aufruf ohne absoluten Pfad</td>
+<td>Bash 5.1 sucht bei ungesetztem <code>PATH</code> im aktuellen Verzeichnis. Labor: ein ausführbares Skript <code>hallo</code> lief nach <code>unset PATH</code> per Name, vorher kam <code>command not found</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>103.2</td>
+<td>Lektion 1, <code>wc</code></td>
+<td><code>wc</code> zählt in der Vorgabe Wörter; die Zusammenfassung nennt Zeichen</td>
+<td>Ohne Option gibt <code>wc</code> Zeilen, Wörter und <strong>Bytes</strong> aus. Labor: <code>printf 'a b\nc\n' \| wc</code> → <code>2 3 6</code>. Zeichen zählt <code>-m</code></td>
+<td>Abschnitt <code>wc</code></td>
+</tr>
+<tr>
+<td>103.2</td>
+<td>Lektion 1, <code>sed</code></td>
+<td><code>s/alt/neu/</code> ersetzt jedes Vorkommen</td>
+<td>Ohne <code>g</code> nur den ersten Treffer je Zeile. Labor: <code>echo 'cat cat' \| sed 's/cat/dog/'</code> → <code>dog cat</code></td>
+<td>Abschnitt <code>sed</code>, STOLPERSTELLE</td>
+</tr>
+<tr>
+<td>103.2</td>
+<td>Lösung zu Lektion 1, Geführte Übung (<code>sed -n … '$'p</code>)</td>
+<td><code>$</code> ist ein regulärer Ausdruck für die letzte Zeile</td>
+<td>Hier ist <code>$</code> eine <strong>Zeilenadresse</strong> (letzte Zeile); als regulärer Ausdruck heißt <code>$</code> Zeilenende. Zudem gibt <code>sed</code> in der Reihenfolge der Datei aus, nicht in der Reihenfolge der <code>-e</code></td>
+<td>Tabelle der <code>sed</code>-Adressen</td>
+</tr>
+<tr>
+<td>103.2</td>
+<td>Lektion 1, <code>od</code> und Hinweiskasten</td>
+<td>Jede Zeile beginnt mit einem Byte-Offset „von acht Bits“</td>
+<td>Die Zahl links ist die Position in <strong>Bytes</strong>, in der Vorgabe oktal geschrieben; eine Zeile umfasst 16 Bytes. <code>-x</code> zeigt Zwei-Byte-Gruppen in der Byte-Reihenfolge des Rechners: Labor <code>printf 'bz' \| od -x</code> → <code>7a62</code>, <code>od -t x1</code> → <code>62 7a</code></td>
+<td>Abschnitt <code>od</code>, Ergänzung</td>
+</tr>
+<tr>
+<td>103.2</td>
+<td>Lektion 1, Zusammenfassung und Lösung zu <code>split</code></td>
+<td><code>nl</code> zeigt die Anzahl der Zeilen; mit <code>nl</code> lässt sich prüfen, ob jeder Teil 100 Zeilen hat</td>
+<td><code>nl</code> nummeriert und zählt nichts; leere Zeilen bekommen in der Vorgabe keine Nummer. Labor: <code>printf 'x\n\ny\n' \| nl</code> → <code>1 x</code>, leer, <code>2 y</code>. Zeilen zählt <code>wc -l</code></td>
+<td>Abschnitt <code>nl</code></td>
+</tr>
+<tr>
+<td>103.2</td>
+<td>Lösung zu Lektion 1, <code>uniq</code></td>
+<td><code>uniq</code> gibt nur die Zeilen aus, die sich nicht wiederholen</td>
+<td><code>uniq</code> fasst benachbarte gleiche Zeilen zu einer zusammen. Nur einmal vorkommende Zeilen zeigt <code>uniq -u</code>. Labor: <code>printf 'a\na\nb\n' \| uniq</code> → <code>a</code>, <code>b</code></td>
+<td>Abschnitt <code>uniq</code></td>
+</tr>
+<tr>
+<td>103.2</td>
+<td>Lösung zu Lektion 1, <code>cut -f9,3</code></td>
+<td>liefert Dateiname und Besitzer</td>
+<td><code>cut</code> gibt Felder immer in der Reihenfolge der Eingabe aus. Labor: <code>echo 'a:b:c' \| cut -d: -f3,1</code> → <code>a:c</code></td>
+<td>Ergänzung zu <code>cut</code></td>
+</tr>
+<tr>
+<td>103.2</td>
+<td>Lektion 1, <code>sed -i</code> (englische Fassung)</td>
+<td>Der Text hinter <code>-i</code> ist der Name der Sicherungsdatei</td>
+<td>Er ist eine <strong>Endung</strong>, die an den Dateinamen gehängt wird. Labor: <code>sed -i.backup … f.txt</code> legt <code>f.txt.backup</code> an. Die deutsche Fassung („Dateiendung“) stimmt</td>
+<td>Tabelle der <code>sed</code>-Optionen</td>
+</tr>
+<tr>
+<td>103.2</td>
+<td>Lektion 1, Eingabe in <code>cat</code></td>
+<td>Die Eingabe von der Tastatur beendet man mit Strg+C</td>
+<td>Strg+C bricht <code>cat</code> ab. Das Ende der Eingabe meldet Strg+D am Anfang einer Zeile</td>
+<td>Abschnitt Filter</td>
+</tr>
+<tr>
+<td>103.3</td>
+<td>Lektion 2, „Locating Files by Modification Time"</td>
+<td><code>find / -name "*.conf" -mtime 7</code> findet Dateien, die in den letzten sieben Tagen geändert wurden</td>
+<td><code>-mtime 7</code> heißt „vor genau 7 vollen Tagen" (Alter zwischen 7 und 8 Tagen); „in den letzten sieben Tagen" ist <code>-mtime -7</code>. Im Labor traf <code>-mtime 7</code> nur die 7 Tage alte Datei, <code>-mtime -7</code> nur die 2 Tage alte</td>
+<td>Beispiel <code>zeit/</code> im Abschnitt „Nach Zeit", Typischer Fehler</td>
+</tr>
+<tr>
+<td>103.3</td>
+<td>Lektion 2, „Locating Files by Size"</td>
+<td><code>-size -20M</code> = Dateien kleiner als 20 Megabyte</td>
+<td><code>find</code> rundet die Größe auf ganze MiB auf; <code>-size -20M</code> trifft nur Dateien bis 19 MiB. Labor: 19 MiB getroffen, 19,5 MiB und 20 MiB nicht</td>
+<td>Abschnitt „Nach Typ und Größe" (Aufrunden, <code>-size -1M</code>)</td>
+</tr>
+<tr>
+<td>103.3</td>
+<td>Lektion 1, „File Globbing and Wildcards"</td>
+<td><code>rm *</code> löscht alle Dateien im aktuellen Verzeichnis</td>
+<td><code>*</code> trifft keine versteckten Dateien, und Verzeichnisse löscht <code>rm</code> ohne <code>-r</code> nicht (<code>Is a directory</code>). Labor: <code>.hidden</code> und <code>sub/</code> blieben stehen</td>
+<td>Globbing-Regeln, Typischer Fehler „<code>*</code> trifft keine versteckten Dateien"</td>
+</tr>
+<tr>
+<td>103.3</td>
+<td>Lektion 1 (<code>find /home -name *.png</code>) und Lösungen zu Lektion 2 (<code>find /var -name *.backup …</code>)</td>
+<td>Muster nach <code>-name</code> ohne Anführungszeichen</td>
+<td>widerspricht der eigenen Regel aus Lektion 2: Liegen passende Dateien im aktuellen Verzeichnis, ersetzt die Shell das Muster vorher — Fehlermeldung oder stilles Falschergebnis</td>
+<td>Abschnitt „Nach Name" mit Fehlermeldung</td>
+</tr>
+<tr>
+<td>103.3</td>
+<td>Lösungen zu Lektion 1, Explorational Exercises 4 und 5</td>
+<td><code>cp -r animal ~/Documents/backup</code> und danach <code>mv animal/ animal.bkup</code></td>
+<td>Nach Aufgabe 3 steht man in <code>~/Documents</code>, <code>animal</code> liegt aber in <code>~</code>; beide Befehle scheitern dort mit <code>No such file or directory</code>. Richtig wäre z. B. <code>cp -r ~/animal backup</code> und <code>mv backup/animal backup/animal.bkup</code></td>
+<td>— (Übungen nicht übernommen)</td>
+</tr>
+<tr>
+<td>103.3</td>
+<td>Lektion 2, Abschnitt <code>tar</code></td>
+<td>Kompression mit „dem <code>bzip</code>-Befehl"</td>
+<td>Der Befehl heißt <code>bzip2</code> (Gegenstück <code>bunzip2</code>)</td>
+<td>Abschnitt „Komprimieren"</td>
+</tr>
+<tr>
+<td>103.3</td>
+<td>Lektion 2, Abschnitt <code>cpio</code></td>
+<td><code>-d</code> legt den Zielordner an</td>
+<td><code>-d</code> legt beim Entpacken fehlende <strong>führende Verzeichnisse</strong> der Archiveinträge an; einen Zielordner gibt es bei <code>cpio -i</code> nicht, entpackt wird ins aktuelle Verzeichnis</td>
+<td>Abschnitt <code>cpio</code> mit <code>-d</code>-Beispiel</td>
+</tr>
+<tr>
+<td>103.4</td>
+<td>Lektion 1, „Here Document and Here String"</td>
+<td>Zwischen <code>&lt;&lt;</code> und der Endmarke dürfen keine Leerzeichen stehen</td>
+<td>Leerzeichen sind erlaubt (Bash-Handbuch, Redirections: <code>[n]&lt;&lt;[-]word</code>); <code>cat &lt;&lt; EOF</code> arbeitet im Labor wie <code>cat &lt;&lt;EOF</code></td>
+<td>Abschnitt „Eingabe umleiten"</td>
+</tr>
+<tr>
+<td>103.4</td>
+<td>Lösung zu Lektion 2, Explorational Exercise 2</td>
+<td><code>find -print0</code> und <code>tar --null -T -</code> sind nötig, weil Pfade <strong>Leerzeichen</strong> enthalten können</td>
+<td><code>tar -T</code> liest einen Namen je Zeile — Leerzeichen sind unkritisch; zerlegt werden Namen mit <strong>Zeilenumbruch</strong>. Labor: <code>mein bericht.log</code> ging ohne <code>--null</code> durch, ein Name mit Zeilenumbruch nicht. Die Lösung selbst (<code>-print0</code> + <code>--null</code>) ist richtig</td>
+<td>Abschnitt „Sonderzeichen in Dateinamen"</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td>Lektion 1, „The Summary Area in top"</td>
+<td><code>avail Mem</code> am Ende der Swap-Zeile ist der Swap-Speicher, der Prozessen ohne weiteres Auslagern zugeteilt werden kann</td>
+<td><code>avail Mem</code> schätzt den <strong>physischen</strong> Arbeitsspeicher, den neue Programme ohne Auslagern bekommen (<code>man 1 top</code>: „estimation of physical memory available for starting new applications, without swapping"); er steht nur in der Swap-Zeile. Labor: <code>avail Mem</code> 3589,7 MiB bei 0 MiB Swap</td>
+<td>Kopfbereich-Tabelle im Abschnitt <code>top</code>, Typischer Fehler</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td>Lektion 1, Taste <code>W</code> in <code>top</code></td>
+<td><code>W</code> speichert nach <code>~/.toprc</code></td>
+<td>procps-ng 3.3.17 legt eine neue Datei als <code>~/.config/procps/toprc</code> an und schreibt nur dann nach <code>~/.toprc</code>, wenn diese ältere Datei schon existiert (<code>man 1 top</code>, Abschnitt 6a). Labor: beide Fälle mit der Meldung <code>Wrote configuration to '…'</code></td>
+<td>Absatz nach der Tastentabelle</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td>Lektion 1, <strong>deutsche</strong> Fassung, Lösung zu Offene Übung 3</td>
+<td>Sortierspalte markieren mit <code>X</code></td>
+<td>Richtig ist <code>x</code> (so in der englischen Fassung); <code>X</code> verbreitert die Spalten. Hilfeseite von <code>top</code> im Labor: „'x' sort field", „'X' increase fixed-width"</td>
+<td>Tastentabelle im Abschnitt <code>top</code></td>
+</tr>
+<tr>
+<td>103.5</td>
+<td>Lektion 1, Erklärung der Spalten von <code>ps aux</code></td>
+<td>Spalten heißen <code>TT</code> und <code>STARTED</code></td>
+<td>Die Kopfzeile von <code>ps aux</code> heißt <code>TTY</code> und <code>START</code> (so auch in der Beispielausgabe der Lektion selbst)</td>
+<td>Spaltentabelle im Abschnitt <code>ps</code></td>
+</tr>
+<tr>
+<td>103.5</td>
+<td>Lektion 2, „Panes" und Lösung zu Geführte Übung 3</td>
+<td>Text: Strg+B <code>"</code> teilt „horizontal", Strg+B <code>%</code> „vertikal". Lösung: „Split the window vertically" mit Strg+B <code>"</code></td>
+<td>Die Lektion widerspricht sich selbst. Labor: <code>"</code> legt zwei Panes <strong>übereinander</strong> (waagerechte Trennlinie), <code>%</code> <strong>nebeneinander</strong> (senkrechte Trennlinie)</td>
+<td>Tabelle „Den Bildschirm teilen" beschreibt nach Lage, nicht mit horizontal/vertikal</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td>Lektion 2, „Copy &amp; Paste" bei <code>tmux</code></td>
+<td>Anfang markieren mit Strg+Leertaste, kopieren mit Alt+w</td>
+<td>Gilt nur mit <code>mode-keys emacs</code>. Enthält <code>EDITOR</code> oder <code>VISUAL</code> beim Serverstart „vi", gelten vi-Tasten (Leertaste markiert, Enter kopiert). Labor: <code>EDITOR=VISUAL=vim</code> → <code>mode-keys vi</code>, Kopieren mit Leertaste/Enter; ohne → <code>mode-keys emacs</code>, Strg+Leertaste/Alt+w</td>
+<td>Ergänzungssatz unter „Kopieren und einfügen"</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td>Lösung zu Lektion 2, Offene Übung 3</td>
+<td>Zum Teilen einer tmux-Sitzung genügen eine gemeinsame Gruppe und <code>chgrp</code> auf den Socket</td>
+<td>Für tmux bis 3.2a. Ab tmux 3.3 führt der Server zusätzlich eine Zugriffsliste (tmux CHANGES zu 3.3); laut <code>man 1 tmux</code> sind nur Besitzer und root immer zugelassen, andere Benutzer gibt <code>server-access -a</code> frei — die Dateirechte braucht es weiterhin. Im Labor (tmux 3.2a, kein zweiter Benutzer) nicht nachgestellt</td>
+<td>Abschnitt Socket, Ergänzung „Zugriffsliste ab tmux 3.3" (⚠️)</td>
+</tr>
+<tr>
+<td>103.6</td>
+<td>Lektion 1, „Reading Priorities"</td>
+<td>Statische Prioritäten 100 bis 139 ergeben 39 Stufen für normale Prozesse</td>
+<td>Es sind <strong>40</strong> Stufen (100 bis einschließlich 139, entsprechend den Nice-Werten −20 bis 19). Labor: <code>prio</code> 120, 130, 139 für Nice 0, 10, 19</td>
+<td>Abschnitt „Der Nice-Wert"</td>
+</tr>
+<tr>
+<td>103.6</td>
+<td>Lektion 1, „Process Niceness"</td>
+<td><code>renice +5 -g users</code> erhöht den Nice-Wert aller Prozesse von Benutzern der Gruppe <code>users</code> um fünf</td>
+<td>Zweifach falsch: <code>-g</code> erwartet die Nummer einer <strong>Prozessgruppe</strong>, keine Benutzergruppe, und <code>renice</code> setzt den Wert <strong>absolut</strong>. Labor: <code>renice +5 -g users</code> → <code>renice: bad process group ID value: users</code>; Prozessgruppe mit Nice-Wert 2 → <code>renice +5 -g 14</code> → <code>old priority 2, new priority 5</code></td>
+<td>Abschnitt <code>renice</code> (Ergänzung Prozessgruppen), Typischer Fehler</td>
+</tr>
+<tr>
+<td>103.5</td>
+<td>Lektion 1, „The Summary Area in top"</td>
+<td><code>total</code> ist die Summe aus <code>free</code>, <code>used</code> und <code>buff/cache</code></td>
+<td>Gilt nur bis procps-ng 3.3 (Laborumgebung Ubuntu 22.04). Ab procps-ng 4 rechnen <code>free</code> und <code>top</code> <code>used</code> = <code>total</code> − <code>available</code> (free(1), top(1) auf man7.org); dann ist die Summe größer als <code>total</code>. ⚠️ auf <code>lpic-deb</code> prüfen</td>
+<td>Abschnitt <code>free</code>, Absatz „Wie <code>used</code> gerechnet wird"</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>Lektion 1, „Bracket Expression"</td>
+<td><code>[:ascii:]</code> gehört zu den traditionellen Zeichenklassen</td>
+<td><code>regex(7)</code> und POSIX kennen die Klasse nicht. Labor: <code>grep '[[:ascii:]]' kontakte.txt</code> → <code>grep: Invalid character class name</code> (Rückgabewert 2); GNU <code>sed</code> ebenso</td>
+<td>Abschnitt „Einzelne Zeichen", Absatz zu <code>[[:ascii:]]</code></td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>Lektion 1, „Bounds"</td>
+<td>Ein <code>\{</code>, auf das keine Ziffer folgt, ist ein wörtliches Zeichen</td>
+<td>Bei GNU <code>grep</code> (BRE) ein Fehler: <code>grep 'a\{b'</code> → <code>grep: Unmatched \{</code>. Wörtlich ist <code>{</code> ohne Zahl nur in ERE (<code>grep -E 'a{b'</code> findet „a{b")</td>
+<td>Ergänzung „Sonderfälle bei <code>*</code> und <code>\{</code>"</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>Lektion 1, „Quantifiers"</td>
+<td><code>*</code> ist am Anfang des Ausdrucks ein wörtliches Zeichen — für BRE und ERE gemeinsam gesagt</td>
+<td>Gilt für BRE (<code>grep -o '*wichtig'</code> → <code>*wichtig</code>). In ERE legt POSIX es nicht fest; GNU <code>grep -oE '*wichtig'</code> übergeht den Stern und gibt <code>wichtig</code> aus</td>
+<td>Abschnitt „Quantoren" (BRE), Ergänzung (ERE)</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>Lösung zu Lektion 1, Geführte Übung 4</td>
+<td><code>egrep ".org$|.com$"</code> listet nur <code>.org</code>- und <code>.com</code>-Domains</td>
+<td>Der Punkt ist nicht maskiert und passt auf jedes Zeichen. Labor: <code>beispiel-xorg</code> wurde mit ausgegeben; richtig wäre <code>grep -E '\.(org|com)$'</code></td>
+<td>Typischer Fehler „Punkt nicht maskiert"</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>Lektion 2, Optionen von <code>grep</code></td>
+<td><code>-c</code> zeigt, wie oft ein Treffer vorkommt</td>
+<td><code>-c</code> zählt passende <strong>Zeilen</strong> (<code>grep --help</code>: „print only a count of selected lines per FILE"). Labor: <code>Port 22 und Port 80</code> / <code>Port 443</code> → <code>grep -c</code> 2, <code>grep -o … | wc -l</code> 3</td>
+<td>Abschnitt <code>grep</code>, Absatz „<code>-c</code> zählt Zeilen, nicht Treffer"</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>Lektion 2, Option <code>-z</code></td>
+<td><code>-z</code> behandelt Ein- und Ausgabe „als Folge von Zeilen"</td>
+<td>Umgekehrt: Datensätze enden mit einem Nullbyte statt mit einem Zeilenumbruch (<code>--null-data</code>). Labor: <code>find konfig -print0 | grep -z '\.conf$'</code> filterte die Namensliste</td>
+<td>Ausgabe-Tabelle und Abschnitt „Rekursiv"</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>Lektion 2, „The Stream Editor"</td>
+<td>Ohne <code>-f</code> und <code>-e</code> nimmt <code>sed</code> das erste Nicht-Options-Argument als <strong>Skriptdatei</strong></td>
+<td>Es nimmt es als <strong>Skript</strong> selbst. Labor: <code>sed bereinigen.sed konfig/sshd.conf</code> → <code>sed: can't find label for jump to `ereinigen.sed'</code> (<code>b</code> = Sprungbefehl); mit <code>-f</code> lief dieselbe Datei</td>
+<td>Abschnitt „Ganze Zeilen ändern …", Absatz zu <code>sed -f</code></td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>Lektion 2, mehrere <code>sed</code>-Befehle</td>
+<td>Mehrere Befehle muss man in <strong>Klammern</strong> setzen, damit die Shell das Semikolon nicht deutet</td>
+<td>Gemeint sind Anführungszeichen (so auch im Beispiel der Lektion: <code>sed "1,7d;11d"</code>)</td>
+<td>Abschnitt <code>sed</code> (Befehle stehen in einfachen Anführungszeichen)</td>
+</tr>
+<tr>
+<td>103.7</td>
+<td>Lektion 2, Befehl <code>w</code></td>
+<td>Die Zeile wird an die angegebene Datei <strong>angehängt</strong></td>
+<td><code>sed</code> leert die Zieldatei beim Start; nur innerhalb eines Laufs wird angehängt. Labor: „alter Inhalt" in <code>fehler.txt</code> war nach <code>sed -n '/ERROR/w fehler.txt'</code> verschwunden</td>
+<td>Absatz zu <code>w</code>, Typischer Fehler</td>
+</tr>
+<tr>
+<td>103.8</td>
+<td>Lektion 1, „Colon Commands"</td>
+<td><code>:exit</code>, <code>:x</code> oder <code>:e</code> speichern und beenden, falls nötig</td>
+<td><code>:e</code> (<em>edit</em>) lädt die Datei neu und beendet nichts. Labor: ohne Änderung nur <code>"obst.txt" 5L, 102B</code>, nach <code>dd</code> die Meldung <code>E37: No write since last change</code></td>
+<td>Absatz „<code>:e</code> und <code>:visual</code> beenden nichts", Typischer Fehler</td>
+</tr>
+<tr>
+<td>103.8</td>
+<td>Lektion 1, „Colon Commands"</td>
+<td>Zurück in den Normalmodus mit <code>:visual</code> oder Enter auf leerer Zeile; <code>:visual</code> = „zurück in den Navigationsmodus"</td>
+<td>Die Kommandozeile verlässt man mit Esc (oder Enter auf leerer Zeile). <code>:visual</code> wirkt im Normalmodus wie <code>:edit</code> (<code>:help :visual</code>). Labor: ohne Änderung Neuladen mit Dateimeldung, nach <code>dd</code> <code>E37</code></td>
+<td>Absatz „<code>:e</code> und <code>:visual</code> beenden nichts"</td>
+</tr>
+<tr>
+<td>103.8</td>
+<td>Lektion 1, Normalmodus-Befehl <code>c</code></td>
+<td><code>c</code> ändert das Zeichen unter dem Cursor</td>
+<td><code>c</code> ist ein Operator und wartet auf eine Bewegung (<code>cw</code>, <code>cc</code>, <code>c$</code>); das Zeichen unter dem Cursor ändert <code>s</code>. Labor: <code>c</code>, dann Esc → Datei unverändert</td>
+<td>Abschnitt „Text ändern", Typischer Fehler</td>
+</tr>
+<tr>
+<td>103.8</td>
+<td>Lektion 1, <code>(</code> und <code>)</code></td>
+<td>Sprung an Anfang und <strong>Ende</strong> des Satzes</td>
+<td><code>)</code> springt an den <strong>Anfang des nächsten</strong> Satzes, <code>(</code> an den Anfang des aktuellen bzw. vorigen. Labor: <code>)D</code> in „Satz eins. Satz zwei." ließ „Satz eins. " stehen</td>
+<td>Bewegungstabelle</td>
+</tr>
+<tr>
+<td>103.8</td>
+<td>Lektion 1, Tasten von nano</td>
+<td>Strg+T startet die Rechtschreibprüfung</td>
+<td>In nano 6.2 (Ubuntu 22.04) öffnet Strg+T <code>Command to execute:</code>; die Rechtschreibprüfung ist dort Strg+S und braucht das Programm <code>spell</code> (Labor: <code>[ Error invoking "spell" ]</code>)</td>
+<td>nano-Tabelle</td>
+</tr>
+<tr>
+<td>103.8</td>
+<td>Lektion 1, Standardeditor</td>
+<td>Die Shell bzw. Bash nutzt <code>VISUAL</code> oder <code>EDITOR</code>, etwa bei <code>crontab -e</code></td>
+<td>Die Variablen liest das Programm, das den Editor startet (<code>crontab</code>, <code>visudo</code>, <code>git</code>), nicht die Shell. Labor: <code>VISUAL=head EDITOR=cat sensible-editor obst.txt</code> startete <code>head</code></td>
+<td>Abschnitt „Der Standardeditor"</td>
+</tr>
+</tbody>
+</table></div></div><nav class="weiterblaettern" aria-label="Blättern"><span></span><a class="blatt blatt--weiter" href="mat/a103_lt_01-auf-der-kommandozeile-arbeiten.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Auf der Kommandozeile arbeiten</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#warum-du-das-lernst">Warum du das lernst</a><a href="#die-woerter-die-du-hier-zum-ersten-mal-triffst" class="stufe3">Die Wörter, die du hier zum ersten Mal triffst</a><a href="#lernziele">Lernziele</a><a href="#themen-in-diesem-bereich">Themen in diesem Bereich</a><a href="#empfohlener-lernweg">Empfohlener Lernweg</a><a href="#selbstcheck">Selbstcheck</a><a href="#materialien">Materialien</a><a href="#abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

@@ -1,0 +1,1279 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-5)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grundlegende Dateibearbeitung · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_103.html">Bereich 103</a><span>›</span>Grundlegende Dateibearbeitung</nav><p class="auftakt-etikett">Lerntext · Bereich 103</p><h1 class="auftakt-titel">Grundlegende Dateibearbeitung</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>103.8 Grundlegende Dateibearbeitung (vi · / · ? · h j k l · i o a · d p y dd yy · ZZ :w! :q! · EDITOR · Kenntnis von Emacs, nano, vim)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>3</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>12 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 103: GNU- und Unix-Befehle</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 103</div><a href="../Bereich_103.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_lt_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_lt_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_lt_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_lt_08-grundlegende-dateibearbeitung.html" class="hier">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ka_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ka_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ka_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ka_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ka_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ka_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ka_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ka_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ue_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ue_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ue_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ue_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ue_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">16</span></summary><div class="nav-gruppe-inhalt"><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level1.html">Auf der Kommandozeile arbeiten – Level 1</a><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level2.html">Auf der Kommandozeile arbeiten – Level 2</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level1.html">Textströme mit Filtern verarbeiten – Level 1</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level2.html">Textströme mit Filtern verarbeiten – Level 2</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level1.html">Grundlegende Dateiverwaltung – Level 1</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level2.html">Grundlegende Dateiverwaltung – Level 2</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level1.html">Streams, Pipes und Umleitungen – Level 1</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level2.html">Streams, Pipes und Umleitungen – Level 2</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level1.html">Prozesse erzeugen, überwachen und beenden – Level 1</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level2.html">Prozesse erzeugen, überwachen und beenden – Level 2</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level1.html">Prozess-Prioritäten ändern – Level 1</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level2.html">Prozess-Prioritäten ändern – Level 2</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level1.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 1</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level2.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 2</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level1.html">Grundlegende Dateibearbeitung – Level 1</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level2.html">Grundlegende Dateibearbeitung – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#vi">vi und vim: der Editor, der immer da ist</a></li><li><a href="#modi">Die Modi von vi</a></li><li><a href="#speichern">Speichern und Beenden</a></li><li><a href="#bewegen">Bewegen, einfügen, ändern</a></li><li><a href="#loeschen">Löschen, kopieren, einsetzen, rückgängig</a></li><li><a href="#suchen">Suchen und Ersetzen</a></li><li><a href="#andere-editoren">Andere Editoren und der Standardeditor</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Fast alles in Linux wird über Textdateien eingestellt: Netzwerk, Dienste, Benutzer, Zeitpläne. Auf einem Server ohne grafische Oberfläche oder in einem Rettungssystem gibt es dafür fast immer einen <strong>Texteditor</strong> (text editor): <strong>vi</strong>. Der tragende Gedanke: vi hat Modi. In einem Modus ist jede Taste ein Befehl, im anderen wird Getipptes zu Text.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>erklären, was vi und vim sind, und die Statuszeile lesen — <a href="#vi">vi und vim</a></li>
+<li>die Modi unterscheiden und wechseln: Normal-, Einfüge-, Kommandozeilenmodus und den visuellen Modus — <a href="#modi">Modi</a></li>
+<li>speichern und beenden, auch erzwungen oder ohne Speichern: <code>:w</code>, <code>:q</code>, <code>:wq</code>, <code>:x</code>, <code>ZZ</code>, <code>:q!</code>, <code>:w!</code> — <a href="#speichern">Speichern und Beenden</a></li>
+<li>den Cursor bewegen, Text einfügen und ändern: <code>h j k l</code>, <code>i a o</code>, <code>r</code>, <code>cw</code> — <a href="#bewegen">Bewegen, einfügen, ändern</a></li>
+<li>löschen, kopieren, einsetzen, rückgängig machen: <code>dd</code>, <code>yy</code>, <code>p</code>, <code>u</code> — <a href="#loeschen">Löschen und kopieren</a></li>
+<li>suchen und ersetzen: <code>/</code>, <code>?</code>, <code>n</code>, <code>:%s/alt/neu/g</code> — <a href="#suchen">Suchen und Ersetzen</a></li>
+<li>nano und Emacs einordnen und den Standardeditor mit <code>EDITOR</code> festlegen — <a href="#nano">nano und Emacs</a>, <a href="#standardeditor">Standardeditor</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit einem gewöhnlichen Konto <code>BENUTZER</code>. Die Beispiele arbeiten mit der Datei <code>obst.txt</code>, fünf Zeilen Text. Die Terminal-Kästen zeigen echte Ausgaben einer kleinen <strong>Laborumgebung</strong>. Einen vi-Bildschirm kann ein Kasten nicht abspielen: Er zeigt die Statuszeile oder, nach dem Speichern, das Ergebnis mit <code>cat</code>.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<p>Gemeint ist immer dasselbe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>eine beliebige Distribution mit vim und nano</td>
+<td>eine kleine Ubuntu-Umgebung mit vim 8.2 und nano 6.2; die Übungen laufen auf der Debian-Maschine <code>lpic-deb</code></td>
+</tr>
+<tr>
+<td><code>vi</code></td>
+<td>startet ein vim</td>
+<td>das volle vim aus dem Paket <code>vim</code>; ein frisches Debian startet als <code>vi</code> das kleine <code>vim.tiny</code>, das weder die Position rechts unten noch <code>-- INSERT --</code> zeigt</td>
+</tr>
+<tr>
+<td>Konto</td>
+<td><code>BENUTZER</code></td>
+<td><code>anna</code></td>
+</tr>
+<tr>
+<td>Arbeitsverzeichnis</td>
+<td>beliebig</td>
+<td><code>~/lerntext108</code> für die Kästen, <code>~/labor108</code> für die Übungen; der Name gehört zu 103.8, nicht zu Bereich 108</td>
+</tr>
+<tr>
+<td>Beispieldateien</td>
+<td><code>obst.txt</code>, <code>absatz.txt</code>, <code>t.txt</code>, <code>nurlesen.txt</code></td>
+<td>dieselben; <code>obst.txt</code> und <code>nurlesen.txt</code> legt <code>labor-setup.sh 103.8</code> an oder der Block am Anfang der Übungen</td>
+</tr>
+<tr>
+<td>ein Versuch in vi</td>
+<td>du siehst das Ergebnis direkt im Editor</td>
+<td>jeder Versuch endet mit <code>ZZ</code>; danach zeigt <code>cat obst.txt</code> das Ergebnis in der Shell</td>
+</tr>
+<tr>
+<td>Anfangszustand</td>
+<td>—</td>
+<td>vor jedem Versuch stellt <code>cp obst.orig obst.txt</code> die Datei wieder her; „auf der frischen Datei“ heißt genau das</td>
+</tr>
+<tr>
+<td>Änderungszeitpunkt</td>
+<td>du achtest nicht darauf</td>
+<td><code>touch -d</code> stellt ihn bei der leeren Probedatei <code>t.txt</code> vorher auf ein altes Datum, damit <code>ls -l</code> zeigt, ob vim geschrieben hat</td>
+</tr>
+<tr>
+<td>schreibgeschützte Datei</td>
+<td>ist es schon, wenn du sie öffnest</td>
+<td><code>nurlesen.txt</code> wird eigens mit <code>chmod 444</code> geschützt</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> stehen in den <a href="a103_ue_08-grundlegende-dateibearbeitung.html">Übungen</a>: die erste Datei mit vi, ohne Schaden hinaus, springen und einfügen, löschen und kopieren, rückgängig, suchen und ersetzen, <code>ZZ</code> gegen <code>:wq</code>, eine schreibgeschützte Datei, den Standardeditor festlegen, kurz in nano. Ihr Anfang legt <code>obst.txt</code> an.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, eine Taste oder einen Variablennamen tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a103_ka_08-grundlegende-dateibearbeitung.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Tasten und Eingaben · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Anzeige oder Datei</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Statuszeile nach dem Öffnen</td>
+<td>Dateiname, Zeilen und Bytes (<code>5L, 102B</code>), rechts die Cursorposition Zeile,Spalte (<code>1,1</code>)</td>
+<td><a href="#vi">vi</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>~</code> am linken Rand</td>
+<td>Zeile hinter dem Dateiende</td>
+<td><a href="#vi">vi</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>-- INSERT --</code> · <code>-- VISUAL --</code>, <code>-- VISUAL LINE --</code></td>
+<td>Einfügemodus · visueller Modus</td>
+<td><a href="#modi">Modi</a>, <a href="#visuell">visueller Modus</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>keine Modus-Anzeige</td>
+<td>Normalmodus</td>
+<td><a href="#modi">Modi</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Puffer</td>
+<td>Arbeitskopie der Datei im Speicher; in die Datei erst mit <code>:w</code>, <code>:wq</code>, <code>:x</code> oder <code>ZZ</code></td>
+<td><a href="#speichern">Speichern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Register</td>
+<td>Speicherplatz für Gelöschtes und Kopiertes; <code>p</code> holt von dort</td>
+<td><a href="#loeschen">Löschen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>~/.bashrc</code></td>
+<td>Startdatei der Shell; dort steht <code>export EDITOR=vim</code> dauerhaft</td>
+<td><a href="#standardeditor">Standardeditor</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>~/.bash_profile</code></td>
+<td>Startdatei der Anmelde-Shell; geht ebenso für <code>export EDITOR=…</code></td>
+<td><a href="#standardeditor">Standardeditor</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>/usr/bin/editor</code> (Debian)</td>
+<td>systemweiter Standardeditor, ein Verweis auf einen Editor</td>
+<td><a href="#standardeditor">Standardeditor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>unterste Zeilen von nano</td>
+<td>die wichtigsten Kürzel; <code>^X</code> heißt Strg+X</td>
+<td><a href="#nano">nano</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vi datei</code></td>
+<td>Datei bearbeiten; unter Linux startet <code>vi</code> fast immer vim</td>
+<td><a href="#vi">vi</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>vim</td>
+<td><em>Vi IMproved</em>: Syntaxhervorhebung, mehrstufiges Rückgängig, mehrere Dateien</td>
+<td><a href="#vi">vi</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>:help</code></td>
+<td>Hilfe von vim; <code>:q</code> schließt sie</td>
+<td><a href="#speichern">Speichern</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>:w</code> · <code>:q</code></td>
+<td>speichern · beenden, nur ohne ungespeicherte Änderungen</td>
+<td><a href="#speichern">Speichern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>:wq</code> · <code>:x</code></td>
+<td>speichern und beenden: schreibt immer · schreibt nur, wenn nötig</td>
+<td><a href="#speichern">Speichern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>:q!</code></td>
+<td>beenden und Änderungen verwerfen</td>
+<td><a href="#speichern">Speichern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>:w!</code></td>
+<td>Schreiben erzwingen, etwa bei einer schreibgeschützten eigenen Datei</td>
+<td><a href="#schreibschutz">Schreibschutz</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>:3</code></td>
+<td>zu Zeile 3 springen</td>
+<td><a href="#cursor">Cursor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>:s/alt/neu/</code> · <code>:s/alt/neu/g</code></td>
+<td>ersten Treffer · alle Treffer in der aktuellen Zeile ersetzen</td>
+<td><a href="#ersetzen">Ersetzen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>:%s/alt/neu/g</code></td>
+<td>alle Treffer in der ganzen Datei ersetzen</td>
+<td><a href="#ersetzen">Ersetzen</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>:2,4s/alt/neu/</code></td>
+<td>nur in den Zeilen 2 bis 4 ersetzen</td>
+<td><a href="#ersetzen">Ersetzen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>nano datei</code></td>
+<td>Editor ohne Modi; Kürzel am unteren Rand</td>
+<td><a href="#nano">nano</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>emacs datei</code></td>
+<td>mächtiger Editor ohne Modi, eher eine Arbeitsumgebung</td>
+<td><a href="#emacs">Emacs</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>export EDITOR=vim</code></td>
+<td>Standardeditor für diese Shell und alle Programme, die sie startet</td>
+<td><a href="#standardeditor">Standardeditor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>export VISUAL=vim</code></td>
+<td>zweite Variable für den Standardeditor; hat Vorrang vor <code>EDITOR</code></td>
+<td><a href="#standardeditor">Standardeditor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>update-alternatives --config editor</code> (Debian, root)</td>
+<td>systemweiten Standardeditor <code>/usr/bin/editor</code> umstellen</td>
+<td><a href="#standardeditor">Standardeditor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>select-editor</code> (Debian)</td>
+<td>eigenen Standardeditor aus einem Menü wählen</td>
+<td><a href="#standardeditor">Standardeditor</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tasten und Eingaben</strong> (vi im Normalmodus, wo nichts anderes steht)</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>wirkt</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Esc</td>
+<td>zurück in den Normalmodus, aus jedem Modus</td>
+<td><a href="#modi">Modi</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>i</code> · <code>a</code></td>
+<td>Einfügemodus vor · nach dem Cursor (<em>insert</em>, <em>append</em>)</td>
+<td><a href="#einfuegen">Einfügen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>I</code> · <code>A</code></td>
+<td>einfügen am Zeilenanfang · am Zeilenende</td>
+<td><a href="#einfuegen">Einfügen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>o</code> · <code>O</code></td>
+<td>neue Zeile darunter · darüber, dann Einfügemodus (<em>open</em>)</td>
+<td><a href="#einfuegen">Einfügen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>Kommandozeilenmodus: Befehl in der Statuszeile</td>
+<td><a href="#modi">Modi</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/muster</code> · <code>?muster</code></td>
+<td>vorwärts · rückwärts suchen</td>
+<td><a href="#suche">Suchen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>n</code> · <code>N</code></td>
+<td>nächster Treffer · Treffer in der Gegenrichtung</td>
+<td><a href="#suche">Suchen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>v</code> · <code>V</code></td>
+<td>visueller Modus: zeichenweise · ganze Zeilen markieren</td>
+<td><a href="#visuell">visueller Modus</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>h</code> · <code>j</code> · <code>k</code> · <code>l</code></td>
+<td>links · runter · hoch · rechts</td>
+<td><a href="#cursor">Cursor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>w</code> · <code>b</code> · <code>e</code></td>
+<td>nächster Wortanfang · voriger Wortanfang · Wortende</td>
+<td><a href="#cursor">Cursor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>W</code> · <code>E</code></td>
+<td>wie <code>w</code> · <code>e</code>, aber nur Leerzeichen trennen Wörter</td>
+<td><a href="#cursor">Cursor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>0</code> · <code>$</code></td>
+<td>Zeilenanfang · Zeilenende</td>
+<td><a href="#cursor">Cursor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>gg</code> oder <code>1G</code> · <code>G</code> · <code>3G</code></td>
+<td>erste Zeile · letzte Zeile · Zeile 3</td>
+<td><a href="#cursor">Cursor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>(</code> · <code>)</code></td>
+<td>Anfang des Satzes · Anfang des nächsten Satzes</td>
+<td><a href="#cursor">Cursor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>{</code> · <code>}</code></td>
+<td>vorige · nächste Leerzeile (Absatzgrenze)</td>
+<td><a href="#cursor">Cursor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Strg+F · Strg+B</td>
+<td>eine Bildschirmseite vor · zurück</td>
+<td><a href="#cursor">Cursor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>ein Zeichen ersetzen, bleibt im Normalmodus</td>
+<td><a href="#aendern">Ändern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>s</code> · <code>S</code></td>
+<td>Zeichen · ganze Zeile löschen, dann Einfügemodus</td>
+<td><a href="#aendern">Ändern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>cw</code> · <code>cc</code> · <code>c$</code></td>
+<td>ändern bis Wortende · ganze Zeile · bis Zeilenende</td>
+<td><a href="#aendern">Ändern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>Zeichen unter dem Cursor löschen</td>
+<td><a href="#loeschen">Löschen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>dd</code> · <code>dw</code> · <code>D</code></td>
+<td>Zeile · bis zum nächsten Wortanfang · bis Zeilenende löschen</td>
+<td><a href="#loeschen">Löschen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>yy</code> · <code>yw</code></td>
+<td>Zeile · bis zum nächsten Wortanfang kopieren (<em>yank</em>)</td>
+<td><a href="#loeschen">Löschen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>p</code> · <code>P</code></td>
+<td>einsetzen nach · vor dem Cursor; ganze Zeilen darunter · darüber</td>
+<td><a href="#loeschen">Löschen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>ZZ</code></td>
+<td>speichern, wenn nötig, und beenden, wie <code>:x</code></td>
+<td><a href="#speichern">Speichern</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ZQ</code></td>
+<td>beenden ohne Speichern, wie <code>:q!</code></td>
+<td><a href="#speichern">Speichern</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>u</code> · Strg+R</td>
+<td>rückgängig (<em>undo</em>) · wiederherstellen (<em>redo</em>)</td>
+<td><a href="#loeschen">Löschen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Zahl davor: <code>3j</code>, <code>3dd</code>, <code>3yy</code>, <code>d2w</code></td>
+<td>Befehl mehrfach ausführen</td>
+<td><a href="#cursor">Cursor</a>, <a href="#loeschen">Löschen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>nano: Strg+O · Strg+X</td>
+<td>speichern (<em>write out</em>) · beenden</td>
+<td><a href="#nano">nano</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Emacs: Strg+X Strg+S · Strg+X Strg+C</td>
+<td>speichern · beenden</td>
+<td><a href="#emacs">Emacs</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vi beschreibt der POSIX-Standard</td>
+<td>deshalb ist vi auf fast jedem Unix-System vorhanden</td>
+<td><a href="#vi">vi</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>vi startet im Normalmodus; Esc führt immer dorthin zurück</td>
+<td>im Zweifel Esc</td>
+<td><a href="#modi">Modi</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Normalmodus = Befehlsmodus (<em>command mode</em>)</td>
+<td>der Kommandozeilenmodus nach <code>:</code> ist ein anderer Modus</td>
+<td><a href="#modi">Modi</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Operator + Bewegung; verdoppelt gilt er für die ganze Zeile</td>
+<td><code>dw</code>, <code>c$</code> · <code>dd</code>, <code>yy</code>, <code>cc</code></td>
+<td><a href="#loeschen">Löschen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Löschen ist Ausschneiden</td>
+<td><code>d</code> und <code>x</code> füllen das Register wie <code>y</code>; <code>dd</code> dann <code>p</code> verschiebt eine Zeile</td>
+<td><a href="#loeschen">Löschen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>w</code> schreibt, <code>q</code> beendet, <code>!</code> erzwingt</td>
+<td><code>:wq</code>, <code>:q!</code>, <code>:w!</code></td>
+<td><a href="#speichern">Speichern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>:wq</code> schreibt immer, <code>:x</code> und <code>ZZ</code> nur bei Änderungen</td>
+<td>sichtbar am Änderungszeitpunkt der Datei</td>
+<td><a href="#speichern">Speichern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>E37</code></td>
+<td><code>:q</code> bei ungespeicherten Änderungen</td>
+<td><a href="#speichern">Speichern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>!</code> hilft nur bei der eigenen Datei</td>
+<td>fremde Datei ohne Schreibrecht: <code>E212</code></td>
+<td><a href="#schreibschutz">Schreibschutz</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>%</code> = alle Zeilen</td>
+<td>ohne <code>%</code> wirkt <code>:s</code> nur auf die aktuelle Zeile</td>
+<td><a href="#ersetzen">Ersetzen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>VISUAL</code> vor <code>EDITOR</code></td>
+<td>sind beide gesetzt, gewinnt <code>VISUAL</code></td>
+<td><a href="#standardeditor">Standardeditor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>ohne <code>export</code> keine Umgebungsvariable</td>
+<td><code>crontab -e</code> sieht ein nur gesetztes <code>EDITOR</code> nicht</td>
+<td><a href="#standardeditor">Standardeditor</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>ohne Einstellung öffnen viele Programme vi</td>
+<td>etwa <code>crontab -e</code></td>
+<td><a href="#standardeditor">Standardeditor</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>nano und Emacs haben keine Modi</td>
+<td>Getipptes wird sofort Text</td>
+<td><a href="#nano">nano</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Emacs ist eher eine Arbeitsumgebung</td>
+<td>Programme übersetzen und testen, E-Mail, Nachrichten</td>
+<td><a href="#emacs">Emacs</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong>Im Normalmodus lostippen</strong> — jede Taste ist ein Befehl; Esc, dann <code>u</code>.</li>
+<li><strong><code>:wq</code> im Einfügemodus</strong> — landet als Text in der Datei; erst Esc.</li>
+<li><strong>Befehlsmodus mit Kommandozeilenmodus verwechseln</strong> — Befehlsmodus ist der alte Name des Normalmodus.</li>
+<li><strong><code>:q!</code> für „speichern“ halten</strong> — es verwirft alles seit dem letzten Speichern.</li>
+<li><strong><code>ZZ</code> gegen <code>ZQ</code></strong> — <code>ZZ</code> speichert, <code>ZQ</code> verwirft.</li>
+<li><strong><code>p</code> gegen <code>P</code></strong> — <code>p</code> setzt darunter ein, <code>P</code> darüber.</li>
+<li><strong><code>:s</code> ohne <code>%</code></strong> — ersetzt nur in der aktuellen Zeile.</li>
+<li><strong><code>EDITOR</code> ohne <code>export</code></strong> — Programme wie <code>crontab -e</code> sehen die Variable nicht.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:exit</code>, <code>:x</code> oder <code>:e</code> speichern und beenden.</td>
+<td><code>:exit</code> und <code>:x</code> speichern, wenn nötig, und beenden. <code>:e</code> lädt die Datei neu und beendet nichts.</td>
+<td><a href="#speichern">Speichern</a>, <a href="#doppelpunkt-ergaenzung">Ergänzung</a></td>
+</tr>
+<tr>
+<td>Zurück in den Normalmodus kommt man mit <code>:visual</code>.</td>
+<td>Aus der Statuszeile zurück führt Esc, ebenso Enter auf leerer Zeile. <code>:visual</code> lädt die Datei neu wie <code>:e</code>.</td>
+<td><a href="#modi">Modi</a>, <a href="#doppelpunkt-ergaenzung">Ergänzung</a></td>
+</tr>
+<tr>
+<td><code>c</code> ändert das Zeichen unter dem Cursor.</td>
+<td><code>c</code> wartet auf eine Bewegung: <code>cw</code>, <code>cc</code>, <code>c$</code>. Das Zeichen unter dem Cursor ändert <code>s</code>.</td>
+<td><a href="#aendern">Ändern</a></td>
+</tr>
+<tr>
+<td><code>(</code> und <code>)</code> springen an Anfang und Ende des Satzes.</td>
+<td><code>(</code> springt an den Anfang des Satzes, <code>)</code> an den Anfang des <strong>nächsten</strong> Satzes.</td>
+<td><a href="#cursor">Cursor</a></td>
+</tr>
+<tr>
+<td>Strg+T startet in nano die Rechtschreibprüfung.</td>
+<td>In nano 6.2 öffnet Strg+T <code>Command to execute</code>; die Rechtschreibprüfung liegt dort auf Strg+S und braucht das Programm <code>spell</code>.</td>
+<td><a href="#nano-ergaenzung">nano (Ergänzung)</a></td>
+</tr>
+<tr>
+<td>Die Shell nutzt <code>VISUAL</code> oder <code>EDITOR</code>, etwa bei <code>crontab -e</code>.</td>
+<td>Die Variablen liest das Programm, das den Editor startet, etwa <code>crontab</code>. Die Shell vererbt sie nur.</td>
+<td><a href="#standardeditor">Standardeditor</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="vi" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">vi und vim: der Editor, der immer da ist</span></h2>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>Texteditor (text editor)</strong> bearbeitet reine Textdateien, ohne Formatierung wie in einer Textverarbeitung. <strong>vi</strong> (<em>visual</em>) ist der klassische Texteditor der Unix-Welt. Der POSIX-Standard beschreibt ihn, deshalb hat ihn fast jedes System. <strong>vim</strong> (<em>Vi IMproved</em>) ist die heute übliche, erweiterte Fassung; unter Linux startet der Befehl <code>vi</code> fast immer ein vim.</p>
+</blockquote>
+<p>vim bringt unter anderem farbige Darstellung von Code (Syntaxhervorhebung, <em>syntax highlighting</em>), mehrstufiges Rückgängigmachen und das Bearbeiten mehrerer Dateien mit. Für die Befehle dieses Lernziels verhalten sich beide gleich; du tippst <code>vi</code>.</p>
+<p>Die Beispieldatei <code>obst.txt</code> hat fünf Zeilen. <code>cat</code> zeigt sie; <code>cp</code> legt die Sicherung <code>obst.orig</code> an, aus der jeder Versuch die frische Datei holt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat obst.txt</span></span>
+<span class="t-zeile t-aus">Zeile eins: Apfel</span>
+<span class="t-zeile t-aus">Zeile zwei: Birne</span>
+<span class="t-zeile t-aus">Zeile drei: Kirsche</span>
+<span class="t-zeile t-aus">Zeile vier: Apfel und Birne</span>
+<span class="t-zeile t-aus">Zeile fuenf: Ende</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp obst.txt obst.orig</span></span></code></pre></div>
+<p>Mit <code>vi obst.txt</code> füllt die Datei den Bildschirm. Zeilen hinter dem Dateiende markiert vi mit <code>~</code>. Ganz unten steht die <strong>Statuszeile</strong>:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">Zeile eins: Apfel
+Zeile zwei: Birne
+Zeile drei: Kirsche
+Zeile vier: Apfel und Birne
+Zeile fuenf: Ende
+~
+~
+&quot;obst.txt&quot; 5L, 102B                       1,1           All
+</pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Anzeige</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>"obst.txt"</code></div><div class="legende-text">die geöffnete Datei</div></div><div class="legende-zeile"><div class="legende-ding"><code>5L, 102B</code></div><div class="legende-text">fünf Zeilen (<em>lines</em>), 102 Bytes</div></div><div class="legende-zeile"><div class="legende-ding"><code>1,1</code></div><div class="legende-text">der Cursor steht in Zeile 1, Spalte 1</div></div></div>
+<p>Tippst du <code>:</code>, <code>/</code> oder <code>?</code>, springt der Cursor in diese unterste Zeile, und du gibst dort einen Befehl ein (<a href="#modi">Modi</a>). Sie heißt in diesem Text trotzdem immer Statuszeile.</p>
+<p><strong>Notausgang:</strong> Esc, dann <code>:q!</code> und Enter verlässt vi ohne Änderung; die Datei bleibt, wie sie war (<a href="#speichern">Speichern und Beenden</a>). Labor-Gang: <a href="a103_ue_08-grundlegende-dateibearbeitung.html">Übung 103.8.01</a>.</p>
+<section class="erg-stoff erg-abschnitt"><h3 id="startposition">Startposition und Übungskurs <span class="merker-erg">Ergänzung</span></h3>
+<p><code>vi +3 obst.txt</code> öffnet die Datei mit dem Cursor in Zeile 3, <code>vi + obst.txt</code> in der letzten Zeile. Das Programm <code>vimtutor</code> öffnet einen Kurs, in dem du die Grundbefehle an einer Übungskopie ausprobierst.</p>
+</section><h2 id="modi" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Die Modi von vi</span></h2>
+<p><strong>Kurz vorweg.</strong> vi startet im Normalmodus. Von dort erreichst du jeden anderen Modus, und Esc führt immer dorthin zurück. Im Zweifel tippst du Esc.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>vi arbeitet in <strong>Modi (modes)</strong>. Im <strong>Normalmodus (normal mode)</strong> sind Tasten Befehle. Im <strong>Einfügemodus (insert mode)</strong> wird getippter Text eingefügt. Im <strong>Kommandozeilenmodus (command-line mode)</strong> tippt man nach <code>:</code>, <code>/</code> oder <code>?</code> einen Befehl in die Statuszeile, etwa zum Speichern. <strong>Esc</strong> führt immer zurück in den Normalmodus.</p>
+</blockquote>
+<p><strong>Ein Modus, zwei Namen.</strong> Der Normalmodus hat einen älteren Namen, der fast wie der des Kommandozeilenmodus klingt:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding">Normalmodus (<em>normal mode</em>)</div><div class="legende-text">so heißt der Modus in diesem Text und in der Hilfe von vim</div></div><div class="legende-zeile"><div class="legende-ding">Befehlsmodus (<em>command mode</em>)</div><div class="legende-text">älterer Name für den Normalmodus, in vielen Lehrbüchern und Fragen</div></div><div class="legende-zeile"><div class="legende-ding">Kommandozeilenmodus (<em>command-line mode</em>)</div><div class="legende-text">ein <strong>anderer</strong> Modus, der nach <code>:</code>; die Befehle dort heißen auch Doppelpunkt-Befehle (<em>colon commands</em>)</div></div></div>
+<p>Normalmodus und Befehlsmodus meinen dasselbe; du sagst Normalmodus. Der Kommandozeilenmodus ist etwas anderes.</p>
+<figure class="schema">
+<svg viewBox="0 0 640 250" role="img" aria-label="Die drei Modi von vi. In der Mitte der Normalmodus, in dem vi startet. Mit i, a, o und Verwandten wechselt man in den Einfügemodus, mit Esc zurück. Mit Doppelpunkt, Schrägstrich oder Fragezeichen wechselt man in den Kommandozeilenmodus und tippt in der Statuszeile, mit Enter oder Esc zurück. Den visuellen Modus von vim zeigt das Bild nicht." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pv8" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#9fc4ff"/></marker></defs>
+<rect x="235" y="90" width="170" height="70" rx="10" fill="none" stroke="#ffd98a" stroke-width="2.4"/>
+<text x="320" y="118" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#ffe9b8">Normalmodus</text>
+<text x="320" y="138" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#e8eefc">Tasten sind Befehle</text>
+<text x="320" y="152" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#9fc4ff">hier startet vi</text>
+<rect x="20" y="90" width="150" height="70" rx="10" fill="none" stroke="#9fc4ff" stroke-width="1.8"/>
+<text x="95" y="118" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#e8eefc">Einfügemodus</text>
+<text x="95" y="138" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#e8eefc">Tasten sind Text</text>
+<text x="95" y="152" text-anchor="middle" font-family="monospace" font-size="10" fill="#9fc4ff">-- INSERT --</text>
+<rect x="454" y="90" width="180" height="70" rx="10" fill="none" stroke="#9fc4ff" stroke-width="1.8"/>
+<text x="544" y="118" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#e8eefc">Kommandozeilenmodus</text>
+<text x="544" y="138" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#e8eefc">in der Statuszeile getippt</text>
+<text x="544" y="152" text-anchor="middle" font-family="monospace" font-size="10" fill="#9fc4ff">:wq  /muster</text>
+<path d="M233 108 L172 108" stroke="#9fc4ff" stroke-width="1.6" marker-end="url(#pv8)"/>
+<text x="202" y="80" text-anchor="middle" font-family="monospace" font-size="12" fill="#ffd98a">i a o I A O</text>
+<path d="M172 142 L233 142" stroke="#9fc4ff" stroke-width="1.6" marker-end="url(#pv8)"/>
+<text x="202" y="182" text-anchor="middle" font-family="monospace" font-size="12" fill="#ffd98a">Esc</text>
+<path d="M407 108 L452 108" stroke="#9fc4ff" stroke-width="1.6" marker-end="url(#pv8)"/>
+<text x="430" y="80" text-anchor="middle" font-family="monospace" font-size="12" fill="#ffd98a">:  /  ?</text>
+<path d="M452 142 L407 142" stroke="#9fc4ff" stroke-width="1.6" marker-end="url(#pv8)"/>
+<text x="430" y="182" text-anchor="middle" font-family="monospace" font-size="12" fill="#ffd98a">Enter / Esc</text>
+<text x="320" y="230" text-anchor="middle" font-family="sans-serif" font-size="12" font-style="italic" fill="#9fc4ff">Im Zweifel Esc drücken — danach ist man sicher im Normalmodus.</text>
+</svg>
+<figcaption>Vom Normalmodus aus erreicht man jeden anderen Modus; Esc führt immer dorthin zurück. Den vierten Modus von vim, den visuellen, zeigt das Bild nicht. Die Tasten im Bild erklären die folgenden Kapitel.</figcaption>
+</figure>
+
+<p>Woran du jeden Modus erkennst und wie du hinein- und wieder herauskommst:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Modus</th>
+<th>erkennt man an</th>
+<th>hinein mit</th>
+<th>zurück mit</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normalmodus</td>
+<td>keine Modus-Anzeige links unten</td>
+<td>Esc</td>
+<td>—</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Einfügemodus</td>
+<td><code>-- INSERT --</code> in der Statuszeile</td>
+<td><code>i</code> und Verwandte</td>
+<td>Esc</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Kommandozeilenmodus</td>
+<td>Cursor in der Statuszeile nach <code>:</code>, <code>/</code> oder <code>?</code></td>
+<td><code>:</code>, <code>/</code>, <code>?</code></td>
+<td>Enter (ausführen) oder Esc (abbrechen)</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>visueller Modus (vim)</td>
+<td><code>-- VISUAL --</code></td>
+<td><code>v</code>, <code>V</code></td>
+<td>Esc</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p>Den visuellen Modus zum Markieren zeigt das Kapitel <a href="#visuell">Löschen und kopieren</a>, denn er braucht die Befehle von dort.</p>
+<p><strong>Die Handgriffe im Alltag.</strong> So wechselst du bei jeder kleinen Änderung die Modi:</p>
+<ol>
+<li><code>vi datei</code> in der Shell. vi steht im Normalmodus.</li>
+<li>Zur Stelle gehen, mit den Pfeiltasten oder <code>h</code> <code>j</code> <code>k</code> <code>l</code> (<a href="#cursor">Bewegen</a>).</li>
+<li><code>i</code> drücken und den Text tippen. Jetzt bist du im Einfügemodus.</li>
+<li>Esc drücken. Du bist zurück im Normalmodus.</li>
+<li><code>:wq</code> und Enter tippen. Der Doppelpunkt führt in den Kommandozeilenmodus, <code>wq</code> speichert und beendet (<a href="#speichern">Speichern und Beenden</a>).</li>
+</ol>
+<p><strong>So liest du die Tastenfolgen.</strong> Was zusammen in einem Feld steht, tippst du ohne Leerzeichen: <code>dd</code> heißt zweimal <code>d</code>, <code>3dd</code> heißt <code>3</code>, <code>d</code>, <code>d</code>. Mehrere Felder nebeneinander, etwa <code>dd</code> <code>p</code>, drückst du ebenso direkt nacheinander. Ein Leerzeichen tippst du nie dazu, denn auch die Leertaste ist ein Befehl. Text in „…“ tippst du genau so ab. Esc, Enter und Strg+R sind Tasten.</p>
+<p>Ein erster Versuch: <code>vi obst.txt</code>, dann <code>i</code>. Die Statuszeile zeigt den Einfügemodus:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">Zeile eins: Apfel
+Zeile zwei: Birne
+Zeile drei: Kirsche
+Zeile vier: Apfel und Birne
+Zeile fuenf: Ende
+~
+~
+-- INSERT --                              1,1           All
+</pre></div>
+<p>Jetzt landet jede Taste als Text vor dem Cursor, zunächst nur im <strong>Puffer (buffer)</strong>, der Arbeitskopie im Speicher. Esc beendet das Einfügen; die Anzeige <code>-- INSERT --</code> verschwindet.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Wer im Normalmodus lostippt, löst eine Kette von Befehlen aus. Das Wort „Daten“ etwa wird zu <code>D</code> (Rest der Zeile löschen), <code>a</code> (Einfügen beginnen) und dem Text „ten“; die Zeile ist weg. Abhilfe: Esc, dann <code>u</code> (rückgängig, <a href="#loeschen">Löschen und kopieren</a>) oder vi ohne Speichern verlassen.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Normalmodus = Befehle, Einfügemodus = Text, <code>:</code> = Kommandozeilenmodus. Esc ist der Weg zurück.</p>
+</blockquote>
+
+<h2 id="speichern" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Speichern und Beenden</span></h2>
+<p><strong>Kurz vorweg.</strong> Was du tippst, liegt zuerst nur im Puffer. Erst ein Schreibbefehl bringt es in die Datei. Du tippst <code>:wq</code> oder <code>ZZ</code>, um zu speichern und zu beenden, und <code>:q!</code>, um ohne Speichern hinauszugehen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 330" role="img" aria-label="Speichern in vi. In der Mitte der Puffer, die Arbeitskopie im Speicher; hier tippst du. Links die Datei obst.txt auf der Platte; beim Öffnen lädt vi sie in den Puffer. Rechts gestrichelt die Auslagerungsdatei von vim, .obst.txt.swp; vim schreibt den Puffer von selbst laufend hinein und löscht sie beim Beenden. Unten links die Befehle :w, :wq, :x und ZZ; sie schreiben den Puffer zurück in die Datei. Unten rechts die Befehle :q! und ZQ; sie beenden vi ohne Schreiben, der Puffer ist weg und die Datei bleibt, wie sie war. :q allein beendet nur, wenn es keine ungespeicherten Änderungen gibt, sonst kommt E37.">
+<defs><marker id="pfeil1038speichern" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<rect x="20" y="60" width="170" height="60" rx="6" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<rect x="255" y="60" width="170" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="490" y="60" width="170" height="60" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="40" y="185" width="250" height="54" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<rect x="390" y="185" width="250" height="54" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<rect x="390" y="270" width="250" height="48" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<g font-family="monospace" font-size="13" fill="#E8EDF5" text-anchor="middle">
+<text x="105" y="85">obst.txt</text>
+<text x="575" y="85">.obst.txt.swp</text>
+<text x="165" y="207">:w   :wq   :x   ZZ</text>
+<text x="515" y="207">:q!   ZQ</text>
+</g>
+<g font-family="sans-serif" text-anchor="middle">
+<text x="340" y="85" font-size="13" fill="#E8EDF5">Puffer</text>
+<text x="105" y="104" font-size="11" fill="#C4CAD9">Datei auf der Platte</text>
+<text x="340" y="104" font-size="11" fill="#C4CAD9">Arbeitskopie im Speicher</text>
+<text x="575" y="104" font-size="11" fill="#C4CAD9">Auslagerungsdatei von vim</text>
+<text x="340" y="22" font-size="11" fill="#C4CAD9">hier tippst du Text und Befehle</text>
+<text x="222" y="80" font-size="10.5" fill="#C4CAD9">lädt</text>
+<text x="457" y="80" font-size="10.5" fill="#C4CAD9">von selbst</text>
+<text x="575" y="140" font-size="10.5" fill="#C4CAD9">beim Beenden löscht vim</text>
+<text x="575" y="154" font-size="10.5" fill="#C4CAD9">sie von selbst (Ergänzung)</text>
+<text x="165" y="226" font-size="11" fill="#C4CAD9">schreiben den Puffer in die Datei</text>
+<text x="515" y="226" font-size="11" fill="#C4CAD9">beenden ohne Schreiben</text>
+<text x="515" y="290" font-size="11" fill="#E8EDF5">der Puffer ist weg</text>
+<text x="515" y="306" font-size="11" fill="#C4CAD9">die Datei bleibt, wie sie war</text>
+<text x="40" y="282" font-size="11" fill="#C4CAD9" text-anchor="start"><tspan font-family="monospace" fill="#E9AE93">:q</tspan> allein beendet nur ohne</text>
+<text x="40" y="298" font-size="11" fill="#C4CAD9" text-anchor="start">ungespeicherte Änderungen,</text>
+<text x="40" y="314" font-size="11" fill="#C4CAD9" text-anchor="start">sonst meldet vim <tspan font-family="monospace">E37</tspan></text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1038speichern)">
+<line x1="340" y1="28" x2="340" y2="58"/>
+<line x1="190" y1="90" x2="253" y2="90"/>
+<line x1="425" y1="90" x2="488" y2="90" stroke-dasharray="4 3"/>
+<line x1="300" y1="120" x2="240" y2="183"/>
+<line x1="380" y1="120" x2="440" y2="183"/>
+<line x1="105" y1="185" x2="105" y2="122"/>
+<line x1="515" y1="239" x2="515" y2="268"/>
+</g>
+</svg>
+<figcaption>Was du tippst, landet im Puffer. In die Datei kommt es erst mit einem Schreibbefehl. Grün: hier änderst du. Rot: Befehle, die du aufrufst. Grau: wird gelesen oder erzeugt. Gold: das Ergebnis, die gespeicherte Datei.</figcaption>
+</figure>
+
+<p>Die Befehle nach <code>:</code> setzen sich aus Buchstaben zusammen: <code>w</code> schreibt (<em>write</em>), <code>q</code> beendet (<em>quit</em>), <code>!</code> erzwingt. <code>ZZ</code> und <code>ZQ</code> tippst du direkt im Normalmodus, ohne Doppelpunkt.</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>:w</code></div><div class="legende-text">speichern</div></div><div class="legende-zeile"><div class="legende-ding"><code>:q</code></div><div class="legende-text">beenden, nur wenn es keine ungespeicherten Änderungen gibt</div></div><div class="legende-zeile"><div class="legende-ding"><code>:wq</code></div><div class="legende-text">speichern und beenden; schreibt immer</div></div><div class="legende-zeile"><div class="legende-ding"><code>:x</code></div><div class="legende-text">speichern und beenden; schreibt nur, wenn sich etwas geändert hat</div></div><div class="legende-zeile"><div class="legende-ding"><code>ZZ</code></div><div class="legende-text">wie <code>:x</code>, aber im Normalmodus</div></div><div class="legende-zeile"><div class="legende-ding"><code>:q!</code></div><div class="legende-text">beenden und alle Änderungen <strong>verwerfen</strong></div></div><div class="legende-zeile"><div class="legende-ding"><code>:w!</code></div><div class="legende-text">speichern erzwingen, etwa bei einer schreibgeschützten eigenen Datei</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>ZQ</code></div><div class="legende-text">beenden ohne Speichern, wie <code>:q!</code>, aber im Normalmodus <span class="merker-plus">Plus</span></div></div></div>
+<p><strong>Fünf Schreibweisen, zwei Ziele.</strong> <code>:wq</code>, <code>:x</code> und <code>ZZ</code> speichern und beenden. <code>:q!</code> und <code>ZQ</code> beenden ohne Speichern. Du tippst <code>:wq</code> oder <code>ZZ</code> und <code>:q!</code>.</p>
+<p><strong>Die Handgriffe im Alltag:</strong></p>
+<ol>
+<li>Esc drücken. Jetzt bist du sicher im Normalmodus.</li>
+<li>Änderungen behalten: <code>:wq</code> und Enter, oder <code>ZZ</code>.</li>
+<li>Änderungen verwerfen: <code>:q!</code> und Enter.</li>
+</ol>
+<p>Die eingebaute Hilfe von vim öffnet <code>:help</code>; <code>:q</code> schließt sie wieder.</p>
+<p>Wer nach einer Änderung nur <code>:q</code> tippt, dem verweigert vim das Beenden:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">E37: No write since last change (add ! to override)
+</pre></div>
+<p>Die Meldung heißt: seit der letzten Änderung nicht gespeichert, <code>!</code> erzwingt es. <code>:q!</code> verwirft die Änderung, <code>:wq</code> speichert sie. Labor-Gang: <a href="a103_ue_08-grundlegende-dateibearbeitung.html">Übung 103.8.02</a>.</p>
+<p><strong><code>:x</code> und <code>ZZ</code> gegen <code>:wq</code>.</strong> <code>:x</code> und <code>ZZ</code> schreiben nur, wenn sich etwas geändert hat; <code>:wq</code> schreibt immer. Das zeigt der Änderungszeitpunkt der Datei, den <code>ls -l</code> ausgibt (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › ls</a>). Damit der Unterschied auffällt, stellt <code>touch -d</code> ihn bei der leeren Datei <code>t.txt</code> vorher auf ein altes Datum (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#zeitpunkt-gezielt-setzen-touch-d-t-r-ergaenzung">103.3 › touch -d</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch -d '2026-01-01 10:00' t.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l t.txt</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 0 Jan  1  2026 t.txt</span></code></pre></div>
+<p>Jetzt <code>vi t.txt</code> öffnen, nichts ändern, <code>ZZ</code> drücken:</p>
+<!--lab vim -N -u NONE -i NONE -n -es -c 'normal! ZZ' -c 'qa!' t.txt-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l t.txt</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 0 Jan  1  2026 t.txt</span></code></pre></div>
+<p>Der Zeitpunkt ist unverändert: <code>ZZ</code> hat nichts geschrieben. Dasselbe mit <code>:wq</code>:</p>
+<!--lab vim -N -u NONE -i NONE -n -es -c wq t.txt-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l t.txt</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 0 Nov 22 19:24 t.txt</span></code></pre></div>
+<p><code>:wq</code> hat die unveränderte Datei neu geschrieben; der Zeitpunkt ist jetzt der von heute. Labor-Gang: <a href="a103_ue_08-grundlegende-dateibearbeitung.html">Übung 103.8.07</a>.</p>
+<h3 id="schreibschutz">Schreibgeschützte Dateien</h3>
+<p><code>chmod 444</code> nimmt einer Datei das Schreibrecht für alle (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#chmod">104.5 › chmod</a>); <code>ls -l</code> zeigt dann <code>r--r--r--</code>:</p>
+<!--lab rm -f nurlesen.txt-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'Nur zum Lesen.\nZeile zwei steht hier.\nZeile drei steht hier.\nZeile vier steht hier.' &gt; nurlesen.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chmod 444 nurlesen.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l nurlesen.txt</span></span>
+<span class="t-zeile t-aus">-r--r--r-- 1 anna anna 84 Nov 22 19:24 nurlesen.txt</span></code></pre></div>
+<p>Die Datei gehört aber dir. Änderst du sie in <code>vi nurlesen.txt</code>, warnt vim, und <code>:w</code> scheitert. <code>:w!</code> setzt sich über den Schreibschutz hinweg, weil die Datei dir gehört. Die drei Meldungen erscheinen nacheinander in der Statuszeile: bei der ersten Änderung, nach <code>:w</code> und nach <code>:w!</code>:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">W10: Warning: Changing a readonly file
+E45: 'readonly' option is set (add ! to override)
+&quot;nurlesen.txt&quot; 4L, 84B written
+</pre></div>
+<p>Bei einer Datei von root, etwa <code>/etc/hostname</code>, hilft <code>:w!</code> einem normalen Benutzer nicht:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">&quot;/etc/hostname&quot; E212: Can't open file for writing
+</pre></div>
+<p>Dann bleibt <code>:q!</code> und ein neuer Versuch mit Root-Rechten, etwa <code>sudo vi /etc/hostname</code> (Lernziel 110.1). Labor-Gang: <a href="a103_ue_08-grundlegende-dateibearbeitung.html">Übung 103.8.08</a>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>:w</code> schreibt, <code>:q</code> beendet, <code>!</code> erzwingt. <code>:q!</code> = raus ohne Speichern, <code>ZZ</code> = speichern (wenn nötig) und raus.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="doppelpunkt-ergaenzung">Weitere Doppelpunkt-Befehle und die Auslagerungsdatei <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>:quit</code>, <code>:quit!</code>, <code>:exit</code></div><div class="legende-text">Langformen von <code>:q</code>, <code>:q!</code>, <code>:x</code> <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>:!befehl</code></div><div class="legende-text">einen Shell-Befehl ausführen, ohne vi zu verlassen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>:e</code>, <code>:visual</code></div><div class="legende-text">laden die Datei neu und beenden nichts; mit ungespeicherten Änderungen kommt <code>E37</code> <span class="merker-erg">Ergänzung</span></div></div></div>
+<p><code>:!wc -l obst.txt</code> zeigt die Ausgabe des Befehls und wartet auf Enter; danach ist man wieder im Editor:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">:!wc -l obst.txt
+5 obst.txt
+
+Press ENTER or type command to continue
+</pre></div>
+<p>Während du bearbeitest, sichert vim den Puffer laufend in eine <strong>Auslagerungsdatei (swap file)</strong> neben der Datei, hier <code>.obst.txt.swp</code>. Beim normalen Beenden löscht vim sie. Nach einem Absturz bleibt sie liegen, und vim meldet sie beim nächsten Öffnen (gekürzt):</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">E325: ATTENTION
+Found a swap file by the name &quot;.obst.txt.swp&quot;
+          owned by: anna   dated: Thu Nov 19 19:06:30 2026
+…
+          modified: YES
+…
+(2) An edit session for this file crashed.
+    If this is the case, use &quot;:recover&quot; or &quot;vim -r obst.txt&quot;
+    to recover the changes (see &quot;:help recovery&quot;).
+…
+Swap file &quot;.obst.txt.swp&quot; already exists!
+[O]pen Read-Only, (E)dit anyway, (R)ecover, (D)elete it, (Q)uit, (A)bort:
+</pre></div>
+<p><code>d</code> löscht die Auslagerungsdatei; die Änderungen der abgestürzten Sitzung sind dann weg. <code>r</code> stellt sie wieder her; danach speicherst du und löschst die <code>.swp</code>-Datei selbst.</p>
+</section><h2 id="bewegen" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Bewegen, einfügen, ändern</span></h2>
+<h3 id="cursor">Den Cursor bewegen</h3>
+<p>Im Normalmodus bewegst du den Cursor mit Buchstabentasten, ohne die Finger von der Grundposition zu nehmen. Die Pfeiltasten gehen in vim meist auch; die Prüfung fragt nach den Buchstaben.</p>
+<div class="legende"><div class="legende-kopf"><span>Taste</span><span>Bewegung</span></div><div class="legende-zeile"><div class="legende-ding"><code>h</code> / <code>l</code></div><div class="legende-text">ein Zeichen nach links / rechts</div></div><div class="legende-zeile"><div class="legende-ding"><code>j</code> / <code>k</code></div><div class="legende-text">eine Zeile nach unten / oben</div></div><div class="legende-zeile"><div class="legende-ding"><code>w</code> / <code>b</code></div><div class="legende-text">zum nächsten / vorigen Wortanfang (<em>word</em>, <em>back</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>e</code></div><div class="legende-text">zum Ende des Worts (<em>end</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>W</code> / <code>E</code></div><div class="legende-text">wie <code>w</code> / <code>e</code>, aber nur Leerzeichen trennen Wörter</div></div><div class="legende-zeile"><div class="legende-ding"><code>0</code> / <code>$</code></div><div class="legende-text">an den Anfang / das Ende der Zeile</div></div><div class="legende-zeile"><div class="legende-ding"><code>gg</code> oder <code>1G</code> / <code>G</code></div><div class="legende-text">zur ersten / letzten Zeile</div></div><div class="legende-zeile"><div class="legende-ding"><code>3G</code> oder <code>:3</code></div><div class="legende-text">zu Zeile 3</div></div><div class="legende-zeile"><div class="legende-ding"><code>(</code> / <code>)</code></div><div class="legende-text">zum Anfang des Satzes / des nächsten Satzes</div></div><div class="legende-zeile"><div class="legende-ding"><code>{</code> / <code>}</code></div><div class="legende-text">zur vorigen / nächsten Leerzeile (Absatzgrenze)</div></div><div class="legende-zeile"><div class="legende-ding">Strg+F / Strg+B</div><div class="legende-text">eine Bildschirmseite vor / zurück (<em>forward</em>, <em>backward</em>)</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">Zahl davor (Zähler, <em>count</em>): <code>3j</code>, <code>5w</code></div><div class="legende-text">Bewegung mehrfach ausführen <span class="merker-plus">Plus</span></div></div></div>
+<p>Eine Eselsbrücke für <code>h j k l</code>: <code>h</code> liegt links, <code>l</code> rechts, <code>j</code> hat einen Haken nach unten.</p>
+<p>Wohin eine Bewegung führt, zeigt die Statuszeile rechts unten. Jeder Lauf beginnt in Zeile 1, Spalte 1 von <code>obst.txt</code> („Zeile eins: Apfel“):</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Tasten</th>
+<th>Statuszeile</th>
+<th>der Cursor steht auf …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>w</code></td>
+<td><code>1,7</code></td>
+<td>„eins“</td>
+</tr>
+<tr>
+<td><code>ww</code></td>
+<td><code>1,11</code></td>
+<td>dem Doppelpunkt; für <code>w</code> ist ein Satzzeichen ein eigenes Wort</td>
+</tr>
+<tr>
+<td><code>WW</code></td>
+<td><code>1,13</code></td>
+<td>„Apfel“; <code>W</code> übergeht den Doppelpunkt</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td><code>1,5</code></td>
+<td>dem letzten Buchstaben von „Zeile“</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td><code>1,17</code></td>
+<td>dem letzten Zeichen der Zeile</td>
+</tr>
+<tr>
+<td><code>G</code></td>
+<td><code>5,1</code></td>
+<td>dem Anfang der letzten Zeile</td>
+</tr>
+<tr>
+<td><code>3G</code></td>
+<td><code>3,1</code></td>
+<td>dem Anfang von Zeile 3</td>
+</tr>
+<tr>
+<td><code>3j</code></td>
+<td><code>4,1</code></td>
+<td>drei Zeilen tiefer</td>
+</tr>
+</tbody>
+</table></div>
+<p>Für Sätze und Absätze braucht es Text mit Satzzeichen und einer Leerzeile. <code>echo -e</code> deutet <code>\n</code> als Zeilenumbruch (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#echo">103.1 › echo</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'Satz eins. Satz zwei.\nNoch im Absatz.\n\nNeuer Absatz.' &gt; absatz.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat absatz.txt</span></span>
+<span class="t-zeile t-aus">Satz eins. Satz zwei.</span>
+<span class="t-zeile t-aus">Noch im Absatz.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Neuer Absatz.</span></code></pre></div>
+<p>In <code>vi absatz.txt</code> springt <code>)</code> auf <code>1,12</code>, den Anfang von „Satz zwei“. <code>}</code> springt auf <code>3,1</code>, die Leerzeile zwischen den Absätzen.</p>
+<h3 id="einfuegen">Text einfügen</h3>
+<p>Jeder dieser Befehle wechselt in den Einfügemodus. Der Unterschied liegt darin, <strong>wo</strong> der neue Text landet:</p>
+<div class="legende"><div class="legende-kopf"><span>Taste</span><span>fügt ein …</span></div><div class="legende-zeile"><div class="legende-ding"><code>i</code></div><div class="legende-text"><strong>vor</strong> dem Cursor (<em>insert</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>a</code></div><div class="legende-text"><strong>nach</strong> dem Cursor (<em>append</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>I</code></div><div class="legende-text">am Anfang der Zeile, vor dem ersten Zeichen, das kein Leerzeichen ist</div></div><div class="legende-zeile"><div class="legende-ding"><code>A</code></div><div class="legende-text">am Ende der Zeile</div></div><div class="legende-zeile"><div class="legende-ding"><code>o</code></div><div class="legende-text">in einer neuen Zeile <strong>unterhalb</strong> (<em>open</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>O</code></div><div class="legende-text">in einer neuen Zeile <strong>oberhalb</strong></div></div></div>
+<p>Versuch: <code>vi obst.txt</code>, mit <code>jj</code> in Zeile 3, dann <code>o</code>, den Text „Neu unten“ tippen, Esc und <code>ZZ</code>. Danach zeigt <code>cat obst.txt</code>:</p>
+<!--lab vt() { cp obst.orig obst.txt; vim -N -u NONE -i NONE -n -es -c 'normal! gg0' -c "exe \"normal! $1\"" -c 'normal! ZZ' -c 'qa!' obst.txt; }-->
+<!--lab vt 'jjoNeu unten\<Esc>'-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat obst.txt</span></span>
+<span class="t-zeile t-aus">Zeile eins: Apfel</span>
+<span class="t-zeile t-aus">Zeile zwei: Birne</span>
+<span class="t-zeile t-aus">Zeile drei: Kirsche</span>
+<span class="t-zeile t-aus">Neu unten</span>
+<span class="t-zeile t-aus">Zeile vier: Apfel und Birne</span>
+<span class="t-zeile t-aus">Zeile fuenf: Ende</span></code></pre></div>
+<p>„Neu unten“ steht als neue Zeile unter Zeile 3. Dieselbe Übung mit den anderen Befehlen, jeweils auf der frischen Datei:</p>
+<div class="legende"><div class="legende-kopf"><span>Tasten</span><span>Ergebnis</span></div><div class="legende-zeile"><div class="legende-ding"><code>jj</code> <code>O</code> „Neu oben“ Esc</div><div class="legende-text">„Neu oben“ steht über Zeile 3</div></div><div class="legende-zeile"><div class="legende-ding"><code>A</code> „X“ Esc</div><div class="legende-text">Zeile 1 lautet „Zeile eins: ApfelX“</div></div><div class="legende-zeile"><div class="legende-ding"><code>I</code> „&gt; “ Esc</div><div class="legende-text">Zeile 1 lautet „&gt; Zeile eins: Apfel“</div></div></div>
+<p>Labor-Gang: <a href="a103_ue_08-grundlegende-dateibearbeitung.html">Übung 103.8.03</a>.</p>
+<h3 id="aendern">Text ändern</h3>
+<p>Ändern heißt in vi: etwas entfernen und an derselben Stelle neu schreiben. Bis auf <code>r</code> wechseln diese Befehle danach in den Einfügemodus; Esc beendet die Eingabe.</p>
+<div class="legende"><div class="legende-kopf"><span>Taste</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>r</code></div><div class="legende-text">ein Zeichen ersetzen (<em>replace</em>), danach weiter im Normalmodus</div></div><div class="legende-zeile"><div class="legende-ding"><code>s</code></div><div class="legende-text">Zeichen unter dem Cursor löschen, dann einfügen (<em>substitute</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>S</code></div><div class="legende-text">ganze Zeile löschen, dann einfügen</div></div><div class="legende-zeile"><div class="legende-ding"><code>cw</code></div><div class="legende-text">bis zum Wortende ändern (<em>change word</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>cc</code></div><div class="legende-text">ganze Zeile ändern</div></div><div class="legende-zeile"><div class="legende-ding"><code>c</code> + Bewegung</div><div class="legende-text">von hier bis zum Ziel der Bewegung ändern, etwa <code>c$</code> bis zum Zeilenende</div></div></div>
+<p>Jeweils auf der frischen Datei, Cursor auf dem ersten Zeichen:</p>
+<div class="legende"><div class="legende-kopf"><span>Tasten</span><span>Zeile 1 danach</span></div><div class="legende-zeile"><div class="legende-ding"><code>rX</code></div><div class="legende-text">„Xeile eins: Apfel“</div></div><div class="legende-zeile"><div class="legende-ding"><code>s</code> „z“ Esc</div><div class="legende-text">„zeile eins: Apfel“</div></div><div class="legende-zeile"><div class="legende-ding"><code>S</code> „Neu“ Esc</div><div class="legende-text">„Neu“</div></div><div class="legende-zeile"><div class="legende-ding"><code>cw</code> „Reihe“ Esc</div><div class="legende-text">„Reihe eins: Apfel“</div></div><div class="legende-zeile"><div class="legende-ding"><code>cc</code> „Ganz neu“ Esc</div><div class="legende-text">„Ganz neu“</div></div></div>
+<p><code>c</code> allein bewirkt nichts: vim wartet auf die Bewegung, die sagt, wie weit geändert wird.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>h j k l</code> = links, runter, hoch, rechts. <code>i</code> vor, <code>a</code> nach dem Cursor, <code>o</code> neue Zeile darunter, <code>O</code> darüber; Esc beendet das Einfügen. <code>r</code> ersetzt ein Zeichen, <code>cw</code> ein Wort.</p>
+</blockquote>
+<h2 id="loeschen" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Löschen, kopieren, einsetzen, rückgängig</span></h2>
+<p><strong>Kurz vorweg.</strong> Die Bearbeitungsbefehle sind ein Baukasten. Ein <strong>Operator</strong> sagt, <strong>was</strong> geschieht: <code>d</code> (<em>delete</em>) löscht, <code>y</code> (<em>yank</em>, „herausreißen“) kopiert, <code>c</code> ändert. Eine <strong>Bewegung (motion)</strong> sagt, <strong>wie weit</strong>: <code>dw</code> löscht bis zum nächsten Wortanfang. Verdoppelt gilt der Operator für die ganze Zeile: <code>dd</code>, <code>yy</code>.</p>
+<p>Gelöschter oder kopierter Text landet in einem <strong>Register (register)</strong>, einem Speicherplatz von vi; ohne weitere Angabe im <strong>allgemeinen Register</strong>. <code>p</code> und <code>P</code> setzen ihn von dort ein. Löschen ist in vi deshalb zugleich Ausschneiden. Nicht verwechseln: Der Puffer ist die ganze Datei, das Register nur das ausgeschnittene Stück.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 262" role="img" aria-label="Das allgemeine Register von vi. Links oben die Löschbefehle dd, dw und x: Sie löschen und legen das Gelöschte ins Register, Löschen ist also Ausschneiden. Links unten die Kopierbefehle yy und yw: Sie legen eine Kopie ins Register. In der Mitte das allgemeine Register, ein Speicherplatz von vi. Jedes neue d, x oder y überschreibt seinen Inhalt. Rechts p und P: Sie setzen den Inhalt an der Cursorstelle ein, p danach oder darunter, P davor oder darüber. Darunter das Ergebnis: der Text an der neuen Stelle.">
+<defs><marker id="pfeil1038register" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<rect x="20" y="30" width="200" height="54" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<rect x="20" y="126" width="200" height="54" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<rect x="265" y="77" width="170" height="56" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="480" y="77" width="180" height="56" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<rect x="480" y="176" width="180" height="72" rx="6" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<g font-family="monospace" font-size="13" fill="#E8EDF5" text-anchor="middle">
+<text x="120" y="52">dd   dw   x</text>
+<text x="120" y="148">yy   yw</text>
+<text x="570" y="99">p   P</text>
+</g>
+<g font-family="sans-serif" text-anchor="middle">
+<text x="120" y="72" font-size="11" fill="#C4CAD9">löschen = ausschneiden</text>
+<text x="120" y="168" font-size="11" fill="#C4CAD9">kopieren</text>
+<text x="350" y="100" font-size="13" fill="#E8EDF5">allgemeines Register</text>
+<text x="350" y="120" font-size="11" fill="#C4CAD9">Speicherplatz von vi</text>
+<text x="350" y="160" font-size="11" fill="#C4CAD9">jedes neue d, x oder y</text>
+<text x="350" y="175" font-size="11" fill="#C4CAD9">überschreibt den Inhalt</text>
+<text x="570" y="120" font-size="11" fill="#C4CAD9">setzen den Inhalt ein</text>
+<text x="570" y="198" font-size="12" fill="#E8EDF5">Text an der neuen Stelle</text>
+<text x="570" y="218" font-size="10.5" fill="#C4CAD9">p: danach / darunter</text>
+<text x="570" y="235" font-size="10.5" fill="#C4CAD9">P: davor / darüber</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1038register)">
+<line x1="220" y1="62" x2="263" y2="92"/>
+<line x1="220" y1="148" x2="263" y2="118"/>
+<line x1="435" y1="105" x2="478" y2="105"/>
+<line x1="570" y1="133" x2="570" y2="174"/>
+</g>
+</svg>
+<figcaption>Löschen und Kopieren füllen dasselbe Register; <code>p</code> und <code>P</code> holen von dort. Rot: Tasten, die du drückst. Grau: füllt sich von selbst. Gold: das Ergebnis.</figcaption>
+</figure>
+
+<p><strong>Zwei Wörter, zwei Dinge.</strong> <em>Einfügen</em> (insert) heißt in diesem Text: neuen Text tippen, mit <code>i</code>, <code>a</code>, <code>o</code> und Verwandten. <em>Einsetzen</em> (put; in anderen Programmen „Einfügen“, <em>paste</em>) heißt: <code>p</code> oder <code>P</code> holt Text aus dem Register an die Cursorstelle.</p>
+<p><strong>Die Handgriffe im Alltag</strong>, um eine Zeile zu verschieben:</p>
+<ol>
+<li>Auf die Zeile gehen und <code>dd</code> drücken. Die Zeile liegt jetzt im Register.</li>
+<li>Zum Ziel gehen, etwa mit <code>j</code>, <code>G</code> oder einer Suche (<a href="#suche">Suchen</a>).</li>
+<li><code>p</code> drücken (darunter) oder <code>P</code> (darüber).</li>
+</ol>
+<p>Zum Kopieren nimmst du in Handgriff 1 <code>yy</code> statt <code>dd</code>. Dazwischen nichts löschen: Jedes <code>d</code> und <code>x</code> überschreibt das Register.</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>x</code></div><div class="legende-text">Zeichen unter dem Cursor löschen</div></div><div class="legende-zeile"><div class="legende-ding"><code>dd</code></div><div class="legende-text">aktuelle Zeile löschen</div></div><div class="legende-zeile"><div class="legende-ding"><code>dw</code></div><div class="legende-text">bis zum nächsten Wortanfang löschen</div></div><div class="legende-zeile"><div class="legende-ding"><code>D</code> oder <code>d$</code></div><div class="legende-text">bis zum Zeilenende löschen</div></div><div class="legende-zeile"><div class="legende-ding"><code>yy</code></div><div class="legende-text">aktuelle Zeile kopieren</div></div><div class="legende-zeile"><div class="legende-ding"><code>yw</code></div><div class="legende-text">bis zum nächsten Wortanfang kopieren</div></div><div class="legende-zeile"><div class="legende-ding"><code>p</code></div><div class="legende-text">setzt <strong>nach</strong> dem Cursor ein; ganze Zeilen <strong>unter</strong> der aktuellen Zeile (<em>put</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>P</code></div><div class="legende-text">setzt <strong>vor</strong> dem Cursor ein; ganze Zeilen <strong>über</strong> der aktuellen Zeile</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>u</code></div><div class="legende-text">letzte Änderung rückgängig (<em>undo</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">Strg+R</div><div class="legende-text">Rückgängiges wiederherstellen (<em>redo</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">Zahl davor: <code>3dd</code>, <code>3yy</code>, <code>d2w</code></div><div class="legende-text">drei Zeilen löschen, drei Zeilen kopieren, zwei Wörter löschen <span class="merker-plus">Plus</span></div></div></div>
+<p>Versuch: <code>vi obst.txt</code>, dann <code>dd</code>, <code>p</code> und <code>ZZ</code>. Danach zeigt <code>cat obst.txt</code>:</p>
+<!--lab vt 'ddp'-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat obst.txt</span></span>
+<span class="t-zeile t-aus">Zeile zwei: Birne</span>
+<span class="t-zeile t-aus">Zeile eins: Apfel</span>
+<span class="t-zeile t-aus">Zeile drei: Kirsche</span>
+<span class="t-zeile t-aus">Zeile vier: Apfel und Birne</span>
+<span class="t-zeile t-aus">Zeile fuenf: Ende</span></code></pre></div>
+<p><code>dd</code> schnitt Zeile 1 aus; der Cursor stand danach auf „Zeile zwei“. <code>p</code> setzte die ausgeschnittene Zeile <strong>darunter</strong>. Die beiden Zeilen sind vertauscht.</p>
+<p>Weitere Versuche, jeweils auf der frischen Datei:</p>
+<div class="legende"><div class="legende-kopf"><span>Tasten</span><span>Ergebnis</span></div><div class="legende-zeile"><div class="legende-ding"><code>yy</code> <code>p</code></div><div class="legende-text">Zeile 1 steht zweimal untereinander</div></div><div class="legende-zeile"><div class="legende-ding"><code>G</code> <code>yy</code> <code>gg</code> <code>p</code></div><div class="legende-text">die letzte Zeile „Zeile fuenf: Ende“ steht zusätzlich als Zeile 2</div></div><div class="legende-zeile"><div class="legende-ding"><code>x</code></div><div class="legende-text">Zeile 1 lautet „eile eins: Apfel“</div></div><div class="legende-zeile"><div class="legende-ding"><code>dw</code></div><div class="legende-text">Zeile 1 lautet „eins: Apfel“</div></div><div class="legende-zeile"><div class="legende-ding"><code>ww</code> <code>D</code></div><div class="legende-text">Zeile 1 lautet „Zeile eins“; gelöscht ab dem Doppelpunkt</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>3dd</code></div><div class="legende-text">nur noch „Zeile vier …“ und „Zeile fuenf …“ übrig <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>dd</code> <code>j</code> <code>dd</code> <code>u</code></div><div class="legende-text">Zeile 1 gelöscht; die zweite Löschung ist zurückgenommen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>2dd</code> <code>u</code> Strg+R</div><div class="legende-text">zwei Zeilen gelöscht, zurückgeholt, wieder gelöscht <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>p</code> setzt <strong>nach</strong> dem Cursor ein, <code>P</code> <strong>davor</strong>. Bei ganzen Zeilen heißt das: <code>p</code> darunter, <code>P</code> darüber. Wer eine Zeile an den Dateianfang kopieren will, geht mit <code>gg</code> nach oben und nimmt <code>P</code>.</p>
+</blockquote>
+<p>Labor-Gang: <a href="a103_ue_08-grundlegende-dateibearbeitung.html">Übungen 103.8.04 und 103.8.05</a>.</p>
+<h3 id="visuell">Markieren: der visuelle Modus</h3>
+<p>vim hat einen vierten Modus zum <strong>Markieren</strong>. <code>v</code> markiert zeichenweise, <code>V</code> ganze Zeilen. Die Markierung wächst mit jeder Bewegung; ein Operator wirkt dann auf sie: <code>d</code> löscht, <code>y</code> kopiert. Nach <code>V</code> <code>j</code> zeigt die Statuszeile:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">-- VISUAL LINE --               2         2,1           All
+</pre></div>
+<p>Die <code>2</code> in der Mitte ist die Zahl der markierten Zeilen. Versuche auf der frischen Datei:</p>
+<div class="legende"><div class="legende-kopf"><span>Tasten</span><span>Ergebnis</span></div><div class="legende-zeile"><div class="legende-ding"><code>V</code> <code>j</code> <code>d</code></div><div class="legende-text">Zeile 1 und 2 gelöscht</div></div><div class="legende-zeile"><div class="legende-ding"><code>V</code> <code>j</code> <code>y</code> <code>G</code> <code>p</code></div><div class="legende-text">Zeile 1 und 2 stehen zusätzlich am Dateiende</div></div><div class="legende-zeile"><div class="legende-ding"><code>w</code> <code>v</code> <code>e</code> <code>d</code></div><div class="legende-text">Zeile 1 lautet „Zeile : Apfel“; markiert war „eins“</div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>d</code> löscht, <code>y</code> kopiert, verdoppelt gilt es für die Zeile (<code>dd</code>, <code>yy</code>); <code>p</code> setzt danach ein, <code>P</code> davor. <code>u</code> macht rückgängig, Strg+R stellt wieder her.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="register">Springen, Register, Marken, Makros und Blöcke <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Tasten</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>fx</code> / <code>tx</code></div><div class="legende-text">in der Zeile <strong>auf</strong> / <strong>vor</strong> das nächste Zeichen <code>x</code> springen (<em>find</em>, <em>till</em>); <code>dt:</code> löscht bis vor, <code>df:</code> bis einschließlich zum Doppelpunkt <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>"a</code> vor <code>yy</code>, <code>dd</code>, <code>p</code></div><div class="legende-text">benanntes Register <code>a</code> statt des allgemeinen Registers <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>:reg a</code></div><div class="legende-text">Inhalt von Register <code>a</code> anzeigen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>ma</code> / <code>'a</code></div><div class="legende-text">Stelle als Marke <code>a</code> merken / zur Marke springen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>qa</code> … <code>q</code> / <code>@a</code></div><div class="legende-text">Tastenfolge als Makro in Register <code>a</code> aufzeichnen / abspielen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding">Strg+V</div><div class="legende-text">rechteckigen Block markieren <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>&gt;&gt;</code> / <code>&lt;&lt;</code>, markiert <code>&gt;</code> / <code>&lt;</code></div><div class="legende-text">Zeile oder Markierung ein- / ausrücken <span class="merker-erg">Ergänzung</span></div></div></div>
+<p><strong>Benannte Register</strong> behalten ihren Inhalt, auch wenn man zwischendurch löscht. <code>yy</code> <code>j</code> <code>dd</code> <code>G</code> <code>p</code> setzt „Zeile zwei“ ans Ende, denn <code>dd</code> hat das allgemeine Register überschrieben. <code>"ayy</code> <code>j</code> <code>dd</code> <code>G</code> <code>"ap</code> setzt „Zeile eins“ ans Ende.</p>
+<p><strong>Makros:</strong> <code>qa</code> <code>I</code> „- “ Esc <code>j</code> <code>q</code> zeichnet eine Tastenfolge in Register <code>a</code> auf; <code>4@a</code> spielt sie viermal ab, danach beginnt jede Zeile mit „- “. Dauerhaft füllt die Zeile <code>let @a = "I- \&lt;Esc&gt;j"</code> in <code>~/.vimrc</code>, der Einstellungsdatei von vim, das Register bei jedem Start.</p>
+<p><strong>Block:</strong> Strg+V <code>4j</code> <code>5l</code> <code>d</code> markiert sechs Spalten über alle fünf Zeilen und löscht sie; in jeder Zeile fehlt danach „Zeile “.</p>
+</section><h2 id="suchen" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Suchen und Ersetzen</span></h2>
+<h3 id="suche">Suchen</h3>
+<p>Suchen beginnt im Normalmodus mit <code>/</code> (vorwärts) oder <code>?</code> (rückwärts). Der Cursor springt in die Statuszeile; dort tippst du das Muster und Enter. Das Muster darf ein regulärer Ausdruck sein (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#bausteine">103.7 › Bausteine</a>).</p>
+<div class="legende"><div class="legende-kopf"><span>Eingabe</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>/muster</code> Enter</div><div class="legende-text">vorwärts suchen</div></div><div class="legende-zeile"><div class="legende-ding"><code>?muster</code> Enter</div><div class="legende-text">rückwärts suchen</div></div><div class="legende-zeile"><div class="legende-ding"><code>n</code></div><div class="legende-text">nächster Treffer in derselben Richtung (<em>next</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>N</code></div><div class="legende-text">nächster Treffer in der Gegenrichtung</div></div></div>
+<p>Versuch: <code>vi obst.txt</code>, dann <code>/Apfel</code> Enter, <code>n</code>, <code>dd</code> und <code>ZZ</code>. Danach zeigt <code>cat obst.txt</code>:</p>
+<!--lab vt '/Apfel\<CR>ndd'-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat obst.txt</span></span>
+<span class="t-zeile t-aus">Zeile eins: Apfel</span>
+<span class="t-zeile t-aus">Zeile zwei: Birne</span>
+<span class="t-zeile t-aus">Zeile drei: Kirsche</span>
+<span class="t-zeile t-aus">Zeile fuenf: Ende</span></code></pre></div>
+<ol>
+<li><code>/Apfel</code> springt zum ersten Treffer <strong>nach</strong> dem Cursor, in Zeile 1, Spalte 13.</li>
+<li><code>n</code> springt zum nächsten Treffer in Zeile 4, „Apfel und Birne“.</li>
+<li><code>dd</code> löscht diese Zeile; sie fehlt in der Ausgabe.</li>
+</ol>
+<p>Am Dateiende springt die Suche wieder an den Anfang und meldet das (erste Zeile). Gibt es keinen Treffer, meldet vim einen Fehler (zweite Zeile, nach einer Suche nach „Banane“):</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">search hit BOTTOM, continuing at TOP
+E486: Pattern not found: Banane
+</pre></div>
+<h3 id="ersetzen">Ersetzen</h3>
+<p>Ersetzen geschieht im Kommandozeilenmodus mit <code>:s</code>, im Aufbau wie bei <code>sed</code> (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#sed">103.2 › sed</a>). Davor steht, in welchen Zeilen ersetzt wird:</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>:s/alt/neu/</code></div><div class="legende-text">erster Treffer in der <strong>aktuellen</strong> Zeile</div></div><div class="legende-zeile"><div class="legende-ding"><code>:s/alt/neu/g</code></div><div class="legende-text">alle Treffer in der aktuellen Zeile</div></div><div class="legende-zeile"><div class="legende-ding"><code>:%s/alt/neu/g</code></div><div class="legende-text">alle Treffer in der <strong>ganzen Datei</strong>; <code>%</code> steht für „alle Zeilen“</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>:2,4s/alt/neu/</code></div><div class="legende-text">nur in den Zeilen 2 bis 4 <span class="merker-plus">Plus</span></div></div></div>
+<p>Versuch: <code>vi obst.txt</code>, dann <code>:%s/Apfel/Pflaume/g</code> Enter und <code>ZZ</code>. Danach zeigt <code>cat obst.txt</code>:</p>
+<!--lab vx() { cp obst.orig obst.txt; vim -N -u NONE -i NONE -n -es -c "$1" -c 'normal! ZZ' -c 'qa!' obst.txt; }-->
+<!--lab vx '%s/Apfel/Pflaume/g'-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat obst.txt</span></span>
+<span class="t-zeile t-aus">Zeile eins: Pflaume</span>
+<span class="t-zeile t-aus">Zeile zwei: Birne</span>
+<span class="t-zeile t-aus">Zeile drei: Kirsche</span>
+<span class="t-zeile t-aus">Zeile vier: Pflaume und Birne</span>
+<span class="t-zeile t-aus">Zeile fuenf: Ende</span></code></pre></div>
+<p>Beide „Apfel“ sind ersetzt, in Zeile 1 und in Zeile 4. Statt <code>%</code> darf vor <code>s</code> auch ein Zeilenbereich stehen, wie die Adressen bei <code>sed</code>: <code>:2,4s///</code> wirkt nur auf die Zeilen 2 bis 4. <code>:2,4s/Zeile/Z./</code> lässt diese Zeilen mit „Z.“ beginnen; Zeile 1 und 5 bleiben. Labor-Gang: <a href="a103_ue_08-grundlegende-dateibearbeitung.html">Übung 103.8.06</a>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Ohne <code>%</code> wirkt <code>:s</code> nur auf die Zeile, in der der Cursor steht. Wer sich wundert, dass nur eine Zeile geändert wurde, hat das <code>%</code> vergessen.</p>
+</blockquote>
+<h2 id="andere-editoren" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Andere Editoren und der Standardeditor</span></h2>
+<p>Von zwei weiteren Editoren verlangt das Lernziel nur <strong>Kenntnis</strong> (<em>awareness</em>): wissen, dass es sie gibt, was sie auszeichnet und wie man speichert und beendet.</p>
+<h3 id="nano">nano</h3>
+<p><strong>nano</strong> ist ein einfacher Editor <strong>ohne Modi</strong>: Was man tippt, wird Text. Die wichtigsten Tastenkürzel stehen dauerhaft am unteren Rand. <code>^</code> steht dort für die Strg-Taste: <code>^X</code> heißt Strg+X. <code>nano obst.txt</code> zeigt:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">  GNU nano 6.2                    obst.txt
+Zeile eins: Apfel
+Zeile zwei: Birne
+Zeile drei: Kirsche
+Zeile vier: Apfel und Birne
+Zeile fuenf: Ende
+
+                            [ Read 5 lines ]
+^G Help       ^O Write Out  ^W Where Is   ^K Cut        ^T Execute
+^X Exit       ^R Read File  ^\ Replace    ^U Paste      ^J Justify
+</pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Kürzel</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding">Strg+O</div><div class="legende-text">speichern (<em>write out</em>)</div></div><div class="legende-zeile"><div class="legende-ding">Strg+X</div><div class="legende-text">beenden; bei Änderungen fragt nano <code>Save modified buffer?</code>, <code>Y</code> speichert, <code>N</code> verwirft</div></div></div>
+<p>Labor-Gang: <a href="a103_ue_08-grundlegende-dateibearbeitung.html">Übung 103.8.10</a>.</p>
+<h3 id="emacs">Emacs</h3>
+<p><strong>GNU Emacs</strong> ist ein mächtiger, erweiterbarer Editor. Er hat <strong>keine Modi</strong> wie vi: Text tippt man einfach, Befehle sind Tastenkombinationen mit Strg (in der Emacs-Schreibweise <code>C-</code>) und Alt (<code>M-</code>, <em>meta</em>). Emacs ist eher eine eigene Arbeitsumgebung als ein reiner Editor: Man kann darin Programme übersetzen und testen und ihn als E-Mail- oder Nachrichtenprogramm einrichten.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Kürzel</th>
+<th>Emacs-Schreibweise</th>
+<th>Wirkung</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strg+X, dann Strg+S</td>
+<td><code>C-x C-s</code></td>
+<td>speichern</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Strg+X, dann Strg+C</td>
+<td><code>C-x C-c</code></td>
+<td>beenden</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚠️ vor Einsatz verifizieren: Emacs-Tastenkürzel auf <code>lpic-deb</code> mit <code>apt install emacs-nox</code> nachvollziehen — in der Laborumgebung war Emacs nicht installiert (Stand 18.11.2026).</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>vi/vim</th>
+<th>nano</th>
+<th>Emacs</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modi</td>
+<td>ja</td>
+<td>nein</td>
+<td>nein</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>vorhanden</td>
+<td>fast immer, POSIX beschreibt ihn</td>
+<td>meist, nicht garantiert</td>
+<td>selten vorinstalliert</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>speichern</td>
+<td><code>:w</code></td>
+<td>Strg+O</td>
+<td>Strg+X Strg+S</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>beenden</td>
+<td><code>:q</code></td>
+<td>Strg+X</td>
+<td>Strg+X Strg+C</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="standardeditor">Der Standardeditor: <code>EDITOR</code> und <code>VISUAL</code></h3>
+<p><strong>Kurz vorweg.</strong> Manche Programme öffnen selbst einen Editor, etwa <code>crontab -e</code> für Zeitpläne (<a href="a107_lt_02-systemaufgaben-per-zeitplanung-automatisieren.html#crontab">107.2 › Eigene Aufträge</a>) oder <code>visudo</code> für die sudo-Regeln (Lernziel 110.1). Welchen, lesen sie aus zwei Umgebungsvariablen (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#umgebung">103.1 › Variablen</a>): zuerst <code>VISUAL</code>, dann <code>EDITOR</code>. Im Alltag setzt du nur <code>EDITOR</code>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Die Umgebungsvariablen <strong><code>EDITOR</code></strong> und <strong><code>VISUAL</code></strong> nennen den <strong>Standardeditor (default editor)</strong> eines Benutzers. Programme, die eine Datei bearbeiten lassen, lesen sie. Sind beide gesetzt, hat <strong><code>VISUAL</code> Vorrang</strong>.</p>
+</blockquote>
+<figure class="schema">
+<svg viewBox="0 0 680 450" role="img" aria-label="Wie ein Programm seinen Editor findet. Oben crontab -e und andere Programme; sie fragen der Reihe nach. Station 1: die Umgebungsvariable VISUAL, gesetzt mit export VISUAL. Ist sie leer, geht es weiter zu Station 2: der Umgebungsvariable EDITOR, im Alltag gesetzt mit export EDITOR=vim in ~/.bashrc. Ist auch sie leer, folgt nur auf Debian Station 3: die Datei ~/.selected_editor mit deiner Wahl, geschrieben von select-editor. Dann Station 4, nur auf Debian: der systemweite Verweis /usr/bin/editor, umgestellt von root mit sudo update-alternatives --config editor. Zuletzt der Rückfall: nano, dann vi. Die erste Station, die einen Editor liefert, gewinnt: Dieser Editor startet.">
+<defs><marker id="pfeil1038editor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<rect x="30" y="12" width="360" height="44" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<rect x="30" y="76" width="360" height="58" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="30" y="156" width="360" height="58" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="30" y="236" width="360" height="58" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="30" y="316" width="360" height="58" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="30" y="396" width="360" height="40" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="470" y="76" width="180" height="360" rx="6" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<g font-family="monospace" font-size="13" fill="#E8EDF5" text-anchor="middle">
+<text x="210" y="32">crontab -e</text>
+<text x="210" y="96">1  VISUAL</text>
+<text x="210" y="176">2  EDITOR</text>
+<text x="210" y="256">3  ~/.selected_editor</text>
+<text x="210" y="336">4  /usr/bin/editor</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9" text-anchor="middle">
+<text x="210" y="48">und andere Programme fragen der Reihe nach</text>
+<text x="210" y="111">Umgebungsvariable, hat Vorrang</text>
+<text x="210" y="191">Umgebungsvariable, die übliche Wahl</text>
+<text x="210" y="271">nur Debian: deine Wahl, je Benutzer</text>
+<text x="210" y="351">nur Debian: systemweit, für alle Benutzer</text>
+<text x="210" y="421" font-family="monospace" font-size="12" fill="#E8EDF5">5  Rückfall: nano, dann vi</text>
+<text x="560" y="250" font-size="13" fill="#E8EDF5">dieser Editor</text>
+<text x="560" y="268" font-size="13" fill="#E8EDF5">startet</text>
+<text x="560" y="292">die erste Station,</text>
+<text x="560" y="306">die einen Editor nennt,</text>
+<text x="560" y="320">gewinnt</text>
+<text x="429" y="98" font-size="10.5">gesetzt</text>
+</g>
+<g font-family="monospace" font-size="10.5" text-anchor="middle">
+<text x="210" y="126" fill="#7FC8A9">export VISUAL=vim</text>
+<text x="210" y="206" fill="#7FC8A9">export EDITOR=vim   in ~/.bashrc</text>
+<text x="210" y="286" fill="#E9AE93">select-editor</text>
+<text x="210" y="366" fill="#E9AE93">sudo update-alternatives --config editor</text>
+</g>
+<g font-family="sans-serif" font-size="10.5" fill="#C4CAD9" text-anchor="start">
+<text x="218" y="149">leer</text>
+<text x="218" y="229">leer</text>
+<text x="218" y="309">leer</text>
+<text x="218" y="389">leer</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1038editor)">
+<line x1="210" y1="56" x2="210" y2="74"/>
+<line x1="210" y1="134" x2="210" y2="154"/>
+<line x1="210" y1="214" x2="210" y2="234"/>
+<line x1="210" y1="294" x2="210" y2="314"/>
+<line x1="210" y1="374" x2="210" y2="394"/>
+<line x1="390" y1="105" x2="468" y2="105"/>
+<line x1="390" y1="185" x2="468" y2="185"/>
+<line x1="390" y1="265" x2="468" y2="265"/>
+<line x1="390" y1="345" x2="468" y2="345"/>
+<line x1="390" y1="416" x2="468" y2="416"/>
+</g>
+</svg>
+<figcaption>Die erste Station, die einen Editor nennt, gewinnt. Grün: hier änderst du. Rot: Befehle, die du aufrufst. Grau: wird gelesen. Gold: das Ergebnis. Red Hat und Rocky Linux kennen nur 1 und 2; danach nimmt das Programm seinen eigenen Rückfall, meist vi. Die Stationen 3 bis 5 gelten so auf Debian (⚠️ vor Einsatz verifizieren auf <code>lpic-deb</code>).</figcaption>
+</figure>
+
+<p>Vorher sind beide leer; <code>export</code> setzt <code>EDITOR</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;EDITOR=$EDITOR VISUAL=$VISUAL&quot;</span></span>
+<span class="t-zeile t-aus">EDITOR= VISUAL=</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">export EDITOR=vim</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $EDITOR</span></span>
+<span class="t-zeile t-aus">vim</span></code></pre></div>
+<p><code>export</code> macht <code>EDITOR</code> zur Umgebungsvariablen: Jedes Programm, das diese Shell startet, erbt sie. Die Shell selbst wertet sie nicht aus; es liest sie das Programm, das den Editor startet. Ohne <code>export</code> sieht <code>crontab -e</code> die Variable deshalb nicht. Ist gar nichts eingestellt, nimmt das Programm seinen eigenen Rückfall; klassisch ist das vi.</p>
+<p><strong>Die Handgriffe im Alltag:</strong></p>
+<ol>
+<li><code>export EDITOR=vim</code> in der Shell tippen. Das gilt sofort, bis die Shell endet.</li>
+<li>Dieselbe Zeile in eine Startdatei der Shell eintragen: <code>~/.bashrc</code>, bei einer Anmelde-Shell auch <code>~/.bash_profile</code> (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#startdateien">105.1 › Startdateien</a>). Das gilt ab der nächsten Shell.</li>
+<li>Mit <code>echo $EDITOR</code> prüfen.</li>
+</ol>
+<p>Labor-Gang: <a href="a103_ue_08-grundlegende-dateibearbeitung.html">Übung 103.8.09</a>.</p>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian hat zusätzlich einen <strong>systemweiten</strong> Standardeditor für alle Benutzer: den Verweis <code>/usr/bin/editor</code>. root stellt ihn mit <code>update-alternatives --config editor</code> um (<a href="a104_lt_06-harte-und-symbolische-links.html#systemverwaltung">104.6 › Links in der Systemverwaltung</a>). Für das eigene Konto fragt <code>select-editor</code> nach einem Editor und merkt sich die Wahl in <code>~/.selected_editor</code>. Beides zählt erst, wenn <code>VISUAL</code> und <code>EDITOR</code> leer sind (Stationen 3 und 4 im Bild). ⚠️ vor Einsatz verifizieren: Reihenfolge auf <code>lpic-deb</code> mit <code>crontab -e</code> ohne <code>EDITOR</code> und <code>VISUAL</code> prüfen (Stand 27.11.2026). Red Hat und Rocky Linux kennen nur <code>EDITOR</code> und <code>VISUAL</code>; ohne sie öffnet <code>crontab -e</code> dort in der Regel <code>vi</code>. ⚠️ vor Einsatz verifizieren: <code>crontab -e</code> ohne <code>EDITOR</code> auf <code>lpic-rocky</code> (Stand 18.11.2026).</p>
+</blockquote>
+<p>Welche Editoren auf Debian als systemweiter Standard zur Wahl stehen, zeigt <code>update-alternatives --list editor</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">update-alternatives --list editor</span></span>
+<span class="t-zeile t-aus">/bin/ed</span>
+<span class="t-zeile t-aus">/bin/nano</span>
+<span class="t-zeile t-aus">/usr/bin/vim.basic</span>
+<span class="t-zeile t-aus">/usr/bin/vim.tiny</span></code></pre></div>
+<p><code>select-editor</code> zeigt eine ähnliche Auswahl als Menü und wartet auf eine Zahl. <code>vim.basic</code> ist das volle vim, <code>vim.tiny</code> eine kleine Fassung:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">Select an editor.  To change later, run 'select-editor'.
+  1. /bin/nano        &lt;---- easiest
+  2. /usr/bin/vim.basic
+  3. /usr/bin/vim.tiny
+  4. /bin/ed
+
+Choose 1-4 [1]:
+</pre></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>EDITOR</code> und <code>VISUAL</code> bestimmen den Standardeditor, <code>VISUAL</code> gewinnt. Dauerhaft per <code>export</code> in <code>~/.bashrc</code>. Debian kennt zusätzlich <code>update-alternatives --config editor</code> und <code>select-editor</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="nano-ergaenzung">Weitere Tasten in nano <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Kürzel</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding">Alt+A oder Strg+6</div><div class="legende-text">Markierung beginnen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding">Alt+6</div><div class="legende-text">Markierung kopieren <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding">Strg+K / Strg+U</div><div class="legende-text">Zeile oder Markierung ausschneiden / wieder einsetzen (<em>paste</em>) <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding">Alt+U / Alt+E</div><div class="legende-text">rückgängig / wiederherstellen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding">Strg+\</div><div class="legende-text">suchen und ersetzen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding">Strg+T</div><div class="legende-text">in nano 6.2 <code>Command to execute</code> (Befehl ausführen); die Rechtschreibprüfung liegt dort auf Strg+S und braucht das Programm <code>spell</code> <span class="merker-erg">Ergänzung</span></div></div></div>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Im Normalmodus lostippen.</strong> — Jeder Buchstabe ist ein Befehl; der Text verändert sich unerwartet. Esc, dann <code>u</code>, notfalls <code>:q!</code>.</li>
+<li><strong>Im Einfügemodus <code>:wq</code> tippen.</strong> — Es landet als Text in der Datei. Erst Esc, dann <code>:wq</code>.</li>
+<li><strong>„Befehlsmodus“ für den Modus nach <code>:</code> halten.</strong> — Befehlsmodus ist ein alter Name für den Normalmodus. Nach <code>:</code> bist du im Kommandozeilenmodus.</li>
+<li><strong><code>:q</code> mit ungespeicherten Änderungen.</strong> — vim verweigert mit <code>E37</code>; <code>:wq</code> speichert, <code>:q!</code> verwirft.</li>
+<li><strong><code>:q!</code> für „speichern und raus“ halten.</strong> — Es verwirft alles seit dem letzten Speichern.</li>
+<li><strong><code>ZZ</code> und <code>ZQ</code> verwechseln.</strong> — <code>ZZ</code> speichert, <code>ZQ</code> verwirft.</li>
+<li><strong><code>p</code> und <code>P</code> verwechseln.</strong> — <code>p</code> setzt nach (unter) dem Cursor ein, <code>P</code> davor (darüber).</li>
+<li><strong><code>c</code> drücken und auf eine Wirkung warten.</strong> — <code>c</code> braucht eine Bewegung: <code>cw</code>, <code>cc</code>, <code>c$</code>.</li>
+<li><strong><code>:s</code> ohne <code>%</code>.</strong> — Ersetzt wird nur in der aktuellen Zeile.</li>
+<li><strong>Mit <code>:w!</code> jede Datei schreiben wollen.</strong> — <code>!</code> hebt nur den Schreibschutz der eigenen Datei auf; fehlende Rechte ersetzt es nicht (<code>E212</code>).</li>
+<li><strong>Strg+Z drücken, um vi zu beenden.</strong> — Das hält vi nur an (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#jobsteuerung">103.5 › Jobsteuerung</a>); <code>fg</code> holt es zurück. Die Datei ist weiter ungespeichert offen.</li>
+<li><strong><code>EDITOR</code> setzen, ohne zu exportieren.</strong> — Ein ohne <code>export</code> gesetztes <code>EDITOR=vim</code> sieht <code>crontab -e</code> nicht, weil es keine Umgebungsvariable ist.</li>
+<li class="erg-stoff erg-punkt"><strong><code>dt:</code> und <code>df:</code> verwechseln.</strong> — <code>t</code> hält <strong>vor</strong> dem Zeichen, <code>f</code> nimmt es mit. <span class="merker-erg">Ergänzung</span></li>
+<li class="erg-stoff erg-punkt"><strong>Nach <code>yy</code> erst löschen, dann <code>p</code>.</strong> — Das Löschen überschreibt das allgemeine Register; ein benanntes Register (<code>"ayy</code>, <code>"ap</code>) bleibt erhalten. <span class="merker-erg">Ergänzung</span></li>
+<li class="erg-stoff erg-punkt"><strong>Bei der Meldung zur Auslagerungsdatei <code>d</code> drücken, ohne nachzudenken.</strong> — <code>d</code> verwirft die Änderungen der abgestürzten Sitzung, <code>r</code> holt sie zurück. <span class="merker-erg">Ergänzung</span></li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, die Tasten vollständig unter „Tasten und Eingaben“. Dazu zwei Sätze:</p>
+<ul>
+<li><strong>Wie komme ich hinaus?</strong> Esc, dann <code>:wq</code> oder <code>ZZ</code> mit Speichern, <code>:q!</code> oder <code>ZQ</code> ohne; <code>:w!</code> erzwingt das Schreiben.</li>
+<li><strong>Groß gegen klein:</strong> <code>o</code>/<code>O</code>, <code>a</code>/<code>A</code>, <code>i</code>/<code>I</code>, <code>p</code>/<code>P</code>, <code>n</code>/<code>N</code> unterscheiden sich in Richtung oder Ort; die Spur nennt jedes Paar.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Textdateien mit regulären Ausdrücken durchsuchen</div></a><a class="blatt blatt--weiter" href="a103_ka_01-auf-der-kommandozeile-arbeiten.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Auf der Kommandozeile arbeiten</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#vi">vi und vim: der Editor, der immer da ist</a><a href="#modi">Die Modi von vi</a><a href="#speichern">Speichern und Beenden</a><a href="#schreibschutz" class="stufe3">Schreibgeschützte Dateien</a><a href="#bewegen">Bewegen, einfügen, ändern</a><a href="#cursor" class="stufe3">Den Cursor bewegen</a><a href="#einfuegen" class="stufe3">Text einfügen</a><a href="#aendern" class="stufe3">Text ändern</a><a href="#loeschen">Löschen, kopieren, einsetzen, rückgängig</a><a href="#visuell" class="stufe3">Markieren: der visuelle Modus</a><a href="#suchen">Suchen und Ersetzen</a><a href="#suche" class="stufe3">Suchen</a><a href="#ersetzen" class="stufe3">Ersetzen</a><a href="#andere-editoren">Andere Editoren und der Standardeditor</a><a href="#nano" class="stufe3">nano</a><a href="#emacs" class="stufe3">Emacs</a><a href="#standardeditor" class="stufe3">Der Standardeditor: EDITOR und VISUAL</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>vi ist fast immer da</b><span>POSIX beschreibt ihn; unter Linux startet <code>vi</code> meist vim.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Modi</b><span>Normalmodus für Befehle, Einfügemodus für Text, Kommandozeilenmodus nach <code>:</code>; Esc führt zurück.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Sicher hinaus</b><span><code>ZZ</code> oder <code>:wq</code> mit Speichern, <code>:q!</code> ohne.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Operator und Bewegung</b><span><code>d</code> löscht, <code>y</code> kopiert, <code>c</code> ändert; verdoppelt (<code>dd</code>, <code>yy</code>, <code>cc</code>) gilt es für die ganze Zeile, <code>p</code> setzt aus dem Register ein.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Suchen und ersetzen</b><span><code>/</code> und <code>?</code> suchen, <code>n</code> und <code>N</code> springen weiter, <code>:%s/alt/neu/g</code> ersetzt in der ganzen Datei.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Standardeditor</b><span><code>EDITOR</code> und <code>VISUAL</code> bestimmen, was <code>crontab -e</code> und andere Programme öffnen.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">vim</div><div class="legende-text">„Vi IMproved“; Syntaxhervorhebung, mehrstufiges Rückgängig</div></div><div class="legende-zeile"><div class="legende-ding">Normalmodus</div><div class="legende-text">„normal mode“, auch „command mode“</div></div><div class="legende-zeile"><div class="legende-ding"><code>h j k l</code></div><div class="legende-text">„Cursor links, runter, hoch, rechts“</div></div><div class="legende-zeile"><div class="legende-ding"><code>i</code> / <code>a</code> / <code>o</code></div><div class="legende-text">„einfügen vor / nach dem Cursor / in neuer Zeile darunter“</div></div><div class="legende-zeile"><div class="legende-ding"><code>dd</code> / <code>yy</code> / <code>p</code></div><div class="legende-text">„Zeile löschen / kopieren / einsetzen“ (englisch <em>paste</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>u</code> / Strg+R</div><div class="legende-text">„undo / redo“</div></div><div class="legende-zeile"><div class="legende-ding"><code>/</code> / <code>?</code></div><div class="legende-text">„vorwärts / rückwärts suchen“</div></div><div class="legende-zeile"><div class="legende-ding"><code>:%s/alt/neu/g</code></div><div class="legende-text">„ersetzt alle Treffer in der ganzen Datei“</div></div><div class="legende-zeile"><div class="legende-ding"><code>ZZ</code></div><div class="legende-text">„speichern und beenden“</div></div><div class="legende-zeile"><div class="legende-ding"><code>ZQ</code> · <code>:q!</code></div><div class="legende-text">„beenden ohne zu speichern“</div></div><div class="legende-zeile"><div class="legende-ding"><code>:w!</code></div><div class="legende-text">„Schreiben erzwingen“</div></div><div class="legende-zeile"><div class="legende-ding"><code>v</code> / <code>V</code></div><div class="legende-text">„Zeichen / ganze Zeilen markieren“</div></div><div class="legende-zeile"><div class="legende-ding"><code>EDITOR</code> · <code>VISUAL</code></div><div class="legende-text">„Umgebungsvariable für den Standardeditor“; <code>VISUAL</code> hat Vorrang</div></div><div class="legende-zeile"><div class="legende-ding">nano</div><div class="legende-text">„Editor ohne Modi, Strg+O speichert, Strg+X beendet“</div></div><div class="legende-zeile"><div class="legende-ding">Emacs</div><div class="legende-text">„Strg+X Strg+S speichert, Strg+X Strg+C beendet“; auch Arbeitsumgebung</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

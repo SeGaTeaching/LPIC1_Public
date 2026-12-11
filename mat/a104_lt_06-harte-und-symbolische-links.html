@@ -1,0 +1,1135 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-6)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harte und symbolische Links · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_104.html">Bereich 104</a><span>›</span>Harte und symbolische Links</nav><p class="auftakt-etikett">Lerntext · Bereich 104</p><h1 class="auftakt-titel">Harte und symbolische Links</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>104.6 Harte und symbolische Links anlegen und ändern (ln · ls)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>2</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>13 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 104: Geraete, Dateisysteme, FHS</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 104</div><a href="../Bereich_104.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_lt_06-harte-und-symbolische-links.html" class="hier">Harte und symbolische Links</a><a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ka_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_ka_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ka_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ka_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ka_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ka_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ue_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ue_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level1.html">Partitionen und Dateisysteme anlegen – Level 1</a><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level2.html">Partitionen und Dateisysteme anlegen – Level 2</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level1.html">Die Integrität von Dateisystemen sichern – Level 1</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level2.html">Die Integrität von Dateisystemen sichern – Level 2</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level1.html">Dateisysteme ein- und aushängen – Level 1</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level2.html">Dateisysteme ein- und aushängen – Level 2</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level1.html">Dateiberechtigungen und Eigentum verwalten – Level 1</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level2.html">Dateiberechtigungen und Eigentum verwalten – Level 2</a><a href="a104_mu_06-harte-und-symbolische-links-level1.html">Harte und symbolische Links – Level 1</a><a href="a104_mu_06-harte-und-symbolische-links-level2.html">Harte und symbolische Links – Level 2</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level1.html">Systemdateien finden und richtig ablegen – Level 1</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level2.html">Systemdateien finden und richtig ablegen – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: vom Namen zu den Daten</a></li><li><a href="#inode">Name und Inode: wie Linux eine Datei ablegt</a></li><li><a href="#hart">Harte Links: ein zweiter Name</a></li><li><a href="#symbolisch">Symbolische Links: ein Verweis auf einen Pfad</a></li><li><a href="#verwaist">Verwaiste Links und relative Ziele</a></li><li><a href="#erkennen">Links erkennen, löschen und ändern</a></li><li><a href="#kopieren">Kopieren oder verlinken</a></li><li><a href="#systemverwaltung">Links in der Systemverwaltung</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Eine Konfigurationsdatei soll an zwei Orten erreichbar sein, ohne dass zwei Fassungen auseinanderlaufen. Ein Programm erwartet eine Bibliothek (<em>library</em>, eine Datei mit Programmteilen für viele Programme) unter einem festen Namen, installiert ist aber eine Datei mit Versionsnummer. Alte Skripte rufen <code>/bin/ls</code> auf, obwohl <code>ls</code> heute in <code>/usr/bin</code> liegt. In allen drei Fällen hilft ein <strong>Link</strong>: ein weiterer Weg zu einer vorhandenen Datei.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>sehen, welche Namen zu derselben Datei gehören — <a href="#inode">Name und Inode</a></li>
+<li>harte Links anlegen und ihre Grenzen nennen — <a href="#hart">Harte Links</a>, <a href="#grenzen-harter-links">Grenzen</a></li>
+<li>symbolische Links anlegen, auch auf Verzeichnisse und über Dateisystemgrenzen — <a href="#symbolisch">Symbolische Links</a></li>
+<li>verwaiste Links erkennen und relative Ziele richtig setzen — <a href="#verwaist">Verwaiste Links</a>, <a href="#relative-und-absolute-ziele">Relative Ziele</a></li>
+<li>Links erkennen, löschen und umbiegen — <a href="#erkennen">Erkennen und ändern</a></li>
+<li>zwischen Kopie und Link wählen — <a href="#kopieren">Kopieren oder verlinken</a></li>
+<li>die Links eines Systems lesen: <code>/bin</code>, Bibliotheken, <code>/etc/alternatives</code> — <a href="#systemverwaltung">Systemverwaltung</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit dem Dateisystem ext4 und deinem Konto <code>BENUTZER</code>. Die Beispiele laufen im leeren Verzeichnis <code>/home/BENUTZER/lerntext1046</code>; alle Dateien legen die Kästen selbst an. Die Kästen zeigen echte Ausgaben aus dem Labor; das Konto heißt dort anna, und die Inode-Nummern sind Labor-Werte, auf jedem Rechner andere.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rechner</td>
+<td>ein Linux-Rechner, Dateisystem ext4</td>
+<td>OrbStack-Maschine <code>lpic-deb</code>: Debian, GNU coreutils, englische Spracheinstellung, Dateisystem btrfs</td>
+</tr>
+<tr>
+<td>dein Konto</td>
+<td><code>BENUTZER</code>, Home-Verzeichnis <code>/home/BENUTZER</code></td>
+<td><code>anna</code>, <code>/home/anna</code></td>
+</tr>
+<tr>
+<td>Arbeitsverzeichnis</td>
+<td><code>/home/BENUTZER/lerntext1046</code></td>
+<td><code>~/lerntext1046</code>; anlegen mit <code>mkdir ~/lerntext1046</code>, dann <code>cd ~/lerntext1046</code></td>
+</tr>
+<tr>
+<td>ein zweites Dateisystem</td>
+<td>eine eigene Partition, etwa für <code>/home</code>, oder ein eingehängter USB-Stick</td>
+<td><code>/dev/shm</code>: liegt im Arbeitsspeicher, sein Inhalt verschwindet beim Neustart; die Maschine hat keine zweite Platte</td>
+</tr>
+<tr>
+<td>Linkzähler eines neuen Verzeichnisses</td>
+<td><code>2</code> (ext4, XFS)</td>
+<td><code>1</code>: btrfs zeigt bei Verzeichnissen immer <code>1</code></td>
+</tr>
+<tr>
+<td>Inode-Nummern</td>
+<td>je Rechner und Dateisystem andere</td>
+<td>die Zahlen in den Kästen</td>
+</tr>
+<tr>
+<td>Verzeichnis der Bibliotheken (Debian)</td>
+<td><code>/usr/lib/x86_64-linux-gnu</code></td>
+<td><code>/usr/lib/aarch64-linux-gnu</code> (Apple Silicon)</td>
+</tr>
+<tr>
+<td>Standardeditor</td>
+<td>der eingestellte Editor</td>
+<td><code>vim.basic</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> stehen in den <a href="a104_ue_06-harte-und-symbolische-links.html">Übungen</a>: ein zweiter Name, ein Verweis auf eine Systemdatei, Kopie oder Link, ein Name verschwindet, Version umschalten, relative Links beim Verschieben, wo harte Links nicht gehen, die passende Art.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, eine Option oder einen Pfad tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a104_ka_06-harte-und-symbolische-links.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inode (<em>index node</em>)</td>
+<td>Typ, Rechte, Eigentümer, Größe, Zeitstempel, Linkzähler, Lage der Daten — <strong>kein Name</strong></td>
+<td><a href="#inode">Name und Inode</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Verzeichniseintrag (<em>directory entry</em>)</td>
+<td>Name → Inode-Nummer; ein Verzeichnis ist eine Liste solcher Einträge</td>
+<td><a href="#inode">Name und Inode</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>harter Link (<em>hard link</em>)</td>
+<td>ein weiterer Verzeichniseintrag mit derselben Inode-Nummer</td>
+<td><a href="#hart">Harte Links</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>symbolischer Link (<em>symbolic link</em>, <em>soft link</em>)</td>
+<td>eigene Inode vom Typ <code>l</code>; ihr Inhalt ist der Pfad zum Ziel</td>
+<td><a href="#symbolisch">Symbolische Links</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>ls -i</code>, <code>ls -li</code>: erste Spalte</td>
+<td>Inode-Nummer; gleiche Nummer im selben Dateisystem = harte Links</td>
+<td><a href="#inode">Name und Inode</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>ls -l</code>: Spalte 2 (<code>ls -li</code>: Spalte 3)</td>
+<td>Linkzähler (<em>link count</em>), direkt hinter den Rechten</td>
+<td><a href="#inode">Name und Inode</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>ls -l</code>: Zeichen 1 · hinter dem Namen</td>
+<td><code>l</code> = symbolischer Link · <code>-&gt; ZIEL</code></td>
+<td><a href="#symbolisch">Symbolische Links</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ls -l</code>: Rechte eines symbolischen Links</td>
+<td>immer <code>lrwxrwxrwx</code>; es zählen die Rechte des Ziels</td>
+<td><a href="#symbolisch">Symbolische Links</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>/bin</code> → <code>usr/bin</code>, <code>/lib</code> → <code>usr/lib</code>, <code>/sbin</code> → <code>usr/sbin</code>, <code>/var/run</code> → <code>/run</code></td>
+<td>Kompatibilität: alte Pfade gelten weiter</td>
+<td><a href="#systemverwaltung">Systemverwaltung</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/usr/lib/…/libz.so.1</code> → <code>libz.so.1.2.13</code></td>
+<td>Bibliotheksversion: der kurze Name zeigt auf die installierte Fassung</td>
+<td><a href="#systemverwaltung">Systemverwaltung</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/localtime</code> → <code>/usr/share/zoneinfo/Europe/Berlin</code></td>
+<td>die Zeitzone als Auswahl per Link</td>
+<td><a href="#systemverwaltung">Systemverwaltung</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/usr/bin/editor</code> → <code>/etc/alternatives/editor</code> → Editor</td>
+<td>Kette aus zwei Links; umgebogen wird nur der mittlere, mit <code>update-alternatives</code></td>
+<td><a href="#systemverwaltung">Systemverwaltung</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>merken</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ln ZIEL LINKNAME</code></td>
+<td>harter Link</td>
+<td>Vorhandenes zuerst, der neue Name hinten (<code>TARGET LINK_NAME</code>)</td>
+<td><a href="#hart">Harte Links</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>ln -s ZIEL LINKNAME</code></td>
+<td>symbolischer Link</td>
+<td><code>-s</code> = <em>symbolic</em></td>
+<td><a href="#symbolisch">Symbolische Links</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ln -s ZIEL</code> · <code>ln -s ZIEL VERZ/</code></td>
+<td>ohne Linknamen: Link im aktuellen Verzeichnis bzw. in <code>VERZ</code>, Name wie das Ziel</td>
+<td>gilt ebenso ohne <code>-s</code></td>
+<td><a href="#symbolisch">Symbolische Links</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ln -sf ZIEL LINKNAME</code></td>
+<td>vorhandenen Namen ersetzen, Link umbiegen</td>
+<td>ohne <code>-f</code>: <code>File exists</code>; <code>-f</code> löscht ohne Rückfrage</td>
+<td><a href="#erkennen">Erkennen und ändern</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>ls -i</code>, <code>ls -li</code></td>
+<td>Inode-Nummer</td>
+<td>—</td>
+<td><a href="#inode">Name und Inode</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>ls -l</code></td>
+<td>Typ, Linkzähler, Ziel hinter <code>-&gt;</code></td>
+<td>—</td>
+<td><a href="#inode">Name und Inode</a>, <a href="#symbolisch">Symbolische Links</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ls -ld VERZ</code></td>
+<td>das Verzeichnis selbst, mit seinem Linkzähler</td>
+<td>—</td>
+<td><a href="#grenzen-harter-links">Grenzen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>rm LINKNAME</code></td>
+<td>entfernt den Namen bzw. den Link, nie das Ziel</td>
+<td>Daten frei erst mit dem letzten Namen</td>
+<td><a href="#erkennen">Erkennen und ändern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>mv LINKNAME …</code></td>
+<td>verschiebt den Eintrag</td>
+<td>harter Link: bricht nie; relatives Ziel: kann verwaisen</td>
+<td><a href="#erkennen">Erkennen und ändern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>cp DATEI KOPIE</code></td>
+<td>Kopie: neue Inode, eigene Daten</td>
+<td>—</td>
+<td><a href="#kopieren">Kopieren oder verlinken</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>neue Datei: Linkzähler 1; jeder harte Link +1; ein symbolischer Link zählt nicht mit</td>
+<td>nach <code>ln</code>: <code>2</code> bei beiden Namen</td>
+<td><a href="#hart">Harte Links</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>alle Namen einer Inode sind gleichwertig; es gibt kein Original</td>
+<td>—</td>
+<td><a href="#hart">Harte Links</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Inode und Daten werden erst frei, wenn der Linkzähler 0 erreicht</td>
+<td><code>rm</code> eines von zwei Namen: Daten bleiben</td>
+<td><a href="#hart">Harte Links</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>harter Link: nur Dateien, nur im selben Dateisystem</td>
+<td><code>hard link not allowed for directory</code> · <code>Invalid cross-device link</code></td>
+<td><a href="#grenzen-harter-links">Grenzen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>symbolischer Link: auch auf Verzeichnisse und in andere Dateisysteme</td>
+<td><code>ln -s mappe abkuerzung</code></td>
+<td><a href="#symbolisch">Symbolische Links</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>neues Verzeichnis: Linkzähler 2 (sein Name im Elternverzeichnis und <code>.</code>)</td>
+<td><code>ls -ld mappe</code></td>
+<td><a href="#grenzen-harter-links">Grenzen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Zugriff über einen symbolischen Link prüft die Rechte des Ziels</td>
+<td>—</td>
+<td><a href="#symbolisch">Symbolische Links</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>verwaister Link: <code>ls -l</code> zeigt ihn unverändert, Öffnen meldet <code>No such file or directory</code></td>
+<td><code>cat verweis.txt</code></td>
+<td><a href="#verwaist">Verwaiste Links</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>relatives Ziel gilt ab dem Verzeichnis des Links, nicht ab dem aktuellen</td>
+<td><code>ln -s ../daten.txt unter/richtig.txt</code></td>
+<td><a href="#relative-und-absolute-ziele">Relative Ziele</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>absolutes Ziel übersteht das Verschieben des Links; relatives das gemeinsame Verschieben von Link und Ziel</td>
+<td>—</td>
+<td><a href="#relative-und-absolute-ziele">Relative Ziele</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Kopie: unabhängig, übersteht das Löschen des Originals · harter Link: dieselben Daten · symbolischer Link: verwaist ohne Ziel</td>
+<td>—</td>
+<td><a href="#kopieren">Kopieren oder verlinken</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>ln LINKNAME ZIEL</code></strong> — falsch herum; richtig: <code>ln ZIEL LINKNAME</code>. Bei <code>cp</code> heißt das zweite Argument „Ziel“, bei <code>ln</code> das erste.</li>
+<li><strong><code>ln</code> ohne <code>-s</code></strong> legt einen harten Link an, keinen symbolischen.</li>
+<li><strong>„Einer der Namen ist das Original“</strong> — falsch; alle harten Links sind gleichwertig.</li>
+<li><strong>„Ein symbolischer Link erhöht den Linkzähler“</strong> — falsch; nur harte Links zählen.</li>
+<li><strong>„<code>rm LINKNAME</code> löscht das Ziel“</strong> — falsch; es entfernt nur den Link bzw. den einen Namen.</li>
+<li><strong>Relatives Ziel vom aktuellen Verzeichnis aus gedacht</strong> — falsch; es gilt ab dem Verzeichnis des Links.</li>
+<li><strong>„Ein harter Link ist eine Sicherung“</strong> — falsch; eine Änderung trifft alle Namen.</li>
+<li><strong><code>rwxrwxrwx</code> eines Links für echt halten</strong> — es zählen die Rechte des Ziels.</li>
+<li><strong><code>ln -sf</code> auf eine echte Datei</strong> — <code>-f</code> löscht sie ohne Rückfrage.</li>
+<li><strong>„soft link“</strong> — derselbe symbolische Link, nur ein anderer englischer Name.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verzeichnisse haben den Linkzähler 2.</td>
+<td>Ein neues, leeres Verzeichnis hat 2; jedes Unterverzeichnis erhöht den Zähler um 1.</td>
+<td><a href="#grenzen-harter-links">Grenzen</a>, <a href="#harte-links-hintergrund-ergaenzung">Hintergrund (Ergänzung)</a></td>
+</tr>
+<tr>
+<td>Eine Ausgabe von <code>ls -li</code> zeigt dieselbe Inode-Nummer mit zwei verschiedenen Größen.</td>
+<td>Das ist unmöglich: Harte Links teilen eine Inode und damit Größe, Rechte und Zeitstempel.</td>
+<td><a href="#hart">Harte Links</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: vom Namen zu den Daten</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Ein Programm kennt von einer Datei nur ihren Pfad; bis zu den Daten geht der Kernel mehrere Schritte, bei einem symbolischen Link einen mehr. Das Schema zeigt den Weg an den vier Dateien aus <a href="#kopieren">Kopieren oder verlinken</a>, die Nummern sind die Schritte im <a href="#ablauf">Ablauf</a>; jedes Kapitel danach nennt seinen Schritt.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 296" role="img" aria-label="Schema zum Verzeichnis lerntext1046. Links das Verzeichnis mit vier Einträgen: symlink.txt zeigt auf Inode 19879, daten.txt und hartlink.txt zeigen beide auf Inode 19869, kopie.txt zeigt auf Inode 19878. In der Mitte die Inodes: 19879 hat den Typ l und als Inhalt den Pfad daten.txt; 19869 hat den Typ -, die Rechte rw-r--r-- und den Linkzähler 2; 19878 hat den Typ -. Rechts die Datenblöcke: zu 19869 der Inhalt Daten und geändert, zu 19878 der Inhalt Daten. Der Weg von cat symlink.txt: Schritt 1, das Programm nennt den Pfad. Schritt 2, der Eintrag symlink.txt führt zur Inode 19879. Schritt 3, die Inode hat den Typ l. Schritt 4, ihr Inhalt daten.txt führt gestrichelt zurück zum Eintrag daten.txt. Wieder Schritt 2 zur Inode 19869 und Schritt 3. Schritt 5, Rechte prüfen und die Daten lesen. Darunter: daten.txt und hartlink.txt sind zwei Namen für eine Inode mit Linkzähler 2; symlink.txt hat eine eigene Inode vom Typ l mit einem Pfad als Inhalt; kopie.txt hat eine eigene Inode und eigene Daten.">
+<defs>
+<marker id="pfeil1046" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker>
+<marker id="pfeil1046grau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8D96AC"/></marker>
+</defs>
+<text x="20" y="22" font-family="sans-serif" font-size="13" fill="#E8EDF5">①</text>
+<text x="38" y="22" font-family="monospace" font-size="13" fill="#E9AE93">cat symlink.txt</text>
+<g font-family="sans-serif" font-size="12" fill="#C4CAD9" text-anchor="middle">
+<text x="125" y="48">Verzeichnis lerntext1046</text>
+<text x="380" y="48">Inodes</text>
+<text x="590" y="48">Datenblöcke</text>
+</g>
+<g fill="none" stroke-width="2">
+<rect x="20" y="58" width="210" height="170" rx="5" stroke="#7FC8A9"/>
+<rect x="290" y="58" width="180" height="56" rx="5" stroke="#C4CAD9"/>
+<rect x="290" y="124" width="180" height="70" rx="5" stroke="#C4CAD9"/>
+<rect x="290" y="204" width="180" height="30" rx="5" stroke="#8D96AC"/>
+<rect x="520" y="124" width="140" height="70" rx="5" stroke="#C9A24B"/>
+<rect x="520" y="204" width="140" height="30" rx="5" stroke="#8D96AC"/>
+</g>
+<g font-family="monospace" font-size="13" fill="#E8EDF5">
+<text x="34" y="88">symlink.txt</text><text x="180" y="88" fill="#7FC8A9">19879</text>
+<text x="34" y="132">daten.txt</text><text x="180" y="132" fill="#7FC8A9">19869</text>
+<text x="34" y="168">hartlink.txt</text><text x="180" y="168" fill="#7FC8A9">19869</text>
+<text x="34" y="204" fill="#8D96AC">kopie.txt</text><text x="180" y="204" fill="#8D96AC">19878</text>
+</g>
+<g font-family="monospace" font-size="12" fill="#E8EDF5">
+<text x="320" y="80">19879 · Typ l</text>
+<text x="302" y="102">Inhalt: daten.txt</text>
+<text x="320" y="146">19869 · Typ -</text>
+<text x="302" y="166">rw-r--r--</text>
+<text x="302" y="186">Linkzähler 2</text>
+<text x="302" y="224" fill="#8D96AC">19878 · Typ -</text>
+</g>
+<g font-family="monospace" font-size="13" fill="#E8EDF5" text-anchor="middle">
+<text x="590" y="154">Daten</text>
+<text x="590" y="174">geändert</text>
+<text x="590" y="224" fill="#8D96AC">Daten</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1046)">
+<line x1="232" y1="83" x2="288" y2="83"/>
+<line x1="232" y1="127" x2="288" y2="150"/>
+<line x1="232" y1="163" x2="288" y2="166"/>
+<line x1="470" y1="159" x2="518" y2="159"/>
+<path d="M290 108 L236 124" stroke-dasharray="5 4"/>
+</g>
+<g stroke="#8D96AC" stroke-width="1.5" fill="none" marker-end="url(#pfeil1046grau)">
+<line x1="232" y1="199" x2="288" y2="219"/>
+<line x1="470" y1="219" x2="518" y2="219"/>
+</g>
+<g font-family="sans-serif" font-size="12" fill="#E8EDF5">
+<text x="252" y="76">②</text>
+<text x="264" y="106">④</text>
+<text x="244" y="152">②</text>
+<text x="302" y="80">③</text>
+<text x="302" y="146">③</text>
+<text x="488" y="151">⑤</text>
+</g>
+<g font-family="sans-serif" font-size="12" fill="#C4CAD9" text-anchor="middle">
+<text x="340" y="262">daten.txt und hartlink.txt: zwei Namen, eine Inode (Linkzähler 2)</text>
+<text x="340" y="282">symlink.txt: eigene Inode vom Typ l, Inhalt ein Pfad · kopie.txt: eigene Inode, eigene Daten</text>
+</g>
+</svg>
+<figcaption>Der Weg von cat symlink.txt: Eintrag (2), Inode vom Typ l (3), ihr Pfad führt zurück ins Verzeichnis (4), dann über daten.txt zur Inode 19869 und zu den Daten (5). hartlink.txt kommt ohne zweiten Durchlauf zur selben Inode. Rot: der Befehl, den du aufrufst. Grün: das Verzeichnis, hier setzen ln, rm und mv an. Grau: die Inodes, sie werden nur gelesen. Gold: die Daten, die cat am Ende bekommt.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Die Übersicht ordnet die Begriffe nach Art: Ort, Eintrag, Datensatz, Nummer, Gattung, bestimmte Art oder Befehl.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Verzeichnis (<em>directory</em>)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Zugleich eine Liste von Einträgen „Name → Inode-Nummer“</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>lerntext1046</code>, <code>unter</code>, <code>mappe</code></dd></div><div><dt>Im Bild</dt><dd>linke Spalte</dd></div><div><dt>Mehr in</dt><dd><a href="#inode">Name und Inode</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Verzeichniseintrag (<em>directory entry</em>)<span class="steckbrief-art">Eintrag</span></p><p class="steckbrief-text">Ein Name und die Nummer seiner Inode; kurz auch „Name“</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>daten.txt</code></dd></div><div><dt>Im Bild</dt><dd>eine Zeile links</dd></div><div><dt>Mehr in</dt><dd><a href="#inode">Name und Inode</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Inode (<em>index node</em>)<span class="steckbrief-art">Datensatz</span></p><p class="steckbrief-text">Alles über eine Datei außer dem Namen: Typ, Rechte, Eigentümer, Größe, Zeitstempel, Linkzähler, Lage der Daten</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>die Inode von <code>daten.txt</code></dd></div><div><dt>Im Bild</dt><dd>mittlere Spalte</dd></div><div><dt>Mehr in</dt><dd><a href="#inode">Name und Inode</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Inode-Nummer<span class="steckbrief-art">Nummer</span></p><p class="steckbrief-text">Benennt eine Inode; eindeutig nur in ihrem Dateisystem</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>die Zahl vor dem Namen bei <code>ls -i</code></dd></div><div><dt>Im Bild</dt><dd>die Zahl hinter jedem Eintrag</dd></div><div><dt>Mehr in</dt><dd><a href="#inode">Name und Inode</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Datenblöcke<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Wo der Inhalt auf dem Datenträger liegt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>der Inhalt <code>Daten</code></dd></div><div><dt>Im Bild</dt><dd>rechte Spalte</dd></div><div><dt>Mehr in</dt><dd><a href="#inode">Name und Inode</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Linkzähler (<em>link count</em>)</p><p class="steckbrief-text"><strong>Zahl</strong> in der Inode: wie viele Einträge auf sie zeigen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>2</code> nach <code>ln</code></dd></div><div><dt>Im Bild</dt><dd>„Linkzähler 2“</dd></div><div><dt>Mehr in</dt><dd><a href="#inode">Name und Inode</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Link<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Ein weiterer Weg zu einer vorhandenen Datei</p><dl class="steckbrief-fakten"><div><dt>Mehr in</dt><dd><a href="#hart">Harte Links</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">harter Link (<em>hard link</em>)<span class="steckbrief-art">bestimmte Art</span></p><p class="steckbrief-text">Ein weiterer Eintrag für dieselbe Inode</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>hartlink.txt</code></dd></div><div><dt>Im Bild</dt><dd>zwei Einträge, eine Inode</dd></div><div><dt>Mehr in</dt><dd><a href="#hart">Harte Links</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">symbolischer Link (<em>symbolic link</em>, auch <em>soft link</em>, <em>symlink</em>)<span class="steckbrief-art">bestimmte Art</span></p><p class="steckbrief-text">Eigene kleine Datei vom Typ <code>l</code>; ihr Inhalt ist ein Pfad</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>symlink.txt -&gt; daten.txt</code></dd></div><div><dt>Im Bild</dt><dd>„Typ l“ und Pfeil ④</dd></div><div><dt>Mehr in</dt><dd><a href="#symbolisch">Symbolische Links</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Ziel (<em>target</em>)</p><p class="steckbrief-text"><strong>Datei</strong>, auf die ein Link zeigt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>daten.txt</code></dd></div><div><dt>Im Bild</dt><dd>„Inhalt: daten.txt“</dd></div><div><dt>Mehr in</dt><dd><a href="#symbolisch">Symbolische Links</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">verwaister Link (<em>dangling link</em>, <em>broken link</em>)<span class="steckbrief-art">Zustand</span></p><p class="steckbrief-text">Das Ziel fehlt unter dem gespeicherten Pfad</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>ein Link nach <code>rm</code> seines Ziels</dd></div><div><dt>Mehr in</dt><dd><a href="#verwaist">Verwaiste Links</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Dateisystem (<em>filesystem</em>)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Speicherbereich mit eigener Verwaltung und eigenen Inode-Nummern (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mkfs">104.1 › mkfs</a>)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/home</code> auf eigener Partition, ein USB-Stick</dd></div><div><dt>Mehr in</dt><dd><a href="#grenzen-harter-links">Grenzen harter Links</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Kernel<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Das Herzstück des Betriebssystems; jeder Dateizugriff läuft über ihn</p><dl class="steckbrief-fakten"><div><dt>Im Bild</dt><dd>geht ② bis ⑤</dd></div><div><dt>Mehr in</dt><dd><a href="#ablauf">Ablauf</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>ln</code>, <code>ln -s</code><span class="steckbrief-art">Befehle</span></p><p class="steckbrief-text">Legen einen harten bzw. symbolischen Link an, beide als <code>ln ZIEL LINKNAME</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ln daten.txt hartlink.txt</code></dd></div><div><dt>Im Bild</dt><dd>setzen in der linken Spalte an</dd></div><div><dt>Mehr in</dt><dd><a href="#hart">Harte Links</a>, <a href="#symbolisch">Symbolische Links</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>ls -i</code>, <code>ls -l</code><span class="steckbrief-art">Befehle</span></p><p class="steckbrief-text">Zeigen die Inode-Nummer bzw. Typ, Linkzähler und Ziel</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ls -li daten.txt</code></dd></div><div><dt>Mehr in</dt><dd><a href="#inode">Name und Inode</a></dd></div></dl></section></div>
+<p>Zwei Paare hält man leicht für dasselbe: <strong>Link</strong> ist die Gattung, harter und symbolischer Link sind zwei grundverschiedene Arten (Inode gegen Pfad). <strong>„Datei“</strong> meint im Alltag Eintrag, Inode und Daten zusammen; der Name gehört aber nicht zur Inode, deshalb kann eine Inode mehrere Namen haben.</p>
+<h3 id="ablauf">Der Ablauf beim Öffnen eines Pfads</h3>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">1</span><div class="staffel-inhalt"><p class="staffel-wer">Programm</p><p class="staffel-text">Nennt den Pfad der Datei</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>cat symlink.txt</code></dd></div><div><dt>Mehr in</dt><dd><a href="#symbolisch">Symbolische Links</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">2</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Sucht den Namen im Verzeichnis und liest die Inode-Nummer dazu</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>symlink.txt</code> → seine Inode</dd></div><div><dt>Mehr in</dt><dd><a href="#inode">Name und Inode</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Liest die Inode: Typ, Rechte, Lage der Daten</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Typ <code>l</code></dd></div><div><dt>Mehr in</dt><dd><a href="#inode">Name und Inode</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">4</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Nur bei Typ <code>l</code>: liest den gespeicherten Pfad und beginnt damit wieder bei 2; ein relativer Pfad gilt ab dem Verzeichnis des Links</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Pfad <code>daten.txt</code> → Eintrag <code>daten.txt</code> → Inode vom Typ <code>-</code></dd></div><div><dt>Mehr in</dt><dd><a href="#symbolisch">Symbolische Links</a>, <a href="#relative-und-absolute-ziele">Relative Ziele</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">5</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Prüft die Rechte der letzten Inode und liefert die Daten</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>Daten</code>, <code>geändert</code></dd></div><div><dt>Mehr in</dt><dd><a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#gesamtbild">104.5 › Das Gesamtbild</a></dd></div></dl></div></li></ol>
+<p>Ein harter Link führt schon in Schritt 2 zur Inode der Datei, ohne zweiten Durchlauf. Fehlt das Ziel eines symbolischen Links, findet der zweite Durchlauf von Schritt 2 keinen Eintrag: <code>No such file or directory</code>. Schritt 5 ist die ganze Rechteprüfung aus 104.5; deren eigene Schrittnummern meinen anderes.</p>
+<h3 id="werkzeug-schritt">Welcher Befehl greift wo ein?</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Eintrag (Schritt 2)</th>
+<th>Inode (Schritt 3)</th>
+<th>Daten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ln daten.txt hartlink.txt</code></td>
+<td>neuer Eintrag → Inode von <code>daten.txt</code></td>
+<td>dieselbe; Linkzähler 1 → 2</td>
+<td>dieselben</td>
+</tr>
+<tr>
+<td><code>ln -s daten.txt symlink.txt</code></td>
+<td>neuer Eintrag → neue Inode</td>
+<td>Typ <code>l</code>; der Linkzähler von <code>daten.txt</code> bleibt</td>
+<td>nur der Pfad <code>daten.txt</code> (Schritt 4)</td>
+</tr>
+<tr>
+<td><code>cp daten.txt kopie.txt</code></td>
+<td>neuer Eintrag → neue Inode</td>
+<td>Linkzähler 1</td>
+<td>eine eigene Kopie</td>
+</tr>
+<tr>
+<td><code>rm hartlink.txt</code></td>
+<td>Eintrag weg</td>
+<td>Linkzähler 2 → 1; frei erst bei 0</td>
+<td>bleiben, solange der Zähler über 0 ist</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>harter und symbolischer Link</td>
+<td>zeigt auf die Inode (Schritt 2); nur Dateien, nur im selben Dateisystem; Ziel gelöscht: Daten bleiben</td>
+<td>zeigt auf einen Pfad (Schritt 4); auch Verzeichnisse und andere Dateisysteme; Ziel gelöscht: verwaist</td>
+</tr>
+<tr>
+<td>Kopie und harter Link</td>
+<td>eigene Inode, eigene Daten</td>
+<td>dieselbe Inode; eine Änderung trifft alle Namen</td>
+</tr>
+<tr>
+<td>relatives und absolutes Ziel</td>
+<td>gilt ab dem Verzeichnis des Links (<code>../daten.txt</code>); übersteht gemeinsames Verschieben</td>
+<td>gilt überall (<code>/home/BENUTZER/lerntext1046/daten.txt</code>); übersteht das Verschieben des Links allein</td>
+</tr>
+<tr>
+<td>Inode-Nummer und Linkzähler</td>
+<td>welche Inode: vor den Rechten bei <code>ls -li</code></td>
+<td>wie viele Namen: direkt hinter den Rechten</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Name → Inode → Daten. Hart: zweiter Name → dieselbe Inode. Symbolisch: eigene Inode → Pfad → wieder Name → Inode → Daten.</p>
+</blockquote>
+<h2 id="inode" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Name und Inode: wie Linux eine Datei ablegt</span></h2>
+<p><strong>Wo wir stehen.</strong> Der Eintrag im Verzeichnis gehört zu Schritt 2, die Inode zu Schritt 3 im <a href="#gesamtbild">Gesamtbild</a>.</p>
+<p>Eine Datei besteht aus zwei getrennt gespeicherten Teilen:</p>
+<ul>
+<li>Die <strong>Inode</strong> (<em>index node</em>) beschreibt die Datei: Typ, Rechte, Eigentümer, Größe, Zeitstempel und wo die Daten auf dem Datenträger liegen. Sie hat eine Nummer, aber keinen Namen.</li>
+<li>Der <strong>Name</strong> steht im Verzeichnis, als Eintrag „Name → Inode-Nummer“.</li>
+</ul>
+<p>Wie im Katalog einer Bücherei: Die Karteikarte (Inode) beschreibt das Buch und sagt, wo es steht; der Titel im Register (Name) verweist nur auf die Karteikarte.</p>
+<figure class="schema">
+<svg viewBox="0 0 640 200" role="img" aria-label="Das Verzeichnis lerntext1046 enthält den Eintrag bericht.txt mit der Inode-Nummer 19861. Der Eintrag verweist auf die Inode 19861: Typ - und Rechte rw-r--r--, Eigentümer anna, Gruppe anna, Größe 15 und Zeitstempel, Linkzähler 1 und die Lage der Daten. Die Inode verweist auf die Datenblöcke mit dem Inhalt Quartalszahlen. Der Name steht im Verzeichnis, alles andere in der Inode.">
+<defs><marker id="pf6a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="13" fill="#C4CAD9" text-anchor="middle">
+<text x="110" y="28">Verzeichnis lerntext1046</text>
+<text x="345" y="28">Inode 19861</text>
+<text x="562" y="28">Datenblöcke</text>
+</g>
+<rect x="30" y="40" width="160" height="56" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<g font-family="monospace" font-size="13" fill="#E8EDF5">
+<text x="42" y="72">bericht.txt</text>
+<text x="138" y="72" fill="#7FC8A9">19861</text>
+</g>
+<rect x="240" y="40" width="212" height="130" rx="5" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<g font-family="sans-serif" font-size="12" fill="#E8EDF5">
+<text x="252" y="62">Typ <tspan font-family="monospace">-</tspan>, Rechte <tspan font-family="monospace">rw-r--r--</tspan></text>
+<text x="252" y="84">Eigentümer <tspan font-family="monospace">anna</tspan>, Gruppe <tspan font-family="monospace">anna</tspan></text>
+<text x="252" y="106">Größe <tspan font-family="monospace">15</tspan>, Zeitstempel</text>
+<text x="252" y="128">Linkzähler <tspan font-family="monospace">1</tspan></text>
+<text x="252" y="150">Lage der Daten</text>
+</g>
+<rect x="497" y="60" width="130" height="70" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="562" y="100" font-family="monospace" font-size="13" fill="#E8EDF5" text-anchor="middle">Quartalszahlen</text>
+<path d="M190 68 L236 68" stroke="#C4CAD9" stroke-width="2" marker-end="url(#pf6a)"/>
+<path d="M452 146 L493 110" stroke="#C4CAD9" stroke-width="2" marker-end="url(#pf6a)"/>
+<text x="320" y="192" font-family="sans-serif" font-size="12" fill="#8D96AC" text-anchor="middle">Der Name steht im Verzeichnis, alles andere in der Inode.</text>
+</svg>
+<figcaption>Name, Inode, Daten: drei getrennte Dinge. Die Werte stammen aus dem Labor; ls -li zeigt sie gleich darunter.</figcaption>
+</figure>
+
+<p><code>ls -i</code> zeigt die Inode-Nummer vor dem Namen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Quartalszahlen' &gt; bericht.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -i bericht.txt</span></span>
+<span class="t-zeile t-aus">19861 bericht.txt</span></code></pre></div>
+<p><code>ls -li</code> verbindet sie mit der langen Liste (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › ls</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -li bericht.txt</span></span>
+<span class="t-zeile t-aus">19861 -rw-r--r-- 1 anna anna 15 Nov 23 12:43 bericht.txt</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Spalte</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">1</div><div class="legende-text">Inode-Nummer</div></div><div class="legende-zeile"><div class="legende-ding">2</div><div class="legende-text">Typ und Rechte</div></div><div class="legende-zeile"><div class="legende-ding">3</div><div class="legende-text"><strong>Linkzähler</strong> (<em>link count</em>): wie viele Namen die Inode hat, hier einer</div></div></div>
+<p>Der Linkzähler steht immer direkt hinter den Rechten: bei <code>ls -l</code> in Spalte 2, bei <code>ls -li</code> in Spalte 3. Ergänzung, über das Lernziel hinaus: <code>e2fsck</code> nennt ihn in Meldungen <code>ref count</code> (<a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html#fsck">104.2 › fsck</a>).</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>Inode</strong> ist der Datensatz einer Datei: Typ, Rechte, Eigentümer, Größe, Zeitstempel, Linkzähler und Lage der Daten. Der Name gehört nicht dazu — er steht im Verzeichnis als Eintrag „Name → Inode-Nummer".</p>
+</blockquote>
+<h2 id="hart" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Harte Links: ein zweiter Name</span></h2>
+<p><strong>Wo wir stehen.</strong> Ein harter Link setzt in Schritt 2 im <a href="#gesamtbild">Gesamtbild</a> an: Ein weiterer Eintrag führt zur selben Inode. Labor-Gang: <a href="a104_ue_06-harte-und-symbolische-links.html">Übung 104.6.01</a>.</p>
+<p>Ein <strong>harter Link</strong> ist ein zweiter Verzeichniseintrag für dieselbe Inode. Angelegt wird er mit <strong><code>ln ZIEL LINKNAME</code></strong> (<em>link</em>): erst, was es schon gibt, dann der neue Name.</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>ln ZIEL LINKNAME</code></div><div class="legende-text">so schreibt dieser Text die Form, für <code>ln</code> und <code>ln -s</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>ln TARGET LINK_NAME</code></div><div class="legende-text">so steht sie in der Manpage und in <code>ln --help</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>ln bericht.txt zweitname.txt</code></div><div class="legende-text">so tippst du sie</div></div></div>
+<p>Alle drei meinen dieselbe Reihenfolge. Vorsicht beim Wort „Ziel“: Bei <code>cp</code> heißt das <strong>zweite</strong> Argument so, das neue (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#cp-mv">103.3 › cp</a>); bei <code>ln</code> das <strong>erste</strong>, das schon da ist.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln bericht.txt zweitname.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -li bericht.txt zweitname.txt</span></span>
+<span class="t-zeile t-aus">19861 -rw-r--r-- 2 anna anna 15 Nov 23 12:43 bericht.txt</span>
+<span class="t-zeile t-aus">19861 -rw-r--r-- 2 anna anna 15 Nov 23 12:43 zweitname.txt</span></code></pre></div>
+<p>Beide Namen haben dieselbe Inode-Nummer: <strong>eine</strong> Datei mit zwei Namen. Der Linkzähler steht bei beiden auf <code>2</code>, denn er gehört zur Inode. Es gibt kein Original und keine Kopie.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Nachtrag' &gt;&gt; zweitname.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat bericht.txt</span></span>
+<span class="t-zeile t-aus">Quartalszahlen</span>
+<span class="t-zeile t-aus">Nachtrag</span></code></pre></div>
+<p><code>&gt;&gt;</code> hängt an (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#umleiten">103.4 › Umleiten</a>). Der Nachtrag erscheint auch unter <code>bericht.txt</code>, weil beide Namen zu denselben Daten führen.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm bericht.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -li zweitname.txt</span></span>
+<span class="t-zeile t-aus">19861 -rw-r--r-- 1 anna anna 24 Nov 23 12:43 zweitname.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat zweitname.txt</span></span>
+<span class="t-zeile t-aus">Quartalszahlen</span>
+<span class="t-zeile t-aus">Nachtrag</span></code></pre></div>
+<p><code>rm</code> entfernt nur den Eintrag <code>bericht.txt</code> und zählt den Linkzähler auf <code>1</code> herunter; die Daten bleiben erreichbar. Erst wenn der <strong>letzte</strong> Name verschwindet, gibt Linux Inode und Datenblöcke frei.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>harter Link</strong> ist ein weiterer Verzeichniseintrag für eine vorhandene Inode. Alle Namen sind gleichwertig. Der <strong>Linkzähler</strong> direkt hinter den Rechten sagt, wie viele Namen die Inode hat; die Daten verschwinden erst mit dem letzten.</p>
+</blockquote>
+<h3 id="grenzen-harter-links">Grenzen harter Links</h3>
+<p><strong>Kurz vorweg.</strong> Harte Links gehen nicht auf Verzeichnisse und nicht in ein anderes Dateisystem. Für beides tippst du <code>ln -s</code> (<a href="#symbolisch">Symbolische Links</a>). Labor-Gang: <a href="a104_ue_06-harte-und-symbolische-links.html">Übung 104.6.07</a>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir mappe</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln mappe mappe2</span></span>
+<span class="t-zeile t-aus">ln: mappe: hard link not allowed for directory</span></code></pre></div>
+<p><code>ln</code> lehnt ab: <code>hard link not allowed for directory</code>. Ein zweiter Name für ein Verzeichnis könnte eine Schleife (<em>loop</em>) im Verzeichnisbaum erzeugen; Befehle wie <code>find</code>, die den Baum ablaufen, kämen nie an ein Ende (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#find">103.3 › find</a>).</p>
+<p>Im nächsten Kasten steht <code>/dev/shm</code> für ein zweites Dateisystem, etwa eine eigene Partition oder einen USB-Stick:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln zweitname.txt /dev/shm/zweitname.txt</span></span>
+<span class="t-zeile t-aus">ln: failed to create hard link '/dev/shm/zweitname.txt' =&gt; 'zweitname.txt': Invalid cross-device link</span></code></pre></div>
+<p>Inode-Nummern gelten nur in ihrem Dateisystem; ein Eintrag dort kann nicht auf eine Inode hier zeigen: <code>Invalid cross-device link</code>.</p>
+<p>Auch ein Verzeichnis hat einen Linkzähler. <code>ls -ld</code> zeigt das Verzeichnis selbst statt seines Inhalts (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › ls</a>). Ein neues Verzeichnis hat auf ext4 und XFS den Linkzähler <code>2</code>: sein Name im Elternverzeichnis und der Eintrag <code>.</code> in ihm selbst. Das erwartet die Prüfung.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld mappe</span></span>
+<span class="t-zeile t-aus">drwxr-xr-x 1 anna anna 0 Nov 23 12:43 mappe</span></code></pre></div>
+<p>Der Kasten zeigt <code>1</code>, weil das Labor btrfs benutzt; btrfs zeigt bei Verzeichnissen immer <code>1</code>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Harter Link = zweiter Name für dieselbe Inode. Gleiche Inode-Nummer, Linkzähler zählt hoch, keine Verzeichnisse, kein Wechsel des Dateisystems.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="harte-links-hintergrund-ergaenzung">Harte Links: Hintergrund <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Linkzähler von Verzeichnissen.</strong> Jedes Unterverzeichnis erhöht den Zähler seines Elternverzeichnisses um 1, denn sein Eintrag <code>..</code> zeigt auf das Elternverzeichnis. Ein Verzeichnis mit drei Unterverzeichnissen hat also den Linkzähler 5 — wieder nur auf Dateisystemen wie ext4 und XFS, nicht auf btrfs.</li>
+<li><strong>Offene Dateien.</strong> Hat ein Programm eine Datei geöffnet, bleiben ihre Daten erhalten, bis es sie schließt — auch wenn der letzte Name schon gelöscht ist. So kann ein gelöschtes Protokoll noch Platz belegen, solange der Dienst läuft.</li>
+<li><strong>Neue Datei statt neuer Inhalt.</strong> <code>&gt;</code> und <code>&gt;&gt;</code> schreiben in die vorhandene Inode, die Änderung erscheint unter allen Namen. <code>sed -i</code> und manche Editoren schreiben dagegen eine neue Datei und benennen sie um. Danach hat der bearbeitete Name eine neue Inode, die anderen Namen behalten den alten Inhalt.</li>
+<li><strong>unlink.</strong> Die Funktion des Kernels, die <code>rm</code> aufruft, heißt <em>unlink</em>; so eine Funktion heißt Systemaufruf (<em>system call</em>). Der gleichnamige Befehl <code>unlink</code> ruft sie ebenfalls auf (<a href="#werkzeuge-rund-um-links-ergaenzung">Werkzeuge rund um Links</a>).</li>
+</ul>
+</section><h2 id="symbolisch" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Symbolische Links: ein Verweis auf einen Pfad</span></h2>
+<p><strong>Wo wir stehen.</strong> Ein symbolischer Link bringt Schritt 4 im <a href="#gesamtbild">Gesamtbild</a> ins Spiel: Seine Inode vom Typ <code>l</code> enthält einen Pfad, und mit ihm beginnt der Weg wieder bei Schritt 2. Labor-Gang: <a href="a104_ue_06-harte-und-symbolische-links.html">Übung 104.6.02</a>.</p>
+<p><strong>Kurz vorweg.</strong> Ein symbolischer Link ist eine eigene kleine Datei: ein Name im Verzeichnis, eine eigene Inode und als Inhalt der Pfad zum Ziel. Das Ziel selbst gehört nicht dazu. Du tippst <code>ln -s ZIEL LINKNAME</code> (<em>symbolic</em>); zwei Kurzformen am Ende des Abschnitts setzen nur den Linknamen von selbst.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ZIEL</code></td>
+<td><strong>Pfad</strong>, absolut oder relativ</td>
+<td>wird unverändert als Text in den Link geschrieben</td>
+<td>nur, indem du den Link neu anlegst (<a href="#erkennen">Erkennen und ändern</a>)</td>
+</tr>
+<tr>
+<td><code>LINKNAME</code></td>
+<td><strong>Eintrag</strong> im Verzeichnis</td>
+<td>der Name, über den du den Link öffnest</td>
+<td>ja, du wählst ihn</td>
+</tr>
+<tr>
+<td>Inode vom Typ <code>l</code></td>
+<td><strong>Datensatz</strong> des Links</td>
+<td>entsteht von selbst und enthält den Pfad</td>
+<td>nein</td>
+</tr>
+<tr>
+<td>Zieldatei</td>
+<td><strong>Datei</strong></td>
+<td>wird beim Öffnen gelesen; ihre Rechte zählen</td>
+<td>ihren Inhalt ja, auch über den Link</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Inhalt der Notiz' &gt; notiz.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln -s notiz.txt verweis.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -li notiz.txt verweis.txt</span></span>
+<span class="t-zeile t-aus">19863 -rw-r--r-- 1 anna anna 17 Nov 23 12:43 notiz.txt</span>
+<span class="t-zeile t-aus">19864 lrwxrwxrwx 1 anna anna  9 Nov 23 12:43 verweis.txt -&gt; notiz.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat verweis.txt</span></span>
+<span class="t-zeile t-aus">Inhalt der Notiz</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So erkennst du ihn in der Ausgabe</div><div class="legende-kopf"><span>Merkmal</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>l</code> als erstes Zeichen</div><div class="legende-text">Typ symbolischer Link</div></div><div class="legende-zeile"><div class="legende-ding"><code>-&gt; notiz.txt</code> hinter dem Namen</div><div class="legende-text">das Ziel</div></div><div class="legende-zeile"><div class="legende-ding">eine andere Inode-Nummer als <code>notiz.txt</code></div><div class="legende-text">eigene Datei, kein zweiter Name</div></div><div class="legende-zeile"><div class="legende-ding">Linkzähler von <code>notiz.txt</code> bleibt <code>1</code></div><div class="legende-text">ein symbolischer Link zählt nicht mit</div></div></div>
+<p><code>cat verweis.txt</code> zeigt den Inhalt von <code>notiz.txt</code>: Dem Pfad folgt der Kernel, <code>cat</code> merkt davon nichts. Nur wenige Befehle sehen den Link selbst an, etwa <code>ls -l</code> und <code>rm</code>.</p>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Die Größe eines symbolischen Links ist die Länge seines Zielpfads, hier 9 Zeichen für <code>notiz.txt</code>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>symbolischer Link</strong> ist eine eigene Datei vom Typ <code>l</code>, die einen Pfad zu ihrem <strong>Ziel</strong> enthält. Er hat eine eigene Inode, zählt beim Ziel nicht mit und funktioniert nur, solange es das Ziel unter diesem Pfad gibt.</p>
+</blockquote>
+<p><strong>Rechte eines Links.</strong> Sie lauten immer <code>rwxrwxrwx</code> und bedeuten nichts: Beim Zugriff prüft Linux die Rechte des <strong>Ziels</strong>.</p>
+<p>Was harte Links nicht können, können symbolische. Zuerst über eine Dateisystemgrenze, wieder mit <code>/dev/shm</code> als zweitem Dateisystem:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'liegt im Arbeitsspeicher' &gt; /dev/shm/zettel.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln -s /dev/shm/zettel.txt zettel.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat zettel.txt</span></span>
+<span class="t-zeile t-aus">liegt im Arbeitsspeicher</span></code></pre></div>
+<p>Der Link speichert nur einen Pfad; in welchem Dateisystem das Ziel liegt, ist gleich. Dann auf ein Verzeichnis:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln -s mappe abkuerzung</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch abkuerzung/test.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls mappe</span></span>
+<span class="t-zeile t-aus">test.txt</span></code></pre></div>
+<p><code>touch abkuerzung/test.txt</code> legt die Datei tatsächlich in <code>mappe</code> an.</p>
+<p><strong>ln ohne Linknamen.</strong> Fehlt der Linkname, entsteht der Link im aktuellen Verzeichnis und heißt wie der letzte Teil des Zielpfads; bei <code>/etc/hostname</code>, der Datei mit dem Rechnernamen, also <code>hostname</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln -s /etc/hostname</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l hostname</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 anna anna 13 Nov 23 12:43 hostname -&gt; /etc/hostname</span></code></pre></div>
+<p>Mit einem Verzeichnis als letztem Argument entsteht der Link darin: <code>ln -s /etc/hostname mappe/</code> legt <code>mappe/hostname</code> an. Ohne <code>-s</code> gilt beides genauso, nur eben für harte Links.</p>
+<h2 id="verwaist" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Verwaiste Links und relative Ziele</span></h2>
+<p><strong>Wo wir stehen.</strong> Hier scheitert der zweite Durchlauf im <a href="#gesamtbild">Gesamtbild</a>: Schritt 4 liefert einen Pfad, aber Schritt 2 findet keinen Eintrag dazu. Labor-Gang: <a href="a104_ue_06-harte-und-symbolische-links.html">Übung 104.6.04</a>.</p>
+<p>Ein symbolischer Link kennt nur den <strong>Pfad</strong> seines Ziels. Verschwindet das Ziel, bleibt der Link stehen und zeigt ins Leere:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm notiz.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l verweis.txt</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 anna anna 9 Nov 23 12:43 verweis.txt -&gt; notiz.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat verweis.txt</span></span>
+<span class="t-zeile t-aus">cat: verweis.txt: No such file or directory</span></code></pre></div>
+<p><code>ls -l</code> zeigt <code>verweis.txt</code> unverändert; erst beim Öffnen kommt <code>No such file or directory</code>. So ein Link heißt <strong>verwaist</strong> (<em>dangling</em> oder <em>broken</em>); <code>ls</code> mit Farbausgabe hebt ihn meist rot hervor. Beim <a href="#hart">harten Link</a> blieben die Daten nach <code>rm bericht.txt</code> erreichbar, weil der zweite Name auf die Inode zeigte. Der symbolische Link zeigt auf einen Namen: Ist der Name weg, ist der Weg weg.</p>
+<h3 id="relative-und-absolute-ziele">Relative und absolute Ziele</h3>
+<p><strong>Kurz vorweg.</strong> Der Link speichert das Ziel genau so, wie du es tippst, und liest einen relativen Pfad später ab seinem eigenen Ort (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#pfade">103.3 › Pfade</a>). Ein relatives Ziel tippst du deshalb so, wie es vom Link aus aussieht. Labor-Gang: <a href="a104_ue_06-harte-und-symbolische-links.html">Übung 104.6.06</a>.</p>
+<p>Dieselbe Datei <code>daten.txt</code> in vier Schreibweisen, gelesen von einem Link in <code>unter/</code>:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Schreibweise</th>
+<th>Art</th>
+<th>aus <code>unter/</code> gelesen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>daten.txt</code></td>
+<td>relativ, ab dem Verzeichnis des Links</td>
+<td><code>unter/daten.txt</code> — gibt es nicht</td>
+</tr>
+<tr>
+<td><code>../daten.txt</code></td>
+<td>relativ; <code>..</code> geht eine Ebene hinauf</td>
+<td><code>lerntext1046/daten.txt</code> — trifft</td>
+</tr>
+<tr>
+<td><code>~/lerntext1046/daten.txt</code></td>
+<td>Kurzform: <code>~</code> ist das Home-Verzeichnis; die Shell setzt beim Tippen den absoluten Pfad ein</td>
+<td>gespeichert wird die Zeile darunter</td>
+</tr>
+<tr>
+<td><code>/home/BENUTZER/lerntext1046/daten.txt</code></td>
+<td>absolut</td>
+<td>trifft von überall</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="schema">
+<svg viewBox="0 0 680 490" role="img" aria-label="Zwei Verzeichnisbäume untereinander. Oben, vorher: In /home/anna liegt lerntext1046 mit daten.txt und dem Unterverzeichnis unter. In unter liegen drei symbolische Links. absolut.txt enthält /home/anna/lerntext1046/daten.txt und trifft daten.txt. richtig.txt enthält ../daten.txt; gelesen ab unter geht es eine Ebene hinauf und trifft daten.txt. falsch.txt enthält daten.txt; gelesen ab unter sucht es unter/daten.txt, die fehlt, der Link zeigt ins Leere. Unten, nach mv unter/absolut.txt unter/richtig.txt Punkt: absolut.txt und richtig.txt liegen jetzt direkt in lerntext1046. absolut.txt trifft weiter daten.txt. richtig.txt enthält weiter ../daten.txt; gelesen ab lerntext1046 geht es hinauf nach /home/anna und sucht /home/anna/daten.txt, die fehlt, der Link zeigt ins Leere. falsch.txt in unter zeigt weiter ins Leere.">
+<defs>
+<marker id="pfeil1046ziel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker>
+<marker id="pfeil1046zielgrau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8D96AC"/></marker>
+</defs>
+<g font-family="sans-serif" font-size="12" fill="#C4CAD9">
+<text x="20" y="20">vorher: alle drei Links liegen in unter/</text>
+<text x="560" y="20">Ergebnis</text>
+<text x="20" y="260">danach:</text>
+<text x="560" y="260">Ergebnis</text>
+</g>
+<text x="80" y="260" font-family="monospace" font-size="12" fill="#E9AE93">mv unter/absolut.txt unter/richtig.txt .</text>
+<line x1="20" y1="232" x2="660" y2="232" stroke="#5E6A80" stroke-width="1"/>
+<g fill="none" stroke-width="1.5">
+<rect x="64" y="78" width="78" height="20" rx="4" stroke="#C9A24B"/>
+<rect x="84" y="188" width="116" height="20" rx="4" stroke="#5E6A80" stroke-dasharray="4 3"/>
+<rect x="44" y="296" width="112" height="20" rx="4" stroke="#5E6A80" stroke-dasharray="4 3"/>
+<rect x="64" y="340" width="78" height="20" rx="4" stroke="#C9A24B"/>
+<rect x="84" y="450" width="116" height="20" rx="4" stroke="#5E6A80" stroke-dasharray="4 3"/>
+</g>
+<g font-family="monospace" font-size="12" fill="#E8EDF5">
+<text x="30" y="48" fill="#C4CAD9">/home/anna/</text>
+<text x="50" y="70">lerntext1046/</text>
+<text x="70" y="92">daten.txt</text>
+<text x="70" y="114">unter/</text>
+<text x="90" y="136">absolut.txt<tspan fill="#C4CAD9">&#160;-&gt; /home/anna/lerntext1046/daten.txt</tspan></text>
+<text x="90" y="158">richtig.txt<tspan fill="#C4CAD9">&#160;-&gt; ../daten.txt</tspan></text>
+<text x="90" y="180">falsch.txt<tspan fill="#C4CAD9">&#160;-&gt; daten.txt</tspan></text>
+<text x="90" y="202" fill="#8D96AC">daten.txt</text>
+<text x="30" y="288" fill="#C4CAD9">/home/anna/</text>
+<text x="50" y="310" fill="#8D96AC">daten.txt</text>
+<text x="50" y="332">lerntext1046/</text>
+<text x="70" y="354">daten.txt</text>
+<text x="70" y="376">absolut.txt<tspan fill="#C4CAD9">&#160;-&gt; /home/anna/lerntext1046/daten.txt</tspan></text>
+<text x="70" y="398">richtig.txt<tspan fill="#C4CAD9">&#160;-&gt; ../daten.txt</tspan></text>
+<text x="70" y="420">unter/</text>
+<text x="90" y="442">falsch.txt<tspan fill="#C4CAD9">&#160;-&gt; daten.txt</tspan></text>
+<text x="90" y="464" fill="#8D96AC">daten.txt</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#8D96AC">
+<text x="162" y="202">fehlt</text>
+<text x="122" y="310">fehlt</text>
+<text x="162" y="464">fehlt</text>
+<text x="560" y="180">ins Leere</text>
+<text x="560" y="398">ins Leere</text>
+<text x="560" y="442">ins Leere</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C9A24B">
+<text x="560" y="136">trifft</text>
+<text x="560" y="158">trifft</text>
+<text x="560" y="376">trifft</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="506" y="116">ab unter/ hinauf</text>
+<text x="291" y="191">ab unter/</text>
+<text x="506" y="336">ab lerntext1046/ hinauf</text>
+<text x="291" y="453">ab unter/</text>
+</g>
+<g fill="none" stroke-width="1.5">
+<path d="M446 132 H470 V94 H146" stroke="#C4CAD9" marker-end="url(#pfeil1046ziel)"/>
+<path d="M296 154 H500 V84 H146" stroke="#C4CAD9" marker-end="url(#pfeil1046ziel)"/>
+<path d="M264 176 H285 V198 H204" stroke="#8D96AC" stroke-dasharray="4 3" marker-end="url(#pfeil1046zielgrau)"/>
+<path d="M426 372 H470 V352 H146" stroke="#C4CAD9" marker-end="url(#pfeil1046ziel)"/>
+<path d="M276 394 H500 V306 H160" stroke="#8D96AC" stroke-dasharray="4 3" marker-end="url(#pfeil1046zielgrau)"/>
+<path d="M264 438 H285 V460 H204" stroke="#8D96AC" stroke-dasharray="4 3" marker-end="url(#pfeil1046zielgrau)"/>
+</g>
+</svg>
+<figcaption>Ein relatives Ziel liest der Link ab seinem eigenen Ort. Oben liegt richtig.txt in unter/, ../ führt hinauf nach lerntext1046/ und trifft. Unten liegt richtig.txt eine Ebene höher, ../ führt nach /home/anna/, und dort fehlt daten.txt. Der absolute Pfad trifft an beiden Orten. Gold: die Datei, die der Link trifft. Grau gestrichelt: ins Leere.</figcaption>
+</figure>
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Daten' &gt; daten.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir unter</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln -s daten.txt unter/falsch.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat unter/falsch.txt</span></span>
+<span class="t-zeile t-aus">cat: unter/falsch.txt: No such file or directory</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln -s ../daten.txt unter/richtig.txt</span></span></code></pre></div>
+<ul>
+<li><code>falsch.txt</code>: <code>ln</code> speichert den Text <code>daten.txt</code>. Der Link liegt in <code>unter</code>, also sucht Linux <code>unter/daten.txt</code>; der Link ist von Anfang an verwaist.</li>
+<li><code>richtig.txt</code>: <code>../daten.txt</code> geht von <code>unter</code> eine Ebene hinauf und trifft.</li>
+</ul>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat unter/richtig.txt</span></span>
+<span class="t-zeile t-aus">Daten</span></code></pre></div>
+<p>Jetzt ein Link mit absolutem Ziel; danach werden beide Links eine Ebene hinauf verschoben (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#cp-mv">103.3 › mv</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln -s ~/lerntext1046/daten.txt unter/absolut.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mv unter/absolut.txt unter/richtig.txt .</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat absolut.txt</span></span>
+<span class="t-zeile t-aus">Daten</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat richtig.txt</span></span>
+<span class="t-zeile t-aus">cat: richtig.txt: No such file or directory</span></code></pre></div>
+<p><code>absolut.txt</code> enthält <code>/home/BENUTZER/lerntext1046/daten.txt</code> und trifft weiter. <code>richtig.txt</code> ist verwaist: <code>../daten.txt</code> zeigt von <code>lerntext1046</code> aus auf <code>/home/BENUTZER/daten.txt</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>bleibt gültig, wenn …</th>
+<th>geht kaputt, wenn …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>absolut (<code>/home/BENUTZER/…</code>)</td>
+<td>der Link in ein anderes Verzeichnis verschoben wird</td>
+<td>das Ziel verschoben wird, oder der ganze Baum an anderer Stelle erscheint</td>
+</tr>
+<tr>
+<td>relativ (<code>../daten.txt</code>)</td>
+<td>Link und Ziel <strong>gemeinsam</strong> verschoben werden, auch als ganzer Baum</td>
+<td>der Link allein in ein anderes Verzeichnis verschoben wird, oder das Ziel</td>
+</tr>
+</tbody>
+</table></div>
+<p>Am selben Ort umbenennen schadet keinem von beiden.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>ln -s daten.txt unter/link</code> zeigt auf <code>unter/daten.txt</code>, nicht auf die Datei neben dir. Ein relatives Ziel schreibt man so, wie es vom <strong>Ort des Links</strong> aus aussieht.</p>
+</blockquote>
+<h2 id="erkennen" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Links erkennen, löschen und ändern</span></h2>
+<p><strong>Wo wir stehen.</strong> Löschen, Verschieben und Ersetzen wirken auf Einträge, also auf Schritt 2 im <a href="#gesamtbild">Gesamtbild</a>. Labor-Gang: <a href="a104_ue_06-harte-und-symbolische-links.html">Übung 104.6.05</a>.</p>
+<p><strong>Kurz vorweg.</strong> Zum Löschen tippst du <code>rm LINKNAME</code>, zum Umbiegen <code>ln -sf ZIEL LINKNAME</code>; <code>mv</code> verschiebt den Link. Alle drei wirken auf den Eintrag des Links, nie auf das Ziel. Die Art eines Links erkennst du an <code>ls -l</code> und <code>ls -i</code>; der Vergleich unten sammelt die Merkmale.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln -s daten.txt zeiger.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm zeiger.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat daten.txt</span></span>
+<span class="t-zeile t-aus">Daten</span></code></pre></div>
+<p><code>daten.txt</code> ist unberührt. Für harte Links gilt dasselbe: <code>rm</code> entfernt einen Namen, und die Daten bleiben, solange es noch einen gibt. Einen harten Link darf man im selben Dateisystem beliebig verschieben, er zeigt ja auf die Inode. Über eine Dateisystemgrenze kopiert <code>mv</code> die Daten und löscht den alten Namen; danach sind es zwei unabhängige Dateien.</p>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Mit einem Schrägstrich am Ende folgt <code>rm</code> dem Link. <code>rm -r abkuerzung/</code> würde den <strong>Inhalt</strong> von <code>mappe</code> löschen.</p>
+<p>Die beiden Arten im Vergleich:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Merkmal</th>
+<th>harter Link</th>
+<th>symbolischer Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anlegen</td>
+<td><code>ln ZIEL LINKNAME</code></td>
+<td><code>ln -s ZIEL LINKNAME</code></td>
+</tr>
+<tr>
+<td>Typzeichen in <code>ls -l</code></td>
+<td>wie das Ziel, meist <code>-</code></td>
+<td><code>l</code></td>
+</tr>
+<tr>
+<td>Pfeil <code>-&gt;</code> in <code>ls -l</code></td>
+<td>nein</td>
+<td>ja, mit dem Ziel</td>
+</tr>
+<tr>
+<td>Inode-Nummer (<code>ls -i</code>)</td>
+<td>dieselbe wie das Ziel</td>
+<td>eine eigene</td>
+</tr>
+<tr>
+<td>Linkzähler des Ziels</td>
+<td>steigt</td>
+<td>bleibt</td>
+</tr>
+<tr>
+<td>auf Verzeichnisse</td>
+<td>nein</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>über Dateisystemgrenzen</td>
+<td>nein</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>Ziel wird gelöscht</td>
+<td>Daten bleiben erreichbar</td>
+<td>Link ist verwaist</td>
+</tr>
+<tr>
+<td>Rechte</td>
+<td>dieselben wie das Ziel (eine Inode)</td>
+<td><code>rwxrwxrwx</code>, es zählen die des Ziels</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Link ersetzen.</strong> Einen vorhandenen Namen überschreibt <code>ln</code> nicht von selbst; mit <strong><code>-f</code></strong> (<em>force</em>) löscht es ihn vorher:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln -s daten.txt aktuell.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Neue Daten' &gt; daten2.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln -s daten2.txt aktuell.txt</span></span>
+<span class="t-zeile t-aus">ln: failed to create symbolic link 'aktuell.txt': File exists</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln -sf daten2.txt aktuell.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l aktuell.txt</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 anna anna 10 Nov 23 12:43 aktuell.txt -&gt; daten2.txt</span></code></pre></div>
+<p>Ohne <code>-f</code> scheitert <code>ln</code> mit <code>File exists</code>; <code>ln -sf</code> biegt <code>aktuell.txt</code> auf <code>daten2.txt</code> um.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>-f</code> fragt nicht und löscht <strong>jeden</strong> vorhandenen Namen, auch eine normale Datei. <code>ln -sf ZIEL wichtig.txt</code> ersetzt eine Datei <code>wichtig.txt</code> durch einen Link — ihr Inhalt ist weg.</p>
+</blockquote>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>ln ZIEL LINKNAME</code></div><div class="legende-text">harter Link</div></div><div class="legende-zeile"><div class="legende-ding"><code>ln -s ZIEL LINKNAME</code></div><div class="legende-text">symbolischer Link</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>ln -s ZIEL</code></div><div class="legende-text">Link im aktuellen Verzeichnis, Name wie das Ziel <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>ln -s ZIEL VERZ/</code></div><div class="legende-text">Link im Verzeichnis <code>VERZ</code>, Name wie das Ziel <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>ln -sf ZIEL LINKNAME</code></div><div class="legende-text">vorhandenen Namen ersetzen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>ls -i</code></div><div class="legende-text">Inode-Nummer anzeigen</div></div><div class="legende-zeile"><div class="legende-ding"><code>ls -l</code></div><div class="legende-text">Typ <code>l</code>, Ziel hinter <code>-&gt;</code>, Linkzähler direkt hinter den Rechten</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>ls -ld VERZ</code></div><div class="legende-text">Linkzähler eines Verzeichnisses (neu: 2) <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Gleiche Inode-Nummer = harte Links. Typ <code>l</code> und Pfeil = symbolischer Link. <code>rm LINKNAME</code> löscht nie das Ziel.</p>
+</blockquote>
+<h2 id="kopieren" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Kopieren oder verlinken</span></h2>
+<p><strong>Wo wir stehen.</strong> Hier entstehen drei der vier Dateien aus dem Schema im <a href="#gesamtbild">Gesamtbild</a>; <code>daten.txt</code> stammt aus <a href="#relative-und-absolute-ziele">Relative und absolute Ziele</a>. Labor-Gang: <a href="a104_ue_06-harte-und-symbolische-links.html">Übung 104.6.03</a>.</p>
+<p><strong>Kurz vorweg.</strong> <code>cp</code> macht eine neue Datei, <code>ln</code> einen zweiten Namen, <code>ln -s</code> einen Verweis. Zunächst liefern alle drei denselben Inhalt; der Unterschied zeigt sich, wenn sich <code>daten.txt</code> ändert. Was du wann nimmst, sagt die Tabelle am Ende.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp daten.txt kopie.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln daten.txt hartlink.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ln -s daten.txt symlink.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'geändert' &gt;&gt; daten.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat kopie.txt hartlink.txt symlink.txt</span></span>
+<span class="t-zeile t-aus">Daten</span>
+<span class="t-zeile t-aus">Daten</span>
+<span class="t-zeile t-aus">geändert</span>
+<span class="t-zeile t-aus">Daten</span>
+<span class="t-zeile t-aus">geändert</span></code></pre></div>
+<p><code>cp</code> legt eine neue Inode mit eigenen Daten an (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#cp-mv">103.3 › cp</a>); die Kopie bleibt beim alten Stand. Harter und symbolischer Link zeigen den Nachtrag <code>geändert</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -li daten.txt kopie.txt hartlink.txt symlink.txt</span></span>
+<span class="t-zeile t-aus">19869 -rw-r--r-- 2 anna anna 16 Nov 23 12:43 daten.txt</span>
+<span class="t-zeile t-aus">19869 -rw-r--r-- 2 anna anna 16 Nov 23 12:43 hartlink.txt</span>
+<span class="t-zeile t-aus">19878 -rw-r--r-- 1 anna anna  6 Nov 23 12:43 kopie.txt</span>
+<span class="t-zeile t-aus">19879 lrwxrwxrwx 1 anna anna  9 Nov 23 12:43 symlink.txt -&gt; daten.txt</span></code></pre></div>
+<p><code>daten.txt</code> und <code>hartlink.txt</code> teilen eine Inode mit Linkzähler <code>2</code>; <code>kopie.txt</code> und <code>symlink.txt</code> haben je eine eigene.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Kopie</th>
+<th>harter Link</th>
+<th>symbolischer Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eigene Daten</td>
+<td>ja, doppelter Platz</td>
+<td>nein</td>
+<td>nein</td>
+</tr>
+<tr>
+<td>Änderung an <code>daten.txt</code> sichtbar</td>
+<td>nein</td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>übersteht Löschen von <code>daten.txt</code></td>
+<td>ja</td>
+<td>ja</td>
+<td>nein</td>
+</tr>
+<tr>
+<td>nimm es, wenn …</td>
+<td>eine unabhängige Fassung entstehen soll, etwa eine Sicherung</td>
+<td>ein zweiter Name im selben Dateisystem reicht</td>
+<td>über Dateisysteme hinweg, auf Verzeichnisse oder so, dass man in <code>ls -l</code> sieht, wohin es geht</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Ein harter Link ist <strong>keine Sicherung</strong>. Wer über einen Namen den Inhalt leert oder ändert, etwa mit <code>&gt;</code>, ändert ihn für alle Namen.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="cp-und-symbolische-links-ergaenzung"><code>cp</code> und symbolische Links <span class="merker-erg">Ergänzung</span></h3>
+<p><code>cp</code> ohne <code>-r</code> folgt einem symbolischen Link und kopiert den <strong>Inhalt</strong> des Ziels. Den Link selbst kopiert <code>cp -d</code> (oder <code>-P</code>). <code>cp -a</code> und <code>cp -r</code> erhalten symbolische Links von selbst (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#cp-mv">103.3 › cp</a>).</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp symlink.txt neu1.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp -d symlink.txt neu2.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l neu1.txt neu2.txt</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 16 Nov 23 12:43 neu1.txt</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 anna anna  9 Nov 23 12:43 neu2.txt -&gt; daten.txt</span></code></pre></div>
+<p><code>neu1.txt</code> ist eine normale Datei mit dem Inhalt von <code>daten.txt</code>. <code>neu2.txt</code> ist wieder ein Link, <code>-&gt; daten.txt</code>.</p>
+</section><h2 id="systemverwaltung" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Links in der Systemverwaltung</span></h2>
+<p><strong>Wo wir stehen.</strong> Die Links eines Systems arbeiten über Schritt 4 im <a href="#gesamtbild">Gesamtbild</a>, auch über mehrere Links hintereinander.</p>
+<p><strong>Kurz vorweg.</strong> Alle Beispiele folgen einem Muster: Ein fester Name ist ein symbolischer Link auf die gerade gültige Datei, und ein Wechsel ist ein umgebogener Link. Diese Links setzt fast immer ein Werkzeug, oft schon das Paket beim Installieren.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/bin</code> → <code>usr/bin</code>, ebenso <code>/lib</code>, <code>/sbin</code>; <code>/var/run</code> → <code>/run</code></td>
+<td><strong>Link</strong> auf ein Verzeichnis</td>
+<td><strong>Kompatibilität:</strong> Die Programme liegen heute in <code>/usr</code>, Laufzeitdaten in <code>/run</code>; alte Pfade wie <code>/bin/ls</code> gelten weiter (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#zweite-namen">104.7 › Zweite Namen</a>)</td>
+<td>nein, das System bringt ihn mit</td>
+</tr>
+<tr>
+<td><code>libz.so.1</code> → <code>libz.so.1.2.13</code></td>
+<td><strong>Link</strong> auf eine Bibliothek</td>
+<td><strong>Versionen:</strong> Programme verlangen den kurzen Namen; nach einem Update zeigt er auf die neue Datei</td>
+<td>nein; ihn bringt das Paket mit oder setzt <code>ldconfig</code> (<a href="a102_lt_03-shared-libraries-verwalten.html#ldconfig">102.3 › ldconfig</a>), beim Update von selbst</td>
+</tr>
+<tr>
+<td><code>/etc/localtime</code> → <code>/usr/share/zoneinfo/…</code></td>
+<td><strong>Link</strong> auf eine Zonendatei</td>
+<td><strong>Auswahl:</strong> die Zeitzone</td>
+<td>nicht von Hand; das tut ein Werkzeug wie <code>timedatectl</code> (<a href="a107_lt_03-lokalisierung-und-internationalisierung.html#timedatectl">107.3 › timedatectl</a>)</td>
+</tr>
+<tr>
+<td><code>/usr/bin/editor</code> → <code>/etc/alternatives/editor</code> → Editor</td>
+<td><strong>Kette</strong> aus zwei Links</td>
+<td><strong>Auswahl:</strong> der systemweite Standardeditor unter Debian</td>
+<td>nur den mittleren, mit <code>update-alternatives</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Die ersten drei Zeilen der Übersicht auf einem frischen System:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /bin /lib /sbin</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 7 Nov 15 06:25 /bin -&gt; usr/bin</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 7 Nov 15 06:25 /lib -&gt; usr/lib</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 8 Nov 15 06:25 /sbin -&gt; usr/sbin</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /usr/lib/*/libz.so.1</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 14 Nov  5  2022 /usr/lib/aarch64-linux-gnu/libz.so.1 -&gt; libz.so.1.2.13</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /etc/localtime</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 33 Nov 16 16:57 /etc/localtime -&gt; /usr/share/zoneinfo/Europe/Berlin</span></code></pre></div>
+<p>Alle drei: <code>l</code> vorn, das Ziel hinter <code>-&gt;</code>. Das <code>*</code> steht für das Verzeichnis der Rechnerarchitektur, etwa <code>x86_64-linux-gnu</code> (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#globbing">103.3 › Globbing</a>).</p>
+<p>Ein Link kann auf einen Link zeigen. So wählt Debian Standardprogramme aus, etwa den Editor (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#andere-editoren">103.8 › Standardeditor</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /usr/bin/editor /etc/alternatives/editor</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 18 Feb 16  2025 /etc/alternatives/editor -&gt; /usr/bin/vim.basic</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 24 Feb 16  2025 /usr/bin/editor -&gt; /etc/alternatives/editor</span></code></pre></div>
+<p><code>ls -l</code> sortiert nach dem Namen; die Kette liest du deshalb von unten nach oben. Das Schema legt sie in Laufrichtung:</p>
+<figure class="schema">
+<svg viewBox="0 0 680 262" role="img" aria-label="Die Alternativen-Kette unter Debian, von links nach rechts. Ein Programm ruft editor auf. Das führt zu /usr/bin/editor, dem festen Namen, einem Link. Er zeigt mit Schritt 4 auf /etc/alternatives/editor, die Auswahl, ebenfalls ein Link. Dieser zeigt mit Schritt 4 auf /usr/bin/vim.basic, den eingestellten Editor, ein Programm. Oben der Befehl sudo update-alternatives --config editor, den du als root aufrufst; sein Pfeil zeigt auf das mittlere Glied: Er biegt nur /etc/alternatives/editor um. Unten gestrichelt: Nach dem Umbiegen zeigt der mittlere Link auf einen anderen Editor. Programme rufen weiter editor auf.">
+<defs>
+<marker id="pfeil1046alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker>
+<marker id="pfeil1046altgrau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8D96AC"/></marker>
+<marker id="pfeil1046altrot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E9AE93"/></marker>
+</defs>
+<g fill="none" stroke-width="2">
+<rect x="225" y="20" width="300" height="50" rx="5" stroke="#E9AE93"/>
+<rect x="95" y="110" width="140" height="50" rx="5" stroke="#5E6A80"/>
+<rect x="275" y="110" width="200" height="50" rx="5" stroke="#7FC8A9"/>
+<rect x="515" y="110" width="150" height="50" rx="5" stroke="#C9A24B"/>
+<rect x="515" y="190" width="150" height="32" rx="5" stroke="#5E6A80" stroke-dasharray="4 3" stroke-width="1.5"/>
+</g>
+<g font-family="monospace" text-anchor="middle" fill="#E8EDF5">
+<text x="375" y="41" font-size="11" fill="#E9AE93">sudo update-alternatives --config editor</text>
+<text x="165" y="131" font-size="12">/usr/bin/editor</text>
+<text x="375" y="131" font-size="12">/etc/alternatives/editor</text>
+<text x="590" y="131" font-size="12">/usr/bin/vim.basic</text>
+<text x="44" y="140" font-size="13">editor</text>
+</g>
+<g font-family="sans-serif" font-size="10" text-anchor="middle" fill="#C4CAD9">
+<text x="375" y="59">du rufst es auf, als root</text>
+<text x="165" y="149">fester Name · Link</text>
+<text x="375" y="149">die Auswahl · Link</text>
+<text x="590" y="149">eingestellter Editor</text>
+<text x="44" y="120">Aufruf</text>
+<text x="590" y="210">anderer Editor</text>
+</g>
+<g fill="none" stroke-width="1.5">
+<path d="M72 135 H93" stroke="#C4CAD9" marker-end="url(#pfeil1046alt)"/>
+<path d="M235 135 H273" stroke="#C4CAD9" marker-end="url(#pfeil1046alt)"/>
+<path d="M475 135 H513" stroke="#C4CAD9" marker-end="url(#pfeil1046alt)"/>
+<path d="M375 70 V108" stroke="#E9AE93" marker-end="url(#pfeil1046altrot)"/>
+<path d="M430 160 V206 H513" stroke="#8D96AC" stroke-dasharray="4 3" marker-end="url(#pfeil1046altgrau)"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="254" y="127" text-anchor="middle">④</text>
+<text x="494" y="127" text-anchor="middle">④</text>
+<text x="385" y="94">biegt nur den mittleren Link um</text>
+<text x="420" y="198" text-anchor="end">nach dem Umbiegen</text>
+<text x="340" y="248" text-anchor="middle">Programme rufen immer editor auf; was dahinter läuft, entscheidet der mittlere Link.</text>
+</g>
+</svg>
+<figcaption>Die Alternativen-Kette in Laufrichtung. Der Kernel folgt beiden Links nacheinander, jedes Mal mit Schritt 4 aus dem Gesamtbild. Rot: der Befehl, den du aufrufst. Grün: der einzige Link, der sich ändert. Grau: wird nur gelesen. Gold: das Programm, das am Ende läuft.</figcaption>
+</figure>
+
+<p><strong>Was von selbst passiert, was du selbst tust.</strong> Installiert ein Paket einen Editor, meldet es ihn von selbst bei <code>update-alternatives</code> an. Ohne deine Wahl zeigt der mittlere Link auf den Editor mit dem höchsten Vorrang (<em>priority</em>). Einen anderen wählst du so:</p>
+<p><strong>Handgriffe im Alltag (Debian):</strong></p>
+<ol>
+<li><code>sudo update-alternatives --config editor</code> aufrufen; <code>sudo</code> führt den Befehl als root aus (Lernziel 110.1). Die Liste markiert den eingestellten Editor mit <code>*</code>.</li>
+<li>Die Nummer des gewünschten Editors tippen. Danach zeigt <code>/etc/alternatives/editor</code> auf ihn, und jedes Programm, das <code>editor</code> aufruft, bekommt ihn.</li>
+</ol>
+<p>Eigene Links biegst du ebenso mit <code>ln -sf ZIEL LINKNAME</code> um (<a href="#erkennen">Link ersetzen</a>). Die Links des Systems überlässt du Paketverwaltung, <code>ldconfig</code> und <code>update-alternatives</code>.</p>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian legt Bibliotheken in ein Verzeichnis je Architektur, etwa <code>/usr/lib/x86_64-linux-gnu</code>. Red Hat und Rocky legen 64-Bit-Bibliotheken nach <code>/usr/lib64</code>; dort heißt der Pfad <code>/usr/lib64/libz.so.1</code>. Das System der Alternativen über <code>/etc/alternatives</code> gibt es auf beiden; der Befehl heißt auf Debian <code>update-alternatives</code>, auf Red Hat <code>alternatives</code>. Einen Link <code>/usr/bin/editor</code> gibt es nur auf Debian.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>In der Systemverwaltung sorgen symbolische Links für drei Dinge: alte Pfade bleiben gültig, Versionen lassen sich wechseln, eine Auswahl ist ein umgebogener Link.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="werkzeuge-rund-um-links-ergaenzung">Werkzeuge rund um Links <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>readlink LINKNAME</code></div><div class="legende-text">das gespeicherte Ziel ausgeben <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>readlink -f LINKNAME</code>, <code>realpath LINKNAME</code></div><div class="legende-text">den endgültigen Pfad nach allen Links ausgeben; beide liefern dasselbe; du tippst <code>readlink -f</code> <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>find . -samefile DATEI</code>, <code>find . -inum N</code></div><div class="legende-text">alle harten Links zu einer Datei finden <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>find . -xtype l</code></div><div class="legende-text">verwaiste symbolische Links finden (<code>-type l</code> findet alle, <a href="a103_lt_03-grundlegende-dateiverwaltung.html#find">103.3 › find</a>) <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>ln -sfn ZIEL LINKNAME</code></div><div class="legende-text">einen Link auf ein <strong>Verzeichnis</strong> ersetzen; ohne <code>-n</code> legt <code>ln</code> den neuen Link im alten Zielverzeichnis an <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>ln -r -s ZIEL LINKNAME</code></div><div class="legende-text">relatives Ziel selbst ausrechnen lassen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>ln -v</code>, <code>ln -i</code></div><div class="legende-text">jeden Link melden, vor dem Ersetzen fragen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>unlink NAME</code></div><div class="legende-text">genau einen Namen entfernen, wie <code>rm</code> ohne Optionen; der Befehl ruft den gleichnamigen Systemaufruf <em>unlink</em> auf <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>stat -c '%h %i %n' DATEI</code></div><div class="legende-text">Linkzähler und Inode-Nummer ausgeben (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#chmod">104.5 › stat</a>) <span class="merker-erg">Ergänzung</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">readlink -f /usr/bin/editor</span></span>
+<span class="t-zeile t-aus">/usr/bin/vim.basic</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find . -samefile daten.txt</span></span>
+<span class="t-zeile t-aus">./daten.txt</span>
+<span class="t-zeile t-aus">./hartlink.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find . -xtype l</span></span>
+<span class="t-zeile t-aus">./verweis.txt</span>
+<span class="t-zeile t-aus">./unter/falsch.txt</span>
+<span class="t-zeile t-aus">./richtig.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">stat -c '%h %i %n' daten.txt</span></span>
+<span class="t-zeile t-aus">2 19869 daten.txt</span></code></pre></div>
+<ul>
+<li><code>readlink -f</code>: folgt der ganzen Kette bis zur echten Datei.</li>
+<li><code>-samefile</code>: findet alle Namen derselben Inode.</li>
+<li><code>-xtype l</code>: findet Links, deren Ziel fehlt: die drei verwaisten aus diesem Text.</li>
+<li><code>%h</code> und <code>%i</code>: <code>%h</code> ist der Linkzähler, <code>%i</code> die Inode-Nummer.</li>
+</ul>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Reihenfolge der Argumente vertauschen.</strong> — Erst das, was es schon gibt, dann der neue Name: <code>ln -s ZIEL LINKNAME</code>. Wie bei <code>cp quelle ziel</code>, nur heißt bei <code>ln</code> das erste Argument „Ziel“.</li>
+<li><strong><code>ln</code> und <code>ln -s</code> verwechseln.</strong> — Ohne <code>-s</code> entsteht ein harter Link.</li>
+<li><strong>Einen harten Link für eine Kopie halten.</strong> — Beide Namen teilen dieselben Daten; eine Änderung trifft beide.</li>
+<li><strong>Original und harten Link unterscheiden wollen.</strong> — Es gibt keinen Unterschied; alle Namen sind gleichwertig.</li>
+<li><strong>Harte Links über Dateisystemgrenzen oder auf Verzeichnisse.</strong> — <code>Invalid cross-device link</code> bzw. <code>hard link not allowed for directory</code>; dafür gibt es <code>ln -s</code>.</li>
+<li><strong>Relatives Ziel vom aktuellen Verzeichnis aus denken.</strong> — Es gilt ab dem Verzeichnis des Links.</li>
+<li><strong>Glauben, <code>rm LINKNAME</code> lösche das Ziel.</strong> — Es löscht nur den Link.</li>
+<li><strong><code>ln -sf</code> auf einen Namen, hinter dem eine echte Datei steht.</strong> — <code>-f</code> löscht sie ohne Rückfrage.</li>
+<li><strong>Die Rechte <code>rwxrwxrwx</code> eines Links für echt halten.</strong> — Es zählen die Rechte des Ziels.</li>
+<li><strong>Glauben, ein symbolischer Link erhöhe den Linkzähler.</strong> — Nur harte Links zählen.</li>
+<li class="erg-stoff erg-punkt"><strong><code>ln -sf</code> auf einen Link zu einem Verzeichnis.</strong> — Der neue Link landet im alten Zielverzeichnis; richtig ist <code>ln -sfn</code>. <span class="merker-erg">Ergänzung</span></li>
+<li class="erg-stoff erg-punkt"><strong><code>rm -r LINKNAME/</code> mit Schrägstrich.</strong> — <code>rm</code> folgt dem Link und löscht den Inhalt des Zielverzeichnisses. <span class="merker-erg">Ergänzung</span></li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a> am Anfang, die Fallen auch unter <a href="#typische-fehler">Typische Fehler</a>. Dazu zwei Sätze:</p>
+<ul>
+<li><strong>Erkennen:</strong> gleiche Inode-Nummer und Linkzähler über 1 = harte Links; <code>l</code> vorn und <code>-&gt;</code> = symbolischer Link.</li>
+<li><strong>Löschen:</strong> Nach <code>rm</code> des Ziels funktioniert ein harter Link weiter, ein symbolischer Link ist verwaist.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Dateiberechtigungen und Eigentum verwalten</div></a><a class="blatt blatt--weiter" href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Systemdateien finden und richtig ablegen</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: vom Namen zu den Daten</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf beim Öffnen eines Pfads</a><a href="#werkzeug-schritt" class="stufe3">Welcher Befehl greift wo ein?</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#inode">Name und Inode: wie Linux eine Datei ablegt</a><a href="#hart">Harte Links: ein zweiter Name</a><a href="#grenzen-harter-links" class="stufe3">Grenzen harter Links</a><a href="#symbolisch">Symbolische Links: ein Verweis auf einen Pfad</a><a href="#verwaist">Verwaiste Links und relative Ziele</a><a href="#relative-und-absolute-ziele" class="stufe3">Relative und absolute Ziele</a><a href="#erkennen">Links erkennen, löschen und ändern</a><a href="#kopieren">Kopieren oder verlinken</a><a href="#systemverwaltung">Links in der Systemverwaltung</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Name und Inode</b><span>Der Name steht im Verzeichnis, alles andere in der Inode.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Harter Link</b><span>ein zweiter Name für dieselbe Inode; gleichwertig, nur im selben Dateisystem, nicht für Verzeichnisse.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Symbolischer Link</b><span>eine kleine Datei mit einem Pfad; darf überallhin zeigen, wird verwaist, wenn das Ziel fehlt.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Relative Ziele</b><span>gelten ab dem Ort des Links.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Kopie oder Link</b><span>Die Kopie ist unabhängig, Links teilen den Inhalt.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Systemverwaltung</b><span>Links halten alte Pfade gültig und machen Versionswechsel zu einem Befehl.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding"><code>ln</code></div><div class="legende-text">„create a hard link"</div></div><div class="legende-zeile"><div class="legende-ding"><code>ln -s</code></div><div class="legende-text">„create a symbolic (soft) link"</div></div><div class="legende-zeile"><div class="legende-ding"><code>ls -i</code></div><div class="legende-text">„show the inode number"</div></div><div class="legende-zeile"><div class="legende-ding">Linkzähler</div><div class="legende-text">„link count", direkt hinter den Rechten: zweite Spalte von <code>ls -l</code>, dritte von <code>ls -li</code></div></div><div class="legende-zeile"><div class="legende-ding">Inode</div><div class="legende-text">„index node", Datensatz einer Datei</div></div><div class="legende-zeile"><div class="legende-ding"><code>Invalid cross-device link</code></div><div class="legende-text">harter Link über eine Dateisystemgrenze</div></div><div class="legende-zeile"><div class="legende-ding">verwaister Link</div><div class="legende-text">„dangling / broken symbolic link"</div></div><div class="legende-zeile"><div class="legende-ding"><code>l</code> und <code>-&gt;</code></div><div class="legende-text">symbolischer Link in <code>ls -l</code></div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

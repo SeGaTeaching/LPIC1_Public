@@ -1,0 +1,601 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-6)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Partitionen und Dateisysteme anlegen · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_104.html">Bereich 104</a><span>›</span>Partitionen und Dateisysteme anlegen</nav><p class="auftakt-etikett">Übungen · Bereich 104</p><h1 class="auftakt-titel">Partitionen und Dateisysteme anlegen</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Umgebung</dt><dd>VMware-VM <code>lpic-vm</code> (Debian 13), Benutzer <code>sebastian</code> mit sudo; die Aufgaben 104.1.02 bis 104.1.08 brauchen zwei leere Übungsplatten (<code>/dev/sda</code>, <code>/dev/sdb</code>)</dd></div><div class="auftakt-fakt"><dt>Syllabus</dt><dd>104.1 Partitionen und Dateisysteme anlegen</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>9 Aufgaben</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 104: Geraete, Dateisysteme, FHS</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 104</div><a href="../Bereich_104.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext"><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_lt_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ka_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_ka_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ka_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ka_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ka_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ka_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen" open><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ue_01-partitionen-und-dateisysteme-anlegen.html" class="hier">Partitionen und Dateisysteme anlegen</a><a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ue_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level1.html">Partitionen und Dateisysteme anlegen – Level 1</a><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level2.html">Partitionen und Dateisysteme anlegen – Level 2</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level1.html">Die Integrität von Dateisystemen sichern – Level 1</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level2.html">Die Integrität von Dateisystemen sichern – Level 2</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level1.html">Dateisysteme ein- und aushängen – Level 1</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level2.html">Dateisysteme ein- und aushängen – Level 2</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level1.html">Dateiberechtigungen und Eigentum verwalten – Level 1</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level2.html">Dateiberechtigungen und Eigentum verwalten – Level 2</a><a href="a104_mu_06-harte-und-symbolische-links-level1.html">Harte und symbolische Links – Level 1</a><a href="a104_mu_06-harte-und-symbolische-links-level2.html">Harte und symbolische Links – Level 2</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level1.html">Systemdateien finden und richtig ablegen – Level 1</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level2.html">Systemdateien finden und richtig ablegen – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><blockquote>
+<p><strong>Einrichtung.</strong> Aufgabe 104.1.01 liest nur, auch die Systemplatte <code>/dev/nvme0n1</code>. Die Aufgaben 104.1.02 bis 104.1.08 schreiben nur auf die beiden Übungsplatten <code>/dev/sda</code> und <code>/dev/sdb</code> (je 5 GiB, zu Beginn ohne Partitionstabelle) und bauen in dieser Reihenfolge aufeinander auf. Aufgabe 104.1.09 ist eine Zuordnungsaufgabe auf Papier. <strong>Vorher einen Snapshot der VM anlegen</strong> (ein gespeicherter Stand der ganzen VM, nicht der Btrfs-Snapshot aus Aufgabe 08); wer neu anfangen will, holt ihn zurück. Ein Arbeitsverzeichnis genügt:</p>
+<p><code>bash
+mkdir -p ~/labor1041 &amp;&amp; cd ~/labor1041</code></p>
+<p><strong>Die Labor-Gänge des Lerntexts stehen hier.</strong> Die Aufgaben 01 bis 08 zeigen in der Lösung die echten Ausgaben der Laborkiste (Debian 13, englische Spracheinstellung), mit Erklärung. In den Dialogen von fdisk, gdisk und parted steht jede Eingabe hinter der Frage; wo nichts steht, wurde nur Enter gedrückt. Die Laborkiste heißt manches anders als der Lehrbuch-PC im Lerntext (auf der Systemplatte liegt LVM, ihr Swap heißt <code>/dev/dm-1</code>, die Übungsplatten sind virtuelle SATA-Platten); die Übersetzung steht im <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#worum-geht-es">Lerntext</a>.</p>
+</blockquote>
+<hr>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 104.1.01 [Easy]: Bestandsaufnahme</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1041</code></p>
+<p>Finde heraus: Welche Platten hat die VM, und welche davon haben noch keine Partitionen? Welches Format hat die Partitionstabelle der Systemplatte <code>/dev/nvme0n1</code>?</p>
+<p>Ergänzung, über das Lernziel hinaus: Woran erkennst du in der langen Liste von <code>ls</code>, dass <code>/dev/sda</code> ein Blockgerät ist?</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Ein Baum aller Blockgeräte; fdisk mit der Option, die nur anzeigt. Für die Ergänzung: <code>ls -l</code> auf die Gerätedatei.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk</span></span>
+<span class="t-zeile t-aus">NAME                    MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sda                       8:0    0    5G  0 disk</span>
+<span class="t-zeile t-aus">sdb                       8:16   0    5G  0 disk</span>
+<span class="t-zeile t-aus">sr0                      11:0    1 1024M  0 rom</span>
+<span class="t-zeile t-aus">nvme0n1                 259:0    0   25G  0 disk</span>
+<span class="t-zeile t-aus">├─nvme0n1p1             259:1    0   16M  0 part</span>
+<span class="t-zeile t-aus">├─nvme0n1p2             259:2    0  977M  0 part /boot/efi</span>
+<span class="t-zeile t-aus">├─nvme0n1p3             259:3    0  977M  0 part /boot</span>
+<span class="t-zeile t-aus">└─nvme0n1p4             259:4    0 23.1G  0 part</span>
+<span class="t-zeile t-aus">  ├─lpic--vm--vg-root   254:0    0  7.7G  0 lvm  /</span>
+<span class="t-zeile t-aus">  ├─lpic--vm--vg-swap_1 254:1    0  1.2G  0 lvm  [SWAP]</span>
+<span class="t-zeile t-aus">  └─lpic--vm--vg-home   254:2    0 14.1G  0 lvm  /home</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo fdisk -l /dev/nvme0n1</span></span>
+<span class="t-zeile t-aus">Disk /dev/nvme0n1: 25 GiB, 26843545600 bytes, 52428800 sectors</span>
+<span class="t-zeile t-aus">Disk model: VMware Virtual NVMe Disk</span>
+<span class="t-zeile t-aus">Units: sectors of 1 * 512 = 512 bytes</span>
+<span class="t-zeile t-aus">Sector size (logical/physical): 512 bytes / 512 bytes</span>
+<span class="t-zeile t-aus">I/O size (minimum/optimal): 512 bytes / 512 bytes</span>
+<span class="t-zeile t-aus">Disklabel type: gpt</span>
+<span class="t-zeile t-aus">Disk identifier: 62DAC08C-87B4-4455-A8CD-6CF21931EFDA</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Device           Start      End  Sectors  Size Type</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p1    2048    34815    32768   16M Linux filesystem</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p2   34816  2035711  2000896  977M EFI System</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p3 2035712  4036607  2000896  977M Linux filesystem</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p4 4036608 52426751 48390144 23.1G Linux LVM</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /dev/sda</span></span>
+<span class="t-zeile t-aus">brw-rw---- 1 root disk 8, 0 Nov 24 18:44 /dev/sda</span></code></pre></div>
+
+<p><code>lsblk</code> zeigt drei Platten (<code>TYPE</code> <code>disk</code>): <code>nvme0n1</code> mit vier Partitionen und den logischen Volumes darunter, dazu <code>sda</code> und <code>sdb</code> mit je <code>5G</code> und ohne eingerückte Zeilen — sie haben noch keine Partitionen. <code>fdisk -l</code> meldet für die Systemplatte <code>Disklabel type: gpt</code>; bei MBR stünde dort <code>dos</code>. Die Ergänzung: Die lange Liste von <code>/dev/sda</code> beginnt mit <code>b</code> für Blockgerät; die Datei gehört root und der Gruppe <code>disk</code>.</p>
+<p>Ohne <code>sudo</code> meldet die Shell bei <code>fdisk</code> nur <code>command not found</code>: <code>/usr/sbin</code> steht nicht im <code>PATH</code> normaler Benutzer. <code>lsblk</code> und <code>ls</code> brauchen kein <code>sudo</code>. Statt <code>fdisk -l</code> zeigt auch <code>sudo gdisk -l /dev/nvme0n1</code> das Format: <code>GPT: present</code>.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 104.1.02 [Easy]: Zwei primäre Partitionen mit fdisk</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1041</code></p>
+<p>Lege auf <code>/dev/sda</code> mit fdisk zwei primäre Partitionen an: Partition 1 mit 1 GiB für Linux und Partition 2 mit 512 MiB, gekennzeichnet als Linux-Swap. Sieh dir die Tabelle vor dem Schreiben an, schreibe sie und prüfe das Ergebnis mit <code>lsblk</code>.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Zweimal <code>n</code> mit <code>p</code>, die Größe jeweils mit <code>+</code>. Die Kennung für Swap kommt über <code>t</code>. Erst <code>w</code> schreibt.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><!--dialog
+n
+p
+Enter
+Enter
++1G
+n
+p
+Enter
+Enter
++512M
+t
+Enter
+82
+p
+w
+-->
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo fdisk /dev/sda</span></span>
+<span class="t-zeile t-aus">Welcome to fdisk (util-linux 2.41.5).</span>
+<span class="t-zeile t-aus">Changes will remain in memory only, until you decide to write them.</span>
+<span class="t-zeile t-aus">Be careful before using the write command.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Device does not contain a recognized partition table.</span>
+<span class="t-zeile t-aus">Created a new DOS (MBR) disklabel with disk identifier 0x12b63897.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (m for help): n</span>
+<span class="t-zeile t-aus">Partition type</span>
+<span class="t-zeile t-aus">   p   primary (0 primary, 0 extended, 4 free)</span>
+<span class="t-zeile t-aus">   e   extended (container for logical partitions)</span>
+<span class="t-zeile t-aus">Select (default p): p</span>
+<span class="t-zeile t-aus">Partition number (1-4, default 1):</span>
+<span class="t-zeile t-aus">First sector (2048-10485759, default 2048):</span>
+<span class="t-zeile t-aus">Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-10485759, default 10485759): +1G</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Created a new partition 1 of type 'Linux' and of size 1 GiB.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (m for help): n</span>
+<span class="t-zeile t-aus">Partition type</span>
+<span class="t-zeile t-aus">   p   primary (1 primary, 0 extended, 3 free)</span>
+<span class="t-zeile t-aus">   e   extended (container for logical partitions)</span>
+<span class="t-zeile t-aus">Select (default p): p</span>
+<span class="t-zeile t-aus">Partition number (2-4, default 2):</span>
+<span class="t-zeile t-aus">First sector (2099200-10485759, default 2099200):</span>
+<span class="t-zeile t-aus">Last sector, +/-sectors or +/-size{K,M,G,T,P} (2099200-10485759, default 10485759): +512M</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Created a new partition 2 of type 'Linux' and of size 512 MiB.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (m for help): t</span>
+<span class="t-zeile t-aus">Partition number (1,2, default 2):</span>
+<span class="t-zeile t-aus">Hex code or alias (type L to list all): 82</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Changed type of partition 'Linux' to 'Linux swap / Solaris'.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (m for help): p</span>
+<span class="t-zeile t-aus">Disk /dev/sda: 5 GiB, 5368709120 bytes, 10485760 sectors</span>
+<span class="t-zeile t-aus">Disk model: VMware Virtual S</span>
+<span class="t-zeile t-aus">Units: sectors of 1 * 512 = 512 bytes</span>
+<span class="t-zeile t-aus">Sector size (logical/physical): 512 bytes / 512 bytes</span>
+<span class="t-zeile t-aus">I/O size (minimum/optimal): 512 bytes / 512 bytes</span>
+<span class="t-zeile t-aus">Disklabel type: dos</span>
+<span class="t-zeile t-aus">Disk identifier: 0x12b63897</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Device     Boot   Start     End Sectors  Size Id Type</span>
+<span class="t-zeile t-aus">/dev/sda1          2048 2099199 2097152    1G 83 Linux</span>
+<span class="t-zeile t-aus">/dev/sda2       2099200 3147775 1048576  512M 82 Linux swap / Solaris</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (m for help): w</span>
+<span class="t-zeile t-aus">The partition table has been altered.</span>
+<span class="t-zeile t-aus">Calling ioctl() to re-read partition table.</span>
+<span class="t-zeile t-aus">Syncing disks.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk /dev/sda</span></span>
+<span class="t-zeile t-aus">NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sda      8:0    0    5G  0 disk</span>
+<span class="t-zeile t-aus">├─sda1   8:1    0    1G  0 part</span>
+<span class="t-zeile t-aus">└─sda2   8:2    0  512M  0 part</span></code></pre></div>
+
+<p>fdisk meldet zu Beginn, dass die Platte keine Partitionstabelle hat, und legt im Speicher eine DOS-(MBR-)Tabelle an. Nach <code>p</code> stehen zwei Zeilen: <code>sda1</code> von Sektor 2048 bis 2099199 mit <code>83 Linux</code> und <code>sda2</code> mit 1 048 576 Sektoren und <code>82 Linux swap / Solaris</code>. Nach <code>w</code> zeigt <code>lsblk</code> beide Partitionen mit <code>1G</code> und <code>512M</code>.</p>
+<p>Die Eingaben der Reihe nach: <code>n</code>, <code>p</code>, zweimal Enter, <code>+1G</code>; dann <code>n</code>, <code>p</code>, zweimal Enter, <code>+512M</code>; dann <code>t</code>, Enter (Partition 2) und <code>82</code>; zum Schluss <code>p</code> und <code>w</code>. Wer sich vertippt, beendet mit <code>q</code> und beginnt neu — bis <code>w</code> ist nichts geschrieben. Ein typischer Fehlversuch ist <code>sudo fdisk /dev/sda1</code>: fdisk bekommt die ganze Platte, nicht eine Partition.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 104.1.03 [Medium]: Erweiterte und logische Partitionen</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1041</code></p>
+<p>Mach den Rest von <code>/dev/sda</code> zu einer erweiterten Partition und lege darin drei logische Partitionen mit je 1 GiB an. Zeige das Ergebnis danach ohne Dialog an. Welche Nummern bekommen die logischen Partitionen?</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Beim ersten <code>n</code> wählst du <code>e</code>. Danach fragt fdisk nicht mehr nach primär oder erweitert — überlege, warum.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><!--dialog
+n
+e
+Enter
+Enter
+Enter
+n
+Enter
++1G
+n
+Enter
++1G
+n
+Enter
++1G
+w
+-->
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo fdisk /dev/sda</span></span>
+<span class="t-zeile t-aus">Welcome to fdisk (util-linux 2.41.5).</span>
+<span class="t-zeile t-aus">Changes will remain in memory only, until you decide to write them.</span>
+<span class="t-zeile t-aus">Be careful before using the write command.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (m for help): n</span>
+<span class="t-zeile t-aus">Partition type</span>
+<span class="t-zeile t-aus">   p   primary (2 primary, 0 extended, 2 free)</span>
+<span class="t-zeile t-aus">   e   extended (container for logical partitions)</span>
+<span class="t-zeile t-aus">Select (default p): e</span>
+<span class="t-zeile t-aus">Partition number (3,4, default 3):</span>
+<span class="t-zeile t-aus">First sector (3147776-10485759, default 3147776):</span>
+<span class="t-zeile t-aus">Last sector, +/-sectors or +/-size{K,M,G,T,P} (3147776-10485759, default 10485759):</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Created a new partition 3 of type 'Extended' and of size 3.5 GiB.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (m for help): n</span>
+<span class="t-zeile t-aus">All space for primary partitions is in use.</span>
+<span class="t-zeile t-aus">Adding logical partition 5</span>
+<span class="t-zeile t-aus">First sector (3149824-10485759, default 3149824):</span>
+<span class="t-zeile t-aus">Last sector, +/-sectors or +/-size{K,M,G,T,P} (3149824-10485759, default 10485759): +1G</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Created a new partition 5 of type 'Linux' and of size 1 GiB.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (m for help): n</span>
+<span class="t-zeile t-aus">All space for primary partitions is in use.</span>
+<span class="t-zeile t-aus">Adding logical partition 6</span>
+<span class="t-zeile t-aus">First sector (5249024-10485759, default 5249024):</span>
+<span class="t-zeile t-aus">Last sector, +/-sectors or +/-size{K,M,G,T,P} (5249024-10485759, default 10485759): +1G</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Created a new partition 6 of type 'Linux' and of size 1 GiB.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (m for help): n</span>
+<span class="t-zeile t-aus">All space for primary partitions is in use.</span>
+<span class="t-zeile t-aus">Adding logical partition 7</span>
+<span class="t-zeile t-aus">First sector (7348224-10485759, default 7348224):</span>
+<span class="t-zeile t-aus">Last sector, +/-sectors or +/-size{K,M,G,T,P} (7348224-10485759, default 10485759): +1G</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Created a new partition 7 of type 'Linux' and of size 1 GiB.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (m for help): w</span>
+<span class="t-zeile t-aus">The partition table has been altered.</span>
+<span class="t-zeile t-aus">Calling ioctl() to re-read partition table.</span>
+<span class="t-zeile t-aus">Syncing disks.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo fdisk -l /dev/sda</span></span>
+<span class="t-zeile t-aus">Disk /dev/sda: 5 GiB, 5368709120 bytes, 10485760 sectors</span>
+<span class="t-zeile t-aus">Disk model: VMware Virtual S</span>
+<span class="t-zeile t-aus">Units: sectors of 1 * 512 = 512 bytes</span>
+<span class="t-zeile t-aus">Sector size (logical/physical): 512 bytes / 512 bytes</span>
+<span class="t-zeile t-aus">I/O size (minimum/optimal): 512 bytes / 512 bytes</span>
+<span class="t-zeile t-aus">Disklabel type: dos</span>
+<span class="t-zeile t-aus">Disk identifier: 0x12b63897</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Device     Boot   Start      End Sectors  Size Id Type</span>
+<span class="t-zeile t-aus">/dev/sda1          2048  2099199 2097152    1G 83 Linux</span>
+<span class="t-zeile t-aus">/dev/sda2       2099200  3147775 1048576  512M 82 Linux swap / Solaris</span>
+<span class="t-zeile t-aus">/dev/sda3       3147776 10485759 7337984  3.5G  5 Extended</span>
+<span class="t-zeile t-aus">/dev/sda5       3149824  5246975 2097152    1G 83 Linux</span>
+<span class="t-zeile t-aus">/dev/sda6       5249024  7346175 2097152    1G 83 Linux</span>
+<span class="t-zeile t-aus">/dev/sda7       7348224  9445375 2097152    1G 83 Linux</span></code></pre></div>
+
+<p>Die erweiterte Partition bekommt die Nummer 3 und reicht bis zum Plattenende: <code>3.5G</code>, Kennung <code>5 Extended</code>. Bei jedem weiteren <code>n</code> meldet fdisk <code>All space for primary partitions is in use</code> und legt eine logische Partition an. Sie heißen <code>sda5</code>, <code>sda6</code> und <code>sda7</code>, jede mit 2 097 152 Sektoren und <code>83 Linux</code>.</p>
+<p>Die Nummer 4 bleibt frei: Logische Partitionen zählen ab 5. Die Frage nach primär oder erweitert entfällt, weil der ganze freie Platz in der erweiterten Partition liegt. Hinter <code>sda7</code> bleiben rund 507 MiB frei; im Dialog zeigt <code>F</code> diesen Bereich. Wer bei der dritten logischen Partition Enter statt <code>+1G</code> tippt, bekommt den ganzen Rest.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 104.1.04 [Medium]: Eine GPT mit gdisk</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1041</code></p>
+<p>Lege auf <code>/dev/sdb</code> mit gdisk eine GPT mit zwei Partitionen zu je 1 GiB vom Typ Linux-Dateisystem an. Weise danach ohne Dialog nach, dass die Platte eine gültige GPT mit Schutz-MBR trägt.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Die Bedienung gleicht fdisk. Es kommen zwei Fragen dazu: nach dem Typ-Kürzel und vor dem Schreiben.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><!--dialog
+n
+Enter
+Enter
++1G
+Enter
+n
+Enter
+Enter
++1G
+Enter
+w
+Y
+-->
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo gdisk /dev/sdb</span></span>
+<span class="t-zeile t-aus">GPT fdisk (gdisk) version 1.0.10</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Partition table scan:</span>
+<span class="t-zeile t-aus">  MBR: not present</span>
+<span class="t-zeile t-aus">  BSD: not present</span>
+<span class="t-zeile t-aus">  APM: not present</span>
+<span class="t-zeile t-aus">  GPT: not present</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Creating new GPT entries in memory.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (? for help): n</span>
+<span class="t-zeile t-aus">Partition number (1-128, default 1):</span>
+<span class="t-zeile t-aus">First sector (34-10485726, default = 2048) or {+-}size{KMGTP}:</span>
+<span class="t-zeile t-aus">Last sector (2048-10485726, default = 10483711) or {+-}size{KMGTP}: +1G</span>
+<span class="t-zeile t-aus">Current type is 8300 (Linux filesystem)</span>
+<span class="t-zeile t-aus">Hex code or GUID (L to show codes, Enter = 8300):</span>
+<span class="t-zeile t-aus">Changed type of partition to 'Linux filesystem'</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (? for help): n</span>
+<span class="t-zeile t-aus">Partition number (2-128, default 2):</span>
+<span class="t-zeile t-aus">First sector (34-10485726, default = 2099200) or {+-}size{KMGTP}:</span>
+<span class="t-zeile t-aus">Last sector (2099200-10485726, default = 10483711) or {+-}size{KMGTP}: +1G</span>
+<span class="t-zeile t-aus">Current type is 8300 (Linux filesystem)</span>
+<span class="t-zeile t-aus">Hex code or GUID (L to show codes, Enter = 8300):</span>
+<span class="t-zeile t-aus">Changed type of partition to 'Linux filesystem'</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Command (? for help): w</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Final checks complete. About to write GPT data. THIS WILL OVERWRITE EXISTING</span>
+<span class="t-zeile t-aus">PARTITIONS!!</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Do you want to proceed? (Y/N): Y</span>
+<span class="t-zeile t-aus">OK; writing new GUID partition table (GPT) to /dev/sdb.</span>
+<span class="t-zeile t-aus">The operation has completed successfully.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo gdisk -l /dev/sdb</span></span>
+<span class="t-zeile t-aus">GPT fdisk (gdisk) version 1.0.10</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Partition table scan:</span>
+<span class="t-zeile t-aus">  MBR: protective</span>
+<span class="t-zeile t-aus">  BSD: not present</span>
+<span class="t-zeile t-aus">  APM: not present</span>
+<span class="t-zeile t-aus">  GPT: present</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Found valid GPT with protective MBR; using GPT.</span>
+<span class="t-zeile t-aus">Disk /dev/sdb: 10485760 sectors, 5.0 GiB</span>
+<span class="t-zeile t-aus">Model: VMware Virtual S</span>
+<span class="t-zeile t-aus">Sector size (logical/physical): 512/512 bytes</span>
+<span class="t-zeile t-aus">Disk identifier (GUID): AA58874C-9FFD-4A9D-B2F1-F2861378A738</span>
+<span class="t-zeile t-aus">Partition table holds up to 128 entries</span>
+<span class="t-zeile t-aus">Main partition table begins at sector 2 and ends at sector 33</span>
+<span class="t-zeile t-aus">First usable sector is 34, last usable sector is 10485726</span>
+<span class="t-zeile t-aus">Partitions will be aligned on 2048-sector boundaries</span>
+<span class="t-zeile t-aus">Total free space is 6291389 sectors (3.0 GiB)</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Number  Start (sector)    End (sector)  Size       Code  Name</span>
+<span class="t-zeile t-aus">   1            2048         2099199   1024.0 MiB  8300  Linux filesystem</span>
+<span class="t-zeile t-aus">   2         2099200         4196351   1024.0 MiB  8300  Linux filesystem</span></code></pre></div>
+
+<p>Beim Start meldet gdisk <code>GPT: not present</code> und legt im Speicher eine neue GPT an. Nach jedem <code>+1G</code> fragt es nach dem Typ; Enter übernimmt <code>8300</code> (Linux filesystem). <code>w</code> schreibt erst nach <code>Y</code>. <code>gdisk -l</code> meldet danach <code>MBR: protective</code> und <code>GPT: present</code> und listet die Partitionen 1 und 2 mit <code>1024.0 MiB</code> und dem Code <code>8300</code>.</p>
+<p>Eine Frage nach primär oder erweitert gibt es bei GPT nicht. Gleichwertige Wege: in fdisk mit <code>g</code> eine GPT anlegen, oder <code>sudo parted /dev/sdb mklabel gpt</code> und danach zweimal <code>mkpart</code>. Wer bei <code>Do you want to proceed?</code> nicht <code>Y</code> tippt, hat nichts geschrieben.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 104.1.05 [Medium]: Vier Dateisysteme mit Label</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1041</code></p>
+<p>Lege diese Dateisysteme an und prüfe das Ergebnis mit einem einzigen Befehl:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Partition</th>
+<th>Dateisystem</th>
+<th>Label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/dev/sda1</code></td>
+<td>ext4</td>
+<td><code>daten</code></td>
+</tr>
+<tr>
+<td><code>/dev/sdb1</code></td>
+<td>XFS</td>
+<td><code>backup</code></td>
+</tr>
+<tr>
+<td><code>/dev/sda5</code></td>
+<td>VFAT</td>
+<td><code>USB</code></td>
+</tr>
+<tr>
+<td><code>/dev/sda6</code></td>
+<td>exFAT</td>
+<td><code>AUSTAUSCH</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Versuche zum Schluss, auf <code>/dev/sdb1</code> noch einmal ein XFS anzulegen, ohne Zusatzoption. Was passiert, und was hätte <code>mkfs.vfat</code> an derselben Stelle getan?</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Programme nach dem Muster <code>mkfs.TYP</code>. Eines der vier setzt das Label nicht mit <code>-L</code>.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.ext4 -L daten /dev/sda1</span></span>
+<span class="t-zeile t-aus">mke2fs 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">Creating filesystem with 262144 4k blocks and 65536 inodes</span>
+<span class="t-zeile t-aus">Filesystem UUID: a620acc1-eac5-433b-9784-6cac1a273a3a</span>
+<span class="t-zeile t-aus">Superblock backups stored on blocks:</span>
+<span class="t-zeile t-aus">    32768, 98304, 163840, 229376</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Allocating group tables: done</span>
+<span class="t-zeile t-aus">Writing inode tables: done</span>
+<span class="t-zeile t-aus">Creating journal (8192 blocks): done</span>
+<span class="t-zeile t-aus">Writing superblocks and filesystem accounting information: done</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.xfs -L backup /dev/sdb1</span></span>
+<span class="t-zeile t-aus">meta-data=/dev/sdb1              isize=512    agcount=4, agsize=65536 blks</span>
+<span class="t-zeile t-aus">         =                       sectsz=512   attr=2, projid32bit=1</span>
+<span class="t-zeile t-aus">         =                       crc=1        finobt=1, sparse=1, rmapbt=1</span>
+<span class="t-zeile t-aus">         =                       reflink=1    bigtime=1 inobtcount=1 nrext64=1</span>
+<span class="t-zeile t-aus">         =                       exchange=0   metadir=0</span>
+<span class="t-zeile t-aus">data     =                       bsize=4096   blocks=262144, imaxpct=25</span>
+<span class="t-zeile t-aus">         =                       sunit=0      swidth=0 blks</span>
+<span class="t-zeile t-aus">naming   =version 2              bsize=4096   ascii-ci=0, ftype=1, parent=0</span>
+<span class="t-zeile t-aus">log      =internal log           bsize=4096   blocks=16384, version=2</span>
+<span class="t-zeile t-aus">         =                       sectsz=512   sunit=0 blks, lazy-count=1</span>
+<span class="t-zeile t-aus">realtime =none                   extsz=4096   blocks=0, rtextents=0</span>
+<span class="t-zeile t-aus">         =                       rgcount=0    rgsize=0 extents</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.vfat -n USB /dev/sda5</span></span>
+<span class="t-zeile t-aus">mkfs.fat 4.2 (2021-01-31)</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.exfat -L AUSTAUSCH /dev/sda6</span></span>
+<span class="t-zeile t-aus">exfatprogs version : 1.2.9</span>
+<span class="t-zeile t-aus">Creating exFAT filesystem(/dev/sda6, cluster size=32768)</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Writing volume boot record: done</span>
+<span class="t-zeile t-aus">Writing backup volume boot record: done</span>
+<span class="t-zeile t-aus">Fat table creation: done</span>
+<span class="t-zeile t-aus">Allocation bitmap creation: done</span>
+<span class="t-zeile t-aus">Upcase table creation: done</span>
+<span class="t-zeile t-aus">Writing root directory entry: done</span>
+<span class="t-zeile t-aus">Synchronizing...</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">exFAT format complete!</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk -f /dev/sda /dev/sdb</span></span>
+<span class="t-zeile t-aus">NAME   FSTYPE FSVER LABEL     UUID                                 FSAVAIL FSUSE% MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sda</span>
+<span class="t-zeile t-aus">├─sda1 ext4   1.0   daten     a620acc1-eac5-433b-9784-6cac1a273a3a</span>
+<span class="t-zeile t-aus">├─sda2</span>
+<span class="t-zeile t-aus">├─sda3</span>
+<span class="t-zeile t-aus">├─sda5 vfat   FAT32 USB       D192-71F6</span>
+<span class="t-zeile t-aus">├─sda6 exfat  1.0   AUSTAUSCH 6B55-DD19</span>
+<span class="t-zeile t-aus">└─sda7</span>
+<span class="t-zeile t-aus">sdb</span>
+<span class="t-zeile t-aus">├─sdb1 xfs          backup    1a40b99d-7e58-4e19-8ad6-b75d0d4aa527</span>
+<span class="t-zeile t-aus">└─sdb2</span></code></pre></div>
+
+<p><code>mke2fs</code> legt 262 144 Blöcke zu 4 KiB an, also 1 GiB, und dazu ein Journal. <code>mkfs.xfs</code> beschreibt den Aufbau (<code>meta-data</code>, <code>data</code>, <code>log</code>). <code>lsblk -f</code> zeigt danach in <code>FSTYPE</code> <code>ext4</code>, <code>xfs</code>, <code>vfat</code> und <code>exfat</code> mit den vier Labels; bei <code>vfat</code> steht unter <code>FSVER</code> <code>FAT32</code>, weil <code>mkfs.vfat</code> bei 1 GiB selbst FAT32 wählt. Die übrigen Partitionen haben noch kein Dateisystem.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.xfs /dev/sdb1</span></span>
+<span class="t-zeile t-aus">mkfs.xfs: /dev/sdb1 appears to contain an existing filesystem (xfs).</span>
+<span class="t-zeile t-aus">mkfs.xfs: Use the -f option to force overwrite.</span></code></pre></div>
+
+<p><code>mkfs.xfs</code> bricht mit <code>appears to contain an existing filesystem (xfs)</code> ab und verlangt <code>-f</code>. <code>mkfs.ext4</code> hätte an dieser Stelle nachgefragt, <code>mkfs.vfat</code> und <code>mkfs.exfat</code> hätten ohne Rückfrage überschrieben.</p>
+<p>Gleichwertig zur ersten Zeile: <code>sudo mke2fs -t ext4 -L daten /dev/sda1</code>. Typische Fehlgriffe: <code>-L</code> bei <code>mkfs.vfat</code> (dort heißt es <code>-n</code>) und <code>mkfs</code> auf <code>/dev/sda</code> statt auf eine Partition — dann wäre die Partitionstabelle weg. Auf die erweiterte Partition <code>sda3</code> kommt nie ein Dateisystem.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 104.1.06 [Medium]: Swap auf einer Partition und in einer Datei</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1041</code></p>
+<p>Versuche zuerst, <code>/dev/sda2</code> als Swap einzuschalten, und erkläre die Meldung. Richte dann Swap darauf ein, schalte ihn ein und zeige alle aktiven Swap-Bereiche. Lege danach im Arbeitsverzeichnis die Swap-Datei <code>swapdatei</code> mit 128 MiB an und schalte auch sie ein. Schalte zum Schluss beide wieder ab.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Der Typ <code>82</code> aus Aufgabe 2 ist nur ein Etikett. Eine Swap-Datei braucht vor <code>mkswap</code> noch strenge Rechte.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo swapon /dev/sda2</span></span>
+<span class="t-zeile t-aus">swapon: /dev/sda2: read swap header failed</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkswap /dev/sda2</span></span>
+<span class="t-zeile t-aus">Setting up swapspace version 1, size = 512 MiB (536866816 bytes)</span>
+<span class="t-zeile t-aus">no label, UUID=fb6584b8-c0db-4bd8-82fa-00bf74115e65</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo swapon /dev/sda2</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo swapon --show</span></span>
+<span class="t-zeile t-aus">NAME      TYPE      SIZE USED PRIO</span>
+<span class="t-zeile t-aus">/dev/dm-1 partition 1.2G   0B   -2</span>
+<span class="t-zeile t-aus">/dev/sda2 partition 512M   0B   -3</span></code></pre></div>
+
+<p>Der erste Versuch scheitert mit <code>read swap header failed</code>: Am Anfang der Partition fehlt die Swap-Kennung, und der Typ <code>82</code> legt sie nicht an. <code>mkswap</code> meldet die Größe von 512 MiB und eine UUID. <code>swapon --show</code> listet danach den Swap des Systems (<code>/dev/dm-1</code>) und <code>/dev/sda2</code> mit dem Typ <code>partition</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo dd if=/dev/zero of=swapdatei bs=1M count=128</span></span>
+<span class="t-zeile t-aus">128+0 records in</span>
+<span class="t-zeile t-aus">128+0 records out</span>
+<span class="t-zeile t-aus">134217728 bytes (134 MB, 128 MiB) copied, 0.0494234 s, 2.7 GB/s</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chmod 600 swapdatei</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkswap swapdatei</span></span>
+<span class="t-zeile t-aus">Setting up swapspace version 1, size = 128 MiB (134213632 bytes)</span>
+<span class="t-zeile t-aus">no label, UUID=1bcc5de6-d1c8-430d-b0e7-99e963585c32</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo swapon swapdatei</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo swapon --show</span></span>
+<span class="t-zeile t-aus">NAME                                TYPE      SIZE USED PRIO</span>
+<span class="t-zeile t-aus">/dev/dm-1                           partition 1.2G   0B   -2</span>
+<span class="t-zeile t-aus">/dev/sda2                           partition 512M   0B   -3</span>
+<span class="t-zeile t-aus">/home/sebastian/labor1041/swapdatei file      128M   0B   -4</span></code></pre></div>
+
+<p><code>dd</code> schreibt 128 MiB Nullen in die Datei. Nach <code>chmod 600</code> darf nur root sie lesen und schreiben — im Swap können Passwörter landen. <code>swapon --show</code> nennt die Datei mit vollem Pfad und dem Typ <code>file</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo swapoff swapdatei</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo swapoff /dev/sda2</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo swapon --show</span></span>
+<span class="t-zeile t-aus">NAME      TYPE      SIZE USED PRIO</span>
+<span class="t-zeile t-aus">/dev/dm-1 partition 1.2G   0B   -2</span></code></pre></div>
+
+<p>Danach steht nur noch der Swap des Systems in der Liste. Nach einem Neustart wäre ohnehin alles aus; dauerhaft schaltet erst ein Eintrag in <code>/etc/fstab</code> Swap ein (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#fstab">104.3 › fstab</a>). <code>swapon</code> meldet nichts, wenn es klappt — erst <code>swapon --show</code> beweist den Erfolg.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 104.1.07 [Hard]: Mit parted anlegen und vergrößern</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1041</code></p>
+<p>Partition 2 auf <code>/dev/sdb</code> endet bei 2049 MiB. Zeige mit parted den freien Platz. Lege dann ohne Dialog direkt dahinter die GPT-Partition <code>reserve</code> mit genau 1 GiB an und gib ihr ein ext4 mit dem Label <code>reserve</code>. Vergrößere danach Partition und Dateisystem auf 2 GiB, ohne das Dateisystem neu anzulegen.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><code>mkpart</code> will Anfang und Ende, nicht die Größe — in <code>MiB</code>. Beim Vergrößern entscheidet die Reihenfolge.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo parted /dev/sdb print free</span></span>
+<span class="t-zeile t-aus">Model: ATA VMware Virtual S (scsi)</span>
+<span class="t-zeile t-aus">Disk /dev/sdb: 5369MB</span>
+<span class="t-zeile t-aus">Sector size (logical/physical): 512B/512B</span>
+<span class="t-zeile t-aus">Partition Table: gpt</span>
+<span class="t-zeile t-aus">Disk Flags:</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Number  Start   End     Size    File system  Name              Flags</span>
+<span class="t-zeile t-aus">        17.4kB  1049kB  1031kB  Free Space</span>
+<span class="t-zeile t-aus"> 1      1049kB  1075MB  1074MB  xfs          Linux filesystem</span>
+<span class="t-zeile t-aus"> 2      1075MB  2149MB  1074MB               Linux filesystem</span>
+<span class="t-zeile t-aus">        2149MB  5369MB  3220MB  Free Space</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo parted /dev/sdb mkpart reserve 2049MiB 3073MiB</span></span>
+<span class="t-zeile t-aus">Information: You may need to update /etc/fstab.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.ext4 -L reserve /dev/sdb3</span></span>
+<span class="t-zeile t-aus">mke2fs 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">Creating filesystem with 262144 4k blocks and 65536 inodes</span>
+<span class="t-zeile t-aus">Filesystem UUID: fbc3c813-460d-45a7-84a2-aca8305c681d</span>
+<span class="t-zeile t-aus">Superblock backups stored on blocks:</span>
+<span class="t-zeile t-aus">    32768, 98304, 163840, 229376</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Allocating group tables: done</span>
+<span class="t-zeile t-aus">Writing inode tables: done</span>
+<span class="t-zeile t-aus">Creating journal (8192 blocks): done</span>
+<span class="t-zeile t-aus">Writing superblocks and filesystem accounting information: done</span></code></pre></div>
+
+<p><code>print free</code> zeigt hinter Partition 2 einen Bereich <code>Free Space</code> von <code>2149MB</code> bis <code>5369MB</code> — die Anzeige rechnet dezimal. <code>mkpart</code> schreibt sofort und erinnert an <code>/etc/fstab</code>. <code>mke2fs</code> legt 262 144 Blöcke zu 4 KiB an, also 1 GiB.</p>
+<!--dialog
+resizepart 3 4097MiB
+print
+quit
+-->
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo parted /dev/sdb</span></span>
+<span class="t-zeile t-aus">GNU Parted 3.6</span>
+<span class="t-zeile t-aus">Using /dev/sdb</span>
+<span class="t-zeile t-aus">Welcome to GNU Parted! Type 'help' to view a list of commands.</span>
+<span class="t-zeile t-aus">(parted) resizepart 3 4097MiB</span>
+<span class="t-zeile t-aus">(parted) print</span>
+<span class="t-zeile t-aus">Model: ATA VMware Virtual S (scsi)</span>
+<span class="t-zeile t-aus">Disk /dev/sdb: 5369MB</span>
+<span class="t-zeile t-aus">Sector size (logical/physical): 512B/512B</span>
+<span class="t-zeile t-aus">Partition Table: gpt</span>
+<span class="t-zeile t-aus">Disk Flags:</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Number  Start   End     Size    File system  Name              Flags</span>
+<span class="t-zeile t-aus"> 1      1049kB  1075MB  1074MB  xfs          Linux filesystem</span>
+<span class="t-zeile t-aus"> 2      1075MB  2149MB  1074MB               Linux filesystem</span>
+<span class="t-zeile t-aus"> 3      2149MB  4296MB  2147MB  ext4         reserve</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">(parted) quit</span>
+<span class="t-zeile t-aus">Information: You may need to update /etc/fstab.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo resize2fs /dev/sdb3</span></span>
+<span class="t-zeile t-aus">resize2fs 1.47.2 (1-Jan-2025)</span>
+<span class="t-zeile t-aus">Resizing the filesystem on /dev/sdb3 to 524288 (4k) blocks.</span>
+<span class="t-zeile t-aus">The filesystem on /dev/sdb3 is now 524288 (4k) blocks long.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk /dev/sdb</span></span>
+<span class="t-zeile t-aus">NAME   MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sdb      8:16   0   5G  0 disk</span>
+<span class="t-zeile t-aus">├─sdb1   8:17   0   1G  0 part</span>
+<span class="t-zeile t-aus">├─sdb2   8:18   0   1G  0 part</span>
+<span class="t-zeile t-aus">└─sdb3   8:19   0   2G  0 part</span></code></pre></div>
+
+<p>Im Dialog verschiebt <code>resizepart 3 4097MiB</code> das Ende der Partition. <code>print</code> zeigt Partition 3 danach mit <code>2147MB</code>, in der Spalte <code>File system</code> mit <code>ext4</code> und dem Namen <code>reserve</code>. <code>resize2fs</code> ohne Größe dehnt das ext4 auf die ganze Partition aus: 524 288 Blöcke zu 4 KiB, also 2 GiB. <code>lsblk</code> zeigt <code>sdb3</code> mit <code>2G</code>.</p>
+<p>Die Reihenfolge ist Pflicht: Ein Dateisystem kann nicht größer werden als seine Partition. Ein frisches ext wie hier braucht vorher keine Prüfung; ein schon benutztes prüft man ausgehängt mit <code>sudo e2fsck -f /dev/sdb3</code> (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#vergroessern">Vergrößern</a>). Ein typischer Fehlgriff ist <code>3073MB</code> statt <code>3073MiB</code>: <code>MB</code> zählt dezimal, die Partition wäre nicht genau 1 GiB groß.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 104.1.08 [Hard]: Ein gespiegeltes Btrfs mit Kompression, Subvolume und Snapshot</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1041</code></p>
+<p>Verbinde <code>/dev/sda7</code> und <code>/dev/sdb2</code> zu einem Btrfs mit dem Label <code>spiegel</code>, das Daten und Verwaltungsdaten auf beiden Geräten speichert, und zeige seine Geräte. Dann:</p>
+<ol>
+<li>Hänge es mit zstd-Kompression unter <code>/mnt/spiegel</code> ein, schreibe 50 MiB Nullen in die Datei <code>nullen</code> und zeige, wie viel Platz die Daten wirklich belegen.</li>
+<li>Lege das Subvolume <code>web</code> an und halte seinen Stand im schreibgeschützten Snapshot <code>web-stand</code> fest.</li>
+<li>Hänge <code>web</code> einzeln unter <code>/mnt/web</code> ein, lege dort die leere Datei <code>index.html</code> an und vergleiche den Inhalt von <code>/mnt/web</code> mit dem Snapshot.</li>
+</ol></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Zwei Profile beim Anlegen, zwei Optionen beim Einhängen (<code>compress=</code>, <code>subvol=</code>). Die Dateigröße verrät die Kompression nicht; frag Btrfs selbst.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkfs.btrfs -L spiegel -d raid1 -m raid1 /dev/sda7 /dev/sdb2</span></span>
+<span class="t-zeile t-aus">btrfs-progs v6.14</span>
+<span class="t-zeile t-aus">See https://btrfs.readthedocs.io for more information.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">NOTE: several default settings have changed in version 5.15, please make sure</span>
+<span class="t-zeile t-aus">      this does not affect your deployments:</span>
+<span class="t-zeile t-aus">      - DUP for metadata (-m dup)</span>
+<span class="t-zeile t-aus">      - enabled no-holes (-O no-holes)</span>
+<span class="t-zeile t-aus">      - enabled free-space-tree (-R free-space-tree)</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Label:              spiegel</span>
+<span class="t-zeile t-aus">UUID:               fac15d04-ffc1-4994-975d-27f1a1c1123a</span>
+<span class="t-zeile t-aus">Node size:          16384</span>
+<span class="t-zeile t-aus">Sector size:        4096    (CPU page size: 4096)</span>
+<span class="t-zeile t-aus">Filesystem size:    2.00GiB</span>
+<span class="t-zeile t-aus">Block group profiles:</span>
+<span class="t-zeile t-aus">  Data:             RAID1           102.38MiB</span>
+<span class="t-zeile t-aus">  Metadata:         RAID1           102.38MiB</span>
+<span class="t-zeile t-aus">  System:           RAID1             8.00MiB</span>
+<span class="t-zeile t-aus">SSD detected:       no</span>
+<span class="t-zeile t-aus">Zoned device:       no</span>
+<span class="t-zeile t-aus">Features:           extref, skinny-metadata, no-holes, free-space-tree</span>
+<span class="t-zeile t-aus">Checksum:           crc32c</span>
+<span class="t-zeile t-aus">Number of devices:  2</span>
+<span class="t-zeile t-aus">Devices:</span>
+<span class="t-zeile t-aus">   ID        SIZE  PATH</span>
+<span class="t-zeile t-aus">    1     1.00GiB  /dev/sda7</span>
+<span class="t-zeile t-aus">    2     1.00GiB  /dev/sdb2</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo btrfs filesystem show spiegel</span></span>
+<span class="t-zeile t-aus">Label: 'spiegel'  uuid: fac15d04-ffc1-4994-975d-27f1a1c1123a</span>
+<span class="t-zeile t-aus">    Total devices 2 FS bytes used 144.00KiB</span>
+<span class="t-zeile t-aus">    devid    1 size 1.00GiB used 212.75MiB path /dev/sda7</span>
+<span class="t-zeile t-aus">    devid    2 size 1.00GiB used 212.75MiB path /dev/sdb2</span></code></pre></div>
+
+<p>Unter <code>Block group profiles</code> stehen <code>Data</code> und <code>Metadata</code> mit <code>RAID1</code>, unter <code>Devices</code> beide Partitionen mit <code>1.00GiB</code>. <code>btrfs filesystem show</code> listet sie als <code>devid 1</code> und <code>devid 2</code> unter einer gemeinsamen UUID. Nutzbar ist nur rund 1 GiB, weil alles doppelt liegt.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkdir /mnt/spiegel</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount -o compress=zstd /dev/sda7 /mnt/spiegel</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo dd if=/dev/zero of=/mnt/spiegel/nullen bs=1M count=50</span></span>
+<span class="t-zeile t-aus">50+0 records in</span>
+<span class="t-zeile t-aus">50+0 records out</span>
+<span class="t-zeile t-aus">52428800 bytes (52 MB, 50 MiB) copied, 0.0169051 s, 3.1 GB/s</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sync</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo btrfs filesystem df /mnt/spiegel</span></span>
+<span class="t-zeile t-aus">Data, RAID1: total=102.38MiB, used=1.56MiB</span>
+<span class="t-zeile t-aus">System, RAID1: total=8.00MiB, used=16.00KiB</span>
+<span class="t-zeile t-aus">Metadata, RAID1: total=102.38MiB, used=192.00KiB</span>
+<span class="t-zeile t-aus">GlobalReserve, single: total=5.50MiB, used=0.00B</span></code></pre></div>
+
+<p><code>mount</code> meldet nichts; unter <code>/mnt/spiegel</code> erscheint das ganze Btrfs mit beiden Geräten (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3 › mount</a>). <code>dd</code> meldet 50 MiB geschrieben, <code>sync</code> schreibt alles Wartende auf die Platte. In der Zeile <code>Data, RAID1</code> zeigt <code>btrfs filesystem df</code> bei <code>used=</code> nur einen Bruchteil davon: Nullen lassen sich sehr gut komprimieren. Die Datei selbst bleibt 50 MiB groß; die Kompression ist für Programme unsichtbar.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo btrfs subvolume create /mnt/spiegel/web</span></span>
+<span class="t-zeile t-aus">Create subvolume '/mnt/spiegel/web'</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo btrfs subvolume snapshot -r /mnt/spiegel/web /mnt/spiegel/web-stand</span></span>
+<span class="t-zeile t-aus">Create readonly snapshot of '/mnt/spiegel/web' in '/mnt/spiegel/web-stand'</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo btrfs subvolume list /mnt/spiegel</span></span>
+<span class="t-zeile t-aus">ID 256 gen 10 top level 5 path web</span>
+<span class="t-zeile t-aus">ID 257 gen 10 top level 5 path web-stand</span></code></pre></div>
+
+<p><code>btrfs subvolume list</code> zeigt zwei Einträge, <code>web</code> und <code>web-stand</code>, jeweils mit eigener <code>ID</code> und <code>top level 5</code>. Auch der Snapshot ist ein Subvolume; dank Copy-on-Write belegt er zunächst keinen Platz.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkdir /mnt/web</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mount -o subvol=web /dev/sda7 /mnt/web</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo touch /mnt/web/index.html</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /mnt/web /mnt/spiegel/web-stand</span></span>
+<span class="t-zeile t-aus">/mnt/spiegel/web-stand:</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">/mnt/web:</span>
+<span class="t-zeile t-aus">index.html</span></code></pre></div>
+
+<p><code>ls</code> listet erst <code>/mnt/spiegel/web-stand</code> — leer — und dann <code>/mnt/web</code> mit <code>index.html</code>. Der Snapshot hält den Stand von vor <code>touch</code> fest und ist schreibgeschützt. Dieselbe <code>index.html</code> erscheint auch unter <code>/mnt/spiegel/web</code>, denn beides ist dasselbe Subvolume.</p>
+<p>Typische Fehlgriffe: <code>-m raid1</code> ohne <code>-d raid1</code> spiegelt nur die Verwaltungsdaten. <code>mount</code> ohne vorheriges <code>mkdir</code> findet keinen Einhängepunkt. <code>compress=</code> gehört zu <code>mount</code>, nicht zu <code>mkfs.btrfs</code>.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 104.1.09 [Medium]: Das passende Dateisystem</h3><p><strong>Szenario:</strong> Eine Administratorin hat fünf Wünsche:</p>
+<ol>
+<li>Ein Red-Hat-Server bekommt eine neue 8-TB-Platte für große Dateien; sie soll eine einzige Datenpartition tragen.</li>
+<li>Ein USB-Stick soll Fotos für Fernseher, Kamera und Windows-PCs aufnehmen; keine Datei ist größer als 4 GiB.</li>
+<li>Eine externe SSD soll Videodateien mit 10 GiB zwischen Windows, macOS und Linux austauschen.</li>
+<li>Ein openSUSE-Rechner soll vor jedem Update seinen Stand festhalten, und seine Daten sollen gespiegelt auf zwei Platten liegen.</li>
+<li>Eine Debian-Installation braucht eine Allzweck-Partition für <code>/home</code>, die nach einem Absturz schnell wieder bereit ist.</li>
+</ol>
+<p><strong>Deine Aufgabe:</strong> Wähle für jeden Wunsch das Dateisystem und nenne den Befehl, der es anlegt (Partition <code>/dev/sdb1</code>, bei Wunsch 4 dazu <code>/dev/sdc1</code>). Nenne für Wunsch 1 außerdem das Format der Partitionstabelle und ein passendes Werkzeug.</p></div><div class="karte-fuss"><details data-rolle="musterloesung"><summary>Musterlösung</summary><div class="klappinhalt"><p><strong>Antwort:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Wunsch</th>
+<th>Dateisystem</th>
+<th>Befehl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>XFS, auf einer GPT (<code>gdisk</code> oder <code>parted … mklabel gpt</code>)</td>
+<td><code>mkfs.xfs /dev/sdb1</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>VFAT</td>
+<td><code>mkfs.vfat -n FOTOS /dev/sdb1</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>exFAT</td>
+<td><code>mkfs.exfat -L VIDEO /dev/sdb1</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Btrfs mit <code>raid1</code>, Snapshots mit <code>btrfs subvolume snapshot -r</code></td>
+<td><code>mkfs.btrfs -d raid1 -m raid1 /dev/sdb1 /dev/sdc1</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>ext4</td>
+<td><code>mkfs.ext4 /dev/sdb1</code> oder <code>mkfs -t ext4 /dev/sdb1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Wunsch 1: Über 2 TiB reicht MBR nicht, also GPT. XFS ist für große Dateien gebaut und die Vorgabe bei Red Hat; dass es sich nicht verkleinern lässt, stört bei einer einzigen Datenpartition nicht. Wunsch 2: FAT versteht fast jedes Gerät, und die 4-GiB-Grenze je Datei spielt keine Rolle. Wunsch 3 scheitert dagegen an genau dieser Grenze — exFAT erlaubt größere Dateien. Wunsch 4 braucht Snapshots und mehrere Geräte: Das kann von den genannten nur Btrfs, und nur <code>-d raid1</code> spiegelt auch die Daten. Wunsch 5: ext4 hat ein Journal und ist die Vorgabe bei Debian; ext2 schiede aus, weil es kein Journal hat.</p></div></details></div></article><nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a104_ka_07-systemdateien-finden-und-richtig-ablegen.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Systemdateien finden und richtig ablegen</div></a><a class="blatt blatt--weiter" href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Die Integrität von Dateisystemen sichern</div></a></nav></main></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

@@ -1,0 +1,1030 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-3)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drucker und Druckvorgänge verwalten · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_108.html">Bereich 108</a><span>›</span>Drucker und Druckvorgänge verwalten</nav><p class="auftakt-etikett">Lerntext · Bereich 108</p><h1 class="auftakt-titel">Drucker und Druckvorgänge verwalten</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>108.4 Drucker und Druckvorgänge verwalten (CUPS für lokale und entfernte Drucker einrichten · Druckwarteschlangen verwalten · allgemeine Druckprobleme beheben · Aufträge hinzufügen und entfernen · Konfigurationsdateien, Werkzeuge und Programme von CUPS · /etc/cups/ · LPD-Altschnittstelle: lpr, lprm, lpq)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>2</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>12 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 108: Grundlegende Systemdienste</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 108</div><a href="../Bereich_108.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a108_lt_01-systemzeit-verwalten.html">Systemzeit verwalten</a><a href="a108_lt_02-systemprotokollierung.html">Systemprotokollierung</a><a href="a108_lt_03-grundlagen-von-mail-transfer-agents.html">Grundlagen von Mail Transfer Agents</a><a href="a108_lt_04-drucker-und-druckvorgaenge-verwalten.html" class="hier">Drucker und Druckvorgänge verwalten</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a108_ka_01-systemzeit-verwalten.html">Systemzeit verwalten</a><a href="a108_ka_02-systemprotokollierung.html">Systemprotokollierung</a><a href="a108_ka_03-grundlagen-von-mail-transfer-agents.html">Grundlagen von Mail Transfer Agents</a><a href="a108_ka_04-drucker-und-druckvorgaenge-verwalten.html">Drucker und Druckvorgänge verwalten</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a108_mu_01-systemzeit-verwalten-level1.html">Systemzeit verwalten – Level 1</a><a href="a108_mu_01-systemzeit-verwalten-level2.html">Systemzeit verwalten – Level 2</a><a href="a108_mu_02-systemprotokollierung-level1.html">Systemprotokollierung – Level 1</a><a href="a108_mu_02-systemprotokollierung-level2.html">Systemprotokollierung – Level 2</a><a href="a108_mu_03-grundlagen-von-mail-transfer-agents-level1.html">Grundlagen von Mail Transfer Agents – Level 1</a><a href="a108_mu_03-grundlagen-von-mail-transfer-agents-level2.html">Grundlagen von Mail Transfer Agents – Level 2</a><a href="a108_mu_04-drucker-und-druckvorgaenge-verwalten-level1.html">Drucker und Druckvorgänge verwalten – Level 1</a><a href="a108_mu_04-drucker-und-druckvorgaenge-verwalten-level2.html">Drucker und Druckvorgänge verwalten – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#gesamtbild">Das Gesamtbild: der Weg eines Druckauftrags</a></li><li><a href="#cups">CUPS: der Dienst und seine Dateien</a></li><li><a href="#einrichten">Einen Drucker einrichten</a></li><li><a href="#drucken">Drucken: lpr und lp</a></li><li><a href="#auftraege">Aufträge ansehen, entfernen, verschieben</a></li><li><a href="#fehlersuche">Warteschlangen anhalten und Fehler suchen</a></li><li><a href="#nicht-verwechseln">Nicht verwechseln</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Ein Dokument soll aufs Papier. Dazwischen liegt mehr, als man denkt: Der Drucker ist vielleicht belegt oder aus, er versteht nicht jedes Dateiformat, und mehrere Leute schicken gleichzeitig Aufträge. Unter Linux kümmert sich darum <strong>CUPS</strong>: ein Dienst, der Druckaufträge annimmt, in <strong>Warteschlangen</strong> sammelt, für den Drucker aufbereitet und abschickt. Du richtest Drucker ein, schickst Aufträge mit <strong><code>lpr</code></strong> oder <strong><code>lp</code></strong>, siehst sie mit <strong><code>lpq</code></strong> und <strong><code>lpstat</code></strong> an und entfernst sie mit <strong><code>lprm</code></strong> oder <strong><code>cancel</code></strong>.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>den Weg eines Druckauftrags erklären — <a href="#gesamtbild">Gesamtbild</a></li>
+<li>den Dienst CUPS und seine Dateien in <code>/etc/cups/</code> einordnen — <a href="#cups">CUPS</a></li>
+<li>einen Drucker einrichten, den Standarddrucker setzen und einen Drucker entfernen — <a href="#einrichten">Einrichten</a></li>
+<li>drucken mit <code>lpr</code> und <code>lp</code> — <a href="#drucken">Drucken</a></li>
+<li>Aufträge ansehen, entfernen und verschieben — <a href="#auftraege">Aufträge</a></li>
+<li>Warteschlangen anhalten und Druckprobleme eingrenzen — <a href="#fehlersuche">Fehlersuche</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p>Die Beispiele zeigen einen <strong>Lehrbuch-Rechner</strong> <code>pc1</code> mit zwei Warteschlangen: <code>BUERO</code> für den Laserdrucker im Büro (<code>192.168.1.40</code>, Standarddrucker) und <code>LAGER</code> für den Drucker im Lager (<code>192.168.1.42</code>). Beide Drucker sind gerade aus; deshalb bleiben die Aufträge in den Warteschlangen stehen, und man kann sie ansehen. Ein dritter Drucker <code>FARBE</code> kommt im Text dazu. Die Zahlen wie <code>192.168.1.40</code> sind die <strong>IP-Adressen</strong> der Drucker, ihre Adressen im Netz (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#ipv4">109.1 › IPv4</a>).</p>
+<p>In den Terminal-Kästen arbeitest du als Konto <code>anna</code>; zwei kleine Textdateien liegen bereit, angelegt etwa mit <code>echo Quartalsbericht &gt; bericht.txt</code> und <code>echo Inventurliste &gt; liste.txt</code>. <code>sudo</code> vor einem Befehl führt ihn als root aus (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#su-sudo">105.1 › su und sudo</a>).</p>
+<p>Versionen, Namen, Zeiten und Zahlen weichen bei dir ab; Aufbau und Bedeutung sind gleich.</p>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Das Gesamtbild: der Weg eines Druckauftrags</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, wie die Teile zusammengehören; jedes Kapitel sagt, welche der Schritte ①–⑥ aus der Grafik unten es zeigt.</p>
+<p>Der Vergleich durch den ganzen Text ist ein <strong>Copyshop</strong> mit fünf Rollen. Du gibst deinen Auftrag am <strong>Tresen</strong> ab; der Tresen nimmt ihn an und gibt dir eine Auftragsnummer. Der Auftrag kommt in die <strong>Ablage</strong> des Druckers. Ein <strong>Setzer</strong> bereitet die Vorlage für den Drucker auf, und ein <strong>Bote</strong> bringt sie hin. Nebenbei führt der Copyshop ein <strong>Kassenbuch</strong>, in dem jeder Vorgang steht.</p>
+<p>Der Vergleich endet bei den Befehlen: Für die zwei Befehlsfamilien und ihre Optionen hat der Copyshop kein Gegenstück.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="Der Weg eines Druckauftrags in sechs Schritten. 1: Mit lpr oder lp gibst du eine Datei an ein Ziel ab. 2: Der Dienst cupsd nimmt den Auftrag am Tresen an und vergibt eine Kennung wie BUERO-7. 3: Der Auftrag wartet in der Warteschlange; lpq und lpstat zeigen ihn, lprm und cancel entfernen ihn, lpmove verschiebt ihn. 4: Filter wandeln die Datei in ein Format um, das der Drucker versteht; die PPD oder IPP sagt, was er kann. 5: Das Backend schickt das Ergebnis über die Geräte-URI zum Drucker. 6: Die ganze Zeit schreibt CUPS Protokolldateien nach /var/log/cups.">
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="20" width="190" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="115" y="43" font-weight="700">① lpr · lp</text>
+<text x="115" y="62" font-size="11" fill="#C4CAD9">am Tresen abgeben</text>
+<rect x="245" y="20" width="190" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="340" y="43" font-weight="700">② Tresen: cupsd</text>
+<text x="340" y="62" font-size="11" fill="#C4CAD9">nimmt an, Kennung BUERO-7</text>
+<line x1="210" y1="50" x2="241" y2="50" stroke="#E8EDF5" stroke-width="2" marker-end="url(#pf108d)"/>
+<rect x="470" y="20" width="190" height="60" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="565" y="43" font-weight="700">③ Warteschlange (Ablage)</text>
+<text x="565" y="62" font-size="11" fill="#C4CAD9">lpq · lpstat · lprm · cancel · lpmove</text>
+<line x1="435" y1="50" x2="466" y2="50" stroke="#E8EDF5" stroke-width="2" marker-end="url(#pf108d)"/>
+<rect x="470" y="130" width="190" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="565" y="153" font-weight="700">④ Filter (Setzer)</text>
+<text x="565" y="172" font-size="11" fill="#C4CAD9">Druckerformat · PPD/IPP</text>
+<line x1="565" y1="80" x2="565" y2="126" stroke="#E8EDF5" stroke-width="2" marker-end="url(#pf108d)"/>
+<rect x="245" y="130" width="190" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="340" y="153" font-weight="700">⑤ Backend (Bote)</text>
+<text x="340" y="172" font-size="11" fill="#C4CAD9">Geräte-URI ipp:// · socket://</text>
+<line x1="470" y1="160" x2="439" y2="160" stroke="#E8EDF5" stroke-width="2" marker-end="url(#pf108d)"/>
+<rect x="20" y="130" width="190" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="115" y="153" font-weight="700">Drucker</text>
+<text x="115" y="172" font-size="11" fill="#C4CAD9">das Gerät im Netz</text>
+<line x1="245" y1="160" x2="214" y2="160" stroke="#E8EDF5" stroke-width="2" marker-end="url(#pf108d)"/>
+<rect x="245" y="215" width="415" height="34" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="452" y="237" font-size="11">⑥ Kassenbuch, läuft die ganze Zeit mit: /var/log/cups/error_log</text>
+<text x="340" y="272" font-size="11" fill="#C4CAD9">Schalter A · cupsreject: Tresen nimmt nichts mehr an (bei ②)</text>
+<text x="340" y="290" font-size="11" fill="#C4CAD9">Schalter B · cupsdisable: Ablage wird nicht abgearbeitet (nach ③)</text>
+</g>
+<defs><marker id="pf108d" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+</svg>
+<figcaption>Der Weg eines Druckauftrags. Grau: du und das Gerät; grün: was CUPS selbst tut; gold: wo Aufträge warten und wo du eingreifst; orange gestrichelt: das Kassenbuch, das neben allen Schritten mitläuft. Unten die Schalter A und B aus der <a href="#fehlersuche">Fehlersuche</a>.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Gattung</strong>, andere ein <strong>bestimmtes Programm</strong>, eine <strong>Datei</strong> oder einen <strong>Befehl</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">CUPS (Common Unix Printing System)<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Das Drucksystem unter Linux</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Copyshop</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>cupsd</code><span class="steckbrief-art">Dienst</span></p><p class="steckbrief-text">Das laufende Programm von CUPS; die systemd-Unit heißt <code>cups</code></p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Tresen; er verteilt die Arbeit an Ablage, Setzer und Bote</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Warteschlange (print queue)</p><p class="steckbrief-text"><strong>Ziel</strong> (destination) mit Namen, an das man Aufträge schickt; meist ein Drucker. In Ausgaben heißt sie <code>printer</code></p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Ablage eines Druckers</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Druckauftrag (print job)</p><p class="steckbrief-text"><strong>Auftrag</strong> mit Kennung (job ID) <code>ZIEL-NUMMER</code></p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>Auftrag mit Nummer</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Spoolen (spool)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Aufträge zwischenspeichern, bis der Drucker frei ist</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>in die Ablage legen</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Standarddrucker (default destination)<span class="steckbrief-art">Einstellung</span></p><p class="steckbrief-text">Wohin ein Auftrag ohne Zielangabe geht</p></section><section class="steckbrief"><p class="steckbrief-titel">LPD-Befehle <code>lpr</code>, <code>lpq</code>, <code>lprm</code></p><p class="steckbrief-text"><strong>Befehle</strong> aus dem alten Drucksystem LPD (line printer daemon) von BSD, einer alten Unix-Familie; CUPS bietet sie weiter an</p></section><section class="steckbrief"><p class="steckbrief-titel">System-V-Befehle <code>lp</code>, <code>lpstat</code>, <code>cancel</code></p><p class="steckbrief-text"><strong>Befehle</strong> aus dem Drucksystem von System V, einem anderen alten Unix</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>lpadmin</code>, <code>lpoptions</code></p><p class="steckbrief-text"><strong>Befehle</strong> von CUPS: Drucker einrichten · Einstellungen setzen</p></section><section class="steckbrief"><p class="steckbrief-titel">Geräte-URI (device URI, Uniform Resource Identifier)</p><p class="steckbrief-text"><strong>Adresse</strong>, über die CUPS den Drucker erreicht, aufgebaut wie eine Webadresse</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Lieferweg des Boten</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">IPP (Internet Printing Protocol)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Netzwerkprotokoll (protocol) zum Drucken über das Netz, Port 631/TCP</p></section><section class="steckbrief"><p class="steckbrief-titel">Filter, PPD</p><p class="steckbrief-text"><strong>Programme</strong> · <strong>Datei:</strong> wandeln die Datei ins Druckerformat · beschreibt, was ein Drucker kann</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Setzer · seine Anleitung</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Backend</p><p class="steckbrief-text"><strong>Programm</strong>, das den fertigen Auftrag über die Geräte-URI schickt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Bote</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Protokolldateien (logs)</p><p class="steckbrief-text"><strong>Dateien</strong> in <code>/var/log/cups/</code></p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>das Kassenbuch</dd></div></dl></section></div>
+<p>Drei Namen meinen hier dasselbe Drucksystem: <strong>CUPS</strong> ist das System, <strong><code>cupsd</code></strong> das laufende Programm, <strong><code>cups</code></strong> heißen Paket und Dienst-Unit. Du tippst also <code>apt install cups</code> und <code>systemctl restart cups</code>.</p>
+<p>Zwei Paare setzt man leicht gleich. <strong>Warteschlange und Drucker</strong>: Man druckt immer auf eine Warteschlange; sie gehört meist zu genau einem Drucker. <strong>LPD- und System-V-Befehle</strong>: Beide Familien tun dasselbe, mit anderen Namen und Optionen; CUPS bietet beide an.</p>
+<h3 id="ablauf">Der Ablauf: ein Auftrag auf seinem Weg</h3>
+<p>Die Übersicht ordnet die sechs Schritte aus der Grafik. Die Schritte ①–⑤ sind die Stationen des Auftrags, ⑥ läuft nebenher (wie in der Grafik); Kapitel sind die Abschnitte dieses Textes.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">①</span><div class="staffel-inhalt"><p class="staffel-wer">du mit <code>lpr</code>, <code>lp</code> oder einem Programm</p><p class="staffel-text">Gibst eine Datei an ein Ziel ab; ohne Ziel an den Standarddrucker. Auch der Druckknopf in LibreOffice oder im Browser schickt den Auftrag an CUPS</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>lpr bericht.txt</code></dd></div><div><dt>Mehr in</dt><dd><a href="#drucken">Drucken</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">②</span><div class="staffel-inhalt"><p class="staffel-wer"><code>cupsd</code> am Tresen</p><p class="staffel-text">Nimmt den Auftrag an, wenn die Warteschlange annimmt (Schalter A, <a href="#annehmen">abweisen</a>), und vergibt eine Kennung</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>BUERO-7</code></dd></div><div><dt>Mehr in</dt><dd><a href="#fehlersuche">Fehlersuche</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">③</span><div class="staffel-inhalt"><p class="staffel-wer">Warteschlange</p><p class="staffel-text">Der Auftrag wird zwischengespeichert (gespoolt) und wartet, bis er dran ist</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>lpq</code> zeigt ihn</dd></div><div><dt>Mehr in</dt><dd><a href="#auftraege">Aufträge</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">④</span><div class="staffel-inhalt"><p class="staffel-wer">Filter</p><p class="staffel-text">Wandeln die Datei in ein Format um, das der Drucker versteht</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Text → Druckersprache</dd></div><div><dt>Mehr in</dt><dd><a href="#lpadmin">Einrichten</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑤</span><div class="staffel-inhalt"><p class="staffel-wer">Backend</p><p class="staffel-text">Schickt das Ergebnis über die Geräte-URI zum Drucker</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>socket://192.168.1.40</code></dd></div><div><dt>Mehr in</dt><dd><a href="#einrichten">Einrichten</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑥</span><div class="staffel-inhalt"><p class="staffel-wer"><code>cupsd</code></p><p class="staffel-text">Schreibt bei allen Schritten Protokolldateien</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/var/log/cups/error_log</code></dd></div><div><dt>Mehr in</dt><dd><a href="#probleme">Fehlersuche</a></dd></div></dl></div></li></ol>
+<p>Die Befehle brauchst du auf Servern, in Skripten und bei der Fehlersuche; am Desktop druckt man meist aus dem Programm heraus.</p>
+<p>Die Kapitel folgen den Schritten nicht ganz: Erst kommen der Dienst (② ⑥) und das Einrichten (④ ⑤), denn ohne Warteschlange gibt es nichts zu drucken. Dann druckst du (①), siehst die Aufträge an (③) und suchst Fehler (② ③ ⑥).</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Abgeben (<code>lpr</code>/<code>lp</code>) → Tresen nimmt an, vergibt Nummer (<code>cupsd</code>, <code>BUERO-7</code>) → Ablage (Warteschlange: <code>lpq</code>, <code>lpstat</code>, <code>lprm</code>, <code>cancel</code>, <code>lpmove</code>) → Setzer (Filter, PPD) → Bote (Backend, Geräte-URI) → Drucker. Kassenbuch: <code>/var/log/cups/error_log</code>.</p>
+</blockquote>
+<h2 id="cups" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">CUPS: der Dienst und seine Dateien</span></h2>
+<p><strong>Wo wir stehen.</strong> Tresen und Kassenbuch: Schritte ② und ⑥ im <a href="#gesamtbild">Gesamtbild</a>.</p>
+<p>Der Drucker im Büro druckt nicht, und die erste Frage lautet: Läuft das Drucksystem überhaupt, und wo stehen seine Einstellungen? Unter Linux druckt <strong>CUPS</strong>. Es läuft als Dienst <strong><code>cupsd</code></strong> und legt seine Konfiguration in <strong><code>/etc/cups/</code></strong> ab.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 255" role="img" aria-label="In der Mitte der Dienst cupsd, systemd-Unit cups, Port 631/TCP. Links die Weboberfläche http://localhost:631 und systemctl status cups, die beide mit dem Dienst reden. Rechts der Ordner /etc/cups: cupsd.conf mit den Einstellungen des Dienstes, die du von Hand änderst, danach den Dienst neu starten; printers.conf mit den Warteschlangen, die CUPS selbst schreibt, nicht von Hand ändern; der Ordner ppd mit einer PPD je Drucker.">
+<defs><marker id="pf108f1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="40" width="180" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="110" y="61">Weboberfläche</text>
+<text x="110" y="79" font-family="monospace" font-size="11" fill="#C4CAD9">http://localhost:631</text>
+<rect x="20" y="160" width="180" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="110" y="181" font-family="monospace" font-size="11">systemctl status cups</text>
+<text x="110" y="199" font-size="11" fill="#C4CAD9">läuft der Dienst?</text>
+<rect x="250" y="90" width="160" height="70" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="330" y="114" font-family="monospace" font-weight="700">cupsd</text>
+<text x="330" y="133" font-size="11" fill="#C4CAD9">Dienst · Unit cups</text>
+<text x="330" y="149" font-size="11" fill="#C4CAD9">Port 631/TCP</text>
+<text x="560" y="20" font-family="monospace" font-size="11.5" fill="#C4CAD9">/etc/cups/</text>
+<rect x="460" y="30" width="200" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="560" y="51" font-family="monospace" font-size="11.5">cupsd.conf</text>
+<text x="560" y="69" font-size="11" fill="#C4CAD9">von Hand · danach restart</text>
+<rect x="460" y="100" width="200" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="560" y="121" font-family="monospace" font-size="11.5">printers.conf</text>
+<text x="560" y="139" font-size="11" fill="#C4CAD9">schreibt CUPS · nicht von Hand</text>
+<rect x="460" y="170" width="200" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="560" y="191" font-family="monospace" font-size="11.5">ppd/</text>
+<text x="560" y="209" font-size="11" fill="#C4CAD9">eine PPD je Drucker</text>
+<text x="340" y="245" font-size="11" fill="#C4CAD9">Von Hand änderst du nur cupsd.conf; Warteschlangen richten Befehle oder die Weboberfläche ein.</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="200" y1="65" x2="246" y2="108" stroke="#C4CAD9" marker-end="url(#pf108f1)"/>
+<line x1="200" y1="185" x2="246" y2="145" stroke="#C4CAD9" marker-end="url(#pf108f1)"/>
+<line x1="460" y1="55" x2="414" y2="100" stroke="#C9A24B" marker-end="url(#pf108f1)"/>
+<line x1="410" y1="125" x2="456" y2="125" stroke="#7FC8A9" marker-end="url(#pf108f1)"/>
+<line x1="460" y1="195" x2="414" y2="150" stroke="#C4CAD9" marker-end="url(#pf108f1)"/>
+</g>
+</svg>
+<figcaption>Der Dienst und seine Dateien: <code>cupsd</code> liest <code>cupsd.conf</code> und die PPDs und führt <code>printers.conf</code> selbst.</figcaption>
+</figure>
+
+<p>Der Dienst ist der Tresen, der die Arbeit verteilt. Wie der Copyshop arbeitet, steht in <strong><code>cupsd.conf</code></strong>: wer was darf, ob die Weboberfläche an ist, wie ausführlich das Kassenbuch wird. Welche Ablagen es gibt, steht in <strong><code>printers.conf</code></strong>. Diese Liste führt CUPS selbst; du änderst sie nur über Befehle oder die <strong>Weboberfläche</strong> im Browser. Einstellen dürfen den Copyshop nur <strong>Verwalter</strong>: root oder Mitglieder einer Verwaltergruppe; drucken darf jedes Konto.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wo stehen die Einstellungen? — <a href="#cups-dateien">Dateien</a></li>
+<li>Läuft der Dienst, und wie bediene ich ihn? — <a href="#cups-dienst">Dienst</a></li>
+</ul>
+<h3 id="cups-dateien">Die Dateien</h3>
+<p>In der Grafik oben sind das die Kästen rechts.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo nano /etc/cups/cupsd.conf</code></span></div><div class="befehl-text">Einstellungen des Dienstes; Aufbau wie beim Webserver Apache: Zeilen <code>Name Wert</code>, Bereiche in spitzen Klammern wie <code>&lt;Location /admin&gt;</code>. Danach den Dienst neu starten</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo cat /etc/cups/printers.conf</code></span></div><div class="befehl-text">ein Abschnitt je Warteschlange; <strong>nicht von Hand ändern</strong>, CUPS schreibt sie selbst</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls /etc/cups/ppd</code></span></div><div class="befehl-text">eine PPD je Drucker</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>cat /etc/printcap</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Druckerliste für alte LPD-Programme, von CUPS erzeugt</div></div></div>
+<p>Wir schauen, welche Dateien CUPS mitbringt.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc/cups</span></span>
+<span class="t-zeile t-aus">classes.conf</span>
+<span class="t-zeile t-aus">classes.conf.O</span>
+<span class="t-zeile t-aus">cups-browsed.conf</span>
+<span class="t-zeile t-aus">cups-files.conf</span>
+<span class="t-zeile t-aus">cupsd.conf</span>
+<span class="t-zeile t-aus">interfaces</span>
+<span class="t-zeile t-aus">ppd</span>
+<span class="t-zeile t-aus">printers.conf</span>
+<span class="t-zeile t-aus">printers.conf.O</span>
+<span class="t-zeile t-aus">raw.convs</span>
+<span class="t-zeile t-aus">raw.types</span>
+<span class="t-zeile t-aus">snmp.conf</span>
+<span class="t-zeile t-aus">ssl</span></code></pre></div>
+<ul>
+<li><strong><code>cupsd.conf</code>, <code>printers.conf</code>, <code>ppd</code>:</strong> die drei Teile, die das Lernziel verlangt.</li>
+<li><strong><code>printers.conf.O</code>, <code>classes.conf.O</code>:</strong> die vorige Fassung, die CUPS als Sicherung behält.</li>
+<li><strong>Die übrigen Dateien:</strong> Sonderzwecke, die das Lernziel nicht verlangt.</li>
+<li><strong><code>printers.conf</code></strong> darf nur root lesen; hineinschauen also mit <code>sudo cat /etc/cups/printers.conf</code>.</li>
+</ul>
+<h3 id="cups-dienst">Der Dienst</h3>
+<p>In der Grafik oben ist das der grüne Kasten mit den beiden Zugängen links.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl status cups</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">läuft der Dienst?</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo systemctl restart cups</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">neu starten nach einer Änderung an <code>cupsd.conf</code> (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#dienste">101.3 › Dienste</a>)</div></div></div>
+<p>Die <strong>Weboberfläche</strong> öffnest du im Browser unter <code>http://localhost:631</code>; <code>localhost</code> ist der eigene Rechner, 631 der Port (TCP) des Dienstes (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#ports">109.1 › Ports</a>). Drucker richtest du dort unter „Administration“ → „Add Printer“ ein.</p>
+<p>Auf einem Rechner mit systemd fragt man den Dienst ab (erwartete Ausgabe, gekürzt; deine Zeiten weichen ab):</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl status cups</span></span>
+<span class="t-zeile t-aus">● cups.service - CUPS Scheduler</span>
+<span class="t-zeile t-aus">     Loaded: loaded (/usr/lib/systemd/system/cups.service; enabled; preset: enabled)</span>
+<span class="t-zeile t-aus">     Active: active (running) since Fri 2026-12-04 08:02:11 CET; 6h ago</span>
+<span class="t-zeile t-aus">   Main PID: 612 (cupsd)</span></code></pre></div>
+<ul>
+<li><strong><code>Active: active (running)</code>:</strong> Der Dienst läuft. Steht dort <code>inactive (dead)</code> oder <code>failed</code>, druckt nichts.</li>
+<li><strong><code>Main PID: 612 (cupsd)</code>:</strong> Das laufende Programm heißt <code>cupsd</code>, die Unit <code>cups</code>.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei CUPS.</p>
+<ul>
+<li><strong><code>printers.conf</code> nie von Hand ändern, solange CUPS läuft</strong> — der Dienst überschreibt sie. Drucker richtet man mit <a href="#lpadmin"><code>lpadmin</code></a> oder der Weboberfläche ein.</li>
+<li><strong>Nach <code>lpadmin</code> muss nichts neu gestartet werden;</strong> es wirkt sofort. Neu starten muss man nur nach einer Änderung an <code>cupsd.conf</code>.</li>
+<li><strong>Die Weboberfläche fragt</strong> beim Einrichten nach Name und Passwort eines Verwalters: dein eigenes Konto, wenn es in der Verwaltergruppe ist, oder root. Die Gruppe <code>lpadmin</code> heißt nur zufällig wie der Befehl.</li>
+</ul>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian installiert mit der Paketverwaltung (<a href="a102_lt_04-debian-paketverwaltung-verwenden.html">102.4</a>, <a href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html">102.5</a>): <code>sudo apt install cups cups-bsd</code>; <code>lpr</code>, <code>lpq</code> und <code>lprm</code> liegen dort im eigenen Paket <strong><code>cups-bsd</code></strong>. Red Hat installiert mit <code>sudo dnf install cups</code> (die Befehle stecken im Paket <code>cups-client</code>, das <code>cups</code> mitbringt) und startet den Dienst nicht selbst: <code>sudo systemctl enable --now cups</code>.</p>
+<p>Verwalter sind bei Debian die Mitglieder der Gruppe <code>lpadmin</code>, bei Red Hat <code>wheel</code> und <code>sys</code> (in eine Gruppe aufnehmen: <a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#zusatzgruppen">107.1 › Zusatzgruppen</a>).</p>
+<p>Red Hat (und Rocky Linux, das zur selben Familie gehört) schreibt die Meldungen von CUPS in der Vorgabe ins Journal; dort ist das Journal das Kassenbuch: <code>journalctl -u cups</code> (<a href="a108_lt_02-systemprotokollierung.html#journalctl">108.2 › Journal</a>). ⚠️ vor Einsatz verifizieren (Rocky: Protokolle im Journal statt in <code>/var/log/cups/</code>).</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Wo stehen die Einstellungen?</div><div class="legende-text"><code>/etc/cups/cupsd.conf</code> (Dienst, von Hand), <code>printers.conf</code> (Warteschlangen, nicht von Hand), <code>ppd/</code></div></div><div class="legende-zeile"><div class="legende-ding">Läuft der Dienst?</div><div class="legende-text"><code>systemctl status cups</code> — Programm <code>cupsd</code>, Unit <code>cups</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie bediene ich ihn im Browser?</div><div class="legende-text"><code>http://localhost:631</code></div></div></div>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="cups-ergaenzung">CUPS <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Zugriff in <code>cupsd.conf</code>:</strong> Blöcke wie <code>&lt;Location /admin&gt;</code> oder <code>&lt;Limit …&gt;</code> legen fest, wer was darf (<code>AuthType Default</code>, <code>Require user @SYSTEM</code> = Verwaltergruppen). <code>WebInterface Yes</code> schaltet die Weboberfläche ein. <code>LogLevel</code> bestimmt, wie ausführlich <code>error_log</code> wird. <code>Listen localhost:631</code> lässt CUPS in der Vorgabe nur auf dem eigenen Rechner lauschen.</li>
+<li><strong>Druckerklassen:</strong> Mehrere Drucker hinter einem Namen; ein Auftrag geht an den ersten freien.</li>
+<li>Arbeitsumgebungen wie GNOME und KDE haben eigene Programme zum Einrichten von Druckern; auf Servern ist die Weboberfläche bequemer.</li>
+</ul>
+</section><h2 id="einrichten" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Einen Drucker einrichten</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ④ und ⑤ im <a href="#gesamtbild">Gesamtbild</a>: Du legst die Ablage an und bestimmst, wie der Setzer arbeitet und wohin der Bote fährt.</p>
+<p>Im Büro kommt ein neuer Farbdrucker dazu. Damit CUPS auf ihm drucken kann, braucht er eine <strong>Warteschlange</strong> mit drei Angaben: einem <strong>Namen</strong>, der <strong>Geräte-URI</strong> und einem <strong>Treiber</strong>. Angelegt wird sie mit <code>lpadmin</code>, angesehen mit <code>lpstat</code>.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Links drei Angaben: der Name mit -p FARBE, die Geräte-URI mit -v ipp://192.168.1.41/ipp/print und der Treiber mit -m everywhere. sudo lpadmin in der Mitte macht daraus, mit -E gleich freigegeben, rechts die Warteschlange FARBE in printers.conf und die Datei /etc/cups/ppd/FARBE.ppd, die beschreibt, was der Drucker kann. Unten: lpstat -v und lpstat -p -d zeigen die Warteschlangen; lpoptions -d NAME wählt den Standarddrucker.">
+<defs><marker id="pf108f2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="20" width="210" height="46" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="125" y="38">Name</text>
+<text x="125" y="56" font-family="monospace" font-size="11" fill="#C4CAD9">-p FARBE</text>
+<rect x="20" y="76" width="210" height="46" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="125" y="94">Geräte-URI</text>
+<text x="125" y="112" font-family="monospace" font-size="10" fill="#C4CAD9">-v ipp://192.168.1.41/ipp/print</text>
+<rect x="20" y="132" width="210" height="46" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="125" y="150">Treiber</text>
+<text x="125" y="168" font-family="monospace" font-size="11" fill="#C4CAD9">-m everywhere</text>
+<rect x="270" y="65" width="150" height="70" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="345" y="94" font-family="monospace" font-size="12">sudo lpadmin</text>
+<text x="345" y="114" font-size="11" fill="#C4CAD9">-E: gleich freigeben</text>
+<rect x="460" y="30" width="200" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="560" y="51" font-weight="700">Warteschlange FARBE</text>
+<text x="560" y="69" font-size="11" fill="#C4CAD9">in printers.conf</text>
+<rect x="460" y="110" width="200" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="560" y="131" font-family="monospace" font-size="10.5">/etc/cups/ppd/FARBE.ppd</text>
+<text x="560" y="149" font-size="11" fill="#C4CAD9">was der Drucker kann</text>
+<text x="20" y="208" text-anchor="start" font-size="11" fill="#C4CAD9">danach:</text>
+<rect x="80" y="192" width="250" height="44" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="205" y="210" font-family="monospace" font-size="11">lpstat -v · lpstat -p -d</text>
+<text x="205" y="227" font-size="11" fill="#C4CAD9">Warteschlangen ansehen</text>
+<rect x="380" y="192" width="280" height="44" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="520" y="210" font-family="monospace" font-size="11">lpoptions -d NAME</text>
+<text x="520" y="227" font-size="11" fill="#C4CAD9">Standarddrucker wählen</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="230" y1="43" x2="266" y2="80" stroke="#C4CAD9" marker-end="url(#pf108f2)"/>
+<line x1="230" y1="99" x2="266" y2="99" stroke="#C4CAD9" marker-end="url(#pf108f2)"/>
+<line x1="230" y1="155" x2="266" y2="120" stroke="#C4CAD9" marker-end="url(#pf108f2)"/>
+<line x1="420" y1="88" x2="456" y2="60" stroke="#7FC8A9" marker-end="url(#pf108f2)"/>
+<line x1="420" y1="112" x2="456" y2="132" stroke="#7FC8A9" marker-end="url(#pf108f2)"/>
+</g>
+</svg>
+<figcaption>Aus drei Angaben wird eine Warteschlange. Mit <code>-m everywhere</code> fragt CUPS den Drucker selbst und erzeugt daraus die PPD.</figcaption>
+</figure>
+
+<p>Im Vergleich mit dem Copyshop ist die Geräte-URI der Lieferweg des Boten: Sie sagt, wie CUPS den Drucker erreicht. Der Treiber (daraus wird die PPD) ist die Anleitung für den Setzer: Er sagt, in welches Format die Datei muss. Moderne Netzdrucker beschreiben sich selbst; dann fragt CUPS sie einfach. Ältere Drucker brauchen eine Beschreibung vom Hersteller.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Welche Warteschlangen gibt es schon? — <a href="#warteschlangen-ansehen">Ansehen</a></li>
+<li>Wie lege ich eine an und lösche sie? — <a href="#lpadmin">lpadmin</a></li>
+<li>Wohin geht ein Auftrag ohne Ziel? — <a href="#standarddrucker">Standarddrucker</a></li>
+</ul>
+<h3 id="warteschlangen-ansehen">Was es schon gibt</h3>
+<p>In der Grafik oben ist das der gestrichelte Kasten unten links.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpstat -v</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Warteschlangen mit ihren Geräte-URIs (<em>device</em>)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpstat -p -d</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Zustand der Warteschlangen (<em>printers</em>) und Standarddrucker (<em>default</em>)</div></div></div>
+<p>Auf <code>pc1</code> gibt es schon <code>BUERO</code> und <code>LAGER</code>; wir schauen, wie sie eingerichtet sind.</p>
+<!--lab sudo sh -c 'pkill -x cupsd; sleep 1; rm -f /var/cache/cups/job.cache /var/spool/cups/c* /var/spool/cups/d*; cupsd; sleep 2; lpadmin -d BUERO'; rm -rf ~/.cups; echo "Quartalsbericht" > bericht.txt; echo "Inventurliste" > liste.txt-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpstat -v</span></span>
+<span class="t-zeile t-aus">device for BUERO: socket://192.168.1.40</span>
+<span class="t-zeile t-aus">device for LAGER: socket://192.168.1.42</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpstat -p -d</span></span>
+<span class="t-zeile t-aus">printer BUERO is idle.  enabled since Fri Dec  4 22:11:30 2026</span>
+<span class="t-zeile t-aus">printer LAGER is idle.  enabled since Fri Dec  4 22:11:23 2026</span>
+<span class="t-zeile t-aus">system default destination: BUERO</span></code></pre></div>
+<ul>
+<li><strong><code>device for BUERO: socket://192.168.1.40</code>:</strong> Die Warteschlange <code>BUERO</code> erreicht ihren Drucker über diese URI.</li>
+<li><strong><code>printer BUERO is idle.</code>:</strong> <code>printer</code> meint die Warteschlange. <code>idle</code> heißt: Sie bearbeitet gerade keinen Auftrag. Ob das Gerät an ist, sagt die Zeile nicht; das merkt CUPS erst beim Drucken.</li>
+<li><strong><code>enabled</code>:</strong> Die Warteschlange arbeitet Aufträge ab (<a href="#fehlersuche">anhalten</a>).</li>
+<li><strong><code>system default destination: BUERO</code>:</strong> der Standarddrucker.</li>
+</ul>
+<h3 id="lpadmin">Eine Warteschlange anlegen und löschen: <code>lpadmin</code></h3>
+<p>Mit <strong><code>lpadmin</code></strong> legt ein Verwalter eine Warteschlange an, ändert oder löscht sie. Alles, was die Weboberfläche unter „Administration“ kann, geht auch mit diesem Befehl.</p>
+<p>Der neue Farbdrucker <code>FARBE</code> im Büro spricht IPP. Er kann also selbst sagen, was er kann; CUPS fragt ihn beim Anlegen danach. Dafür steht der Treiber <strong><code>everywhere</code></strong> (IPP Everywhere). Daraus erzeugt CUPS eine <strong>PPD</strong> (PostScript Printer Description): eine Datei, die beschreibt, was der Drucker kann, abgelegt unter <code>/etc/cups/ppd/FARBE.ppd</code>. Die <strong>Filter</strong> wandeln jede Datei mit ihrer Hilfe ins Format des Druckers um. Ältere Drucker ohne IPP brauchen eine PPD vom Hersteller.</p>
+<p>In der Grafik oben ist das der Weg von den drei Angaben links zur Warteschlange rechts.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo lpadmin -p NAME</code></span></div><div class="befehl-text">Warteschlange anlegen oder ändern (<em>printer</em>)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo lpadmin -p NAME -E</code></span></div><div class="befehl-text">gleich freigeben: annehmen und drucken (<em>enable</em>); <code>-E</code> gehört hinter <code>-p NAME</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo lpadmin -p NAME -v URI</code></span></div><div class="befehl-text">Geräte-URI (<em>device</em>)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo lpadmin -p NAME -m everywhere</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Treiber: CUPS fragt den Drucker selbst; nur mit <code>ipp://</code> oder <code>ipps://</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo lpadmin -x NAME</code></span></div><div class="befehl-text">Warteschlange löschen, samt ihren wartenden Aufträgen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo lpadmin -p NAME -o printer-is-shared=true</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Drucker für andere Rechner im Netz freigeben</div></div></div>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag hinter <code>-v</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>ipp://ADRESSE/…</code></span></div><div class="befehl-text">Netzdrucker, der IPP spricht — heute der Normalfall, etwa <code>ipp://192.168.1.41/ipp/print</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>socket://ADRESSE</code></span></div><div class="befehl-text">Netzdrucker, der rohe Daten (raw, ohne Umwandlung) auf Port 9100 annimmt</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>usb://HERSTELLER/MODELL</code></span></div><div class="befehl-text">Drucker am USB-Anschluss; CUPS erkennt ihn, und die Weboberfläche bietet ihn unter „Add Printer“ an</div></div></div>
+<p><strong>Praxis 1: <code>FARBE</code> anlegen</strong></p>
+<p>Wir legen die Warteschlange an und prüfen, ob sie dasteht (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo lpadmin -p FARBE -E -v ipp://192.168.1.41/ipp/print -m everywhere</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpstat -v</span></span>
+<span class="t-zeile t-aus">device for BUERO: socket://192.168.1.40</span>
+<span class="t-zeile t-aus">device for FARBE: ipp://192.168.1.41/ipp/print</span>
+<span class="t-zeile t-aus">device for LAGER: socket://192.168.1.42</span></code></pre></div>
+<ul>
+<li><strong><code>lpadmin</code> meldet nichts:</strong> Die Warteschlange steht. Der Drucker muss dabei an sein, weil <code>lpadmin</code> ihn sofort abfragt.</li>
+<li><strong><code>device for FARBE: …</code>:</strong> Die neue Warteschlange mit ihrer URI.</li>
+</ul>
+<p><strong>Praxis 2: <code>FARBE</code> wieder löschen</strong></p>
+<p>Der Farbdrucker wird abgebaut; seine Warteschlange soll weg (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo lpadmin -x FARBE</span></span></code></pre></div>
+<ul>
+<li><strong>Keine Ausgabe:</strong> Die Warteschlange ist weg, mit allen Aufträgen, die noch in ihr warteten.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei <code>lpadmin</code>.</p>
+<ul>
+<li><strong>Ohne <code>-E</code></strong> ist die neue Warteschlange angehalten <strong>und</strong> weist Aufträge ab.</li>
+<li><strong><code>-E</code> vor <code>-p</code></strong> bedeutet etwas anderes: verschlüsselt mit dem Dienst sprechen (<em>encryption</em>). Für die Freigabe gehört <code>-E</code> hinter <code>-p NAME</code>.</li>
+<li><strong><code>-m everywhere</code> mit <code>socket://</code></strong> geht nicht; IPP Everywhere braucht einen Drucker, der IPP spricht.</li>
+<li><strong>Freigeben im Netz:</strong> Neue Warteschlangen sind in der Vorgabe schon als freigegeben markiert (<code>printer-is-shared=true</code>). Andere Rechner erreichen sie aber erst, wenn CUPS auch im Netz lauscht; in der Vorgabe lauscht es nur auf <code>localhost</code> (<a href="#cups-ergaenzung">Ergänzung</a>).</li>
+</ul>
+</blockquote>
+<h3 id="standarddrucker">Der Standarddrucker: <code>lpoptions -d</code></h3>
+<p><strong><code>lpoptions</code></strong> zeigt und setzt Druckeinstellungen. Mit <code>-d</code> legt ein Konto fest, wohin seine Aufträge ohne Zielangabe gehen.</p>
+<p>Diese Wahl gilt nur für das eigene Konto; sie steht in <strong><code>~/.cups/lpoptions</code></strong> im Home-Verzeichnis. Setzt root den Standarddrucker, steht er in <strong><code>/etc/cups/lpoptions</code></strong> und gilt für alle. Wer selbst einen gewählt hat, behält aber seinen.</p>
+<p>In der Grafik oben ist das der gestrichelte Kasten unten rechts.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpoptions</code></span></div><div class="befehl-text">Einstellungen des Standarddruckers zeigen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpoptions -d NAME</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">eigenen Standarddrucker setzen (<em>destination</em>)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo lpoptions -d NAME</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Standarddrucker für alle setzen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpstat -d</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Standarddrucker zeigen</div></div></div>
+<p><code>anna</code> druckt meist im Lager und stellt ihren Standarddrucker um.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpoptions -d LAGER</span></span>
+<span class="t-zeile t-aus">copies=1 device-uri=socket://192.168.1.42 finishings=3 job-cancel-after=10800 job-hold-until=no-hold job-priority=50 job-sheets=none,none marker-change-time=0 number-up=1 print-color-mode=monochrome printer-info=LAGER printer-is-accepting-jobs=true printer-is-shared=true printer-is-temporary=false printer-location printer-make-and-model='Local Raw Printer' printer-state=3 printer-state-change-time=1796418683 printer-state-reasons=none printer-type=4 printer-uri-supported=ipp://localhost/printers/LAGER</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpstat -d</span></span>
+<span class="t-zeile t-aus">system default destination: LAGER</span></code></pre></div>
+<ul>
+<li><strong>Die lange Zeile:</strong> die Einstellungen der Warteschlange als <code>name=wert</code>. Dieselbe Liste zeigt <code>lpoptions</code> ohne Option.</li>
+<li><strong><code>device-uri=…</code>:</strong> die Geräte-URI.</li>
+<li><strong><code>printer-is-accepting-jobs=true</code>:</strong> Die Warteschlange nimmt an (<a href="#fehlersuche">abweisen</a>).</li>
+<li><strong><code>printer-is-shared=true</code>:</strong> als freigegeben markiert (siehe STOLPERSTELLE bei <code>lpadmin</code>).</li>
+<li><strong><code>system default destination: LAGER</code>:</strong> <code>lpstat</code> schreibt immer „system“, zeigt aber den Standarddrucker, der für dieses Konto gilt. Er gilt nur für <code>anna</code>.</li>
+</ul>
+<p>Zurück auf <code>BUERO</code>; <code>&gt; /dev/null</code> verwirft die lange Liste (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#dev-null">103.4 › /dev/null</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpoptions -d BUERO &gt; /dev/null</span></span></code></pre></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Welche Warteschlangen gibt es?</div><div class="legende-text"><code>lpstat -v</code> (Geräte-URIs), <code>lpstat -p -d</code> (Zustand, Standarddrucker)</div></div><div class="legende-zeile"><div class="legende-ding">Wie lege ich eine an?</div><div class="legende-text"><code>sudo lpadmin -p NAME -E -v URI -m everywhere</code> — <code>-E</code> nicht vergessen</div></div><div class="legende-zeile"><div class="legende-ding">Wie lösche ich eine?</div><div class="legende-text"><code>sudo lpadmin -x NAME</code></div></div><div class="legende-zeile"><div class="legende-ding">Wohin geht ein Auftrag ohne Ziel?</div><div class="legende-text">an den Standarddrucker; eigener mit <code>lpoptions -d NAME</code></div></div></div>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="einrichten-ergaenzung">Einrichten <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Treiber suchen:</strong> <code>lpinfo -m</code> listet die verfügbaren Treiber und PPDs. Treiber und PPDs sind in CUPS abgekündigt; die Zukunft ist IPP Everywhere (<code>-m everywhere</code>).</li>
+<li><strong>Weitere <code>lpadmin</code>-Optionen:</strong> <code>-L "Büro 2. Stock"</code> (Ort), <code>-u allow:anna,ben</code> bzw. <code>-u deny:…</code> (wer drucken darf), <code>-o printer-error-policy=abort-job</code> (was bei einem Fehler passiert).</li>
+<li><strong>PDF-Drucker:</strong> Das Paket <code>printer-driver-cups-pdf</code> (Red Hat: <code>cups-pdf</code> aus EPEL) richtet einen Drucker ein, der PDF-Dateien ins Home-Verzeichnis schreibt — praktisch zum Üben.</li>
+</ul>
+</section><h2 id="drucken" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Drucken: <code>lpr</code> und <code>lp</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ① im <a href="#gesamtbild">Gesamtbild</a>: Den Auftrag am Tresen abgeben.</p>
+<p>Der Quartalsbericht soll aus dem Drucker im Lager kommen, zweimal und quer. Zum Drucken gibt es zwei Befehle mit derselben Aufgabe: <strong><code>lpr</code></strong> aus dem alten BSD-Drucksystem LPD und <strong><code>lp</code></strong> aus System V. Ohne Ziel gehen beide an den Standarddrucker.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 235" role="img" aria-label="Links lpr aus LPD von BSD: lpr bericht.txt an den Standarddrucker, lpr -P LAGER liste.txt an ein Ziel, lpr -#2 -o landscape für zwei Kopien quer; lpr meldet keine Nummer. Rechts lp aus System V: lp bericht.txt, lp -d LAGER liste.txt, lp -n 2 -o landscape; lp meldet request id is LAGER-3. Beide geben den Auftrag an cupsd, der die Kennung ZIEL-NUMMER vergibt.">
+<defs><marker id="pf108f3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="20" width="280" height="130" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="160" y="42" font-weight="700">lpr — aus LPD (BSD)</text>
+<rect x="380" y="20" width="280" height="130" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="520" y="42" font-weight="700">lp — aus System V</text>
+<g font-family="monospace" font-size="11" text-anchor="start">
+<text x="36" y="68">lpr bericht.txt</text>
+<text x="36" y="88">lpr -P LAGER liste.txt</text>
+<text x="36" y="108">lpr -#2 -o landscape …</text>
+<text x="396" y="68">lp bericht.txt</text>
+<text x="396" y="88">lp -d LAGER liste.txt</text>
+<text x="396" y="108">lp -n 2 -o landscape …</text>
+<text x="396" y="136" fill="#C4CAD9">request id is LAGER-3</text>
+</g>
+<text x="36" y="136" text-anchor="start" font-size="11" fill="#C4CAD9">meldet keine Nummer</text>
+<g font-size="11" fill="#C4CAD9">
+<text x="340" y="68">Standard</text>
+<text x="340" y="88">Ziel</text>
+<text x="340" y="108">Kopien</text>
+</g>
+<rect x="230" y="180" width="220" height="44" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="340" y="199" font-family="monospace">cupsd</text>
+<text x="340" y="216" font-size="11" fill="#C4CAD9">vergibt die Kennung ZIEL-NUMMER</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="160" y1="150" x2="250" y2="178" stroke="#C4CAD9" marker-end="url(#pf108f3)"/>
+<line x1="520" y1="150" x2="430" y2="178" stroke="#C4CAD9" marker-end="url(#pf108f3)"/>
+</g>
+</svg>
+<figcaption>Zwei Befehle, eine Aufgabe. Sie unterscheiden sich nur in den Optionen; <code>-o</code> für Druckoptionen haben beide.</figcaption>
+</figure>
+
+<p>Beide geben den Auftrag am Tresen ab; der Tresen vergibt die Nummer. <code>lp</code> sagt dir die Nummer, <code>lpr</code> nicht. Die Nummern zählt CUPS über alle Warteschlangen fort. Mehrere Kopien bleiben <strong>ein</strong> Auftrag mit einer Nummer. Die zwei Befehle unterscheiden sich nur in ihren Optionen.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie drucke ich, und an welchen Drucker? — <a href="#drucken-ziel">Ziel</a></li>
+<li>Wie setze ich Kopien und Druckoptionen? — <a href="#drucken-optionen">Optionen</a></li>
+</ul>
+<h3 id="drucken-ziel">An welchen Drucker</h3>
+<p>In der Grafik oben sind das die ersten beiden Zeilen beider Kästen.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpr DATEI</code></span></div><div class="befehl-text">an den Standarddrucker; ebenso <code>lp DATEI</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpr -P ZIEL DATEI</code></span></div><div class="befehl-text">an eine bestimmte Warteschlange (<em>printer</em>)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lp -d ZIEL DATEI</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">dasselbe mit <code>lp</code> (<em>destination</em>)</div></div></div>
+<p>Wir schicken drei Aufträge ab und achten darauf, wer eine Nummer meldet.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpr bericht.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpr -P LAGER liste.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lp -d LAGER liste.txt</span></span>
+<span class="t-zeile t-aus">request id is LAGER-3 (1 file(s))</span></code></pre></div>
+<ul>
+<li><strong><code>lpr</code> meldet nichts:</strong> Es hat still die Nummern 1 und 2 vergeben.</li>
+<li><strong><code>request id is LAGER-3</code>:</strong> die Kennung des neuen Auftrags: Ziel, Bindestrich, Nummer. Die 3 folgt auf die 2, obwohl Auftrag 2 an eine andere Warteschlange ging.</li>
+</ul>
+<h3 id="drucken-optionen">Kopien und Druckoptionen</h3>
+<p>In der Grafik oben ist das die dritte Zeile beider Kästen.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpr -#N DATEI</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">N Kopien; mit <code>lp</code>: <code>lp -n N DATEI</code></div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpr -o landscape DATEI</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Druckoption, bei beiden Befehlen mit <code>-o</code>: etwa <code>landscape</code> (Querformat) oder <code>media=A4</code></div></div></div>
+<p>Der Bericht soll zweimal und quer gedruckt werden.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpr -#2 -o landscape bericht.txt</span></span></code></pre></div>
+<ul>
+<li><strong>Keine Ausgabe:</strong> Der Auftrag (Nummer 4) liegt am Standarddrucker. Die zwei Kopien sind ein Auftrag; <code>lpq</code> zeigt die Zahl der Kopien nicht.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">An welchen Drucker?</div><div class="legende-text"><code>lpr -P ZIEL datei</code> · <code>lp -d ZIEL datei</code>; ohne Ziel an den Standarddrucker</div></div><div class="legende-zeile"><div class="legende-ding">Wie viele Kopien?</div><div class="legende-text"><code>lpr -#N</code> · <code>lp -n N</code></div></div><div class="legende-zeile"><div class="legende-ding">Welche Druckoptionen?</div><div class="legende-text">bei beiden <code>-o OPTION</code>, etwa <code>-o landscape</code></div></div></div>
+</blockquote>
+<h2 id="auftraege" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Aufträge ansehen, entfernen, verschieben</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ③ im <a href="#gesamtbild">Gesamtbild</a>: Die Aufträge liegen in der Ablage.</p>
+<p>Ein Auftrag kommt nicht heraus — liegt er noch in der Ablage, und wie wird man ihn los? Was dort liegt, zeigen <strong><code>lpq</code></strong> und <strong><code>lpstat</code></strong>. Entfernen geht mit <strong><code>lprm</code></strong> oder <strong><code>cancel</code></strong>, verschieben mit <strong><code>lpmove</code></strong>.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Zwei Warteschlangen. BUERO, der Standarddrucker, mit Auftrag 1 aktiv und Auftrag 4 wartend; LAGER mit Auftrag 2 aktiv und Auftrag 3 wartend. Links lpq, das in BUERO schaut, und lpq -P LAGER. Rechts lprm 4, das mit der Nummer entfernt, und cancel LAGER-3, das mit der Kennung entfernt. In der Mitte lpmove LAGER-2 BUERO, das einen Auftrag von LAGER nach BUERO verschiebt. Unten lpq -a und lpstat -o für alle Ablagen und sudo lprm - für alles.">
+<defs><marker id="pf108f4" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="200" y="20" width="280" height="60" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="340" y="42" font-weight="700">BUERO (Standarddrucker)</text>
+<text x="340" y="64" font-family="monospace" font-size="11" fill="#C4CAD9">BUERO-1 active · BUERO-4</text>
+<rect x="200" y="115" width="280" height="60" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="340" y="137" font-weight="700">LAGER</text>
+<text x="340" y="159" font-family="monospace" font-size="11" fill="#C4CAD9">LAGER-2 active · LAGER-3</text>
+<rect x="20" y="32" width="140" height="36" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="90" y="55" font-family="monospace" font-size="11.5">lpq</text>
+<rect x="20" y="127" width="140" height="36" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="90" y="150" font-family="monospace" font-size="11.5">lpq -P LAGER</text>
+<rect x="520" y="28" width="140" height="44" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="590" y="46" font-family="monospace" font-size="11.5">lprm 4</text>
+<text x="590" y="63" font-size="11" fill="#C4CAD9">mit der Nummer</text>
+<rect x="520" y="123" width="140" height="44" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="590" y="141" font-family="monospace" font-size="11">cancel LAGER-3</text>
+<text x="590" y="158" font-size="11" fill="#C4CAD9">mit der Kennung</text>
+<text x="352" y="102" text-anchor="start" font-family="monospace" font-size="10.5" fill="#C4CAD9">lpmove LAGER-2 BUERO</text>
+<rect x="200" y="200" width="280" height="36" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="340" y="223" font-family="monospace" font-size="11.5">lpq -a · lpstat -o</text>
+<text x="100" y="223" font-size="11" fill="#C4CAD9">alle Ablagen:</text>
+<rect x="520" y="194" width="140" height="44" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="590" y="212" font-family="monospace" font-size="11.5">sudo lprm -</text>
+<text x="590" y="229" font-size="11" fill="#C4CAD9">alle entfernen</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="160" y1="50" x2="196" y2="50" stroke="#C4CAD9" marker-end="url(#pf108f4)"/>
+<line x1="160" y1="145" x2="196" y2="145" stroke="#C4CAD9" marker-end="url(#pf108f4)"/>
+<line x1="520" y1="50" x2="484" y2="50" stroke="#E9AE93" marker-end="url(#pf108f4)"/>
+<line x1="520" y1="145" x2="484" y2="145" stroke="#E9AE93" marker-end="url(#pf108f4)"/>
+<line x1="340" y1="115" x2="340" y2="84" stroke="#C9A24B" marker-end="url(#pf108f4)"/>
+<line x1="340" y1="200" x2="340" y2="179" stroke="#C4CAD9" stroke-width="1.5" marker-end="url(#pf108f4)"/>
+</g>
+</svg>
+<figcaption>Ansehen links und unten, entfernen rechts, verschieben in der Mitte. <code>lprm</code> nimmt die Nummer, <code>cancel</code> die Kennung oder die Nummer.</figcaption>
+</figure>
+
+<p>Die Drucker auf <code>pc1</code> sind aus; deshalb liegen alle vier Aufträge noch in der Ablage. <code>lpq</code> schaut in die Ablage eines Druckers. <code>lpstat -o</code> zeigt alle Ablagen zugleich, mit der vollen Kennung. Eigene Aufträge darf jedes Konto entfernen und verschieben; fremde nur ein Verwalter. Ganz ausräumen (<code>lprm -</code>) darf in der Vorgabe nur ein Verwalter.</p>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Was wartet? — <a href="#auftraege-ansehen">Ansehen</a></li>
+<li>Wie entferne ich einen Auftrag? — <a href="#auftraege-entfernen">Entfernen</a></li>
+<li>Wie verschiebe ich einen? — <a href="#lpmove">Verschieben</a></li>
+<li>Wie räume ich alles aus? — <a href="#ausraeumen">Ausräumen</a></li>
+</ul>
+<h3 id="auftraege-ansehen">Ansehen</h3>
+<p>In der Grafik oben sind das die Kästen links und der gestrichelte Kasten unten.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpq</code></span></div><div class="befehl-text">Aufträge des Standarddruckers</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpq -P ZIEL</code></span></div><div class="befehl-text">Aufträge einer Warteschlange</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpq -a</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Aufträge aller Warteschlangen (<em>all</em>)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpstat</code></span></div><div class="befehl-text">die eigenen Aufträge</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpstat -o</code></span></div><div class="befehl-text">alle Aufträge mit Kennung (<em>output</em>)</div></div></div>
+<p><strong>Praxis 1: die Ablage des Standarddruckers</strong></p>
+<p>Wir schauen nach, was an <code>BUERO</code> wartet.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpq</span></span>
+<span class="t-zeile t-aus">BUERO is ready and printing</span>
+<span class="t-zeile t-aus">Rank    Owner   Job     File(s)                         Total Size</span>
+<span class="t-zeile t-aus">active  anna    1       bericht.txt                     1024 bytes</span>
+<span class="t-zeile t-aus">1st     anna    4       bericht.txt                     1024 bytes</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>BUERO is ready and printing</code></div><div class="legende-text">Zustand der Warteschlange: CUPS versucht gerade zu senden. Dass nichts ankommt, zeigt erst <code>lpstat -p</code> (<a href="#probleme">Fehlersuche</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>Rank</code></div><div class="legende-text">Platz: <code>active</code> wird gerade bearbeitet, <code>1st</code>, <code>2nd</code> … warten</div></div><div class="legende-zeile"><div class="legende-ding"><code>Owner</code>, <code>Job</code></div><div class="legende-text">wem der Auftrag gehört, seine Nummer</div></div><div class="legende-zeile"><div class="legende-ding"><code>File(s)</code>, <code>Total Size</code></div><div class="legende-text">Datei und Größe; CUPS rundet auf volle Kilobyte auf, deshalb 1024 Bytes für ein Wort</div></div></div>
+<ul>
+<li><strong>Alle Aufträge der Warteschlange:</strong> <code>lpq</code> zeigt auch die anderer Konten.</li>
+</ul>
+<p><strong>Praxis 2: alle Ablagen auf einmal</strong></p>
+<p>Jetzt sehen wir uns alle vier Aufträge an, einmal mit <code>lpq -a</code> und einmal mit <code>lpstat -o</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpq -a</span></span>
+<span class="t-zeile t-aus">Rank    Owner   Job     File(s)                         Total Size</span>
+<span class="t-zeile t-aus">active  anna    1       bericht.txt                     1024 bytes</span>
+<span class="t-zeile t-aus">active  anna    2       liste.txt                       1024 bytes</span>
+<span class="t-zeile t-aus">1st     anna    3       liste.txt                       1024 bytes</span>
+<span class="t-zeile t-aus">2nd     anna    4       bericht.txt                     1024 bytes</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpstat -o</span></span>
+<span class="t-zeile t-aus">BUERO-1                 anna              1024   Fri Dec  4 22:14:48 2026</span>
+<span class="t-zeile t-aus">LAGER-2                 anna              1024   Fri Dec  4 22:14:48 2026</span>
+<span class="t-zeile t-aus">LAGER-3                 anna              1024   Fri Dec  4 22:14:48 2026</span>
+<span class="t-zeile t-aus">BUERO-4                 anna              1024   Fri Dec  4 22:14:48 2026</span></code></pre></div>
+<ul>
+<li><strong>Zweimal <code>active</code> bei <code>lpq -a</code>:</strong> Je Warteschlange ist ein Auftrag dran, hier Nr. 1 an <code>BUERO</code> und Nr. 2 an <code>LAGER</code>.</li>
+<li><strong><code>lpq -a</code> nennt die Warteschlange nicht</strong> und zählt den Rang über alle hinweg: Auftrag 4 ist hier <code>2nd</code>, bei <code>lpq</code> oben <code>1st</code>.</li>
+<li><strong><code>lpstat -o</code>:</strong> Kennung · Besitzer · Größe in Bytes · Zeitpunkt des Abschickens. Die Warteschlange steht in der Kennung.</li>
+</ul>
+<h3 id="auftraege-entfernen">Entfernen</h3>
+<p>In der Grafik oben sind das die beiden Kästen rechts.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lprm NR</code></span></div><div class="befehl-text">Auftrag entfernen; nimmt nur die Nummer</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>cancel KENNUNG</code></span></div><div class="befehl-text">Auftrag entfernen; ebenso <code>cancel NR</code></div></div></div>
+<p>Auftrag 4 und <code>LAGER-3</code> werden nicht mehr gebraucht.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lprm 4</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cancel LAGER-3</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpstat -o</span></span>
+<span class="t-zeile t-aus">BUERO-1                 anna              1024   Fri Dec  4 22:14:48 2026</span>
+<span class="t-zeile t-aus">LAGER-2                 anna              1024   Fri Dec  4 22:14:48 2026</span></code></pre></div>
+<ul>
+<li><strong>Keine Meldung von <code>lprm</code> und <code>cancel</code>:</strong> Beide haben gewirkt; die Aufträge 4 und 3 sind weg.</li>
+<li><strong><code>lprm</code> nahm die Nummer, <code>cancel</code> die Kennung.</strong></li>
+</ul>
+<h3 id="lpmove">Verschieben</h3>
+<p>In der Grafik oben ist das der Pfeil in der Mitte.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpmove KENNUNG ZIEL</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Auftrag in eine andere Warteschlange verschieben</div></div></div>
+<p>Der Drucker im Lager bleibt aus; Auftrag 2 soll ins Büro.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpmove LAGER-2 BUERO</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpq</span></span>
+<span class="t-zeile t-aus">BUERO is ready and printing</span>
+<span class="t-zeile t-aus">Rank    Owner   Job     File(s)                         Total Size</span>
+<span class="t-zeile t-aus">active  anna    1       bericht.txt                     1024 bytes</span>
+<span class="t-zeile t-aus">1st     anna    2       liste.txt                       1024 bytes</span></code></pre></div>
+<ul>
+<li><strong><code>lpmove</code> meldet nichts:</strong> Jetzt warten die Aufträge 1 und 2 an <code>BUERO</code>.</li>
+<li><strong>Die Nummer bleibt:</strong> Die Kennung lautet jetzt <code>BUERO-2</code>.</li>
+<li><strong>Ohne <code>sudo</code>:</strong> Der Auftrag gehört <code>anna</code>.</li>
+</ul>
+<h3 id="ausraeumen">Alles ausräumen</h3>
+<p>In der Grafik oben ist das der gestrichelte Kasten unten rechts.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo lprm -</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">alle Aufträge entfernen; nur Verwalter</div></div></div>
+<p>Zum Schluss soll die Ablage leer werden.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lprm -</span></span>
+<span class="t-zeile t-aus">lprm: Forbidden</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo lprm -</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpstat -o</span></span></code></pre></div>
+<ul>
+<li><strong><code>lprm: Forbidden</code>:</strong> Auch wenn alle Aufträge <code>anna</code> gehören: <code>lprm -</code> bricht alle Aufträge ab, und das ist in der Vorgabe von CUPS eine Verwalteraktion. <code>anna</code> ist hier kein Verwalter. Einzelne eigene Aufträge entfernt sie mit <code>lprm NR</code>.</li>
+<li><strong>Mit <code>sudo</code></strong> sind alle Aufträge weg; <code>lpstat -o</code> gibt nichts mehr aus.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei Aufträgen.</p>
+<ul>
+<li><strong>Ist das Konto in der Verwaltergruppe</strong> (auf Desktops oft das erste Konto), klappt <code>lprm -</code> auch ohne <code>sudo</code>.</li>
+<li><strong><code>lprm</code> mit Kennung</strong> (<code>lprm BUERO-7</code>) scheitert mit <code>lprm: Error - unknown destination "BUERO-7".</code> — <code>lprm</code> nimmt nur die Nummer.</li>
+<li><strong><code>lp -o</code></strong> ist eine Druckoption, keine Liste der Aufträge; die zeigt <code>lpstat -o</code>.</li>
+</ul>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Was wartet?</div><div class="legende-text"><code>lpq</code> (<code>-P ZIEL</code>, <code>-a</code> alle), <code>lpstat -o</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie entferne ich einen Auftrag?</div><div class="legende-text"><code>lprm NR</code> · <code>cancel ZIEL-NR</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie verschiebe ich einen?</div><div class="legende-text"><code>lpmove ZIEL-NR NEUESZIEL</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie räume ich alles aus?</div><div class="legende-text"><code>sudo lprm -</code></div></div></div>
+</blockquote>
+
+<h2 id="fehlersuche" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Warteschlangen anhalten und Fehler suchen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ②, ③ und ⑥ im <a href="#gesamtbild">Gesamtbild</a>: Der Tresen kann schließen (Schalter A), die Ablage kann stillstehen (Schalter B) — und das Kassenbuch sagt, warum etwas hängt.</p>
+<p>Der Drucker im Büro wird gewartet, im Lager ist der Toner leer — und anderswo kommt einfach nichts heraus. Jede <strong>Warteschlange</strong> hat zwei Schalter: Für die Wartung schließt man den Tresen (Schalter A, <strong>annehmen</strong>, accept), beim leeren Toner hält man die Ablage an (Schalter B, <strong>drucken</strong>, enable); beide stellt ein Verwalter mit je zwei Befehlen um. Für den dritten geht man den Weg des Auftrags der Reihe nach ab.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 245" role="img" aria-label="Oben der Weg eines Auftrags mit zwei Schaltern. Der Auftrag kommt an Schalter A, annehmen am Tresen: cupsreject schließt, cupsaccept öffnet. Dann liegt er in der Warteschlange. Schalter B, drucken: cupsdisable hält an, cupsenable lässt weiterlaufen. Dann geht er zum Drucker. Unten die Fehlersuche in vier Handgriffen: 1. Dienst mit systemctl status cups, 2. Warteschlange mit lpstat -p, 3. Auftrag mit lpq, 4. Protokolldatei /var/log/cups/error_log.">
+<defs><marker id="pf108f5" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="30" width="90" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="65" y="60">Auftrag</text>
+<rect x="140" y="30" width="130" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="205" y="51" font-weight="700">A annehmen</text>
+<text x="205" y="68" font-size="11" fill="#C4CAD9">am Tresen</text>
+<rect x="300" y="30" width="110" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="355" y="51">Warte-</text>
+<text x="355" y="68">schlange</text>
+<rect x="440" y="30" width="120" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="500" y="51" font-weight="700">B drucken</text>
+<text x="500" y="68" font-size="11" fill="#C4CAD9">an der Ablage</text>
+<rect x="590" y="30" width="70" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="625" y="60">Drucker</text>
+<g font-family="monospace" font-size="10.5" fill="#C4CAD9">
+<text x="205" y="102">cupsreject</text>
+<text x="205" y="118">cupsaccept</text>
+<text x="500" y="102">cupsdisable</text>
+<text x="500" y="118">cupsenable</text>
+</g>
+<text x="20" y="160" text-anchor="start" font-weight="700">Fehlersuche entlang des Wegs</text>
+<rect x="20" y="172" width="145" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="92" y="192">1. Dienst</text>
+<text x="92" y="210" font-family="monospace" font-size="10" fill="#C4CAD9">systemctl status cups</text>
+<rect x="185" y="172" width="145" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="257" y="192">2. Warteschlange</text>
+<text x="257" y="210" font-family="monospace" font-size="10.5" fill="#C4CAD9">lpstat -p</text>
+<rect x="350" y="172" width="145" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="422" y="192">3. Auftrag</text>
+<text x="422" y="210" font-family="monospace" font-size="10.5" fill="#C4CAD9">lpq</text>
+<rect x="515" y="172" width="145" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="587" y="192">4. Protokoll</text>
+<text x="587" y="210" font-family="monospace" font-size="9.5" fill="#C4CAD9">/var/log/cups/error_log</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="110" y1="55" x2="136" y2="55" stroke="#E8EDF5" marker-end="url(#pf108f5)"/>
+<line x1="270" y1="55" x2="296" y2="55" stroke="#E8EDF5" marker-end="url(#pf108f5)"/>
+<line x1="410" y1="55" x2="436" y2="55" stroke="#E8EDF5" marker-end="url(#pf108f5)"/>
+<line x1="560" y1="55" x2="586" y2="55" stroke="#E8EDF5" marker-end="url(#pf108f5)"/>
+<line x1="165" y1="197" x2="181" y2="197" stroke="#7FC8A9" marker-end="url(#pf108f5)"/>
+<line x1="330" y1="197" x2="346" y2="197" stroke="#7FC8A9" marker-end="url(#pf108f5)"/>
+<line x1="495" y1="197" x2="511" y2="197" stroke="#7FC8A9" marker-end="url(#pf108f5)"/>
+</g>
+</svg>
+<figcaption>Oben die beiden Schalter einer Warteschlange: Schalter A weist neue Aufträge ab, Schalter B lässt sie sich stauen. Unten die Reihenfolge, in der man einen Druckfehler eingrenzt.</figcaption>
+</figure>
+
+<p>Schalter A sitzt am Tresen. Ist er zu, weist der Tresen neue Aufträge ab; was schon in der Ablage liegt, wird noch gedruckt. Schalter B sitzt an der Ablage. Steht sie still, nimmt der Tresen weiter an, aber nichts geht zum Drucker; die Aufträge stauen sich. Einen Grund kann man mit <code>-r</code> dazuschreiben; <code>lpstat -p</code> zeigt ihn an.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wie weise ich neue Aufträge ab? — <a href="#annehmen">Annehmen</a></li>
+<li>Wie halte ich das Drucken an? — <a href="#anhalten">Drucken</a></li>
+<li>Wie finde ich heraus, warum nichts druckt? — <a href="#probleme">Fehlersuche</a></li>
+</ul>
+<h3 id="annehmen">Neue Aufträge abweisen</h3>
+<p>In der Grafik oben ist das Schalter A.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo cupsreject ZIEL</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">keine neuen Aufträge annehmen (<em>reject</em>); was wartet, wird noch gedruckt</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo cupsaccept ZIEL</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">wieder annehmen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo cupsreject -r "Grund" ZIEL</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Grund dazuschreiben (<em>reason</em>); <code>-r</code> haben alle vier Befehle</div></div></div>
+<p>Der Drucker im Büro wird gewartet; neue Aufträge sollen abgewiesen werden.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo cupsreject -r &quot;Wartung bis 14 Uhr&quot; BUERO</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpr bericht.txt</span></span>
+<span class="t-zeile t-aus">lpr: Destination &quot;BUERO&quot; is not accepting jobs.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo cupsaccept BUERO</span></span></code></pre></div>
+<ul>
+<li><strong><code>is not accepting jobs</code>:</strong> <code>lpr</code> bekommt eine Fehlermeldung; die Warteschlange nimmt nichts an.</li>
+<li><strong>Nach <code>cupsaccept</code></strong> geht es wieder.</li>
+</ul>
+<h3 id="anhalten">Das Drucken anhalten</h3>
+<p>In der Grafik oben ist das Schalter B.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo cupsdisable ZIEL</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Drucken anhalten; neue Aufträge werden noch angenommen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo cupsenable ZIEL</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">wieder drucken</div></div></div>
+<p>Im Lager ist der Toner leer; Aufträge sollen angenommen, aber noch nicht gedruckt werden (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo cupsdisable -r &quot;Toner leer&quot; LAGER</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpstat -p LAGER</span></span>
+<span class="t-zeile t-aus">printer LAGER disabled since Fri Dec  4 22:14:48 2026 -</span>
+<span class="t-zeile t-aus">    Toner leer</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo cupsenable LAGER</span></span></code></pre></div>
+<ul>
+<li><strong><code>disabled</code>:</strong> Die Warteschlange druckt nicht. Aufträge nimmt sie weiter an.</li>
+<li><strong>Die eingerückte Zeile:</strong> der Grund aus <code>-r</code>.</li>
+<li><strong>Nach <code>cupsenable</code></strong> druckt sie wieder.</li>
+</ul>
+<h3 id="probleme">Druckprobleme eingrenzen</h3>
+<p>Druckt nichts, prüft man in vier Handgriffen (1–4 in der unteren Reihe der Grafik) der Reihe nach <strong>Dienst, Warteschlange, Auftrag und Protokolldatei</strong>. So findet man die Stelle, an der der Weg abbricht.</p>
+<p>Der Weg aus dem Gesamtbild ist zugleich die Liste für die Fehlersuche: Läuft der Copyshop überhaupt (Dienst)? Läuft die Ablage? Liegt der Auftrag drin? Was steht im Kassenbuch? Das Kassenbuch ist <code>/var/log/cups/error_log</code>. Meldet das Backend dort, dass der Drucker nicht antwortet, liegt der Fehler am Drucker oder im Netz, nicht an CUPS.</p>
+<p>In der Grafik oben ist das die untere Reihe.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl status cups</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">1. Läuft der Dienst? Achte auf <code>Active: active (running)</code></div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpstat -p BUERO</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">2. Druckt die Warteschlange (<code>enabled</code>), und was meldet das Backend?</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>lpq</code></span></div><div class="befehl-text">3. Liegt der Auftrag da? Ebenso <code>lpstat -o</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo tail -n 3 /var/log/cups/error_log</code></span></div><div class="befehl-text">4. Was steht in der Protokolldatei? Wie ausführlich, regelt <code>LogLevel</code> in <code>cupsd.conf</code></div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo tail /var/log/cups/access_log</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">jede Anfrage an CUPS, auch jeder neue Auftrag</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo cat /var/log/cups/page_log</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">gedruckte Seiten</div></div></div>
+<p><strong>Praxis 1: Handgriff 2, wenn der Drucker aus ist</strong></p>
+<p><code>anna</code> schickt den Bericht noch einmal an <code>BUERO</code>, doch der Drucker im Büro ist aus; wir sehen nach, was die Warteschlange meldet.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpr bericht.txt</span></span></code></pre></div>
+<p>Ein paar Sekunden später:</p>
+<!--lab sleep 4-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lpstat -p BUERO</span></span>
+<span class="t-zeile t-aus">printer BUERO now printing BUERO-5.  enabled since Fri Dec  4 22:14:48 2026</span>
+<span class="t-zeile t-aus">    The printer may not exist or is unavailable at this time.</span></code></pre></div>
+<ul>
+<li><strong><code>now printing BUERO-5</code>:</strong> Die Warteschlange arbeitet. Die Nummer zählt weiter, auch wenn die Ablage leer war.</li>
+<li><strong>Die eingerückte Zeile:</strong> die Meldung des Backends. Der Drucker ist nicht erreichbar oder aus.</li>
+</ul>
+<p><strong>Praxis 2: Handgriff 4, ins Kassenbuch schauen</strong></p>
+<p>Dieselbe Meldung steht in der Protokolldatei; <code>tail -n 3</code> zeigt die letzten drei Zeilen (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#head-tail">103.2 › head und tail</a>). Erwartete Ausgabe:</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo tail -n 3 /var/log/cups/error_log</span></span>
+<span class="t-zeile t-aus">E [04/Dec/2026:22:14:48 +0100] [Client 32] Returning IPP server-error-not-accepting-jobs for Create-Job (ipp://localhost/printers/BUERO) from localhost.</span>
+<span class="t-zeile t-aus">W [04/Dec/2026:22:14:48 +0100] [Job 5] The printer may not exist or is unavailable at this time.</span>
+<span class="t-zeile t-aus">W [04/Dec/2026:22:14:53 +0100] [Job 5] The printer may not exist or is unavailable at this time.</span></code></pre></div>
+<ul>
+<li><strong>Erster Buchstabe:</strong> die Art der Meldung, <code>E</code> = Fehler (error), <code>W</code> = Warnung (warning).</li>
+<li><strong><code>not-accepting-jobs</code>:</strong> der abgewiesene Auftrag aus <a href="#annehmen">Neue Aufträge abweisen</a>, während der Wartung.</li>
+<li><strong><code>[Job 5] The printer may not exist …</code>:</strong> Das Backend erreicht den Drucker für Auftrag 5 nicht. Abhilfe ist am Drucker oder im Netz zu suchen.</li>
+</ul>
+<!--lab sudo lprm - ; sleep 1-->
+
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei der Fehlersuche.</p>
+<ul>
+<li><strong>Auf Red Hat</strong> stehen die Meldungen in der Vorgabe im Journal: <code>journalctl -u cups</code> (siehe Box bei <a href="#cups">CUPS</a>).</li>
+<li><strong><code>cupsdisable</code> statt <code>cupsreject</code>:</strong> Neue Aufträge werden weiter angenommen und stauen sich.</li>
+</ul>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Wie weise ich neue Aufträge ab?</div><div class="legende-text"><code>cupsreject</code> / <code>cupsaccept</code> — Schalter A am Tresen (bei ②)</div></div><div class="legende-zeile"><div class="legende-ding">Wie halte ich das Drucken an?</div><div class="legende-text"><code>cupsdisable</code> / <code>cupsenable</code> — Schalter B an der Ablage (nach ③); Aufträge stauen sich</div></div><div class="legende-zeile"><div class="legende-ding">Warum druckt nichts?</div><div class="legende-text">Dienst → <code>lpstat -p</code> → <code>lpq</code> → <code>/var/log/cups/error_log</code></div></div></div>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="fehlersuche-ergaenzung">Fehlersuche <span class="merker-erg">Ergänzung</span></h3>
+<p><code>lpstat -t</code> zeigt alles auf einmal: ob der Dienst läuft, den Standarddrucker, alle Geräte, ob jede Warteschlange annimmt und druckt, und alle Aufträge. <code>lpstat -a</code> zeigt nur, ob die Warteschlangen annehmen (<em>accepting</em>). <code>cancel</code> ohne Argument bricht den aktuellen Auftrag am Standarddrucker ab.</p>
+</section><h2 id="nicht-verwechseln" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Nicht verwechseln</span></h2>
+<p>Diese Paare aus den Kapiteln verwechselt man leicht. Die zwei wichtigsten — Warteschlange und Drucker, LPD- und System-V-Befehle — stehen schon im <a href="#wer-ist-wer">Gesamtbild</a>; hier die Einzelheiten.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lpr</code> und <code>lp</code></td>
+<td>LPD-Stil: Ziel <code>-P</code>, Kopien <code>-#</code></td>
+<td>System-V-Stil: Ziel <code>-d</code>, Kopien <code>-n</code></td>
+</tr>
+<tr>
+<td><code>lprm</code> und <code>cancel</code></td>
+<td><code>lprm 7</code>; alle Aufträge mit <code>sudo lprm -</code></td>
+<td><code>cancel BUERO-7</code> oder <code>cancel 7</code></td>
+</tr>
+<tr>
+<td><code>lpq</code> und <code>lpstat</code></td>
+<td><code>lpq</code> (ohne <code>-a</code>): die Aufträge eines Druckers</td>
+<td><code>lpstat</code> mit Option: <code>-p</code> Drucker, <code>-d</code> Standarddrucker, <code>-o</code> Aufträge, <code>-v</code> Geräte; ohne Option nur die eigenen Aufträge</td>
+</tr>
+<tr>
+<td><code>cupsd.conf</code> und <code>printers.conf</code></td>
+<td>Einstellungen des Dienstes, von Hand geändert</td>
+<td>die Warteschlangen, schreibt CUPS selbst</td>
+</tr>
+<tr>
+<td><code>cupsreject</code> und <code>cupsdisable</code></td>
+<td>Schalter A: nimmt keine neuen Aufträge an (bei ②)</td>
+<td>Schalter B: nimmt an, druckt aber nicht (nach ③)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, Pfad oder eine Option tippst. Kern verlangt das Lernziel, Plus gehört zum Alltag und wird ebenso gelernt; Plus-Zeilen sind farbig hinterlegt. Jede Zeile verlinkt auf ihr Kapitel; zeigt ein Link auf eine Ergänzung, erklärt sie nur, warum eine andere Darstellung falsch ist. Abfragen: <a href="a108_ka_04-drucker-und-druckvorgaenge-verwalten.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/cups/</code></td>
+<td>Konfiguration von CUPS</td>
+<td><a href="#cups">CUPS</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/cups/cupsd.conf</code></td>
+<td>Einstellungen des Dienstes: wer darf was, Weboberfläche, Protokollstufe; danach Dienst neu starten</td>
+<td><a href="#cups">CUPS</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/cups/printers.conf</code></td>
+<td>die Warteschlangen; schreibt CUPS selbst — nicht von Hand ändern</td>
+<td><a href="#cups">CUPS</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/cups/ppd/</code></td>
+<td>eine Beschreibung (PPD) je Drucker</td>
+<td><a href="#cups">CUPS</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/etc/printcap</code></td>
+<td>Druckerliste für alte LPD-Programme, von CUPS erzeugt</td>
+<td><a href="#cups">CUPS</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>/var/log/cups/error_log</code></td>
+<td>Fehlerprotokoll von CUPS; erste Anlaufstelle bei Problemen</td>
+<td><a href="#probleme">Fehlersuche</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/var/log/cups/access_log</code> · <code>page_log</code></td>
+<td>jede Anfrage an CUPS · gedruckte Seiten</td>
+<td><a href="#probleme">Fehlersuche</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>~/.cups/lpoptions</code> · <code>/etc/cups/lpoptions</code></td>
+<td>eigener Standarddrucker · Standarddrucker für alle</td>
+<td><a href="#standarddrucker">Standarddrucker</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>http://localhost:631</code></td>
+<td>Weboberfläche von CUPS, Port 631/TCP; Drucker einrichten unter „Administration“ → „Add Printer“</td>
+<td><a href="#cups">CUPS</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>Paket und Dienst <code>cups</code></td>
+<td>installieren und starten: <code>apt</code>/<code>dnf install cups</code>, <code>systemctl status cups</code>; Debian zusätzlich <code>cups-bsd</code> für <code>lpr</code>, <code>lpq</code>, <code>lprm</code></td>
+<td><a href="#cups">CUPS</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lpr datei</code> · <code>lpr -P BUERO datei</code></td>
+<td>drucken auf den Standarddrucker · auf <code>BUERO</code></td>
+<td><a href="#drucken">Drucken</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>lpr -#2 datei</code> · <code>lpr -o landscape datei</code></td>
+<td>zwei Kopien · mit Druckoption</td>
+<td><a href="#drucken">Drucken</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>lp datei</code></td>
+<td>drucken im System-V-Stil</td>
+<td><a href="#drucken">Drucken</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>lp -d BUERO -n 2 datei</code></td>
+<td>Ziel <code>-d</code>, Kopien <code>-n</code></td>
+<td><a href="#drucken">Drucken</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>lpq</code></td>
+<td>Aufträge des Standarddruckers</td>
+<td><a href="#auftraege">Aufträge</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>lpq -a</code></td>
+<td>Aufträge aller Drucker</td>
+<td><a href="#auftraege">Aufträge</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>lprm 7</code></td>
+<td>Auftrag 7 entfernen</td>
+<td><a href="#auftraege">Aufträge</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sudo lprm -</code></td>
+<td>alle Aufträge entfernen (nur Verwalter)</td>
+<td><a href="#auftraege">Aufträge</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>cancel BUERO-7</code></td>
+<td>Auftrag entfernen (Kennung mit Zielname oder nur Nummer)</td>
+<td><a href="#auftraege">Aufträge</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lpstat</code> · <code>lpstat -o</code></td>
+<td>eigene Aufträge · alle Aufträge</td>
+<td><a href="#auftraege">Aufträge</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>lpstat -p -d</code> · <code>lpstat -v</code></td>
+<td>Drucker und Standarddrucker · Geräte-URIs</td>
+<td><a href="#einrichten">Einrichten</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>lpmove BUERO-7 LAGER</code></td>
+<td>Auftrag in eine andere Warteschlange; eigene ohne root, fremde nur als Verwalter</td>
+<td><a href="#auftraege">Aufträge</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>sudo lpadmin -p FARBE -E -v ipp://192.168.1.41/ipp/print -m everywhere</code></td>
+<td>Warteschlange anlegen und freigeben</td>
+<td><a href="#lpadmin">Einrichten</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sudo lpadmin -x FARBE</code></td>
+<td>Warteschlange löschen</td>
+<td><a href="#lpadmin">Einrichten</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sudo lpadmin -p BUERO -o printer-is-shared=true</code></td>
+<td>Drucker im Netz freigeben</td>
+<td><a href="#lpadmin">Einrichten</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>lpoptions</code></td>
+<td>Druckeinstellungen zeigen und setzen</td>
+<td><a href="#standarddrucker">Standarddrucker</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>lpoptions -d LAGER</code></td>
+<td>eigener Standarddrucker; mit <code>sudo</code> für alle</td>
+<td><a href="#standarddrucker">Standarddrucker</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sudo cupsreject -r "Grund" BUERO</code> · <code>sudo cupsaccept BUERO</code></td>
+<td>keine neuen Aufträge annehmen · wieder annehmen</td>
+<td><a href="#fehlersuche">Fehlersuche</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sudo cupsdisable BUERO</code> · <code>sudo cupsenable BUERO</code></td>
+<td>Drucken anhalten · fortsetzen</td>
+<td><a href="#fehlersuche">Fehlersuche</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kennung eines Auftrags = Ziel, Bindestrich, Nummer</td>
+<td><code>BUERO-7</code></td>
+<td><a href="#gesamtbild">Gesamtbild</a></td>
+<td></td>
+</tr>
+<tr>
+<td>CUPS und seine Weboberfläche lauschen auf Port 631/TCP, Netzwerkprotokoll IPP</td>
+<td><code>http://localhost:631</code></td>
+<td><a href="#cups">CUPS</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Geräte-URI sagt, wie CUPS den Drucker erreicht</td>
+<td><code>ipp://…</code>, <code>socket://…</code>, <code>usb://…</code></td>
+<td><a href="#einrichten">Einrichten</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-m everywhere</code> braucht eine <code>ipp://</code>- oder <code>ipps://</code>-URI</td>
+<td>—</td>
+<td><a href="#lpadmin">Einrichten</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>ohne <code>-E</code> ist eine neue Warteschlange angehalten <strong>und</strong> weist Aufträge ab</td>
+<td>—</td>
+<td><a href="#lpadmin">Einrichten</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>Verwalten darf root oder die Verwaltergruppe (Debian <code>lpadmin</code>, Red Hat <code>wheel</code>, <code>sys</code>)</td>
+<td>—</td>
+<td><a href="#cups">CUPS</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Filter wandeln die Datei ins Druckerformat, das Backend schickt sie über die Geräte-URI</td>
+<td>—</td>
+<td><a href="#ablauf">Gesamtbild</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>lpr</code>, <code>lpq</code>, <code>lprm</code> = alte BSD/LPD-Befehle; <code>lp</code>, <code>lpstat</code>, <code>cancel</code> = System-V-Stil</td>
+<td>—</td>
+<td><a href="#gesamtbild">Gesamtbild</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>lpr -P</code> und <code>lp -d</code></strong> — gleiche Aufgabe, verschiedene Option; Kopien <code>-#</code> bzw. <code>-n</code>.</li>
+<li><strong><code>lprm 7</code> und <code>cancel BUERO-7</code></strong> — <code>lprm</code> nimmt die Nummer, <code>cancel</code> auch die Kennung mit Zielname.</li>
+<li><strong><code>printers.conf</code> von Hand ändern</strong> — nicht, solange CUPS läuft; dafür gibt es <code>lpadmin</code> und die Weboberfläche.</li>
+<li><strong><code>cupsdisable</code> und <code>cupsreject</code></strong> — anhalten heißt: nimmt an, druckt nicht; abweisen heißt: nimmt nichts Neues an.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lp -o</code> zeigt die Warteschlangen</td>
+<td><code>lpstat -o</code>; bei <code>lp</code> ist <code>-o</code> eine Druckoption</td>
+<td><a href="#auftraege">Aufträge</a></td>
+</tr>
+<tr>
+<td><code>lpadmin -p NAME -v socket://… -m everywhere</code></td>
+<td><code>everywhere</code> braucht eine <code>ipp://</code>-URI, und ohne <code>-E</code> ist die Warteschlange angehalten</td>
+<td><a href="#einrichten">Einrichten</a></td>
+</tr>
+<tr>
+<td><code>lpadmin</code>, <code>lpstat</code>, <code>lp</code>, <code>cancel</code> seien alte LPD-Befehle</td>
+<td>aus LPD stammen nur <code>lpr</code>, <code>lpq</code>, <code>lprm</code>; <code>lp</code>, <code>lpstat</code>, <code>cancel</code> sind System-V-Stil, <code>lpadmin</code> und <code>lpoptions</code> gehören zu CUPS</td>
+<td><a href="#gesamtbild">Gesamtbild</a></td>
+</tr>
+<tr>
+<td><code>lpq</code> zeige nur die eigenen Aufträge</td>
+<td><code>lpq</code> zeigt alle Aufträge des Standarddruckers</td>
+<td><a href="#auftraege">Aufträge</a></td>
+</tr>
+<tr>
+<td><code>lprm -</code> lösche alle eigenen Aufträge</td>
+<td><code>lprm -</code> bricht alle Aufträge ab und ist in der Vorgabe von CUPS Verwaltern vorbehalten; ein normales Konto bekommt <code>Forbidden</code>, auch wenn alle Aufträge ihm gehören</td>
+<td><a href="#auftraege">Aufträge</a></td>
+</tr>
+<tr>
+<td><code>lpoptions -d</code> setze den Standarddrucker des Systems</td>
+<td>als normales Konto nur den eigenen; als root für alle</td>
+<td><a href="#standarddrucker">Standarddrucker</a></td>
+</tr>
+<tr>
+<td><code>lpmove</code> gehe nur als root</td>
+<td>eigene Aufträge darf der Besitzer verschieben</td>
+<td><a href="#auftraege">Aufträge</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Neue Warteschlange ohne <code>-E</code> angelegt.</strong> — Sie ist angehalten und weist Aufträge ab.</li>
+<li><strong><code>-m everywhere</code> mit <code>socket://</code>.</strong> — Geht nicht; dafür braucht es <code>ipp://</code>.</li>
+<li><strong><code>printers.conf</code> von Hand geändert.</strong> — CUPS überschreibt sie; <code>lpadmin</code> nehmen.</li>
+<li><strong><code>lp -o</code> für die Liste der Aufträge.</strong> — Richtig ist <code>lpstat -o</code>.</li>
+<li><strong><code>lprm BUERO-7</code>.</strong> — <code>lprm</code> nimmt nur die Nummer: <code>lprm 7</code>; die Kennung nimmt <code>cancel</code>. Sonst meldet es <code>unknown destination</code>.</li>
+<li><strong><code>lprm -</code> als normales Konto.</strong> — In der Vorgabe nur für Verwalter: <code>sudo lprm -</code>.</li>
+<li><strong><code>lpr -d</code> oder <code>lp -P</code>.</strong> — Vertauscht: <code>lpr -P</code>, <code>lp -d</code>.</li>
+<li><strong><code>cupsdisable</code> statt <code>cupsreject</code>.</strong> — Dann werden neue Aufträge weiter angenommen und stauen sich.</li>
+<li><strong>Auf Debian fehlt <code>lpr</code>.</strong> — Das Paket <code>cups-bsd</code> installieren.</li>
+<li><strong><code>lpstat</code> für den Zustand der Drucker.</strong> — Ohne Option zeigt <code>lpstat</code> nur die eigenen Aufträge; Drucker zeigt <code>lpstat -p</code>.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen samt Fallen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, Irrtümer aus dem Alltag unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Merkpunkte:</p>
+<ul>
+<li><strong>Zwei Familien:</strong> LPD <code>lpr</code>/<code>lpq</code>/<code>lprm</code> (<code>-P</code>, <code>-#</code>) und System V <code>lp</code>/<code>lpstat</code>/<code>cancel</code> (<code>-d</code>, <code>-n</code>).</li>
+<li><strong>Kennung:</strong> <code>ZIEL-NUMMER</code>, etwa <code>BUERO-7</code>; <code>lprm</code> nimmt die Nummer.</li>
+<li><strong>Dateien:</strong> <code>/etc/cups/cupsd.conf</code> (Dienst), <code>/etc/cups/printers.conf</code> (Warteschlangen), <code>/var/log/cups/error_log</code>.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a108_lt_03-grundlagen-von-mail-transfer-agents.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Grundlagen von Mail Transfer Agents</div></a><a class="blatt blatt--weiter" href="a108_ka_01-systemzeit-verwalten.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Systemzeit verwalten</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#gesamtbild">Das Gesamtbild: der Weg eines Druckauftrags</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: ein Auftrag auf seinem Weg</a><a href="#cups">CUPS: der Dienst und seine Dateien</a><a href="#cups-dateien" class="stufe3">Die Dateien</a><a href="#cups-dienst" class="stufe3">Der Dienst</a><a href="#einrichten">Einen Drucker einrichten</a><a href="#warteschlangen-ansehen" class="stufe3">Was es schon gibt</a><a href="#lpadmin" class="stufe3">Eine Warteschlange anlegen und löschen: lpadmin</a><a href="#standarddrucker" class="stufe3">Der Standarddrucker: lpoptions -d</a><a href="#drucken">Drucken: lpr und lp</a><a href="#drucken-ziel" class="stufe3">An welchen Drucker</a><a href="#drucken-optionen" class="stufe3">Kopien und Druckoptionen</a><a href="#auftraege">Aufträge ansehen, entfernen, verschieben</a><a href="#auftraege-ansehen" class="stufe3">Ansehen</a><a href="#auftraege-entfernen" class="stufe3">Entfernen</a><a href="#lpmove" class="stufe3">Verschieben</a><a href="#ausraeumen" class="stufe3">Alles ausräumen</a><a href="#fehlersuche">Warteschlangen anhalten und Fehler suchen</a><a href="#annehmen" class="stufe3">Neue Aufträge abweisen</a><a href="#anhalten" class="stufe3">Das Drucken anhalten</a><a href="#probleme" class="stufe3">Druckprobleme eingrenzen</a><a href="#nicht-verwechseln">Nicht verwechseln</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>CUPS</b><span>Dienst <code>cupsd</code> (Unit <code>cups</code>), Konfiguration in <code>/etc/cups/</code>, Weboberfläche auf Port 631.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Einrichten</b><span><code>lpadmin -p NAME -E -v URI -m everywhere</code>; löschen mit <code>-x</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Drucken</b><span><code>lpr -P ZIEL</code> oder <code>lp -d ZIEL</code>; ohne Ziel an den Standarddrucker.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Aufträge</b><span><code>lpq</code>, <code>lpstat -o</code> zeigen; <code>lprm</code>, <code>cancel</code> entfernen; <code>lpmove</code> verschiebt.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Schalter</b><span>A: <code>cupsreject</code>/<code>cupsaccept</code> für das Annehmen, B: <code>cupsdisable</code>/<code>cupsenable</code> für das Drucken.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Fehlersuche</b><span>Dienst, <code>lpstat -p</code>, <code>lpq</code>, <code>/var/log/cups/error_log</code>.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Drucksystem</div><div class="legende-text">„CUPS", „cupsd"</div></div><div class="legende-zeile"><div class="legende-ding">Warteschlange</div><div class="legende-text">„print queue"</div></div><div class="legende-zeile"><div class="legende-ding">Auftrag</div><div class="legende-text">„print job", „job ID"</div></div><div class="legende-zeile"><div class="legende-ding">alte Befehle</div><div class="legende-text">„lpd legacy interface", „lpr", „lpq", „lprm"</div></div><div class="legende-zeile"><div class="legende-ding">Einrichten</div><div class="legende-text">„lpadmin", „/etc/cups/"</div></div><div class="legende-zeile"><div class="legende-ding">Standarddrucker</div><div class="legende-text">„default printer", „default destination"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

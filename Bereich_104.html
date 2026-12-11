@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-6)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bereich 104 – Geraete, Dateisysteme, FHS · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="index.html">Start</a><span>›</span>Bereich 104</nav><p class="auftakt-etikett">Bereich 104 · 14/60 (101) der Prüfung</p><h1 class="auftakt-titel">Bereich 104 – <em>Geräte, Linux-Dateisysteme, FHS</em></h1><p class="auftakt-anriss">Partitionen, Dateisysteme, mount, Rechte, Links, FHS</p><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Prüfungsgewicht</dt><dd>14 von 60 Punkten der Prüfung 101-500</dd></div><div class="auftakt-fakt"><dt>Syllabus-Domäne</dt><dd>Devices, Linux Filesystems, Filesystem Hierarchy Standard</dd></div><div class="auftakt-fakt"><dt>Material</dt><dd>30 Seiten</dd></div></dl><nav class="auftakt-karten" aria-label="Bereiche"><a class="auftakt-karte" href="Bereich_101.html" style="--c:var(--pal-3)"><b>Bereich 101 · Systemarchitektur</b><span>Hardware, Bootvorgang, Runlevel und Targets</span></a><a class="auftakt-karte" href="Bereich_102.html" style="--c:var(--pal-4)"><b>Bereich 102 · Installation und Paketverwaltung</b><span>Plattenlayout, GRUB, Bibliotheken, dpkg/apt, rpm/dnf/zypper, Virtualisierung</span></a><a class="auftakt-karte" href="Bereich_103.html" style="--c:var(--pal-5)"><b>Bereich 103 · GNU- und Unix-Befehle</b><span>Kommandozeile, Filter, Dateien, Pipes, Prozesse, Regex, vi</span></a><a class="auftakt-karte hier" href="Bereich_104.html" style="--c:var(--pal-6)"><b>Bereich 104 · Geraete, Dateisysteme, FHS</b><span>Partitionen, Dateisysteme, mount, Rechte, Links, FHS</span></a><a class="auftakt-karte" href="Bereich_105.html" style="--c:var(--pal-7)"><b>Bereich 105 · Shells und Shell-Skripte</b><span>Shell-Umgebung, Skripte</span></a><a class="auftakt-karte" href="Bereich_107.html" style="--c:var(--pal-2)"><b>Bereich 107 · Administrative Aufgaben</b><span>Benutzer, Zeitplanung, Lokalisierung</span></a><a class="auftakt-karte" href="Bereich_108.html" style="--c:var(--pal-3)"><b>Bereich 108 · Grundlegende Systemdienste</b><span>Systemzeit, Logging, MTA, Drucken</span></a><a class="auftakt-karte" href="Bereich_109.html" style="--c:var(--pal-4)"><b>Bereich 109 · Netzwerk-Grundlagen</b><span>Protokolle, Konfiguration, Fehlersuche, DNS</span></a></nav></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 104: Geraete, Dateisysteme, FHS</summary><div class="nav-wechsler-liste"><a href="Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 104</div><a href="Bereich_104.html" class="hier">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a104_lt_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="mat/a104_lt_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="mat/a104_lt_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="mat/a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="mat/a104_lt_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="mat/a104_lt_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a104_ka_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="mat/a104_ka_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="mat/a104_ka_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="mat/a104_ka_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="mat/a104_ka_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="mat/a104_ka_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a104_ue_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="mat/a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="mat/a104_ue_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="mat/a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="mat/a104_ue_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="mat/a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a104_mu_01-partitionen-und-dateisysteme-anlegen-level1.html">Partitionen und Dateisysteme anlegen – Level 1</a><a href="mat/a104_mu_01-partitionen-und-dateisysteme-anlegen-level2.html">Partitionen und Dateisysteme anlegen – Level 2</a><a href="mat/a104_mu_02-die-integritaet-von-dateisystemen-sichern-level1.html">Die Integrität von Dateisystemen sichern – Level 1</a><a href="mat/a104_mu_02-die-integritaet-von-dateisystemen-sichern-level2.html">Die Integrität von Dateisystemen sichern – Level 2</a><a href="mat/a104_mu_03-dateisysteme-ein-und-aushaengen-level1.html">Dateisysteme ein- und aushängen – Level 1</a><a href="mat/a104_mu_03-dateisysteme-ein-und-aushaengen-level2.html">Dateisysteme ein- und aushängen – Level 2</a><a href="mat/a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level1.html">Dateiberechtigungen und Eigentum verwalten – Level 1</a><a href="mat/a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level2.html">Dateiberechtigungen und Eigentum verwalten – Level 2</a><a href="mat/a104_mu_06-harte-und-symbolische-links-level1.html">Harte und symbolische Links – Level 1</a><a href="mat/a104_mu_06-harte-und-symbolische-links-level2.html">Harte und symbolische Links – Level 2</a><a href="mat/a104_mu_07-systemdateien-finden-und-richtig-ablegen-level1.html">Systemdateien finden und richtig ablegen – Level 1</a><a href="mat/a104_mu_07-systemdateien-finden-und-richtig-ablegen-level2.html">Systemdateien finden und richtig ablegen – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="mat/glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="mat/glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="mat/glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="mat/glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#warum-du-das-lernst">Warum du das lernst</a></li><li><a href="#lernziele">Lernziele</a></li><li><a href="#themen-in-diesem-bereich">Themen in diesem Bereich</a></li><li><a href="#empfohlener-lernweg">Empfohlener Lernweg</a></li><li><a href="#selbstcheck">Selbstcheck</a></li><li><a href="#materialien">Materialien</a></li><li><a href="#abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</a></li></ol></nav><h2 id="warum-du-das-lernst">Warum du das lernst</h2>
+<p>Bereich 103 hat dir die Werkzeuge gegeben. Bereich 104 zeigt den Boden, auf dem sie arbeiten: Wo Daten liegen, wer an sie herandarf und wie Linux sie auf Datenträgern ordnet. Stell dir ein großes Bürogebäude vor. Der Verzeichnisbaum ist der Gebäudeplan — welches Stockwerk wofür da ist. Die Rechte sind die Schlüssel: Wer welche Tür öffnen darf. Links sind Wegweiser und zweite Eingänge. Und die Dateisysteme sind die Stockwerke selbst, die man einbaut, prüft und an den Plan anschließt.</p>
+<p>Fast jeder Fehler im Betrieb landet früher oder später hier: ein Dienst, der seine Konfiguration nicht lesen darf, ein Skript ohne Ausführrecht, eine volle Partition, ein USB-Stick, der nicht erscheint.</p>
+<h3 id="die-woerter-die-du-hier-zum-ersten-mal-triffst">Die Wörter, die du hier zum ersten Mal triffst</h3>
+<p>Jede Datei hat einen <strong>Eigentümer</strong> und eine <strong>Gruppe</strong>, und für beide sowie für alle anderen gibt es eigene <strong>Rechte</strong>. Drei <strong>Sonderrechte</strong> — SUID, SGID und das Sticky Bit — regeln besondere Fälle. Hinter jedem Dateinamen steht eine <strong>Inode</strong>, der eigentliche Datensatz der Datei; ein <strong>harter Link</strong> ist ein zweiter Name dafür, ein <strong>symbolischer Link</strong> ein Verweis auf einen Pfad. Der <strong>FHS</strong> ist der Plan, welches Verzeichnis wofür da ist. Und eine <strong>Partition</strong> ist ein abgegrenzter Teil einer Platte, auf dem ein <strong>Dateisystem</strong> liegt, das man an einem <strong>Einhängepunkt</strong> in den Baum hängt.</p>
+<h2 id="lernziele">Lernziele</h2>
+<p>Nach diesem Bereich kannst du:</p>
+<ul>
+<li>Rechte in <code>ls -l</code> lesen und mit <code>chmod</code> symbolisch und oktal setzen, Eigentum mit <code>chown</code> und <code>chgrp</code> ändern und die Vorgabe mit <code>umask</code> steuern</li>
+<li>SUID, SGID und Sticky Bit erkennen, setzen und ihre Wirkung erklären</li>
+<li>harte und symbolische Links anlegen, unterscheiden und gezielt einsetzen</li>
+<li>jedem wichtigen Verzeichnis nach FHS seinen Zweck zuordnen und Dateien am richtigen Ort ablegen</li>
+<li>Dateien mit <code>find</code> und <code>locate</code> finden und Befehle mit <code>which</code>, <code>type</code> und <code>whereis</code></li>
+<li>Partitionen und Dateisysteme anlegen, prüfen und einhängen (104.1–104.3)</li>
+</ul>
+<h2 id="themen-in-diesem-bereich">Themen in diesem Bereich</h2>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>K</th>
+<th>Thema</th>
+<th>Typ</th>
+<th>Gewicht</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>104.1 Partitionen und Dateisysteme anlegen</td>
+<td>Kernstoff</td>
+<td>2</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>2</td>
+<td>104.2 Die Integrität von Dateisystemen sichern</td>
+<td>Kernstoff</td>
+<td>2</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>3</td>
+<td>104.3 Dateisysteme ein- und aushängen</td>
+<td>Kernstoff</td>
+<td>3</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>5</td>
+<td>104.5 Dateiberechtigungen und Eigentum verwalten</td>
+<td>Kernstoff</td>
+<td>3</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>6</td>
+<td>104.6 Harte und symbolische Links</td>
+<td>Kernstoff</td>
+<td>2</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>7</td>
+<td>104.7 Systemdateien finden und richtig ablegen</td>
+<td>Kernstoff</td>
+<td>2</td>
+<td>nutzbar</td>
+</tr>
+</tbody>
+</table></div>
+<p>104.4 gibt es in Version 5.0 der Lernziele nicht mehr.</p>
+<h2 id="empfohlener-lernweg">Empfohlener Lernweg</h2>
+<ol>
+<li>Überblick (diese Seite) → 2. Verstehen (Lerntexte) → 3. Vertiefen (Karteikarten) → 4. Anwenden (Übungen) → 5. Testen (Multiple Choice, Ziel ≥ 80 %)</li>
+</ol>
+<p>Die Beispiele zu Rechten brauchen ein zweites Konto <code>ben</code> und eine Gruppe <code>projekt</code>. Lege beides vorher mit <code>labor-setup.sh</code> an und melde dich danach einmal neu an.</p>
+<h2 id="selbstcheck">Selbstcheck</h2>
+<ul>
+<li>[ ] Ich rechne <code>rwxr-x---</code> in <code>750</code> um und zurück.</li>
+<li>[ ] Ich kann erklären, warum man eine schreibgeschützte Datei trotzdem löschen kann.</li>
+<li>[ ] Ich weiß, warum der Eigentümer einer Datei mit <code>074</code> sie nicht lesen kann.</li>
+<li>[ ] Ich kann begründen, warum die umask <code>027</code> zu <code>640</code> führt und nicht zu <code>637</code>.</li>
+<li>[ ] Ich richte ein Projektverzeichnis ein, in dem neue Dateien die Gruppe erben und niemand fremde Dateien löscht.</li>
+<li>[ ] Ich erkenne harte Links an der Inode-Nummer und symbolische an <code>l</code> und <code>-&gt;</code>.</li>
+<li>[ ] Ich weiß, wo ein relatives Linkziel gelesen wird.</li>
+<li>[ ] Ich ordne <code>/etc</code>, <code>/usr</code>, <code>/var</code>, <code>/usr/local</code>, <code>/opt</code>, <code>/tmp</code>, <code>/var/tmp</code> und <code>/run</code> richtig zu.</li>
+<li>[ ] Ich weiß, warum <code>locate</code> eine neue Datei nicht findet, und kenne die vier <code>PRUNE</code>-Variablen.</li>
+<li>[ ] Selbsttest mit ≥ 80 % bestanden</li>
+</ul>
+<blockquote>
+<p><strong>Merksatz:</strong> Der Baum sagt, wo etwas hingehört; die Rechte sagen, wer herandarf; Links sagen, wie man hinkommt.</p>
+</blockquote><h2 id="materialien">Materialien</h2><div class="gattung"><div class="gattung-titel">Lerntext – lesen und verstehen</div><div class="materialliste"><a class="material" href="mat/a104_lt_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a class="material" href="mat/a104_lt_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a class="material" href="mat/a104_lt_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a class="material" href="mat/a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a class="material" href="mat/a104_lt_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a class="material" href="mat/a104_lt_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></div><div class="gattung"><div class="gattung-titel">Karteikarten – aktiv abfragen</div><div class="materialliste"><a class="material" href="mat/a104_ka_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a class="material" href="mat/a104_ka_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a class="material" href="mat/a104_ka_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a class="material" href="mat/a104_ka_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a class="material" href="mat/a104_ka_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a class="material" href="mat/a104_ka_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></div><div class="gattung"><div class="gattung-titel">Übungen – anwenden</div><div class="materialliste"><a class="material" href="mat/a104_ue_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a class="material" href="mat/a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a class="material" href="mat/a104_ue_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a class="material" href="mat/a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a class="material" href="mat/a104_ue_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a class="material" href="mat/a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></div><div class="gattung"><div class="gattung-titel">Selbsttest – Multiple Choice, Ziel 80 %</div><div class="materialliste"><a class="material" href="mat/a104_mu_01-partitionen-und-dateisysteme-anlegen-level1.html">Partitionen und Dateisysteme anlegen – Level 1</a><a class="material" href="mat/a104_mu_01-partitionen-und-dateisysteme-anlegen-level2.html">Partitionen und Dateisysteme anlegen – Level 2</a><a class="material" href="mat/a104_mu_02-die-integritaet-von-dateisystemen-sichern-level1.html">Die Integrität von Dateisystemen sichern – Level 1</a><a class="material" href="mat/a104_mu_02-die-integritaet-von-dateisystemen-sichern-level2.html">Die Integrität von Dateisystemen sichern – Level 2</a><a class="material" href="mat/a104_mu_03-dateisysteme-ein-und-aushaengen-level1.html">Dateisysteme ein- und aushängen – Level 1</a><a class="material" href="mat/a104_mu_03-dateisysteme-ein-und-aushaengen-level2.html">Dateisysteme ein- und aushängen – Level 2</a><a class="material" href="mat/a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level1.html">Dateiberechtigungen und Eigentum verwalten – Level 1</a><a class="material" href="mat/a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level2.html">Dateiberechtigungen und Eigentum verwalten – Level 2</a><a class="material" href="mat/a104_mu_06-harte-und-symbolische-links-level1.html">Harte und symbolische Links – Level 1</a><a class="material" href="mat/a104_mu_06-harte-und-symbolische-links-level2.html">Harte und symbolische Links – Level 2</a><a class="material" href="mat/a104_mu_07-systemdateien-finden-und-richtig-ablegen-level1.html">Systemdateien finden und richtig ablegen – Level 1</a><a class="material" href="mat/a104_mu_07-systemdateien-finden-und-richtig-ablegen-level2.html">Systemdateien finden und richtig ablegen – Level 2</a></div></div><div class="gattung"><div class="gattung-titel">Übergreifend – Nachschlagen und Prüfen</div><div class="materialliste"><a class="material" href="mat/glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a class="material" href="mat/glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a class="material" href="mat/glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a class="material" href="mat/glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></div><div class="quellenbox"><h2>Offizielle Quellen</h2><blockquote>
+<p>Kuratierte Linkliste der offiziellen Quellen (LPI LPIC-1 Exam Objectives Version 5.0 (101-500, 102-500), lpi.org) für diesen Bereich. Speist die Quellenbox auf der Bereichsseite im HTML. <strong>Nur offizielle Quellen</strong> — keine Drittanbieter, keine Dumps (Regel 5, CLAUDE.md).</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Thema</th>
+<th>Quelle</th>
+<th>URL</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bereich 104 gesamt</td>
+<td>LPI, LPIC-1 Exam 101 Objectives, Version 5.0</td>
+<td>https://www.lpi.org/our-certifications/exam-101-objectives/</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>LPI-Lernmaterial 104.1, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/104/104.1/</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>util-linux: <code>man 8 fdisk</code>, <code>man 8 lsblk</code>, <code>man 8 mkswap</code>, <code>man 8 swapon</code>, <code>man 8 mkfs</code></td>
+<td>https://man7.org/linux/man-pages/man8/fdisk.8.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>GPT fdisk: <code>man 8 gdisk</code> (Rod Smith) · GNU Parted Manual</td>
+<td>https://www.rodsbooks.com/gdisk/ · https://www.gnu.org/software/parted/manual/</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td><code>man 8 mke2fs</code>, <code>man 5 ext4</code> (e2fsprogs) · <code>man 8 mkfs.xfs</code> (xfsprogs) · <code>man 8 mkfs.fat</code> (dosfstools) · <code>man 8 mkfs.exfat</code> (exfatprogs)</td>
+<td>https://man7.org/linux/man-pages/man8/mke2fs.8.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Btrfs-Dokumentation: <code>mkfs.btrfs</code>, <code>btrfs-subvolume</code>, Kompression, Profile</td>
+<td>https://btrfs.readthedocs.io/</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.2</td>
+<td>LPI-Lernmaterial 104.2, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/104/104.2/</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.2</td>
+<td>GNU Coreutils Manual, <code>df</code>, <code>du</code></td>
+<td>https://www.gnu.org/software/coreutils/manual/coreutils.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.2</td>
+<td><code>man 8 fsck</code> (util-linux), <code>man 8 e2fsck</code>, <code>man 8 tune2fs</code>, <code>man 8 dumpe2fs</code> (e2fsprogs)</td>
+<td>https://man7.org/linux/man-pages/man8/e2fsck.8.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.2</td>
+<td><code>man 8 xfs_repair</code>, <code>man 8 xfs_db</code>, <code>man 8 xfs_fsr</code> (xfsprogs)</td>
+<td>https://man7.org/linux/man-pages/man8/xfs_repair.8.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.3</td>
+<td>LPI-Lernmaterial 104.3, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/104/104.3/</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.3</td>
+<td><code>man 8 mount</code>, <code>man 8 umount</code>, <code>man 5 fstab</code>, <code>man 8 blkid</code>, <code>man 8 lsblk</code> (util-linux)</td>
+<td>https://man7.org/linux/man-pages/man8/mount.8.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.3</td>
+<td><code>man 5 systemd.mount</code>, <code>man 5 systemd.automount</code>, <code>man 8 systemd-fstab-generator</code>, <code>man 5 systemd.unit</code> (Namensregel)</td>
+<td>https://www.freedesktop.org/software/systemd/man/latest/systemd.mount.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.5</td>
+<td>LPI-Lernmaterial 104.5, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/104/104.5/</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.5</td>
+<td>GNU Coreutils Manual, Abschnitte „File permissions" (Modi, <code>chmod</code>, Sonderbits, Verzeichnisse), <code>chown</code>, <code>chgrp</code></td>
+<td>https://www.gnu.org/software/coreutils/manual/coreutils.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.5</td>
+<td><code>man 2 umask</code>, <code>man 2 chown</code>, <code>man 7 inode</code> (Sonderbits, Sticky Bit)</td>
+<td>https://man7.org/linux/man-pages/man7/inode.7.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.5</td>
+<td>GNU Bash Reference Manual, Builtin <code>umask</code> (<code>-S</code>, symbolische Angabe)</td>
+<td>https://www.gnu.org/software/bash/manual/bash.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.6</td>
+<td>LPI-Lernmaterial 104.6, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/104/104.6/</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.6</td>
+<td>GNU Coreutils Manual, <code>ln</code>, <code>ls -i</code>; <code>man 7 symlink</code>, <code>man 2 link</code> (EXDEV, EPERM bei Verzeichnissen)</td>
+<td>https://man7.org/linux/man-pages/man7/symlink.7.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.7</td>
+<td>LPI-Lernmaterial 104.7, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/104/104.7/</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.7</td>
+<td>Filesystem Hierarchy Standard 3.0 (Linux Foundation)</td>
+<td>https://refspecs.linuxfoundation.org/fhs.shtml</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.7</td>
+<td><code>man 7 hier</code>, <code>man 7 file-hierarchy</code> (systemd)</td>
+<td>https://man7.org/linux/man-pages/man7/hier.7.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.7</td>
+<td>plocate: <code>man 1 locate</code>, <code>man 8 updatedb</code>, <code>man 5 updatedb.conf</code> (Debian bookworm, plocate 1.1.18)</td>
+<td>https://manpages.debian.org/bookworm/plocate/locate.1.en.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.7</td>
+<td>GNU Findutils Manual (<code>-user</code>, <code>-group</code>, <code>-perm</code>, <code>-xdev</code>/<code>-mount</code>, <code>-readable</code>)</td>
+<td>https://www.gnu.org/software/findutils/manual/html_mono/find.html</td>
+<td>23.11.2026</td>
+</tr>
+<tr>
+<td>104.7</td>
+<td><code>man 1 whereis</code> (util-linux), <code>man 1 which</code>, GNU Bash Reference Manual, Builtin <code>type</code></td>
+<td>— (lokal auf <code>lpic-deb</code>)</td>
+<td>23.11.2026</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Prüfbarkeit 104.1–104.3 (Block 4, 23./24.11.2026):</strong> Alle Terminal-Kästen und Dialog-Mitschriften (fdisk, gdisk, parted, e2fsck, xfs_db) in Lerntexten, Karteikarten und Übungen liefen in der VMware-VM <code>lpic-vm</code> (Debian 13.7, arm64, Kernel 6.12, util-linux 2.41.5, e2fsprogs 1.47.2, gdisk 1.0.10, parted 3.6, btrfs-progs 6.14, exfatprogs 1.2.9, dosfstools 4.2, systemd mit <code>systemd-fstab-generator</code>) als Benutzer <code>sebastian</code> mit sudo, auf zwei leeren SATA-Übungsplatten <code>sda</code>/<code>sdb</code> zu 5 GiB (Systemplatte NVMe <code>nvme0n1</code>) — gefüllt mit <code>00_Kursorganisation/lernsprint/labor-setup/lpic_vm_fuellen.sh</code>. Ausgaben sind nicht ersetzt; zuletzt vollständig neu gefüllt am 24.11.2026.</p>
+<p><strong>Prüfbarkeit 104.5–104.7 (Block 3, 23.11.2026):</strong> Alle Terminal-Kästen in Lerntexten, Karteikarten und Übungen liefen auf der OrbStack-Maschine <code>lpic-deb</code> (Debian 12, GNU coreutils, Bash, plocate 1.1.18, Dateisystem btrfs, <code>/tmp</code> als tmpfs) als echtes Laborkonto <code>anna</code> mit einem zweiten Konto <code>ben</code> und der Gruppe <code>projekt</code> — gefüllt mit <code>00_Kursorganisation/lernsprint/labor-setup/lpic_fuellen.sh</code>. Ausgaben sind nicht ersetzt, nur lange Listen gekürzt. In <code>/etc/updatedb.conf</code> ist für die Laborumgebung <code>/mnt/mac</code> (der Mac-Ordner von OrbStack) an <code>PRUNEPATHS</code> angehängt; der Lerntext 104.7 sagt das.</p>
+</blockquote>
+<h2 id="abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</h2>
+<blockquote>
+<p>Gefunden beim Umfangsabgleich nach Grundregeln A7 (Block 3 und Block 4, 23.11.2026). Block 4 (104.1–104.3): geprüft an der Manpage und mit Image-Dateien in der Laborumgebung (Ubuntu 22.04, util-linux 2.37.2, gdisk 1.0.8, parted 3.4, e2fsprogs 1.46.5, xfsprogs 5.13, dosfstools 4.2) — ohne root, ohne echtes Einhängen; was ⚠️ trägt, wird in <code>lpic-vm</code> nachgeprüft. Die Stufe eines Befehls richtet sich nach dem LPI-Material, die <strong>Richtigkeit</strong> nach Manpage und Labortest (Q1). Geprüft in der Laborumgebung (Ubuntu 22.04, GNU coreutils 8.32, GNU findutils 4.8.0, Bash 5.1.16) bzw. an der Manpage.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Lernziel</th>
+<th>Stelle im LPI-Material</th>
+<th>Aussage dort (sinngemäß)</th>
+<th>Richtig ist</th>
+<th>Im Lerntext</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, Optionen von <code>mke2fs</code></td>
+<td><code>-V</code> schaltet ausführliche Ausgabe ein (verbose)</td>
+<td><code>-V</code> gibt nur die Version aus und legt nichts an; ausführlich ist <code>-v</code> (<code>man 8 mke2fs</code>). Labor: <code>mke2fs -V -t ext4 d.img</code> → zwei Versionszeilen, die Datei bleibt leer</td>
+<td>Ergänzung „Weitere mke2fs-Optionen"</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, gdisk <code>d</code></td>
+<td>Anders als bei fdisk wählt gdisk bei nur einer Partition diese <strong>nicht</strong> automatisch</td>
+<td>gdisk 1.0.8 antwortet bei einer einzigen Partition mit <code>Using 1</code> — wie fdisk (Labor, Image-Datei)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, „Gap? What Gap?"</td>
+<td>Bei GPT gibt es die Lückengrenze von MBR nicht, jeder freie Sektor wird genutzt</td>
+<td>Auch GPT-Partitionen sind zusammenhängende Sektorbereiche; gdisk bietet nur den Bereich bis zur nächsten Partition an. Labor: drei Partitionen à 512 MiB, die mittlere gelöscht — <code>+700M</code> wird abgelehnt</td>
+<td>Abschnitt gdisk</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, Lösung Geführte Übung 5</td>
+<td><code>mkfs.btrfs … -m raid1</code> spiegelt die Daten</td>
+<td><code>-m</code> legt nur das Profil der <strong>Metadaten</strong> fest; für gespiegelte Daten braucht es zusätzlich <code>-d raid1</code> (<code>man 8 mkfs.btrfs</code>). Mit nur <code>-m raid1</code> bekommen die Daten das Profil <code>single</code></td>
+<td>Abschnitt Btrfs über mehrere Geräte ⚠️ in <code>lpic-vm</code> nachprüfen</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, parted, Beispiel zum Verkleinern</td>
+<td><code>parted /dev/sdb3</code></td>
+<td>parted arbeitet auf der <strong>Platte</strong> (<code>/dev/sdb</code>), nicht auf einer Partition; auf einer Partition meldet <code>resizepart</code> „Partition doesn't exist" (Labor, Image-Datei)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, Lösung Offene Übung 2</td>
+<td>Partition 1 beginnt bei 0, deshalb <code>resizepart 1 241M</code></td>
+<td>Die erste Partition beginnt bei 1 MiB; <code>resize2fs -M</code> verkleinert auch nicht auf die reine Dateigröße. Das Ende bei 241 MB schnitte das Dateisystem ab (Labor: <code>-M</code> ergab 416 MB)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, FAT32</td>
+<td>FAT32 erlaubt Volumes bis 2 PB</td>
+<td>Bei 512-Byte-Sektoren 2 TiB, bei 4-KiB-Sektoren 16 TiB. Labor: <code>mkfs.fat</code> auf 3 TiB meldet „target too large" und nutzt 2 TiB</td>
+<td>Ergänzung „Größengrenzen"</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, exFAT</td>
+<td><code>mkfs.exfat</code> ist ein Link auf <code>mkexfatfs</code>, Optionen <code>-i</code>, <code>-n</code>, <code>-p</code>, <code>-s</code></td>
+<td>Das ist das alte Paket exfat-utils (aus Debian entfernt). Heute liefern Debian und Red Hat exfatprogs: Label mit <code>-L</code>, <code>-s</code> bedeutet dort Sektorgröße (<code>man 8 mkfs.exfat</code>, exfatprogs)</td>
+<td>Abschnitt exFAT, Ergänzung mkfs-Optionen ⚠️ Rocky in <code>lpic-rocky</code> nachprüfen</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, Zusammenfassung</td>
+<td>Mit gdisk eine MBR-Partitionstabelle anlegen</td>
+<td>gdisk schreibt immer GPT; MBR legt man mit fdisk (<code>o</code>) oder parted (<code>mklabel msdos</code>) an</td>
+<td>Abschnitt gdisk</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, fdisk</td>
+<td>fdisk ist das Werkzeug für MBR; der Typ muss als Hex-Code angegeben werden</td>
+<td>fdisk aus util-linux kann auch GPT (<code>g</code>) und nimmt bei <code>t</code> auch Namen (<code>swap</code>). Labor: <code>g</code> → <code>Disklabel type: gpt</code></td>
+<td>Abschnitt fdisk, Ergänzung</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, Größenangaben</td>
+<td><code>+1G</code> = 1 GB</td>
+<td>Die Einheiten sind binär: <code>+1G</code> = 1 GiB = 2 097 152 Sektoren (Labor)</td>
+<td>Plus „Sektoren"</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, GPT</td>
+<td>Mit der GUID der Platte lässt sich festlegen, welche Dateisysteme eingehängt werden</td>
+<td>Die Platten-GUID (<code>PTUUID</code>) dient nicht zum Einhängen; dazu dienen die UUID des Dateisystems (<code>UUID=</code>) oder die GUID der Partition (<code>PARTUUID=</code>). Ebenso meinen <code>mke2fs -U</code> und <code>mkfs.xfs -m uuid=</code> die UUID des <strong>Dateisystems</strong>, nicht der Partition</td>
+<td>104.3 Abschnitt UUID</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, parted <code>mkpart</code></td>
+<td>Das erste Wort ist der Partitionstyp (primary/logical/extended)</td>
+<td>Gilt nur für MBR; bei GPT wird das erste Wort der <strong>Name</strong> der Partition (Labor: Spalte Name = „primary")</td>
+<td>Abschnitt parted</td>
+</tr>
+<tr>
+<td>104.1</td>
+<td>Lektion 1, Swap-Datei</td>
+<td><code>dd</code> als normaler Benutzer, ohne <code>chmod</code></td>
+<td><code>mkswap</code> warnt vor Rechten 0644 („fix with: chmod 0600"), <code>swapon</code> vor einem anderen Eigentümer als root (Labor)</td>
+<td>Plus „Swap-Datei"</td>
+</tr>
+<tr>
+<td>104.2</td>
+<td>Lektion 1, fsck</td>
+<td>fsck nimmt ohne <code>-t</code> ein ext2/3/4-Dateisystem an</td>
+<td>fsck ermittelt den Typ aus <code>/etc/fstab</code> bzw. der Signatur auf dem Gerät; auf ext2 fällt es nur zurück, wenn beides fehlt (<code>man 8 fsck</code>). Labor: <code>fsck -N</code> auf XFS → <code>fsck.xfs</code>, auf FAT → <code>fsck.vfat</code></td>
+<td>Abschnitt fsck</td>
+</tr>
+<tr>
+<td>104.2</td>
+<td>Lektion 1, <code>e2fsck -n</code></td>
+<td><code>-n</code> hängt das Dateisystem nur lesend ein</td>
+<td>e2fsck hängt nichts ein; <code>-n</code> öffnet das Dateisystem nur lesend und beantwortet jede Frage mit „nein" (<code>man 8 e2fsck</code>). Labor: beschädigtes Image, <code>e2fsck -fn</code> meldet die Fehler, Prüfsumme der Datei vorher und nachher gleich</td>
+<td>Plus-Tabelle e2fsck</td>
+</tr>
+<tr>
+<td>104.2</td>
+<td>Lektion 1, Lösung Offene Übung 1</td>
+<td>Mount count 8, <code>tune2fs -c 9</code> → beim nächsten Start wird geprüft</td>
+<td>Geprüft wird erst, wenn der Zähler den Höchstwert <strong>erreicht</strong> hat; beim nächsten Start steht er noch bei 8. Labor: <code>-C 8 -c 9</code> → <code>e2fsck -p</code> „clean … (check after next mount)"</td>
+<td>Plus „tune2fs -c"</td>
+</tr>
+<tr>
+<td>104.2</td>
+<td>Lektion 1, <code>tune2fs -J</code></td>
+<td><code>-J size=10,location=100M,device=/dev/sdb1</code> legt ein 10-MB-Journal an</td>
+<td><code>size</code> und <code>device</code> schließen sich aus; ein externes Journal muss vorher mit <code>mke2fs -O journal_dev</code> angelegt sein (<code>man 8 tune2fs</code>)</td>
+<td>— (Ergänzung, nur genannt)</td>
+</tr>
+<tr>
+<td>104.2</td>
+<td>Lektion 1, Geführte Übung 2</td>
+<td>Feld für den <strong>freien</strong> Anteil in Prozent: <code>pcent</code></td>
+<td><code>pcent</code> ist der <strong>belegte</strong> Anteil (Spaltenkopf <code>Use%</code>); ein Feld für den freien Anteil hat <code>df</code> nicht (Labor)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>104.2</td>
+<td>Lektion 1, Lösungen Geführte Übung 5 und Offene Übung 4</td>
+<td><code>xfs -n</code>; <code>xfs_repair -l /dev/sdc1 -n</code></td>
+<td>Den Befehl <code>xfs</code> gibt es nicht (gemeint ist <code>xfs_repair -n</code>); im zweiten Befehl fehlt das zu prüfende Gerät (Labor: Ausgabe der Kurzhilfe)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>104.2</td>
+<td>Lektion 1, Einleitung</td>
+<td>Jede Änderung landet im Journal</td>
+<td>ext4 und XFS schreiben in der Vorgabe nur die <strong>Metadaten</strong> ins Journal, die Dateiinhalte nicht (<code>man 5 ext4</code>, <code>data=ordered</code>)</td>
+<td>104.1 Abschnitt ext4</td>
+</tr>
+<tr>
+<td>104.2</td>
+<td>Lektion 1, <code>xfs_repair -L</code></td>
+<td>Ein schmutziges Log (dirty log) kann xfs_repair nicht reparieren — dann <code>-L</code></td>
+<td>Zuerst einhängen und wieder aushängen, damit der Kernel das Log abarbeitet; <code>-L</code> nur, wenn das Einhängen scheitert (<code>man 8 xfs_repair</code>, Abschnitt „DIRTY LOGS")</td>
+<td>Ergänzung xfs_repair</td>
+</tr>
+<tr>
+<td>104.3</td>
+<td>Lektion 1, <code>mount</code></td>
+<td>„<code>-r</code> oder <code>-ro</code>", „<code>-w</code> oder <code>-rw</code>"</td>
+<td><code>-ro</code> liest mount als <code>-r</code> plus <code>-o</code>, und <code>-o</code> verschluckt das nächste Argument. Richtig: <code>-r</code> bzw. <code>-o ro</code>, <code>-w</code> bzw. <code>-o rw</code> (<code>man 8 mount</code>). Labor: <code>mount -ro GERÄT VERZ</code> → „can't find in /etc/fstab"</td>
+<td>Plus „mount -r, -w"</td>
+</tr>
+<tr>
+<td>104.3</td>
+<td>Lektion 1, <code>umount -a</code></td>
+<td>hängt alle Dateisysteme aus, die in <code>/etc/fstab</code> stehen</td>
+<td>hängt alle <strong>eingehängten</strong> Dateisysteme aus (aus <code>/proc/self/mountinfo</code>), außer <code>proc</code>, <code>sysfs</code> u. a. (<code>man 8 umount</code>)</td>
+<td>Ergänzung umount</td>
+</tr>
+<tr>
+<td>104.3</td>
+<td>Lektion 1, <code>atime</code></td>
+<td>Bei jedem Lesen wird die Zugriffszeit aktualisiert</td>
+<td>Seit Linux 2.6.30 ist <code>relatime</code> Vorgabe: die Zugriffszeit wird nur aktualisiert, wenn sie älter als die Änderungszeit oder als 24 Stunden ist (<code>man 8 mount</code>)</td>
+<td>Plus „Weitere Optionen"</td>
+</tr>
+<tr>
+<td>104.3</td>
+<td>Lektion 1, fstab-Beispiel</td>
+<td>Option <code>errors</code> ohne Wert; vier statt sechs Felder</td>
+<td><code>errors</code> braucht einen Wert (<code>errors=remount-ro</code>, <code>man 5 ext4</code>). Fehlen Feld 5 und 6, gelten sie als <code>0</code> — für das Wurzeldateisystem empfiehlt <code>man 5 fstab</code> aber <code>pass</code> = <code>1</code></td>
+<td>Abschnitt fstab</td>
+</tr>
+<tr>
+<td>104.3</td>
+<td>Lektion 1, Feld <code>pass</code></td>
+<td>„Meist 0"</td>
+<td><code>man 5 fstab</code>: Wurzeldateisystem <code>1</code>, andere zu prüfende <code>2</code>, <code>0</code> = keine Prüfung</td>
+<td>Abschnitt fstab</td>
+</tr>
+<tr>
+<td>104.3</td>
+<td>Lektion 1, <code>user</code></td>
+<td><code>user</code> erlaubt normalen Benutzern das Einhängen</td>
+<td>Richtig, aber unvollständig: <code>user</code> schließt <code>noexec</code>, <code>nosuid</code>, <code>nodev</code> ein und erlaubt das Aushängen nur demselben Benutzer; <code>users</code> fehlt (<code>man 8 mount</code>)</td>
+<td>Abschnitt user, users</td>
+</tr>
+<tr>
+<td>104.3</td>
+<td>Lektion 1, Mount-Unit</td>
+<td><code>What=</code> muss <code>/dev/disk/by-uuid/…</code> sein; die Unit heißt wie der Einhängepunkt</td>
+<td><code>What=</code> nimmt jeden absoluten Pfad (<code>man 5 systemd.mount</code>); der Name ist der <strong>maskierte</strong> Pfad: <code>/mnt/my-data</code> → <code>mnt-my\x2ddata.mount</code> (Labor: <code>systemd-escape -p --suffix=mount</code>)</td>
+<td>Abschnitt Mount-Unit</td>
+</tr>
+<tr>
+<td>104.3</td>
+<td>Lektion 1, <code>systemctl</code></td>
+<td><code>daemon-reload</code> startet systemd neu; <code>enable</code> statt <code>start</code> hängt dauerhaft ein</td>
+<td><code>daemon-reload</code> lädt nur die Unit-Dateien neu; <code>enable</code> hängt <strong>nicht</strong> sofort ein, dafür <code>enable --now</code> oder zusätzlich <code>start</code> (<code>man 1 systemctl</code>)</td>
+<td>Plus „daemon-reload"</td>
+</tr>
+<tr>
+<td>104.3</td>
+<td>Lektion 1, Wechseldatenträger</td>
+<td>Die Desktop-Umgebung hängt unter <code>/media/BENUTZER/LABEL</code> ein</td>
+<td>Je nach Distribution: Debian <code>/media/BENUTZER/</code>, Red Hat und openSUSE <code>/run/media/BENUTZER/</code> (udisks2, <code>man 8 udisks</code>)</td>
+<td>Abschnitt /media ⚠️ in <code>lpic-vm</code> und <code>lpic-rocky</code> nachprüfen</td>
+</tr>
+<tr>
+<td>104.3</td>
+<td>Lektion 1, <code>mount -t ntfs UUID=…</code></td>
+<td>mit <code>$</code>-Eingabeaufforderung, also als normaler Benutzer</td>
+<td>Ohne passenden fstab-Eintrag mit <code>user</code> braucht <code>mount</code> root (Labor: „must be superuser to use mount")</td>
+<td>—</td>
+</tr>
+<tr>
+<td>104.5</td>
+<td>Lektion 1, „Permissions on Files", <code>w</code></td>
+<td>Schreibrecht an einer Datei erlaubt, sie zu ändern <strong>oder zu löschen</strong></td>
+<td>Ob eine Datei gelöscht werden darf, entscheidet das Schreib- und Ausführrecht am <strong>Verzeichnis</strong>. Labor: Datei mit <code>444</code> in einem beschreibbaren Verzeichnis ließ sich mit <code>rm -f</code> löschen; Datei mit <code>666</code> in einem Verzeichnis mit <code>555</code> nicht (<code>Permission denied</code>)</td>
+<td>Abschnitt „Bei Verzeichnissen“ (Löschen regelt das Verzeichnis), Typischer Fehler</td>
+</tr>
+<tr>
+<td>104.5</td>
+<td>Lektion 1, „Modifying File Ownership"</td>
+<td>Ohne root kann man das Eigentum nicht auf Benutzer oder Gruppen übertragen, <strong>zu denen man nicht gehört</strong></td>
+<td>Den <strong>Eigentümer</strong> ändert nur root — auch nicht „auf sich selbst" oder auf einen anderen Benutzer (<code>man 2 chown</code>: nur privilegierte Prozesse ändern den Eigentümer). Der Eigentümer darf nur die <strong>Gruppe</strong> wechseln, und zwar auf eine Gruppe, in der er Mitglied ist</td>
+<td>Abschnitt <code>chown</code> und <code>chgrp</code> (auf <code>lpic-deb</code> geprüft: <code>Operation not permitted</code>)</td>
+</tr>
+<tr>
+<td>104.5</td>
+<td>Lektion 1, SGID auf Dateien; SUID</td>
+<td>Beispiele mit dem Shellskript <code>test.sh</code></td>
+<td>Linux wertet SUID und SGID bei Skripten mit <code>#!</code>-Zeile nicht aus; das Skript läuft mit den Rechten des Aufrufers. Die Bits lassen sich setzen und anzeigen, wirken aber nur bei übersetzten Programmen (<code>/usr/bin/passwd</code>)</td>
+<td>Ergänzung „Sonderrechte: Ausnahmen“</td>
+</tr>
+<tr>
+<td>104.6</td>
+<td>Lektion 1, „Managing Hard Links"</td>
+<td>Verzeichnisse haben den Linkzähler 2</td>
+<td>Ein <strong>leeres</strong> Verzeichnis hat 2 (sein Name und <code>.</code>); jedes Unterverzeichnis erhöht den Zähler um 1 (dessen <code>..</code>). Labor: neues Verzeichnis 2, nach zwei Unterverzeichnissen 4</td>
+<td>Abschnitt „Harte Links“ und Ergänzung (auf btrfs zeigen Verzeichnisse immer 1 — so auf <code>lpic-deb</code>)</td>
+</tr>
+<tr>
+<td>104.6</td>
+<td>Lektion 1, Offene Übung 1 und Lösung</td>
+<td><code>ls -lhi</code>-Ausgabe zur Übung</td>
+<td>Die Ausgabe ist in sich widersprüchlich: dieselbe Inode <code>5388833</code> erscheint mit 77K und 0K (harte Links teilen die Größe), der Linkzähler steht bei 4 statt 2, und der symbolische Link zeigt auf <code>receitas.txt</code>, obwohl die Aufgabe <code>ln -s recipes.txt …</code> anlegt; die Lösung ändert den Befehl stillschweigend</td>
+<td>— (Übung nicht übernommen)</td>
+</tr>
+<tr>
+<td>104.7</td>
+<td>Lektion 1, „Searching by Time"</td>
+<td><code>-cmin</code>/<code>-ctime</code> treffen bei jeder Attributänderung, <strong>auch beim Lesen</strong> der Datei</td>
+<td>Lesen ändert die Zugriffszeit (atime), nicht die Änderungszeit der Inode (ctime). Labor: nach <code>cat</code> neue atime, ctime unverändert. ctime ändern Schreiben, <code>chmod</code>, <code>chown</code>, <code>mv</code>, <code>ln</code></td>
+<td>— (Zeitstempel stehen in 103.3)</td>
+</tr>
+<tr>
+<td>104.7</td>
+<td>Lektion 1, „Searching for Attributes"</td>
+<td><code>-size -10M</code> trifft jede Datei unter 10 MiB</td>
+<td><code>find</code> rundet auf ganze MiB auf; <code>-size -10M</code> trifft nur Dateien bis 9 MiB (gleicher Fehler wie in 103.3 L2, dort im Labor geprüft)</td>
+<td>— (steht in 103.3)</td>
+</tr>
+<tr>
+<td>104.7</td>
+<td>Lektion 1, <code>type -t</code></td>
+<td><code>type -t type</code> gibt „type is a built-in shell command" aus</td>
+<td><code>type -t</code> gibt nur ein Wort aus: <code>builtin</code>. Labor: <code>type -t type</code> → <code>builtin</code>; die lange Form liefert <code>type type</code> (<code>type is a shell builtin</code>)</td>
+<td>Abschnitt „Befehle finden“ (<code>type -t cd</code> → <code>builtin</code>)</td>
+</tr>
+<tr>
+<td>104.7</td>
+<td>Lektion 1, <code>locate</code></td>
+<td>Die Datenbank liegt in <code>/var/lib/mlocate.db</code></td>
+<td>mlocate legt sie in <code>/var/lib/mlocate/mlocate.db</code> ab; Debian liefert heute plocate mit <code>/var/lib/plocate/plocate.db</code> (<code>man 1 locate</code>, plocate 1.1.18)</td>
+<td>Plus-Tabelle „Datenbank“ im Abschnitt <code>locate</code></td>
+</tr>
+<tr>
+<td>104.7</td>
+<td>Lektion 1, <code>locate</code> mit mehreren Mustern, <code>-A</code></td>
+<td>Mehrere Muster = ODER; <code>-A</code> verlangt alle Muster</td>
+<td>Gilt nur für <strong>mlocate</strong>. plocate (Vorgabe auf Debian) verlangt ohne Option <strong>alle</strong> Muster und ignoriert <code>-A</code> („Ignored for compatibility with mlocate", <code>man 1 locate</code>)</td>
+<td>Ergänzung „locate: Varianten“ (auf <code>lpic-deb</code> mit plocate 1.1.18 geprüft: <code>locate passwd man1</code> verlangt beide Muster)</td>
+</tr>
+<tr>
+<td>104.7</td>
+<td>Lösungen, Offene Übung 3</td>
+<td>„Use the <code>-fstype</code> parameter of <code>mount</code>"; „readable by the current user" über <code>-perm -410</code></td>
+<td><code>-fstype</code> ist ein Test von <code>find</code>. <code>-perm -410</code> prüft das Leserecht des <strong>Eigentümers</strong>, nicht des aktuellen Benutzers — dafür gibt es <code>-readable</code></td>
+<td>— (Übung nicht übernommen)</td>
+</tr>
+<tr>
+<td>104.7</td>
+<td>Offene Übung 4 und Lösung</td>
+<td>„Leere Dateien, die vor mehr als 30 Tagen <strong>erstellt</strong> wurden" — Lösung mit <code>-mtime +30</code></td>
+<td><code>-mtime</code> prüft die letzte Änderung, nicht die Entstehung; eine Entstehungszeit kennt <code>find</code> nur als Geburtszeit über <code>-newerB…</code> und nicht auf jedem Dateisystem. Die Lösung beantwortet eine andere Frage als die Aufgabe</td>
+<td>— (Übung nicht übernommen)</td>
+</tr>
+</tbody>
+</table></div></div><nav class="weiterblaettern" aria-label="Blättern"><span></span><a class="blatt blatt--weiter" href="mat/a104_lt_01-partitionen-und-dateisysteme-anlegen.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Partitionen und Dateisysteme anlegen</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#warum-du-das-lernst">Warum du das lernst</a><a href="#die-woerter-die-du-hier-zum-ersten-mal-triffst" class="stufe3">Die Wörter, die du hier zum ersten Mal triffst</a><a href="#lernziele">Lernziele</a><a href="#themen-in-diesem-bereich">Themen in diesem Bereich</a><a href="#empfohlener-lernweg">Empfohlener Lernweg</a><a href="#selbstcheck">Selbstcheck</a><a href="#materialien">Materialien</a><a href="#abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

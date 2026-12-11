@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-7)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bereich 105 – Shells und Shell-Skripte · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="index.html">Start</a><span>›</span>Bereich 105</nav><p class="auftakt-etikett">Bereich 105 · 8/60 (102) der Prüfung</p><h1 class="auftakt-titel">Bereich 105 – <em>Shells und Shell-Skripte</em></h1><p class="auftakt-anriss">Shell-Umgebung, Skripte</p><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Prüfungsgewicht</dt><dd>8 von 60 Punkten der Prüfung 102-500</dd></div><div class="auftakt-fakt"><dt>Syllabus-Domäne</dt><dd>Shells and Shell Scripting</dd></div><div class="auftakt-fakt"><dt>Material</dt><dd>8 Seiten</dd></div></dl><nav class="auftakt-karten" aria-label="Bereiche"><a class="auftakt-karte" href="Bereich_101.html" style="--c:var(--pal-3)"><b>Bereich 101 · Systemarchitektur</b><span>Hardware, Bootvorgang, Runlevel und Targets</span></a><a class="auftakt-karte" href="Bereich_102.html" style="--c:var(--pal-4)"><b>Bereich 102 · Installation und Paketverwaltung</b><span>Plattenlayout, GRUB, Bibliotheken, dpkg/apt, rpm/dnf/zypper, Virtualisierung</span></a><a class="auftakt-karte" href="Bereich_103.html" style="--c:var(--pal-5)"><b>Bereich 103 · GNU- und Unix-Befehle</b><span>Kommandozeile, Filter, Dateien, Pipes, Prozesse, Regex, vi</span></a><a class="auftakt-karte" href="Bereich_104.html" style="--c:var(--pal-6)"><b>Bereich 104 · Geraete, Dateisysteme, FHS</b><span>Partitionen, Dateisysteme, mount, Rechte, Links, FHS</span></a><a class="auftakt-karte hier" href="Bereich_105.html" style="--c:var(--pal-7)"><b>Bereich 105 · Shells und Shell-Skripte</b><span>Shell-Umgebung, Skripte</span></a><a class="auftakt-karte" href="Bereich_107.html" style="--c:var(--pal-2)"><b>Bereich 107 · Administrative Aufgaben</b><span>Benutzer, Zeitplanung, Lokalisierung</span></a><a class="auftakt-karte" href="Bereich_108.html" style="--c:var(--pal-3)"><b>Bereich 108 · Grundlegende Systemdienste</b><span>Systemzeit, Logging, MTA, Drucken</span></a><a class="auftakt-karte" href="Bereich_109.html" style="--c:var(--pal-4)"><b>Bereich 109 · Netzwerk-Grundlagen</b><span>Protokolle, Konfiguration, Fehlersuche, DNS</span></a></nav></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 105: Shells und Shell-Skripte</summary><div class="nav-wechsler-liste"><a href="Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 105</div><a href="Bereich_105.html" class="hier">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">2</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a105_lt_01-die-shell-umgebung-anpassen.html">Die Shell-Umgebung anpassen und verwenden</a><a href="mat/a105_lt_02-einfache-skripte-schreiben.html">Einfache Skripte anpassen oder schreiben</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">2</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a105_ka_01-die-shell-umgebung-anpassen.html">Die Shell-Umgebung anpassen und verwenden</a><a href="mat/a105_ka_02-einfache-skripte-schreiben.html">Einfache Skripte anpassen oder schreiben</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a105_mu_01-die-shell-umgebung-anpassen-level1.html">Die Shell-Umgebung anpassen und verwenden – Level 1</a><a href="mat/a105_mu_01-die-shell-umgebung-anpassen-level2.html">Die Shell-Umgebung anpassen und verwenden – Level 2</a><a href="mat/a105_mu_02-einfache-skripte-schreiben-level1.html">Einfache Skripte anpassen oder schreiben – Level 1</a><a href="mat/a105_mu_02-einfache-skripte-schreiben-level2.html">Einfache Skripte anpassen oder schreiben – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="mat/glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="mat/glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="mat/glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="mat/glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#warum-du-das-lernst">Warum du das lernst</a></li><li><a href="#lernziele">Lernziele</a></li><li><a href="#themen-in-diesem-bereich">Themen in diesem Bereich</a></li><li><a href="#empfohlener-lernweg">Empfohlener Lernweg</a></li><li><a href="#selbstcheck">Selbstcheck</a></li><li><a href="#materialien">Materialien</a></li><li><a href="#abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</a></li></ol></nav><h2 id="warum-du-das-lernst">Warum du das lernst</h2>
+<p>Die Shell kennst du aus Bereich 103: Du tippst eine Zeile, sie führt sie aus. Dieser Bereich macht aus dem Tippen zwei Dinge, die bleiben. Erstens richtest du deine Shell so ein, dass sie bei jedem Start deine Einstellungen setzt — Variablen, Suchpfad, Abkürzungen (105.1). Zweitens schreibst du Befehle in eine Datei, die von allein läuft, Entscheidungen trifft und meldet, ob alles geklappt hat (105.2).</p>
+<p>Das Bild dazu: Die Shell richtet bei jedem Start deinen Arbeitsplatz nach Checklisten ein, den Startdateien. Ein Skript ist ein Arbeitsauftrag auf Papier, den eine Shell für dich abarbeitet.</p>
+<h3 id="die-woerter-die-du-hier-zum-ersten-mal-triffst">Die Wörter, die du hier zum ersten Mal triffst</h3>
+<p>Eine <strong>Login-Shell</strong> startet nach der Anmeldung, jede weitere Shell ist eine <strong>Nicht-Login-Shell</strong>. Beim Start liest die Bash <strong>Startdateien</strong> wie <strong><code>/etc/profile</code></strong>, <strong><code>~/.profile</code></strong> und <strong><code>~/.bashrc</code></strong>; <strong><code>source</code></strong> liest eine Datei nachträglich ein. Ein <strong>Alias</strong> ist ein Kürzel, eine <strong>Funktion</strong> ein selbst gebauter Befehl. Neue Konten bekommen ihre Startdateien aus <strong><code>/etc/skel</code></strong>. Ein <strong>Skript</strong> beginnt mit der <strong>Shebang-Zeile</strong> <code>#!/bin/bash</code>, bekommt <strong>Argumente</strong> als <code>$1</code>, <code>$2</code>, meldet einen <strong>Rückgabewert</strong> und entscheidet mit <strong><code>test</code></strong>, <strong><code>if</code></strong>, <strong><code>for</code></strong> und <strong><code>while</code></strong>.</p>
+<h2 id="lernziele">Lernziele</h2>
+<p>Nach diesem Bereich kannst du:</p>
+<ul>
+<li>sagen, welche Startdateien eine Login-Shell, ein neues Terminalfenster und ein Skript lesen</li>
+<li>Variablen und den <code>PATH</code> dauerhaft setzen und eine Startdatei mit <code>source</code> neu einlesen</li>
+<li>Aliase und Funktionen anlegen, dauerhaft machen und entfernen</li>
+<li>neuen Konten über <code>/etc/skel</code> Startdateien mitgeben</li>
+<li>ein Skript mit Shebang schreiben, ausführbar machen, richtig ablegen und wissen, warum SUID bei Skripten nicht wirkt</li>
+<li>Argumente, Befehlsausgaben und Eingaben verarbeiten: <code>$1</code>, <code>$#</code>, <code>$( )</code>, <code>read</code></li>
+<li>mit <code>test</code>, <code>if</code>, <code>for</code>, <code>seq</code> und <code>while</code> entscheiden und wiederholen</li>
+<li>Rückgabewerte setzen und auswerten, Befehle mit <code>&amp;&amp;</code> und <code>||</code> verketten, root bei Fehlern eine Mail schicken und <code>exec</code> erklären</li>
+</ul>
+<h2 id="themen-in-diesem-bereich">Themen in diesem Bereich</h2>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>K</th>
+<th>Thema</th>
+<th>Typ</th>
+<th>Gewicht</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>105.1 Die Shell-Umgebung anpassen und verwenden</td>
+<td>Kernstoff</td>
+<td>4</td>
+<td>Lerntext und Karteikarten</td>
+</tr>
+<tr>
+<td>2</td>
+<td>105.2 Einfache Skripte anpassen oder schreiben</td>
+<td>Kernstoff</td>
+<td>4</td>
+<td>Lerntext und Karteikarten</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="empfohlener-lernweg">Empfohlener Lernweg</h2>
+<ol>
+<li>Überblick (diese Seite) → 2. Verstehen (Lerntexte) → 3. Vertiefen (Karteikarten) → 4. Anwenden (Übungen) → 5. Testen (Multiple Choice, Ziel ≥ 80 %)</li>
+</ol>
+<p>Die Beispiele stammen aus einer kleinen Ubuntu-Umgebung mit Bash 5.1 (Startdateien wie bei Debian). Unterschiede bei Red Hat stehen in den Boxen „So machen es Debian und Red Hat“.</p>
+<h2 id="selbstcheck">Selbstcheck</h2>
+<ul>
+<li>[ ] Ich nenne die Reihenfolge der persönlichen Login-Dateien und weiß, warum ein neues <code>~/.bash_profile</code> die <code>~/.profile</code> abschaltet.</li>
+<li>[ ] Ich weiß, warum Aliase nach <code>~/.bashrc</code> gehören und exportierte Variablen nach <code>~/.profile</code>.</li>
+<li>[ ] Ich erkläre den Unterschied zwischen <code>source datei</code> und <code>bash datei</code>.</li>
+<li>[ ] Ich hänge <code>~/bin</code> an den <code>PATH</code>, ohne die alten Einträge zu verlieren.</li>
+<li>[ ] Ich schreibe eine Funktion, die ihr Argument an zwei Stellen benutzt.</li>
+<li>[ ] Ich erkläre, warum <code>./skript</code> „Permission denied“ meldet, <code>bash skript</code> aber läuft.</li>
+<li>[ ] Ich prüfe in einem Skript, ob ein Argument übergeben wurde und ob es ein Verzeichnis ist.</li>
+<li>[ ] Ich lese eine Datei Zeile für Zeile mit <code>while read</code>.</li>
+<li>[ ] Ich schicke root nur im Fehlerfall eine Mail.</li>
+<li>[ ] Selbsttest mit ≥ 80 % bestanden</li>
+</ul>
+<blockquote>
+<p><strong>Merksatz:</strong> Startdateien richten die Shell ein, Skripte arbeiten für dich — und der Rückgabewert sagt, ob es geklappt hat.</p>
+</blockquote><h2 id="materialien">Materialien</h2><div class="gattung"><div class="gattung-titel">Lerntext – lesen und verstehen</div><div class="materialliste"><a class="material" href="mat/a105_lt_01-die-shell-umgebung-anpassen.html">Die Shell-Umgebung anpassen und verwenden</a><a class="material" href="mat/a105_lt_02-einfache-skripte-schreiben.html">Einfache Skripte anpassen oder schreiben</a></div></div><div class="gattung"><div class="gattung-titel">Karteikarten – aktiv abfragen</div><div class="materialliste"><a class="material" href="mat/a105_ka_01-die-shell-umgebung-anpassen.html">Die Shell-Umgebung anpassen und verwenden</a><a class="material" href="mat/a105_ka_02-einfache-skripte-schreiben.html">Einfache Skripte anpassen oder schreiben</a></div></div><div class="gattung"><div class="gattung-titel">Selbsttest – Multiple Choice, Ziel 80 %</div><div class="materialliste"><a class="material" href="mat/a105_mu_01-die-shell-umgebung-anpassen-level1.html">Die Shell-Umgebung anpassen und verwenden – Level 1</a><a class="material" href="mat/a105_mu_01-die-shell-umgebung-anpassen-level2.html">Die Shell-Umgebung anpassen und verwenden – Level 2</a><a class="material" href="mat/a105_mu_02-einfache-skripte-schreiben-level1.html">Einfache Skripte anpassen oder schreiben – Level 1</a><a class="material" href="mat/a105_mu_02-einfache-skripte-schreiben-level2.html">Einfache Skripte anpassen oder schreiben – Level 2</a></div></div><div class="gattung"><div class="gattung-titel">Übergreifend – Nachschlagen und Prüfen</div><div class="materialliste"><a class="material" href="mat/glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a class="material" href="mat/glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a class="material" href="mat/glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a class="material" href="mat/glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></div><div class="quellenbox"><h2>Offizielle Quellen</h2><blockquote>
+<p>Kuratierte Linkliste der offiziellen Quellen (LPI LPIC-1 Exam Objectives Version 5.0 (101-500, 102-500), lpi.org) für diesen Bereich. Speist die Quellenbox auf der Bereichsseite im HTML. <strong>Nur offizielle Quellen</strong> — keine Drittanbieter, keine Dumps (Regel 5, CLAUDE.md).</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Thema</th>
+<th>Quelle</th>
+<th>URL</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bereich 105 gesamt</td>
+<td>LPI, LPIC-1 Exam 102 Objectives, Version 5.0</td>
+<td>https://www.lpi.org/our-certifications/exam-102-objectives/</td>
+<td>01.12.2026</td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>LPI-Lernmaterial 105.1, Lektionen 1–3 — nur Umfangsabgleich, keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/102-500/105/105.1/</td>
+<td>01.12.2026</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td>LPI-Lernmaterial 105.2, Lektionen 1–2 — nur Umfangsabgleich, keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/102-500/105/105.2/</td>
+<td>01.12.2026</td>
+</tr>
+<tr>
+<td>105.1, 105.2</td>
+<td><code>bash(1)</code>: INVOCATION (Startdateien, Login- und interaktive Shell), SHELL BUILTIN COMMANDS (<code>source</code>, <code>export</code>, <code>set</code>, <code>unset</code>, <code>alias</code>, <code>read</code>, <code>test</code>, <code>exec</code>), Special Parameters</td>
+<td>https://manpages.debian.org/trixie/bash/bash.1.en.html</td>
+<td>01.12.2026</td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>Debian: <code>/usr/share/doc/bash/README.Debian</code> (SYS_BASHRC = <code>/etc/bash.bashrc</code>)</td>
+<td>https://sources.debian.org/src/bash/</td>
+<td>01.12.2026</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td><code>test(1)</code>, <code>seq(1)</code> (GNU coreutils)</td>
+<td>https://www.gnu.org/software/coreutils/manual/coreutils.html</td>
+<td>01.12.2026</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td><code>execve(2)</code>, Abschnitt „Interpreter scripts" bzw. NOTES: Linux ignoriert Set-user-ID bei Interpreter-Skripten</td>
+<td>https://man7.org/linux/man-pages/man2/execve.2.html</td>
+<td>01.12.2026</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Prüfbarkeit (Block 8):</strong> Ausgaben aus <code>lpic-deb</code> (OrbStack, Debian 13) als <code>anna</code>; Login-Shells, zweites Konto, <code>chown root</code>, SUID und <code>mail</code> über <code>lpic_fuellen.sh</code>; Red-Hat-Box auf <code>lpic-rocky-x86</code>.</p>
+</blockquote>
+<h2 id="abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</h2>
+<blockquote>
+<p>Gefunden beim Umfangsabgleich nach Grundregeln A7 (Block 8, 01.12.2026). Die Stufe richtet sich nach dem LPI-Material, die <strong>Richtigkeit</strong> nach Manpage und Labortest (Q1).</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Lernziel</th>
+<th>Stelle im LPI-Material</th>
+<th>Aussage dort (sinngemäß)</th>
+<th>Richtig ist</th>
+<th>Im Lerntext</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>105.1</td>
+<td>L1, <code>echo $0</code></td>
+<td>nach <code>su -</code> zeigt <code>$0</code> den Wert <code>-su</code></td>
+<td>gilt für das alte <code>su</code> aus shadow-utils (Debian bis 9, Beispielsystem der Lektion); das heutige <code>su</code> aus util-linux (Debian ab 10, Red Hat) setzt <code>-</code> + Name der Shell, also <code>-bash</code> — von Sebastian auf Debian 13 bestätigt (01.12.2026)</td>
+<td>Abschnitt <code>echo $0</code></td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>L1, Startdateien</td>
+<td><code>/etc/bash.bashrc</code> wirkt wie eine allgemeine Bash-Datei; <code>--norc</code> übergeht „die systemweite Datei"</td>
+<td><code>/etc/bash.bashrc</code> ist eine Debian-Anpassung (SYS_BASHRC); Upstream-bash und Red Hat kennen sie nicht (dort <code>/etc/bashrc</code>, von <code>~/.bashrc</code> eingelesen)</td>
+<td>Distributionsbox</td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>L1, Übungsantwort Shell-Typen als root</td>
+<td><code>~/.profile</code> und <code>~/.bashrc</code> werden nicht gelesen</td>
+<td>root liest <code>/root/.profile</code> bzw. <code>/root/.bashrc</code>; die Antwort stimmt nur, wenn <code>~</code> das Home eines anderen Kontos meint</td>
+<td>—</td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>L1, Antwort tty-Anmeldung</td>
+<td>nur <code>/etc/profile</code> und <code>~/.profile</code></td>
+<td>auf Debian kommen <code>/etc/bash.bashrc</code> (aus <code>/etc/profile</code>) und <code>~/.bashrc</code> (aus <code>~/.profile</code>) dazu — wie die eigene Vorführung der Lektion zeigt</td>
+<td>Gesamtbild</td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>L1, <code>sudo -i befehl</code></td>
+<td>interaktive Login-Shell</td>
+<td>Login-Shell, die den Befehl über <code>-c</code> ausführt — nicht interaktiv</td>
+<td>—</td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>L1, <code>~/.bashrc</code> über ssh</td>
+<td>gilt für den interaktiven ssh-Login</td>
+<td>die Sonderregel von bash(1) betrifft nicht interaktive Shells, die per ssh einen Befehl ausführen (<code>ssh host befehl</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>L2, <code>DISPLAY</code></td>
+<td><code>host:0:1</code>, „:0:2 = zweiter Bildschirm"</td>
+<td>Form <code>host:display.screen</code>, also <code>:0.1</code>; Bildschirme zählen ab 0</td>
+<td>— (Lernziel 106.1)</td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>L2, <code>printenv</code></td>
+<td>Synonym für <code>env</code></td>
+<td><code>printenv</code> zeigt nur an; einen Befehl in veränderter Umgebung starten kann nur <code>env</code></td>
+<td>Plus-Zeile <code>printenv</code> (103.1)</td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>L2, <code>env -i bash</code></td>
+<td>löscht auch Aliase und Funktionen</td>
+<td>Aliase werden nie vererbt; die neue interaktive bash liest <code>~/.bashrc</code> wieder ein; Ausgabe zeigt <code>_=/usr/bin/printenv</code> statt <code>env</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>L2, <code>set</code></td>
+<td>gibt Shell-Variablen und Funktionen aus</td>
+<td><code>set</code> gibt <strong>alle</strong> Variablen aus, auch die exportierten, dazu die Funktionen</td>
+<td>Kern-Zeile <code>set</code></td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>L2, <code>LANG</code>, <code>HISTCONTROL</code>, <code>readonly</code></td>
+<td><code>en_UK.UTF-8</code>; „drei Werte" für <code>HISTCONTROL</code>; Fehlermeldung nennt falschen Variablennamen</td>
+<td><code>en_GB.UTF-8</code>; <code>erasedups</code> fehlt, Werte mit <code>:</code> kombinierbar; Tippfehler</td>
+<td>—</td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>L3, Alias <code>git_info</code></td>
+<td>definiert <code>git_info</code>, listet und entfernt <code>git-info</code></td>
+<td>in sich widersprüchlich, keine echte Ausgabe</td>
+<td>—</td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>L3, Übung „Aliase rekursiv"</td>
+<td>ja</td>
+<td>bash ersetzt dasselbe Alias-Wort nicht erneut (<code>alias ls='ls -l'</code> läuft nicht im Kreis); Aliase lassen sich nur verschachteln</td>
+<td>—</td>
+</tr>
+<tr>
+<td>105.1</td>
+<td>L3, Sondervariablen</td>
+<td>nur lesbar, nicht zuweisbar</td>
+<td>Positionsparameter setzt <code>set -- a b c</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td>L1, Warnkasten SUID</td>
+<td>ein SUID-Skript läuft mit den Rechten des Eigentümers</td>
+<td>Linux ignoriert SUID/SGID bei Interpreter-Skripten (<code>execve(2)</code>); das Risiko besteht bei Systemen, die es nicht ignorieren, und bei schreibbaren Skripten, die root ausführt</td>
+<td>Kern-Abschnitt SUID</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td>L1, <code>$!</code></td>
+<td>PID des zuletzt ausgeführten Programms</td>
+<td>PID des zuletzt <strong>in den Hintergrund</strong> gestarteten Jobs</td>
+<td>Erg</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td>L1, <code>expr</code></td>
+<td>Bash-Builtin</td>
+<td>externes Programm (<code>/usr/bin/expr</code>, coreutils)</td>
+<td>Erg</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td>L1, <code>/proc/meminfo</code></td>
+<td>kB × 1000</td>
+<td>kB meint hier KiB (× 1024); Zeile 2 ist <code>MemFree</code>, nicht „verfügbar"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td>L1, Arrays</td>
+<td>müssen mit <code>declare</code> angelegt werden</td>
+<td><code>declare -a</code> ist für indizierte Arrays nicht nötig (die Lektion zeigt es selbst)</td>
+<td>Erg</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td>L2, Dateitests</td>
+<td><code>-a DATEI</code> = existiert und ist Datei; <code>-t</code> prüft einen Pfad</td>
+<td><code>-a</code> = existiert (veraltet für <code>-e</code>); <code>-t FD</code> prüft einen Dateideskriptor</td>
+<td>Erg</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td>L2, <code>&lt;</code> und <code>&gt;</code> in <code>test</code></td>
+<td>ohne Escape</td>
+<td>in <code>test</code>/<code>[ ]</code> nur als <code>\&lt;</code>/<code>\&gt;</code>, sonst Umleitung; vergleichen nach Byte-Reihenfolge, nicht nach Locale</td>
+<td>Erg</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td>L2, Übungsantwort <code>test 1 &gt; 2</code></td>
+<td><code>&gt;</code> sei ein Zeichenkettenoperator</td>
+<td>die Shell führt <code>test 1</code> aus (wahr) und leitet in eine Datei <code>2</code> um</td>
+<td>Falle</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td>L2, Zusammenfassung <code>until</code></td>
+<td>läuft, bis der Ausdruck falsch wird</td>
+<td>läuft, solange die Bedingung fehlschlägt; endet bei Rückgabewert 0 (der Fließtext stimmt)</td>
+<td>Falle</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td>L2, Übung <code>PARAMS=( $* )</code></td>
+<td>gleichwertig zu <code>( "$@" )</code></td>
+<td>ohne Anführungszeichen zerfallen Argumente mit Leerzeichen</td>
+<td>Erg</td>
+</tr>
+<tr>
+<td>105.2</td>
+<td>L2, Kleinkram</td>
+<td><code>[ -d /etc]</code>; Skriptname <code>sync.sh</code>/<code>script.sh</code>; <code>IFS</code> als Umgebungsvariable</td>
+<td>Leerzeichen vor <code>]</code> Pflicht; Shell-Variable</td>
+<td>Falle <code>[ … ]</code></td>
+</tr>
+</tbody>
+</table></div></div><nav class="weiterblaettern" aria-label="Blättern"><span></span><a class="blatt blatt--weiter" href="mat/a105_lt_01-die-shell-umgebung-anpassen.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Die Shell-Umgebung anpassen und verwenden</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#warum-du-das-lernst">Warum du das lernst</a><a href="#die-woerter-die-du-hier-zum-ersten-mal-triffst" class="stufe3">Die Wörter, die du hier zum ersten Mal triffst</a><a href="#lernziele">Lernziele</a><a href="#themen-in-diesem-bereich">Themen in diesem Bereich</a><a href="#empfohlener-lernweg">Empfohlener Lernweg</a><a href="#selbstcheck">Selbstcheck</a><a href="#materialien">Materialien</a><a href="#abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

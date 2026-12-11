@@ -1,0 +1,1553 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-4)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grundlegende Netzwerk-Fehlersuche · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_109.html">Bereich 109</a><span>›</span>Grundlegende Netzwerk-Fehlersuche</nav><p class="auftakt-etikett">Lerntext · Bereich 109</p><h1 class="auftakt-titel">Grundlegende Netzwerk-Fehlersuche</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>109.3 Grundlegende Netzwerk-Fehlersuche (Schnittstellen und Routen von Hand mit iproute2 ansehen und ändern · Default-Route setzen · Fehler der Netzwerkkonfiguration finden · Kenntnis der alten net-tools · ip · hostname · ss · ping · ping6 · traceroute · traceroute6 · tracepath · tracepath6 · netcat · ifconfig · netstat · route)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>4</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>18 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 109: Netzwerk-Grundlagen</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 109</div><a href="../Bereich_109.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a109_lt_01-grundlagen-der-internetprotokolle.html">Grundlagen der Internetprotokolle</a><a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html">Dauerhafte Netzwerkkonfiguration</a><a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html" class="hier">Grundlegende Netzwerk-Fehlersuche</a><a href="a109_lt_04-clientseitiges-dns-konfigurieren.html">Client-seitiges DNS konfigurieren</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a109_ka_01-grundlagen-der-internetprotokolle.html">Grundlagen der Internetprotokolle</a><a href="a109_ka_02-dauerhafte-netzwerkkonfiguration.html">Dauerhafte Netzwerkkonfiguration</a><a href="a109_ka_03-grundlegende-netzwerk-fehlersuche.html">Grundlegende Netzwerk-Fehlersuche</a><a href="a109_ka_04-clientseitiges-dns-konfigurieren.html">Client-seitiges DNS konfigurieren</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a109_mu_01-grundlagen-der-internetprotokolle-level1.html">Grundlagen der Internetprotokolle – Level 1</a><a href="a109_mu_01-grundlagen-der-internetprotokolle-level2.html">Grundlagen der Internetprotokolle – Level 2</a><a href="a109_mu_02-dauerhafte-netzwerkkonfiguration-level1.html">Dauerhafte Netzwerkkonfiguration – Level 1</a><a href="a109_mu_02-dauerhafte-netzwerkkonfiguration-level2.html">Dauerhafte Netzwerkkonfiguration – Level 2</a><a href="a109_mu_03-grundlegende-netzwerk-fehlersuche-level1.html">Grundlegende Netzwerk-Fehlersuche – Level 1</a><a href="a109_mu_03-grundlegende-netzwerk-fehlersuche-level2.html">Grundlegende Netzwerk-Fehlersuche – Level 2</a><a href="a109_mu_04-clientseitiges-dns-konfigurieren-level1.html">Client-seitiges DNS konfigurieren – Level 1</a><a href="a109_mu_04-clientseitiges-dns-konfigurieren-level2.html">Client-seitiges DNS konfigurieren – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#gesamtbild">Das Gesamtbild: einen Netzfehler eingrenzen</a></li><li><a href="#ip">Der Befehl ip</a></li><li><a href="#ip-link">Schnittstellen: ip link</a></li><li><a href="#ip-address">Adressen: ip address</a></li><li><a href="#routen">Routen: ip route</a></li><li><a href="#ping">Erreichbar? ping</a></li><li><a href="#traceroute">Der Weg: traceroute</a></li><li><a href="#tracepath">Weg und MTU: tracepath</a></li><li><a href="#nc">Ports von Hand: nc (netcat)</a></li><li><a href="#ss">Wer lauscht wo: ss</a></li><li><a href="#hostname">Der Rechnername: hostname</a></li><li><a href="#net-tools">Die alten Befehle: net-tools</a></li><li><a href="#nicht-verwechseln">Nicht verwechseln</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>„Das Internet geht nicht.“ Hinter diesem Satz kann eine abgeschaltete Karte stecken, eine fehlende Adresse, eine falsche Route, ein ausgefallener Router, ein Fehler bei der Namensauflösung (DNS, Domain Name System: macht aus Namen Adressen) oder ein Dienst, der gar nicht läuft. Dieser Lerntext zeigt die Werkzeuge, mit denen du das Schritt für Schritt eingrenzt.</p>
+<p>Die Werkzeuge sind <strong><code>ip</code></strong> zum Ansehen und Ändern von Schnittstellen, Adressen und Routen, <strong><code>ping</code></strong>, <strong><code>traceroute</code></strong> und <strong><code>tracepath</code></strong> für den Weg durchs Netz, <strong><code>nc</code></strong> und <strong><code>ss</code></strong> für Ports und Dienste. Dazu kommen die alten Befehle <strong><code>ifconfig</code></strong>, <strong><code>route</code></strong> und <strong><code>netstat</code></strong>, die dir in Anleitungen noch begegnen. Was du hier mit <code>ip</code> änderst, gilt sofort, aber nur bis zum Neustart; dauerhaft macht es <a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#gesamtbild">109.2</a>.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>einen Netzfehler in der richtigen Reihenfolge eingrenzen — <a href="#gesamtbild">Gesamtbild</a></li>
+<li>Schnittstellen und Adressen mit <code>ip link</code> und <code>ip address</code> ansehen, ein- und ausschalten, Adressen hinzufügen und entfernen — <a href="#ip-link">ip link</a>, <a href="#ip-address">ip address</a></li>
+<li>die Routingtabelle lesen, Routen und die Default-Route setzen und löschen — <a href="#routen">Routen</a></li>
+<li>mit <code>ping</code>, <code>traceroute</code> und <code>tracepath</code> prüfen, ob und über welchen Weg ein Ziel erreichbar ist — <a href="#ping">ping</a>, <a href="#traceroute">traceroute</a>, <a href="#tracepath">tracepath</a></li>
+<li>mit <code>nc</code> eine Verbindung zu einem Port aufbauen und mit <code>ss</code> sehen, wer wo lauscht — <a href="#nc">nc</a>, <a href="#ss">ss</a></li>
+<li>die alten Befehle <code>ifconfig</code>, <code>route</code> und <code>netstat</code> lesen und ihren Nachfolgern zuordnen — <a href="#net-tools">net-tools</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p>Die Beispiele spielen im <strong>Lehrbuch-Netz</strong> aus <a href="a109_lt_01-grundlagen-der-internetprotokolle.html#ipv4">109.1</a>: <code>pc1</code> (<code>192.168.1.20</code>, Karte <code>enp0s3</code>), der Netzwerkspeicher <code>nas</code> (<code>192.168.1.30</code>), der Router <code>192.168.1.1</code>, dahinter beim Provider <code>198.51.100.1</code> und der Webserver <code>www.example.org</code> (<code>203.0.113.10</code>). Hinter <code>nas</code> liegt zusätzlich ein kleines Netz <code>10.20.30.0/24</code>. Das Konto auf <code>pc1</code> heißt <code>anna</code>.</p>
+<p>Anders als in 109.2 holt <code>pc1</code> seine Kabeladresse hier per DHCP (Dynamic Host Configuration Protocol) automatisch vom Router — der häufigere Fall. Die Strecke zum Webserver trägt nur Pakete bis 1400 Byte, etwa wegen eines Tunnels beim Provider (<a href="#tracepath">tracepath</a>). <code>sudo</code> vor einem Befehl führt ihn als root aus, dem Verwalterkonto. Versionen, Namen, Zeiten und Zahlen weichen bei dir ab; Aufbau und Bedeutung sind gleich.</p>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Das Gesamtbild: einen Netzfehler eingrenzen</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab die Reihenfolge, in der du einen Netzfehler suchst, und welches Werkzeug welchen Schritt prüft; jedes Kapitel sagt, welche der Schritte ①–⑦ aus der Grafik unten es zeigt.</p>
+<p>Der Vergleich durch den ganzen Text ist wieder die <strong>Briefpost</strong> aus <a href="a109_lt_01-grundlagen-der-internetprotokolle.html#gesamtbild">109.1</a>, hier mit fünf Rollen. Briefe von <code>pc1</code> kommen nicht an, und du suchst von innen nach außen. Ist der <strong>Hausanschluss</strong> eingeschaltet (die Karte)? Hängt die <strong>Anschrift</strong> am Haus (die Adresse)? Steht auf dem <strong>Merkzettel</strong>, welches <strong>Postamt</strong> die Briefe bekommt (die Route)?</p>
+<p>Nimmt das Postamt an der Ecke Briefe an (das Gateway)? Kommt ein Brief beim Empfängerhaus an, und über welche Postämter läuft er (das Ziel und der Weg)? Und öffnet dort jemand die <strong>Wohnungstür</strong> (der Dienst am Port)?</p>
+<p>Der Vergleich endet bei den Namen: Für die Namensauflösung (⑥) und den Rechnernamen hat die Briefpost kein Gegenstück. Die alten Befehle prüfen dieselben Stellen wie <code>ip</code>.</p>
+<figure class="schema">
+<svg viewBox="0 0 700 300" role="img" aria-label="Fehlersuche in sieben Schritten von innen nach außen. Auf pc1: ① Karte an? ip link. ② Adresse da? ip address. ③ Route da? ip route. Im Heimnetz: ④ Gateway erreichbar? ping 192.168.1.1. Im Internet: ⑤ Ziel erreichbar? ping 203.0.113.10, wo hängt es? traceroute, tracepath. ⑥ Name auflösbar? getent hosts, siehe 109.4. Am Ziel: ⑦ Dienst lauscht und antwortet? ss auf dem Server, nc vom Client. Jeder Schritt baut auf dem vorigen auf.">
+<defs><marker id="pf1093" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9"><text x="20" y="22">auf pc1</text><text x="300" y="22">Heimnetz</text><text x="430" y="22">Internet</text><text x="600" y="22">am Ziel</text></g>
+<g font-family="monospace" font-size="11" fill="#E8EDF5" text-anchor="middle">
+<rect x="20" y="40" width="80" height="80" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="60" y="64" font-family="sans-serif" font-weight="700">① Karte</text><text x="60" y="88">ip link</text>
+<rect x="110" y="40" width="85" height="80" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="152" y="64" font-family="sans-serif" font-weight="700">② Adresse</text><text x="152" y="88">ip address</text>
+<rect x="205" y="40" width="80" height="80" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="245" y="64" font-family="sans-serif" font-weight="700">③ Route</text><text x="245" y="88">ip route</text>
+<rect x="300" y="40" width="110" height="80" rx="6" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="355" y="64" font-family="sans-serif" font-weight="700">④ Gateway</text><text x="355" y="88">ping</text><text x="355" y="104">192.168.1.1</text>
+<rect x="420" y="40" width="160" height="80" rx="6" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="500" y="64" font-family="sans-serif" font-weight="700">⑤ Ziel (Webserver)</text><text x="500" y="84">ping 203.0.113.10</text><text x="500" y="102">traceroute · tracepath</text>
+<rect x="420" y="150" width="160" height="60" rx="6" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="500" y="170" font-family="sans-serif" font-weight="700">⑥ Name</text><text x="500" y="188">getent hosts (109.4)</text><text x="500" y="203" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">fragt DNS</text>
+<rect x="595" y="40" width="90" height="170" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="640" y="64" font-family="sans-serif" font-weight="700">⑦ Dienst</text><text x="640" y="88">ss</text><text x="640" y="104" font-size="9.5">auf dem Server</text><text x="640" y="134">nc -zv</text><text x="640" y="150" font-size="9.5">von pc1 aus</text><text x="640" y="190" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Wohnungstür</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pf1093)">
+<line x1="100" y1="80" x2="108" y2="80"/><line x1="195" y1="80" x2="203" y2="80"/><line x1="285" y1="80" x2="298" y2="80"/><line x1="410" y1="80" x2="418" y2="80"/><line x1="500" y1="120" x2="500" y2="148"/><line x1="580" y1="180" x2="593" y2="180"/>
+</g>
+<g font-family="sans-serif" font-size="10.5" fill="#C4CAD9"><text x="20" y="250">Von innen nach außen: Erst wenn ein Schritt klappt, lohnt der nächste.</text><text x="20" y="268">grün: auf dem eigenen Rechner · gelb: auf dem Weg und beim Namen · orange: der Dienst am Ziel, von beiden Seiten geprüft</text></g>
+</svg>
+<figcaption>Die Fehlersuche: sieben Schritte ①–⑦ von innen nach außen, jeder mit seinem Werkzeug. Die Kapitel danach verwenden diese Zeichen.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Die meisten Begriffe hier sind <strong>Befehle</strong>; dazu kommen ein paar <strong>Pakete</strong>, <strong>Geräte</strong>, <strong>Nummern</strong> und <strong>Begriffe</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Schnittstelle (interface)<span class="steckbrief-art">Gerät</span></p><p class="steckbrief-text">Die Netzwerkkarte, über die der Rechner ans Netz geht, mit ihrem Namen</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Hausanschluss</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">IP-Adresse (IP address)<span class="steckbrief-art">Nummer</span></p><p class="steckbrief-text">Kennzeichnet die Schnittstelle im Netz; die Präfixlänge gibt die Maske an</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Anschrift am Haus</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">iproute2</p><p class="steckbrief-text"><strong>Paket</strong> mit dem Befehl <code>ip</code> (und <code>ss</code>); heutiger Standard</p></section><section class="steckbrief"><p class="steckbrief-titel">net-tools</p><p class="steckbrief-text"><strong>Paket</strong> mit <code>ifconfig</code>, <code>route</code>, <code>netstat</code>; veraltet, oft nicht installiert</p></section><section class="steckbrief"><p class="steckbrief-titel">Routingtabelle (routing table)</p><p class="steckbrief-text"><strong>Tabelle</strong> im Kernel: welches Ziel über welchen Weg</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Merkzettel: welcher Brief zu welchem Postamt</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Gateway<span class="steckbrief-art">Gerät</span></p><p class="steckbrief-text">Der Router, über den alles Fremde aus dem eigenen Netz geht</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>das Postamt an der Ecke</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>ping</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Schickt ICMP-Echo-Anfragen, wartet auf Antworten</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>ein Brief „Bist du da?“</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>traceroute</code> · <code>tracepath</code><span class="steckbrief-art">Befehle</span></p><p class="steckbrief-text">Zeigen die Router auf dem Weg; <code>tracepath</code> auch die MTU</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>jedes Postamt auf dem Weg meldet sich</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">MTU (Maximum Transmission Unit)<span class="steckbrief-art">Wert</span></p><p class="steckbrief-text">Größtes Paket, das eine Verbindung am Stück trägt; bei Ethernet 1500 Byte</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der größte Brief, den ein Postamt annimmt</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>nc</code> (netcat)<span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Beliebige TCP- oder UDP-Verbindung von Hand</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>selbst an einer Wohnungstür klingeln</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>ss</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Zeigt Sockets — lauschende Ports und Verbindungen</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>nachsehen, welche Wohnungstüren offen sind</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Socket<span class="steckbrief-art">Begriff</span></p><p class="steckbrief-text">Endpunkt einer Verbindung, Adresse plus Port</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Wohnungstür</dd></div></dl></section></div>
+<p>Zwei Paare setzt man leicht gleich: <strong><code>traceroute</code></strong> (Weg) und <strong><code>tracepath</code></strong> (Weg und MTU) — beide laufen ohne root; nur <code>traceroute -T</code> braucht immer root (<a href="#traceroute-proben">traceroute</a>). Und <strong><code>ss</code></strong> (was auf <strong>meinem</strong> Rechner lauscht) gegen <strong><code>nc</code></strong> (ob ich einen Port <strong>anderswo</strong> erreiche).</p>
+<h3 id="ablauf">Der Ablauf: von innen nach außen</h3>
+<p>Die Übersicht ordnet die sieben Schritte aus der Grafik. Schritte sind die Stationen der Fehlersuche (①–⑦ wie in der Grafik), Kapitel sind die Abschnitte dieses Textes.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">①</span><div class="staffel-inhalt"><p class="staffel-wer"><code>ip link</code></p><p class="staffel-text">Ist die Karte da und eingeschaltet (<code>UP</code>, <code>LOWER_UP</code>)?</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>enp0s3 … state UP</code></dd></div><div><dt>Mehr in</dt><dd><a href="#ip-link">ip link</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">②</span><div class="staffel-inhalt"><p class="staffel-wer"><code>ip address</code></p><p class="staffel-text">Hat sie eine Adresse mit passender Maske?</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>inet 192.168.1.20/24</code></dd></div><div><dt>Mehr in</dt><dd><a href="#ip-address">ip address</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">③</span><div class="staffel-inhalt"><p class="staffel-wer"><code>ip route</code></p><p class="staffel-text">Gibt es eine Default-Route?</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>default via 192.168.1.1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#routen">Routen</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">④</span><div class="staffel-inhalt"><p class="staffel-wer"><code>ping</code></p><p class="staffel-text">Antwortet das Gateway?</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ping -c 3 192.168.1.1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#ping">ping</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑤</span><div class="staffel-inhalt"><p class="staffel-wer"><code>ping</code>, <code>traceroute</code>, <code>tracepath</code></p><p class="staffel-text">Antwortet das Ziel per Adresse — wenn nicht, wo endet der Weg?</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>traceroute 203.0.113.10</code></dd></div><div><dt>Mehr in</dt><dd><a href="#traceroute">traceroute</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑥</span><div class="staffel-inhalt"><p class="staffel-wer"><code>getent hosts</code>, <code>host</code> (109.4)</p><p class="staffel-text">Wird der Name zur richtigen Adresse?</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>getent hosts www.example.org</code></dd></div><div><dt>Mehr in</dt><dd><a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#gesamtbild">109.4</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑦</span><div class="staffel-inhalt"><p class="staffel-wer"><code>ss</code> am Server, <code>nc</code> vom Client</p><p class="staffel-text">Lauscht der Dienst, und kommt man an seinen Port?</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ss -tln</code>, <code>nc www.example.org 80</code></dd></div><div><dt>Mehr in</dt><dd><a href="#ss">ss</a>, <a href="#nc">nc</a></dd></div></dl></div></li></ol>
+<p>Die Kapitel folgen den Schritten: ①–③ mit <code>ip</code>, ④ und ⑤ mit <code>ping</code>, <code>traceroute</code> und <code>tracepath</code>, ⑦ mit <code>nc</code> und <code>ss</code>; ⑥ erklärt <a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#gesamtbild">109.4</a>. Bei ⑦ kommt <code>nc</code> vor <code>ss</code>, weil das Beispiel bei <code>ss</code> eine Verbindung braucht, die <code>nc</code> aufbaut. Am Ende stehen <code>hostname</code>, das zu keinem Schritt gehört, und die alten Befehle für ①–③ und ⑦.</p>
+<h3 id="fehlersuche">Wenn ein Schritt scheitert</h3>
+<p>Für Schritt ⑤ brauchst du eine Adresse <strong>hinter</strong> dem Router, die du sicher kennst — etwa die des Webservers <code>203.0.113.10</code>, die du vorher nachgeschlagen hast. Die Adresse des DNS-Servers, der Namen in Adressen übersetzt (⑥), taugt nur, wenn er im Internet steht; zu Hause ist er oft der Router selbst, dann wiederholst du nur Schritt ④.</p>
+<p>Eine Ausnahme von „erst wenn ein Schritt klappt“: Schweigt in Schritt ⑤ nur <code>ping</code>, zeigt <code>traceroute</code> aber den Weg bis kurz vor das Ziel, filtert das Ziel vielleicht ICMP — dann prüfst du ⑥ und ⑦ trotzdem.</p>
+<p>Geht die Adresse, aber nicht der Name, liegt der Fehler in Schritt ⑥. Geht <code>ping</code>, aber nicht die Webseite, liegt er in Schritt ⑦ — oder an der MTU (<code>tracepath</code>). So grenzt jeder Schritt ein, wo du weitersuchst. Die Übersicht zeigt, woran du einen gescheiterten Schritt erkennst und was du dann tust.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>scheitert Schritt …</th>
+<th>so sieht es aus</th>
+<th>was du tust</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① Karte aus, kein <code>LOWER_UP</code></td>
+<td><code>state DOWN</code> oder in <code>&lt;…&gt;</code> fehlt <code>LOWER_UP</code></td>
+<td>Kabel oder WLAN prüfen; <code>ip link set … up</code> oder die Schnittstelle über ihren Dienst neu starten (<a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#gesamtbild">109.2</a>)</td>
+</tr>
+<tr>
+<td>② keine oder falsche Adresse</td>
+<td>keine Zeile <code>inet</code>, oder die Adresse liegt nicht im Netz des Routers</td>
+<td>Konfiguration bzw. DHCP des Netzwerkdienstes prüfen; zur Not <code>ip address add</code></td>
+</tr>
+<tr>
+<td>③ keine Default-Route</td>
+<td>keine Zeile <code>default</code>; <code>ping</code> meldet sofort <code>Network is unreachable</code></td>
+<td><code>ip route add default via GW</code> oder den Dienst die Schnittstelle neu einrichten lassen</td>
+</tr>
+<tr>
+<td>④ Gateway schweigt</td>
+<td><code>100% packet loss</code>, oder <code>From 192.168.1.20 … Destination Host Unreachable</code></td>
+<td>Kabel, WLAN, Router selbst</td>
+</tr>
+<tr>
+<td>⑤ Ziel schweigt</td>
+<td><code>100% packet loss</code>; <code>traceroute</code> endet in Sternen; oder ein Router meldet <code>From 198.51.100.1 … Destination Host Unreachable</code></td>
+<td><code>traceroute</code>/<code>tracepath</code>: wo endet der Weg? Endet er beim Provider, meldest du die letzte antwortende Adresse (<a href="#traceroute-ende">traceroute</a>)</td>
+</tr>
+<tr>
+<td>⑤ große Pakete hängen</td>
+<td><code>ping</code> geht, die Webseite lädt nicht</td>
+<td><code>tracepath</code>: kleinere <code>pmtu</code>? Dann eigene MTU senken mit <code>ip link set … mtu</code> (<a href="#pmtu">tracepath</a>)</td>
+</tr>
+<tr>
+<td>⑥ Name geht nicht</td>
+<td><code>ping</code> meldet <code>Name or service not known</code>; <code>host</code> meldet <code>NXDOMAIN</code> oder <code>timed out</code></td>
+<td><code>/etc/resolv.conf</code>, <code>/etc/hosts</code>, <code>/etc/nsswitch.conf</code> (<a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#gesamtbild">109.4</a>)</td>
+</tr>
+<tr>
+<td>⑦ Port antwortet nicht</td>
+<td><code>nc -zv</code> meldet <code>Connection refused</code> oder hängt</td>
+<td>am eigenen Server <code>ss -tln</code>: lauscht der Dienst, und an welcher Adresse? Sonst Firewall</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Karte (<code>ip link</code>) → Adresse (<code>ip address</code>) → Route (<code>ip route</code>) → Gateway (<code>ping</code>) → Ziel (<code>ping</code>, <code>traceroute</code>, <code>tracepath</code>) → Name (<code>getent</code>) → Dienst (<code>ss</code>, <code>nc</code>).</p>
+</blockquote>
+<h2 id="ip" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Der Befehl <code>ip</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Das Werkzeug für die Schritte ①–③ im <a href="#gesamtbild">Gesamtbild</a>.</p>
+<p>Du willst nachsehen, ob die Karte an ist, ob sie eine Adresse hat und wohin fremde Pakete gehen. Für alle drei Fragen nimmst du denselben Befehl.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="Der Befehl ip. Oben sein Aufbau: erst ip, dann das Objekt link, address oder route, dann der Befehl show, add, del oder set; ohne Befehl zeigt ip an. Unten die drei Objekte auf pc1: link ist die Karte, Schritt 1; address die Adresse, Schritt 2; route die Routingtabelle, Schritt 3. Ganz unten die Kurzhilfe ip OBJEKT help und man ip-OBJEKT. Änderungen gelten sofort, aber nur bis zum Neustart.">
+<defs><marker id="pf1093a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="24" font-size="11" fill="#C4CAD9">Ein Befehl für drei Dinge auf pc1</text>
+<rect x="20" y="40" width="110" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="75" y="70" font-family="monospace" font-size="13" font-weight="700">ip</text>
+<rect x="215" y="40" width="250" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="340" y="61" font-weight="700">OBJEKT</text>
+<text x="340" y="79" font-family="monospace" font-size="11.5">link · address · route</text>
+<rect x="495" y="40" width="175" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="582" y="61" font-weight="700">BEFEHL</text>
+<text x="582" y="79" font-family="monospace" font-size="11">show · add · del · set</text>
+<text x="582" y="106" font-size="11" fill="#C4CAD9">ohne Befehl: show</text>
+<rect x="20" y="140" width="200" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="120" y="164" font-weight="700">① Karte</text>
+<text x="120" y="184" font-family="monospace" font-size="11.5">ip link</text>
+<rect x="240" y="140" width="200" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="340" y="164" font-weight="700">② Adresse</text>
+<text x="340" y="184" font-family="monospace" font-size="11.5">ip address</text>
+<rect x="460" y="140" width="200" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="560" y="164" font-weight="700">③ Routingtabelle</text>
+<text x="560" y="184" font-family="monospace" font-size="11.5">ip route</text>
+<rect x="140" y="220" width="400" height="40" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="340" y="245" font-family="monospace" font-size="11.5">Kurzhilfe: ip OBJEKT help · man ip-OBJEKT</text>
+<text x="340" y="285" font-size="11" fill="#C4CAD9">Änderungen gelten sofort, aber nur bis zum Neustart (dauerhaft: 109.2)</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="130" y1="65" x2="211" y2="65" stroke="#E8EDF5" marker-end="url(#pf1093a)"/>
+<line x1="465" y1="65" x2="491" y2="65" stroke="#E8EDF5" marker-end="url(#pf1093a)"/>
+<path d="M340 90 L340 115 L120 115 L120 136" stroke="#C4CAD9" marker-end="url(#pf1093a)"/>
+<line x1="340" y1="90" x2="340" y2="136" stroke="#C4CAD9" marker-end="url(#pf1093a)"/>
+<path d="M340 115 L560 115 L560 136" stroke="#C4CAD9" marker-end="url(#pf1093a)"/>
+</g>
+</svg>
+<figcaption>Oben der Aufbau jedes <code>ip</code>-Aufrufs, unten die drei Objekte auf <code>pc1</code> mit ihren Schritten ①–③. Grün wie im Gesamtbild: auf dem eigenen Rechner.</figcaption>
+</figure>
+
+<p><strong><code>ip</code></strong> aus dem Paket <strong>iproute2</strong> ist ein einziger Befehl für <strong>Schnittstellen</strong>, <strong>Adressen</strong> und <strong>Routen</strong>. Damit siehst du nach und änderst die Einstellungen sofort.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie ist ein Aufruf von <code>ip</code> gebaut? — <a href="#ip-aufbau">Aufbau</a></li>
+<li>Wie finde ich Hilfe, wenn ich den Aufbau vergessen habe? — <a href="#ip-hilfe">Kurzhilfe</a></li>
+</ul>
+<h3 id="ip-aufbau">Objekt und Befehl</h3>
+<p>In der Grafik oben ist das die obere Reihe. Der Aufbau ist immer gleich: erst das <strong>Objekt</strong>, um das es geht, dann der <strong>Befehl</strong>, was damit geschehen soll. Lässt du den Befehl weg, zeigt <code>ip</code> an.</p>
+<p>Mit <code>ip</code> stellst du selbst um. Was du umstellst, gilt sofort — aber nur bis zum Neustart. Beim nächsten Start richtet der Netzwerkdienst aus <a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#gesamtbild">109.2</a> alles wieder nach seiner Konfiguration ein.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip [OPTION] OBJEKT [BEFEHL]</code></span></div><div class="befehl-text">Grundform, etwa <code>ip -6 route</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip OBJEKT</code></span></div><div class="befehl-text">ohne Befehl: anzeigen, wie <code>show</code>; <code>ip route</code> = <code>ip route show</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip link</code> · Kurzform <code>ip l</code></span></div><div class="befehl-text">die Schnittstellen selbst: an/aus, MTU, MAC</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip address</code> · <code>ip addr</code> · <code>ip a</code></span></div><div class="befehl-text">IP-Adressen auf den Schnittstellen; alle drei sind derselbe Befehl</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip route</code> · Kurzform <code>ip r</code></span></div><div class="befehl-text">Routingtabelle</div></div></div>
+<p>Beispiele zu den drei Objekten zeigen die nächsten drei Kapitel: <a href="#ip-link">ip link</a>, <a href="#ip-address">ip address</a>, <a href="#routen">Routen</a>.</p>
+<h3 id="ip-hilfe">Die Kurzhilfe lesen</h3>
+<p>In der Grafik oben ist das der gestrichelte Kasten unten: <code>ip</code> erklärt seinen Aufbau selbst.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip OBJEKT help</code></span></div><div class="befehl-text">Kurzhilfe zu einem Objekt, etwa <code>ip address help</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>man ip-OBJEKT</code></span></div><div class="befehl-text">Handbuchseite, mit dem <strong>vollen</strong> Objektnamen, etwa <code>man ip-address</code></div></div></div>
+<p>Weißt du nicht mehr, wie ein Aufruf aufgebaut ist, fragst du <code>ip</code> selbst.</p>
+<!--kurz 3-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip address help</span></span>
+<span class="t-zeile t-aus">Usage: ip address {add|change|replace} IFADDR dev IFNAME [ LIFETIME ]</span>
+<span class="t-zeile t-aus">                                                      [ CONFFLAG-LIST ]</span>
+<span class="t-zeile t-aus">       ip address del IFADDR dev IFNAME [mngtmpaddr]</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<ul>
+<li><strong><code>{add|change|replace}</code>:</strong> Du wählst genau eines davon.</li>
+<li><strong><code>[ … ]</code>:</strong> Was in eckigen Klammern steht, darf entfallen.</li>
+<li><strong>GROSSBUCHSTABEN:</strong> Hier setzt du einen eigenen Wert ein. <code>IFADDR</code> ist die Adresse mit Präfix, <code>IFNAME</code> der Name der Karte.</li>
+<li><strong>Kleinbuchstaben:</strong> Die tippst du genau so ab.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei <code>ip</code>.</p>
+<ul>
+<li><strong>Anzeigen darf jeder, ändern nur root</strong> (<code>sudo</code>).</li>
+<li><strong>Handbuch nur mit vollem Namen:</strong> <code>man ip-address</code>, <code>man ip-link</code>, <code>man ip-route</code>. Ein <code>man ip-addr</code> gibt es nicht.</li>
+</ul>
+</blockquote>
+<h2 id="ip-link" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Schnittstellen: <code>ip link</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ① im <a href="#gesamtbild">Gesamtbild</a>: Ist die Karte da und eingeschaltet?</p>
+<p>Der Rechner zeigt kein Netz. Bevor du Adressen oder Router verdächtigst, prüfst du das Unterste: Ist die Karte überhaupt da, und ist sie an?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Die Karte enp0s3 als Hausanschluss mit zwei Schaltern. UP heißt eingeschaltet; diesen Schalter legt ip link set dev enp0s3 up oder down um, ein Mensch oder der Netzwerkdienst. LOWER_UP heißt, die Leitung steht: Ein Kabel führt zur Gegenstelle, einem Switch oder Router, und die antwortet. ip link show zeigt beide Schalter getrennt.">
+<defs><marker id="pf1093b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="22" font-size="11" fill="#C4CAD9">Die Karte enp0s3: der Hausanschluss von pc1</text>
+<rect x="20" y="55" width="180" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="110" y="79" font-family="monospace" font-size="11.5">ip link set dev</text>
+<text x="110" y="97" font-family="monospace" font-size="11.5">enp0s3 up · down</text>
+<rect x="230" y="38" width="200" height="160" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="330" y="212" font-size="11" fill="#7FC8A9">Karte enp0s3</text>
+<rect x="250" y="55" width="160" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="330" y="76" font-family="monospace" font-weight="700">UP</text>
+<text x="330" y="93" font-size="11" fill="#C4CAD9">eingeschaltet</text>
+<rect x="250" y="130" width="160" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="330" y="151" font-family="monospace" font-weight="700">LOWER_UP</text>
+<text x="330" y="168" font-size="11" fill="#C4CAD9">Leitung steht</text>
+<rect x="500" y="130" width="160" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="580" y="151" font-weight="700">Gegenstelle</text>
+<text x="580" y="168" font-size="11" fill="#C4CAD9">Switch oder Router</text>
+<rect x="500" y="55" width="160" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="580" y="76" font-family="monospace" font-size="11.5">ip link show</text>
+<text x="580" y="93" font-size="11" fill="#C4CAD9">zeigt beide Schalter</text>
+<text x="455" y="147" font-size="11" fill="#C4CAD9">Kabel</text>
+<text x="340" y="240" font-size="11" fill="#C4CAD9">Fehlt UP, hat jemand abgeschaltet. Fehlt LOWER_UP, liegt es an Kabel oder Gegenstelle.</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="200" y1="80" x2="246" y2="80" stroke="#E8EDF5" marker-end="url(#pf1093b)"/>
+<line x1="410" y1="155" x2="496" y2="155" stroke="#C9A24B"/>
+<path d="M500 80 L470 80 L470 118 L434 118" stroke="#C4CAD9" marker-end="url(#pf1093b)"/>
+</g>
+</svg>
+<figcaption>Die Karte mit ihren zwei Schaltern: <code>UP</code> stellst du mit <code>ip link set</code>, <code>LOWER_UP</code> hängt an Kabel und Gegenstelle (Schritt ①).</figcaption>
+</figure>
+
+<p><strong><code>ip link</code></strong> zeigt die <strong>Netzwerkkarten</strong> selbst und schaltet sie ein oder aus. Eine Adresse nützt nichts, solange die Karte aus ist.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Ist die Karte da und eingeschaltet? — <a href="#link-anzeigen">Anzeigen</a></li>
+<li>Wie schalte ich sie aus und wieder ein? — <a href="#link-schalten">Schalten</a></li>
+</ul>
+<h3 id="link-anzeigen">Ist die Karte da und an?</h3>
+<p>In der Grafik oben ist das der ganze Hausanschluss mit seinen zwei Schaltern.</p>
+<p>Stell dir die Karte als <strong>Hausanschluss</strong> vor. Damit Post ankommt, müssen zwei Dinge stimmen. Der Anschluss muss eingeschaltet sein. Und die Leitung zur Straße muss stehen. Einschalten tut ein Mensch oder der Netzwerkdienst. Die Leitung steht, wenn ein Kabel steckt und am anderen Ende ein Gerät antwortet. <code>ip link</code> zeigt beides getrennt an — so siehst du sofort, ob jemand abgeschaltet hat oder ob das Kabel fehlt.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip link show</code></span></div><div class="befehl-text">alle Schnittstellen anzeigen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls /sys/class/net</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">dieselbe Liste im Dateisystem, ein Eintrag je Schnittstelle</div></div></div>
+<p>Zuerst schaust du nach, welche Karten der Rechner hat und in welchem Zustand sie sind.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip link show</span></span>
+<span class="t-zeile t-aus">1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000</span>
+<span class="t-zeile t-aus">    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00</span>
+<span class="t-zeile t-aus">2: enp0s3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000</span>
+<span class="t-zeile t-aus">    link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>1: lo:</code> · <code>2: enp0s3:</code></div><div class="legende-text">Nummer und Name der Schnittstelle</div></div><div class="legende-zeile"><div class="legende-ding"><code>lo</code></div><div class="legende-text">Loopback-Schnittstelle, der Rechner selbst (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#loopback">109.1 › Loopback</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>UP</code></div><div class="legende-text">eingeschaltet</div></div><div class="legende-zeile"><div class="legende-ding"><code>LOWER_UP</code></div><div class="legende-text">Leitung steht: Kabel steckt, die Gegenstelle antwortet</div></div><div class="legende-zeile"><div class="legende-ding"><code>mtu 1500</code></div><div class="legende-text">größtes Paket in Byte</div></div><div class="legende-zeile"><div class="legende-ding"><code>state UP</code> · <code>DOWN</code> · <code>UNKNOWN</code></div><div class="legende-text">Zustand der Verbindung</div></div><div class="legende-zeile"><div class="legende-ding"><code>link/ether …</code></div><div class="legende-text">MAC-Adresse (Media Access Control, die Hardware-Adresse) der Karte</div></div><div class="legende-zeile"><div class="legende-ding"><code>qdisc</code>, <code>mode</code>, <code>group</code>, <code>qlen</code></div><div class="legende-text">Feinheiten der Sendewarteschlange; kein Prüfungsstoff</div></div></div>
+<ul>
+<li><strong><code>enp0s3</code> mit <code>UP,LOWER_UP</code> und <code>state UP</code>:</strong> eingeschaltet, die Leitung steht. Schritt ① ist bestanden.</li>
+<li><strong><code>lo</code> mit <code>state UNKNOWN</code>:</strong> Das ist bei Loopback normal.</li>
+<li><strong>Stünde <code>UP</code> ohne <code>LOWER_UP</code> da:</strong> eingeschaltet, aber keine Gegenstelle. Das Kabel ist gezogen, der Switch aus oder in der VM der Adapter getrennt.</li>
+<li><strong>Stünde <code>DOWN</code> da:</strong> Jemand hat die Karte abgeschaltet — ein Mensch oder der Netzwerkdienst.</li>
+</ul>
+<p>Dieselbe Liste steht auch im Dateisystem, ein Eintrag je Schnittstelle:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /sys/class/net</span></span>
+<span class="t-zeile t-aus">enp0s3</span>
+<span class="t-zeile t-aus">lo</span></code></pre></div>
+<h3 id="link-schalten">Aus- und einschalten</h3>
+<p>In der Grafik oben ist das der Schalter <code>UP</code>: Ihn legst du mit <code>ip link set</code> um. Die Leitung (<code>LOWER_UP</code>) hängt dagegen an Kabel und Gegenstelle.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip link show dev NAME</code></span></div><div class="befehl-text">nur eine Schnittstelle anzeigen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip link set dev NAME down</code> · <code>up</code></span></div><div class="befehl-text">Schnittstelle aus- bzw. einschalten</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip link set dev NAME mtu ZAHL</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text"><strong>MTU setzen</strong> (Maximum Transmission Unit, größtes Paket); wozu, zeigt <a href="#tracepath">tracepath</a></div></div></div>
+<p>Jetzt schaltest du die Karte ab, siehst nach und schaltest sie wieder an. <code>show dev NAME</code> zeigt dabei nur diese eine Karte.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ip link set dev enp0s3 down</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip link show dev enp0s3</span></span>
+<span class="t-zeile t-aus">2: enp0s3: &lt;BROADCAST,MULTICAST&gt; mtu 1500 qdisc noqueue state DOWN mode DEFAULT group default qlen 1000</span>
+<span class="t-zeile t-aus">    link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ip link set dev enp0s3 up</span></span></code></pre></div>
+<!--lab sudo ip route del 192.168.1.0/24 dev enp0s3; sudo ip route add 192.168.1.0/24 dev enp0s3 proto kernel scope link src 192.168.1.20 metric 100; sudo ip route add default via 192.168.1.1 dev enp0s3 proto dhcp src 192.168.1.20 metric 100-->
+
+<ul>
+<li><strong>Nach <code>down</code>:</strong> <code>UP</code> und <code>LOWER_UP</code> fehlen, der Zustand ist <code>DOWN</code>. Die Karte nimmt kein Paket mehr an.</li>
+<li><strong>Nach <code>up</code>:</strong> Die Karte ist wieder an — aber ihre Routen sind weg. Die Route ins eigene Netz trägt der Kernel von selbst wieder ein. Die Default-Route setzt ein Netzwerkdienst wie <strong>NetworkManager</strong> meist automatisch neu. Läuft keiner, holst du sie von Hand zurück (<a href="#routen">Routen</a>).</li>
+<li><strong>Bequemer im Alltag:</strong> die Schnittstelle über ihren Dienst neu starten (<code>ifdown</code>/<code>ifup</code>, <code>nmcli connection up</code>, <a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#gesamtbild">109.2</a>). Der Dienst setzt dabei alles wieder, auch die Default-Route.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei <code>ip link</code>.</p>
+<ul>
+<li><strong>Über SSH sperrst du dich aus,</strong> wenn du die Karte abschaltest, über die du verbunden bist.</li>
+<li><strong>Ein- und Ausschalten nur als root</strong> (<code>sudo</code>).</li>
+<li><strong><code>dev</code> darf entfallen:</strong> <code>ip link set enp0s3 up</code> geht auch.</li>
+<li><strong>WLAN:</strong> Am Laptop heißt die Funkkarte etwa <code>wlp2s0</code>; bei WLAN prüfst du Schritt ① mit <code>nmcli device</code> (<a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#nmcli">109.2</a>).</li>
+</ul>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-moeglichkeiten-von-ip-ergaenzung">Weitere Möglichkeiten von <code>ip</code> <span class="merker-erg">Ergänzung</span></h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ip link add … type vlan id ZAHL</code></td>
+<td>VLAN-Schnittstelle (Virtual LAN, logisch getrenntes Netz auf demselben Kabel) anlegen</td>
+<td><code>ip link add link enp0s3 name enp0s3.20 type vlan id 20</code></td>
+</tr>
+<tr>
+<td><code>ip neighbour</code></td>
+<td>Nachbartabelle: welche MAC-Adresse zu welcher IP-Adresse im eigenen Netz gehört — ARP (Address Resolution Protocol) bei IPv4, NDP (Neighbor Discovery Protocol) bei IPv6</td>
+<td><code>ip neighbour</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><h2 id="ip-address" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Adressen: <code>ip address</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ② im <a href="#gesamtbild">Gesamtbild</a>: Hat die Karte eine Adresse mit passender Maske?</p>
+<p>Die Karte ist an, aber <code>pc1</code> erreicht nicht einmal den Router. Dann fehlt vielleicht die Adresse — oder sie liegt im falschen Netz.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 270" role="img" aria-label="Das Netz 192.168.1.0/24 als Straße. An ihr liegen pc1 mit der Adresse 192.168.1.20/24 auf der Karte enp0s3, gestrichelt eine zweite Adresse 192.168.1.21/24, die ip address add hinzufügt und ip address del entfernt, dann nas mit 192.168.1.30 und der Router 192.168.1.1, das Postamt. Unten: Hätte pc1 192.168.2.20/24, läge er in einer anderen Straße und fände den Router nicht.">
+<defs><marker id="pf1093c" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="22" font-size="11" fill="#C4CAD9">Adresse und Maske: Anschrift und Straße</text>
+<rect x="20" y="38" width="250" height="84" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="145" y="58" font-weight="700">pc1 · enp0s3</text>
+<text x="145" y="80" font-family="monospace" font-size="11.5">inet 192.168.1.20/24</text>
+<rect x="40" y="90" width="210" height="24" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="145" y="107" font-family="monospace" font-size="11">+ 192.168.1.21/24 (add · del)</text>
+<rect x="300" y="50" width="150" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="375" y="74" font-weight="700">nas</text>
+<text x="375" y="94" font-family="monospace" font-size="11.5">192.168.1.30</text>
+<rect x="480" y="50" width="180" height="60" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="570" y="74" font-weight="700">Router (Postamt)</text>
+<text x="570" y="94" font-family="monospace" font-size="11.5">192.168.1.1</text>
+<text x="340" y="180" font-size="11" fill="#C9A24B">Netz 192.168.1.0/24: eine Straße</text>
+<rect x="20" y="200" width="300" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="170" y="221" font-family="monospace" font-size="11.5">falsch: 192.168.2.20/24</text>
+<text x="170" y="239" font-size="11" fill="#C4CAD9">andere Straße: Router nicht erreichbar</text>
+<text x="500" y="221" font-family="monospace" font-size="11.5">ip address show:</text>
+<text x="500" y="239" font-size="11" fill="#C4CAD9">steht inet da, passt die Maske?</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="20" y1="160" x2="660" y2="160" stroke="#C9A24B"/>
+<line x1="145" y1="122" x2="145" y2="160" stroke="#C4CAD9"/>
+<line x1="375" y1="110" x2="375" y2="160" stroke="#C4CAD9"/>
+<line x1="570" y1="110" x2="570" y2="160" stroke="#C4CAD9"/>
+</g>
+</svg>
+<figcaption>Die Adresse ist die Anschrift am Hausanschluss, die Maske sagt, welche Straße dazugehört (Schritt ②). Gestrichelt die zweite Adresse aus dem Beispiel.</figcaption>
+</figure>
+
+<p><strong><code>ip address</code></strong> zeigt und setzt die <strong>IP-Adressen</strong> einer Karte. Ohne passende Adresse und Maske findet der Rechner sein Netz nicht.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Hat die Karte eine Adresse mit passender Maske? — <a href="#adresse-pruefen">Prüfen</a></li>
+<li>Wie füge ich eine Adresse hinzu und entferne sie wieder? — <a href="#adresse-aendern">Ändern</a></li>
+</ul>
+<h3 id="adresse-pruefen">Adresse und Maske prüfen</h3>
+<p>In der Grafik oben ist das die Anschrift am Hausanschluss: Die Adresse ist die Anschrift des Hauses. Die Maske sagt, welche Straße dazugehört (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#netzmaske">109.1 › Netzmaske</a>). Meist setzt beides der Netzwerkdienst, oft per DHCP. Mit <code>ip address</code> prüfst du, ob das geklappt hat.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip address show [NAME]</code></span></div><div class="befehl-text">Adressen anzeigen; ohne NAME alle Karten</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip a</code></span></div><div class="befehl-text">dasselbe, kürzer getippt</div></div></div>
+<p>Zuerst siehst du nach, welche Adresse <code>enp0s3</code> hat.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip address show enp0s3</span></span>
+<span class="t-zeile t-aus">2: enp0s3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP group default qlen 1000</span>
+<span class="t-zeile t-aus">    link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff</span>
+<span class="t-zeile t-aus">    inet 192.168.1.20/24 brd 192.168.1.255 scope global enp0s3</span>
+<span class="t-zeile t-aus">       valid_lft forever preferred_lft forever</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">erste zwei Zeilen</div><div class="legende-text">wie bei <a href="#ip-link"><code>ip link</code></a></div></div><div class="legende-zeile"><div class="legende-ding"><code>inet 192.168.1.20/24</code></div><div class="legende-text">IPv4-Adresse mit Präfixlänge</div></div><div class="legende-zeile"><div class="legende-ding"><code>brd 192.168.1.255</code></div><div class="legende-text">Broadcastadresse</div></div><div class="legende-zeile"><div class="legende-ding"><code>scope global</code></div><div class="legende-text">im ganzen Netz gültig; <code>link</code> = nur im direkt angeschlossenen Netz, <code>host</code> = nur auf diesem Rechner (Loopback)</div></div><div class="legende-zeile"><div class="legende-ding"><code>valid_lft forever</code></div><div class="legende-text">Gültigkeit (valid lifetime); bei DHCP-Adressen eine Zeit in Sekunden</div></div><div class="legende-zeile"><div class="legende-ding"><code>inet6 …</code></div><div class="legende-text">IPv6-Adresse, falls vorhanden</div></div></div>
+<ul>
+<li><strong><code>inet 192.168.1.20/24</code> ist da:</strong> Die Karte hat eine IPv4-Adresse.</li>
+<li><strong>Passt die Maske?</strong> Leg die eigene Adresse neben die des Routers (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#netzadresse">109.1 › Netzadresse</a>). Bei <code>/24</code> müssen die ersten drei Zahlen gleich sein. <code>192.168.1.20</code> und <code>192.168.1.1</code> wohnen in derselben Straße.</li>
+<li><strong>Andere Straße:</strong> Hätte <code>pc1</code> die Adresse <code>192.168.2.20/24</code>, fände er das Postamt (den Router) nicht.</li>
+<li><strong>Keine <code>inet</code>-Zeile:</strong> Der DHCP-Server hat keine Anschrift geliefert. Dann prüfst du den Netzwerkdienst (<a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#gesamtbild">109.2</a>).</li>
+</ul>
+<h3 id="adresse-aendern">Eine Adresse hinzufügen und entfernen</h3>
+<p>In der Grafik oben ist das die gestrichelte zweite Anschrift. Zum Ausprobieren kannst du auch selbst eine Adresse hinzufügen; eine Karte darf mehrere tragen.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip address add ADRESSE/PRÄFIX dev NAME</code></span></div><div class="befehl-text">Adresse hinzufügen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span>… mit IPv6-Adresse</span></div><div class="befehl-text">genauso für IPv6, etwa <code>sudo ip address add 2001:db8:0:1::21/64 dev enp0s3</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip address del ADRESSE/PRÄFIX dev NAME</code></span></div><div class="befehl-text">Adresse entfernen</div></div></div>
+<p>Eine zweite Adresse braucht man etwa beim Umzug eines Dienstes: Der Rechner ist dann unter alter und neuer Adresse erreichbar.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ip address add 192.168.1.21/24 dev enp0s3</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip address show enp0s3</span></span>
+<span class="t-zeile t-aus">2: enp0s3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP group default qlen 1000</span>
+<span class="t-zeile t-aus">    link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff</span>
+<span class="t-zeile t-aus">    inet 192.168.1.20/24 brd 192.168.1.255 scope global enp0s3</span>
+<span class="t-zeile t-aus">       valid_lft forever preferred_lft forever</span>
+<span class="t-zeile t-aus">    inet 192.168.1.21/24 scope global secondary enp0s3</span>
+<span class="t-zeile t-aus">       valid_lft forever preferred_lft forever</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ip address del 192.168.1.21/24 dev enp0s3</span></span></code></pre></div>
+<ul>
+<li><strong>Zwei IPv4-Adressen:</strong> Die zweite steht als <code>secondary</code> da.</li>
+<li><strong>Kein <code>brd</code> bei der zweiten:</strong> <code>ip</code> trägt die Broadcastadresse nur auf Wunsch ein (<code>brd +</code>).</li>
+<li><strong><code>del</code></strong> entfernt die zweite Adresse wieder.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei <code>ip address</code>.</p>
+<ul>
+<li><strong>Ohne Präfixlänge setzt <code>ip</code> die Maske <code>/32</code>.</strong> Die Adresse gilt dann für ein Netz aus nur einem Rechner. Ist es die einzige Adresse, fehlt das eigene Netz in der Routingtabelle.</li>
+<li><strong><code>add</code> und <code>del</code> nur als root</strong> (<code>sudo</code>), immer mit Präfixlänge und <code>dev</code>.</li>
+</ul>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="zusatzname-fuer-ifconfig-ergaenzung">Zusatzname für <code>ifconfig</code> <span class="merker-erg">Ergänzung</span></h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label NAME:ZAHL</code></td>
+<td>hinter <code>ip address add</code>: ein Name für die zweite Adresse, den auch das alte <code>ifconfig</code> anzeigt</td>
+<td><code>sudo ip address add 192.168.1.21/24 dev enp0s3 label enp0s3:1</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><h2 id="routen" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Routen: <code>ip route</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ③ im <a href="#gesamtbild">Gesamtbild</a>: Weiß <code>pc1</code>, wohin er Pakete für fremde Netze schickt?</p>
+<p><code>pc1</code> erreicht <code>nas</code> im eigenen Netz, aber keine Webseite. Dann fehlt ihm vielleicht der Eintrag, wohin alles Fremde gehen soll.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Die Routingtabelle von pc1 als Merkzettel mit drei Zeilen. default via 192.168.1.1 schickt alles Fremde an den Router und von dort ins Internet. 192.168.1.0/24 geht direkt über enp0s3 ins eigene Netz zu nas und Router. Gestrichelt, von Hand gesetzt: 10.20.30.0/24 via 192.168.1.30 geht über nas in dessen zweites Netz. Ohne die default-Zeile kommt nichts über das eigene Netz hinaus.">
+<defs><marker id="pf1093d" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="22" font-size="11" fill="#C4CAD9">Der Merkzettel von pc1: die Routingtabelle</text>
+<rect x="20" y="38" width="320" height="172" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="180" y="58" font-family="monospace" font-weight="700">ip route</text>
+<rect x="35" y="72" width="290" height="28" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1"/>
+<text x="180" y="90" font-family="monospace" font-size="11">default via 192.168.1.1</text>
+<rect x="35" y="117" width="290" height="28" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1"/>
+<text x="180" y="135" font-family="monospace" font-size="11">192.168.1.0/24 dev enp0s3</text>
+<rect x="35" y="162" width="290" height="28" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="180" y="180" font-family="monospace" font-size="11">10.20.30.0/24 via 192.168.1.30</text>
+<rect x="420" y="64" width="240" height="44" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="540" y="82" font-size="11.5" font-weight="700">Router 192.168.1.1</text>
+<text x="540" y="99" font-size="11" fill="#C4CAD9">→ Internet</text>
+<rect x="420" y="112" width="240" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="540" y="130" font-size="11.5" font-weight="700">eigenes Netz, direkt</text>
+<text x="540" y="147" font-size="11" fill="#C4CAD9">nas, Router</text>
+<rect x="420" y="160" width="240" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="540" y="178" font-size="11.5" font-weight="700">nas 192.168.1.30</text>
+<text x="540" y="195" font-size="11" fill="#C4CAD9">→ 10.20.30.0/24 (von Hand)</text>
+<text x="340" y="238" font-size="11" fill="#C4CAD9">Ohne die default-Zeile kommt nichts über das eigene Netz hinaus (Schritt ③).</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="325" y1="86" x2="416" y2="86" stroke="#C9A24B" marker-end="url(#pf1093d)"/>
+<line x1="325" y1="131" x2="416" y2="134" stroke="#E8EDF5" marker-end="url(#pf1093d)"/>
+<line x1="325" y1="176" x2="416" y2="182" stroke="#C4CAD9" stroke-dasharray="5 4" marker-end="url(#pf1093d)"/>
+</g>
+</svg>
+<figcaption>Jede Zeile des Merkzettels sagt, welcher Brief zu welchem Postamt geht. Gestrichelt die Route, die das Beispiel von Hand hinzufügt.</figcaption>
+</figure>
+
+<p>Die <strong>Routingtabelle</strong> (routing table) des Kernels sagt für jedes Ziel, über welche <strong>Karte</strong> und welchen <strong>Router</strong> ein Paket geht. <strong><code>ip route</code></strong> zeigt und ändert sie.</p>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Wie lese ich die Routingtabelle? — <a href="#routen-lesen">Lesen</a></li>
+<li>Wie erreiche ich ein Netz, das <code>pc1</code> nicht kennt? — <a href="#route-add">Route hinzufügen</a></li>
+<li>Wie hole ich die Default-Route zurück? — <a href="#default-setzen">Default-Route</a></li>
+<li>Wie sieht die Tabelle für IPv6 aus? — <a href="#routen-ipv6">IPv6</a></li>
+</ul>
+<h3 id="routen-lesen">Die Tabelle lesen</h3>
+<p>In der Grafik oben ist das der Merkzettel selbst, Zeile für Zeile.</p>
+<p>Für das eigene Netz trägt der Kernel die Route selbst ein, sobald die Karte eine Adresse hat. Für alles andere braucht <code>pc1</code> die <strong>Default-Route</strong>: „alles Fremde an den Router“ (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#default-route">109.1 › Default-Route</a>). Sie setzt normalerweise der Netzwerkdienst. Fehlt sie, erreicht <code>pc1</code> nur noch die Nachbarn in der eigenen Straße. Mit <code>ip route</code> siehst du nach und setzt Routen auch von Hand.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip route</code> · <code>ip route show</code> · <code>ip r</code></span></div><div class="befehl-text">IPv4-Routingtabelle anzeigen</div></div></div>
+<p>Zuerst siehst du nach, welche Routen <code>pc1</code> kennt.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip route show</span></span>
+<span class="t-zeile t-aus">default via 192.168.1.1 dev enp0s3 proto dhcp src 192.168.1.20 metric 100</span>
+<span class="t-zeile t-aus">192.168.1.0/24 dev enp0s3 proto kernel scope link src 192.168.1.20 metric 100</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Teil der Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>default</code></div><div class="legende-text">Ziel: alles, wofür keine genauere Route passt</div></div><div class="legende-zeile"><div class="legende-ding"><code>via 192.168.1.1</code></div><div class="legende-text">über diesen Router (Gateway)</div></div><div class="legende-zeile"><div class="legende-ding"><code>192.168.1.0/24</code> ohne <code>via</code></div><div class="legende-text">Ziel: das eigene Netz, direkt erreichbar</div></div><div class="legende-zeile"><div class="legende-ding"><code>dev enp0s3</code></div><div class="legende-text">über diese Karte</div></div><div class="legende-zeile"><div class="legende-ding"><code>proto dhcp</code> · <code>proto kernel</code> · <code>proto static</code></div><div class="legende-text">wer die Route eingetragen hat: DHCP · der Kernel · ein Dienst als feste Route; von Hand gesetzt erscheint kein <code>proto</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>scope link</code></div><div class="legende-text">das Ziel liegt im direkt angeschlossenen Netz</div></div><div class="legende-zeile"><div class="legende-ding"><code>src 192.168.1.20</code></div><div class="legende-text">Absenderadresse, die <code>pc1</code> dafür nimmt</div></div><div class="legende-zeile"><div class="legende-ding"><code>metric 100</code></div><div class="legende-text">Rang der Route: Bei zwei Routen zum selben Ziel gewinnt die <strong>kleinere</strong> Zahl (Plus)</div></div></div>
+<ul>
+<li><strong><code>default via 192.168.1.1</code>:</strong> Alles Fremde geht an den Router. Schritt ③ ist bestanden.</li>
+<li><strong><code>192.168.1.0/24 … proto kernel</code>:</strong> das eigene Netz, vom Kernel eingetragen.</li>
+<li><strong><code>metric 100</code>:</strong> Am Laptop mit Kabel und WLAN gibt NetworkManager dem Kabel eine kleinere Metrik (etwa 100) als dem WLAN (etwa 600). Also nimmt der Kernel das Kabel.</li>
+<li><strong>Stünde keine <code>default</code>-Zeile da:</strong> <code>pc1</code> erreichte nichts außerhalb des eigenen Netzes.</li>
+</ul>
+<h3 id="route-add">Eine Route hinzufügen</h3>
+<p>In der Grafik oben ist das die gestrichelte Zeile für <code>10.20.30.0/24</code>: Sie zeigt auf <code>nas</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip route add NETZ/PRÄFIX via GW</code></span></div><div class="befehl-text">Route in ein Netz hinzufügen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip route del …</code></span></div><div class="befehl-text">Route löschen, mit denselben Angaben wie bei <code>add</code></div></div></div>
+<p><code>nas</code> hat eine zweite Karte im abgetrennten Netz <code>10.20.30.0/24</code>, etwa für Datensicherungen, und reicht Pakete dorthin weiter. <code>10.20.30.1</code> ist <code>nas</code> selbst auf dieser Karte. <code>pc1</code> kennt dieses Netz nicht — das ändern wir.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ping -c 1 10.20.30.1</span></span>
+<span class="t-zeile t-aus">PING 10.20.30.1 (10.20.30.1) 56(84) bytes of data.</span>
+<span class="t-zeile t-aus">From 198.51.100.1 icmp_seq=1 Destination Net Unreachable</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">--- 10.20.30.1 ping statistics ---</span>
+<span class="t-zeile t-aus">1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ip route add 10.20.30.0/24 via 192.168.1.30</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ping -c 1 10.20.30.1</span></span>
+<span class="t-zeile t-aus">PING 10.20.30.1 (10.20.30.1) 56(84) bytes of data.</span>
+<span class="t-zeile t-aus">64 bytes from 10.20.30.1: icmp_seq=1 ttl=64 time=0.065 ms</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">--- 10.20.30.1 ping statistics ---</span>
+<span class="t-zeile t-aus">1 packets transmitted, 1 received, 0% packet loss, time 0ms</span>
+<span class="t-zeile t-aus">rtt min/avg/max/mdev = 0.065/0.065/0.065/0.000 ms</span></code></pre></div>
+<ul>
+<li><strong>Erster <code>ping</code> – <code>Destination Net Unreachable</code>:</strong> <code>pc1</code> schickt das Paket an die Default-Route. Beim Provider endet der Weg; ein Router meldet „Netz nicht erreichbar“.</li>
+<li><strong><code>ip route add … via 192.168.1.30</code>:</strong> Die neue Route sagt: <code>10.20.30.0/24</code> geht über <code>nas</code>.</li>
+<li><strong>Zweiter <code>ping</code> – Antwort:</strong> Jetzt klappt es. <code>ttl=64</code> ist unverändert, weil kein Router dazwischen liegt. <a href="#ping"><code>ping</code></a> erklärt das nächste Kapitel; hier zählt nur: ohne Route keine Antwort, mit Route schon.</li>
+<li><strong>Löschen</strong> geht mit denselben Angaben: <code>sudo ip route del 10.20.30.0/24 via 192.168.1.30</code>.</li>
+</ul>
+<h3 id="default-setzen">Die Default-Route setzen</h3>
+<p>In der Grafik oben ist das die erste Zeile, <code>default</code>. Fehlt sie, kommt nichts über das eigene Netz hinaus.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip route add default via GW</code></span></div><div class="befehl-text">Default-Route setzen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip route del default</code></span></div><div class="befehl-text">Default-Route löschen</div></div></div>
+<p>Wird die Karte mit <a href="#ip-link"><code>ip link</code></a> ab- und wieder eingeschaltet, ist die Default-Route weg. Ein Netzwerkdienst wie NetworkManager setzt sie meist selbst neu. Läuft keiner, setzt du sie von Hand.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ip link set dev enp0s3 down</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ip link set dev enp0s3 up</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip route</span></span>
+<span class="t-zeile t-aus">192.168.1.0/24 dev enp0s3 proto kernel scope link src 192.168.1.20</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ip route add default via 192.168.1.1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip route</span></span>
+<span class="t-zeile t-aus">default via 192.168.1.1 dev enp0s3</span>
+<span class="t-zeile t-aus">192.168.1.0/24 dev enp0s3 proto kernel scope link src 192.168.1.20</span></code></pre></div>
+<ul>
+<li><strong>Nach <code>up</code>:</strong> Nur das eigene Netz steht in der Tabelle; diese Route trägt der Kernel von selbst wieder ein. <code>pc1</code> erreicht nichts außerhalb.</li>
+<li><strong><code>ip route add default via 192.168.1.1</code>:</strong> Die Default-Route ist zurück.</li>
+<li><strong>Kein <code>proto dhcp</code> mehr:</strong> Eine von Hand gesetzte Route bekommt <code>proto boot</code>, und das zeigt <code>ip</code> nicht an.</li>
+<li><strong>Keine <code>metric</code> mehr:</strong> Die hatte der Netzwerkdienst gesetzt.</li>
+<li><strong>Löschen:</strong> <code>sudo ip route del default</code>.</li>
+</ul>
+<h3 id="routen-ipv6">Die IPv6-Tabelle</h3>
+<p>In der Grafik oben steht nur die IPv4-Tabelle; für IPv6 führt <code>pc1</code> einen eigenen Merkzettel.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip -6 route</code></span></div><div class="befehl-text">IPv6-Routingtabelle anzeigen</div></div></div>
+<p><strong>Die IPv6-Tabelle von <code>pc1</code></strong> (erwartete Ausgabe)</p>
+<p>IPv6 hat eine eigene Tabelle. <code>ip route</code> allein zeigt sie nicht.</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip -6 route</span></span>
+<span class="t-zeile t-aus">::1 dev lo proto kernel metric 256 pref medium</span>
+<span class="t-zeile t-aus">2001:db8:0:1::/64 dev enp0s3 proto ra metric 100 pref medium</span>
+<span class="t-zeile t-aus">fe80::/64 dev enp0s3 proto kernel metric 1024 pref medium</span>
+<span class="t-zeile t-aus">default via fe80::1 dev enp0s3 proto ra metric 100 pref medium</span></code></pre></div>
+<ul>
+<li><strong><code>::1 dev lo</code>:</strong> Loopback.</li>
+<li><strong><code>2001:db8:0:1::/64 … proto ra</code>:</strong> das eigene IPv6-Netz. <code>proto ra</code> heißt: gelernt aus der Ankündigung des Routers (router advertisement, siehe SLAAC in <a href="a109_lt_01-grundlagen-der-internetprotokolle.html#ipv4-ipv6">109.1</a>).</li>
+<li><strong><code>fe80::/64 … proto kernel</code>:</strong> das link-lokale Netz, vom Kernel eingetragen.</li>
+<li><strong><code>default via fe80::1</code>:</strong> Das Gateway ist eine link-lokale Adresse.</li>
+<li><strong><code>pref medium</code>:</strong> eine Vorzugsstufe, die der Router mitschickt.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>ip route</code> lesen: <code>default via GW dev IF</code>. Setzen: <code>ip route add NETZ/PRÄFIX via GW</code>, <code>ip route add default via GW</code>; löschen mit <code>del</code>. Kleinere <code>metric</code> gewinnt.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Routen ändern nur als root (<code>sudo</code>).</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="tabelle-sichern-ergaenzung">Tabelle sichern <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>ip route save &gt; datei</code></div><div class="legende-text">Tabelle in eine Binärdatei schreiben</div></div><div class="legende-zeile"><div class="legende-ding"><code>ip route restore &lt; datei</code></div><div class="legende-text">Tabelle aus der Datei zurückladen</div></div></div>
+</section><h2 id="ping" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Erreichbar? <code>ping</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ④ und ⑤ im <a href="#gesamtbild">Gesamtbild</a>: Antwortet das Gateway, antwortet das Ziel?</p>
+<p>Karte, Adresse und Route stimmen, und trotzdem lädt nichts. Jetzt fragst du draußen nach: Antwortet der Router, antwortet das Ziel?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="ping von pc1 über Router und Provider zum Ziel 203.0.113.10, mit den vier möglichen Ergebnissen. Erstens: Antworten kommen zurück, 0 Prozent packet loss. Zweitens: nichts kommt, 100 Prozent packet loss, das Ziel ist aus oder eine Firewall schluckt ICMP. Drittens: Ein Router unterwegs, hier der Provider, schickt From 198.51.100.1 Unreachable zurück. Viertens: Network is unreachable, das Paket verlässt pc1 gar nicht, weil die Route fehlt.">
+<defs><marker id="pf1093e" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="22" font-size="11" fill="#C4CAD9">ping: hin zum Ziel und zurück, und die vier möglichen Ergebnisse</text>
+<rect x="20" y="38" width="110" height="48" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="75.0" y="58" font-weight="700">pc1</text>
+<rect x="180" y="38" width="130" height="48" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="245.0" y="58" font-weight="700">Router</text>
+<text x="245.0" y="76" font-family="monospace" font-size="11">192.168.1.1</text>
+<rect x="360" y="38" width="140" height="48" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="430.0" y="58" font-weight="700">Provider</text>
+<text x="430.0" y="76" font-family="monospace" font-size="11">198.51.100.1</text>
+<rect x="550" y="38" width="110" height="48" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="605.0" y="58" font-weight="700">Ziel</text>
+<text x="605.0" y="76" font-family="monospace" font-size="11">203.0.113.10</text>
+<text x="340" y="143" font-size="11" fill="#C4CAD9">Antworten kommen: 0% packet loss</text>
+<text x="536" y="175" fill="#C4CAD9" font-weight="700">?</text>
+<text x="340" y="191" font-size="11" fill="#C4CAD9">nichts kommt: 100% packet loss (Ziel aus, oder ICMP gefiltert)</text>
+<text x="340" y="251" font-size="11" fill="#C4CAD9">From 198.51.100.1 … Unreachable: ein Postamt meldet sich, nicht das Ziel</text>
+<text x="85" y="287" font-size="11" fill="#C4CAD9" text-anchor="start">Network is unreachable: keine Route (③), das Paket verlässt pc1 nicht</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="130" y1="110" x2="546" y2="110" stroke="#7FC8A9" marker-end="url(#pf1093e)"/>
+<path d="M550 122 L134 122" stroke="#7FC8A9" marker-end="url(#pf1093e)"/>
+<line x1="130" y1="170" x2="520" y2="170" stroke="#C4CAD9" stroke-dasharray="5 4"/>
+<line x1="130" y1="218" x2="426" y2="218" stroke="#E8EDF5" marker-end="url(#pf1093e)"/>
+<path d="M430 230 L134 230" stroke="#C9A24B" marker-end="url(#pf1093e)"/>
+<line x1="75" y1="86" x2="75" y2="270" stroke="#C4CAD9" stroke-dasharray="5 4"/>
+</g>
+</svg>
+<figcaption>Schritte ④ und ⑤: <code>ping</code> fragt erst das Gateway, dann das Ziel. Gelb wie im Gesamtbild: der Weg bis zum Ziel.</figcaption>
+</figure>
+
+<p><strong><code>ping</code></strong> schickt <strong>ICMP-Echo-Anfragen</strong> (echo request) und wartet auf <strong>Echo-Antworten</strong> (echo reply): „Bist du da?“ – „Ja.“ (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#icmp">109.1 › ICMP</a>). So prüfst du, ob Gateway und Ziel antworten.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Antwortet das Ziel? — <a href="#ping-antwort">Antwort</a></li>
+<li>Was bedeuten die vier möglichen Ergebnisse? — <a href="#ping-ergebnisse">Ergebnisse</a></li>
+<li>Wie prüfe ich ein Ziel über IPv6? — <a href="#ping6">IPv6</a></li>
+</ul>
+<h3 id="ping-antwort">Antwortet das Ziel?</h3>
+<p>In der Grafik oben ist das der oberste Weg: hin bis zum Ziel und wieder zurück.</p>
+<p>Kommt eine Antwort, steht der Weg bis zum Ziel und zurück. Kommt keine, sagt das allein noch nicht, wo es hakt. Manchmal schickt unterwegs ein Postamt den Brief mit einem Vermerk zurück — dann weißt du, wo er hängen blieb. Bei der Fehlersuche pingst du erst das Gateway, dann das Ziel. Und zwar zuerst über die <strong>Adresse</strong>, etwa <code>ping -c 3 192.168.1.1</code>: Ein Name braucht zusätzlich die Namensauflösung (Schritt ⑥).</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ping ZIEL</code></span></div><div class="befehl-text">läuft endlos, bis du <code>Strg+C</code> drückst</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-c N</code></span></div><div class="befehl-text">genau N Anfragen schicken (count)</div></div></div>
+<p>Hier pingen wir <code>nas</code> über seinen Namen; das klappt nur, weil auch die Namensauflösung funktioniert.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ping -c 3 nas</span></span>
+<span class="t-zeile t-aus">PING nas.zuhause.lan (192.168.1.30) 56(84) bytes of data.</span>
+<span class="t-zeile t-aus">64 bytes from nas.zuhause.lan (192.168.1.30): icmp_seq=1 ttl=64 time=0.057 ms</span>
+<span class="t-zeile t-aus">64 bytes from nas.zuhause.lan (192.168.1.30): icmp_seq=2 ttl=64 time=0.060 ms</span>
+<span class="t-zeile t-aus">64 bytes from nas.zuhause.lan (192.168.1.30): icmp_seq=3 ttl=64 time=0.062 ms</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">--- nas.zuhause.lan ping statistics ---</span>
+<span class="t-zeile t-aus">3 packets transmitted, 3 received, 0% packet loss, time 2028ms</span>
+<span class="t-zeile t-aus">rtt min/avg/max/mdev = 0.057/0.059/0.062/0.002 ms</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>PING nas.zuhause.lan (192.168.1.30)</code></div><div class="legende-text">das Ziel mit vollem Namen und Adresse</div></div><div class="legende-zeile"><div class="legende-ding"><code>56(84) bytes of data</code></div><div class="legende-text">56 Byte Daten; mit 8 Byte ICMP-Kopf 64 (daher <code>64 bytes from</code>), mit 20 Byte IP-Kopf 84</div></div><div class="legende-zeile"><div class="legende-ding"><code>64 bytes from … icmp_seq=1</code></div><div class="legende-text">eine Antwort; laufende Nummer der Anfrage</div></div><div class="legende-zeile"><div class="legende-ding"><code>ttl=64</code></div><div class="legende-text">TTL (Time to Live) der Antwort beim Eintreffen; ein Router dazwischen hätte sie auf 63 gesenkt</div></div><div class="legende-zeile"><div class="legende-ding"><code>time=…</code></div><div class="legende-text">Laufzeit hin und zurück (round trip time)</div></div><div class="legende-zeile"><div class="legende-ding"><code>3 packets transmitted, 3 received, 0% packet loss</code></div><div class="legende-text">Bilanz: alles kam an</div></div><div class="legende-zeile"><div class="legende-ding"><code>time 2028ms</code> in der Bilanz</div><div class="legende-text">Dauer des ganzen Laufs: <code>ping</code> schickt eine Anfrage pro Sekunde</div></div><div class="legende-zeile"><div class="legende-ding"><code>rtt min/avg/max/mdev</code></div><div class="legende-text">kleinste, mittlere, größte Laufzeit und Streuung</div></div></div>
+<ul>
+<li><strong>Drei Antworten, <code>0% packet loss</code>:</strong> <code>nas</code> ist erreichbar.</li>
+<li><strong><code>ttl=64</code>:</strong> Kein Router liegt dazwischen.</li>
+<li><strong><code>time=0.057 ms</code>:</strong> Im Kasten winzig. Im echten Heimnetz per Kabel etwa 0,3–1 ms, per WLAN einige ms, im Internet 5–50 ms.</li>
+</ul>
+<h3 id="ping-ergebnisse">Die vier möglichen Ergebnisse</h3>
+<p>In der Grafik oben sind das die vier Wege unter den Rechnern: Antwort vom Ziel, Stille, Meldung von einem Postamt unterwegs und Abbruch schon auf <code>pc1</code>.</p>
+<p><strong>Die vier möglichen Ergebnisse:</strong></p>
+<ul>
+<li><strong>Antworten kommen:</strong> Das Ziel ist erreichbar.</li>
+<li><strong>Nichts kommt, am Ende <code>100% packet loss</code>:</strong> Der Brief ist verschwunden, niemand meldet sich. Das Ziel ist aus, nicht da, oder eine Firewall schluckt ICMP.</li>
+<li><strong><code>From ADRESSE … Unreachable</code>:</strong> Ein Postamt schickt den Brief mit Vermerk zurück. <code>From</code> nennt, wer meldet — nicht das Ziel. Steht dort die eigene Adresse (Zeile ④ der Übersicht im <a href="#fehlersuche">Gesamtbild</a>), findet <code>pc1</code> das Gateway im eigenen Netz nicht.</li>
+<li><strong>Sofort <code>Network is unreachable</code>:</strong> Der Brief verlässt das Haus gar nicht, weil die Route fehlt (Schritt ③).</li>
+</ul>
+<p>Hier gibt es im Zielnetz keinen Rechner mit dieser Adresse.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ping -c 1 203.0.113.99</span></span>
+<span class="t-zeile t-aus">PING 203.0.113.99 (203.0.113.99) 56(84) bytes of data.</span>
+<span class="t-zeile t-aus">From 198.51.100.1 icmp_seq=1 Destination Host Unreachable</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">--- 203.0.113.99 ping statistics ---</span>
+<span class="t-zeile t-aus">1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms</span></code></pre></div>
+<ul>
+<li><strong><code>From 198.51.100.1</code>:</strong> Der Router des Providers meldet sich, nicht das Ziel.</li>
+<li><strong><code>Destination Host Unreachable</code>:</strong> Im Zielnetz gibt es keinen solchen Rechner.</li>
+<li><strong>Zum Vergleich <code>Destination Net Unreachable</code></strong> (bei <a href="#routen">Routen</a>): Der Router kennt kein Netz für dieses Ziel.</li>
+<li><strong><code>+1 errors</code>:</strong> Statt einer Antwort kam eine Fehlermeldung von einem Router.</li>
+</ul>
+<h3 id="ping6">Über IPv6</h3>
+<p>Die Grafik oben zeigt IPv4; der Weg über IPv6 ist derselbe, nur mit IPv6-Adressen.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ping6 ZIEL</code></span></div><div class="befehl-text">dasselbe für IPv6</div></div></div>
+<p><strong>Der Webserver über IPv6</strong> (erwartete Ausgabe)</p>
+<p>Für IPv6 nimmst du <code>ping6</code> oder <code>ping</code> mit einer IPv6-Adresse. Hier geht es an den Webserver.</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ping6 -c 1 2001:db8:113::10</span></span>
+<span class="t-zeile t-aus">PING 2001:db8:113::10 (2001:db8:113::10) 56 data bytes</span>
+<span class="t-zeile t-aus">64 bytes from 2001:db8:113::10: icmp_seq=1 ttl=62 time=8.42 ms</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">--- 2001:db8:113::10 ping statistics ---</span>
+<span class="t-zeile t-aus">1 packets transmitted, 1 received, 0% packet loss, time 0ms</span>
+<span class="t-zeile t-aus">rtt min/avg/max/mdev = 8.420/8.420/8.420/0.000 ms</span></code></pre></div>
+<ul>
+<li><strong><code>ttl=62</code>:</strong> Bei IPv6 heißt das Feld <strong>Hop Limit</strong>; <code>ping</code> schreibt trotzdem <code>ttl=</code>.</li>
+<li><strong>62 statt 64:</strong> Zwei Router (Heimrouter und Provider) haben je 1 abgezogen.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei <code>ping</code>.</p>
+<ul>
+<li><strong>Keine Antwort heißt nicht „Rechner aus“.</strong> Viele Firewalls lassen ICMP nicht durch. Ob der Dienst läuft, prüfst du in Schritt ⑦ mit <code>nc</code>.</li>
+<li><strong><code>ping6</code> ist auf neuen Systemen nur ein Verweis auf <code>ping</code>.</strong> <code>ping</code> erkennt die Adressart selbst.</li>
+</ul>
+</blockquote>
+<h2 id="traceroute" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Der Weg: <code>traceroute</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ⑤ im <a href="#gesamtbild">Gesamtbild</a>: Das Ziel antwortet nicht — wo endet der Weg?</p>
+<p>Der Webserver antwortet nicht auf <code>ping</code>. Liegt es am eigenen Router, beim Provider oder am Ziel? Du willst wissen, bis wohin der Brief kommt.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="traceroute von pc1 zum Webserver. Probe mit TTL 1: der Router 192.168.1.1, Hop 1, meldet Zeit abgelaufen. Probe mit TTL 2: der Provider 198.51.100.1, Hop 2, meldet Zeit abgelaufen; schweigt ein Router, steht dort ein Stern. Probe mit TTL 3: das Ziel 203.0.113.10 meldet Port nicht erreichbar, damit ist der Weg zu Ende. Unten die Probenarten: UDP an hohe Ports als Standard, mit -I ICMP-Echo, mit -T -p PORT TCP.">
+<defs><marker id="pf1093f" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="22" font-size="11" fill="#C4CAD9">traceroute: jede Probe darf ein Postamt weiter</text>
+<rect x="20" y="38" width="110" height="48" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="75.0" y="58" font-size="11.5" font-weight="700">pc1</text>
+<rect x="180" y="38" width="130" height="48" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="245.0" y="58" font-size="11.5" font-weight="700">Hop 1: Router</text>
+<text x="245.0" y="76" font-family="monospace" font-size="11">192.168.1.1</text>
+<rect x="360" y="38" width="140" height="48" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="430.0" y="58" font-size="11.5" font-weight="700">Hop 2: Provider</text>
+<text x="430.0" y="76" font-family="monospace" font-size="11">198.51.100.1</text>
+<rect x="550" y="38" width="110" height="48" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="605.0" y="58" font-size="11.5" font-weight="700">Hop 3: Ziel</text>
+<text x="605.0" y="76" font-family="monospace" font-size="11">203.0.113.10</text>
+<text x="160" y="104" font-family="monospace" font-size="11" fill="#C4CAD9">TTL 1</text>
+<text x="400" y="125" font-size="11" fill="#C4CAD9">„Zeit abgelaufen“ mit Absender</text>
+<text x="160" y="154" font-family="monospace" font-size="11" fill="#C4CAD9">TTL 2</text>
+<text x="560" y="175" font-size="11" fill="#C4CAD9">schweigt er: * * *</text>
+<text x="160" y="204" font-family="monospace" font-size="11" fill="#C4CAD9">TTL 3</text>
+<text x="400" y="243" font-size="11" fill="#C4CAD9">„Port nicht erreichbar“: das Ziel, der Weg ist zu Ende</text>
+<text x="340" y="284" font-size="11" fill="#C4CAD9">Proben: UDP an hohe Ports (Standard) · -I als ICMP-Echo · -T -p PORT als TCP</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="130" y1="110" x2="241" y2="110" stroke="#E8EDF5" marker-end="url(#pf1093f)"/>
+<path d="M245 122 L134 122" stroke="#C9A24B" marker-end="url(#pf1093f)"/>
+<line x1="130" y1="160" x2="426" y2="160" stroke="#E8EDF5" marker-end="url(#pf1093f)"/>
+<path d="M430 172 L140 172" stroke="#C9A24B" stroke-dasharray="5 4"/>
+<path d="M129 167 L139 177 M139 167 L129 177" stroke="#C9A24B"/>
+<line x1="130" y1="210" x2="601" y2="210" stroke="#E8EDF5" marker-end="url(#pf1093f)"/>
+<path d="M605 222 L134 222" stroke="#C9A24B" marker-end="url(#pf1093f)"/>
+</g>
+</svg>
+<figcaption>Schritt ⑤: Jedes Postamt auf dem Weg schickt den Brief mit seinem Stempel zurück. Gestrichelt ein Router, der schweigt.</figcaption>
+</figure>
+
+<p><strong><code>traceroute</code></strong> zeigt den <strong>Weg</strong> eines Pakets: jeden Router (Hop) bis zum Ziel. So siehst du, an welcher Stelle der Weg endet.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wie findet <code>traceroute</code> den Weg? — <a href="#traceroute-weg">Der Weg</a></li>
+<li>Wo endet der Weg? — <a href="#traceroute-ende">Das Ende</a></li>
+<li>Was tue ich, wenn das Netz die Proben filtert? — <a href="#traceroute-proben">Andere Proben</a></li>
+</ul>
+<h3 id="traceroute-weg">Wie <code>traceroute</code> den Weg findet</h3>
+<p>In der Grafik oben ist das die Treppe der Proben: Jede darf ein Postamt weiter.</p>
+<p>Im Vergleich schickst du einen Brief mit dem Vermerk „höchstens 1 Postamt“. Das erste Postamt streicht die 1 weg und schickt den Brief mit seinem Stempel zurück — jetzt kennst du Postamt 1. Der nächste Brief darf durch 2 Postämter und kommt mit dem Stempel von Postamt 2 zurück. So entsteht Zeile für Zeile der Weg, bis der Brief beim Empfänger ankommt.</p>
+<p>Technisch läuft das so:</p>
+<ol>
+<li>Der Vermerk ist die <strong>TTL</strong> (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#icmp">109.1 › ICMP</a>). Eine Probe mit TTL 1 kommt beim ersten Router auf 0. Er verwirft sie und meldet „Zeit abgelaufen“. So erfährt <code>traceroute</code> seine Adresse.</li>
+<li>Dann TTL 2 für den zweiten Router, und so weiter, bis das Ziel selbst antwortet.</li>
+<li>Je Router gehen <strong>drei Proben</strong> hinaus, standardmäßig als <strong>UDP</strong>-Pakete an hohe Ports, auf denen nichts lauscht.</li>
+<li>Das Ziel meldet deshalb per ICMP „Port nicht erreichbar“. Daran erkennt <code>traceroute</code> das Ende.</li>
+</ol>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>traceroute ZIEL</code></span></div><div class="befehl-text">Weg zum Ziel anzeigen, mit UDP-Proben</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>traceroute6 ZIEL</code></span></div><div class="befehl-text">dasselbe für IPv6, etwa <code>traceroute6 2001:db8:113::10</code>; oder <code>traceroute</code> mit IPv6-Adresse</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">traceroute www.example.org</span></span>
+<span class="t-zeile t-aus">traceroute to www.example.org (203.0.113.10), 30 hops max, 60 byte packets</span>
+<span class="t-zeile t-aus"> 1  192.168.1.1 (192.168.1.1)  0.017 ms  0.002 ms  0.002 ms</span>
+<span class="t-zeile t-aus"> 2  198.51.100.1 (198.51.100.1)  0.011 ms  0.003 ms  0.003 ms</span>
+<span class="t-zeile t-aus"> 3  www.example.org (203.0.113.10)  0.012 ms  0.003 ms  0.003 ms</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>30 hops max, 60 byte packets</code></div><div class="legende-text">höchstens 30 Router, Proben zu 60 Byte</div></div><div class="legende-zeile"><div class="legende-ding"><code>1  192.168.1.1 (192.168.1.1)</code></div><div class="legende-text">Hop 1: das Gateway</div></div><div class="legende-zeile"><div class="legende-ding"><code>2  198.51.100.1 …</code></div><div class="legende-text">Hop 2: der Router des Providers</div></div><div class="legende-zeile"><div class="legende-ding"><code>3  www.example.org (203.0.113.10)</code></div><div class="legende-text">das Ziel; Name, wenn er sich auflösen lässt, dann die Adresse</div></div><div class="legende-zeile"><div class="legende-ding"><code>0.017 ms  0.002 ms  0.002 ms</code></div><div class="legende-text">Laufzeit jeder der drei Proben (hier sehr kurz)</div></div></div>
+<h3 id="traceroute-ende">Wo der Weg endet</h3>
+<p>In der Grafik oben ist das der gestrichelte Rückweg: ein Postamt, das keinen Stempel zurückschickt.</p>
+<p>Manche Router verschicken grundsätzlich keine „Zeit abgelaufen“-Meldungen. Hier schweigt der Provider-Router.</p>
+<!--lab sudo ip netns exec isp iptables -A OUTPUT -p icmp --icmp-type time-exceeded -j DROP 2>/dev/null; sleep 3-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">traceroute www.example.org</span></span>
+<span class="t-zeile t-aus">traceroute to www.example.org (203.0.113.10), 30 hops max, 60 byte packets</span>
+<span class="t-zeile t-aus"> 1  192.168.1.1 (192.168.1.1)  0.142 ms  0.115 ms  0.110 ms</span>
+<span class="t-zeile t-aus"> 2  * * *</span>
+<span class="t-zeile t-aus"> 3  www.example.org (203.0.113.10)  0.076 ms  0.061 ms  0.055 ms</span></code></pre></div>
+<!--lab sudo ip netns exec isp iptables -F OUTPUT 2>/dev/null-->
+
+<ul>
+<li><strong><code>2  * * *</code>:</strong> Kein Stern bekam eine Antwort; <strong><code>*</code></strong> heißt: keine Antwort auf diese Probe.</li>
+<li><strong>Hop 3 kommt trotzdem:</strong> Die Zeilen danach laufen normal weiter. Der Weg ist frei, nur der Router schweigt.</li>
+</ul>
+<p><strong>Wo endet der Weg?</strong></p>
+<ul>
+<li><strong>Lauter Sternzeilen bis Hop 30:</strong> Hinter dem letzten antwortenden Router kommt nichts mehr an. Das dauert, weil <code>traceroute</code> je Stern einige Sekunden wartet; <code>Strg+C</code> bricht ab.</li>
+<li><strong>Schon Zeile 1 fehlt:</strong> Es liegt am eigenen Router oder an den Schritten 1 bis 4.</li>
+<li><strong>Der Weg endet beim Provider oder dahinter:</strong> Am eigenen Rechner kannst du nichts reparieren. Notiere die letzte antwortende Adresse und melde sie dem Provider oder dem Betreiber des Ziels.</li>
+</ul>
+<h3 id="traceroute-proben">Eine andere Probenart</h3>
+<p>In der Grafik oben laufen die Proben als UDP; hier wechselst du die Art.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-I</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Proben als ICMP-Echo, wie <code>ping</code></div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-T -p PORT</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Proben als TCP an PORT, etwa <code>sudo traceroute -T -p 80 www.example.org</code></div></div></div>
+<p>Filtert ein Netz UDP, schickst du die Proben anders: mit <code>-I</code> als ICMP-Echo wie <code>ping</code>, oder mit <code>-T -p 80</code> als TCP an Port 80 — an einen Port, den die Firewall ohnehin durchlässt.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo traceroute -I www.example.org</span></span>
+<span class="t-zeile t-aus">traceroute to www.example.org (203.0.113.10), 30 hops max, 60 byte packets</span>
+<span class="t-zeile t-aus"> 1  192.168.1.1 (192.168.1.1)  0.111 ms  0.502 ms  0.504 ms</span>
+<span class="t-zeile t-aus"> 2  198.51.100.1 (198.51.100.1)  0.506 ms  0.690 ms *</span>
+<span class="t-zeile t-aus"> 3  www.example.org (203.0.113.10)  0.690 ms  0.682 ms  0.680 ms</span></code></pre></div>
+<ul>
+<li><strong>Die Router antworten jetzt</strong> auf die ICMP-Echo-Proben.</li>
+<li><strong>Ein einzelner Stern (<code>0.690 ms *</code>):</strong> Nur diese eine Probe blieb ohne Antwort. Router begrenzen, wie viele Meldungen sie je Sekunde schicken.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei <code>traceroute</code>.</p>
+<ul>
+<li><strong>Oft nicht installiert:</strong> Debian <code>sudo apt install traceroute</code>, Rocky <code>sudo dnf install traceroute</code>. <code>tracepath</code> aus dem nächsten Kapitel ist meist schon da.</li>
+<li><strong>root:</strong> <code>-T</code> braucht root. <code>-I</code> läuft auf manchen Systemen auch ohne, je nach Kernel-Einstellung. Mit <code>sudo</code> klappt beides.</li>
+</ul>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-optionen-von-traceroute-ergaenzung">Weitere Optionen von <code>traceroute</code> <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding">(Standard)</div><div class="legende-text">UDP-Proben beginnen bei Port 33434 und zählen hoch</div></div><div class="legende-zeile"><div class="legende-ding"><code>-m 60</code></div><div class="legende-text">60 statt 30 Hops erlauben</div></div><div class="legende-zeile"><div class="legende-ding"><code>-i enp0s3</code></div><div class="legende-text">die Karte wählen</div></div><div class="legende-zeile"><div class="legende-ding"><code>--mtu</code></div><div class="legende-text">die MTU melden, wie <code>tracepath</code></div></div></div>
+</section><h2 id="tracepath" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Weg und MTU: <code>tracepath</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ⑤ im <a href="#gesamtbild">Gesamtbild</a>, mit dem Werkzeug, das zusätzlich die Paketgröße prüft.</p>
+<p><code>ping</code> zum Webserver klappt, aber die Seite lädt nicht. Dann bleiben vielleicht nur die großen Pakete unterwegs hängen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 260" role="img" aria-label="tracepath auf der Strecke von pc1 zum Webserver. Bis zum Provider trägt jede Verbindung 1500 Byte, dahinter, etwa durch einen Tunnel, nur 1400. Ein ping mit 84 Byte kommt durch. Ein Paket einer Webseite mit 1500 Byte bleibt an der schmalen Stelle hängen. Der Provider meldet höchstens 1400 zurück; tracepath zeigt das als pmtu 1400.">
+<defs><marker id="pf1093g" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="22" font-size="11" fill="#C4CAD9">tracepath: Wo wird die Strecke zu schmal?</text>
+<rect x="20" y="40" width="100" height="44" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="70.0" y="67" font-weight="700">pc1</text>
+<rect x="200" y="40" width="110" height="44" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="255.0" y="67" font-weight="700">Router</text>
+<rect x="390" y="40" width="120" height="44" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="450.0" y="67" font-weight="700">Provider</text>
+<rect x="580" y="40" width="90" height="44" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="625.0" y="67" font-weight="700">Ziel</text>
+<text x="160" y="104" font-size="11" fill="#C4CAD9">MTU 1500</text>
+<text x="350" y="104" font-size="11" fill="#C4CAD9">MTU 1500</text>
+<text x="545" y="104" font-size="11" fill="#C9A24B">MTU 1400</text>
+<text x="340" y="133" font-size="11" fill="#C4CAD9">ping, 84 Byte: kommt durch</text>
+<text x="290" y="173" font-size="11" fill="#C4CAD9">Paket einer Webseite, 1500 Byte: bleibt hängen</text>
+<text x="260" y="228" font-size="11" fill="#C4CAD9">„höchstens 1400“ → tracepath zeigt pmtu 1400</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="120" y1="62" x2="200" y2="62" stroke="#C9A24B" stroke-width="8"/>
+<line x1="310" y1="62" x2="390" y2="62" stroke="#C9A24B" stroke-width="8"/>
+<line x1="510" y1="62" x2="580" y2="62" stroke="#C9A24B" stroke-width="3"/>
+<line x1="70" y1="140" x2="621" y2="140" stroke="#7FC8A9" marker-end="url(#pf1093g)"/>
+<line x1="70" y1="180" x2="506" y2="180" stroke="#E9AE93"/>
+<path d="M515 175 L525 185 M525 175 L515 185" stroke="#E9AE93"/>
+<path d="M450 210 L74 210" stroke="#C9A24B" marker-end="url(#pf1093g)"/>
+</g>
+</svg>
+<figcaption>Schritt ⑤ mit der Paketgröße: Die schmale Strecke hinter dem Provider trägt nur 1400 Byte. Ein kleiner <code>ping</code> merkt davon nichts.</figcaption>
+</figure>
+
+<p><strong><code>tracepath</code></strong> zeigt wie <code>traceroute</code> die Router auf dem Weg. Zusätzlich meldet es die <strong>kleinste MTU</strong> der Strecke, die <strong>Path MTU</strong> (pmtu) — und braucht dafür kein root.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Warum bleiben große Pakete hängen? — <a href="#mtu">MTU</a></li>
+<li>Wie finde ich die kleinste MTU der Strecke? — <a href="#pmtu">Path MTU</a></li>
+</ul>
+<h3 id="mtu">Warum große Pakete hängen bleiben</h3>
+<p>In der Grafik oben ist das die schmale Strecke hinter dem Provider. Die <strong>MTU</strong> (Maximum Transmission Unit) ist das größte Paket, das eine Verbindung am Stück trägt: bei Ethernet 1500 Byte, über manche Tunnel weniger. Ist irgendwo auf dem Weg die MTU kleiner, müssen große Pakete kleiner werden.</p>
+<p>Ein <code>ping</code> ist ein Brief von nur 84 Byte und passt durch jedes Postamt. Eine Webseite kommt aber in Paketen bis 1500 Byte. Nimmt ein Postamt unterwegs nur 1400 an und erfährt <code>pc1</code> das nicht, bleiben die großen Pakete liegen. Dann geht <code>ping</code>, die Verbindung steht — aber die Seite lädt nicht. Genau diese Stelle findet <code>tracepath</code>.</p>
+<h3 id="pmtu">Die Path MTU finden</h3>
+<p>In der Grafik oben ist das die Meldung „höchstens 1400“, die zurück zu <code>pc1</code> läuft.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>tracepath ZIEL</code></span></div><div class="befehl-text">Weg und Path MTU anzeigen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-n</code></span></div><div class="befehl-text">Adressen statt Namen zeigen (numeric)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-6</code></span></div><div class="befehl-text">IPv6 erzwingen, etwa <code>tracepath -6 www.example.org</code>; IPv6-Adressen erkennt <code>tracepath</code> auch selbst</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>tracepath6 ZIEL</code></span></div><div class="befehl-text">alter Befehl für IPv6, im Lernziel genannt, etwa <code>tracepath6 2001:db8:113::10</code></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tracepath -n www.example.org</span></span>
+<span class="t-zeile t-aus"> 1?: [LOCALHOST]                      pmtu 1500</span>
+<span class="t-zeile t-aus"> 1:  192.168.1.1                                           0.078ms</span>
+<span class="t-zeile t-aus"> 2:  198.51.100.1                                          0.013ms</span>
+<span class="t-zeile t-aus"> 3:  198.51.100.1                                          0.017ms pmtu 1400</span>
+<span class="t-zeile t-aus"> 3:  203.0.113.10                                          0.011ms reached</span>
+<span class="t-zeile t-aus">     Resume: pmtu 1400 hops 3 back 3</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>1?: [LOCALHOST] pmtu 1500</code></div><div class="legende-text">Start: eigene Karte, MTU 1500; das <code>?</code> heißt nur, dass <code>tracepath</code> die Hop-Nummer für den eigenen Rechner schätzt</div></div><div class="legende-zeile"><div class="legende-ding"><code>1:  192.168.1.1 …</code></div><div class="legende-text">erster Hop mit Laufzeit</div></div><div class="legende-zeile"><div class="legende-ding"><code>3:  198.51.100.1 … pmtu 1400</code></div><div class="legende-text">Die Probe für Hop 3 war zu groß: Der Provider-Router meldet „höchstens 1400 Byte“. <code>tracepath</code> verkleinert sie und probiert Hop 3 noch einmal — daher steht <code>3:</code> zweimal</div></div><div class="legende-zeile"><div class="legende-ding"><code>3:  203.0.113.10 … reached</code></div><div class="legende-text">Ziel erreicht</div></div><div class="legende-zeile"><div class="legende-ding"><code>Resume: pmtu 1400 hops 3 back 3</code></div><div class="legende-text">Ergebnis: kleinste MTU 1400, 3 Hops hin, 3 zurück</div></div></div>
+<ul>
+<li><strong>Die Schlusszeile ist der Grund, <code>tracepath</code> zu nehmen.</strong> Sie nennt die MTU, mit der die ganze Strecke funktioniert.</li>
+<li><strong><code>pmtu 1500</code></strong> hieße: alles in Ordnung. Ein kleinerer Wert zeigt, wo du nachsehen musst, wenn große Übertragungen hängen.</li>
+<li><strong>Abhilfe:</strong> Oft hilft es, die eigene MTU auf diesen Wert zu senken: <code>sudo ip link set dev enp0s3 mtu 1400</code> (<a href="#ip-link">ip link</a>).</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><strong><code>tracepath6</code> gibt es auf Debian 13 nicht mehr,</strong> obwohl das Lernziel ihn noch nennt. Dort nimmst du <code>tracepath</code> oder <code>tracepath -6</code>.</p>
+</blockquote>
+<h2 id="nc" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Ports von Hand: <code>nc</code> (netcat)</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ⑦ im <a href="#gesamtbild">Gesamtbild</a>: Kommt man vom Client an den Port des Dienstes?</p>
+<p>Der Webserver antwortet auf <code>ping</code>, doch der Browser meldet einen Fehler. Läuft dort überhaupt ein Dienst, und kommst du an seinen Port?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 270" role="img" aria-label="nc von pc1 an Port 1234 von nas. pc1 klingelt mit nc nas 1234 oder prüft mit nc -zv nas 1234. Auf nas wartet nc -l 1234 hinter der Tür. Drei mögliche Antworten: Die Tür öffnet sich, verbunden, mit -v succeeded. Die Tür wird zugeschlagen: Connection refused, dort lauscht niemand. Es bleibt still: nc hängt, vermutlich hält eine Firewall die Anfrage fest.">
+<defs><marker id="pf1093h" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="22" font-size="11" fill="#C4CAD9">nc: selbst an einer Wohnungstür klingeln</text>
+<rect x="20" y="50" width="200" height="70" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="120" y="72" font-weight="700">pc1</text>
+<text x="120" y="92" font-family="monospace" font-size="11.5">nc nas 1234</text>
+<text x="120" y="109" font-family="monospace" font-size="11.5">nc -zv nas 1234</text>
+<rect x="440" y="40" width="220" height="90" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="550" y="60" font-weight="700">nas</text>
+<rect x="460" y="70" width="180" height="48" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="550" y="90" font-size="11.5" font-weight="700">Tür: Port 1234</text>
+<text x="550" y="107" font-family="monospace" font-size="11.5">nc -l 1234</text>
+<rect x="20" y="170" width="200" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="120" y="194" font-size="11.5" font-weight="700">Tür öffnet sich</text>
+<text x="120" y="213" font-size="11" fill="#C4CAD9">verbunden · succeeded!</text>
+<rect x="240" y="170" width="200" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="340" y="194" font-size="11.5" font-weight="700">Tür zugeschlagen</text>
+<text x="340" y="213" font-family="monospace" font-size="11">Connection refused</text>
+<rect x="460" y="170" width="200" height="60" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="560" y="194" font-size="11.5" font-weight="700">alles still</text>
+<text x="560" y="213" font-size="11" fill="#C4CAD9">nc hängt: Firewall?</text>
+<text x="340" y="258" font-size="11" fill="#C4CAD9">Ohne -v meldet nc nichts; du liest es am Cursor ab.</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="220" y1="94" x2="456" y2="94" stroke="#E8EDF5" marker-end="url(#pf1093h)"/>
+</g>
+</svg>
+<figcaption>Schritt ⑦ vom Client aus: <code>pc1</code> klingelt an einem Port von <code>nas</code>. Unten die drei möglichen Antworten an der Tür.</figcaption>
+</figure>
+
+<p><strong><code>nc</code></strong> (netcat) baut von Hand eine <strong>TCP</strong>- oder <strong>UDP</strong>-Verbindung zu einem <strong>Port</strong> auf. So prüfst du, ob ein Dienst erreichbar ist, ohne sein Programm zu haben.</p>
+<p><code>nc</code> reicht durch, was du tippst und was zurückkommt. Mit <code>-l</code> (listen) lauscht es selbst auf einem Port. So kannst du auch zwei Rechner Text austauschen lassen. Im Vergleich klingelst du selbst an einer Wohnungstür. Öffnet jemand, steht die Verbindung. Wird die Tür sofort zugeschlagen, wohnt dort niemand. Bleibt alles still, hält dich vermutlich eine Firewall vor der Tür fest.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie rede ich von Hand mit einem Port? — <a href="#nc-verbinden">Verbinden</a></li>
+<li>Wie prüfe ich schnell, ob ein Port offen ist? — <a href="#nc-pruefen">Prüfen</a></li>
+</ul>
+<h3 id="nc-verbinden">Zwei Rechner verbinden</h3>
+<p>In der Grafik oben ist das der obere Weg: <code>pc1</code> klingelt, auf <code>nas</code> wartet <code>nc -l</code> hinter der Tür.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nc RECHNER PORT</code></span></div><div class="befehl-text">Verbindung zu PORT auf RECHNER aufbauen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nc -l PORT</code></span></div><div class="befehl-text">selbst auf PORT lauschen (listen)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-u</code></span></div><div class="befehl-text">UDP statt TCP</div></div></div>
+<p><strong>Ein kurzer Austausch</strong> (erwartete Ausgabe)</p>
+<p>Du brauchst zwei Terminals. Im ersten bist du per SSH auf <code>nas</code> angemeldet und lässt <code>nc</code> auf Port 1234 lauschen. Im zweiten verbindest du dich von <code>pc1</code> aus und tippst eine Zeile.</p>
+<p>Auf <code>nas</code>:</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nc -l 1234</span></span>
+<span class="t-zeile t-aus">Hallo nas, hier pc1</span></code></pre></div>
+<p>Auf <code>pc1</code>:</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nc nas 1234</span></span>
+<span class="t-zeile t-aus">Hallo nas, hier pc1</span></code></pre></div>
+<ul>
+<li><strong>Cursor bleibt auf <code>nas</code> stehen:</strong> <code>nas</code> wartet hinter der Tür, auf Port 1234.</li>
+<li><strong>Cursor bleibt auf <code>pc1</code> stehen:</strong> Das heißt hier: verbunden.</li>
+<li><strong>Deine Zeile auf <code>pc1</code> erscheint auf <code>nas</code>:</strong> Die Verbindung von <code>pc1</code> zu Port 1234 auf <code>nas</code> steht.</li>
+<li><strong>Woran du Erfolg erkennst:</strong> <code>nc</code> aus netcat-openbsd (Debian) meldet ohne Zusatz nicht, ob eine Verbindung zustande kommt. Du liest es am Cursor ab. Kommt der Prompt sofort zurück, wurde die Tür zugeschlagen: keine Verbindung. Bleibt der Cursor stehen, ist die Tür offen — oder eine Firewall hält dich fest. Den Unterschied zeigt erst <code>-v</code>.</li>
+<li><strong><code>Strg+C</code> auf <code>pc1</code>:</strong> beendet die Verbindung; <code>nc -l</code> auf <code>nas</code> endet mit.</li>
+</ul>
+<h3 id="nc-pruefen">Einen Port prüfen</h3>
+<p>In der Grafik oben sind das die drei möglichen Antworten an der Tür.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag erg-stoff erg-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-v</code></span><span class="merker-erg">Ergänzung</span></div><div class="befehl-text">Erfolg oder Fehler melden (verbose)</div></div><div class="befehl-eintrag erg-stoff erg-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-z</code></span><span class="merker-erg">Ergänzung</span></div><div class="befehl-text">nur prüfen, nichts senden (zero I/O)</div></div></div>
+<p>Zur Fehlersuche nimmst du deshalb meist <code>nc -zv</code>: <code>-v</code> meldet das Ergebnis, <code>-z</code> schickt nichts.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nc -zv www.example.org 80</span></span>
+<span class="t-zeile t-aus">Connection to www.example.org (203.0.113.10) 80 port [tcp/http] succeeded!</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nc -zv 192.168.1.1 53</span></span>
+<span class="t-zeile t-aus">Connection to 192.168.1.1 53 port [tcp/domain] succeeded!</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nc -zv nas 1234</span></span>
+<span class="t-zeile t-aus">nc: connect to nas (192.168.1.30) port 1234 (tcp) failed: Connection refused</span></code></pre></div>
+<ul>
+<li><strong><code>www.example.org</code>, Port 80 – <code>succeeded!</code>:</strong> Das ist Schritt ⑦ gegen den Webserver: Dort öffnet jemand die Tür. Lädt die Seite trotzdem nicht, liegt es am Programm selbst oder an der MTU (<a href="#tracepath"><code>tracepath</code></a>).</li>
+<li><strong><code>[tcp/http]</code>:</strong> der Dienstname zum Port, aus <code>/etc/services</code>.</li>
+<li><strong>Router, Port 53 – <code>succeeded!</code>:</strong> Der DNS-Dienst (<code>domain</code>) lauscht.</li>
+<li><strong><code>nas</code>, Port 1234 – <code>Connection refused</code>:</strong> Dort lauscht nichts mehr.</li>
+<li><strong>Hängt <code>nc</code> ohne Antwort:</strong> Vermutlich verwirft eine <strong>Firewall</strong> die Pakete still. <code>Strg+C</code> bricht ab.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei <code>nc</code>.</p>
+<ul>
+<li><strong><code>ncat</code> auf Rocky</strong> meldet Fehler auch ohne <code>-v</code> (⚠️ vor Einsatz verifizieren).</li>
+<li><strong>UDP gehört auf beide Seiten:</strong> <code>nc -u -l 1234</code> auf <code>nas</code>, <code>nc -u nas 1234</code> auf <code>pc1</code>.</li>
+<li><strong>Ports unter 1024:</strong> Zum Lauschen dort brauchst du <strong>root</strong> — <a href="a109_lt_01-grundlagen-der-internetprotokolle.html#ports">109.1 › Ports</a>.</li>
+<li><strong>Altes „traditional“ netcat:</strong> Es lauscht nur mit <code>nc -l -p 1234</code>.</li>
+</ul>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian liefert <code>nc</code> im Paket <code>netcat-openbsd</code>. Red Hat und Rocky liefern es im Paket <code>nmap-ncat</code> (Befehl <code>ncat</code>, <code>nc</code> ist ein Verweis darauf). Die Aufrufe oben gehen mit beiden. Sonderoptionen unterscheiden sich — im Zweifel <code>man nc</code>.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="programme-anhaengen-ergaenzung">Programme anhängen <span class="merker-erg">Ergänzung</span></h3>
+<p>Manche Fassungen hängen ein Programm an die Verbindung. Ebenso kannst du von Hand mit einem Webserver sprechen.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-e PROGRAMM</code></td>
+<td>was über die Verbindung kommt, geht an PROGRAMM</td>
+<td><code>-e /bin/bash</code></td>
+</tr>
+<tr>
+<td><code>nc RECHNER 80</code></td>
+<td>HTTP-Anfrage (Hypertext Transfer Protocol) von Hand tippen</td>
+<td><code>nc www.example.org 80</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>-e /bin/bash</code> ist eine Fernsteuerung ohne Kennwort und ohne Verschlüsselung — ein <strong>Sicherheitsrisiko</strong>. <code>netcat-openbsd</code> kennt <code>-e</code> gar nicht.</p>
+</blockquote>
+</section><h2 id="ss" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Wer lauscht wo: <code>ss</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ⑦ im <a href="#gesamtbild">Gesamtbild</a>, diesmal von der Seite des Servers: Läuft der Dienst, und an welcher Adresse lauscht er?</p>
+<p><code>nc</code> meldet <code>Connection refused</code>. Jetzt schaust du auf dem Server selbst nach: Läuft der Dienst überhaupt? Im Beispiel ist das <code>pc1</code>, auf dem der SSH-Dienst lauscht.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 260" role="img" aria-label="ss auf pc1 zeigt die Türen des Rechners. 0.0.0.0:22, sshd, LISTEN: offen für alle über IPv4, andere Rechner kommen herein. 127.0.0.1:323, chronyd, UNCONN: nur für Programme auf pc1, von außen kommt niemand hinein. Unten eine stehende Verbindung, ESTAB, vom Absender-Port 192.168.1.20:49556 zur Tür 192.168.1.30:22 auf nas.">
+<defs><marker id="pf1093i" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="22" font-size="11" fill="#C4CAD9">ss: Welche Türen hat dieser Rechner, und welche stehen offen?</text>
+<rect x="20" y="38" width="390" height="196" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="215" y="58" font-family="monospace" font-size="11.5">pc1: sudo ss -tulnp · ss -tn</text>
+<rect x="40" y="72" width="350" height="44" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="215" y="90" font-family="monospace" font-size="11.5">0.0.0.0:22  sshd  LISTEN</text>
+<text x="215" y="107" font-size="11" fill="#C4CAD9">offen für alle (IPv4)</text>
+<rect x="40" y="124" width="350" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="215" y="142" font-family="monospace" font-size="11.5">127.0.0.1:323  chronyd  UNCONN</text>
+<text x="215" y="159" font-size="11" fill="#C4CAD9">nur für Programme auf pc1</text>
+<rect x="40" y="178" width="350" height="44" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="215" y="196" font-family="monospace" font-size="11.5">192.168.1.20:49556</text>
+<text x="215" y="213" font-size="11" fill="#C4CAD9">Absender-Port einer Verbindung</text>
+<rect x="470" y="72" width="190" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="565" y="92" font-size="11.5" font-weight="700">andere Rechner</text>
+<text x="565" y="108" font-size="11" fill="#C4CAD9">im Netz</text>
+<rect x="470" y="178" width="190" height="44" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="565" y="196" font-size="11.5" font-weight="700">nas</text>
+<text x="565" y="213" font-family="monospace" font-size="11">192.168.1.30:22</text>
+<text x="430" y="194" font-family="monospace" font-size="10.5" fill="#7FC8A9">ESTAB</text>
+<text x="340" y="252" font-size="11" fill="#C4CAD9">Die Adresse vor dem Port entscheidet, wer die Tür erreicht.</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="470" y1="94" x2="394" y2="94" stroke="#E9AE93" marker-end="url(#pf1093i)"/>
+<line x1="470" y1="108" x2="412" y2="140" stroke="#C4CAD9" stroke-dasharray="5 4"/>
+<path d="M419 131 L429 141 M429 131 L419 141" stroke="#C4CAD9"/>
+<line x1="390" y1="200" x2="466" y2="200" stroke="#7FC8A9" marker-end="url(#pf1093i)"/>
+</g>
+</svg>
+<figcaption>Schritt ⑦ von der Seite des Servers: Hinter welcher Tür wartet ein Dienst, und für wen ist sie offen? Unten eine stehende Verbindung zu <code>nas</code>.</figcaption>
+</figure>
+
+<p>Ein <strong>Socket</strong> ist ein Endpunkt einer Verbindung: Adresse plus Port. <strong><code>ss</code></strong> (socket statistics, aus iproute2) listet die Sockets auf — so siehst du, ob und wo ein Dienst <strong>lauscht</strong> (listening).</p>
+<p>Mit <code>nc</code> hast du vom Client aus an der Tür geklingelt. Jetzt schaust du auf dem Server selbst nach, ob jemand hinter der Tür wohnt. Ein Dienst, der auf Anfragen wartet, hat einen <strong>lauschenden</strong> Socket. Wichtig ist auch, <strong>an welcher Adresse</strong> er lauscht. Davon hängt ab, wer ihn erreicht: alle im Netz oder nur Programme auf demselben Rechner.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Was lauscht auf diesem Rechner? — <a href="#ss-lauschen">Lauschende Sockets</a></li>
+<li>Wer erreicht den Dienst? — <a href="#ss-adresse">Die Adresse</a></li>
+<li>Welche Verbindungen stehen gerade? — <a href="#ss-verbindungen">Verbindungen</a></li>
+</ul>
+<h3 id="ss-lauschen">Was lauscht hier?</h3>
+<p>In der Grafik oben sind das die Türen von <code>pc1</code>, hinter denen ein Dienst wartet.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-t</code></span></div><div class="befehl-text">TCP</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-u</code></span></div><div class="befehl-text">UDP</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-l</code></span></div><div class="befehl-text">nur lauschende Sockets</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-n</code></span></div><div class="befehl-text">Zahlen statt Namen: <code>22</code> statt <code>ssh</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-p</code></span></div><div class="befehl-text">Prozess, dem der Socket gehört</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ss -tulnp</code></span></div><div class="befehl-text">die übliche Frage: Was lauscht auf diesem Rechner?</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ss -tulnp</span></span>
+<span class="t-zeile t-aus">Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess</span>
+<span class="t-zeile t-aus">udp   UNCONN 0      0          127.0.0.1:323       0.0.0.0:*    users:((&quot;chronyd&quot;,pid=15503,fd=3))</span>
+<span class="t-zeile t-aus">tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:((&quot;sshd&quot;,pid=15498,fd=3))</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Spalte</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Netid</code></div><div class="legende-text"><code>tcp</code> oder <code>udp</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>State</code></div><div class="legende-text"><code>LISTEN</code>: lauscht · <code>ESTAB</code>: Verbindung steht (established) · <code>UNCONN</code>: UDP ohne Verbindung, bei lauschenden UDP-Diensten üblich</div></div><div class="legende-zeile"><div class="legende-ding"><code>Recv-Q</code>, <code>Send-Q</code></div><div class="legende-text">Warteschlangen (Ergänzung)</div></div><div class="legende-zeile"><div class="legende-ding"><code>Local Address:Port</code></div><div class="legende-text">eigene Adresse und Port: <code>0.0.0.0:22</code> = an allen IPv4-Adressen, Port 22</div></div><div class="legende-zeile"><div class="legende-ding"><code>Peer Address:Port</code></div><div class="legende-text">Gegenstelle; <code>0.0.0.0:*</code> = noch keine</div></div><div class="legende-zeile"><div class="legende-ding"><code>Process</code></div><div class="legende-text">Programm und PID (Prozessnummer); <code>fd=</code> ist eine interne Nummer, kein Prüfungsstoff. <code>ss</code> schreibt den Kopf wirklich ohne Leerzeichen als <code>Peer Address:PortProcess</code></div></div></div>
+<ul>
+<li><strong><code>tcp LISTEN … 0.0.0.0:22 … sshd</code>:</strong> Der SSH-Dienst lauscht an allen IPv4-Adressen auf Port 22.</li>
+<li><strong><code>udp UNCONN … 127.0.0.1:323 … chronyd</code>:</strong> Der Zeitdienst (<a href="a108_lt_01-systemzeit-verwalten.html">Lernziel 108.1</a>) lauscht nur für diesen Rechner.</li>
+</ul>
+<h3 id="ss-adresse">Wer den Dienst erreicht</h3>
+<p>In der Grafik oben ist das der Unterschied zwischen der Tür für alle (<code>0.0.0.0</code>) und der Tür nur nach innen (<code>127.0.0.1</code>).</p>
+<p>An welcher Adresse ein Dienst lauscht, entscheidet, wer ihn erreicht:</p>
+<div class="legende"><div class="legende-kopf"><span>Local Address</span><span>erreichbar für</span></div><div class="legende-zeile"><div class="legende-ding"><code>0.0.0.0:22</code></div><div class="legende-text">alle über IPv4</div></div><div class="legende-zeile"><div class="legende-ding"><code>[::]:22</code></div><div class="legende-text">alle, aber nur über IPv6</div></div><div class="legende-zeile"><div class="legende-ding"><code>*:22</code></div><div class="legende-text">alle über IPv4 und IPv6</div></div><div class="legende-zeile"><div class="legende-ding"><code>127.0.0.1:25</code>, <code>[::1]:25</code></div><div class="legende-text">nur Programme auf diesem Rechner</div></div></div>
+<p><strong>Schritt ⑦ auf dem Server entscheiden</strong> (mit <code>ss -tln</code>):</p>
+<ul>
+<li><strong>Der Port fehlt:</strong> Der Dienst läuft nicht. Starte ihn.</li>
+<li><strong>Der Port steht mit <code>127.0.0.1</code>:</strong> Die Tür öffnet sich nur für Programme im eigenen Haus. Von außen meldet <code>nc -v</code> dann „Connection refused“. Stell in der Konfiguration des Dienstes eine Adresse für alle ein.</li>
+<li><strong>Der Port steht mit <code>0.0.0.0</code> oder <code>*</code>, aber <code>nc</code> von außen hängt:</strong> Etwas fängt die Anfragen vorher ab — meist eine Firewall.</li>
+</ul>
+<h3 id="ss-verbindungen">Bestehende Verbindungen</h3>
+<p>In der Grafik oben ist das die Linie von <code>pc1</code> zur Tür von <code>nas</code>: eine stehende Verbindung.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>-a</code></span></div><div class="befehl-text">alle: lauschende und verbundene, etwa <code>ss -ta</code> (zum Nachschlagen)</div></div></div>
+<p>Ohne <code>-l</code> siehst du die Verbindungen, die gerade stehen. <code>-t</code> und <code>-n</code> halten die Liste kurz.</p>
+<!--lab (sleep 60 | nc nas 22 >/dev/null 2>&1 &) ; sleep 1-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ss -tn</span></span>
+<span class="t-zeile t-aus">State Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess</span>
+<span class="t-zeile t-aus">ESTAB 0      0       192.168.1.20:49556 192.168.1.30:22</span></code></pre></div>
+<ul>
+<li><strong><code>ESTAB</code>:</strong> Eine Verbindung von <code>pc1</code> zum SSH-Dienst auf <code>nas</code> steht.</li>
+<li><strong><code>192.168.1.20:49556</code>:</strong> lokal ein hoher Absender-Port.</li>
+<li><strong><code>192.168.1.30:22</code>:</strong> die Gegenstelle.</li>
+<li><strong>Einen Port herausfiltern:</strong> <code>ss -tln | grep ':22'</code>.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>ss -tulnp</code> = TCP, UDP, lauschend, Zahlen, Prozess. <code>0.0.0.0:PORT</code> = alle IPv4-Adressen, <code>*:PORT</code> = IPv4 und IPv6, <code>127.0.0.1:PORT</code> = nur lokal.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><strong><code>-p</code> zeigt fremde Prozesse nur für root</strong> (<code>sudo</code>). Ohne root bleibt die Spalte <code>Process</code> bei fremden Diensten leer.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="warteschlangen-und-lsof-ergaenzung">Warteschlangen und <code>lsof</code> <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Begriff / Aufruf</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>Recv-Q</code> · <code>Send-Q</code></div><div class="legende-text">Bytes, die das Programm noch nicht abgeholt bzw. die Gegenstelle noch nicht bestätigt hat</div></div><div class="legende-zeile"><div class="legende-ding">… bei lauschenden Sockets</div><div class="legende-text">Länge der Warteschlange für neue Verbindungen</div></div><div class="legende-zeile"><div class="legende-ding"><code>sudo lsof -Pi :22</code></div><div class="legende-text">welches Programm einen Port belegt (Lernziel 110.1)</div></div></div>
+</section><h2 id="hostname" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Der Rechnername: <code>hostname</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Kein eigener Schritt — aber bei der Fehlersuche willst du wissen, auf welchem Rechner du gerade tippst.</p>
+<p>Du hast zwei Terminals offen und willst auf <code>nas</code> etwas umstellen. Bist du im richtigen?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 200" role="img" aria-label="Zwei Terminals. Im ersten tippst du auf pc1: hostname antwortet pc1. Im zweiten bist du per SSH auf nas angemeldet: hostname antwortet nas. sudo hostname NAME setzt den Namen nur bis zum Neustart; den dauerhaften Namen erklärt 109.2.">
+<defs><marker id="pf1093j" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="22" font-size="11" fill="#C4CAD9">hostname: Auf welchem Rechner tippe ich gerade?</text>
+<rect x="20" y="40" width="300" height="100" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="170" y="60" font-size="11" fill="#C4CAD9">Terminal 1</text>
+<text x="170" y="90" font-family="monospace">$ hostname</text>
+<text x="170" y="115" font-family="monospace" font-weight="700">pc1</text>
+<rect x="360" y="40" width="300" height="100" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="510" y="60" font-size="11" fill="#C4CAD9">Terminal 2: per SSH auf nas</text>
+<text x="510" y="90" font-family="monospace">$ hostname</text>
+<text x="510" y="115" font-family="monospace" font-weight="700">nas</text>
+<text x="340" y="175" font-size="11" fill="#C4CAD9">sudo hostname NAME setzt den Namen bis zum Neustart (dauerhaft: 109.2)</text>
+</g>
+<g stroke-width="2" fill="none">
+</g>
+</svg>
+<figcaption>Kein eigener Schritt: <code>hostname</code> sagt dir, in welchem Terminal du auf welchem Rechner bist.</figcaption>
+</figure>
+
+<p><strong><code>hostname</code></strong> zeigt den <strong>Namen des Rechners</strong>. So weißt du immer, wo der nächste Befehl läuft.</p>
+<p>Das Kapitel beantwortet eine Frage:</p>
+<ul>
+<li>Auf welchem Rechner tippe ich, und wie setze ich den Namen? — <a href="#hostname-zeigen">Rechnername</a></li>
+</ul>
+<h3 id="hostname-zeigen">Den Namen zeigen und setzen</h3>
+<p>In der Grafik oben ist das die Antwort in jedem der zwei Terminals.</p>
+<p>Bei der Fehlersuche hast du oft mehrere Terminals offen, eines etwa per SSH auf <code>nas</code>. Ein Blick auf den Namen sagt, in welchem Terminal du gerade bist. Setzen kann <code>hostname</code> den Namen auch — aber nur bis zum Neustart. Den dauerhaften Namen und <code>hostnamectl</code> erklärt <a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#hostname">109.2 › Rechnername</a>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>hostname</code></span></div><div class="befehl-text">Namen anzeigen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>hostname NAME</code></span></div><div class="befehl-text">Namen setzen, bis zum Neustart, etwa <code>sudo hostname pc2</code></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">hostname</span></span>
+<span class="t-zeile t-aus">pc1</span></code></pre></div>
+<ul>
+<li><strong><code>pc1</code>:</strong> Du tippst auf <code>pc1</code>, nicht auf <code>nas</code>.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei <code>hostname</code>.</p>
+<ul>
+<li><strong>Setzen nur als root</strong> (<code>sudo</code>).</li>
+<li><strong>Nach <code>sudo hostname NAME</code> zeigt der Prompt noch den alten Namen.</strong> Die Shell liest ihn nur beim Start; eine neue Shell zeigt den neuen.</li>
+<li><strong>Nach dem Neustart ist der alte Name zurück,</strong> solange er nicht dauerhaft eingetragen ist.</li>
+</ul>
+</blockquote>
+<h2 id="net-tools" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Die alten Befehle: net-tools</span></h2>
+<p><strong>Wo wir stehen.</strong> Die Schritte ①–③ und ⑦ im <a href="#gesamtbild">Gesamtbild</a>, mit den Werkzeugen von früher. Das Lernziel verlangt <strong>Kenntnis</strong>: lesen und zuordnen können.</p>
+<p>Eine ältere Anleitung sagt <code>ifconfig</code> und <code>route</code>, doch auf deinem Rechner fehlen die Befehle, oder ihre Ausgabe sieht anders aus als bei <code>ip</code>. Dann musst du sie ins Heutige übersetzen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 270" role="img" aria-label="Die alten Befehle aus net-tools links, ihre Nachfolger aus iproute2 rechts. ifconfig gehört zu ip link und ip address, Schritte 1 und 2. route und netstat -r gehören zu ip route, Schritt 3. netstat -tulnp gehört zu ss -tulnp, Schritt 7. Zum Ändern: route add default gw wird zu ip route add default via.">
+<defs><marker id="pf1093k" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="22" font-size="11" fill="#C4CAD9">Alt und neu: net-tools und iproute2</text>
+<text x="140" y="46" font-size="11" fill="#C4CAD9">net-tools (veraltet)</text>
+<text x="500" y="46" font-size="11" fill="#7FC8A9">iproute2 (heute)</text>
+<rect x="20" y="60" width="240" height="38" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="140" y="84" font-family="monospace" font-size="11.5">ifconfig</text>
+<rect x="360" y="60" width="300" height="38" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="510" y="84" font-family="monospace" font-size="11.5">ip link · ip address  (① ②)</text>
+<rect x="20" y="110" width="240" height="38" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="140" y="134" font-family="monospace" font-size="11.5">route · netstat -r</text>
+<rect x="360" y="110" width="300" height="38" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="510" y="134" font-family="monospace" font-size="11.5">ip route  (③)</text>
+<rect x="20" y="160" width="240" height="38" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="140" y="184" font-family="monospace" font-size="11.5">netstat -tulnp</text>
+<rect x="360" y="160" width="300" height="38" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="510" y="184" font-family="monospace" font-size="11.5">ss -tulnp  (⑦)</text>
+<rect x="20" y="215" width="640" height="38" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="340" y="239" font-family="monospace" font-size="11.5">route add default gw 192.168.1.1  →  ip route add default via 192.168.1.1</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="260" y1="79" x2="356" y2="79" stroke="#C4CAD9" marker-end="url(#pf1093k)"/>
+<line x1="260" y1="129" x2="356" y2="129" stroke="#C4CAD9" marker-end="url(#pf1093k)"/>
+<line x1="260" y1="179" x2="356" y2="179" stroke="#C4CAD9" marker-end="url(#pf1093k)"/>
+</g>
+</svg>
+<figcaption>Links die alten Befehle, rechts ihre Nachfolger mit den Schritten, die sie prüfen. Unten der wichtigste Unterschied beim Ändern: <code>gw</code> wird zu <code>via</code>.</figcaption>
+</figure>
+
+<p>Vor iproute2 gab es das Paket <strong>net-tools</strong> mit <strong><code>ifconfig</code></strong>, <strong><code>route</code></strong> und <strong><code>netstat</code></strong>. Es gilt als veraltet, steht aber in älteren Anleitungen und Skripten überall.</p>
+<p>net-tools kann mit vielen neueren Netzfunktionen nicht umgehen. Auf neuen Systemen ist es oft gar nicht installiert. Trotzdem begegnet es dir ständig, sobald du eine ältere Anleitung liest. Darum musst du jeden alten Befehl seinem Nachfolger zuordnen können: <code>ifconfig</code> gehört zu <code>ip address</code> und <code>ip link</code>, <code>route</code> zu <code>ip route</code>, <code>netstat</code> zu <code>ss</code>.</p>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Wie lese ich <code>ifconfig</code>? — <a href="#ifconfig">ifconfig</a></li>
+<li>Wie lese ich die Routingtabelle mit <code>route</code> und <code>netstat -r</code>? — <a href="#route-netstat">route</a></li>
+<li>Wie zeige ich lauschende Sockets mit <code>netstat</code>? — <a href="#netstat">netstat</a></li>
+<li>Wie ändere ich mit den alten Befehlen? — <a href="#net-tools-aendern">Ändern</a></li>
+</ul>
+<h3 id="ifconfig"><code>ifconfig</code> lesen</h3>
+<p>In der Grafik oben ist das die erste Zeile: <code>ifconfig</code> statt <code>ip link</code> und <code>ip address</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ifconfig</code></span></div><div class="befehl-text">eingeschaltete Schnittstellen zeigen; entspricht <code>ip address</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ifconfig -a</code></span></div><div class="befehl-text">alle Schnittstellen, auch abgeschaltete; entspricht <code>ip address</code></div></div></div>
+<!--lab sudo ip route flush dev enp0s3; sudo ip route add 192.168.1.0/24 dev enp0s3 proto kernel scope link src 192.168.1.20 metric 100; sudo ip route add default via 192.168.1.1 dev enp0s3 proto dhcp src 192.168.1.20 metric 100-->
+
+<p>Ohne Argument zeigt <code>ifconfig</code> die eingeschalteten Schnittstellen, mit <code>-a</code> alle. Hier nur <code>enp0s3</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ifconfig enp0s3</span></span>
+<span class="t-zeile t-aus">enp0s3: flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST&gt;  mtu 1500</span>
+<span class="t-zeile t-aus">        inet 192.168.1.20  netmask 255.255.255.0  broadcast 192.168.1.255</span>
+<span class="t-zeile t-aus">        ether 52:54:00:12:34:56  txqueuelen 1000  (Ethernet)</span>
+<span class="t-zeile t-aus">        RX packets 243  bytes 23548 (23.5 KB)</span>
+<span class="t-zeile t-aus">        RX errors 0  dropped 0  overruns 0  frame 0</span>
+<span class="t-zeile t-aus">        TX packets 272  bytes 27810 (27.8 KB)</span>
+<span class="t-zeile t-aus">        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil</span><span>entspricht bei ip</span></div><div class="legende-zeile"><div class="legende-ding"><code>flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST&gt;</code></div><div class="legende-text">Zustand wie bei <code>ip link</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>inet 192.168.1.20  netmask 255.255.255.0  broadcast 192.168.1.255</code></div><div class="legende-text"><code>inet 192.168.1.20/24 brd …</code>; die Maske steht dezimal</div></div><div class="legende-zeile"><div class="legende-ding"><code>ether 52:54:00:12:34:56</code></div><div class="legende-text"><code>link/ether</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>RX packets</code> · <code>TX packets</code></div><div class="legende-text">empfangene · gesendete Pakete (receive · transmit)</div></div></div>
+<ul>
+<li><strong><code>errors</code> und <code>dropped</code> bei <code>0</code>:</strong> normal.</li>
+<li><strong><code>errors</code> oder <code>dropped</code> steigen, während du zusiehst:</strong> Oft ist Kabel oder Karte schuld.</li>
+</ul>
+<h3 id="route-netstat">Die Routingtabelle mit <code>route</code> und <code>netstat -r</code></h3>
+<p>In der Grafik oben ist das die zweite Zeile: <code>route</code> und <code>netstat -r</code> statt <code>ip route</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>route</code> · <code>netstat -r</code></span></div><div class="befehl-text">Routingtabelle zeigen; entspricht <code>ip route</code></div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>route -6</code> · <code>netstat -6r</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">IPv6-Routingtabelle zeigen; entspricht <code>ip -6 route</code></div></div></div>
+<p><strong>Praxis 1: die Routingtabelle mit <code>route</code> und <code>netstat -r</code></strong></p>
+<p>Beide zeigen dieselbe Tabelle.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">route</span></span>
+<span class="t-zeile t-aus">Kernel IP routing table</span>
+<span class="t-zeile t-aus">Destination     Gateway         Genmask         Flags Metric Ref    Use Iface</span>
+<span class="t-zeile t-aus">default         192.168.1.1     0.0.0.0         UG    100    0        0 enp0s3</span>
+<span class="t-zeile t-aus">192.168.1.0     0.0.0.0         255.255.255.0   U     100    0        0 enp0s3</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">netstat -r</span></span>
+<span class="t-zeile t-aus">Kernel IP routing table</span>
+<span class="t-zeile t-aus">Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface</span>
+<span class="t-zeile t-aus">default         192.168.1.1     0.0.0.0         UG        0 0          0 enp0s3</span>
+<span class="t-zeile t-aus">192.168.1.0     0.0.0.0         255.255.255.0   U         0 0          0 enp0s3</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Spalte</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Destination</code> · <code>Genmask</code></div><div class="legende-text">Zielnetz · Maske, dezimal; <code>default</code> mit <code>0.0.0.0</code> = Default-Route</div></div><div class="legende-zeile"><div class="legende-ding"><code>Gateway</code></div><div class="legende-text">Router; <code>0.0.0.0</code> = direkt erreichbar</div></div><div class="legende-zeile"><div class="legende-ding"><code>Flags</code></div><div class="legende-text"><code>U</code> = Route aktiv (up), <code>G</code> = über ein Gateway</div></div><div class="legende-zeile"><div class="legende-ding"><code>Metric</code> · <code>Iface</code></div><div class="legende-text">Rang · Karte (interface)</div></div><div class="legende-zeile"><div class="legende-ding"><code>MSS</code>, <code>Window</code>, <code>irtt</code></div><div class="legende-text">nur bei <code>netstat -r</code>, statt <code>Metric</code> (Ergänzung)</div></div></div>
+<ul>
+<li><strong><code>default … 192.168.1.1 … UG</code>:</strong> die Default-Route über den Router.</li>
+<li><strong><code>192.168.1.0 … 0.0.0.0 … U</code>:</strong> das eigene Netz, direkt erreichbar.</li>
+<li><strong><code>netstat -r</code></strong> zeigt statt <code>Metric</code> die Spalten <code>MSS</code>, <code>Window</code> und <code>irtt</code> (Ergänzung).</li>
+</ul>
+<p><strong>Praxis 2: die IPv6-Tabelle mit <code>route -6</code></strong> (erwartete Ausgabe, gekürzt)</p>
+<p><code>route -6</code> und <code>netstat -6r</code> zeigen die IPv6-Tabelle.</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">route -6</span></span>
+<span class="t-zeile t-aus">Kernel IPv6 routing table</span>
+<span class="t-zeile t-aus">Destination                    Next Hop                   Flag Met Ref Use If</span>
+<span class="t-zeile t-aus">2001:db8:0:1::/64              [::]                       U    100 1     0 enp0s3</span>
+<span class="t-zeile t-aus">fe80::/64                      [::]                       U    1024 1    0 enp0s3</span>
+<span class="t-zeile t-aus">[::]/0                         fe80::1                    UG   100 1     0 enp0s3</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<ul>
+<li><strong>Ziele mit Präfixlänge:</strong> Eine Spalte <code>Genmask</code> gibt es hier nicht.</li>
+<li><strong><code>[::]/0</code>:</strong> die Default-Route.</li>
+<li><strong><code>[::]</code> als Next Hop:</strong> direkt erreichbar.</li>
+<li>⚠️ vor Einsatz verifizieren (Spaltenbreiten, Flags: aus Router-Ankündigungen gelernte Routen können etwa <code>UAe</code> zeigen).</li>
+</ul>
+<h3 id="netstat">Sockets mit <code>netstat</code></h3>
+<p>In der Grafik oben ist das die dritte Zeile: <code>netstat</code> statt <code>ss</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>netstat -tulnp</code></span></div><div class="befehl-text">lauschende Sockets mit Prozess; entspricht <code>ss -tulnp</code></div></div></div>
+<p><code>netstat</code> kennt dieselben Optionen wie <code>ss</code>; <code>netstat -tulnp</code> ist das alte <code>ss -tulnp</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo netstat -tulnp</span></span>
+<span class="t-zeile t-aus">Active Internet connections (only servers)</span>
+<span class="t-zeile t-aus">Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name</span>
+<span class="t-zeile t-aus">tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      15498/sshd: /usr/sb</span>
+<span class="t-zeile t-aus">udp        0      0 127.0.0.1:323           0.0.0.0:*                           15503/chronyd</span></code></pre></div>
+<ul>
+<li><strong><code>0.0.0.0:22 … LISTEN … 15498/sshd: /usr/sb</code>:</strong> Der SSH-Dienst lauscht an allen IPv4-Adressen. Den Programmnamen kürzt <code>netstat</code> auf wenige Zeichen.</li>
+<li><strong><code>127.0.0.1:323 … 15503/chronyd</code>:</strong> Der Zeitdienst lauscht nur lokal.</li>
+</ul>
+<h3 id="net-tools-aendern">Mit den alten Befehlen ändern</h3>
+<p>In der Grafik oben ist das die unterste Zeile: Auch zum Ändern gibt es je einen alten Befehl. Die Befehle der rechten Spalte zeigen die Kapitel <a href="#ip-link">ip link</a>, <a href="#ip-address">ip address</a> und <a href="#routen">Routen</a> mit Beispielen.</p>
+<p>Ändern (root):</p>
+<div class="legende"><div class="legende-kopf"><span>net-tools</span><span>iproute2</span></div><div class="legende-zeile"><div class="legende-ding"><code>ifconfig enp0s3 192.168.1.20 netmask 255.255.255.0</code> oder <code>ifconfig enp0s3 192.168.1.20/24</code></div><div class="legende-text"><code>ip address add 192.168.1.20/24 dev enp0s3</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>ifconfig enp0s3 down</code> · <code>up</code></div><div class="legende-text"><code>ip link set dev enp0s3 down</code> · <code>up</code></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>ifconfig enp0s3 add 2001:db8:0:1::21/64</code></div><div class="legende-text"><code>ip address add 2001:db8:0:1::21/64 dev enp0s3</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>ifconfig enp0s3 mtu 1400</code></div><div class="legende-text"><code>ip link set dev enp0s3 mtu 1400</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>route add default gw 192.168.1.1</code></div><div class="legende-text"><code>ip route add default via 192.168.1.1</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>route add -net 10.20.30.0/24 gw 192.168.1.30</code></div><div class="legende-text"><code>ip route add 10.20.30.0/24 via 192.168.1.30</code></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>route -6 add 2001:db8:5::/64 gw 2001:db8:0:1::1</code> · <code>del</code></div><div class="legende-text"><code>ip -6 route add 2001:db8:5::/64 via 2001:db8:0:1::1</code> · <code>del</code> <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>ifconfig</code> → <code>ip address</code>/<code>ip link</code>, <code>route</code> → <code>ip route</code>, <code>netstat</code> → <code>ss</code>. Bei <code>route</code> heißt das Gateway <code>gw</code>, bei <code>ip</code> <code>via</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei net-tools.</p>
+<ul>
+<li><strong><code>ifconfig enp0s3 ADRESSE</code> ersetzt</strong> die IPv4-Adresse. <code>ip address add</code> <strong>fügt hinzu</strong>.</li>
+<li><strong>Bei <code>route</code> heißt das Gateway <code>gw</code>,</strong> nicht <code>via</code>.</li>
+<li><strong>IPv6 mit <code>ifconfig</code> nur mit <code>add</code>.</strong></li>
+<li><strong>In der Spalte <code>Gateway</code></strong> stehen Namen statt Adressen, wo <code>/etc/hosts</code> oder DNS sie kennen.</li>
+</ul>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> <code>net-tools</code> und <code>traceroute</code> sind oft nicht installiert (<code>apt install net-tools traceroute</code> bzw. <code>dnf install net-tools traceroute</code>). <code>ip</code> und <code>ss</code> sind meist da. <code>ping</code> und <code>tracepath</code> stecken bei Debian in eigenen Paketen (<code>iputils-ping</code>, <code>iputils-tracepath</code>) und können in Minimal-Installationen fehlen. ⚠️ vor Einsatz verifizieren (Debian 13, Rocky 10).</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-flags-ergaenzung">Weitere Flags <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Aufruf / Flag</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>route -n</code> · <code>netstat -rn</code></div><div class="legende-text">Adressen statt Namen; wartet nicht auf DNS — praktisch, wenn gerade die Namensauflösung klemmt</div></div><div class="legende-zeile"><div class="legende-ding"><code>!</code> bei <code>route -6</code></div><div class="legende-text">Sperrroute: Ziele sind bewusst nicht erreichbar</div></div></div>
+</section><section class="erg-stoff erg-abschnitt"><h3 id="pakete-mitschneiden-ergaenzung">Pakete mitschneiden <span class="merker-erg">Ergänzung</span></h3>
+<p><strong><code>tcpdump</code></strong> und <strong>Wireshark</strong> zeichnen die Pakete auf, die eine Karte sendet und empfängt. Sie helfen bei schwierigen Fällen, gehören aber nicht zum Lernziel.</p>
+</section><h2 id="nicht-verwechseln" class="kapitel"><span class="tag" aria-hidden="true">14</span><span class="kapitel-text">Nicht verwechseln</span></h2>
+<p>Diese Paare aus den Kapiteln verwechselt man leicht. Die zwei wichtigsten — <code>traceroute</code> und <code>tracepath</code>, <code>ss</code> und <code>nc</code> — stehen schon im <a href="#wer-ist-wer">Gesamtbild</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ip</code> und <code>ifconfig</code>/<code>route</code>/<code>netstat</code></td>
+<td>iproute2, aktuell, kann alles</td>
+<td>net-tools, veraltet, oft nicht installiert</td>
+</tr>
+<tr>
+<td><code>ip route add … via GW</code> und <code>route add … gw GW</code></td>
+<td>iproute2: <code>via</code></td>
+<td>net-tools: <code>gw</code></td>
+</tr>
+<tr>
+<td>keine Antwort auf <code>ping</code> und „Rechner aus“</td>
+<td>ICMP-Echo kam nicht zurück</td>
+<td>Rechner kann trotzdem laufen: ICMP gefiltert; erst Schritt ⑦ entscheidet</td>
+</tr>
+<tr>
+<td><code>ip … down</code> und <code>ifdown</code></td>
+<td>schaltet nur die Karte, bis zum Neustart</td>
+<td>ifupdown, nach <code>/etc/network/interfaces</code> (<a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#ifupdown">109.2</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">15</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl oder eine Option tippst. Kern verlangt das Lernziel, Plus gehört zum Alltag und wird ebenso gelernt; Plus-Zeilen sind farbig hinterlegt. Jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a109_ka_03-grundlegende-netzwerk-fehlersuche.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Welcher Befehl wofür · Alt und neu · Zahlen und Regeln · Fallen</summary>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ip link show [dev IF]</code></td>
+<td>Schnittstellen, Zustand, MTU, MAC</td>
+<td><a href="#ip-link">ip link</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ip link set dev IF up\|down</code></td>
+<td>Schnittstelle ein- und ausschalten</td>
+<td><a href="#ip-link">ip link</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ip link set dev IF mtu N</code></td>
+<td>MTU setzen</td>
+<td><a href="#ip-link">ip link</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>ip address show</code> · <code>ip a</code></td>
+<td>Adressen je Schnittstelle</td>
+<td><a href="#ip-address">ip address</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ip address add\|del ADR/PRÄFIX dev IF</code></td>
+<td>Adresse hinzufügen · entfernen (IPv4 und IPv6)</td>
+<td><a href="#ip-address">ip address</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ip route show</code> · <code>ip route</code> · <code>ip r</code></td>
+<td>Routingtabelle</td>
+<td><a href="#routen">Routen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ip route add\|del NETZ/PRÄFIX via GW</code></td>
+<td>Route hinzufügen · löschen</td>
+<td><a href="#routen">Routen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ip route add default via GW</code></td>
+<td>Default-Route setzen</td>
+<td><a href="#routen">Routen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ip -6 route</code></td>
+<td>IPv6-Routingtabelle</td>
+<td><a href="#routen">Routen</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ip OBJEKT help</code> · <code>man ip-route</code></td>
+<td>Kurzhilfe · Handbuchseite je Objekt</td>
+<td><a href="#ip">ip</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ls /sys/class/net</code></td>
+<td>Schnittstellen als Verzeichnisse</td>
+<td><a href="#ip-link">ip link</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>ping -c N ZIEL</code> · <code>ping6</code></td>
+<td>Erreichbarkeit per ICMP-Echo, N Pakete</td>
+<td><a href="#ping">ping</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>traceroute ZIEL</code> · <code>traceroute6</code></td>
+<td>Router auf dem Weg</td>
+<td><a href="#traceroute">traceroute</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>traceroute -I</code> · <code>traceroute -T -p PORT</code></td>
+<td>mit ICMP · mit TCP an einen Port (<code>-T</code> nur als root)</td>
+<td><a href="#traceroute">traceroute</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>tracepath ZIEL</code> · <code>tracepath6</code></td>
+<td>Weg und kleinste MTU, ohne root</td>
+<td><a href="#tracepath">tracepath</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nc -l PORT</code> · <code>nc RECHNER PORT</code> · <code>nc -u</code></td>
+<td>lauschen · verbinden · UDP</td>
+<td><a href="#nc">nc</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ss -tulnp</code></td>
+<td>lauschende TCP- und UDP-Ports mit Prozess, Zahlen statt Namen</td>
+<td><a href="#ss">ss</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ss -a</code> · <code>-t</code> · <code>-u</code> · <code>-l</code> · <code>-n</code> · <code>-p</code></td>
+<td>alle · TCP · UDP · lauschend · numerisch · Prozess</td>
+<td><a href="#ss">ss</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hostname</code> · <code>hostname NAME</code></td>
+<td>Rechnernamen zeigen · bis zum Neustart setzen</td>
+<td><a href="#hostname">hostname</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Alt und neu</strong> (die alten Befehle stammen aus dem Paket net-tools)</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>alt (net-tools)</th>
+<th>neu (iproute2)</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ifconfig</code>, <code>ifconfig -a</code></td>
+<td><code>ip address</code>, <code>ip link</code></td>
+<td><a href="#net-tools">net-tools</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ifconfig IF ADR netmask MASKE</code> · <code>ifconfig IF up\|down</code></td>
+<td><code>ip address add</code> · <code>ip link set … up\|down</code></td>
+<td><a href="#net-tools">net-tools</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ifconfig IF add IPv6/PRÄFIX</code> · <code>ifconfig IF mtu N</code></td>
+<td><code>ip address add</code> · <code>ip link set … mtu</code></td>
+<td><a href="#net-tools">net-tools</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>route</code>, <code>route -6</code></td>
+<td><code>ip route</code>, <code>ip -6 route</code></td>
+<td><a href="#net-tools">net-tools</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>route add default gw GW</code></td>
+<td><code>ip route add default via GW</code></td>
+<td><a href="#net-tools">net-tools</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>route -6 add\|del NETZ gw GW</code></td>
+<td><code>ip -6 route add\|del NETZ via GW</code></td>
+<td><a href="#net-tools">net-tools</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>netstat -r</code> · <code>netstat -tulnp</code></td>
+<td><code>ip route</code> · <code>ss -tulnp</code></td>
+<td><a href="#net-tools">net-tools</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reihenfolge der Fehlersuche: Karte → Adresse → Route → Gateway → Ziel → Name → Port</td>
+<td>—</td>
+<td><a href="#gesamtbild">Gesamtbild</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ip</code> ändert nur bis zum Neustart</td>
+<td>—</td>
+<td><a href="#gesamtbild">Gesamtbild</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ip a</code> = <code>ip addr</code> = <code>ip address</code></td>
+<td><code>ip a</code></td>
+<td><a href="#ip">ip</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>Handbuchseite mit vollem Objektnamen: <code>ip-address</code>, nicht <code>ip-addr</code></td>
+<td><code>man ip-address</code></td>
+<td><a href="#ip">ip</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Routingtabelle: <code>default via GW dev IF</code> · <code>proto</code> = wer sie eintrug (<code>kernel</code>, <code>dhcp</code>, <code>static</code>) · <code>scope link</code> = direkt erreichbar</td>
+<td><code>default via 192.168.1.1 dev enp0s3 proto dhcp</code></td>
+<td><a href="#routen">Routen</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>zwei Routen zum selben Ziel: die kleinere <code>metric</code> gewinnt</td>
+<td><code>metric 100</code> vor <code>metric 600</code></td>
+<td><a href="#routen">Routen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>route</code>: Flag <code>U</code> = Route aktiv, <code>G</code> = über ein Gateway</td>
+<td><code>UG</code> bei der Default-Route</td>
+<td><a href="#net-tools">net-tools</a></td>
+<td></td>
+</tr>
+<tr>
+<td>keine <code>ping</code>-Antwort heißt nicht „Rechner aus“: ICMP kann gefiltert sein</td>
+<td>—</td>
+<td><a href="#ping">ping</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>*</code> bei <code>traceroute</code>: keine Antwort auf diese Probe</td>
+<td><code>2  * * *</code></td>
+<td><a href="#traceroute">traceroute</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tracepath</code> zeigt <code>pmtu</code>: die kleinste MTU auf dem Weg</td>
+<td><code>Resume: pmtu 1400</code></td>
+<td><a href="#tracepath">tracepath</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ss</code>: <code>0.0.0.0:22</code> = alle IPv4-Adressen · <code>[::]:22</code> = nur IPv6-Adressen · <code>*:22</code> = beide · <code>127.0.0.1:25</code> = nur lokal</td>
+<td><code>LISTEN 0.0.0.0:22</code></td>
+<td><a href="#ss">ss</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>netstat</code> nimmt dieselben Buchstaben wie <code>ss</code>: <code>-t -u -l -n -p -a</code></td>
+<td><code>netstat -tulnp</code></td>
+<td><a href="#net-tools">net-tools</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Adresse ohne Präfixlänge wird <code>/32</code></td>
+<td><code>ip address add 192.168.1.21 dev enp0s3</code></td>
+<td><a href="#ip-address">ip address</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>ip</code>-Änderung für dauerhaft halten</strong> — nach dem Neustart weg (<a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#gesamtbild">109.2</a>).</li>
+<li><strong><code>ip link set … down</code> und die Routen</strong> — mit der Karte verschwinden auch ihre Routen; nach <code>up</code> fehlt die Default-Route, bis du oder ein Netzwerkdienst sie neu setzt.</li>
+<li><strong>Adresse ohne Präfixlänge</strong> — <code>ip address add ADR dev IF</code> ergibt <code>/32</code>.</li>
+<li><strong><code>ifconfig IF ADR</code> und <code>ip address add</code></strong> — <code>ifconfig</code> ersetzt die Adresse, <code>ip address add</code> fügt eine weitere hinzu.</li>
+<li><strong><code>route add default via …</code></strong> — bei <code>route</code> heißt es <code>gw</code>, bei <code>ip route</code> heißt es <code>via</code>.</li>
+<li><strong><code>ss -p</code> ohne root</strong> — fremde Prozesse bleiben unsichtbar.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Für IPv6 muss man ausdrücklich <code>tracepath6</code> aufrufen</td>
+<td><code>tracepath</code> nimmt IPv6-Adressen selbst (mit <code>-6</code> erzwungen); auf Debian 13 gibt es <code>tracepath6</code> gar nicht mehr. <code>ping6</code> gibt es dort nur noch als Verweis auf <code>ping</code> (⚠️ vor Einsatz verifizieren)</td>
+<td><a href="#tracepath">tracepath</a></td>
+</tr>
+<tr>
+<td>Sterne bei <code>traceroute</code> zeigen meist, dass die letzte Antwort das Ende des Weges war</td>
+<td>ein <code>*</code> heißt nur: auf diese Probe kam keine Antwort; Router dürfen schweigen, danach geht es oft weiter</td>
+<td><a href="#traceroute">traceroute</a></td>
+</tr>
+<tr>
+<td>Die Metrik einer Route benutzt der Kernel nicht</td>
+<td>bei zwei Routen zum selben Ziel nimmt er die mit der kleineren Metrik</td>
+<td><a href="#routen">Routen</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">16</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Mit <code>ip</code> einstellen und Dauer erwarten.</strong> — Nach dem Neustart ist alles weg; dauerhaft in <a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#gesamtbild">109.2</a>.</li>
+<li><strong>Karte ab- und angeschaltet, Default-Route vergessen.</strong> — Nach <code>ip link set … up</code> fehlt sie, wenn kein Netzwerkdienst sie neu setzt; <code>ip route add default via GW</code>.</li>
+<li><strong>Adresse ohne Präfixlänge.</strong> — <code>ip address add 192.168.1.21 dev enp0s3</code> ergibt <code>/32</code>.</li>
+<li><strong><code>route add default via …</code></strong> — <code>route</code> will <code>gw</code>; <code>via</code> gehört zu <code>ip route</code>.</li>
+<li><strong><code>ping</code> endlos laufen lassen.</strong> — <code>-c N</code> oder <code>Strg+C</code>.</li>
+<li><strong>Keine <code>ping</code>-Antwort als „Rechner aus“ deuten.</strong> — ICMP kann gefiltert sein; den Dienst prüft <code>nc</code>.</li>
+<li><strong>Sternzeile bei <code>traceroute</code> als Ende deuten.</strong> — Erst wenn danach nichts mehr kommt.</li>
+<li><strong>Dienst lauscht nur an <code>127.0.0.1</code>.</strong> — Von außen nicht erreichbar; <code>ss -tln</code> zeigt es.</li>
+<li><strong><code>ss -p</code> ohne root.</strong> — Fremde Prozesse fehlen.</li>
+<li><strong><code>tracepath6</code> suchen.</strong> — Auf Debian 13 gibt es nur <code>tracepath</code>, das IPv6 selbst erkennt.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">17</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen samt Fallen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, Irrtümer aus dem Alltag unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Merkpunkte:</p>
+<ul>
+<li><strong>ip:</strong> <code>ip link set dev IF up|down</code>, <code>ip address add|del ADR/PRÄFIX dev IF</code>, <code>ip route add default via GW</code>.</li>
+<li><strong>Weg:</strong> <code>ping -c</code>, <code>traceroute</code> (Router), <code>tracepath</code> (Router und MTU, ohne root).</li>
+<li><strong>Ports:</strong> <code>ss -tulnp</code> am Server, <code>nc RECHNER PORT</code> vom Client; alt <code>netstat -tulnp</code>.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Dauerhafte Netzwerkkonfiguration</div></a><a class="blatt blatt--weiter" href="a109_lt_04-clientseitiges-dns-konfigurieren.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Client-seitiges DNS konfigurieren</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#gesamtbild">Das Gesamtbild: einen Netzfehler eingrenzen</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: von innen nach außen</a><a href="#fehlersuche" class="stufe3">Wenn ein Schritt scheitert</a><a href="#ip">Der Befehl ip</a><a href="#ip-aufbau" class="stufe3">Objekt und Befehl</a><a href="#ip-hilfe" class="stufe3">Die Kurzhilfe lesen</a><a href="#ip-link">Schnittstellen: ip link</a><a href="#link-anzeigen" class="stufe3">Ist die Karte da und an?</a><a href="#link-schalten" class="stufe3">Aus- und einschalten</a><a href="#ip-address">Adressen: ip address</a><a href="#adresse-pruefen" class="stufe3">Adresse und Maske prüfen</a><a href="#adresse-aendern" class="stufe3">Eine Adresse hinzufügen und entfernen</a><a href="#routen">Routen: ip route</a><a href="#routen-lesen" class="stufe3">Die Tabelle lesen</a><a href="#route-add" class="stufe3">Eine Route hinzufügen</a><a href="#default-setzen" class="stufe3">Die Default-Route setzen</a><a href="#routen-ipv6" class="stufe3">Die IPv6-Tabelle</a><a href="#ping">Erreichbar? ping</a><a href="#ping-antwort" class="stufe3">Antwortet das Ziel?</a><a href="#ping-ergebnisse" class="stufe3">Die vier möglichen Ergebnisse</a><a href="#ping6" class="stufe3">Über IPv6</a><a href="#traceroute">Der Weg: traceroute</a><a href="#traceroute-weg" class="stufe3">Wie traceroute den Weg findet</a><a href="#traceroute-ende" class="stufe3">Wo der Weg endet</a><a href="#traceroute-proben" class="stufe3">Eine andere Probenart</a><a href="#tracepath">Weg und MTU: tracepath</a><a href="#mtu" class="stufe3">Warum große Pakete hängen bleiben</a><a href="#pmtu" class="stufe3">Die Path MTU finden</a><a href="#nc">Ports von Hand: nc (netcat)</a><a href="#nc-verbinden" class="stufe3">Zwei Rechner verbinden</a><a href="#nc-pruefen" class="stufe3">Einen Port prüfen</a><a href="#ss">Wer lauscht wo: ss</a><a href="#ss-lauschen" class="stufe3">Was lauscht hier?</a><a href="#ss-adresse" class="stufe3">Wer den Dienst erreicht</a><a href="#ss-verbindungen" class="stufe3">Bestehende Verbindungen</a><a href="#hostname">Der Rechnername: hostname</a><a href="#hostname-zeigen" class="stufe3">Den Namen zeigen und setzen</a><a href="#net-tools">Die alten Befehle: net-tools</a><a href="#ifconfig" class="stufe3">ifconfig lesen</a><a href="#route-netstat" class="stufe3">Die Routingtabelle mit route und netstat -r</a><a href="#netstat" class="stufe3">Sockets mit netstat</a><a href="#net-tools-aendern" class="stufe3">Mit den alten Befehlen ändern</a><a href="#nicht-verwechseln">Nicht verwechseln</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Reihenfolge</b><span>Karte, Adresse, Route, Gateway, Ziel, Name, Dienst.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>ip</b><span><code>link</code>, <code>address</code>, <code>route</code>; Änderungen bis zum Neustart; <code>ip -6 route</code> für IPv6.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Weg prüfen</b><span><code>ping</code> (ICMP-Echo, <code>-c</code>), <code>traceroute</code> (TTL-Trick, <code>*</code> = keine Antwort), <code>tracepath</code> (MTU, <code>pmtu</code>).</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Ports</b><span><code>nc -l PORT</code> und <code>nc RECHNER PORT</code>; <code>ss -tulnp</code> zeigt Lauschende mit Prozess.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>net-tools</b><span><code>ifconfig</code>, <code>route</code>, <code>netstat</code>: veraltet, <code>gw</code> statt <code>via</code>.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">iproute2</div><div class="legende-text">„ip link set dev eth0 up“, „ip addr add“, „ip route add default via“</div></div><div class="legende-zeile"><div class="legende-ding">Weg</div><div class="legende-text">„ping -c“, „ping6“, „traceroute“, „traceroute6“, „tracepath“, „tracepath6“</div></div><div class="legende-zeile"><div class="legende-ding">Ports</div><div class="legende-text">„ss -tulnp“, „netstat -tulnp“, „nc -l“, „netcat“</div></div><div class="legende-zeile"><div class="legende-ding">net-tools</div><div class="legende-text">„ifconfig“, „route add default gw“, „netstat -r“</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

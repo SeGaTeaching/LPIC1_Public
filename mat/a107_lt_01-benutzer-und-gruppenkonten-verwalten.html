@@ -1,0 +1,1707 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-2)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Benutzer- und Gruppenkonten verwalten · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_107.html">Bereich 107</a><span>›</span>Benutzer- und Gruppenkonten verwalten</nav><p class="auftakt-etikett">Lerntext · Bereich 107</p><h1 class="auftakt-titel">Benutzer- und Gruppenkonten verwalten</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>107.1 Benutzer- und Gruppenkonten und zugehörige Systemdateien verwalten (/etc/passwd · /etc/shadow · /etc/group · /etc/skel/ · chage · getent · groupadd · groupdel · groupmod · passwd · useradd · userdel · usermod)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>5</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>12 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 107: Administrative Aufgaben</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 107</div><a href="../Bereich_107.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html" class="hier">Benutzer- und Gruppenkonten verwalten</a><a href="a107_lt_02-systemaufgaben-per-zeitplanung-automatisieren.html">Systemaufgaben per Zeitplanung automatisieren</a><a href="a107_lt_03-lokalisierung-und-internationalisierung.html">Lokalisierung und Internationalisierung</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a107_ka_01-benutzer-und-gruppenkonten-verwalten.html">Benutzer- und Gruppenkonten verwalten</a><a href="a107_ka_02-systemaufgaben-per-zeitplanung-automatisieren.html">Systemaufgaben per Zeitplanung automatisieren</a><a href="a107_ka_03-lokalisierung-und-internationalisierung.html">Lokalisierung und Internationalisierung</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a107_ue_01-benutzer-und-gruppenkonten-verwalten.html">Benutzer- und Gruppenkonten verwalten</a><a href="a107_ue_02-systemaufgaben-per-zeitplanung-automatisieren.html">Systemaufgaben per Zeitplanung automatisieren</a><a href="a107_ue_03-lokalisierung-und-internationalisierung.html">Lokalisierung und Internationalisierung</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a107_mu_01-benutzer-und-gruppenkonten-verwalten-level1.html">Benutzer- und Gruppenkonten verwalten – Level 1</a><a href="a107_mu_01-benutzer-und-gruppenkonten-verwalten-level2.html">Benutzer- und Gruppenkonten verwalten – Level 2</a><a href="a107_mu_02-systemaufgaben-per-zeitplanung-automatisieren-level1.html">Systemaufgaben per Zeitplanung automatisieren – Level 1</a><a href="a107_mu_02-systemaufgaben-per-zeitplanung-automatisieren-level2.html">Systemaufgaben per Zeitplanung automatisieren – Level 2</a><a href="a107_mu_03-lokalisierung-und-internationalisierung-level1.html">Lokalisierung und Internationalisierung – Level 1</a><a href="a107_mu_03-lokalisierung-und-internationalisierung-level2.html">Lokalisierung und Internationalisierung – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: der Lebenslauf eines Kontos</a></li><li><a href="#datenbank">Die Kontodatenbank: wo Konten stehen</a></li><li><a href="#anlegen">Ein Konto anlegen: useradd und passwd</a></li><li><a href="#gruppen">Gruppen: anlegen, Mitglieder, umbenennen</a></li><li><a href="#aendern">Konten ändern und löschen</a></li><li><a href="#passwortalter">Passwortalter, Ablaufdatum und Sperren</a></li><li><a href="#sonderkonten">Sonderkonten und eingeschränkte Konten</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Ein Linux-Rechner muss wissen, wer an ihm arbeiten darf. Jede Person bekommt dafür ein <strong>Benutzerkonto (user account)</strong>: einen Namen, eine Nummer, ein Home-Verzeichnis und ein Passwort. Personen mit ähnlichen Aufgaben fasst eine <strong>Gruppe (group)</strong> zusammen. Auch Dienste wie ein Webserver laufen unter einem eigenen Konto. Konten anlegen, ändern, befristen und wieder löschen ist Alltag für jeden Administrator. Dieser Text zeigt die Befehle dafür und die vier Dateien, in denen Linux die Konten speichert.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>die Kontodateien lesen und abfragen: <code>/etc/passwd</code>, <code>/etc/group</code>, <code>/etc/shadow</code>, <code>getent</code> — <a href="#datenbank">Kontodatenbank</a></li>
+<li>Konten anlegen und ihnen ein Passwort geben: <code>useradd</code>, <code>passwd</code>, <code>/etc/skel</code> — <a href="#anlegen">Anlegen</a>, <a href="#passwort">Passwort</a></li>
+<li>Gruppen anlegen, ändern, löschen und Konten aufnehmen: <code>groupadd</code>, <code>groupmod</code>, <code>groupdel</code>, <code>usermod -aG</code> — <a href="#gruppen">Gruppen</a></li>
+<li>Konten ändern und löschen: <code>usermod</code>, <code>userdel</code> — <a href="#aendern">Ändern und löschen</a></li>
+<li>Passwörter altern lassen, Konten befristen und sperren: <code>chage</code>, <code>passwd -l</code> — <a href="#passwortalter">Passwortalter und Sperren</a></li>
+<li>Konten für Dienste und eingeschränkte Konten einrichten — <a href="#sonderkonten">Sonderkonten</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit Debian. Du arbeitest dort als Administrator <code>BENUTZER</code> und darfst Befehle mit <code>sudo</code> als root ausführen (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#su-sudo">105.1 › su und sudo</a>). Die Terminal-Kästen zeigen echte Ausgaben einer kleinen <strong>Laborumgebung</strong>. Auf deinem Rechner weichen Nummern, Daten und Prüfwerte ab; Aufbau und Bedeutung sind gleich.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<p>Gemeint ist immer dasselbe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>Debian</td>
+<td>Ubuntu 24.04, eine Ableitung von Debian; Kontowerkzeuge und Dateien wie bei Debian</td>
+</tr>
+<tr>
+<td>dein Konto</td>
+<td><code>BENUTZER</code>, UID 1000, darf <code>sudo</code></td>
+<td>ein Konto mit anderem Namen; in den Ausgaben durch <code>BENUTZER</code> ersetzt</td>
+</tr>
+<tr>
+<td>neue Konten und Gruppen</td>
+<td><code>lena</code>, <code>tom</code>, <code>ohnehome</code>, <code>dienst</code>; Gruppen <code>vertrieb</code> (später <code>verkauf</code>), <code>einkauf</code></td>
+<td>dieselben, frisch angelegt</td>
+</tr>
+<tr>
+<td>Datum</td>
+<td>2. Dezember 2026</td>
+<td>Tag der Aufnahme</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> — ein Testkonto anlegen, als dieses Konto anmelden, eine Sperre ausprobieren — stehen in den Übungen.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, Pfad oder eine Option tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a107_ka_01-benutzer-und-gruppenkonten-verwalten.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/passwd</code></td>
+<td>eine Zeile je Konto, 7 Felder: Name, <code>x</code>, UID, GID der Hauptgruppe, Kommentar (GECOS), Home-Verzeichnis, Login-Shell; für alle lesbar</td>
+<td><a href="#passwd-datei">/etc/passwd</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/shadow</code></td>
+<td>9 Felder: Name, Passwort-Prüfwert (<code>!</code> vorn = gesperrt), letzte Änderung, Minimum, Maximum, Warnfrist, Inaktivität, Kontoablauf, reserviert; nur root</td>
+<td><a href="#shadow-datei">/etc/shadow</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/group</code></td>
+<td>4 Felder: Name, <code>x</code>, GID, Mitglieder (nur Zusatzmitglieder, durch Komma getrennt)</td>
+<td><a href="#group-datei">/etc/group</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/etc/gshadow</code></td>
+<td>4 Felder: Name, Gruppenpasswort, Gruppenverwalter, Mitglieder; nur root</td>
+<td><a href="#gshadow">gshadow</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>/etc/skel/</code></td>
+<td>Vorlage: <code>useradd -m</code> kopiert ihren Inhalt ins neue Home-Verzeichnis</td>
+<td><a href="#anlegen">Anlegen</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/etc/login.defs</code></td>
+<td>Vorgaben für neue Konten: <code>UID_MIN</code>, <code>UID_MAX</code>, <code>GID_MIN</code>, <code>GID_MAX</code>, <code>CREATE_HOME</code>, <code>USERGROUPS_ENAB</code>, <code>MAIL_DIR</code>, <code>PASS_MAX_DAYS</code>, <code>PASS_MIN_DAYS</code>, <code>PASS_WARN_AGE</code></td>
+<td><a href="#login-defs">Vorgaben</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>/usr/sbin/nologin</code> (auch <code>/sbin/nologin</code>), <code>/bin/false</code></td>
+<td>Login-Shell für Konten, die sich nicht anmelden sollen</td>
+<td><a href="#sonderkonten">Sonderkonten</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getent passwd NAME</code> · <code>getent group NAME</code></td>
+<td>einen Eintrag der Konto- bzw. Gruppendatenbank zeigen</td>
+<td><a href="#getent">getent</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>getent passwd</code> (ohne Namen)</td>
+<td>alle Einträge; <code>getent shadow</code> nur mit root-Rechten</td>
+<td><a href="#getent">getent</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>useradd NAME</code></td>
+<td>Konto anlegen</td>
+<td><a href="#anlegen">Anlegen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>useradd -m NAME</code></td>
+<td>Konto mit Home-Verzeichnis anlegen, Inhalt aus <code>/etc/skel</code></td>
+<td><a href="#anlegen">Anlegen</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>useradd -d -s -c -u -g -G -e -k -M</code></td>
+<td>Home-Pfad · Shell · Kommentar · UID · Hauptgruppe · Zusatzgruppen · Ablaufdatum · andere Vorlage · kein Home</td>
+<td><a href="#useradd-optionen">Optionen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>passwd</code> · <code>passwd NAME</code></td>
+<td>eigenes Passwort ändern · als root das Passwort eines Kontos setzen</td>
+<td><a href="#passwort">Passwort</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>passwd -l</code> · <code>-u</code> · <code>-S</code> · <code>-d</code></td>
+<td>Passwort sperren · entsperren · Status · leeren</td>
+<td><a href="#sperren">Sperren</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>passwd -e</code></td>
+<td>Änderung beim nächsten Anmelden erzwingen (wie <code>chage -d 0</code>)</td>
+<td><a href="#chage">chage</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>passwd -n</code> · <code>-x</code> · <code>-w</code> · <code>-i</code></td>
+<td>wie <code>chage -m</code> · <code>-M</code> · <code>-W</code> · <code>-I</code></td>
+<td><a href="#chage">chage</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>usermod</code></td>
+<td>bestehendes Konto ändern</td>
+<td><a href="#aendern">Ändern</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>usermod -aG GRUPPE NAME</code></td>
+<td>in eine Zusatzgruppe aufnehmen, die übrigen bleiben</td>
+<td><a href="#zusatzgruppen">Zusatzgruppen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>usermod -s -c -d -m -l -u -g -e -L -U</code></td>
+<td>Shell · Kommentar · Home (mit <code>-m</code> umziehen) · Name · UID · Hauptgruppe · Ablauf · sperren · entsperren</td>
+<td><a href="#aendern">Ändern</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>userdel NAME</code> · <code>userdel -r NAME</code></td>
+<td>Konto löschen · mit Home-Verzeichnis und Mailbox</td>
+<td><a href="#loeschen">Löschen</a></td>
+<td>Kern · Plus</td>
+</tr>
+<tr>
+<td><code>groupadd NAME</code> · <code>groupadd -g GID NAME</code></td>
+<td>Gruppe anlegen · mit fester GID</td>
+<td><a href="#gruppen">Gruppen</a></td>
+<td>Kern · Plus</td>
+</tr>
+<tr>
+<td><code>groupmod</code></td>
+<td>Gruppe ändern</td>
+<td><a href="#groupmod">groupmod</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>groupmod -n NEU ALT</code> · <code>groupmod -g GID NAME</code></td>
+<td>Gruppe umbenennen · GID ändern</td>
+<td><a href="#groupmod">groupmod</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>groupdel NAME</code></td>
+<td>Gruppe löschen; nicht, solange sie Hauptgruppe eines Kontos ist</td>
+<td><a href="#loeschen">Löschen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>chage -l NAME</code></td>
+<td>Ablaufdaten anzeigen, auch für das eigene Konto ohne root</td>
+<td><a href="#chage">chage</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>chage -m -M -W -I -E -d</code></td>
+<td>Minimum · Maximum · Warnfrist · Inaktivität · Kontoablauf · letzte Änderung</td>
+<td><a href="#chage">chage</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>id NAME</code> · <code>groups NAME</code></td>
+<td>UID, Haupt- und Zusatzgruppen prüfen</td>
+<td><a href="#zusatzgruppen">Zusatzgruppen</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>root hat UID 0; normale Konten beginnen bei <code>UID_MIN</code> (meist 1000), Systemkonten liegen darunter</td>
+<td><code>www-data</code> hat 33</td>
+<td><a href="#sonderkonten">Sonderkonten</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>useradd</code> vergibt die höchste vergebene UID (ab <code>UID_MIN</code>) plus eins; Lücken füllt es nicht</td>
+<td>erstes Konto 1000, dann 1001</td>
+<td><a href="#anlegen">Anlegen</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Ein neues Konto hat kein Passwort: <code>!</code> in <code>/etc/shadow</code>, Anmelden mit Passwort geht nicht</td>
+<td><code>lena:!:…</code></td>
+<td><a href="#passwort">Passwort</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Debian legt mit <code>useradd</code> nur mit <code>-m</code> ein Home-Verzeichnis an; Red Hat immer</td>
+<td><code>useradd -m lena</code></td>
+<td><a href="#anlegen">Anlegen</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-G</code> ohne <code>-a</code> ersetzt alle Zusatzgruppen</td>
+<td><code>usermod -G einkauf lena</code></td>
+<td><a href="#zusatzgruppen">Zusatzgruppen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Hauptgruppe steht in <code>/etc/passwd</code> (Feld 4), Zusatzgruppen in <code>/etc/group</code> (Feld 4)</td>
+<td><code>lena:x:1001:1001:…</code></td>
+<td><a href="#gruppen">Gruppen</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Datumsfelder in <code>/etc/shadow</code> zählen Tage seit dem 1. 1. 1970; <code>0</code> bei „letzte Änderung" = beim nächsten Anmelden ändern</td>
+<td><code>chage -d 0 lena</code></td>
+<td><a href="#shadow-datei">/etc/shadow</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>Datum bei <code>-e</code> und <code>-E</code> als <code>JJJJ-MM-TT</code>; <code>-1</code> = nie</td>
+<td><code>chage -E 2027-06-30 lena</code></td>
+<td><a href="#chage">chage</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>passwd -l</code> sperrt nur die Anmeldung per Passwort; ganz zu ist ein Konto erst mit abgelaufenem Ablaufdatum</td>
+<td><code>chage -E 1 lena</code></td>
+<td><a href="#sperren">Sperren</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>PASS_*</code> in <code>/etc/login.defs</code> wirken nur beim Anlegen eines Kontos</td>
+<td>—</td>
+<td><a href="#login-defs">Vorgaben</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>/etc/passwd</code> mit dem Befehl <code>passwd</code> verwechseln</strong> — die Datei hält die Kontodaten, der Befehl setzt Passwörter, und die landen in <code>/etc/shadow</code>.</li>
+<li><strong><code>useradd lena</code> ohne <code>-m</code> unter Debian</strong> — das Konto zeigt auf <code>/home/lena</code>, das Verzeichnis gibt es aber nicht.</li>
+<li><strong><code>usermod -G gruppe</code> ohne <code>-a</code></strong> — die bisherigen Zusatzgruppen sind weg.</li>
+<li><strong><code>useradd -g</code> und <code>-G</code> verwechseln</strong> — klein: die eine Hauptgruppe, groß: die Liste der Zusatzgruppen.</li>
+<li><strong><code>userdel</code> ohne <code>-r</code></strong> — das Home-Verzeichnis bleibt liegen und gehört danach nur noch einer Nummer.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>passwd -d</code> deaktiviert das Konto</td>
+<td>das Passwortfeld wird leer: Anmelden <strong>ohne</strong> Passwort, wo das System das zulässt</td>
+<td><a href="#sperren">Sperren</a></td>
+</tr>
+<tr>
+<td><code>passwd -l</code> bzw. <code>usermod -L</code> sperrt das Konto</td>
+<td>gesperrt ist nur die Anmeldung per Passwort; ganz zu erst mit Ablaufdatum in der Vergangenheit</td>
+<td><a href="#sperren">Sperren</a></td>
+</tr>
+<tr>
+<td><code>getent</code> braucht immer Datenbank und Schlüssel</td>
+<td>ohne Schlüssel listet <code>getent</code> alle Einträge</td>
+<td><a href="#getent">getent</a></td>
+</tr>
+<tr>
+<td><code>getent</code> braucht nie root-Rechte</td>
+<td>für <code>passwd</code> und <code>group</code> nicht; <code>getent shadow</code> liefert als normaler Benutzer nichts</td>
+<td><a href="#getent">getent</a></td>
+</tr>
+<tr>
+<td>normale Benutzer haben eine UID <strong>über</strong> 1000</td>
+<td><strong>ab</strong> <code>UID_MIN</code>, meist 1000</td>
+<td><a href="#sonderkonten">Sonderkonten</a></td>
+</tr>
+<tr>
+<td><code>/etc/passwd</code> und <code>/etc/group</code> sind „shadowed“, also geschützt</td>
+<td>umgekehrt: sie sind für alle lesbar; geschützt sind <code>/etc/shadow</code> und <code>/etc/gshadow</code></td>
+<td><a href="#datenbank">Kontodatenbank</a></td>
+</tr>
+<tr>
+<td><code>useradd -g</code> setzt eine bestimmte GID</td>
+<td><code>-g</code> nennt die <strong>Hauptgruppe</strong> (Name oder Nummer); die Gruppe muss schon existieren</td>
+<td><a href="#useradd-optionen">Optionen</a></td>
+</tr>
+<tr>
+<td><code>passwd -S</code> zeigt dasselbe wie <code>chage -l</code></td>
+<td><code>-S</code> gibt eine Statuszeile aus, <code>chage -l</code> eine beschriftete Liste mit dem Kontoablauf</td>
+<td><a href="#sperren">Sperren</a></td>
+</tr>
+<tr>
+<td><code>usermod</code> kann ein Konto nicht aus einer einzelnen Zusatzgruppe austragen</td>
+<td><code>usermod -r -G GRUPPE NAME</code> kann es (Ergänzung)</td>
+<td><a href="#gruppen-ergaenzung">Gruppen (Ergänzung)</a></td>
+</tr>
+<tr>
+<td><code>!</code> im Passwortfeld von <code>/etc/gshadow</code> hält jeden von der Gruppe fern</td>
+<td>es sperrt nur den Beitritt per Gruppenpasswort; Mitglieder sind ohnehin drin</td>
+<td><a href="#gshadow">gshadow</a></td>
+</tr>
+<tr>
+<td><code>PASS_MIN_LEN</code> legt die Mindestlänge von Passwörtern fest</td>
+<td>heute regelt das PAM; der Eintrag ist veraltet (Ergänzung)</td>
+<td><a href="#vorgaben-ergaenzung">Vorgaben (Ergänzung)</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: der Lebenslauf eines Kontos</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, welche Befehle ein Konto durch sein Leben begleiten und welche Dateien sie dabei ändern; jedes Kapitel danach nennt seinen Schritt. Das Bild durch den ganzen Text: das <strong>Personalbüro</strong> einer Firma. Es führt eine Mitarbeiterliste, verwahrt im Tresor die Abdrücke der Schlüssel, pflegt Abteilungslisten und gibt jedem Neuen eine Willkommensmappe, ein Büro und einen Arbeitsplatz.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 400" role="img" aria-label="Matrix: welcher Befehl welche Datei schreibt. Spalten /etc/passwd, /etc/shadow, /etc/group, /etc/gshadow, Home-Verzeichnis. Schritt 1 useradd -m schreibt alle fünf. Schritt 2 passwd schreibt /etc/shadow. Schritt 3 groupadd und usermod -aG schreiben /etc/group und /etc/gshadow. Schritt 4 usermod -s, -c, -d schreibt /etc/passwd, mit -m wird auch das Home-Verzeichnis verschoben; groupmod schreibt /etc/group und /etc/gshadow. Schritt 5 chage und passwd -l schreiben /etc/shadow. Schritt 6 userdel -r schreibt alle fünf, groupdel /etc/group und /etc/gshadow. getent und id lesen nur.">
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9" text-anchor="middle">
+<text x="330" y="22">/etc/passwd</text><text x="410" y="22">/etc/shadow</text><text x="490" y="22">/etc/group</text><text x="570" y="22">/etc/gshadow</text><text x="645" y="22">Home</text>
+<text x="330" y="36" font-size="9">Mitarbeiterliste</text><text x="410" y="36" font-size="9">Tresor</text><text x="490" y="36" font-size="9">Abteilungslisten</text><text x="570" y="36" font-size="9">Tresor der Abteilungen</text><text x="645" y="36" font-size="9">Büro</text>
+</g>
+<g font-family="monospace" font-size="12" fill="#E8EDF5">
+<text x="20" y="68">1</text><text x="44" y="68">useradd -m</text>
+<text x="20" y="104">2</text><text x="44" y="104">passwd</text>
+<text x="20" y="140">3</text><text x="44" y="140">groupadd, usermod -aG</text>
+<text x="20" y="176">4</text><text x="44" y="176">usermod -s -c -d</text>
+<text x="44" y="212">groupmod</text>
+<text x="20" y="248">5</text><text x="44" y="248">chage, passwd -l</text>
+<text x="20" y="284">6</text><text x="44" y="284">userdel -r</text>
+<text x="44" y="320">groupdel</text>
+<text x="44" y="356" fill="#C4CAD9">getent, id</text>
+</g>
+<g stroke="#5E6A80" stroke-width="1"><line x1="20" y1="50" x2="670" y2="50"/><line x1="20" y1="338" x2="670" y2="338"/></g>
+<g fill="#7FC8A9">
+<circle cx="330" cy="64" r="7"/><circle cx="410" cy="64" r="7"/><circle cx="490" cy="64" r="7"/><circle cx="570" cy="64" r="7"/><circle cx="645" cy="64" r="7"/>
+<circle cx="410" cy="100" r="7"/>
+<circle cx="490" cy="136" r="7"/><circle cx="570" cy="136" r="7"/>
+<circle cx="330" cy="172" r="7"/>
+<circle cx="490" cy="208" r="7"/><circle cx="570" cy="208" r="7"/>
+<circle cx="410" cy="244" r="7"/>
+<circle cx="330" cy="280" r="7"/><circle cx="410" cy="280" r="7"/><circle cx="490" cy="280" r="7"/><circle cx="570" cy="280" r="7"/><circle cx="645" cy="280" r="7"/>
+<circle cx="490" cy="316" r="7"/><circle cx="570" cy="316" r="7"/>
+</g>
+<circle cx="645" cy="172" r="7" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9" text-anchor="middle">
+<text x="490" y="356">liest nur — schreibt nichts</text>
+<text x="340" y="390" font-style="italic">grün: Befehl schreibt in diese Datei · Ring: nur mit usermod -d -m (Home umziehen)</text>
+</g>
+</svg>
+<figcaption>Welcher Befehl welche Datei ändert. Die Nummern 1–6 sind die Schritte im Ablauf unten. Du bearbeitest die Dateien nie selbst mit dem Editor — das tun die Befehle, und sie halten alle Dateien zueinander passend.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Datei</strong>, andere eine <strong>Nummer</strong>, einen <strong>Befehl</strong> oder eine <strong>Einstellung</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Benutzerkonto (user account)</p><p class="steckbrief-text"><strong>Eintrag</strong> in der Kontodatenbank: Name, Nummer, Home, Shell, Passwort</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>lena</code></dd></div><div><dt>Im Bild</dt><dd>ein Mitarbeiter</dd></div><div><dt>Mehr in</dt><dd><a href="#datenbank">Kontodatenbank</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">UID (user ID)</p><p class="steckbrief-text"><strong>Nummer</strong> des Kontos; der Kernel kennt nur sie, nicht den Namen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>1001</code></dd></div><div><dt>Im Bild</dt><dd>Personalnummer</dd></div><div><dt>Mehr in</dt><dd><a href="#passwd-datei">/etc/passwd</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Gruppe (group), GID</p><p class="steckbrief-text"><strong>Eintrag</strong> mit Name und <strong>Nummer</strong> (group ID), dem Konten angehören</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>vertrieb</code>, <code>1004</code></dd></div><div><dt>Im Bild</dt><dd>Abteilung</dd></div><div><dt>Mehr in</dt><dd><a href="#gruppen">Gruppen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Hauptgruppe (primary group)</p><p class="steckbrief-text"><strong>Einstellung</strong> je Konto: genau eine; neue Dateien gehören ihr</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>lena</code> (die gleichnamige Gruppe des Kontos)</dd></div><div><dt>Im Bild</dt><dd>Stammabteilung, steht in der Personalakte</dd></div><div><dt>Mehr in</dt><dd><a href="#gruppen">Gruppen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Zusatzgruppe (supplementary group)</p><p class="steckbrief-text"><strong>Einstellung</strong> je Konto: beliebig viele weitere Gruppen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>vertrieb</code></dd></div><div><dt>Im Bild</dt><dd>weitere Abteilung, in der man mitarbeitet</dd></div><div><dt>Mehr in</dt><dd><a href="#zusatzgruppen">Zusatzgruppen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/passwd</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Die Konten, für alle lesbar</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>lena:x:1001:…</code></dd></div><div><dt>Im Bild</dt><dd>Mitarbeiterliste am Empfang, je Person eine Personalakte</dd></div><div><dt>Mehr in</dt><dd><a href="#passwd-datei">/etc/passwd</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/shadow</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Passwort-Prüfwerte und Ablaufdaten, nur root</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>lena:$y$…</code></dd></div><div><dt>Im Bild</dt><dd>Tresor mit Schlüsselabdrücken: das Schloss vergleicht nur den Abdruck, den Schlüssel hat nur die Person</dd></div><div><dt>Mehr in</dt><dd><a href="#shadow-datei">/etc/shadow</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/group</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Die Gruppen und ihre Zusatzmitglieder</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>vertrieb:x:1004:lena</code></dd></div><div><dt>Im Bild</dt><dd>Abteilungslisten — darauf stehen nur Leute aus anderen Stammabteilungen</dd></div><div><dt>Mehr in</dt><dd><a href="#group-datei">/etc/group</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/gshadow</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Gruppenpasswörter und Gruppenverwalter, nur root</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>vertrieb:!::lena</code></dd></div><div><dt>Im Bild</dt><dd>Tresor der Abteilungen</dd></div><div><dt>Mehr in</dt><dd><a href="#gshadow">gshadow</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/login.defs</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Vorgaben für neue Konten</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>UID_MIN 1000</code></dd></div><div><dt>Im Bild</dt><dd>Hausordnung des Personalbüros</dd></div><div><dt>Mehr in</dt><dd><a href="#login-defs">Vorgaben</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/skel</code><span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Vorlage für neue Home-Verzeichnisse (skeleton)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/etc/skel/.bashrc</code></dd></div><div><dt>Im Bild</dt><dd>Willkommensmappe</dd></div><div><dt>Mehr in</dt><dd><a href="#anlegen">Anlegen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Home-Verzeichnis<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Das persönliche Verzeichnis des Kontos</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/home/lena</code></dd></div><div><dt>Im Bild</dt><dd>eigenes Büro</dd></div><div><dt>Mehr in</dt><dd><a href="#anlegen">Anlegen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Login-Shell<span class="steckbrief-art">Einstellung</span></p><p class="steckbrief-text">Das Programm, das nach der Anmeldung startet</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/bin/bash</code>, <code>/usr/sbin/nologin</code></dd></div><div><dt>Im Bild</dt><dd>Arbeitsplatz — oder keiner</dd></div><div><dt>Mehr in</dt><dd><a href="#sonderkonten">Sonderkonten</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>passwd</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Setzt Passwörter, schreibt in <code>/etc/shadow</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo passwd lena</code></dd></div><div><dt>Im Bild</dt><dd>Schlüssel ausgeben, Abdruck in den Tresor</dd></div><div><dt>Mehr in</dt><dd><a href="#passwort">Passwort</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>chage</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Passwortalter und Kontoablauf (change age)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo chage -E 2027-06-30 lena</code></dd></div><div><dt>Im Bild</dt><dd>Enddatum im Arbeitsvertrag</dd></div><div><dt>Mehr in</dt><dd><a href="#chage">chage</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>getent</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Liest einen Eintrag aus der Datenbank (get entries)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>getent passwd lena</code></dd></div><div><dt>Im Bild</dt><dd>im Verzeichnis nachschlagen</dd></div><div><dt>Mehr in</dt><dd><a href="#getent">getent</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Systemkonto (system account)</p><p class="steckbrief-text"><strong>Eintrag</strong> für einen Dienst, nicht für einen Menschen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>www-data</code></dd></div><div><dt>Im Bild</dt><dd>Hausmeisterdienst: hat einen Raum, aber keinen Arbeitsplatz</dd></div><div><dt>Mehr in</dt><dd><a href="#sonderkonten">Sonderkonten</a></dd></div></dl></section></div>
+<p>Zwei Paare setzt man leicht gleich: die <strong>Datei</strong> <code>/etc/passwd</code> und der <strong>Befehl</strong> <code>passwd</code> — die Passwörter stehen gar nicht in der Datei, die so heißt. Und <strong>Hauptgruppe</strong> und <strong>Zusatzgruppe</strong>: Die Hauptgruppe steht beim Konto in <code>/etc/passwd</code>, die Zusatzgruppen stehen bei der Gruppe in <code>/etc/group</code>.</p>
+<h3 id="ablauf">Der Ablauf: ein Konto von Anfang bis Ende</h3>
+<p>Die Übersicht ordnet die Schritte, die ein Konto durchläuft. Nachsehen mit <code>getent</code> und <code>id</code> geht in jedem Schritt.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">1</span><div class="staffel-inhalt"><p class="staffel-wer"><code>useradd -m</code></p><p class="staffel-text">Konto anlegen: Zeilen in allen vier Dateien, Home-Verzeichnis aus <code>/etc/skel</code>; Passwort noch gesperrt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo useradd -m lena</code></dd></div><div><dt>Mehr in</dt><dd><a href="#anlegen">Anlegen</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">2</span><div class="staffel-inhalt"><p class="staffel-wer"><code>passwd</code></p><p class="staffel-text">Passwort setzen: Prüfwert nach <code>/etc/shadow</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo passwd lena</code></dd></div><div><dt>Mehr in</dt><dd><a href="#passwort">Passwort</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer"><code>groupadd</code>, <code>usermod -aG</code></p><p class="staffel-text">Gruppe anlegen, Konto als Zusatzmitglied aufnehmen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo usermod -aG vertrieb lena</code></dd></div><div><dt>Mehr in</dt><dd><a href="#gruppen">Gruppen</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">4</span><div class="staffel-inhalt"><p class="staffel-wer"><code>usermod</code>, <code>groupmod</code></p><p class="staffel-text">Angaben ändern: Shell, Kommentar, Name, Home; Gruppe umbenennen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo usermod -s /bin/bash lena</code></dd></div><div><dt>Mehr in</dt><dd><a href="#aendern">Ändern</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">5</span><div class="staffel-inhalt"><p class="staffel-wer"><code>chage</code>, <code>passwd -l</code></p><p class="staffel-text">Passwort altern lassen, Konto befristen, Anmeldung sperren</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo chage -E 2027-06-30 lena</code></dd></div><div><dt>Mehr in</dt><dd><a href="#passwortalter">Passwortalter und Sperren</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">6</span><div class="staffel-inhalt"><p class="staffel-wer"><code>userdel</code>, <code>groupdel</code></p><p class="staffel-text">Konto und Gruppen wieder entfernen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sudo userdel -r lena</code></dd></div><div><dt>Mehr in</dt><dd><a href="#loeschen">Löschen</a></dd></div></dl></div></li></ol>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/passwd</code> und <code>/etc/shadow</code></td>
+<td>Kontodaten, für alle lesbar</td>
+<td>Passwort-Prüfwerte und Ablaufdaten, nur root</td>
+</tr>
+<tr>
+<td>Datei <code>/etc/passwd</code> und Befehl <code>passwd</code></td>
+<td>Liste der Konten</td>
+<td>setzt Passwörter (in <code>/etc/shadow</code>)</td>
+</tr>
+<tr>
+<td><code>useradd -g</code> und <code>useradd -G</code></td>
+<td>die eine <strong>Hauptgruppe</strong></td>
+<td>die <strong>Zusatzgruppen</strong>, durch Komma getrennt</td>
+</tr>
+<tr>
+<td><code>usermod -G</code> und <code>usermod -aG</code></td>
+<td><strong>ersetzt</strong> alle Zusatzgruppen</td>
+<td><strong>fügt hinzu</strong> (append)</td>
+</tr>
+<tr>
+<td><code>userdel</code> und <code>userdel -r</code></td>
+<td>nur die Kontoeinträge</td>
+<td>dazu Home-Verzeichnis und Mailbox</td>
+</tr>
+<tr>
+<td>Passwort sperren und Konto ablaufen lassen</td>
+<td><code>passwd -l</code>: kein Anmelden <strong>per Passwort</strong></td>
+<td><code>chage -E</code>: Konto ab dem Datum ganz gesperrt</td>
+</tr>
+<tr>
+<td><code>useradd</code> und <code>usermod</code></td>
+<td>legt ein <strong>neues</strong> Konto an</td>
+<td>ändert ein <strong>bestehendes</strong></td>
+</tr>
+<tr>
+<td><code>chage -M</code> und <code>chage -E</code></td>
+<td>Höchstalter des <strong>Passworts</strong>, in Tagen</td>
+<td>Ende des <strong>Kontos</strong>, als Datum</td>
+</tr>
+<tr>
+<td><code>passwd -l</code> und <code>passwd -d</code></td>
+<td>Passwort gesperrt (<code>!</code> davor)</td>
+<td>Passwort leer: Anmelden ohne Passwort</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>useradd -m</code> → <code>passwd</code> → <code>groupadd</code> / <code>usermod -aG</code> → <code>usermod</code> / <code>groupmod</code> → <code>chage</code> / <code>passwd -l</code> → <code>userdel -r</code> / <code>groupdel</code>. Die Befehle schreiben <code>/etc/passwd</code>, <code>/etc/shadow</code>, <code>/etc/group</code>, <code>/etc/gshadow</code>; <code>getent</code> liest.</p>
+</blockquote>
+<h2 id="datenbank" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Die Kontodatenbank: wo Konten stehen</span></h2>
+<p><strong>Wo wir stehen.</strong> Vor allen Schritten im <a href="#gesamtbild">Gesamtbild</a>: Jeder Schritt liest und schreibt diese Dateien. Wer sie lesen kann, prüft nach jedem Befehl selbst, was er bewirkt hat.</p>
+<p>Linux speichert Konten in <strong>vier Textdateien</strong> unter <code>/etc</code>, eine Zeile je Konto oder Gruppe, Felder durch Doppelpunkte getrennt. Zum Nachschlagen tippst du <strong><code>getent</code></strong> mit dem Namen der Datenbank.</p>
+<p>Im Bild sind die Dateien die Unterlagen des Personalbüros: die Mitarbeiterliste am Empfang, die Abteilungslisten und zwei Tresore. Zwei davon darf jeder lesen, zwei nur root. Die Befehle dieses Texts ändern die Dateien für dich; von Hand bearbeitest du sie nicht.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/passwd</code></td>
+<td><strong>Datei</strong>, für alle lesbar</td>
+<td>ein Konto je Zeile</td>
+<td>nein — <code>useradd</code>, <code>usermod</code></td>
+</tr>
+<tr>
+<td><code>/etc/group</code></td>
+<td><strong>Datei</strong>, für alle lesbar</td>
+<td>eine Gruppe je Zeile, mit Zusatzmitgliedern</td>
+<td>nein — <code>groupadd</code>, <code>usermod -aG</code></td>
+</tr>
+<tr>
+<td><code>/etc/shadow</code></td>
+<td><strong>Datei</strong>, nur root</td>
+<td>Passwort-Prüfwerte und Ablaufdaten der Konten</td>
+<td>nein — <code>passwd</code>, <code>chage</code></td>
+</tr>
+<tr>
+<td><code>/etc/gshadow</code></td>
+<td><strong>Datei</strong>, nur root</td>
+<td>dasselbe für Gruppen</td>
+<td>nein — die Gruppenbefehle</td>
+</tr>
+<tr>
+<td><code>getent</code></td>
+<td><strong>Befehl</strong></td>
+<td>liest einen Eintrag aus einer dieser Datenbanken</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: wer welche Datei lesen darf</strong></p>
+<p>Wir sehen uns die Rechte der vier Dateien an:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /etc/passwd /etc/group /etc/shadow /etc/gshadow</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 root root    974 Dec  2 18:41 /etc/group</span>
+<span class="t-zeile t-aus">-rw-r----- 1 root shadow  866 Dec  2 18:41 /etc/gshadow</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 root root   2792 Dec  2 18:41 /etc/passwd</span>
+<span class="t-zeile t-aus">-rw-r----- 1 root shadow 1365 Dec  2 18:41 /etc/shadow</span></code></pre></div>
+<ul>
+<li><strong><code>-rw-r--r--</code> bei <code>passwd</code> und <code>group</code>:</strong> Jeder darf <code>/etc/passwd</code> und <code>/etc/group</code> lesen (<code>r</code> bei „andere“, <a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#eigentum">104.5 › Rechte lesen</a>). Programme brauchen sie, um aus einer Nummer einen Namen zu machen — <code>ls -l</code> zeigt so <code>root</code> statt <code>0</code>.</li>
+<li><strong><code>-rw-r-----</code> mit Gruppe <code>shadow</code>:</strong> Die beiden <code>shadow</code>-Dateien liest nur root und die Gruppe <code>shadow</code>. Früher standen die Passwörter in <code>/etc/passwd</code> selbst. Heute steht dort nur ein <code>x</code>, der Prüfwert liegt im Schatten (shadow).</li>
+</ul>
+<h3 id="getent">Nachschlagen: <code>getent</code></h3>
+<p><strong><code>getent DATENBANK NAME</code></strong> (get entries) zeigt den Eintrag zu einem Namen. Datenbanken sind etwa <code>passwd</code>, <code>group</code> und <code>shadow</code>.</p>
+<p>Warum nicht einfach <code>grep lena /etc/passwd</code>? Auf einem einzelnen Rechner kommt dasselbe heraus. In Firmennetzen stehen Konten aber oft zusätzlich in einem zentralen Verzeichnisdienst, etwa LDAP oder Active Directory. <code>getent</code> fragt alle Quellen, die das System kennt, nicht nur die Datei; welche das sind, steht in <code>/etc/nsswitch.conf</code> (<a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#nsswitch">109.4 › nsswitch.conf</a>).</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getent passwd NAME</code></td>
+<td>den Eintrag eines Kontos zeigen</td>
+<td><code>getent passwd root</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>getent group NAME</code></td>
+<td>den Eintrag einer Gruppe zeigen</td>
+<td><code>getent group sudo</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>getent passwd</code> (ohne Namen)</td>
+<td>alle Einträge der Datenbank</td>
+<td><code>getent passwd \| head -n 3</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>getent shadow NAME</code></td>
+<td>den Passwort-Eintrag zeigen; nur mit root-Rechten</td>
+<td><code>sudo getent shadow lena</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 2: ein Konto nachschlagen</strong></p>
+<p>Wir schlagen root, das eigene Konto und ein Konto nach, das es noch nicht gibt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent passwd root</span></span>
+<span class="t-zeile t-aus">root:x:0:0:root:/root:/bin/bash</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent passwd $USER</span></span>
+<span class="t-zeile t-aus">BENUTZER:x:1000:1000::/home/BENUTZER:/bin/bash</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent passwd lena; echo $?</span></span>
+<span class="t-zeile t-aus">2</span></code></pre></div>
+<ul>
+<li><strong><code>root:x:0:0:…</code>:</strong> der Eintrag von root; seine Felder zerlegt der nächste Abschnitt.</li>
+<li><strong><code>BENUTZER:…</code>:</strong> <code>$USER</code> ist dein eigener Anmeldename (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#variablen">103.1 › Variablen</a>).</li>
+<li><strong><code>2</code>:</strong> Ein Konto <code>lena</code> gibt es noch nicht. Dann gibt <code>getent</code> nichts aus und meldet den Rückgabewert 2 (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#rueckgabewert">103.1 › Rückgabewert</a>).</li>
+</ul>
+<p><strong>Praxis 3: die ganze Datenbank</strong></p>
+<p>Ohne Namen listet <code>getent</code> die ganze Datenbank. Die Pipe zu <code>head</code> zeigt nur die ersten Zeilen (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#head-tail">103.2 › head und tail</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent passwd | head -n 3</span></span>
+<span class="t-zeile t-aus">root:x:0:0:root:/root:/bin/bash</span>
+<span class="t-zeile t-aus">daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin</span>
+<span class="t-zeile t-aus">bin:x:2:2:bin:/bin:/usr/sbin/nologin</span></code></pre></div>
+<ul>
+<li><strong>Drei Zeilen:</strong> <code>head -n 3</code> lässt von der ganzen Liste nur die ersten drei Einträge durch.</li>
+</ul>
+<h3 id="passwd-datei"><code>/etc/passwd</code>: sieben Felder je Konto</h3>
+<p>Die Zeile von <code>root</code> aus dem Kasten oben, in Felder zerlegt:</p>
+<figure class="schema">
+<svg viewBox="0 0 680 176" role="img" aria-label="Eine Zeile aus /etc/passwd in sieben Feldern, getrennt durch Doppelpunkte: 1 Anmeldename root, 2 Platzhalter x, das Passwort steht in /etc/shadow, 3 UID 0, 4 GID der Hauptgruppe 0, 5 Kommentar root, darf leer sein, 6 Home-Verzeichnis /root, 7 Login-Shell /bin/bash.">
+<g font-family="monospace" font-size="12" fill="#C4CAD9"><text x="10" y="20">root:x:0:0:root:/root:/bin/bash — eine Zeile, sieben Felder</text></g>
+<rect x="10.0" y="52" width="82.3" height="36" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="51.1" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">1</text>
+<text x="51.1" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">root</text>
+<text x="99.3" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="51.1" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">Name</text>
+<text x="51.1" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Anmeldename</text>
+<rect x="106.3" y="52" width="82.3" height="36" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="147.4" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">2</text>
+<text x="147.4" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">x</text>
+<text x="195.6" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="147.4" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">Passwort</text>
+<text x="147.4" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Platzhalter:</text>
+<text x="147.4" y="136" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">steht in shadow</text>
+<rect x="202.6" y="52" width="82.3" height="36" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="243.7" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">3</text>
+<text x="243.7" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">0</text>
+<text x="291.9" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="243.7" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">UID</text>
+<text x="243.7" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Nummer des</text>
+<text x="243.7" y="136" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Kontos</text>
+<rect x="298.9" y="52" width="82.3" height="36" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="340.0" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">4</text>
+<text x="340.0" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">0</text>
+<text x="388.1" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="340.0" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">GID</text>
+<text x="340.0" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Nummer der</text>
+<text x="340.0" y="136" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Hauptgruppe</text>
+<rect x="395.1" y="52" width="82.3" height="36" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="436.3" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">5</text>
+<text x="436.3" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">root</text>
+<text x="484.4" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="436.3" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">Kommentar</text>
+<text x="436.3" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">voller Name;</text>
+<text x="436.3" y="136" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">darf leer sein</text>
+<rect x="491.4" y="52" width="82.3" height="36" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="532.6" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">6</text>
+<text x="532.6" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">/root</text>
+<text x="580.7" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="532.6" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">Home</text>
+<text x="532.6" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Verzeichnis</text>
+<text x="532.6" y="136" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">nach Anmeldung</text>
+<rect x="587.7" y="52" width="82.3" height="36" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="628.9" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">7</text>
+<text x="628.9" y="74.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#E8EDF5">/bin/bash</text>
+<text x="628.9" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">Shell</text>
+<text x="628.9" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Programm nach</text>
+<text x="628.9" y="136" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">der Anmeldung</text>
+</svg>
+<figcaption>Die Doppelpunkte trennen die Felder; zähl sie ab, dann weißt du, welches Feld du vor dir hast. Die Zahl über jedem Feld ist seine Nummer.</figcaption>
+</figure>
+
+<p>Dieselben Felder noch einmal als Tabelle:</p>
+<div class="legende"><div class="legende-kopf"><span>Feld</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">1 <code>root</code></div><div class="legende-text">Anmeldename</div></div><div class="legende-zeile"><div class="legende-ding">2 <code>x</code></div><div class="legende-text">Platzhalter: das Passwort steht in <code>/etc/shadow</code></div></div><div class="legende-zeile"><div class="legende-ding">3 <code>0</code></div><div class="legende-text">UID, die Nummer des Kontos; root hat immer 0</div></div><div class="legende-zeile"><div class="legende-ding">4 <code>0</code></div><div class="legende-text">GID der <strong>Hauptgruppe</strong></div></div><div class="legende-zeile"><div class="legende-ding">5 <code>root</code></div><div class="legende-text">Kommentar (GECOS-Feld), meist der volle Name; darf leer sein</div></div><div class="legende-zeile"><div class="legende-ding">6 <code>/root</code></div><div class="legende-text">Home-Verzeichnis</div></div><div class="legende-zeile"><div class="legende-ding">7 <code>/bin/bash</code></div><div class="legende-text">Login-Shell: startet nach der Anmeldung</div></div></div>
+<p>Dein eigenes Konto hat UID 1000: Normale Konten beginnen dort. Das Kommentarfeld ist leer, darum stehen zwei Doppelpunkte direkt hintereinander.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Die <strong>UID (user ID)</strong> ist die Nummer eines Kontos. Dateien, Prozesse und Rechte merkt sich der Kernel nur mit dieser Nummer; den Namen schlagen Programme in <code>/etc/passwd</code> nach. Die <strong>GID (group ID)</strong> ist die Nummer einer Gruppe.</p>
+</blockquote>
+<h3 id="group-datei"><code>/etc/group</code>: vier Felder je Gruppe</h3>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent group sudo</span></span>
+<span class="t-zeile t-aus">sudo:x:27:BENUTZER</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Feld</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">1 <code>sudo</code></div><div class="legende-text">Name der Gruppe</div></div><div class="legende-zeile"><div class="legende-ding">2 <code>x</code></div><div class="legende-text">Platzhalter: ein Gruppenpasswort stünde in <code>/etc/gshadow</code></div></div><div class="legende-zeile"><div class="legende-ding">3 <code>27</code></div><div class="legende-text">GID</div></div><div class="legende-zeile"><div class="legende-ding">4 <code>BENUTZER</code></div><div class="legende-text">Mitglieder, durch Komma getrennt — nur die, für die es eine <strong>Zusatzgruppe</strong> ist</div></div></div>
+<p>Wer eine Gruppe als <strong>Hauptgruppe</strong> hat, steht nicht im vierten Feld. Das kommt im Kapitel <a href="#gruppen">Gruppen</a>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>/etc/passwd</code>: Name, <code>x</code>, UID, GID, Kommentar, Home, Shell. <code>/etc/group</code>: Name, <code>x</code>, GID, Mitglieder. Beide lesbar für alle; Passwörter in <code>/etc/shadow</code>. Nachschlagen mit <code>getent passwd NAME</code>.</p>
+</blockquote>
+<h2 id="anlegen" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Ein Konto anlegen: <code>useradd</code> und <code>passwd</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte 1 und 2 im <a href="#gesamtbild">Gesamtbild</a>: ein neues Konto, dann sein Passwort.</p>
+<p><strong><code>useradd</code></strong> legt ein Konto an, <strong><code>passwd</code></strong> gibt ihm ein Passwort. Im Alltag tippst du also zwei Befehle: <code>sudo useradd -m NAME</code> und <code>sudo passwd NAME</code>.</p>
+<p>Im Bild trägt das Personalbüro einen Neuen in die Mitarbeiterliste ein und richtet ihm ein Büro mit Willkommensmappe ein; den Schlüssel bekommt er erst danach. <code>useradd</code> schreibt die Zeilen in die vier Dateien. Mit <code>-m</code> legt es zusätzlich das Home-Verzeichnis an und kopiert die Vorlage <code>/etc/skel</code> hinein (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#skel">105.1 › /etc/skel</a>). Danach ist das Passwort noch gesperrt; erst <code>passwd</code> setzt eines.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>useradd -m NAME</code></td>
+<td>Konto anlegen, mit Home-Verzeichnis und Kopie von <code>/etc/skel</code></td>
+<td><code>sudo useradd -m lena</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>passwd NAME</code></td>
+<td>als root das Passwort eines Kontos setzen</td>
+<td><code>sudo passwd lena</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>passwd</code></td>
+<td>ohne Namen: das eigene Passwort ändern</td>
+<td><code>passwd</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: ein Konto anlegen</strong></p>
+<p>Wir legen <code>lena</code> an und sehen nach, was in den Dateien und im Home-Verzeichnis steht:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo useradd -m lena</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent passwd lena</span></span>
+<span class="t-zeile t-aus">lena:x:1001:1001::/home/lena:/bin/sh</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent group lena</span></span>
+<span class="t-zeile t-aus">lena:x:1001:</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ls -a /home/lena</span></span>
+<span class="t-zeile t-aus">.  ..  .bash_logout  .bashrc  .profile</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel"><code>useradd</code> meldet bei Erfolg nichts. Was es angelegt hat</div><div class="legende-kopf"><span>Ausgabe</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">UID <code>1001</code></div><div class="legende-text">die höchste vergebene UID ab 1000 plus eins — dein Konto hat 1000</div></div><div class="legende-zeile"><div class="legende-ding">Gruppe <code>lena</code>, GID <code>1001</code></div><div class="legende-text"><code>useradd</code> legt für jedes Konto eine eigene, gleichnamige Gruppe an und macht sie zur Hauptgruppe (benutzereigene Gruppe, user private group; Debian und Red Hat gleich). Sie bekommt dieselbe Nummer wie das Konto, wenn diese als GID frei ist</div></div><div class="legende-zeile"><div class="legende-ding"><code>/home/lena</code></div><div class="legende-text">Home-Verzeichnis, angelegt wegen <code>-m</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>/bin/sh</code></div><div class="legende-text">ohne <code>-s</code> die Vorgabe-Shell von <code>useradd</code>. Unter Debian ist <code>/bin/sh</code> eine schlichte Shell ohne den Komfort der Bash; Menschen bekommen deshalb <code>-s /bin/bash</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>.bash_logout .bashrc .profile</code></div><div class="legende-text">Kopie aus <code>/etc/skel</code>; <code>-a</code> zeigt auch versteckte Dateien</div></div></div>
+<ul>
+<li><strong>Hineinsehen:</strong> Im Labor dürfen nur <code>lena</code> und ihre Gruppe in das Home-Verzeichnis hinein; auf anderen Systemen ist es für alle lesbar. Mit <code>sudo</code> klappt das Nachsehen immer.</li>
+</ul>
+<p><strong>Praxis 2: ohne <code>-m</code></strong></p>
+<p>Ohne <code>-m</code> legt <code>useradd</code> unter Debian <strong>kein</strong> Home-Verzeichnis an. Der Eintrag zeigt trotzdem auf eines:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo useradd ohnehome</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent passwd ohnehome</span></span>
+<span class="t-zeile t-aus">ohnehome:x:1002:1002::/home/ohnehome:/bin/sh</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -d /home/ohnehome</span></span>
+<span class="t-zeile t-aus">ls: cannot access '/home/ohnehome': No such file or directory</span></code></pre></div>
+<ul>
+<li><strong><code>No such file or directory</code>:</strong> Das Konto ist da, sein Home-Verzeichnis nicht (<code>ls -d</code> zeigt ein Verzeichnis selbst statt seines Inhalts, <a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › ls</a>). Meldet es sich an, landet es in <code>/</code>, und Startdateien fehlen.</li>
+<li><strong>Darum unter Debian immer <code>useradd -m</code>.</strong> Ohne <code>-m</code> fehlt das Home-Verzeichnis, obwohl <code>/etc/passwd</code> darauf zeigt.</li>
+</ul>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Red Hat, Rocky und Fedora legen mit <code>useradd</code> das Home-Verzeichnis <strong>immer</strong> an; in ihrer <code>/etc/login.defs</code> steht <code>CREATE_HOME yes</code>. Debian nicht. Debian hat zusätzlich das Komfortskript <code>adduser</code>, das nach Passwort und Namen fragt und das Home-Verzeichnis anlegt. Im Debian-Alltag ist <code>adduser</code> bequemer; die Prüfung fragt <code>useradd</code>.</p>
+</blockquote>
+<h3 id="useradd-optionen">Optionen beim Anlegen</h3>
+<p>Fast alles, was später in <code>/etc/passwd</code> steht, kannst du gleich beim Anlegen vorgeben:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-m</code></td>
+<td>Home-Verzeichnis anlegen, Inhalt aus <code>/etc/skel</code></td>
+<td><code>useradd -m lena</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-s SHELL</code></td>
+<td>Login-Shell, etwa <code>/bin/bash</code></td>
+<td><code>-s /bin/bash</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-c "TEXT"</code></td>
+<td>Kommentar (Feld 5), meist der volle Name</td>
+<td><code>-c "Tom Weber"</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-d PFAD</code></td>
+<td>anderes Home-Verzeichnis als <code>/home/NAME</code></td>
+<td><code>-d /home/thomas</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-u UID</code></td>
+<td>feste UID statt der automatischen; wozu: dieselbe Nummer auf mehreren Rechnern, damit gemeinsam genutzte Dateien überall demselben Konto gehören</td>
+<td><code>-u 1500</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-g GRUPPE</code></td>
+<td>Hauptgruppe, Name oder Nummer; die Gruppe muss schon existieren</td>
+<td><code>-g users</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-G GR1,GR2</code></td>
+<td>Zusatzgruppen, durch Komma ohne Leerzeichen getrennt</td>
+<td><code>-G sudo,audio</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-e JJJJ-MM-TT</code></td>
+<td>Ablaufdatum des Kontos (<a href="#chage">chage</a>)</td>
+<td><code>-e 2027-06-30</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-k VERZEICHNIS</code></td>
+<td>andere Vorlage statt <code>/etc/skel</code>; nur zusammen mit <code>-m</code></td>
+<td><code>-m -k /etc/skel-kurs</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-M</code></td>
+<td>kein Home-Verzeichnis anlegen, auch wo es Vorgabe ist</td>
+<td><code>useradd -M dienst</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 3: Shell und Kommentar gleich mitgeben</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo useradd -m -s /bin/bash -c &quot;Tom Weber&quot; tom</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent passwd tom</span></span>
+<span class="t-zeile t-aus">tom:x:1003:1003:Tom Weber:/home/tom:/bin/bash</span></code></pre></div>
+<ul>
+<li><strong><code>Tom Weber</code> und <code>/bin/bash</code>:</strong> Feld 5 trägt jetzt den Namen, Feld 7 die Bash.</li>
+<li><strong>Anführungszeichen:</strong> Sie halten „Tom Weber“ zu einem Argument zusammen.</li>
+</ul>
+<h3 id="login-defs">Die Vorgaben: <code>/etc/login.defs</code></h3>
+<p>Woher weiß <code>useradd</code>, dass es bei 1000 anfangen soll? Aus <strong><code>/etc/login.defs</code></strong>. Die Datei enthält die Vorgaben für neue Konten:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td><code>UID_MIN</code>, <code>UID_MAX</code></td>
+<td>Bereich, aus dem <code>useradd</code> UIDs für normale Konten vergibt</td>
+<td><code>UID_MIN 1000</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>GID_MIN</code>, <code>GID_MAX</code></td>
+<td>dasselbe für Gruppen</td>
+<td><code>GID_MIN 1000</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>USERGROUPS_ENAB yes</code></td>
+<td>für jedes Konto eine eigene Gruppe anlegen (und mit ihm löschen)</td>
+<td><code>USERGROUPS_ENAB yes</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>CREATE_HOME</code></td>
+<td><code>yes</code>: Home-Verzeichnis auch ohne <code>-m</code> anlegen</td>
+<td><code>CREATE_HOME yes</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>MAIL_DIR</code></td>
+<td>Ort der Mailboxen, etwa <code>/var/mail</code></td>
+<td><code>MAIL_DIR /var/mail</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>PASS_MAX_DAYS</code>, <code>PASS_MIN_DAYS</code>, <code>PASS_WARN_AGE</code></td>
+<td>Vorgaben für Passwortalter (<a href="#chage">chage</a>). <code>useradd</code> kopiert sie beim Anlegen in die Felder 4–6 von <code>/etc/shadow</code> — daher <code>0:99999:7</code> bei <code>lena</code>; spätere Änderungen erreichen bestehende Konten nicht</td>
+<td><code>PASS_MAX_DAYS 99999</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 4: die Vorgaben nachlesen</strong></p>
+<p>Wir holen vier Einträge aus der Datei:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -E '^(UID_MIN|GID_MIN|USERGROUPS_ENAB|PASS_MAX_DAYS)' /etc/login.defs</span></span>
+<span class="t-zeile t-aus">PASS_MAX_DAYS   99999</span>
+<span class="t-zeile t-aus">UID_MIN          1000</span>
+<span class="t-zeile t-aus">GID_MIN          1000</span>
+<span class="t-zeile t-aus">USERGROUPS_ENAB yes</span></code></pre></div>
+<p><code>grep -E</code> zeigt nur die Zeilen, die mit einem der vier Namen beginnen (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>, <a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#alternative">103.7 › Alternative</a>):</p>
+<div class="legende"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>^</code></div><div class="legende-text">am Zeilenanfang</div></div><div class="legende-zeile"><div class="legende-ding"><code>( … \| … )</code></div><div class="legende-text">einer der Namen in der Klammer, getrennt durch <code>\|</code></div></div></div>
+<ul>
+<li><strong><code>PASS_MAX_DAYS 99999</code>:</strong> <code>99999</code> Tage heißt: Das Passwort läuft praktisch nie ab.</li>
+<li><strong><code>UID_MIN 1000</code>:</strong> Darum beginnen normale Konten bei 1000.</li>
+</ul>
+<h3 id="passwort">Das Passwort setzen: <code>passwd</code></h3>
+<p><strong>Praxis 5: warum <code>lena</code> sich noch nicht anmelden kann</strong></p>
+<p>Das neue Konto <code>lena</code> kann sich noch nicht mit Passwort anmelden. Der Grund steht in <code>/etc/shadow</code> — und die Datei liest nur root:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent shadow lena; echo $?</span></span>
+<span class="t-zeile t-aus">2</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo getent shadow lena</span></span>
+<span class="t-zeile t-aus">lena:!:20789:0:99999:7:::</span></code></pre></div>
+<ul>
+<li><strong>Ohne <code>sudo</code>:</strong> <code>getent</code> gibt nichts aus, Rückgabewert 2 — keine Meldung „Permission denied“, sondern dieselbe Antwort wie bei einem unbekannten Namen.</li>
+<li><strong><code>lena:!:…</code>:</strong> Mit <code>sudo</code> steht im zweiten Feld nur <strong><code>!</code></strong>: kein gültiges Passwort, das Konto ist für die Anmeldung per Passwort gesperrt.</li>
+</ul>
+<p><strong>Praxis 6: das Passwort setzen</strong></p>
+<p><strong><code>passwd NAME</code></strong> setzt als root das Passwort eines Kontos. Es fragt zweimal; was du tippst, erscheint nicht am Bildschirm:</p>
+<!--dialog
+Sommer-im-Park26
+Sommer-im-Park26
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo passwd lena</span></span>
+<span class="t-zeile t-aus">New password:</span>
+<span class="t-zeile t-aus">Retype new password:</span>
+<span class="t-zeile t-aus">passwd: password updated successfully</span></code></pre></div>
+<ul>
+<li><strong><code>password updated successfully</code>:</strong> Das Passwort ist gesetzt. Ob es klappt, prüfst du mit <code>su - lena</code>: Es fragt nach lenas Passwort und öffnet eine Login-Shell als <code>lena</code> (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#su-sudo">105.1 › su und sudo</a>); zurück mit <code>exit</code>.</li>
+</ul>
+<p>Ohne Namen ändert <code>passwd</code> dein <strong>eigenes</strong> Passwort. Dann fragt es zuerst nach dem alten. Das darf jeder, obwohl nur root <code>/etc/shadow</code> schreibt; <code>passwd</code> läuft dafür mit den Rechten von root (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#suid">104.5 › SUID</a>).</p>
+<h3 id="shadow-datei"><code>/etc/shadow</code>: neun Felder je Konto</h3>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo getent shadow lena</span></span>
+<span class="t-zeile t-aus">lena:$y$j9T$ARe/ioVzqn4HTgQFd2Hx2/$QENZ01BQo3HWMfFG9/8K4S0ra5K9kHi8ZHqB1g4cYX1:20789:0:99999:7:::</span></code></pre></div>
+<figure class="schema">
+<svg viewBox="0 0 680 176" role="img" aria-label="Eine Zeile aus /etc/shadow in neun Feldern, getrennt durch Doppelpunkte: 1 Anmeldename, 2 Prüfwert des Passworts, ein Ausrufezeichen vorn heißt gesperrt, 3 letzte Änderung in Tagen seit 1970, 4 Minimum, 5 Maximum, 6 Warnfrist, 7 Inaktivität, 8 Kontoablauf, 9 reserviert. Felder 7 bis 9 sind hier leer.">
+<g font-family="monospace" font-size="12" fill="#C4CAD9"><text x="10" y="20">lena:$y$…:20789:0:99999:7:::  — eine Zeile, neun Felder</text></g>
+<rect x="10.0" y="52" width="60.9" height="36" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="40.4" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">1</text>
+<text x="40.4" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">lena</text>
+<text x="77.9" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="40.4" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">Name</text>
+<text x="40.4" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Anmeldename</text>
+<rect x="84.9" y="52" width="60.9" height="36" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="115.3" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">2</text>
+<text x="115.3" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">$y$…</text>
+<text x="152.8" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="115.3" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">Prüfwert</text>
+<text x="115.3" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Hash; "!" vorn</text>
+<text x="115.3" y="136" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">= gesperrt</text>
+<rect x="159.8" y="52" width="60.9" height="36" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="190.2" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">3</text>
+<text x="190.2" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">20789</text>
+<text x="227.7" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="190.2" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">Änderung</text>
+<text x="190.2" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Tage seit</text>
+<text x="190.2" y="136" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">1.1.1970</text>
+<rect x="234.7" y="52" width="60.9" height="36" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="265.1" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">4</text>
+<text x="265.1" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">0</text>
+<text x="302.6" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="265.1" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">Minimum</text>
+<text x="265.1" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Tage, die es</text>
+<text x="265.1" y="136" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">halten muss</text>
+<rect x="309.6" y="52" width="60.9" height="36" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="340.0" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">5</text>
+<text x="340.0" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">99999</text>
+<text x="377.4" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="340.0" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">Maximum</text>
+<text x="340.0" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Tage bis zum</text>
+<text x="340.0" y="136" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Pflichtwechsel</text>
+<rect x="384.4" y="52" width="60.9" height="36" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="414.9" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">6</text>
+<text x="414.9" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">7</text>
+<text x="452.3" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="414.9" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">Warnfrist</text>
+<text x="414.9" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Tage vorher</text>
+<text x="414.9" y="136" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">warnen</text>
+<rect x="459.3" y="52" width="60.9" height="36" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="489.8" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">7</text>
+<text x="489.8" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5"></text>
+<text x="527.2" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="489.8" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">Inaktiv</text>
+<text x="489.8" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Tage nach</text><text x="489.8" y="136" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Ablauf</text>
+<rect x="534.2" y="52" width="60.9" height="36" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="564.7" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">8</text>
+<text x="564.7" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5"></text>
+<text x="602.1" y="75.0" text-anchor="middle" font-family="monospace" font-size="15" fill="#E9AE93">:</text>
+<text x="564.7" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">Ablauf</text>
+<text x="564.7" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">Konto</text><text x="564.7" y="136" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">gesperrt ab</text>
+<rect x="609.1" y="52" width="60.9" height="36" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="639.6" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">9</text>
+<text x="639.6" y="74.0" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5"></text>
+<text x="639.6" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E8EDF5">reserviert</text>
+<text x="639.6" y="123" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">ungenutzt</text>
+</svg>
+<figcaption>Die Felder 3 bis 8 stellst du mit <code>chage</code> ein. Leere Felder stehen als zwei Doppelpunkte direkt hintereinander.</figcaption>
+</figure>
+
+<div class="legende"><div class="legende-kopf"><span>Feld</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">1 <code>lena</code></div><div class="legende-text">Anmeldename</div></div><div class="legende-zeile"><div class="legende-ding">2 <code>$y$…</code></div><div class="legende-text">Prüfwert (hash) des Passworts. <code>$y$</code> nennt das Verfahren yescrypt (Debian); <code>$6$</code> steht für SHA-512 (ältere Systeme, Red Hat). Aus dem Prüfwert lässt sich das Passwort nicht zurückrechnen. <code>!</code> vorn = gesperrt</div></div><div class="legende-zeile"><div class="legende-ding">3 <code>20789</code></div><div class="legende-text">letzte Änderung, in Tagen seit dem 1. 1. 1970 — hier der 2. 12. 2026; <code>0</code> = beim nächsten Anmelden ändern</div></div><div class="legende-zeile"><div class="legende-ding">4 <code>0</code></div><div class="legende-text">Minimum: so viele Tage muss ein Passwort mindestens halten</div></div><div class="legende-zeile"><div class="legende-ding">5 <code>99999</code></div><div class="legende-text">Maximum: nach so vielen Tagen muss es geändert werden</div></div><div class="legende-zeile"><div class="legende-ding">6 <code>7</code></div><div class="legende-text">Warnfrist: so viele Tage vorher warnt das System</div></div><div class="legende-zeile"><div class="legende-ding">7 leer</div><div class="legende-text">Inaktivität: so viele Tage nach Ablauf des Passworts darf man sich noch anmelden und es ändern</div></div><div class="legende-zeile"><div class="legende-ding">8 leer</div><div class="legende-text">Kontoablauf: ab diesem Tag ist das Konto gesperrt; leer = nie</div></div><div class="legende-zeile"><div class="legende-ding">9 leer</div><div class="legende-text">reserviert</div></div></div>
+<p>Die Felder 3 bis 8 stellst du mit <code>chage</code> ein (<a href="#chage">Passwortalter</a>).</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>Prüfwert (hash)</strong> ist das Ergebnis einer Einweg-Rechnung über das Passwort. Bei der Anmeldung rechnet das System dasselbe mit dem getippten Passwort und vergleicht nur die Ergebnisse. Das Passwort selbst steht nirgends.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Erst <code>sudo useradd -m NAME</code>, dann <code>sudo passwd NAME</code>. Vorher steht <code>!</code> in <code>/etc/shadow</code>. Die Datei liest nur root; ihre Datumsfelder zählen Tage seit 1970.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="vorgaben-ergaenzung">Vorgaben <span class="merker-erg">Ergänzung</span></h3>
+<p>Ältere Unterlagen nennen einen Eintrag <code>PASS_MIN_LEN</code> für die Mindestlänge von Passwörtern. Heutige Systeme werten ihn nicht mehr aus; die Länge prüft das Anmeldesystem PAM.</p>
+</section><h2 id="gruppen" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Gruppen: anlegen, Mitglieder, umbenennen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 3 im <a href="#gesamtbild">Gesamtbild</a>, dazu <code>groupmod</code> aus Schritt 4.</p>
+<p>Jedes Konto hat genau eine <strong>Hauptgruppe</strong> und beliebig viele <strong>Zusatzgruppen</strong>. Neue Gruppen legt <strong><code>groupadd</code></strong> an; ein bestehendes Konto nimmst du mit <strong><code>usermod -aG</code></strong> auf.</p>
+<p>Im Bild ist eine Gruppe eine Abteilung. Jeder hat eine Stammabteilung, die in seiner Personalakte steht, also in <code>/etc/passwd</code>. In weiteren Abteilungen arbeitet er mit; dann steht er auf deren Liste in <code>/etc/group</code>. Wozu Gruppen gut sind — gemeinsame Rechte an Dateien —, zeigt <a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#gruppenrechte">104.5 › Gruppenrechte</a>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Die <strong>Hauptgruppe (primary group)</strong> steht als GID im vierten Feld von <code>/etc/passwd</code>. Neue Dateien eines Kontos gehören ihr. <strong>Zusatzgruppen (supplementary groups)</strong> stehen nicht beim Konto, sondern umgekehrt: Das Konto steht im vierten Feld der Gruppe in <code>/etc/group</code>.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hauptgruppe</td>
+<td><strong>Einstellung</strong> im Konto, Feld 4 von <code>/etc/passwd</code></td>
+<td>neue Dateien gehören ihr</td>
+<td><code>useradd -g</code>, <code>usermod -g</code></td>
+</tr>
+<tr>
+<td>Zusatzgruppen</td>
+<td><strong>Einstellung</strong>, Feld 4 von <code>/etc/group</code></td>
+<td>weitere Rechte</td>
+<td><code>useradd -G</code>, <code>usermod -aG</code></td>
+</tr>
+<tr>
+<td><code>groupadd</code>, <code>groupmod</code>, <code>groupdel</code></td>
+<td><strong>Befehle</strong></td>
+<td>Gruppe anlegen, ändern, löschen</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>id</code>, <code>groups</code></td>
+<td><strong>Befehle</strong></td>
+<td>zeigen, in welchen Gruppen ein Konto ist</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>groupadd NAME</code></td>
+<td>Gruppe anlegen, höchste GID plus eins</td>
+<td><code>sudo groupadd vertrieb</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>groupadd -g GID NAME</code></td>
+<td>Gruppe mit fester GID anlegen</td>
+<td><code>sudo groupadd -g 2000 vertrieb</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: eine Gruppe anlegen</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo groupadd vertrieb</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent group vertrieb</span></span>
+<span class="t-zeile t-aus">vertrieb:x:1004:</span></code></pre></div>
+<ul>
+<li><strong><code>vertrieb:x:1004:</code>:</strong> <code>groupadd</code> vergibt die höchste GID ab <code>GID_MIN</code> plus eins — dieselbe Regel wie <code>useradd</code> bei der UID. Die Mitgliederliste ist noch leer.</li>
+</ul>
+<h3 id="zusatzgruppen">In eine Zusatzgruppe aufnehmen: <code>usermod -aG</code></h3>
+<p><strong><code>usermod</code></strong> ändert ein bestehendes Konto; alle Optionen stehen im Kapitel <a href="#aendern">Ändern</a>. Für Gruppen brauchst du zwei Buchstaben: <strong><code>-G</code></strong> nennt Zusatzgruppen, <strong><code>-a</code></strong> (append) heißt „hinzufügen“.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td><code>usermod -aG GRUPPE NAME</code></td>
+<td>in eine Zusatzgruppe aufnehmen, die übrigen bleiben</td>
+<td><code>sudo usermod -aG vertrieb lena</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>usermod -G GRUPPE NAME</code></td>
+<td>ohne <code>-a</code>: alle Zusatzgruppen durch die genannten <strong>ersetzen</strong></td>
+<td><code>sudo usermod -G einkauf lena</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>id NAME</code></td>
+<td>alle Nummern eines Kontos: UID, Haupt- und Zusatzgruppen</td>
+<td><code>id lena</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>groups NAME</code></td>
+<td>nur die Namen der Gruppen, ohne Nummern (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#gruppen">104.5 › Gruppen</a>)</td>
+<td><code>groups lena</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 2: <code>lena</code> in den Vertrieb aufnehmen</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo usermod -aG vertrieb lena</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent group vertrieb</span></span>
+<span class="t-zeile t-aus">vertrieb:x:1004:lena</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">id lena</span></span>
+<span class="t-zeile t-aus">uid=1001(lena) gid=1001(lena) groups=1001(lena),1004(vertrieb)</span></code></pre></div>
+<p><code>lena</code> steht jetzt in der Mitgliederliste von <code>vertrieb</code>. So liest du die Ausgabe von <code>id</code>:</p>
+<div class="legende"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>uid=1001(lena)</code></div><div class="legende-text">UID und Name</div></div><div class="legende-zeile"><div class="legende-ding"><code>gid=1001(lena)</code></div><div class="legende-text">Hauptgruppe</div></div><div class="legende-zeile"><div class="legende-ding"><code>groups=1001(lena),1004(vertrieb)</code></div><div class="legende-text">alle Gruppen: Hauptgruppe und Zusatzgruppen</div></div></div>
+<ul>
+<li><strong>Sofort sichtbar:</strong> <code>id lena</code> liest die Dateien und zeigt die neue Gruppe sofort.</li>
+<li><strong>Für das Konto selbst</strong> gilt sie erst ab seiner nächsten Anmeldung; laufende Sitzungen behalten die alten Gruppen. Darum zeigt <code>id</code> ohne Namen in einer laufenden Sitzung die neue Gruppe noch nicht.</li>
+</ul>
+<p><strong>Praxis 3: <code>-G</code> ohne <code>-a</code></strong></p>
+<p>Ohne <code>-a</code> <strong>ersetzt</strong> <code>-G</code> alle Zusatzgruppen durch die genannten:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo groupadd einkauf</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo usermod -G einkauf lena</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">id lena</span></span>
+<span class="t-zeile t-aus">uid=1001(lena) gid=1001(lena) groups=1001(lena),1005(einkauf)</span></code></pre></div>
+<ul>
+<li><strong><code>vertrieb</code> ist weg;</strong> <code>lena</code> ist nur noch in <code>einkauf</code>. Zurück mit <code>sudo usermod -aG vertrieb lena</code> — tipp das jetzt ein, die nächsten Kästen setzen es voraus.</li>
+</ul>
+<!--lab sudo usermod -aG vertrieb lena-->
+
+<p>Beim Anlegen geht es in einem Schritt: <code>sudo useradd -m -G vertrieb,einkauf NAME</code>. Hier gibt es noch keine Gruppen, die zu ersetzen wären; <code>-a</code> braucht <code>useradd</code> nicht.</p>
+<h3 id="groupmod">Gruppen ändern: <code>groupmod</code></h3>
+<p><strong><code>groupmod</code></strong> ändert eine Gruppe. <strong><code>-n NEU</code></strong> gibt ihr einen neuen Namen:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>groupmod</code></td>
+<td>Gruppe ändern</td>
+<td><code>groupmod -n verkauf vertrieb</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>groupmod -n NEU ALT</code></td>
+<td>Gruppe umbenennen</td>
+<td><code>sudo groupmod -n verkauf vertrieb</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>groupmod -g GID NAME</code></td>
+<td>GID ändern, etwa für dieselbe Nummer auf mehreren Rechnern; Dateien mit der alten Nummer gehören danach keiner Gruppe mit Namen mehr</td>
+<td><code>sudo groupmod -g 2000 verkauf</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 4: eine Gruppe umbenennen</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo groupmod -n verkauf vertrieb</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent group verkauf</span></span>
+<span class="t-zeile t-aus">verkauf:x:1004:lena</span></code></pre></div>
+<ul>
+<li><strong><code>verkauf:x:1004:lena</code>:</strong> GID und Mitglieder bleiben; nur der Name ändert sich. Dateien, die der Gruppe gehören, zeigen sofort den neuen Namen, denn sie speichern nur die GID.</li>
+</ul>
+<p>Gruppen löschen steht beim Löschen von Konten (<a href="#loeschen">Löschen</a>).</p>
+<h3 id="gshadow"><code>/etc/gshadow</code></h3>
+<p>Wie Konten haben auch Gruppen eine Schattendatei, <strong><code>/etc/gshadow</code></strong>, nur für root lesbar. Sie hat vier Felder:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo getent gshadow verkauf</span></span>
+<span class="t-zeile t-aus">verkauf:!::lena</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Feld</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">1 <code>verkauf</code></div><div class="legende-text">Name der Gruppe</div></div><div class="legende-zeile"><div class="legende-ding">2 <code>!</code></div><div class="legende-text">Gruppenpasswort; <code>!</code> = keins. Mit einem Gruppenpasswort könnten Nichtmitglieder vorübergehend beitreten</div></div><div class="legende-zeile"><div class="legende-ding">3 leer</div><div class="legende-text">Gruppenverwalter: Konten, die Mitglieder aufnehmen dürfen</div></div><div class="legende-zeile"><div class="legende-ding">4 <code>lena</code></div><div class="legende-text">Mitglieder, wie in <code>/etc/group</code></div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>groupadd</code> legt an, <code>usermod -aG</code> nimmt auf — immer mit <code>-a</code>. Hauptgruppe in <code>/etc/passwd</code>, Zusatzgruppen in <code>/etc/group</code>. <code>id NAME</code> zeigt beides. <code>groupmod -n</code> benennt um, die GID bleibt.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfall bei den Zusatzgruppen.</p>
+<ul>
+<li><strong><code>-G</code> ohne <code>-a</code>:</strong> <code>usermod -G gruppe NAME</code> ohne <code>-a</code> wirft das Konto aus allen anderen Zusatzgruppen. Wer es aus <code>sudo</code> wirft, nimmt ihm die Verwaltungsrechte. Zum Hinzufügen immer <code>-aG</code>.</li>
+</ul>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="gruppen-ergaenzung">Gruppen <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong>Aus einer einzelnen Zusatzgruppe austragen:</strong> <code>sudo usermod -r -G einkauf lena</code> (remove, nur zusammen mit <code>-G</code>). Die übrigen Zusatzgruppen bleiben.</li>
+<li><strong><code>gpasswd</code> und <code>newgrp</code>:</strong> <code>gpasswd</code> setzt ein Gruppenpasswort und verwaltet Mitglieder und Gruppenverwalter. <code>newgrp GRUPPE</code> startet eine Shell, in der eine andere Gruppe als Hauptgruppe gilt.</li>
+</ul>
+</section><h2 id="aendern" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Konten ändern und löschen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 im <a href="#gesamtbild">Gesamtbild</a> und am Ende Schritt 6.</p>
+<p><strong><code>usermod NAME</code></strong> ändert ein bestehendes Konto. Seine Optionen heißen fast alle wie bei <code>useradd</code>.</p>
+<p>Im Bild ändert das Personalbüro die Personalakte: anderer Name, anderes Büro, andere Abteilung. <code>usermod</code> schreibt dafür in dieselben Dateien wie <code>useradd</code>, und nur die genannten Felder ändern sich. Am Ende des Lebenslaufs steht das Löschen mit <code>userdel</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>usermod</code></td>
+<td>bestehendes Konto ändern</td>
+<td><code>usermod -s /bin/bash lena</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-s SHELL</code></td>
+<td>Login-Shell ändern</td>
+<td><code>-s /bin/bash</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-c "TEXT"</code></td>
+<td>Kommentar ändern</td>
+<td><code>-c "Lena Berg"</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-d PFAD</code></td>
+<td>Home-Verzeichnis im Eintrag ändern; <strong>mit <code>-m</code></strong> wird der Inhalt dorthin verschoben</td>
+<td><code>-d /home/lberg -m</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-l NEU</code></td>
+<td>Anmeldenamen ändern; Home-Verzeichnis und Hauptgruppe heißen weiter wie vorher — nachziehen mit <code>usermod -d /home/NEU -m NEU</code> und <code>groupmod -n NEU ALT</code></td>
+<td><code>-l lberg lena</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-u UID</code></td>
+<td>UID ändern; im Home-Verzeichnis stellt <code>usermod</code> den Eigentümer auf die neue Nummer um, Dateien anderswo behalten die alte</td>
+<td><code>-u 1500</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-g GRUPPE</code></td>
+<td>Hauptgruppe ändern</td>
+<td><code>-g verkauf</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-G</code>, <code>-aG</code></td>
+<td>Zusatzgruppen ersetzen bzw. ergänzen (<a href="#zusatzgruppen">Zusatzgruppen</a>)</td>
+<td><code>-aG verkauf</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-e JJJJ-MM-TT</code></td>
+<td>Ablaufdatum des Kontos (<a href="#chage">chage</a>)</td>
+<td><code>-e 2027-06-30</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-L</code>, <code>-U</code></td>
+<td>Passwort sperren bzw. entsperren (<a href="#sperren">Sperren</a>)</td>
+<td><code>-L</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: Shell und Namen nachtragen</strong></p>
+<p><code>lena</code> bekommt die Bash und ihren vollen Namen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo usermod -s /bin/bash -c &quot;Lena Berg&quot; lena</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent passwd lena</span></span>
+<span class="t-zeile t-aus">lena:x:1001:1001:Lena Berg:/home/lena:/bin/bash</span></code></pre></div>
+<ul>
+<li><strong><code>Lena Berg</code> und <code>/bin/bash</code>:</strong> Feld 5 und Feld 7 sind geändert, alles andere bleibt.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>useradd</code> legt an, <code>usermod</code> ändert — mit fast denselben Optionen. Nur bei <code>usermod</code>: <code>-a</code> und <code>-L</code>. <code>-l</code>, <code>-U</code> und <code>-m</code> gibt es bei beiden, mit anderer Bedeutung — etwa <code>-m</code>: bei <code>useradd</code> „Home anlegen“, bei <code>usermod -d … -m</code> „Home umziehen“.</p>
+</blockquote>
+<h3 id="loeschen">Löschen: <code>userdel</code> und <code>groupdel</code></h3>
+<p><strong><code>userdel NAME</code></strong> entfernt das Konto aus <code>/etc/passwd</code>, <code>/etc/shadow</code> und den Gruppendateien. <strong><code>groupdel NAME</code></strong> löscht eine Gruppe.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>userdel NAME</code></td>
+<td>Konto löschen; das Home-Verzeichnis bleibt stehen</td>
+<td><code>sudo userdel tom</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>userdel -r NAME</code></td>
+<td>zusätzlich Home-Verzeichnis und Mailbox löschen</td>
+<td><code>sudo userdel -r ohnehome</code></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>groupdel NAME</code></td>
+<td>Gruppe löschen; nicht, solange sie Hauptgruppe eines Kontos ist</td>
+<td><code>sudo groupdel einkauf</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 2: ein Konto löschen</strong></p>
+<p>Das Home-Verzeichnis lässt <code>userdel</code> stehen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo userdel tom</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent passwd tom; echo $?</span></span>
+<span class="t-zeile t-aus">2</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld /home/tom</span></span>
+<span class="t-zeile t-aus">drwxr-x--- 2 1003 1003 4096 Dec  2 18:41 /home/tom</span></code></pre></div>
+<ul>
+<li><strong><code>2</code>:</strong> Das Konto ist weg.</li>
+<li><strong><code>/home/tom</code> mit <code>1003 1003</code>:</strong> Sein Verzeichnis nicht. Das ist gewollt, wenn die Daten bleiben sollen — etwa um sie zu sichern oder einem Nachfolger zu übergeben (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#chown">104.5 › chown</a>). Es gehört jetzt nur noch den Nummern 1003: Kein Name in <code>/etc/passwd</code> passt mehr dazu. Bekäme ein neues Konto später die UID 1003, gehörten ihm diese Dateien.</li>
+<li><strong>Die Gruppe <code>tom</code></strong> ist mit verschwunden; sie war die benutzereigene Gruppe (<code>USERGROUPS_ENAB</code>).</li>
+</ul>
+<p><strong>Praxis 3: mit Home-Verzeichnis löschen</strong></p>
+<p><strong><code>userdel -r NAME</code></strong> löscht zusätzlich das Home-Verzeichnis und die Mailbox (mail spool) in <code>/var/mail</code>: eine Datei für lokale Systemnachrichten an das Konto, etwa von cron; oft gibt es sie gar nicht. Dateien des Kontos an anderen Orten bleiben. Für das Konto <code>ohnehome</code> fehlt beides; <code>userdel</code> meldet das, löscht das Konto aber trotzdem:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo userdel -r ohnehome</span></span>
+<span class="t-zeile t-aus">userdel: ohnehome mail spool (/var/mail/ohnehome) not found</span>
+<span class="t-zeile t-aus">userdel: ohnehome home directory (/home/ohnehome) not found</span></code></pre></div>
+<ul>
+<li><strong><code>not found</code> zweimal:</strong> Die beiden Meldungen nennen die fehlende Mailbox und das fehlende Home-Verzeichnis; gelöscht ist das Konto trotzdem.</li>
+</ul>
+<p><strong>Praxis 4: eine Gruppe löschen</strong></p>
+<p>Ist eine Gruppe noch Hauptgruppe eines Kontos, weigert sich <code>groupdel</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo groupdel lena</span></span>
+<span class="t-zeile t-aus">groupdel: cannot remove the primary group of user 'lena'</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo groupdel einkauf</span></span></code></pre></div>
+<ul>
+<li><strong><code>cannot remove the primary group</code>:</strong> <code>lena</code> ist Hauptgruppe des Kontos <code>lena</code>; erst <code>userdel lena</code> nähme sie mit.</li>
+<li><strong>Keine Meldung bei <code>einkauf</code>:</strong> <code>einkauf</code> ist nur Zusatzgruppe gewesen und verschwindet ohne Meldung. Dateien, die der Gruppe gehörten, behalten ihre GID.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>userdel NAME</code> lässt das Home-Verzeichnis stehen, <code>userdel -r NAME</code> löscht es mit der Mailbox. <code>groupdel</code> löscht keine Gruppe, die noch Hauptgruppe ist.</p>
+</blockquote>
+<h2 id="passwortalter" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Passwortalter, Ablaufdatum und Sperren</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 5 im <a href="#gesamtbild">Gesamtbild</a>: Ein Konto soll nicht für immer gelten, oder das Passwort soll regelmäßig wechseln.</p>
+<p>Die Felder 3 bis 8 in <a href="#shadow-datei"><code>/etc/shadow</code></a> steuern, wie lange Passwort und Konto gelten; <strong><code>chage</code></strong> (change age) zeigt und ändert sie. <strong><code>passwd -l</code></strong> sperrt die Anmeldung per Passwort.</p>
+<p>Im Bild: das Enddatum im Arbeitsvertrag, der regelmäßige Schlüsselwechsel und der unbrauchbar gemachte Abdruck im Tresor. Ein Konto soll oft nicht für immer gelten, etwa für ein Praktikum, und ein Passwort soll regelmäßig wechseln. Du stellst die Daten einmal ein; bei jeder Anmeldung richtet sich das System danach.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passwortalter (Felder 3–7)</td>
+<td><strong>Einstellungen</strong> in <code>/etc/shadow</code></td>
+<td>wann ein Passwort gewechselt werden muss</td>
+</tr>
+<tr>
+<td>Kontoablauf (Feld 8)</td>
+<td><strong>Einstellung</strong> in <code>/etc/shadow</code></td>
+<td>ab wann das ganze Konto gesperrt ist</td>
+</tr>
+<tr>
+<td><code>chage</code></td>
+<td><strong>Befehl</strong></td>
+<td>zeigt und ändert die Felder 3–8</td>
+</tr>
+<tr>
+<td><code>passwd -l</code>, <code>usermod -L</code></td>
+<td><strong>Befehle</strong></td>
+<td>setzen <code>!</code> vor den Prüfwert</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="chage">Ablaufdaten: <code>chage</code></h3>
+<p><strong><code>chage -l NAME</code></strong> zeigt die Werte in Worten. Für das eigene Konto geht das ohne root: <code>chage</code> läuft mit der Gruppe <code>shadow</code> und darf die Datei deshalb lesen (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#sgid">104.5 › SGID</a>). Alle anderen Optionen verlangen root.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chage -l NAME</code></td>
+<td>Ablaufdaten anzeigen</td>
+<td><code>sudo chage -l lena</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-m TAGE</code></td>
+<td>Minimum: frühestens nach so vielen Tagen wieder ändern — verhindert, dass jemand nach dem Pflichtwechsel sofort zum alten Passwort zurückwechselt</td>
+<td><code>chage -m 1 lena</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-M TAGE</code></td>
+<td>Maximum: spätestens nach so vielen Tagen ändern</td>
+<td><code>chage -M 90 lena</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-W TAGE</code></td>
+<td>Warnfrist vor dem Ablauf</td>
+<td><code>chage -W 14 lena</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-I TAGE</code></td>
+<td>Inaktivität: so lange nach Ablauf darf man sich noch zum Ändern anmelden</td>
+<td><code>chage -I 7 lena</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-E JJJJ-MM-TT</code></td>
+<td>Kontoablauf; <code>-E -1</code> = nie</td>
+<td><code>chage -E 2027-06-30 lena</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-d 0</code></td>
+<td>letzte Änderung auf 0 setzen: beim nächsten Anmelden muss ein neues Passwort her — typisch nach dem Anlegen mit einem Startpasswort</td>
+<td><code>chage -d 0 lena</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>usermod -e</code> setzt denselben Kontoablauf wie <code>chage -E</code>. Auch <code>passwd</code> kennt Alterungs-Optionen; sie schreiben dieselben Felder:</p>
+<div class="legende"><div class="legende-kopf"><span>passwd</span><span>entspricht</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-n TAGE</code></div><div class="legende-text"><code>chage -m</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-x TAGE</code></div><div class="legende-text"><code>chage -M</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-w TAGE</code></div><div class="legende-text"><code>chage -W</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-i TAGE</code></div><div class="legende-text"><code>chage -I</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-e</code></div><div class="legende-text"><code>chage -d 0</code>: Änderung erzwingen <span class="merker-plus">Plus</span></div></div></div>
+<p><strong>Praxis 1: die Ablaufdaten ansehen</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chage -l lena</span></span>
+<span class="t-zeile t-aus">Last password change                    : Dec 02, 2026</span>
+<span class="t-zeile t-aus">Password expires                    : never</span>
+<span class="t-zeile t-aus">Password inactive                   : never</span>
+<span class="t-zeile t-aus">Account expires                     : never</span>
+<span class="t-zeile t-aus">Minimum number of days between password change      : 0</span>
+<span class="t-zeile t-aus">Maximum number of days between password change      : 99999</span>
+<span class="t-zeile t-aus">Number of days of warning before password expires   : 7</span></code></pre></div>
+<p>So liest du die Ausgabe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Zeile</th>
+<th>heißt</th>
+<th>Feld in <code>/etc/shadow</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Last password change</code></td>
+<td>letzte Änderung</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>Password expires</code></td>
+<td>Passwort läuft ab: letzte Änderung + Maximum</td>
+<td>aus 3 und 5</td>
+</tr>
+<tr>
+<td><code>Password inactive</code></td>
+<td>danach keine Anmeldung mehr, auch nicht zum Ändern</td>
+<td>aus 3, 5 und 7</td>
+</tr>
+<tr>
+<td><code>Account expires</code></td>
+<td>ganzes Konto gesperrt ab</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>Minimum number of days …</code></td>
+<td>Mindestalter</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>Maximum number of days …</code></td>
+<td>Höchstalter</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>Number of days of warning …</code></td>
+<td>Warnfrist</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 2: Passwort alle 90 Tage, Konto befristet</strong></p>
+<p>Jetzt soll <code>lena</code> ihr Passwort alle 90 Tage wechseln, 14 Tage vorher gewarnt werden, und ihr Konto endet am 30. Juni 2027:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chage -M 90 -W 14 lena</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chage -E 2027-06-30 lena</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chage -l lena</span></span>
+<span class="t-zeile t-aus">Last password change                    : Dec 02, 2026</span>
+<span class="t-zeile t-aus">Password expires                    : Mar 02, 2027</span>
+<span class="t-zeile t-aus">Password inactive                   : never</span>
+<span class="t-zeile t-aus">Account expires                     : Jun 30, 2027</span>
+<span class="t-zeile t-aus">Minimum number of days between password change      : 0</span>
+<span class="t-zeile t-aus">Maximum number of days between password change      : 90</span>
+<span class="t-zeile t-aus">Number of days of warning before password expires   : 14</span></code></pre></div>
+<ul>
+<li><strong><code>Password expires : Mar 02, 2027</code>:</strong> jetzt 90 Tage nach der letzten Änderung.</li>
+<li><strong><code>Account expires : Jun 30, 2027</code>:</strong> das Ende des Kontos.</li>
+</ul>
+<h3 id="sperren">Anmeldung sperren: <code>passwd -l</code></h3>
+<p><strong><code>passwd -l NAME</code></strong> (lock) setzt ein <code>!</code> vor den Prüfwert, sodass kein getipptes Passwort mehr passt. <strong><code>passwd -u</code></strong> (unlock) nimmt das <code>!</code> wieder weg; das alte Passwort gilt wieder.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td><code>passwd -l NAME</code></td>
+<td>Anmeldung per Passwort sperren: <code>!</code> vor den Prüfwert</td>
+<td><code>sudo passwd -l lena</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>passwd -u NAME</code></td>
+<td>entsperren: <code>!</code> wieder weg</td>
+<td><code>sudo passwd -u lena</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>passwd -S NAME</code></td>
+<td>Status in einer Zeile</td>
+<td><code>sudo passwd -S lena</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>passwd -d NAME</code></td>
+<td>Passwortfeld leeren (delete)</td>
+<td><code>sudo passwd -d lena</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>usermod -L</code> · <code>usermod -U</code></td>
+<td>dasselbe wie <code>passwd -l</code> und <code>-u</code></td>
+<td><code>sudo usermod -L lena</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 3: sperren, nachsehen, entsperren</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo passwd -l lena</span></span>
+<span class="t-zeile t-aus">passwd: password changed.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo getent shadow lena</span></span>
+<span class="t-zeile t-aus">lena:!$y$j9T$ARe/ioVzqn4HTgQFd2Hx2/$QENZ01BQo3HWMfFG9/8K4S0ra5K9kHi8ZHqB1g4cYX1:20789:0:90:14::20999:</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo passwd -S lena</span></span>
+<span class="t-zeile t-aus">lena L 2026-12-02 0 90 14 -1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo passwd -u lena</span></span>
+<span class="t-zeile t-aus">passwd: password changed.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo passwd -S lena</span></span>
+<span class="t-zeile t-aus">lena P 2026-12-02 0 90 14 -1</span></code></pre></div>
+<ul>
+<li><strong><code>passwd: password changed.</code>:</strong> Die Meldung klingt irreführend: Geändert wurde nur das Passwortfeld.</li>
+<li><strong><code>lena:!$y$…</code>:</strong> Vor dem Prüfwert steht jetzt <code>!</code>. Ein neues Konto hatte dort <strong>nur</strong> <code>!</code>, also gar kein Passwort; <code>-u</code> kann dort nichts entsperren.</li>
+<li><strong><code>L</code> · <code>P</code>:</strong> In der Statuszeile von <code>passwd -S</code> steht <code>L</code> für gesperrt (locked), <code>P</code> für ein gültiges Passwort.</li>
+</ul>
+<p><strong><code>passwd -d NAME</code></strong> (delete) leert das Passwortfeld. Das sperrt nichts: Das Konto meldet sich danach <strong>ohne</strong> Passwort an, wo das System leere Passwörter zulässt. Nützlich ist das kaum; merken solltest du den Unterschied zu <code>-l</code>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>chage -l</code> zeigt, <code>chage -M/-W/-E</code> ändert. <code>-E</code> ist das Ende des Kontos, <code>-M</code> das Höchstalter des Passworts. <code>passwd -l</code> = Passwort gesperrt (<code>!</code>), nicht das Konto. <code>passwd -d</code> = Passwort leer, nicht gesperrt.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle beim Sperren.</p>
+<ul>
+<li><strong>Nur die Anmeldung per Passwort:</strong> <code>passwd -l</code> sperrt nur die <strong>Anmeldung per Passwort</strong>. Wer sich anders anmeldet, etwa mit einem SSH-Schlüssel (Lernziel 110.3), kommt weiter hinein.</li>
+<li><strong>Ganz zu</strong> ist ein Konto erst mit einem Ablaufdatum in der Vergangenheit: <code>sudo chage -E 1 NAME</code> (Tag 1 = 2. 1. 1970; die <code>0</code> ist mehrdeutig und wird nicht benutzt).</li>
+</ul>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Bei Red Hat stammt <code>passwd</code> aus einem anderen Paket. Die Meldungen lauten anders, und <code>passwd -S</code> zeigt <code>LK</code> (gesperrt) bzw. <code>PS</code> (Passwort gesetzt) mit einem erklärenden Text in Klammern.</p>
+</blockquote>
+
+<h2 id="sonderkonten" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Sonderkonten und eingeschränkte Konten</span></h2>
+<p><strong>Wo wir stehen.</strong> Neben den Schritten im <a href="#gesamtbild">Gesamtbild</a>: Nicht jedes Konto gehört einem Menschen, und nicht jedes soll alles dürfen.</p>
+<p>Konten gibt es für drei Zwecke: <strong>root</strong> darf alles, <strong>Systemkonten</strong> gehören Diensten, <strong>normale Konten</strong> gehören Menschen. Ein Konto, das sich nicht anmelden soll, bekommt als Login-Shell <strong><code>/usr/sbin/nologin</code></strong> oder <strong><code>/bin/false</code></strong>.</p>
+<p>root hat die UID 0. <strong>Systemkonten</strong> (system accounts, UID unter 1000) gehören Diensten wie dem Webserver; niemand meldet sich mit ihnen an. <strong>Normale Konten</strong> beginnen bei 1000. Im Bild ist ein Systemkonto der Hausmeisterdienst: Er hat einen Raum, aber keinen Arbeitsplatz.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Konto</th>
+<th>UID</th>
+<th>Login-Shell</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>root</td>
+<td>0</td>
+<td><code>/bin/bash</code></td>
+<td><code>root</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Systemkonto</td>
+<td>unter <code>UID_MIN</code>, meist unter 1000</td>
+<td><code>/usr/sbin/nologin</code> oder <code>/bin/false</code></td>
+<td><code>www-data</code>, <code>backup</code></td>
+<td></td>
+</tr>
+<tr>
+<td>normales Konto</td>
+<td>ab <code>UID_MIN</code>, meist ab 1000</td>
+<td><code>/bin/bash</code></td>
+<td><code>lena</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ein <strong>eingeschränktes Konto (limited account)</strong> baust du aus den Werkzeugen dieses Texts:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/usr/sbin/nologin</code> (auch <code>/sbin/nologin</code>), <code>/bin/false</code></td>
+<td>Login-Shell für Konten, die sich nicht anmelden sollen</td>
+<td><code>-s /usr/sbin/nologin</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>useradd -M -s /usr/sbin/nologin NAME</code> bzw. <code>usermod -s /usr/sbin/nologin NAME</code></td>
+<td>keine Anmeldung mit Shell, etwa ein Konto, das nur Dateien besitzt</td>
+<td><code>sudo useradd -M -s /usr/sbin/nologin dienst</code></td>
+<td>Optionen Plus</td>
+</tr>
+<tr>
+<td><code>useradd -e JJJJ-MM-TT</code> bzw. <code>chage -E</code></td>
+<td>befristetes Konto, etwa für ein Praktikum</td>
+<td><code>sudo chage -E 2027-06-30 lena</code></td>
+<td>Optionen Plus</td>
+</tr>
+<tr>
+<td><code>passwd -l</code>, <code>usermod -L</code></td>
+<td>Anmeldung per Passwort sperren</td>
+<td><code>sudo passwd -l lena</code></td>
+<td>Optionen Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: das Konto des Webservers</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent passwd www-data</span></span>
+<span class="t-zeile t-aus">www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin</span></code></pre></div>
+<ul>
+<li><strong>UID <code>33</code>:</strong> <code>www-data</code> ist das Konto des Webservers unter Debian. UID 33 liegt unter 1000.</li>
+<li><strong><code>/var/www</code> und <code>/usr/sbin/nologin</code>:</strong> Als Home dient das Verzeichnis der Webseiten, als Shell <code>/usr/sbin/nologin</code>.</li>
+</ul>
+<p><strong>Praxis 2: die Shell <code>nologin</code> starten</strong></p>
+<p>Startet jemand diese Shell, passiert Folgendes:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">/usr/sbin/nologin; echo $?</span></span>
+<span class="t-zeile t-aus">This account is currently not available.</span>
+<span class="t-zeile t-aus">1</span></code></pre></div>
+<ul>
+<li><strong><code>This account is currently not available.</code> und <code>1</code>:</strong> <code>nologin</code> druckt eine Meldung und endet mit Rückgabewert 1. Die Anmeldung ist damit sofort wieder vorbei. <code>/bin/false</code> tut dasselbe ohne Meldung.</li>
+</ul>
+<p><strong>Praxis 3: ein eingeschränktes Konto anlegen</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo useradd -M -s /usr/sbin/nologin dienst</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent passwd dienst</span></span>
+<span class="t-zeile t-aus">dienst:x:1002:1002::/home/dienst:/usr/sbin/nologin</span></code></pre></div>
+<ul>
+<li><strong>Kein Home, keine Shell:</strong> Das Konto <code>dienst</code> hat kein Home-Verzeichnis (<code>-M</code>; der Eintrag nennt trotzdem einen Pfad) und keine Shell, in der jemand arbeiten könnte. Ein Programm kann trotzdem unter seiner UID laufen und Dateien besitzen.</li>
+<li><strong>UID <code>1002</code>:</strong> Es ist ein <strong>eingeschränktes normales Konto</strong>: UID 1002, denn seit dem Löschen von <code>ohnehome</code> und <code>tom</code> ist 1001 von <code>lena</code> die höchste vergebene. Die Gruppe <code>dienst</code> bekommt dieselbe Nummer, weil 1002 als GID frei ist.</li>
+<li><strong>Echte Systemkonten</strong> unter 1000 legen meist die Pakete beim Installieren an.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>root = UID 0. Systemkonten unter 1000, Shell <code>/usr/sbin/nologin</code> oder <code>/bin/false</code>. Menschen ab 1000. Eingeschränkt = keine Shell, Ablaufdatum oder gesperrtes Passwort.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfall bei <code>nologin</code>.</p>
+<ul>
+<li><strong><code>/sbin/nologin</code>:</strong> Red Hat und viele Prüfungsfragen schreiben <code>/sbin/nologin</code>; <code>/sbin</code> ist heute ein Verweis auf <code>/usr/sbin</code>, gemeint ist dasselbe Programm (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#zweite-namen">104.7 › Zweite Namen</a>).</li>
+</ul>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="sonderkonten-ergaenzung">Sonderkonten <span class="merker-erg">Ergänzung</span></h3>
+<p>Debian teilt die Nummern unter 1000 weiter auf: 0–99 vergibt das System fest (etwa <code>www-data</code> = 33), 100–999 vergibt es beim Einrichten von Diensten der Reihe nach. <code>/etc/login.defs</code> nennt diesen Bereich <code>SYS_UID_MIN</code> und <code>SYS_UID_MAX</code>.</p>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>useradd</code> ohne <code>-m</code> unter Debian.</strong> — Das Konto zeigt auf ein Home-Verzeichnis, das es nicht gibt.</li>
+<li><strong>Neues Konto ohne <code>passwd</code>.</strong> — Im Passwortfeld steht <code>!</code>; Anmelden per Passwort geht nicht.</li>
+<li><strong><code>usermod -G</code> statt <code>usermod -aG</code>.</strong> — Alle bisherigen Zusatzgruppen sind weg, im schlimmsten Fall <code>sudo</code>.</li>
+<li><strong><code>-g</code> und <code>-G</code> verwechseln.</strong> — Klein ändert die Hauptgruppe, groß die Zusatzgruppen.</li>
+<li><strong>Neue Gruppe sofort erwarten.</strong> — Sie gilt erst ab der nächsten Anmeldung des Kontos.</li>
+<li><strong><code>userdel</code> ohne <code>-r</code>.</strong> — Das Home-Verzeichnis bleibt und gehört einer Nummer ohne Namen.</li>
+<li><strong><code>groupdel</code> auf eine Hauptgruppe.</strong> — Der Befehl weigert sich; erst das Konto löschen oder ihm eine andere Hauptgruppe geben.</li>
+<li><strong><code>passwd -l</code> für eine Kontosperre halten.</strong> — Andere Anmeldewege bleiben offen; ganz zu mit <code>chage -E 1</code>.</li>
+<li><strong><code>chage -M</code> und <code>chage -E</code> verwechseln.</strong> — <code>-M</code> ist das Höchstalter des Passworts in Tagen, <code>-E</code> das Ende des Kontos als Datum.</li>
+<li><strong><code>/etc/shadow</code> als normaler Benutzer lesen wollen.</strong> — <code>getent shadow</code> liefert dann nichts; nur root darf.</li>
+<li><strong>Kontodateien mit dem Editor ändern.</strong> — Ein Tippfehler kann alle Anmeldungen verhindern; die Befehle halten die vier Dateien zueinander passend.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a> am Anfang, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Sätze:</p>
+<ul>
+<li><strong>Felder zählen können:</strong> <code>/etc/passwd</code> 7, <code>/etc/shadow</code> 9, <code>/etc/group</code> 4, <code>/etc/gshadow</code> 4 — und wissen, was in Feld 4 steht.</li>
+<li><strong>Klein und groß:</strong> <code>-g</code> Hauptgruppe, <code>-G</code> Zusatzgruppen, <code>-aG</code> hinzufügen; <code>chage -m</code> Minimum, <code>-M</code> Maximum.</li>
+<li><strong>Sperren und löschen genau lesen:</strong> <code>passwd -l</code> sperrt das Passwort, <code>chage -E</code> das Konto; <code>userdel -r</code> nimmt das Home-Verzeichnis mit.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="../Bereich_107.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Bereich 107: Administrative Aufgaben</div></a><a class="blatt blatt--weiter" href="a107_lt_02-systemaufgaben-per-zeitplanung-automatisieren.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Systemaufgaben per Zeitplanung automatisieren</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: der Lebenslauf eines Kontos</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: ein Konto von Anfang bis Ende</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#datenbank">Die Kontodatenbank: wo Konten stehen</a><a href="#getent" class="stufe3">Nachschlagen: getent</a><a href="#passwd-datei" class="stufe3">/etc/passwd: sieben Felder je Konto</a><a href="#group-datei" class="stufe3">/etc/group: vier Felder je Gruppe</a><a href="#anlegen">Ein Konto anlegen: useradd und passwd</a><a href="#useradd-optionen" class="stufe3">Optionen beim Anlegen</a><a href="#login-defs" class="stufe3">Die Vorgaben: /etc/login.defs</a><a href="#passwort" class="stufe3">Das Passwort setzen: passwd</a><a href="#shadow-datei" class="stufe3">/etc/shadow: neun Felder je Konto</a><a href="#gruppen">Gruppen: anlegen, Mitglieder, umbenennen</a><a href="#zusatzgruppen" class="stufe3">In eine Zusatzgruppe aufnehmen: usermod -aG</a><a href="#groupmod" class="stufe3">Gruppen ändern: groupmod</a><a href="#gshadow" class="stufe3">/etc/gshadow</a><a href="#aendern">Konten ändern und löschen</a><a href="#loeschen" class="stufe3">Löschen: userdel und groupdel</a><a href="#passwortalter">Passwortalter, Ablaufdatum und Sperren</a><a href="#chage" class="stufe3">Ablaufdaten: chage</a><a href="#sperren" class="stufe3">Anmeldung sperren: passwd -l</a><a href="#sonderkonten">Sonderkonten und eingeschränkte Konten</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Vier Dateien</b><span><code>/etc/passwd</code> und <code>/etc/group</code> lesbar für alle, <code>/etc/shadow</code> und <code>/etc/gshadow</code> nur für root.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Anlegen</b><span><code>useradd -m NAME</code>, dann <code>passwd NAME</code>; Home-Verzeichnis aus <code>/etc/skel</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Gruppen</b><span><code>groupadd</code>, <code>groupmod</code>, <code>groupdel</code>; aufnehmen mit <code>usermod -aG</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Ändern und löschen</b><span><code>usermod</code> mit den Optionen von <code>useradd</code>; <code>userdel -r</code> mit Home-Verzeichnis.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Befristen und sperren</b><span><code>chage -l/-M/-E</code>, <code>passwd -l/-u/-S</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Sonderkonten</b><span>root 0, Dienste unter 1000 mit <code>nologin</code>, Menschen ab 1000.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Kontodateien</div><div class="legende-text">„/etc/passwd", „/etc/shadow", „/etc/group", „/etc/gshadow"</div></div><div class="legende-zeile"><div class="legende-ding">Vorlage für Home-Verzeichnisse</div><div class="legende-text">„/etc/skel"</div></div><div class="legende-zeile"><div class="legende-ding">Konto anlegen, ändern, löschen</div><div class="legende-text">„useradd", „usermod", „userdel"</div></div><div class="legende-zeile"><div class="legende-ding">Gruppe anlegen, ändern, löschen</div><div class="legende-text">„groupadd", „groupmod", „groupdel"</div></div><div class="legende-zeile"><div class="legende-ding">Passwort, Passwortalter</div><div class="legende-text">„passwd", „chage"</div></div><div class="legende-zeile"><div class="legende-ding">Datenbank abfragen</div><div class="legende-text">„getent"</div></div><div class="legende-zeile"><div class="legende-ding">Konto ohne Anmeldung</div><div class="legende-text">„/usr/sbin/nologin" bzw. „/sbin/nologin", „/bin/false", „special purpose account", „limited account"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

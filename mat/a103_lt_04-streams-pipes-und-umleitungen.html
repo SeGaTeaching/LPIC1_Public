@@ -1,0 +1,1414 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-5)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Streams, Pipes und Umleitungen · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_103.html">Bereich 103</a><span>›</span>Streams, Pipes und Umleitungen</nav><p class="auftakt-etikett">Lerntext · Bereich 103</p><h1 class="auftakt-titel">Streams, Pipes und Umleitungen</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>103.4 Streams, Pipes und Umleitungen (stdin · stdout · stderr · Umleitung · Pipe · tee · xargs)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>4</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>12 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 103: GNU- und Unix-Befehle</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 103</div><a href="../Bereich_103.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_lt_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_lt_04-streams-pipes-und-umleitungen.html" class="hier">Streams, Pipes und Umleitungen</a><a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_lt_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_lt_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ka_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ka_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ka_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ka_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ka_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ka_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ka_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ka_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ue_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ue_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ue_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ue_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ue_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">16</span></summary><div class="nav-gruppe-inhalt"><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level1.html">Auf der Kommandozeile arbeiten – Level 1</a><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level2.html">Auf der Kommandozeile arbeiten – Level 2</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level1.html">Textströme mit Filtern verarbeiten – Level 1</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level2.html">Textströme mit Filtern verarbeiten – Level 2</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level1.html">Grundlegende Dateiverwaltung – Level 1</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level2.html">Grundlegende Dateiverwaltung – Level 2</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level1.html">Streams, Pipes und Umleitungen – Level 1</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level2.html">Streams, Pipes und Umleitungen – Level 2</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level1.html">Prozesse erzeugen, überwachen und beenden – Level 1</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level2.html">Prozesse erzeugen, überwachen und beenden – Level 2</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level1.html">Prozess-Prioritäten ändern – Level 1</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level2.html">Prozess-Prioritäten ändern – Level 2</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level1.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 1</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level2.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 2</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level1.html">Grundlegende Dateibearbeitung – Level 1</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level2.html">Grundlegende Dateibearbeitung – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: wie die Shell die Kanäle umsteckt</a></li><li><a href="#kanaele">Die drei Standardkanäle</a></li><li><a href="#umleiten">Ausgabe und Fehler umleiten: &gt;, &gt;&gt; und 2&gt;</a></li><li><a href="#zusammenfuehren">Kanäle zusammenführen: 2&gt;&amp;1, &amp;&gt; und &gt;&amp;2</a></li><li><a href="#eingabe">Eingabe umleiten: &lt;, Here-Document und Here-String</a></li><li><a href="#pipe">Pipes und tee</a></li><li><a href="#argumente">Ausgabe als Argumente: Befehlssubstitution und xargs</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Ohne weitere Angabe schreibt jeder Befehl sein Ergebnis auf den Bildschirm. Mächtig wird die Kommandozeile erst, wenn du diesen Strom <strong>lenkst</strong>: in eine Datei, in den nächsten Befehl, in den Mülleimer oder als Argument in einen anderen Befehl. Das erledigt die Shell, bevor das Programm startet; das Programm merkt davon nichts. Eine Kurzfassung stand in <a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#pipe">103.2 › Pipe und Umleitung</a>, hier kommt das Ganze.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>erklären, in welcher Reihenfolge die Shell Pipes und Umleitungen einrichtet — <a href="#gesamtbild">Gesamtbild</a></li>
+<li>die drei Standardkanäle benennen: stdin 0, stdout 1, stderr 2 — <a href="#kanaele">Kanäle</a></li>
+<li>Ergebnis und Fehler in Dateien lenken, verwerfen und vor dem Überschreiben schützen: <code>&gt;</code>, <code>&gt;&gt;</code>, <code>2&gt;</code>, <code>/dev/null</code>, noclobber — <a href="#umleiten">Umleiten</a></li>
+<li>beide Kanäle zusammenführen und auf den Fehlerkanal schreiben: <code>2&gt;&amp;1</code>, <code>&amp;&gt;</code>, <code>&gt;&amp;2</code> — <a href="#zusammenfuehren">Zusammenführen</a></li>
+<li>stdin aus einer Datei, aus Zeilen oder aus einer Zeichenkette füllen: <code>&lt;</code>, <code>&lt;&lt;</code>, <code>&lt;&lt;&lt;</code> — <a href="#eingabe">Eingabe</a></li>
+<li>Befehle verketten und einen Zwischenstand festhalten: <code>|</code>, <code>tee</code> — <a href="#pipe">Pipes</a>, <a href="#tee">tee</a></li>
+<li>eine Ausgabe als Argumente verwenden: <code>$(…)</code>, <code>xargs</code>, <code>find -print0 | xargs -0</code> — <a href="#befehlssubstitution">Befehlssubstitution</a>, <a href="#xargs">xargs</a>, <a href="#print0">Leerzeichen im Namen</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit Bash und einem gewöhnlichen Konto <code>BENUTZER</code>; die Beispiele arbeiten mit kleinen Dateien wie <code>da.txt</code> und <code>obst.txt</code>. Die Terminal-Kästen zeigen echte Ausgaben einer kleinen <strong>Laborumgebung</strong>.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<p>Gemeint ist immer dasselbe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>eine Distribution mit Bash, GNU coreutils und findutils</td>
+<td>eine kleine Ubuntu-Umgebung mit Bash 5.1, coreutils 8.32 und findutils 4.8.0; die Übungen laufen auf der Debian-Maschine <code>lpic-deb</code></td>
+</tr>
+<tr>
+<td>Konto, Home-Verzeichnis</td>
+<td><code>BENUTZER</code>, <code>/home/BENUTZER</code></td>
+<td><code>anna</code>, <code>/home/anna</code>, etwa in der Ausgabe von <code>ls -l</code></td>
+</tr>
+<tr>
+<td>Arbeitsverzeichnis</td>
+<td>beliebig</td>
+<td><code>~/lerntext104</code>; der Name gehört zu 103.4, nicht zu Bereich 104</td>
+</tr>
+<tr>
+<td>Beispieldateien</td>
+<td><code>da.txt</code>, <code>obst.txt</code>, <code>liste.txt</code>, das Skript <code>meld.sh</code>, das Verzeichnis <code>xargs-find</code></td>
+<td>dieselben, angelegt von <code>labor-setup.sh 103.4</code> oder vom Einrichtungsblock am Anfang der Übungen</td>
+</tr>
+<tr>
+<td>Meldungen</td>
+<td>in der Sprache des Systems, oft deutsch</td>
+<td>englisch (<code>LANG=C.UTF-8</code>)</td>
+</tr>
+<tr>
+<td>Liste für <code>tee</code> und <code>xargs</code></td>
+<td>die Ausgabe eines echten Befehls</td>
+<td><code>echo -e</code> erzeugt sie (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#echo">103.1 › echo</a>)</td>
+</tr>
+<tr>
+<td>Befehl hinter <code>xargs</code></td>
+<td><code>rm</code>, <code>cp</code>, <code>touch</code></td>
+<td>oft <code>echo</code>: Es verändert nichts und zeigt nur die Argumente</td>
+</tr>
+<tr>
+<td>entfernter Rechner für <code>ssh</code> (Ergänzung)</td>
+<td><code>BENUTZER@RECHNER</code></td>
+<td><code>anna@lpic-deb</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> stehen in den <a href="a103_ue_04-streams-pipes-und-umleitungen.html">Übungen</a>: Ergebnis und Fehler trennen, ein Protokoll über mehrere Läufe, die Reihenfolge von <code>2&gt;&amp;1</code> sichtbar machen, was durch die Pipe kommt, ein Zwischenstand mit <code>tee</code>, <code>xargs</code> mit Platzhalter und mit Leerzeichen im Namen, ein Archiv mit Datum im Namen. Ihr Anfang legt alle Beispieldateien an.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du ein Zeichen, einen Befehl oder eine Option tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a103_ka_04-streams-pipes-und-umleitungen.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welche Schreibweise wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Kanal, Datei oder Ausgabe</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stdin, Dateideskriptor 0</td>
+<td>Standardeingabe: was das Programm liest; ohne Umleitung die Tastatur</td>
+<td><a href="#kanaele">Kanäle</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>stdout, Dateideskriptor 1</td>
+<td>Standardausgabe: das normale Ergebnis; ohne Umleitung der Bildschirm</td>
+<td><a href="#kanaele">Kanäle</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>stderr, Dateideskriptor 2</td>
+<td>Standardfehlerausgabe: Fehler- und Statusmeldungen; ohne Umleitung ebenfalls der Bildschirm</td>
+<td><a href="#kanaele">Kanäle</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/dev/null</code></td>
+<td>Gerätedatei, die alles verschluckt: der Mülleimer</td>
+<td><a href="#dev-null">/dev/null</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Ausgabe von <code>wc -l &lt; datei</code></td>
+<td>nur die Zahl, ohne Dateinamen: <code>wc</code> sieht einen namenlosen Strom</td>
+<td><a href="#eingabe-datei">Datei als Eingabe</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Datei hinter <code>tee</code></td>
+<td>was an dieser Stelle durch die Pipe fließt; die Pipe läuft unverändert weiter</td>
+<td><a href="#tee">tee</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welche Schreibweise wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Schreibweise</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>befehl &gt; datei</code></td>
+<td>stdout in die Datei; alter Inhalt weg</td>
+<td><a href="#stdout-datei">stdout umleiten</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>befehl &gt;&gt; datei</code></td>
+<td>stdout an die Datei anhängen</td>
+<td><a href="#stdout-datei">stdout umleiten</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>1&gt; datei</code> · <code>0&lt; datei</code></td>
+<td>dasselbe wie <code>&gt;</code> · <code>&lt;</code>, mit ausdrücklicher Nummer</td>
+<td><a href="#stdout-datei">stdout umleiten</a>, <a href="#eingabe">Eingabe</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>befehl 2&gt; datei</code> · <code>2&gt;&gt; datei</code></td>
+<td>stderr in die Datei · anhängen</td>
+<td><a href="#stderr-datei">stderr umleiten</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>2&gt;/dev/null</code> · <code>&gt; /dev/null</code></td>
+<td>Fehlermeldungen verwerfen · Ergebnis verwerfen</td>
+<td><a href="#dev-null">/dev/null</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>befehl &gt; datei 2&gt;&amp;1</code> · <code>&gt;&gt; datei 2&gt;&amp;1</code></td>
+<td>stdout und stderr in die Datei · beides anhängen</td>
+<td><a href="#zusammenfuehren">Zusammenführen</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>befehl &amp;&gt; datei</code> · <code>befehl &gt;&amp; datei</code></td>
+<td>Kurzformen der Bash für <code>&gt; datei 2&gt;&amp;1</code></td>
+<td><a href="#zusammenfuehren">Zusammenführen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>befehl &gt; /dev/null 2&gt;&amp;1</code></td>
+<td>alles verwerfen, der Befehl läuft still</td>
+<td><a href="#zusammenfuehren">Zusammenführen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>echo text &gt;&amp;2</code> · <code>1&gt;&amp;2</code></td>
+<td>auf den Fehlerkanal schreiben, etwa in eigenen Skripten</td>
+<td><a href="#fehlerkanal">&gt;&amp;2</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>set -o noclobber</code> · <code>set -C</code></td>
+<td>noclobber an: <code>&gt;</code> überschreibt keine vorhandene Datei</td>
+<td><a href="#noclobber">noclobber</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>set +o noclobber</code> · <code>set +C</code></td>
+<td>noclobber aus</td>
+<td><a href="#noclobber">noclobber</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>befehl &lt; datei</code></td>
+<td>den Inhalt einer Datei als stdin</td>
+<td><a href="#eingabe-datei">Datei als Eingabe</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>befehl &lt;&lt;ENDE</code> … <code>ENDE</code></td>
+<td>Here-Document: die folgenden Zeilen bis zur Endmarke als stdin</td>
+<td><a href="#here-document">Here-Document</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>befehl &lt;&lt;&lt; "text"</code></td>
+<td>Here-String: eine Zeichenkette als stdin</td>
+<td><a href="#here-string">Here-String</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>a | b</code></td>
+<td>stdout von <code>a</code> wird stdin von <code>b</code>; Pipeline aus beliebig vielen Gliedern</td>
+<td><a href="#die-pipe">Pipe</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>a 2&gt;&amp;1 | b</code></td>
+<td>auch stderr von <code>a</code> fließt durch die Pipe</td>
+<td><a href="#pipe-stderr">durch die Pipe</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>… | tee datei | …</code></td>
+<td>in die Datei schreiben und auf stdout weiterreichen</td>
+<td><a href="#tee">tee</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>tee -a datei</code></td>
+<td>anhängen statt überschreiben</td>
+<td><a href="#tee">tee</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>$(befehl)</code> · <code>`befehl`</code></td>
+<td>Befehlssubstitution: die Ausgabe in die Zeile einsetzen</td>
+<td><a href="#befehlssubstitution">Befehlssubstitution</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>variable=$(befehl)</code></td>
+<td>die Ausgabe in einer Variablen aufheben</td>
+<td><a href="#befehlssubstitution">Befehlssubstitution</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>liste | xargs befehl</code></td>
+<td>aus stdin Argumente machen und den Befehl damit starten</td>
+<td><a href="#xargs">xargs</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>xargs -n N</code> · <code>xargs -L N</code></td>
+<td>höchstens N Argumente · N Eingabezeilen je Aufruf</td>
+<td><a href="#xargs">xargs</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>xargs -I {} befehl {}</code></td>
+<td>je Zeile ein Aufruf; der Platzhalter ist frei wählbar und darf mitten im Befehl stehen</td>
+<td><a href="#xargs">xargs</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>find … -print0 | xargs -0 befehl</code></td>
+<td>Null-Byte als Trennzeichen: Dateinamen mit Leerzeichen bleiben ganz</td>
+<td><a href="#print0">Leerzeichen im Namen</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stdin 0, stdout 1, stderr 2</td>
+<td><code>2&gt;</code> lenkt stderr</td>
+<td><a href="#kanaele">Kanäle</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>ohne Nummer gilt bei <code>&lt;</code> die 0, bei <code>&gt;</code> die 1</td>
+<td><code>ls 1&gt; liste.txt</code> = <code>ls &gt; liste.txt</code></td>
+<td><a href="#stdout-datei">stdout umleiten</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>&gt;</code> und <code>&gt;&gt;</code> legen eine fehlende Datei an</td>
+<td><code>echo x &gt;&gt; neu.txt</code></td>
+<td><a href="#stdout-datei">stdout umleiten</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>kein Leerzeichen zwischen Ziffer und <code>&gt;</code></td>
+<td><code>2 &gt; datei</code>: die <code>2</code> wird Argument</td>
+<td><a href="#stderr-datei">stderr umleiten</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>kein Leerzeichen neben <code>&amp;</code> in <code>&amp;&gt;</code></td>
+<td><code>&amp; &gt;</code> startet den Befehl im Hintergrund</td>
+<td><a href="#zusammenfuehren">Zusammenführen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Umleitungen gelten von links nach rechts; <code>2&gt;&amp;1</code> kopiert das Ziel, das Kanal 1 gerade hat</td>
+<td><code>&gt; datei 2&gt;&amp;1</code>: beides in der Datei · <code>2&gt;&amp;1 &gt; datei</code>: Fehler am Bildschirm</td>
+<td><a href="#zusammenfuehren">Zusammenführen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>&gt;&amp;</code> mit Nummer: Kanal 1 folgt diesem Kanal · <code>&gt;&amp;</code> mit Dateinamen: beide Kanäle in die Datei</td>
+<td><code>&gt;&amp;2</code> · <code>&gt;&amp; datei</code></td>
+<td><a href="#fehlerkanal">&gt;&amp;2</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>noclobber: Minus schaltet ein, Plus aus; <code>&gt;&gt;</code> hängt weiter an; gilt nur für die laufende Shell</td>
+<td><code>set -C</code> · <code>set +C</code></td>
+<td><a href="#noclobber">noclobber</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Endmarke allein auf ihrer Zeile, nicht eingerückt</td>
+<td><code>EOF</code> am Zeilenanfang</td>
+<td><a href="#here-document">Here-Document</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Here-String mit Leerzeichen in Anführungszeichen</td>
+<td><code>&lt;&lt;&lt; "zwei Woerter"</code>; ohne sie wird nur <code>zwei</code> zur Eingabe</td>
+<td><a href="#here-string">Here-String</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>die Pipe steht vor den Umleitungen (C vor D); <code>2&gt;&amp;1</code> steht trotzdem links vom <code>|</code></td>
+<td><code>a 2&gt;&amp;1 | b</code></td>
+<td><a href="#ablauf">Ablauf</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>rechts von <code>|</code> steht ein Befehl, keine Datei</td>
+<td><code>echo hallo | datei.txt</code> → <code>command not found</code></td>
+<td><a href="#pipe-stderr">durch die Pipe</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>alle Glieder einer Pipeline laufen gleichzeitig</td>
+<td><code>ls /etc | wc -l</code></td>
+<td><a href="#die-pipe">Pipe</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>xargs</code> trennt an jedem Leerraum und hängt die Argumente hinten an</td>
+<td>ohne Option ein Aufruf mit allen Wörtern</td>
+<td><a href="#xargs">xargs</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Dateinamen mit Leerzeichen: <code>find -print0</code> mit <code>xargs -0</code>; ohne Pipe <code>find -exec … {} +</code></td>
+<td><code>find . -name "*.log" -print0 | xargs -0 ls -l</code></td>
+<td><a href="#print0">Leerzeichen im Namen</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>&gt;</code> statt <code>&gt;&gt;</code></strong> — überschreibt ohne Rückfrage.</li>
+<li><strong><code>2&gt;&amp;1 &gt; datei</code></strong> — die Fehler bleiben am Bildschirm; richtig ist <code>&gt; datei 2&gt;&amp;1</code>.</li>
+<li><strong><code>2 &gt;</code> mit Leerzeichen</strong> — die <code>2</code> wird zum Argument des Befehls.</li>
+<li><strong><code>a | b 2&gt;&amp;1</code></strong> — lenkt die Fehler von <code>b</code> um, nicht die von <code>a</code>.</li>
+<li><strong><code>befehl | datei.txt</code></strong> — <code>command not found</code>; in eine Datei lenkt <code>&gt;</code>.</li>
+<li><strong><code>set +C</code> zum Einschalten</strong> — das Plus schaltet noclobber aus.</li>
+<li><strong><code>xargs</code> und Namen mit Leerzeichen</strong> — ohne <code>-print0</code> und <code>-0</code> zerfallen sie.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zwischen <code>&lt;&lt;</code> und der Endmarke darf kein Leerzeichen stehen.</td>
+<td>Ein Leerzeichen ist erlaubt: <code>cat &lt;&lt; EOF</code> wirkt wie <code>cat &lt;&lt;EOF</code>. Allein und ohne Einrückung stehen muss nur die schließende Endmarke.</td>
+<td><a href="#here-document">Here-Document</a></td>
+</tr>
+<tr>
+<td><code>find -print0</code> und <code>tar --null</code> braucht man bei <code>tar -T -</code>, weil Pfade Leerzeichen enthalten können.</td>
+<td><code>tar -T</code> liest einen Namen je Zeile; Leerzeichen stören dort nicht, erst ein Zeilenumbruch im Namen. <code>-print0</code> mit <code>--null</code> ist trotzdem die sichere Lösung. Bei <code>xargs</code> dagegen zerfällt ein Name schon am Leerzeichen.</td>
+<td><a href="#tar-null">tar --null (Ergänzung)</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: wie die Shell die Kanäle umsteckt</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, in welcher Reihenfolge die Bash Pipes und Umleitungen einrichtet; genau diese Reihenfolge entscheidet, wo eine Ausgabe landet. Jedes Kapitel danach nennt seinen Schritt. Das Bild: die Zeile <code>ls da.txt fehlt.txt 2&gt;&amp;1 | wc -l</code> in den Schritten C bis F.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 310" role="img" aria-label="Die Zeile ls da.txt fehlt.txt 2&gt;&amp;1 | wc -l in zwei Ständen. Links nach Schritt C: Die Pipe verbindet Kanal 1 von ls mit Kanal 0 von wc -l; Kanal 2 von ls zeigt noch auf das Terminal. Ohne 2&gt;&amp;1 bliebe es so, und wc zählte 1. Rechts nach Schritt D: 2&gt;&amp;1 setzt Kanal 2 dorthin, wohin Kanal 1 gerade zeigt, also in die Pipe. In den Schritten E und F starten beide Befehle, beide Zeilen von ls fließen in wc, und wc gibt am Terminal 2 aus. Kanal 0 und 1 sind blau, Kanal 2 ist gelb gestrichelt.">
+<defs><marker id="pfeil1034blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fc4ff"/></marker><marker id="pfeil1034gelb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd98a"/></marker></defs>
+<text x="215" y="22" font-family="monospace" font-size="13" fill="#E8EDF5">ls da.txt fehlt.txt <tspan fill="#7FC8A9">2&gt;&amp;1</tspan> | wc -l</text>
+<g fill="none" stroke="#C4CAD9" stroke-width="1.5">
+<circle cx="29" cy="48" r="9"/>
+<circle cx="369" cy="48" r="9"/>
+</g>
+<g font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#E8EDF5">
+<text x="29" y="52">C</text>
+<text x="369" y="52">D</text>
+</g>
+<g font-family="sans-serif" font-size="12" fill="#E8EDF5">
+<text x="44" y="52">Pipe verbunden</text>
+<text x="384" y="52">dann 2&gt;&amp;1 ausgewertet</text>
+</g>
+<line x1="340" y1="40" x2="340" y2="280" stroke="#5E6A80" stroke-width="1" stroke-dasharray="4 4"/>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="70" width="90" height="56" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="65" y="102">ls</text>
+<rect x="230" y="70" width="90" height="56" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="275" y="102">wc -l</text>
+<rect x="125" y="190" width="90" height="40" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<rect x="360" y="70" width="90" height="56" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="405" y="102">ls</text>
+<rect x="570" y="70" width="90" height="56" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="615" y="102">wc -l</text>
+<rect x="465" y="190" width="90" height="40" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+</g>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<text x="170" y="214">Terminal</text>
+<text x="510" y="214">Terminal</text>
+</g>
+<g stroke="#9fc4ff" stroke-width="1.5" fill="none" marker-end="url(#pfeil1034blau)">
+<line x1="110" y1="84" x2="228" y2="84"/>
+<line x1="255" y1="126" x2="202" y2="188"/>
+<line x1="450" y1="84" x2="568" y2="84"/>
+<line x1="595" y1="126" x2="542" y2="188"/>
+</g>
+<g stroke="#ffd98a" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#pfeil1034gelb)">
+<line x1="80" y1="126" x2="140" y2="188"/>
+<line x1="450" y1="112" x2="568" y2="112"/>
+</g>
+<g font-family="monospace" font-size="10" text-anchor="middle">
+<text x="170" y="77" fill="#9fc4ff">1 → Pipe → 0</text>
+<text x="510" y="77" fill="#9fc4ff">1 → Pipe → 0</text>
+<text x="96" y="164" fill="#ffd98a">2</text>
+<text x="240" y="164" fill="#9fc4ff">1</text>
+<text x="510" y="128" fill="#ffd98a">2 → wohin 1 zeigt</text>
+<text x="580" y="164" fill="#9fc4ff">1</text>
+</g>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#C4CAD9">
+<text x="170" y="254">Kanal 2 zeigt noch aufs Terminal.</text>
+<text x="170" y="270">Ohne 2&gt;&amp;1 bliebe es so: wc zählt 1.</text>
+<text x="510" y="254">Kanal 2 zeigt jetzt in die Pipe.</text>
+<text x="510" y="270">E und F: beide starten, wc gibt 2 aus.</text>
+</g>
+<text x="340" y="300" font-family="sans-serif" font-size="11" font-style="italic" text-anchor="middle" fill="#C4CAD9">Die Pipe steht schon, wenn 2&gt;&amp;1 an der Reihe ist — darum fließt auch Kanal 2 hinein.</text>
+</svg>
+<figcaption>Erst verbindet die Bash die Pipe (C), dann wertet sie 2&gt;&amp;1 aus (D): Kanal 2 bekommt das Ziel, das Kanal 1 gerade hat — die Pipe. Nach dem Start (E und F) zählt wc beide Zeilen und gibt 2 aus. Blau: Kanal 0 und 1, gelb gestrichelt: Kanal 2, orange: die Befehle, grün: was du tippst. Die Kanalfarben gelten in allen Schemata dieses Texts.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Gattung</strong>, andere eine <strong>Nummer</strong>, ein <strong>bestimmtes Programm</strong>, eine <strong>Datei</strong>, einen <strong>Befehl</strong>, eine <strong>Technik</strong> oder eine <strong>Einstellung</strong>. Die Übersicht ordnet sie. Das Bild: eine Wasserleitung.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Datenstrom (stream)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Zeichen, die fortlaufend in ein Programm hinein- oder aus ihm herausfließen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>die Zeilen, die <code>ls</code> ausgibt</dd></div><div><dt>Im Bild</dt><dd>das Wasser</dd></div><div><dt>Mehr in</dt><dd><a href="#kanaele">Kanäle</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Kanal, Dateideskriptor (file descriptor)<span class="steckbrief-art">Nummer</span></p><p class="steckbrief-text">Unter ihr liest oder schreibt ein Programm einen Datenstrom</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>0, 1, 2</dd></div><div><dt>Im Bild</dt><dd>ein Schlauch</dd></div><div><dt>Mehr in</dt><dd><a href="#kanaele">Kanäle</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">stdin, stdout, stderr (standard input, output, error)<span class="steckbrief-art">Kanäle</span></p><p class="steckbrief-text">Die drei Standardkanäle 0, 1 und 2; mit ihnen startet jedes Programm</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ls da.txt fehlt.txt</code>: <code>da.txt</code> über 1, die Fehlermeldung über 2</dd></div><div><dt>Im Bild</dt><dd>einer hinein, zwei heraus</dd></div><div><dt>Mehr in</dt><dd><a href="#kanaele">Kanäle</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Terminal (terminal)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Das Fenster mit Tastatur und Bildschirm; ohne Umleitung hängen alle drei Kanäle daran</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>ein Terminalfenster, eine SSH-Verbindung</dd></div><div><dt>Mehr in</dt><dd><a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#shell">103.1 › Shell</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Bash<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Die Shell, die deine Zeile liest; sie steckt die Kanäle um, bevor ein Programm startet</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Meldungen mit <code>bash:</code> davor</dd></div><div><dt>Im Bild</dt><dd>steckt die Schläuche um</dd></div><div><dt>Mehr in</dt><dd><a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#gesamtbild">103.1 › Das Gesamtbild</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Umleitung (redirection) <code>&gt;</code>, <code>&gt;&gt;</code>, <code>2&gt;</code>, <code>&lt;</code><span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Lenkt einen Kanal auf eine Datei statt auf das Terminal</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ls &gt; ergebnis.txt</code>, <code>wc -l &lt; obst.txt</code></dd></div><div><dt>Im Bild</dt><dd>einen Schlauch umstecken</dd></div><div><dt>Mehr in</dt><dd><a href="#umleiten">Umleiten</a>, <a href="#eingabe">Eingabe</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>2&gt;&amp;1</code><span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Kanal 2 bekommt das Ziel, das Kanal 1 in diesem Moment hat</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ls &gt; alles.txt 2&gt;&amp;1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#zusammenfuehren">Zusammenführen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/dev/null</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Eine Gerätedatei, die alles verschluckt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ls da.txt fehlt.txt 2&gt;/dev/null</code></dd></div><div><dt>Im Bild</dt><dd>der Mülleimer</dd></div><div><dt>Mehr in</dt><dd><a href="#dev-null">/dev/null</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">noclobber<span class="steckbrief-art">Einstellung</span></p><p class="steckbrief-text">Ist sie an, überschreibt <code>&gt;</code> keine vorhandene Datei</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>set -o noclobber</code></dd></div><div><dt>Mehr in</dt><dd><a href="#noclobber">noclobber</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Here-Document <code>&lt;&lt;</code>, Here-String <code>&lt;&lt;&lt;</code> (here document, here string)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Text aus der Befehlszeile wird zur Standardeingabe</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>cat &gt; gruss.txt &lt;&lt;EOF</code>; <code>cut -d' ' -f2 &lt;&lt;&lt; "$name"</code></dd></div><div><dt>Mehr in</dt><dd><a href="#eingabe">Eingabe</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Pipe <code>|</code> (pipe)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Verbindet Kanal 1 des linken mit Kanal 0 des rechten Befehls</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ls /etc | wc -l</code></dd></div><div><dt>Im Bild</dt><dd>das Rohr von Programm zu Programm</dd></div><div><dt>Mehr in</dt><dd><a href="#pipe">Pipes</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Pipeline (pipeline)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Mehrere Befehle, mit <code>|</code> hintereinander verbunden; jeder ist ein Glied</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>cut -d: -f7 /etc/passwd | sort | uniq -c</code></dd></div><div><dt>Im Bild</dt><dd>die Leitung aus mehreren Rohren</dd></div><div><dt>Mehr in</dt><dd><a href="#pipe">Pipes</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>tee</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Schreibt seine Eingabe in eine Datei und reicht sie weiter</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>… | sort | tee zwischen.txt | uniq -c</code></dd></div><div><dt>Im Bild</dt><dd>das T-Stück im Rohr</dd></div><div><dt>Mehr in</dt><dd><a href="#tee">tee</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Befehlssubstitution (command substitution) <code>$(…)</code><span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Die Bash führt den inneren Befehl aus und setzt seine Ausgabe in die Zeile ein</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>mkdir sicherung-$(date +%F)</code></dd></div><div><dt>Mehr in</dt><dd><a href="#befehlssubstitution">Befehlssubstitution</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>xargs</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Macht aus der Standardeingabe Argumente und startet damit einen Befehl</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>cat liste.txt | xargs touch</code></dd></div><div><dt>Mehr in</dt><dd><a href="#xargs">xargs</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Null-Byte (null character)<span class="steckbrief-art">Zeichen</span></p><p class="steckbrief-text">Mit dem Wert 0; trennt Dateinamen bei <code>find -print0</code> und <code>xargs -0</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>find … -print0 | xargs -0 …</code></dd></div><div><dt>Mehr in</dt><dd><a href="#print0">Leerzeichen im Namen</a></dd></div></dl></section></div>
+<p>Zwei Paare hält man leicht für dasselbe. <strong>Kanal und Ziel:</strong> Kanal 1 ist nur eine Nummer; ob er auf den Bildschirm, in eine Datei oder in eine Pipe zeigt, stellt die Bash ein. <strong>Umleitung und Pipe:</strong> Eine Umleitung verbindet einen Kanal mit einer Datei, eine Pipe verbindet zwei Befehle.</p>
+<h3 id="ablauf">Der Ablauf einer Befehlszeile</h3>
+<p>Die Schritte heißen hier <strong>A bis F</strong>, damit sie sich nicht mit der Zählung 1 bis 8 in <a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#gesamtbild">103.1 › Das Gesamtbild</a> mischen. B bis E erledigt die Bash; erst in Schritt F fließen Daten:</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">A</span><div class="staffel-inhalt"><p class="staffel-wer">—</p><p class="staffel-text">Ausgangslage: drei Kanäle, 0, 1 und 2, ohne Umleitung alle am Terminal. Jedes Programm, das die Bash startet, bekommt sie so, wie sie bis dahin eingestellt sind.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ls da.txt fehlt.txt</code>: Ergebnis und Fehlermeldung am Bildschirm</dd></div><div><dt>Mehr in</dt><dd><a href="#kanaele">Kanäle</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">B</span><div class="staffel-inhalt"><p class="staffel-wer">Bash</p><p class="staffel-text">Zerlegt die Zeile und setzt Variablen ein. Steht <code>$(…)</code> darin, führt sie den inneren Befehl jetzt aus und setzt seine Ausgabe ein.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>mkdir sicherung-$(date +%F)</code> → <code>mkdir sicherung-2026-11-23</code></dd></div><div><dt>Mehr in</dt><dd><a href="#befehlssubstitution">Befehlssubstitution</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">C</span><div class="staffel-inhalt"><p class="staffel-wer">Bash</p><p class="staffel-text">Verbindet an jedem <code>|</code> Kanal 1 des linken Befehls mit Kanal 0 des rechten</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ls /etc | wc -l</code></dd></div><div><dt>Mehr in</dt><dd><a href="#pipe">Pipes</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">D</span><div class="staffel-inhalt"><p class="staffel-wer">Bash</p><p class="staffel-text">Richtet je Befehl die Umleitungen ein, von links nach rechts: <code>&gt;</code> legt die Zieldatei an oder leert sie, <code>2&gt;&amp;1</code> kopiert das Ziel, das Kanal 1 gerade hat</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>&gt; alles.txt 2&gt;&amp;1</code> → beides in der Datei</dd></div><div><dt>Mehr in</dt><dd><a href="#umleiten">Umleiten</a>, <a href="#zusammenfuehren">Zusammenführen</a>, <a href="#eingabe">Eingabe</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">E</span><div class="staffel-inhalt"><p class="staffel-wer">Bash → Programme</p><p class="staffel-text">Startet die Befehle; alle Glieder einer Pipeline laufen gleichzeitig. Keiner weiß, wohin seine Kanäle zeigen.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ls /etc</code> und <code>wc -l</code> laufen zugleich</dd></div><div><dt>Mehr in</dt><dd><a href="#pipe">Pipes</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">F</span><div class="staffel-inhalt"><p class="staffel-wer">Programme</p><p class="staffel-text">Die Daten fließen. <code>tee</code> zweigt eine Kopie in eine Datei ab; <code>xargs</code> macht aus stdin Argumente und startet selbst einen Befehl.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>… | tee zwischen.txt | uniq -c</code>; <code>cat liste.txt | xargs touch</code></dd></div><div><dt>Mehr in</dt><dd><a href="#tee">tee</a>, <a href="#xargs">xargs</a></dd></div></dl></div></li></ol>
+<p>In 103.1 entspricht B den Schritten 3 und 4, E dem Schritt 6 und F dem Schritt 7; C und D geschehen dort kurz vor dem Start.</p>
+<p><strong>Warum <code>2&gt;&amp;1 |</code> wirkt.</strong> Die Bash verbindet erst die Pipe (C), dann wertet sie die Umleitungen aus (D); so steht es in <code>man bash</code>, Abschnitt PIPELINES. Bei <code>ls da.txt fehlt.txt 2&gt;&amp;1 | wc -l</code> zeigt Kanal 1 also schon in die Pipe, wenn <code>2&gt;&amp;1</code> an der Reihe ist. Kanal 2 folgt ihm dorthin, und <code>wc</code> zählt beide Zeilen. Geschrieben wird <code>2&gt;&amp;1</code> trotzdem <strong>links</strong> vom <code>|</code>, denn es gehört zum linken Befehl.</p>
+<h3 id="werkzeug-schritt">Wer arbeitet in welchem Schritt?</h3>
+<p>Bis zum Start in Schritt E arbeitet die Bash, danach arbeiten die Programme. Das verraten auch die Fehlermeldungen:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Zeichen oder Befehl</th>
+<th>Schritt</th>
+<th>eine Fehlermeldung beginnt mit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$(…)</code>, <code>`…`</code></td>
+<td>B: Die Bash setzt die Ausgabe ein.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>C: Die Bash verbindet.</td>
+<td><code>bash:</code>, etwa <code>bash: datei.txt: command not found</code></td>
+</tr>
+<tr>
+<td><code>&gt;</code>, <code>&gt;&gt;</code>, <code>2&gt;</code>, <code>&lt;</code>, <code>&lt;&lt;</code>, <code>&lt;&lt;&lt;</code>, <code>2&gt;&amp;1</code>, <code>&amp;&gt;</code></td>
+<td>D: Die Bash leitet um.</td>
+<td><code>bash:</code>, etwa <code>bash: da.txt: cannot overwrite existing file</code></td>
+</tr>
+<tr>
+<td><code>tee</code>, <code>xargs</code>, Filter wie <code>sort</code></td>
+<td>F: Das Programm arbeitet.</td>
+<td>seinem Namen, etwa <code>wc: kleine: No such file or directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Umleitung und Pipe</td>
+<td><code>&gt;</code>, <code>&lt;</code>: verbindet einen Kanal mit einer <strong>Datei</strong> (D)</td>
+<td><code>|</code>: verbindet zwei <strong>Befehle</strong> (C); <code>echo hallo | datei.txt</code> → <code>command not found</code></td>
+</tr>
+<tr>
+<td><code>&gt; datei 2&gt;&amp;1</code> und <code>2&gt;&amp;1 &gt; datei</code></td>
+<td>erst stdout in die Datei, dann stderr hinterher: beides in der Datei</td>
+<td>stderr kopiert das alte Ziel, das Terminal: Die Fehler bleiben am Bildschirm</td>
+</tr>
+<tr>
+<td>Ort und Zeitpunkt von <code>2&gt;&amp;1 |</code></td>
+<td>der <strong>Ort</strong>: links vom <code>|</code>, weil es zum linken Befehl gehört</td>
+<td>der <strong>Zeitpunkt</strong>: nach der Pipe, D kommt nach C</td>
+</tr>
+<tr>
+<td><code>wc -l &lt; obst.txt</code> und <code>wc -l obst.txt</code></td>
+<td>die Bash öffnet die Datei; <code>wc</code> sieht nur einen Strom: <code>3</code></td>
+<td><code>wc</code> öffnet sie selbst und kennt den Namen: <code>3 obst.txt</code></td>
+</tr>
+<tr>
+<td><code>&gt;</code> und <code>tee</code></td>
+<td>der Strom endet in der Datei; weiter fließt nichts</td>
+<td><code>tee</code> schreibt in die Datei <strong>und</strong> reicht alles weiter</td>
+</tr>
+<tr>
+<td><code>$(…)</code> und <code>xargs</code></td>
+<td>die Bash setzt eine Ausgabe vor dem Start in die Zeile (B)</td>
+<td>ein Programm in der Pipeline macht aus stdin Argumente (F)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>A Kanäle 0/1/2 → B <code>$(…)</code> einsetzen → C <code>|</code> verbinden → D Umleitungen von links nach rechts → E starten → F Daten fließen (<code>tee</code>, <code>xargs</code>). Bis zum Start arbeitet die Bash, danach arbeiten die Programme.</p>
+</blockquote>
+<h2 id="kanaele" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Die drei Standardkanäle</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt A im <a href="#gesamtbild">Gesamtbild</a>: die Ausgangslage, bevor die Bash etwas umsteckt.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Jedes Programm startet mit drei geöffneten <strong>Standardkanälen</strong>: der Standardeingabe <strong>stdin</strong> (Dateideskriptor 0), der Standardausgabe <strong>stdout</strong> (1) und der Standardfehlerausgabe <strong>stderr</strong> (2). Im Terminal hängt stdin an der Tastatur, stdout und stderr hängen am Bildschirm.</p>
+</blockquote>
+<p>Jeder Kanal hat mehrere Namen. Alle meinen dasselbe; in einer Umleitung tippst du nur die Nummer, bei 0 und 1 darf sie sogar fehlen:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Kanal</th>
+<th>Nummer</th>
+<th>wofür</th>
+<th>ohne Umleitung</th>
+<th>du tippst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stdin (<em>standard input</em>), Standardeingabe</td>
+<td>0</td>
+<td>Eingabe, die das Programm liest</td>
+<td>Tastatur</td>
+<td><code>&lt;</code> oder <code>0&lt;</code></td>
+</tr>
+<tr>
+<td>stdout (<em>standard output</em>), Standardausgabe</td>
+<td>1</td>
+<td>das normale Ergebnis</td>
+<td>Bildschirm</td>
+<td><code>&gt;</code> oder <code>1&gt;</code></td>
+</tr>
+<tr>
+<td>stderr (<em>standard error</em>), Standardfehlerausgabe</td>
+<td>2</td>
+<td>Fehler- und Statusmeldungen</td>
+<td>Bildschirm</td>
+<td><code>2&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="schema">
+<svg viewBox="0 0 640 200" role="img" aria-label="Ein Befehl hat drei Kanäle: stdin mit Nummer 0 kommt von der Tastatur, stdout mit Nummer 1 und stderr mit Nummer 2 gehen beide auf den Bildschirm. Kanal 0 und 1 sind blau, Kanal 2 ist gelb gestrichelt." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil1034kanalblau" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#9fc4ff"/></marker><marker id="pfeil1034kanalgelb" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#ffd98a"/></marker></defs>
+<rect x="20" y="70" width="130" height="50" rx="8" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="85" y="100" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#E8EDF5">Tastatur</text>
+<rect x="250" y="55" width="140" height="80" rx="8" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="320" y="92" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#E8EDF5">Befehl</text>
+<text x="320" y="112" text-anchor="middle" font-family="monospace" font-size="11" fill="#C4CAD9">z. B. ls, sort</text>
+<rect x="490" y="70" width="130" height="50" rx="8" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="555" y="100" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#E8EDF5">Bildschirm</text>
+<path d="M150 95 L248 95" stroke="#9fc4ff" stroke-width="1.8" marker-end="url(#pfeil1034kanalblau)"/>
+<text x="199" y="86" text-anchor="middle" font-family="monospace" font-size="12" fill="#9fc4ff">0 stdin</text>
+<path d="M390 78 L488 85" stroke="#9fc4ff" stroke-width="1.8" marker-end="url(#pfeil1034kanalblau)"/>
+<text x="440" y="70" text-anchor="middle" font-family="monospace" font-size="12" fill="#9fc4ff">1 stdout</text>
+<path d="M390 115 L488 106" stroke="#ffd98a" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#pfeil1034kanalgelb)"/>
+<text x="440" y="132" text-anchor="middle" font-family="monospace" font-size="12" fill="#ffd98a">2 stderr</text>
+<text x="320" y="180" text-anchor="middle" font-family="sans-serif" font-size="12" font-style="italic" fill="#C4CAD9">Zwei Ausgänge, ein Bildschirm — der Unterschied zeigt sich erst beim Umleiten.</text>
+</svg>
+<figcaption>Ergebnis und Fehlermeldungen laufen über getrennte Kanäle, auch wenn sie am selben Bildschirm landen. Blau: Kanal 0 und 1, gelb gestrichelt: Kanal 2, orange: der Befehl.</figcaption>
+</figure>
+
+<p>Warum zwei Ausgänge? Damit Fehlermeldungen nicht ins Ergebnis geraten, wenn du es weiterverarbeitest. Und damit sie sichtbar bleiben, wenn das Ergebnis in einer Datei landet. <code>ls</code> auf eine vorhandene und eine fehlende Datei benutzt beide Kanäle:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls da.txt fehlt.txt</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'fehlt.txt': No such file or directory</span>
+<span class="t-zeile t-aus">da.txt</span></code></pre></div>
+<p>Am Bildschirm siehst du nicht, welche Zeile über welchen Kanal kam: <code>da.txt</code> kam über stdout, die Fehlermeldung über stderr. Sichtbar macht das erst die Umleitung.</p>
+<h2 id="umleiten" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Ausgabe und Fehler umleiten: <code>&gt;</code>, <code>&gt;&gt;</code> und <code>2&gt;</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt D im <a href="#gesamtbild">Gesamtbild</a>: Die Bash richtet die Umleitung ein, kurz bevor der Befehl startet. Labor-Gang: <a href="a103_ue_04-streams-pipes-und-umleitungen.html">Übung 103.4.01</a>.</p>
+<h3 id="stdout-datei">Die Standardausgabe in eine Datei</h3>
+<p>Die <strong>Ausgabeumleitung</strong> (<em>output redirection</em>) lenkt stdout in eine Datei. Ob du <code>&gt;</code> oder <code>&gt;&gt;</code> tippst, entscheidet, ob Daten verloren gehen:</p>
+<div class="legende"><div class="legende-kopf"><span>Operator</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>&gt; datei</code></div><div class="legende-text">stdout in die Datei; was vorher darin stand, wird <strong>gelöscht</strong></div></div><div class="legende-zeile"><div class="legende-ding"><code>&gt;&gt; datei</code></div><div class="legende-text">stdout <strong>ans Ende</strong> der Datei anhängen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>1&gt; datei</code></div><div class="legende-text">dasselbe wie <code>&gt;</code>: die 1 ist die Nummer von stdout und darf fehlen <span class="merker-plus">Plus</span></div></div></div>
+<p><code>&gt;</code> und <code>1&gt;</code> meinen dasselbe; du tippst <code>&gt;</code>. Fehlt die Datei, legen <code>&gt;</code> und <code>&gt;&gt;</code> sie an.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;erste Zeile&quot; &gt; notizen.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;zweite Zeile&quot; &gt;&gt; notizen.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat notizen.txt</span></span>
+<span class="t-zeile t-aus">erste Zeile</span>
+<span class="t-zeile t-aus">zweite Zeile</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;alles neu&quot; &gt; notizen.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat notizen.txt</span></span>
+<span class="t-zeile t-aus">alles neu</span></code></pre></div>
+<ol>
+<li><code>&gt;</code> legt <code>notizen.txt</code> an und schreibt die Zeile hinein. Am Bildschirm erscheint nichts.</li>
+<li><code>&gt;&gt;</code> hängt eine zweite Zeile an.</li>
+<li>Die Datei hat zwei Zeilen.</li>
+<li><code>&gt;</code> leert die Datei, bevor <code>echo</code> schreibt.</li>
+<li>Nur die neue Zeile ist übrig.</li>
+</ol>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>&gt;</code> statt <code>&gt;&gt;</code> überschreibt ohne Rückfrage. Bei Dateien, die man fortschreiben will, etwa Protokollen, vor dem Absenden auf das doppelte Zeichen achten.</p>
+</blockquote>
+<h3 id="stderr-datei">Die Standardfehlerausgabe in eine Datei</h3>
+<p>Die <strong>Fehlerumleitung</strong> funktioniert genauso; davor steht die Nummer des Kanals, die 2:</p>
+<div class="legende"><div class="legende-kopf"><span>Operator</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>2&gt; datei</code></div><div class="legende-text">stderr in die Datei (überschreiben)</div></div><div class="legende-zeile"><div class="legende-ding"><code>2&gt;&gt; datei</code></div><div class="legende-text">stderr an die Datei anhängen</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls da.txt fehlt.txt &gt; ergebnis.txt</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'fehlt.txt': No such file or directory</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat ergebnis.txt</span></span>
+<span class="t-zeile t-aus">da.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls da.txt fehlt.txt 2&gt; fehler.txt</span></span>
+<span class="t-zeile t-aus">da.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat fehler.txt</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'fehlt.txt': No such file or directory</span></code></pre></div>
+<ol>
+<li><code>&gt;</code> lenkt nur stdout in die Datei. Die Fehlermeldung kommt über stderr und erscheint weiter am Bildschirm.</li>
+<li>In <code>ergebnis.txt</code> steht nur <code>da.txt</code>.</li>
+<li>Umgekehrt: <code>2&gt;</code> lenkt stderr in die Datei, <code>da.txt</code> erscheint am Bildschirm.</li>
+<li>In <code>fehler.txt</code> steht die Fehlermeldung.</li>
+</ol>
+<p>Zwischen der Ziffer und <code>&gt;</code> darf <strong>kein Leerzeichen</strong> stehen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls fehlt.txt 2 &gt; leer.txt</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'fehlt.txt': No such file or directory</span>
+<span class="t-zeile t-aus">ls: cannot access '2': No such file or directory</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat leer.txt</span></span></code></pre></div>
+<ol>
+<li>Mit Leerzeichen ist <code>2</code> ein gewöhnliches Argument: <code>ls</code> sucht eine Datei namens <code>2</code>. Umgeleitet wird nur stdout; beide Fehlermeldungen erscheinen am Bildschirm.</li>
+<li><code>leer.txt</code> ist leer, denn stdout hatte nichts auszugeben.</li>
+</ol>
+<h3 id="dev-null">Der Mülleimer: <code>/dev/null</code></h3>
+<p><strong><code>/dev/null</code></strong> ist eine Gerätedatei (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › ls -l</a>), die alles verschluckt, was hineingeschrieben wird:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls da.txt fehlt.txt 2&gt;/dev/null</span></span>
+<span class="t-zeile t-aus">da.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls da.txt fehlt.txt &gt; /dev/null</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'fehlt.txt': No such file or directory</span></code></pre></div>
+<ol>
+<li>Die Fehlermeldung ist weg, das Ergebnis bleibt.</li>
+<li>Das Ergebnis ist weg, die Fehlermeldung bleibt.</li>
+</ol>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>Wirkung</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>2&gt;/dev/null</code></div><div class="legende-text">Fehlermeldungen verwerfen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>&gt; /dev/null</code></div><div class="legende-text">das Ergebnis verwerfen <span class="merker-plus">Plus</span></div></div></div>
+<p>Typisch ist <code>find … 2&gt;/dev/null</code>: <code>find</code> meldet jedes Verzeichnis, das es nicht lesen darf; übrig bleiben nur die Treffer (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#find">103.3 › find</a>).</p>
+<h3 id="noclobber">Schutz vor dem Überschreiben: noclobber</h3>
+<p>Die Bash-Einstellung <strong>noclobber</strong> (<em>clobber</em> = zertrümmern) schützt vorhandene Dateien: Ist sie an, verweigert <code>&gt;</code> das Überschreiben. Anhängen mit <code>&gt;&gt;</code> geht weiter.</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>Wirkung</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>set -o noclobber</code> oder <code>set -C</code></div><div class="legende-text">noclobber einschalten <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>set +o noclobber</code> oder <code>set +C</code></div><div class="legende-text">noclobber ausschalten <span class="merker-plus">Plus</span></div></div></div>
+<p>Lange und kurze Form meinen dasselbe. Du tippst die lange, denn sie sagt, was sie tut; die kurze musst du erkennen. Das Minus schaltet ein, das Plus aus.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">set -o noclobber</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo neu &gt; da.txt</span></span>
+<span class="t-zeile t-aus">bash: da.txt: cannot overwrite existing file</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo mehr &gt;&gt; da.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">set +o noclobber</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat da.txt</span></span>
+<span class="t-zeile t-aus">da</span>
+<span class="t-zeile t-aus">mehr</span></code></pre></div>
+<ol>
+<li>noclobber ist an.</li>
+<li>Überschreiben scheitert mit einer Meldung der Bash.</li>
+<li>Anhängen klappt.</li>
+<li>noclobber ist wieder aus.</li>
+<li><code>da.txt</code> hat ihren alten Inhalt behalten und eine Zeile dazubekommen.</li>
+</ol>
+<p>Die Einstellung gilt nur für die laufende Shell. Dauerhaft wird sie erst, wenn du <code>set -o noclobber</code> in eine Startdatei der Bash schreibst, etwa <code>~/.bashrc</code> (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#startdateien">105.1 › Startdateien</a>).</p>
+<section class="erg-stoff erg-abschnitt"><h3 id="umleiten-ergaenzung"><code>2&gt;1</code> und <code>/dev/null</code> bei noclobber <span class="merker-erg">Ergänzung</span></h3>
+<p>Auch bei eingeschaltetem noclobber lässt sich nach <code>/dev/null</code> schreiben. Der Kasten zeigt außerdem <code>&gt;|</code>: Es erzwingt das Überschreiben trotz noclobber; das letzte <code>set +o</code> schaltet den Schutz wieder aus.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">set -o noclobber</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo neu &gt; da.txt</span></span>
+<span class="t-zeile t-aus">bash: da.txt: cannot overwrite existing file</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo neu &gt;| da.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo weg &gt; /dev/null</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">set +o noclobber</span></span></code></pre></div>
+<p><code>2&gt;1</code> ohne <code>&amp;</code> lenkt stderr nicht auf stdout, sondern in eine Datei namens <code>1</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls fehlt.txt 2&gt;1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat 1</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'fehlt.txt': No such file or directory</span></code></pre></div>
+</section><h2 id="zusammenfuehren" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Kanäle zusammenführen: <code>2&gt;&amp;1</code>, <code>&amp;&gt;</code> und <code>&gt;&amp;2</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Weiter mit Schritt D im <a href="#gesamtbild">Gesamtbild</a>: Stehen mehrere Umleitungen in einer Zeile, arbeitet die Bash sie von links nach rechts ab. Labor-Gang: <a href="a103_ue_04-streams-pipes-und-umleitungen.html">Übungen 103.4.02 und 103.4.03</a>.</p>
+<p><strong>Kurz vorweg.</strong> <code>2&gt;&amp;1</code> lenkt die Fehler dorthin, wo das Ergebnis schon hingeht. <code>&gt;&amp;2</code> lenkt in eigenen Skripten eine Ausgabe auf den Fehlerkanal. Für „beides in eine Datei“ tippst du <code>&gt; datei 2&gt;&amp;1</code>, genau in dieser Reihenfolge.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><code>2&gt;&amp;1</code> bedeutet: „Kanal 2 soll ab jetzt dorthin zeigen, <strong>wohin Kanal 1 in diesem Moment zeigt</strong>.“ Das <code>&amp;</code> kennzeichnet die <code>1</code> als Kanalnummer statt als Dateinamen.</p>
+</blockquote>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls da.txt fehlt.txt &gt; alles.txt 2&gt;&amp;1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat alles.txt</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'fehlt.txt': No such file or directory</span>
+<span class="t-zeile t-aus">da.txt</span></code></pre></div>
+<ol>
+<li>Am Bildschirm erscheint nichts.</li>
+<li>Beide Zeilen stehen in der Datei.</li>
+</ol>
+<p>Entscheidend ist die <strong>Reihenfolge</strong>. <code>2&gt;&amp;1</code> kopiert das Ziel, das Kanal 1 <strong>gerade</strong> hat; es ist keine dauerhafte Verbindung:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls da.txt fehlt.txt 2&gt;&amp;1 &gt; nur.txt</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'fehlt.txt': No such file or directory</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat nur.txt</span></span>
+<span class="t-zeile t-aus">da.txt</span></code></pre></div>
+<ol>
+<li>Die Fehlermeldung steht am Bildschirm.</li>
+<li>In <code>nur.txt</code> steht nur <code>da.txt</code>.</li>
+</ol>
+<p>Als <code>2&gt;&amp;1</code> ausgewertet wurde, zeigte Kanal 1 noch auf das Terminal, also wurde Kanal 2 auf das Terminal gesetzt. Erst danach wurde Kanal 1 auf die Datei gelenkt; Kanal 2 blieb, wo er war. Das Schema zeigt beide Reihenfolgen:</p>
+<figure class="schema">
+<svg viewBox="0 0 680 426" role="img" aria-label="Zwei Reihenfolgen, jede in zwei Ständen. Oben ls da.txt fehlt.txt &gt; alles.txt 2&gt;&amp;1: zuerst zeigt Kanal 1 auf alles.txt, Kanal 2 noch auf das Terminal; dann setzt 2&gt;&amp;1 Kanal 2 dorthin, wohin Kanal 1 zeigt, also ebenfalls auf alles.txt. Ergebnis: beides in alles.txt. Unten ls da.txt fehlt.txt 2&gt;&amp;1 &gt; nur.txt: zuerst setzt 2&gt;&amp;1 Kanal 2 dorthin, wohin Kanal 1 zeigt, das ist noch das Terminal; dann wird nur Kanal 1 auf nur.txt umgelenkt, Kanal 2 bleibt am Terminal. Ergebnis: Die Fehlermeldung steht am Bildschirm, in nur.txt steht nur da.txt. Kanal 1 ist blau, Kanal 2 gelb gestrichelt.">
+<defs><marker id="pfeil1034zfblau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fc4ff"/></marker><marker id="pfeil1034zfgelb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd98a"/></marker></defs>
+<g font-family="monospace" font-size="13" fill="#E8EDF5">
+<text x="20" y="24">ls da.txt fehlt.txt <tspan fill="#7FC8A9">&gt; alles.txt 2&gt;&amp;1</tspan></text>
+<text x="20" y="230">ls da.txt fehlt.txt <tspan fill="#7FC8A9">2&gt;&amp;1 &gt; nur.txt</tspan></text>
+</g>
+<g font-family="sans-serif" font-size="12" fill="#E8EDF5">
+<text x="20" y="50">zuerst: <tspan font-family="monospace" fill="#7FC8A9">&gt; alles.txt</tspan></text>
+<text x="360" y="50">dann: <tspan font-family="monospace" fill="#7FC8A9">2&gt;&amp;1</tspan></text>
+<text x="20" y="256">zuerst: <tspan font-family="monospace" fill="#7FC8A9">2&gt;&amp;1</tspan></text>
+<text x="360" y="256">dann: <tspan font-family="monospace" fill="#7FC8A9">&gt; nur.txt</tspan></text>
+</g>
+<g stroke="#5E6A80" stroke-width="1" stroke-dasharray="4 4">
+<line x1="340" y1="38" x2="340" y2="172"/>
+<line x1="20" y1="204" x2="660" y2="204"/>
+<line x1="340" y1="244" x2="340" y2="378"/>
+</g>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="78" width="70" height="44" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="55" y="104">ls</text>
+<rect x="360" y="78" width="70" height="44" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="395" y="104">ls</text>
+<rect x="20" y="284" width="70" height="44" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="55" y="310">ls</text>
+<rect x="360" y="284" width="70" height="44" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="395" y="310">ls</text>
+<rect x="210" y="62" width="110" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="265" y="82">alles.txt</text>
+<rect x="550" y="62" width="110" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="605" y="82">alles.txt</text>
+<rect x="210" y="268" width="110" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="265" y="288">nur.txt</text>
+<rect x="550" y="268" width="110" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="605" y="288">nur.txt</text>
+</g>
+<g fill="none" stroke="#5E6A80" stroke-width="1.5">
+<rect x="210" y="110" width="110" height="32" rx="4"/>
+<rect x="550" y="110" width="110" height="32" rx="4"/>
+<rect x="210" y="316" width="110" height="32" rx="4"/>
+<rect x="550" y="316" width="110" height="32" rx="4"/>
+</g>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<text x="265" y="130">Terminal</text>
+<text x="605" y="130">Terminal</text>
+<text x="265" y="336">Terminal</text>
+<text x="605" y="336">Terminal</text>
+</g>
+<g stroke="#9fc4ff" stroke-width="1.5" fill="none" marker-end="url(#pfeil1034zfblau)">
+<line x1="90" y1="92" x2="208" y2="74"/>
+<line x1="430" y1="92" x2="548" y2="74"/>
+<line x1="90" y1="298" x2="208" y2="328"/>
+<line x1="430" y1="298" x2="548" y2="280"/>
+</g>
+<g stroke="#ffd98a" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#pfeil1034zfgelb)">
+<line x1="90" y1="110" x2="208" y2="134"/>
+<line x1="430" y1="110" x2="548" y2="86"/>
+<line x1="90" y1="316" x2="208" y2="340"/>
+<line x1="430" y1="316" x2="548" y2="340"/>
+</g>
+<g font-family="monospace" font-size="11" font-weight="700">
+<text x="100" y="84" fill="#9fc4ff">1</text>
+<text x="100" y="126" fill="#ffd98a">2</text>
+<text x="440" y="84" fill="#9fc4ff">1</text>
+<text x="440" y="124" fill="#ffd98a">2</text>
+<text x="100" y="294" fill="#9fc4ff">1</text>
+<text x="100" y="334" fill="#ffd98a">2</text>
+<text x="440" y="284" fill="#9fc4ff">1</text>
+<text x="440" y="332" fill="#ffd98a">2</text>
+</g>
+<g font-family="sans-serif" font-size="11" text-anchor="middle">
+<text x="170" y="164" fill="#9fc4ff">Kanal 1 → alles.txt</text>
+<text x="510" y="164" fill="#ffd98a">Kanal 2 → wohin 1 zeigt = alles.txt</text>
+<text x="170" y="370" fill="#ffd98a">Kanal 2 → wohin 1 zeigt = Terminal</text>
+<text x="445" y="370" fill="#9fc4ff">Kanal 1 → nur.txt</text>
+<text x="585" y="370" fill="#ffd98a">Kanal 2 bleibt</text>
+</g>
+<g font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#C9A24B">
+<text x="340" y="190">Ergebnis: beides in alles.txt</text>
+<text x="340" y="396">Ergebnis: Fehler am Bildschirm, in nur.txt nur da.txt</text>
+</g>
+<text x="340" y="420" font-family="sans-serif" font-size="11" font-style="italic" text-anchor="middle" fill="#C4CAD9">2&gt;&amp;1 kopiert das Ziel von Kanal 1 im Augenblick der Auswertung — von links nach rechts.</text>
+</svg>
+<figcaption>Die Bash wertet Umleitungen von links nach rechts aus. Wer beides in die Datei will, schreibt 2&gt;&amp;1 hinter die Ausgabeumleitung. Blau: Kanal 1, gelb gestrichelt: Kanal 2, orange: der Befehl, grün: was du tippst.</figcaption>
+</figure>
+
+<p><strong>Drei Schreibweisen, ein Vorgang.</strong> <code>&gt; datei 2&gt;&amp;1</code>, <code>&amp;&gt; datei</code> und <code>&gt;&amp; datei</code> meinen dasselbe. Du tippst <code>&gt; datei 2&gt;&amp;1</code>; das geht in jeder Shell. <code>&amp;&gt;</code> und <code>&gt;&amp;</code> sind Kurzformen der Bash, du musst sie lesen können:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>befehl &gt; datei 2&gt;&amp;1</code></div><div class="legende-text">stdout und stderr in die Datei (überschreiben)</div></div><div class="legende-zeile"><div class="legende-ding"><code>befehl &gt;&gt; datei 2&gt;&amp;1</code></div><div class="legende-text">beides anhängen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>befehl &amp;&gt; datei</code></div><div class="legende-text">dasselbe wie <code>&gt; datei 2&gt;&amp;1</code>, Kurzform der Bash <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>befehl &gt;&amp; datei</code></div><div class="legende-text">ebenfalls dasselbe, ältere Kurzform <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>befehl &gt; /dev/null 2&gt;&amp;1</code></div><div class="legende-text">alles verwerfen: Der Befehl läuft völlig still <span class="merker-plus">Plus</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls da.txt fehlt.txt &amp;&gt; beides.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat beides.txt</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'fehlt.txt': No such file or directory</span>
+<span class="t-zeile t-aus">da.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls da.txt fehlt.txt &gt;&amp; beides2.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat beides2.txt</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'fehlt.txt': No such file or directory</span>
+<span class="t-zeile t-aus">da.txt</span></code></pre></div>
+<p>Beide Kurzformen schreiben Ergebnis und Fehler in die Datei. Zwischen <code>&amp;</code> und <code>&gt;</code> steht <strong>kein</strong> Leerzeichen. Mit Leerzeichen liest die Bash das <code>&amp;</code> als „im Hintergrund starten“ (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#jobsteuerung">103.5 › Jobsteuerung</a>).</p>
+<h3 id="fehlerkanal">Auf den Fehlerkanal schreiben: <code>&gt;&amp;2</code></h3>
+<p>Die Gegenrichtung braucht man in eigenen Skripten. <strong><code>&gt;&amp;2</code></strong> schickt eine Ausgabe auf den Fehlerkanal; ausführlich heißt es <code>1&gt;&amp;2</code>. Beide meinen dasselbe, du tippst <code>&gt;&amp;2</code>. Eine Fehlermeldung eines Skripts gehört dorthin, sonst landet sie im Ergebnis, wenn jemand die Ausgabe umleitet.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Gleiche Zeichen, andere Wirkung. Folgt auf <code>&gt;&amp;</code> eine <strong>Nummer</strong> wie in <code>&gt;&amp;2</code>, zeigt Kanal 1 danach dorthin, wohin dieser Kanal zeigt. Folgt ein <strong>Dateiname</strong> wie in <code>&gt;&amp; datei</code>, gehen beide Kanäle in die Datei.</p>
+</blockquote>
+<p>Ein <strong>Skript</strong> ist eine Textdatei mit Befehlen (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#path">103.1 › PATH</a>); die erste Zeile <code>#!/bin/bash</code> legt fest, dass die Bash es ausführt (<a href="a105_lt_02-einfache-skripte-schreiben.html#starten">105.2 › Starten</a>). Das Skript <code>meld.sh</code> schreibt in der zweiten Zeile auf stdout, in der dritten mit <code>&gt;&amp;2</code> auf stderr:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat meld.sh</span></span>
+<span class="t-zeile t-aus">#!/bin/bash</span>
+<span class="t-zeile t-aus">echo &quot;normal&quot;</span>
+<span class="t-zeile t-aus">echo &quot;Fehler: etwas fehlt&quot; &gt;&amp;2</span></code></pre></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./meld.sh</span></span>
+<span class="t-zeile t-aus">normal</span>
+<span class="t-zeile t-aus">Fehler: etwas fehlt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./meld.sh 2&gt;/dev/null</span></span>
+<span class="t-zeile t-aus">normal</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./meld.sh &gt; /dev/null</span></span>
+<span class="t-zeile t-aus">Fehler: etwas fehlt</span></code></pre></div>
+<ol>
+<li>Ohne Umleitung erscheinen beide Zeilen.</li>
+<li>stderr verworfen: Nur „normal“ bleibt.</li>
+<li>stdout verworfen: Die Fehlermeldung bleibt sichtbar, genau wie bei einem echten Programm.</li>
+</ol>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>&gt;</code> überschreibt, <code>&gt;&gt;</code> hängt an, <code>2&gt;</code> fängt die Fehler, <code>2&gt;/dev/null</code> verwirft sie. Beides in eine Datei: <code>&gt; datei 2&gt;&amp;1</code> — erst das Ziel, dann den Fehlerkanal hinterher; <code>&amp;&gt;</code> ist die Kurzform der Bash.</p>
+</blockquote>
+<h2 id="eingabe" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Eingabe umleiten: <code>&lt;</code>, Here-Document und Here-String</span></h2>
+<p><strong>Wo wir stehen.</strong> Auch die Eingabe lenkt die Bash in Schritt D im <a href="#gesamtbild">Gesamtbild</a> um, diesmal Kanal 0.</p>
+<p><strong>Kurz vorweg.</strong> Drei Zeichen füllen Kanal 0, jedes aus einer anderen Quelle. Der Befehl merkt keinen Unterschied; er liest einfach stdin. Für eine Datei tippst du <code>&lt; datei</code>; die lange Form <code>0&lt; datei</code> meint dasselbe.</p>
+<div class="legende"><div class="legende-kopf"><span>Operator</span><span>liefert an stdin</span></div><div class="legende-zeile"><div class="legende-ding"><code>&lt; datei</code></div><div class="legende-text">den Inhalt einer Datei</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>0&lt; datei</code></div><div class="legende-text">dasselbe, mit ausdrücklicher Nummer <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>&lt;&lt;ENDE</code> … <code>ENDE</code></div><div class="legende-text">mehrere Zeilen bis zur Endmarke (Here-Document)</div></div><div class="legende-zeile"><div class="legende-ding"><code>&lt;&lt;&lt; "text"</code></div><div class="legende-text">eine Zeichenkette (Here-String)</div></div></div>
+<h3 id="eingabe-datei">Eine Datei als Standardeingabe: <code>&lt;</code></h3>
+<p>Die <strong>Eingabeumleitung</strong> (<em>input redirection</em>) <code>&lt;</code> lenkt stdin auf eine Datei. Der Befehl liest dann aus der Datei, als käme der Text von der Tastatur:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">wc -l obst.txt</span></span>
+<span class="t-zeile t-aus">3 obst.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">wc -l &lt; obst.txt</span></span>
+<span class="t-zeile t-aus">3</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tr a-z A-Z &lt; obst.txt</span></span>
+<span class="t-zeile t-aus">KIRSCHE</span>
+<span class="t-zeile t-aus">APFEL</span>
+<span class="t-zeile t-aus">BANANE</span></code></pre></div>
+<ol>
+<li>Mit Dateiargument öffnet <code>wc</code> die Datei selbst und gibt ihren Namen mit aus (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#wc">103.2 › wc</a>).</li>
+<li>Mit <code>&lt;</code> öffnet die <strong>Bash</strong> die Datei. <code>wc</code> bekommt nur einen namenlosen Strom und kann keinen Namen ausgeben.</li>
+<li><code>tr</code> liest nur von stdin und nimmt keinen Dateinamen (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#tr">103.2 › tr</a>); <code>a-z</code> meint alle Kleinbuchstaben, <code>A-Z</code> die Großbuchstaben. Ohne Pipe ist <code>&lt;</code> der einzige Weg, <code>tr</code> eine Datei zu geben.</li>
+</ol>
+<p>Ein- und Ausgabeumleitung lassen sich kombinieren; <code>sort</code> liest aus der einen Datei und schreibt in die andere:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sort &lt; obst.txt &gt; sortiert.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat sortiert.txt</span></span>
+<span class="t-zeile t-aus">apfel</span>
+<span class="t-zeile t-aus">banane</span>
+<span class="t-zeile t-aus">kirsche</span></code></pre></div>
+<h3 id="here-document">Mehrere Zeilen aus der Befehlszeile: Here-Document</h3>
+<p>Ein <strong>Here-Document</strong> (<em>here document</em>, „Dokument genau hier“) liefert mehrere Zeilen stdin direkt aus der Befehlszeile oder einem Skript, ohne eigene Datei. Nach <code>&lt;&lt;</code> steht eine frei gewählte <strong>Endmarke</strong> (<em>delimiter</em>). Alles bis zur Zeile, die <strong>nur</strong> diese Marke enthält, ist die Eingabe.</p>
+<p>In der ersten Zeile ist <code>&gt;</code> die Umleitung; die tippst du. Danach zeigt die Shell am Zeilenanfang ein <code>&gt;</code> als Eingabeaufforderung (<em>prompt</em>) und wartet auf die nächste Zeile. Dieses <code>&gt;</code> tippst du nicht:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">$ cat &gt; gruss.txt &lt;&lt;EOF
+&gt; Zeile eins
+&gt; Zeile zwei
+&gt; EOF
+</pre></div>
+<p>Bei der Zeile <code>EOF</code> ist die Eingabe zu Ende. <code>cat</code> hat die beiden Zeilen von stdin gelesen und auf Kanal 1 geschrieben, den die Bash mit <code>&gt;</code> schon auf <code>gruss.txt</code> gelenkt hatte:</p>
+<!--lab echo -e 'Zeile eins\nZeile zwei' > gruss.txt-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat gruss.txt</span></span>
+<span class="t-zeile t-aus">Zeile eins</span>
+<span class="t-zeile t-aus">Zeile zwei</span></code></pre></div>
+<p>Here-Documents stehen vor allem in Skripten: Sie schreiben Konfigurationsdateien oder füttern Programme, die sonst eine Eingabe von der Tastatur erwarten. <code>EOF</code> (<em>end of file</em>) ist als Endmarke nur Gewohnheit; jedes Wort geht, etwa <code>ENDE</code>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Die Endmarke muss allein und am Zeilenanfang stehen. Steht ein Leerzeichen davor, erkennt die Shell sie nicht. Sie liest bis zum Dateiende weiter und warnt: <code>here-document at line 1 delimited by end-of-file (wanted `ENDE')</code>. In einem Skript wird dann alles Folgende zur Eingabe, auch weitere Befehle.</p>
+</blockquote>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Zwischen <code>&lt;&lt;</code> und der Endmarke darf ein Leerzeichen stehen; <code>cat &lt;&lt; EOF</code> wirkt wie <code>cat &lt;&lt;EOF</code>.</p>
+<h3 id="here-string">Eine Zeichenkette: Here-String</h3>
+<p>Ein <strong>Here-String</strong> (<code>&lt;&lt;&lt;</code>) übergibt eine einzelne Zeichenkette als stdin. Das ist praktisch, wenn der Text schon in einer Variablen steht (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#variablen">103.1 › Variablen</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">wc -w &lt;&lt;&lt; &quot;drei kleine Woerter&quot;</span></span>
+<span class="t-zeile t-aus">3</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">name=&quot;Anna Meier&quot;</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cut -d' ' -f2 &lt;&lt;&lt; &quot;$name&quot;</span></span>
+<span class="t-zeile t-aus">Meier</span></code></pre></div>
+<ol>
+<li><code>wc -w</code> zählt nur die Wörter auf stdin: drei.</li>
+<li>Eine Variable mit Vor- und Nachnamen.</li>
+<li><code>cut</code> schneidet das zweite Feld heraus, getrennt am Leerzeichen (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#cut">103.2 › cut</a>).</li>
+</ol>
+<p><code>befehl &lt;&lt;&lt; "text"</code> wirkt wie <code>echo "text" | befehl</code>. Enthält die Zeichenkette Leerzeichen, gehören <strong>Anführungszeichen</strong> darum. Sonst gilt nur das erste Wort als Here-String, und die übrigen Wörter landen als Argumente beim Befehl:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">wc -w &lt;&lt;&lt; drei kleine Woerter</span></span>
+<span class="t-zeile t-aus">wc: kleine: No such file or directory</span>
+<span class="t-zeile t-aus">wc: Woerter: No such file or directory</span>
+<span class="t-zeile t-aus">0 total</span></code></pre></div>
+<p><code>wc</code> hielt <code>kleine</code> und <code>Woerter</code> für Dateinamen. Weil es Dateien bekam, las es stdin gar nicht.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>&lt;</code> füttert stdin aus einer Datei, <code>&lt;&lt;</code> aus den folgenden Zeilen bis zur Endmarke, <code>&lt;&lt;&lt;</code> aus einer Zeichenkette. Die Endmarke steht allein am Zeilenanfang; Text mit Leerzeichen nach <code>&lt;&lt;&lt;</code> in Anführungszeichen.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="deskriptoren-ergaenzung">Weitere Dateideskriptoren und <code>/proc</code> <span class="merker-erg">Ergänzung</span></h3>
+<p>Die drei Kanäle sind auch als Dateien sichtbar: <code>/dev/stdin</code>, <code>/dev/stdout</code> und <code>/dev/stderr</code>. <code>readlink</code> zeigt, wohin diese Verweise zeigen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">readlink /dev/stdin /dev/stdout /dev/stderr</span></span>
+<span class="t-zeile t-aus">/proc/self/fd/0</span>
+<span class="t-zeile t-aus">/proc/self/fd/1</span>
+<span class="t-zeile t-aus">/proc/self/fd/2</span></code></pre></div>
+<p>Programme können weitere Nummern ab 3 erwarten. Die Bash öffnet sie mit <code>3&lt; datei</code> zum Lesen, <code>4&gt; datei</code> zum Schreiben und <code>5&lt;&gt; datei</code> für beides. <code>/proc/self/fd/</code> zeigt die offenen Deskriptoren des laufenden Programms; 0 bis 2 zeigen hier auf das Terminal <code>/dev/pts/0</code>, die 6 belegt <code>ls</code> selbst:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">$ ls -l /proc/self/fd 3&lt; obst.txt 4&gt; neu.txt 5&lt;&gt; beides.txt
+total 0
+lrwx------ 1 anna anna 64 Nov 22 23:54 0 -&gt; /dev/pts/0
+lrwx------ 1 anna anna 64 Nov 22 23:54 1 -&gt; /dev/pts/0
+lrwx------ 1 anna anna 64 Nov 22 23:54 2 -&gt; /dev/pts/0
+lr-x------ 1 anna anna 64 Nov 22 23:54 3 -&gt; /home/anna/lerntext104/obst.txt
+l-wx------ 1 anna anna 64 Nov 22 23:54 4 -&gt; /home/anna/lerntext104/neu.txt
+lrwx------ 1 anna anna 64 Nov 22 23:54 5 -&gt; /home/anna/lerntext104/beides.txt
+lr-x------ 1 anna anna 64 Nov 22 23:54 6 -&gt; /proc/14/fd
+</pre></div>
+<p>Für einen anderen Prozess heißt das Verzeichnis <code>/proc/&lt;PID&gt;/fd/</code>. So siehst du, in welche Datei etwa ein Dienst schreibt. Im Kasten steht dafür <code>sleep 30</code>: Es wartet 30 Sekunden und läuft im Hintergrund; <code>$!</code> enthält seine PID (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#jobsteuerung">103.5 › Jobsteuerung</a>):</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">$ sleep 30 &gt; protokoll.txt &amp;
+[1] 15
+$ ls -l /proc/$!/fd
+total 0
+lrwx------ 1 anna anna 64 Nov 22 23:54 0 -&gt; /dev/pts/0
+l-wx------ 1 anna anna 64 Nov 22 23:54 1 -&gt; /home/anna/lerntext104/protokoll.txt
+lrwx------ 1 anna anna 64 Nov 22 23:54 2 -&gt; /dev/pts/0
+</pre></div>
+</section><h2 id="pipe" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Pipes und <code>tee</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Die Pipe verbindet die Bash in Schritt C im <a href="#gesamtbild">Gesamtbild</a>, noch vor den Umleitungen. In Schritt F fließen die Daten; <code>tee</code> zweigt dabei eine Kopie ab. Labor-Gang: <a href="a103_ue_04-streams-pipes-und-umleitungen.html">Übungen 103.4.05 und 103.4.06</a>.</p>
+<h3 id="die-pipe">Die Pipe: Ausgabe wird Eingabe</h3>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>Pipe</strong> <code>|</code> verbindet die Standardausgabe des linken Befehls mit der Standardeingabe des rechten. Beide Befehle laufen gleichzeitig; die Daten fließen ohne Zwischendatei.</p>
+</blockquote>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc | wc -l</span></span>
+<span class="t-zeile t-aus">188</span></code></pre></div>
+<p><code>ls /etc</code> schreibt seine Liste nicht auf den Bildschirm, sondern in die Pipe. <code>wc -l</code> liest sie von stdin und zählt die Zeilen, also die Einträge in <code>/etc</code>.</p>
+<p>Pipes lassen sich verketten. Die ganze Kette heißt <strong>Pipeline</strong> (<em>pipeline</em>), jeder Befehl darin ist ein <strong>Glied</strong>. Ein Beispiel mit drei Gliedern: Welche Login-Shells kommen in <code>/etc/passwd</code> wie oft vor? Das letzte Feld jeder Zeile dort ist die Shell des Benutzers (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#passwd-datei">107.1 › /etc/passwd</a>).</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cut -d: -f7 /etc/passwd | sort | uniq -c</span></span>
+<span class="t-zeile t-aus">     44 /bin/bash</span>
+<span class="t-zeile t-aus">      2 /bin/false</span>
+<span class="t-zeile t-aus">      1 /bin/sync</span>
+<span class="t-zeile t-aus">     26 /usr/sbin/nologin</span></code></pre></div>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>bedeutet</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cut -d: -f7 /etc/passwd</code></td>
+<td>aus jeder Zeile das 7. Feld, Trennzeichen <code>:</code></td>
+<td>eine Shell je Benutzer</td>
+</tr>
+<tr>
+<td><code>| sort</code></td>
+<td>sortieren</td>
+<td>gleiche Shells stehen untereinander</td>
+</tr>
+<tr>
+<td><code>| uniq -c</code></td>
+<td>gleiche Nachbarzeilen zusammenfassen und zählen</td>
+<td>Anzahl je Shell</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>sort</code> steht vor <code>uniq</code>, weil <code>uniq</code> nur benachbarte gleiche Zeilen erkennt (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#uniq">103.2 › uniq</a>).</p>
+<h3 id="pipe-stderr">Was durch die Pipe fließt</h3>
+<p><strong>Kurz vorweg.</strong> Durch die Pipe fließt nur Kanal 1. Sollen die Fehler mit hinein, tippst du <code>2&gt;&amp;1</code> direkt hinter den linken Befehl, also links vom <code>|</code>. Warum das wirkt, steht im <a href="#ablauf">Gesamtbild</a>.</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>was durch die Pipe fließt</span></div><div class="legende-zeile"><div class="legende-ding"><code>a | b</code></div><div class="legende-text">nur stdout von <code>a</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>a 2&gt;&amp;1 | b</code></div><div class="legende-text">stdout und stderr von <code>a</code></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>a 2&gt;/dev/null | b</code></div><div class="legende-text">nur stdout, Fehler verworfen <span class="merker-plus">Plus</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls da.txt fehlt.txt | wc -l</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'fehlt.txt': No such file or directory</span>
+<span class="t-zeile t-aus">1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls da.txt fehlt.txt 2&gt;&amp;1 | wc -l</span></span>
+<span class="t-zeile t-aus">2</span></code></pre></div>
+<ol>
+<li><code>wc</code> zählt nur die eine Zeile von stdout. Die Fehlermeldung läuft an der Pipe vorbei auf den Bildschirm.</li>
+<li>Mit <code>2&gt;&amp;1</code> zeigt Kanal 2 dorthin, wohin Kanal 1 schon zeigt: in die Pipe. Jetzt zählt <code>wc</code> beide Zeilen.</li>
+</ol>
+<p>Eine Pipe verbindet zwei <strong>Befehle</strong>, eine Umleitung einen Befehl mit einer <strong>Datei</strong>. Rechts von <code>|</code> muss deshalb ein Befehl stehen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo hallo | datei.txt</span></span>
+<span class="t-zeile t-aus">bash: datei.txt: command not found</span></code></pre></div>
+<p>Die Bash sucht einen Befehl namens <code>datei.txt</code> und findet keinen. In eine Datei lenkst du mit <code>&gt;</code>.</p>
+<h3 id="tee"><code>tee</code>: in eine Datei schreiben und weiterreichen</h3>
+<p>Eine Umleitung bringt die Ausgabe in eine Datei, am Bildschirm siehst du nichts. Eine Pipe reicht sie weiter, aufgehoben wird nichts. <strong><code>tee</code></strong> macht beides: Es liest stdin, schreibt es in eine Datei <strong>und</strong> gibt es unverändert auf stdout weiter. Der Name kommt vom T-Stück im Rohr. <code>echo -e</code> liefert hier drei Zeilen (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#echo">103.1 › echo</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'z\na\nm' | sort | tee sortiert.txt</span></span>
+<span class="t-zeile t-aus">a</span>
+<span class="t-zeile t-aus">m</span>
+<span class="t-zeile t-aus">z</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat sortiert.txt</span></span>
+<span class="t-zeile t-aus">a</span>
+<span class="t-zeile t-aus">m</span>
+<span class="t-zeile t-aus">z</span></code></pre></div>
+<ol>
+<li>Die sortierten Zeilen erscheinen am Bildschirm.</li>
+<li>Dieselben Zeilen stehen in der Datei.</li>
+</ol>
+<p>Seine Stärke zeigt <code>tee</code> <strong>mitten</strong> in einer Pipeline: Es hält einen Zwischenstand fest, ohne die Kette zu unterbrechen.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'b\na\nb\nc' | sort | tee zwischen.txt | uniq -c</span></span>
+<span class="t-zeile t-aus">      1 a</span>
+<span class="t-zeile t-aus">      2 b</span>
+<span class="t-zeile t-aus">      1 c</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat zwischen.txt</span></span>
+<span class="t-zeile t-aus">a</span>
+<span class="t-zeile t-aus">b</span>
+<span class="t-zeile t-aus">b</span>
+<span class="t-zeile t-aus">c</span></code></pre></div>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>bedeutet</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>echo -e 'b\na\nb\nc'</code></td>
+<td>vier Zeilen ausgeben</td>
+<td>b, a, b, c</td>
+</tr>
+<tr>
+<td><code>| sort</code></td>
+<td>sortieren</td>
+<td>a, b, b, c</td>
+</tr>
+<tr>
+<td><code>| tee zwischen.txt</code></td>
+<td>in die Datei schreiben <strong>und</strong> weiterreichen</td>
+<td>a, b, b, c — in der Datei und in der Pipe</td>
+</tr>
+<tr>
+<td><code>| uniq -c</code></td>
+<td>zählen</td>
+<td>1 a, 2 b, 1 c am Bildschirm</td>
+</tr>
+</tbody>
+</table></div>
+<p>Am Bildschirm steht das Endergebnis, in <code>zwischen.txt</code> der Stand nach <code>sort</code>:</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Die Pipeline echo -e mit vier Zeilen, sort, tee zwischen.txt und uniq -c als Kette von links nach rechts. Von echo fließen b a b c zu sort, von sort a b b c zu tee, von tee unverändert a b b c zu uniq -c, und uniq -c gibt am Terminal 1 a, 2 b und 1 c aus. Von tee zweigt ein zweiter Ausgang nach unten ab: tee schreibt a b b c in die Datei zwischen.txt.">
+<defs><marker id="pfeil1034teeblau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fc4ff"/></marker><marker id="pfeil1034tee" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<text x="340" y="24" font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">echo -e 'b\na\nb\nc' | sort | tee zwischen.txt | uniq -c</text>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="10" y="60" width="104" height="40" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="62" y="84">echo -e '…'</text>
+<rect x="166" y="60" width="56" height="40" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="194" y="84">sort</text>
+<rect x="274" y="60" width="132" height="40" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="340" y="84">tee zwischen.txt</text>
+<rect x="458" y="60" width="72" height="40" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="494" y="84">uniq -c</text>
+<rect x="275" y="152" width="130" height="36" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="340" y="174">zwischen.txt</text>
+</g>
+<rect x="582" y="60" width="86" height="40" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="625" y="84" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#E8EDF5">Terminal</text>
+<g stroke="#9fc4ff" stroke-width="1.5" fill="none" marker-end="url(#pfeil1034teeblau)">
+<line x1="114" y1="80" x2="164" y2="80"/>
+<line x1="222" y1="80" x2="272" y2="80"/>
+<line x1="406" y1="80" x2="456" y2="80"/>
+<line x1="530" y1="80" x2="580" y2="80"/>
+</g>
+<line x1="340" y1="100" x2="340" y2="150" stroke="#C4CAD9" stroke-width="1.5" marker-end="url(#pfeil1034tee)"/>
+<g font-family="monospace" font-size="10" text-anchor="middle" fill="#9fc4ff">
+<text x="139" y="72">b a b c</text>
+<text x="247" y="72">a b b c</text>
+<text x="431" y="72">a b b c</text>
+</g>
+<text x="348" y="130" font-family="sans-serif" font-size="11" fill="#C4CAD9">schreibt</text>
+<text x="340" y="206" font-family="monospace" font-size="11" text-anchor="middle" fill="#C4CAD9">Inhalt: a b b c</text>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#C9A24B">
+<text x="625" y="120">1 a</text>
+<text x="625" y="134">2 b</text>
+<text x="625" y="148">1 c</text>
+</g>
+<text x="340" y="238" font-family="sans-serif" font-size="11" font-style="italic" text-anchor="middle" fill="#C4CAD9">Ein Eingang, zwei Ausgänge: tee schreibt in die Datei und reicht alles unverändert weiter.</text>
+</svg>
+<figcaption>tee als T-Stück im Rohr: Was von sort kommt, schreibt tee in zwischen.txt und reicht es unverändert an uniq -c weiter. Rot: die Befehle, blau: Daten von Kanal 1 zu Kanal 0, grau: die Datei, die tee selbst öffnet und schreibt.</figcaption>
+</figure>
+
+<p>Wie <code>&gt;</code> überschreibt <code>tee</code> die Datei. Mit <strong><code>-a</code></strong> (<em>append</em>) hängt es an, wie <code>&gt;&gt;</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;Lauf 1&quot; | tee -a protokoll.txt</span></span>
+<span class="t-zeile t-aus">Lauf 1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;Lauf 2&quot; | tee -a protokoll.txt</span></span>
+<span class="t-zeile t-aus">Lauf 2</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat protokoll.txt</span></span>
+<span class="t-zeile t-aus">Lauf 1</span>
+<span class="t-zeile t-aus">Lauf 2</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>tee datei</code></div><div class="legende-text">in die Datei schreiben (überschreiben) und weiterreichen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>tee -a datei</code></div><div class="legende-text">an die Datei anhängen und weiterreichen <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Die Pipe verbindet stdout mit stdin — stderr nur mit <code>2&gt;&amp;1</code> links vom <code>|</code>. <code>tee</code> schreibt in eine Datei und reicht trotzdem weiter; <code>-a</code> hängt an.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="ssh-ergaenzung">Eine Pipe übers Netz <span class="merker-erg">Ergänzung</span></h3>
+<p><code>ssh</code> führt einen Befehl auf einem anderen Rechner aus (Lernziel 110.3) und verbindet dessen stdin mit der lokalen Pipe. So landet eine Datei dort, ohne dass jemand eine Shell öffnet. Die Anführungszeichen sorgen dafür, dass erst der andere Rechner das <code>&gt;</code> auswertet:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span></div><pre><code class="language-bash">cat bericht.txt | ssh anna@lpic-deb &quot;cat &gt; /tmp/bericht.txt&quot;
+</code></pre></div>
+</section><h2 id="argumente" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Ausgabe als Argumente: Befehlssubstitution und <code>xargs</code></span></h2>
+<p><strong>Wo wir stehen.</strong> <code>$(…)</code> setzt die Bash schon in Schritt B im <a href="#gesamtbild">Gesamtbild</a> ein, bevor ein Befehl startet. <code>xargs</code> arbeitet erst in Schritt F, als Programm in der Pipeline. Labor-Gang: <a href="a103_ue_04-streams-pipes-und-umleitungen.html">Übungen 103.4.07 bis 103.4.09</a>.</p>
+<p>Eine Pipe füttert die <strong>Eingabe</strong> eines Befehls. Viele Befehle lesen aber nicht von stdin, sondern erwarten <strong>Argumente</strong>: <code>rm</code>, <code>touch</code>, <code>mkdir</code>, <code>ls -l</code>.</p>
+<p><strong>Kurz vorweg.</strong> Brauchst du <strong>einen</strong> Wert an einer Stelle der Zeile, etwa das Datum im Namen, tippst du <code>$(befehl)</code>. Hast du eine <strong>Liste</strong> aus einer Pipeline, tippst du <code>… | xargs befehl</code>. Kommt die Liste von <code>find</code> und können die Namen Leerzeichen enthalten, tippst du <code>find … -print0 | xargs -0 befehl</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Aufgabe</th>
+<th>Werkzeug</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>die Ausgabe eines Befehls an <strong>eine</strong> Stelle der Befehlszeile setzen</td>
+<td><code>$(befehl)</code></td>
+<td><a href="#befehlssubstitution">Befehlssubstitution</a></td>
+</tr>
+<tr>
+<td>eine Liste aus einer Pipe als Argumente verteilen</td>
+<td><code>xargs</code></td>
+<td><a href="#xargs">xargs</a></td>
+</tr>
+<tr>
+<td>Dateinamen mit Leerzeichen aus <code>find</code> an <code>xargs</code> geben</td>
+<td><code>find … -print0 | xargs -0 …</code></td>
+<td><a href="#print0">Leerzeichen im Namen</a></td>
+</tr>
+<tr>
+<td>gefundene Dateien ohne Pipe bearbeiten</td>
+<td><code>find … -exec … {} +</code></td>
+<td><a href="a103_lt_03-grundlegende-dateiverwaltung.html#find-aktionen">103.3 › Aktionen</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="befehlssubstitution">Befehlssubstitution: <code>$(befehl)</code></h3>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Bei der <strong>Befehlssubstitution</strong> (<em>command substitution</em>) führt die Shell den Befehl in <code>$( … )</code> aus. Seine Standardausgabe setzt sie genau an dieser Stelle in die Befehlszeile ein.</p>
+</blockquote>
+<p><strong>Zwei Schreibweisen, ein Vorgang.</strong> Die ältere Form nutzt <strong>Backticks</strong> (<em>backticks</em>): das schräge Zeichen <code>`</code> statt <code>$(</code> und <code>)</code>. Auf der deutschen Tastatur tippst du es mit Umschalt und der Taste rechts neben ß, danach die Leertaste. <code>$(befehl)</code> und <code>`befehl`</code> meinen dasselbe; du tippst <code>$(befehl)</code>. Nicht verwechseln mit dem geraden Hochkomma <code>'</code>: Darin wird gar nichts ersetzt (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#quoting">103.1 › Quoting</a>).</p>
+<p><code>date +%F</code> gibt das heutige Datum aus, im Format Jahr-Monat-Tag. Daraus wird ein Verzeichnisname:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date +%F</span></span>
+<span class="t-zeile t-aus">2026-11-23</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir sicherung-$(date +%F)</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -d sicherung-*</span></span>
+<span class="t-zeile t-aus">sicherung-2026-11-23</span></code></pre></div>
+<ol>
+<li>Das Datum allein.</li>
+<li>Die Shell führt <code>date +%F</code> aus und setzt das Ergebnis ein. <code>mkdir</code> bekommt <code>sicherung-</code> plus Datum als einen Namen.</li>
+<li>Das Verzeichnis trägt das Datum im Namen.</li>
+</ol>
+<p>Backticks wirken gleich. Das Ergebnis lässt sich auch in einer <strong>Variablen</strong> aufheben:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;Kernel: `uname -r`&quot;</span></span>
+<span class="t-zeile t-aus">Kernel: 6.8.0-149-generic</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">anzahl=$(wc -l &lt; obst.txt)</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;obst.txt hat $anzahl Zeilen&quot;</span></span>
+<span class="t-zeile t-aus">obst.txt hat 3 Zeilen</span></code></pre></div>
+<ol>
+<li>Backticks statt <code>$( )</code>; <code>uname -r</code> zeigt die Kernel-Version (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#optionen">103.1 › Optionen</a>).</li>
+<li>Die Ausgabe von <code>wc -l &lt; obst.txt</code> landet in der Variablen <code>anzahl</code>; am Bildschirm erscheint nichts.</li>
+<li>Die Variable wird in einem Text benutzt.</li>
+</ol>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>Eigenschaft</span></div><div class="legende-zeile"><div class="legende-ding"><code>$(befehl)</code></div><div class="legende-text">heutige Form</div></div><div class="legende-zeile"><div class="legende-ding"><code>`befehl`</code></div><div class="legende-text">ältere Form, wirkt gleich</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>variable=$(befehl)</code></div><div class="legende-text">das Ergebnis in einer Variablen aufheben <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>'$(befehl)'</code></div><div class="legende-text">in einfachen Anführungszeichen <strong>keine</strong> Ersetzung</div></div></div>
+<h3 id="xargs"><code>xargs</code>: Standardeingabe in Argumente verwandeln</h3>
+<p><strong>Kurz vorweg.</strong> <code>xargs</code> steht rechts in einer Pipeline. Es liest die Liste von stdin, baut daraus einen oder mehrere Aufrufe und startet den Befehl selbst. Du tippst <code>liste | xargs befehl</code>; die Optionen ändern nur, wie viele Wörter in einen Aufruf kommen und wo sie stehen.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quelle, etwa <code>cat liste.txt</code> oder <code>find</code></td>
+<td><strong>Befehl</strong> links vom <code>|</code></td>
+<td>liefert die Liste auf Kanal 1</td>
+</tr>
+<tr>
+<td><code>xargs</code></td>
+<td><strong>Befehl</strong> rechts vom <code>|</code></td>
+<td>zerlegt die Liste und baut daraus Aufrufe; steuerbar mit <code>-n</code>, <code>-L</code>, <code>-I</code>, <code>-0</code></td>
+</tr>
+<tr>
+<td>Trennzeichen</td>
+<td><strong>Zeichen</strong> zwischen den Namen</td>
+<td>bestimmt, wo ein Name endet: an Leerraum oder am Null-Byte (<a href="#print0">Leerzeichen im Namen</a>)</td>
+</tr>
+<tr>
+<td>Zielbefehl, etwa <code>touch</code>, <code>rm</code>, <code>cp</code></td>
+<td><strong>Befehl</strong> hinter <code>xargs</code></td>
+<td>bekommt die Argumente; starten tut ihn <code>xargs</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>xargs</code></strong> liest Wörter von der Standardeingabe und hängt sie als Argumente an einen Befehl an. So verbindet es eine Pipeline mit einem Befehl, der nichts von stdin liest, hier <code>touch</code> (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#touch">103.3 › touch</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat liste.txt</span></span>
+<span class="t-zeile t-aus">eins.txt</span>
+<span class="t-zeile t-aus">zwei.txt</span>
+<span class="t-zeile t-aus">drei.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat liste.txt | xargs touch</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls eins.txt zwei.txt drei.txt</span></span>
+<span class="t-zeile t-aus">drei.txt</span>
+<span class="t-zeile t-aus">eins.txt</span>
+<span class="t-zeile t-aus">zwei.txt</span></code></pre></div>
+<ol>
+<li><code>liste.txt</code> enthält drei Namen, einen je Zeile.</li>
+<li><code>xargs</code> macht daraus den Aufruf <code>touch eins.txt zwei.txt drei.txt</code>.</li>
+<li>Die drei Dateien gibt es jetzt.</li>
+</ol>
+<p>Ohne Option packt <code>xargs</code> so viele Argumente wie möglich in <strong>einen</strong> Aufruf. Die Optionen ändern das:</p>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding">(keine)</div><div class="legende-text">so viele Argumente wie möglich in einen Aufruf, hinten angehängt</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-n N</code></div><div class="legende-text">höchstens N Argumente je Aufruf <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-L N</code></div><div class="legende-text">höchstens N Eingabe<strong>zeilen</strong> je Aufruf <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-I {}</code></div><div class="legende-text">je Eingabezeile ein Aufruf; <code>{}</code> wird durch die Zeile ersetzt, auch mitten im Befehl <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-0</code></div><div class="legende-text">Eingabe ist durch Null-Bytes statt durch Leerraum getrennt <span class="merker-plus">Plus</span></div></div></div>
+<p>In den nächsten Kästen steht hinter <code>xargs</code> der Befehl <code>echo</code>: Er verändert nichts und zeigt nur, welche Argumente ein Aufruf bekommt.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'a\nb\nc\nd\ne' | xargs echo</span></span>
+<span class="t-zeile t-aus">a b c d e</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'a\nb\nc\nd\ne' | xargs -n 2 echo</span></span>
+<span class="t-zeile t-aus">a b</span>
+<span class="t-zeile t-aus">c d</span>
+<span class="t-zeile t-aus">e</span></code></pre></div>
+<ol>
+<li>Ein Aufruf: <code>echo a b c d e</code>.</li>
+<li><code>-n 2</code>: höchstens zwei Argumente je Aufruf. <code>echo</code> läuft dreimal; der letzte Aufruf bekommt nur <code>e</code>.</li>
+</ol>
+<figure class="schema">
+<svg viewBox="0 0 680 310" role="img" aria-label="Oben ohne Option: cat liste.txt liefert die drei Zeilen eins.txt, zwei.txt und drei.txt über die Pipe an xargs touch. xargs baut daraus einen einzigen Aufruf, touch eins.txt zwei.txt drei.txt, und startet ihn. Unten mit -n 2: echo -e liefert die fünf Zeilen a bis e an xargs -n 2 echo. xargs baut daraus drei Aufrufe: echo a b, echo c d und echo e.">
+<defs><marker id="pfeil1034xargsblau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fc4ff"/></marker><marker id="pfeil1034xargs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" font-weight="700" fill="#E8EDF5">
+<text x="10" y="30">Ohne Option: ein Aufruf</text>
+<text x="10" y="160">Mit <tspan font-family="monospace" fill="#7FC8A9">-n 2</tspan>: höchstens zwei Argumente je Aufruf</text>
+</g>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="10" y="60" width="120" height="40" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="70" y="84">cat liste.txt</text>
+<rect x="290" y="60" width="120" height="40" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="350" y="84">xargs touch</text>
+<rect x="10" y="200" width="120" height="40" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="70" y="224">echo -e '…'</text>
+<rect x="290" y="200" width="120" height="40" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/>
+</g>
+<text x="301" y="224" font-family="monospace" font-size="11" fill="#E8EDF5">xargs <tspan fill="#7FC8A9">-n 2</tspan> echo</text>
+<g fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="4 3">
+<rect x="170" y="48" width="80" height="64" rx="4"/>
+<rect x="170" y="176" width="80" height="84" rx="4"/>
+</g>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#9fc4ff">
+<text x="210" y="68">eins.txt</text>
+<text x="210" y="84">zwei.txt</text>
+<text x="210" y="100">drei.txt</text>
+<text x="210" y="194">a</text>
+<text x="210" y="208">b</text>
+<text x="210" y="222">c</text>
+<text x="210" y="236">d</text>
+<text x="210" y="250">e</text>
+</g>
+<g stroke="#9fc4ff" stroke-width="1.5" fill="none" marker-end="url(#pfeil1034xargsblau)">
+<line x1="130" y1="80" x2="168" y2="80"/>
+<line x1="250" y1="80" x2="288" y2="80"/>
+<line x1="130" y1="220" x2="168" y2="220"/>
+<line x1="250" y1="220" x2="288" y2="220"/>
+</g>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="450" y="60" width="220" height="40" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="560" y="84">touch eins.txt zwei.txt drei.txt</text>
+<rect x="450" y="182" width="150" height="24" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="525" y="198">echo a b</text>
+<rect x="450" y="210" width="150" height="24" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="525" y="226">echo c d</text>
+<rect x="450" y="238" width="150" height="24" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="525" y="254">echo e</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1034xargs)">
+<line x1="410" y1="80" x2="448" y2="80"/>
+<line x1="410" y1="220" x2="448" y2="194"/>
+<line x1="410" y1="220" x2="448" y2="222"/>
+<line x1="410" y1="220" x2="448" y2="250"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="560" y="118" text-anchor="middle">ein Aufruf mit drei Argumenten</text>
+<text x="610" y="226">3 Aufrufe</text>
+</g>
+<text x="340" y="296" font-family="sans-serif" font-size="11" font-style="italic" text-anchor="middle" fill="#C4CAD9">xargs baut die Aufrufe selbst und startet den Befehl so oft wie nötig.</text>
+</svg>
+<figcaption>Aus einer Liste werden Aufrufe: ohne Option einer, mit -n 2 je zwei Wörter einer. Rot: die Befehle, die du tippst; blau: die Liste, die über die Pipe kommt; grau: die Aufrufe, die xargs baut und startet; grün: die Option.</figcaption>
+</figure>
+
+<p><code>-n</code> zählt Wörter, <code>-L</code> zählt Zeilen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'a b\nc d\ne' | xargs -n 1 echo</span></span>
+<span class="t-zeile t-aus">a</span>
+<span class="t-zeile t-aus">b</span>
+<span class="t-zeile t-aus">c</span>
+<span class="t-zeile t-aus">d</span>
+<span class="t-zeile t-aus">e</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'a b\nc d\ne' | xargs -L 1 echo</span></span>
+<span class="t-zeile t-aus">a b</span>
+<span class="t-zeile t-aus">c d</span>
+<span class="t-zeile t-aus">e</span></code></pre></div>
+<ol>
+<li>Ein Wort je Aufruf: fünf Zeilen.</li>
+<li>Eine Zeile je Aufruf: Die Wörter einer Zeile bleiben zusammen.</li>
+</ol>
+<p>Normalerweise hängt <code>xargs</code> die Argumente <strong>hinten</strong> an. Soll das Argument mitten im Befehl stehen oder zweimal vorkommen, braucht es <code>-I</code> mit einem Platzhalter (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#cp">103.3 › cp</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'eins\nzwei' | xargs -I {} cp {}.txt {}.bak</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls *.bak</span></span>
+<span class="t-zeile t-aus">eins.bak</span>
+<span class="t-zeile t-aus">zwei.bak</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'eins\nzwei' | xargs -I NAME cp NAME.txt NAME.kopie</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls *.kopie</span></span>
+<span class="t-zeile t-aus">eins.kopie</span>
+<span class="t-zeile t-aus">zwei.kopie</span></code></pre></div>
+<ol>
+<li>Für jede Zeile ein Aufruf: <code>cp eins.txt eins.bak</code>, dann <code>cp zwei.txt zwei.bak</code>.</li>
+<li>Beide Kopien gibt es.</li>
+<li>Den Platzhalter wählt man frei; <code>{}</code> ist nur Gewohnheit.</li>
+<li>Auch hier zwei Kopien.</li>
+</ol>
+<h3 id="print0">Dateinamen mit Leerzeichen: <code>-print0</code> und <code>xargs -0</code></h3>
+<p><code>xargs</code> trennt seine Eingabe in der Vorgabe an <strong>jedem Leerraum</strong> (<em>whitespace</em>): an Leerzeichen, Tabulatoren und Zeilenumbrüchen. Ein Dateiname mit Leerzeichen zerfällt dabei in zwei Argumente. <code>find</code> sucht hier alle <code>.log</code>-Dateien (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#find">103.3 › find</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find xargs-find -name &quot;*.log&quot;</span></span>
+<span class="t-zeile t-aus">xargs-find/mein bericht.log</span>
+<span class="t-zeile t-aus">xargs-find/anderer.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find xargs-find -name &quot;*.log&quot; | xargs ls -l</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'xargs-find/mein': No such file or directory</span>
+<span class="t-zeile t-aus">ls: cannot access 'bericht.log': No such file or directory</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 0 Nov 23 00:26 xargs-find/anderer.log</span></code></pre></div>
+<ol>
+<li><code>find</code> findet zwei Dateien; eine heißt <code>mein bericht.log</code>.</li>
+<li><code>xargs</code> macht daraus drei Argumente: <code>xargs-find/mein</code>, <code>bericht.log</code> und <code>xargs-find/anderer.log</code>. Die ersten beiden gibt es nicht.</li>
+</ol>
+<p>Die Lösung ist ein Trennzeichen, das in Dateinamen nicht vorkommen kann: das <strong>Null-Byte</strong>, ein Zeichen mit dem Wert 0. Mit <code>/dev/null</code> und mit Kanal 0 hat es nichts zu tun. <code>find -print0</code> gibt die Treffer durch Null-Bytes getrennt aus, <code>xargs -0</code> liest genau dieses Format:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find xargs-find -name &quot;*.log&quot; -print0 | xargs -0 ls -l</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 0 Nov 23 00:26 xargs-find/anderer.log</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 0 Nov 23 00:26 xargs-find/mein bericht.log</span></code></pre></div>
+<p>Beide Dateien sind dabei, auch die mit dem Leerzeichen. Am Terminal setzt <code>ls</code> einen solchen Namen in einfache Anführungszeichen; sie gehören nicht zum Namen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Dieselbe Trefferliste von find, zweimal zerschnitten. Oben ohne -print0: Die Namen sind durch Zeilenumbrüche getrennt, und xargs schneidet an jedem Leerraum. Es entstehen drei Argumente: xargs-find/mein und bericht.log, die es nicht gibt, und xargs-find/anderer.log, das es gibt. Unten mit find -print0 und xargs -0: Die Namen sind durch Null-Bytes getrennt, und xargs schneidet nur dort. Es entstehen zwei Argumente, xargs-find/mein bericht.log und xargs-find/anderer.log, beide ganz.">
+<g font-family="sans-serif" font-size="12" fill="#E8EDF5">
+<text x="10" y="24"><tspan font-family="monospace">find … | xargs ls -l</tspan>: xargs schneidet an jedem Leerraum</text>
+<text x="10" y="140"><tspan font-family="monospace">find … <tspan fill="#7FC8A9">-print0</tspan> | xargs <tspan fill="#7FC8A9">-0</tspan> ls -l</tspan>: xargs schneidet nur am Null-Byte</text>
+</g>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="44" width="128" height="30" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="4 3"/><text x="84" y="64">xargs-find/mein</text>
+<rect x="212" y="44" width="100" height="30" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="4 3"/><text x="262" y="64">bericht.log</text>
+<rect x="350" y="44" width="180" height="30" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="440" y="64">xargs-find/anderer.log</text>
+<rect x="20" y="160" width="230" height="30" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="135" y="180">xargs-find/mein bericht.log</text>
+<rect x="290" y="160" width="180" height="30" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="380" y="180">xargs-find/anderer.log</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="2">
+<line x1="180" y1="38" x2="180" y2="80"/>
+<line x1="331" y1="38" x2="331" y2="80"/>
+<line x1="549" y1="38" x2="549" y2="80"/>
+<line x1="270" y1="154" x2="270" y2="196"/>
+<line x1="489" y1="154" x2="489" y2="196"/>
+</g>
+<g font-family="sans-serif" font-size="10" text-anchor="middle" fill="#C4CAD9">
+<text x="180" y="94">Leerzeichen</text>
+<text x="331" y="94">Zeilenumbruch</text>
+<text x="549" y="94">Zeilenumbruch</text>
+<text x="270" y="210">Null-Byte</text>
+<text x="489" y="210">Null-Byte</text>
+</g>
+<g font-family="sans-serif" font-size="11" text-anchor="middle">
+<text x="84" y="112" fill="#C4CAD9">gibt es nicht</text>
+<text x="262" y="112" fill="#C4CAD9">gibt es nicht</text>
+<text x="440" y="112" fill="#C9A24B">gibt es</text>
+<text x="135" y="228" fill="#C9A24B">gibt es</text>
+<text x="380" y="228" fill="#C9A24B">gibt es</text>
+</g>
+</svg>
+<figcaption>Oben schneidet xargs an jedem Leerraum, auch mitten im Namen: drei Argumente, zwei davon gibt es nicht. Unten trennt find die Namen mit Null-Bytes, und xargs -0 schneidet nur dort: zwei ganze Namen. Senkrechte Striche: die Schnittstellen; gold: Argumente, die es gibt; grün: die Optionen, die du tippst.</figcaption>
+</figure>
+
+<p>Ohne Pipe geht es mit <code>find … -exec befehl {} +</code> (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#find-aktionen">103.3 › Aktionen</a>); es übergibt jeden Namen von vornherein richtig. Das <code>{}</code> dort gehört fest zu <code>find</code>; nur bei <code>xargs -I</code> wählst du den Platzhalter selbst. <code>xargs</code> ist allgemeiner: Es nimmt Listen aus jeder Quelle, aus einer Datei, aus <code>cat</code> oder aus einem anderen Programm.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Die Pipe füttert stdin, <code>$( … )</code> und <code>xargs</code> füttern Argumente. Dateinamen mit Leerzeichen: <code>find -print0 | xargs -0</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="tar-null"><code>tar --null -T -</code> <span class="merker-erg">Ergänzung</span></h3>
+<p>Auch <code>tar</code> liest eine Dateiliste von stdin: <code>-T -</code> nimmt einen Namen je Zeile (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#tar">103.3 › tar</a>), <code>--null</code> schaltet auf Null-Bytes um. Leerzeichen verkraftet <code>tar -T</code> auch ohne <code>--null</code>; zerlegt wird erst ein Name mit Zeilenumbruch. Mit <code>-print0</code> und <code>--null</code> ist jeder Name sicher:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find xargs-find -name &quot;*.log&quot; -print0 | tar -cf logs.tar --null -T -</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tar -tf logs.tar</span></span>
+<span class="t-zeile t-aus">xargs-find/mein bericht.log</span>
+<span class="t-zeile t-aus">xargs-find/anderer.log</span></code></pre></div>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>&gt;</code> statt <code>&gt;&gt;</code>.</strong> — Ein Zeichen zu wenig, und der bisherige Inhalt ist weg, ohne Rückfrage.</li>
+<li><strong><code>2&gt;&amp;1</code> vor <code>&gt; datei</code>.</strong> — Die Fehler landen weiter am Bildschirm. Die Reihenfolge ist <code>&gt; datei 2&gt;&amp;1</code>.</li>
+<li><strong>Leerzeichen in <code>2 &gt;</code>.</strong> — Die <code>2</code> wird zum Argument des Befehls; umgeleitet wird stdout.</li>
+<li><strong>Leerzeichen in <code>&amp; &gt;</code>.</strong> — Das <code>&amp;</code> startet den Befehl im Hintergrund, <code>&gt; datei</code> legt nur eine leere Datei an.</li>
+<li class="erg-stoff erg-punkt"><strong><code>2&gt;1</code> statt <code>2&gt;&amp;1</code>.</strong> — Ohne <code>&amp;</code> ist die <code>1</code> ein Dateiname; die Fehler landen in einer Datei namens <code>1</code>. <span class="merker-erg">Ergänzung</span></li>
+<li><strong>noclobber mit <code>set +C</code> einschalten wollen.</strong> — Das Minus schaltet ein (<code>set -C</code>), das Plus aus.</li>
+<li><strong>Fehlermeldungen in der Pipe erwarten.</strong> — <code>|</code> reicht nur stdout weiter; für stderr <code>2&gt;&amp;1 |</code>.</li>
+<li><strong><code>2&gt;&amp;1</code> rechts vom <code>|</code> schreiben.</strong> — <code>befehl | wc -l 2&gt;&amp;1</code> lenkt die Fehler von <code>wc</code> um, nicht die von <code>befehl</code>.</li>
+<li><strong><code>befehl | datei.txt</code>.</strong> — Rechts von einer Pipe steht ein Befehl, keine Datei. In eine Datei lenkst du mit <code>&gt;</code>.</li>
+<li><strong>Endmarke eines Here-Documents eingerückt.</strong> — Die Shell erkennt sie nicht; die Eingabe läuft bis zum Dateiende weiter.</li>
+<li><strong>Here-String mit Leerzeichen ohne Anführungszeichen.</strong> — Nur das erste Wort wird zur Eingabe, die übrigen werden Argumente. Richtig: <code>&lt;&lt;&lt; "drei Woerter"</code>.</li>
+<li><strong><code>xargs</code> mit Dateinamen, die Leerzeichen enthalten.</strong> — Die Namen zerfallen. <code>find -print0 | xargs -0</code> oder <code>find -exec … +</code> verwenden.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a> am Anfang, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu zwei Sätze:</p>
+<ul>
+<li><strong>Reihenfolge:</strong> <code>&gt; datei 2&gt;&amp;1</code> schreibt beides in die Datei, <code>2&gt;&amp;1 &gt; datei</code> nicht.</li>
+<li><strong>Pipe und stderr:</strong> <code>|</code> reicht nur stdout weiter; <code>2&gt;&amp;1</code> gehört links vom <code>|</code>.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a103_lt_03-grundlegende-dateiverwaltung.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Grundlegende Dateiverwaltung</div></a><a class="blatt blatt--weiter" href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Prozesse erzeugen, überwachen und beenden</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: wie die Shell die Kanäle umsteckt</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf einer Befehlszeile</a><a href="#werkzeug-schritt" class="stufe3">Wer arbeitet in welchem Schritt?</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#kanaele">Die drei Standardkanäle</a><a href="#umleiten">Ausgabe und Fehler umleiten: &gt;, &gt;&gt; und 2&gt;</a><a href="#stdout-datei" class="stufe3">Die Standardausgabe in eine Datei</a><a href="#stderr-datei" class="stufe3">Die Standardfehlerausgabe in eine Datei</a><a href="#dev-null" class="stufe3">Der Mülleimer: /dev/null</a><a href="#noclobber" class="stufe3">Schutz vor dem Überschreiben: noclobber</a><a href="#zusammenfuehren">Kanäle zusammenführen: 2&gt;&amp;1, &amp;&gt; und &gt;&amp;2</a><a href="#fehlerkanal" class="stufe3">Auf den Fehlerkanal schreiben: &gt;&amp;2</a><a href="#eingabe">Eingabe umleiten: &lt;, Here-Document und Here-String</a><a href="#eingabe-datei" class="stufe3">Eine Datei als Standardeingabe: &lt;</a><a href="#here-document" class="stufe3">Mehrere Zeilen aus der Befehlszeile: Here-Document</a><a href="#here-string" class="stufe3">Eine Zeichenkette: Here-String</a><a href="#pipe">Pipes und tee</a><a href="#die-pipe" class="stufe3">Die Pipe: Ausgabe wird Eingabe</a><a href="#pipe-stderr" class="stufe3">Was durch die Pipe fließt</a><a href="#tee" class="stufe3">tee: in eine Datei schreiben und weiterreichen</a><a href="#argumente">Ausgabe als Argumente: Befehlssubstitution und xargs</a><a href="#befehlssubstitution" class="stufe3">Befehlssubstitution: $(befehl)</a><a href="#xargs" class="stufe3">xargs: Standardeingabe in Argumente verwandeln</a><a href="#print0" class="stufe3">Dateinamen mit Leerzeichen: -print0 und xargs -0</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Drei Kanäle</b><span>stdin 0, stdout 1, stderr 2; die Shell steckt sie um, bevor der Befehl startet.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Umleitung lenkt in Dateien</b><span><code>&gt;</code> überschreibt, <code>&gt;&gt;</code> hängt an, <code>2&gt;</code> fängt Fehler, <code>/dev/null</code> verwirft.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Reihenfolge zählt</b><span><code>&gt; datei 2&gt;&amp;1</code> führt beide Kanäle in die Datei; umgekehrt bleibt stderr am Bildschirm.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Eingabe aus drei Quellen</b><span>Datei mit <code>&lt;</code>, Zeilen mit <code>&lt;&lt;</code>, Zeichenkette mit <code>&lt;&lt;&lt;</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Pipe und <code>tee</code></b><span><code>|</code> reicht stdout weiter, <code>tee</code> hält dabei einen Zwischenstand in einer Datei fest.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Ausgabe als Argument</b><span><code>$( … )</code> setzt sie ein, <code>xargs</code> verteilt sie auf Aufrufe.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">stderr</div><div class="legende-text">„Dateideskriptor 2"</div></div><div class="legende-zeile"><div class="legende-ding"><code>&gt;&gt;</code></div><div class="legende-text">„hängt an, statt zu überschreiben"</div></div><div class="legende-zeile"><div class="legende-ding"><code>2&gt;/dev/null</code></div><div class="legende-text">„Fehlermeldungen verwerfen"</div></div><div class="legende-zeile"><div class="legende-ding"><code>&gt; datei 2&gt;&amp;1</code></div><div class="legende-text">„stdout und stderr in dieselbe Datei"</div></div><div class="legende-zeile"><div class="legende-ding"><code>&amp;&gt;</code></div><div class="legende-text">„Bash-Kurzform für beide Kanäle"</div></div><div class="legende-zeile"><div class="legende-ding"><code>set -o noclobber</code></div><div class="legende-text">„verhindert das Überschreiben mit <code>&gt;</code>"</div></div><div class="legende-zeile"><div class="legende-ding"><code>&lt;</code></div><div class="legende-text">„Datei als Standardeingabe"</div></div><div class="legende-zeile"><div class="legende-ding"><code>&lt;&lt;</code></div><div class="legende-text">„Here-Document bis zur Endmarke"</div></div><div class="legende-zeile"><div class="legende-ding"><code>&lt;&lt;&lt;</code></div><div class="legende-text">„Here-String"</div></div><div class="legende-zeile"><div class="legende-ding"><code>|</code></div><div class="legende-text">„stdout des einen wird stdin des anderen"</div></div><div class="legende-zeile"><div class="legende-ding"><code>tee -a</code></div><div class="legende-text">„schreibt in eine Datei und auf stdout, hängt an"</div></div><div class="legende-zeile"><div class="legende-ding"><code>$(…)</code></div><div class="legende-text">„Befehlssubstitution"</div></div><div class="legende-zeile"><div class="legende-ding"><code>xargs</code></div><div class="legende-text">„baut aus stdin die Argumente eines Befehls"</div></div><div class="legende-zeile"><div class="legende-ding"><code>-print0</code> / <code>-0</code></div><div class="legende-text">„Null-Byte als Trennzeichen für Dateinamen mit Leerzeichen"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

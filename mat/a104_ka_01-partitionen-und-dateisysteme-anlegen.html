@@ -1,0 +1,764 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-6)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Partitionen und Dateisysteme anlegen · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_104.html">Bereich 104</a><span>›</span>Partitionen und Dateisysteme anlegen</nav><p class="auftakt-etikett">Karteikarten · Bereich 104</p><h1 class="auftakt-titel">Partitionen und Dateisysteme anlegen</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>104.1 Partitionen und Dateisysteme anlegen</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>43 Karten</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 104: Geraete, Dateisysteme, FHS</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 104</div><a href="../Bereich_104.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext"><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_lt_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten" open><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ka_01-partitionen-und-dateisysteme-anlegen.html" class="hier">Partitionen und Dateisysteme anlegen</a><a href="a104_ka_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ka_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ka_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ka_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ka_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a104_ue_01-partitionen-und-dateisysteme-anlegen.html">Partitionen und Dateisysteme anlegen</a><a href="a104_ue_02-die-integritaet-von-dateisystemen-sichern.html">Die Integrität von Dateisystemen sichern</a><a href="a104_ue_03-dateisysteme-ein-und-aushaengen.html">Dateisysteme ein- und aushängen</a><a href="a104_ue_05-dateiberechtigungen-und-eigentum-verwalten.html">Dateiberechtigungen und Eigentum verwalten</a><a href="a104_ue_06-harte-und-symbolische-links.html">Harte und symbolische Links</a><a href="a104_ue_07-systemdateien-finden-und-richtig-ablegen.html">Systemdateien finden und richtig ablegen</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level1.html">Partitionen und Dateisysteme anlegen – Level 1</a><a href="a104_mu_01-partitionen-und-dateisysteme-anlegen-level2.html">Partitionen und Dateisysteme anlegen – Level 2</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level1.html">Die Integrität von Dateisystemen sichern – Level 1</a><a href="a104_mu_02-die-integritaet-von-dateisystemen-sichern-level2.html">Die Integrität von Dateisystemen sichern – Level 2</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level1.html">Dateisysteme ein- und aushängen – Level 1</a><a href="a104_mu_03-dateisysteme-ein-und-aushaengen-level2.html">Dateisysteme ein- und aushängen – Level 2</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level1.html">Dateiberechtigungen und Eigentum verwalten – Level 1</a><a href="a104_mu_05-dateiberechtigungen-und-eigentum-verwalten-level2.html">Dateiberechtigungen und Eigentum verwalten – Level 2</a><a href="a104_mu_06-harte-und-symbolische-links-level1.html">Harte und symbolische Links – Level 1</a><a href="a104_mu_06-harte-und-symbolische-links-level2.html">Harte und symbolische Links – Level 2</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level1.html">Systemdateien finden und richtig ablegen – Level 1</a><a href="a104_mu_07-systemdateien-finden-und-richtig-ablegen-level2.html">Systemdateien finden und richtig ablegen – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><p class="filter-legende erg-hinweis">1 Karte zu <span class="merker-erg">Ergänzung</span>-Stoff (weder Lernziel noch LPI-Lernmaterial) sind hier ausgeblendet.</p><div class="kartenleiste"><span class="zaehler"></span><button class="knopf knopf--klein alle-aufdecken" type="button">Alle aufdecken</button></div>
+<div class="karte-marke"><span>Karte 1 von 43</span><span>Frage 104.1.01</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Wie heißen die zweite SATA-Platte, ihre erste Partition und die erste Partition der NVMe-Platte <code>nvme0n1</code>?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Die zweite Platte heißt <code>/dev/sdb</code>, ihre erste Partition <code>/dev/sdb1</code>; die erste Partition der NVMe-Platte heißt <code>/dev/nvme0n1p1</code>.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Bei <code>sd</code> zählt ein Buchstabe die Platten, die Ziffer am Ende die Partitionen. Bei NVMe endet der Plattenname schon mit einer Zahl — was trennt dann die Partitionsnummer ab?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Gerätedatei</th>
+<th>was</th>
+<th>Partitionen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/dev/sda</code>, <code>/dev/sdb</code></td>
+<td>erste, zweite Platte an SATA, SAS oder USB</td>
+<td><code>/dev/sda1</code>, <code>/dev/sdb1</code> …</td>
+</tr>
+<tr>
+<td><code>/dev/nvme0n1</code></td>
+<td>NVMe-SSD: Controller 0, Namensraum 1</td>
+<td><code>/dev/nvme0n1p1</code> — mit <code>p</code></td>
+</tr>
+<tr>
+<td><code>/dev/vda</code></td>
+<td>virtuelle Platte unter KVM/QEMU</td>
+<td><code>/dev/vda1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Platten und Partitionen sind Blockgeräte (block devices): Gerätedateien unter <code>/dev</code>, die in Blöcken lesen und schreiben. <code>lsblk</code> und die Dialoge von fdisk, gdisk und parted zeigen nur <code>sdb1</code> oder die Nummer <code>1</code>; getippt wird der volle Pfad.</p>
+<p><strong>Prüfungstipp:</strong> Ziffer am Ende = Partition; bei NVMe steht ein <code>p</code> davor.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 2 von 43</span><span>Frage 104.1.02</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Eine Platte mit ihren Partitionen als Baum anzeigen</h3><p>Welchen vollständigen Befehl tippst du, um nur die Platte <code>/dev/sda</code> und ihre Partitionen als Baum zu sehen?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>lsblk /dev/sda</code></strong></p>
+<p>Ohne Gerätenamen zeigt <code>lsblk</code> alle Blockgeräte. <code>sudo</code> ist nicht nötig.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><em>list block devices</em> — und dahinter das eine Gerät.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk</span></span>
+<span class="t-zeile t-aus">NAME                    MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS</span>
+<span class="t-zeile t-aus">sda                       8:0    0    5G  0 disk</span>
+<span class="t-zeile t-aus">sdb                       8:16   0    5G  0 disk</span>
+<span class="t-zeile t-aus">sr0                      11:0    1 1024M  0 rom</span>
+<span class="t-zeile t-aus">nvme0n1                 259:0    0   25G  0 disk</span>
+<span class="t-zeile t-aus">├─nvme0n1p1             259:1    0   16M  0 part</span>
+<span class="t-zeile t-aus">├─nvme0n1p2             259:2    0  977M  0 part /boot/efi</span>
+<span class="t-zeile t-aus">├─nvme0n1p3             259:3    0  977M  0 part /boot</span>
+<span class="t-zeile t-aus">└─nvme0n1p4             259:4    0 23.1G  0 part</span>
+<span class="t-zeile t-aus">  ├─lpic--vm--vg-root   254:0    0  7.7G  0 lvm  /</span>
+<span class="t-zeile t-aus">  ├─lpic--vm--vg-swap_1 254:1    0  1.2G  0 lvm  [SWAP]</span>
+<span class="t-zeile t-aus">  └─lpic--vm--vg-home   254:2    0 14.1G  0 lvm  /home</span></code></pre></div>
+
+<p>Eingerückte Zeilen gehören zum Gerät darüber. Die neuen Platten <code>sda</code> und <code>sdb</code> stehen ohne eingerückte Zeilen da: Sie haben noch keine Partitionen. Die Spalte <code>TYPE</code> unterscheidet <code>disk</code>, <code>part</code>, <code>lvm</code> und <code>rom</code>.</p>
+<p>Gerätenamen sind nicht fest: Mit einem zusätzlichen USB-Stick kann aus <code>/dev/sdb</code> ein <code>/dev/sdc</code> werden.</p>
+<p><strong>Prüfungstipp:</strong> Vor jedem Befehl, der schreibt, erst <code>lsblk</code> — welches Gerät ist gemeint?</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 3 von 43</span><span>Frage 104.1.03</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Dateisystemtyp, Label und UUID zeigen</h3><p>Welchen vollständigen Befehl tippst du, um für die Platte <code>/dev/nvme0n1</code> und ihre Partitionen zusätzlich Dateisystemtyp, Label und UUID zu sehen?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>lsblk -f /dev/nvme0n1</code></strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Derselbe Baum wie eben, dazu eine Option für <em>filesystems</em>.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsblk -f /dev/nvme0n1</span></span>
+<span class="t-zeile t-aus">NAME                    FSTYPE      FSVER    LABEL UUID                                   FSAVAIL FSUSE% MOUNTPOINTS</span>
+<span class="t-zeile t-aus">nvme0n1</span>
+<span class="t-zeile t-aus">├─nvme0n1p1</span>
+<span class="t-zeile t-aus">├─nvme0n1p2             vfat        FAT16          D4C8-F3D2                               967.1M     1% /boot/efi</span>
+<span class="t-zeile t-aus">├─nvme0n1p3             ext4        1.0            cce6c3d9-fa6d-4606-bdf8-452a26118c42    689.3M    20% /boot</span>
+<span class="t-zeile t-aus">└─nvme0n1p4             LVM2_member LVM2 001       kkG3YK-oe1J-CeU9-DMKS-3V5r-5mOV-TayGhd</span>
+<span class="t-zeile t-aus">  ├─lpic--vm--vg-root   ext4        1.0            99efda73-0b6f-4243-a85a-828bcd78206a        3G    54% /</span>
+<span class="t-zeile t-aus">  ├─lpic--vm--vg-swap_1 swap        1              bf97f9a7-9345-4792-907b-fabfff772bee                  [SWAP]</span>
+<span class="t-zeile t-aus">  └─lpic--vm--vg-home   ext4        1.0            7ee63c91-a48c-494b-bbbd-d3ed95c71580     13.1G     0% /home</span></code></pre></div>
+
+<p><code>FSTYPE</code> nennt den Typ, etwa <code>vfat</code> auf <code>nvme0n1p2</code> und <code>ext4</code> auf <code>nvme0n1p3</code>. <code>LABEL</code> wäre ein selbst vergebener Name, <code>UUID</code> die eindeutige Kennung. Eine Partition ohne Dateisystem, wie <code>nvme0n1p1</code>, hat in diesen Spalten keinen Eintrag. <code>FSAVAIL</code> und <code>FSUSE%</code> füllt <code>lsblk</code> nur bei eingehängten Dateisystemen.</p>
+<p><strong>Prüfungstipp:</strong> <code>lsblk -f</code> = Baum plus FSTYPE, LABEL, UUID.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 4 von 43</span><span>Frage 104.1.04</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Wie viele Partitionen fasst eine MBR-Tabelle, und wie bekommt man mehr?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Die Tabelle hat vier Einträge für primäre Partitionen; für mehr wird einer davon zur erweiterten Partition, in der beliebig viele logische Partitionen liegen.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Der MBR ist nur 512 Byte groß. Einer seiner Einträge darf ein Behälter sein.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Nummer</th>
+<th>Besonderheit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>primär (primary)</td>
+<td>1 bis 4</td>
+<td>steht direkt im MBR</td>
+</tr>
+<tr>
+<td>erweitert (extended)</td>
+<td>eine der Nummern 1 bis 4</td>
+<td>nur Behälter, Typ <code>5</code>; kein Dateisystem darauf</td>
+</tr>
+<tr>
+<td>logisch (logical)</td>
+<td>ab 5</td>
+<td>liegt in der erweiterten Partition</td>
+</tr>
+</tbody>
+</table>
+<p>Der MBR steht in Sektor 0 und ist 512 Byte groß: ein kleines Startprogramm für BIOS-Rechner und die Tabelle mit vier Einträgen. Beispiel: <code>/dev/sda1</code> und <code>/dev/sda2</code> primär, <code>/dev/sda3</code> erweitert. Die erste logische Partition heißt dann <code>/dev/sda5</code> — die Nummern 1 bis 4 gehören den Einträgen im MBR, auch wenn einer frei bleibt.</p>
+<p><strong>Prüfungstipp:</strong> Die erste logische Partition hat die Nummer 5.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 5 von 43</span><span>Frage 104.1.05</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Warum braucht eine 4-TB-Platte GPT statt MBR?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>MBR speichert Sektornummern mit 32 Bit und reicht bei 512-Byte-Sektoren nur für 2 TiB; GPT rechnet mit 64 Bit.</strong></p>
+<p>Was hinter 2 TiB liegt, kann eine MBR-Tabelle nicht ansprechen.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Wie viele Bit hat eine Sektornummer im MBR, und wie groß ist ein Sektor?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Merkmal</th>
+<th>MBR</th>
+<th>GPT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>größte nutzbare Platte</td>
+<td>2 TiB</td>
+<td>praktisch unbegrenzt</td>
+</tr>
+<tr>
+<td>Partitionen</td>
+<td>4 primäre, oder 3 primäre + 1 erweiterte mit logischen</td>
+<td>128 in der Vorgabe, alle gleichwertig</td>
+</tr>
+<tr>
+<td>gehört zu</td>
+<td>BIOS</td>
+<td>UEFI (geht auch mit BIOS)</td>
+</tr>
+</tbody>
+</table>
+<p>Bei GPT gibt es keine primären, erweiterten oder logischen Partitionen. Jede Partition trägt eine eigene GUID und optional einen Namen.</p>
+<p><strong>Prüfungstipp:</strong> Über 2 TiB → GPT, also <code>gdisk</code> oder <code>parted</code> mit <code>mklabel gpt</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 6 von 43</span><span>Frage 104.1.06</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Wo liegen bei GPT Tabelle, Sicherungskopie und Schutz-MBR?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Im ersten Sektor steht ein Schutz-MBR (protective MBR), dahinter Kopf und Tabelle der GPT; eine Sicherungskopie von Tabelle und Kopf liegt am Plattenende.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Ein altes Werkzeug, das GPT nicht kennt, liest nur den ersten Sektor. Was soll es dort finden, damit es nichts überschreibt?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Der Schutz-MBR meldet eine einzige Partition über die ganze Platte. Ein Werkzeug, das nur MBR kennt, hält die Platte damit für belegt. Die Kopie am Ende hilft, wenn der Anfang beschädigt ist. Ein Beispiel ist die Systemplatte der Laborkiste, eine GPT-Platte:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo gdisk -l /dev/nvme0n1</span></span>
+<span class="t-zeile t-aus">GPT fdisk (gdisk) version 1.0.10</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Partition table scan:</span>
+<span class="t-zeile t-aus">  MBR: protective</span>
+<span class="t-zeile t-aus">  BSD: not present</span>
+<span class="t-zeile t-aus">  APM: not present</span>
+<span class="t-zeile t-aus">  GPT: present</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Found valid GPT with protective MBR; using GPT.</span>
+<span class="t-zeile t-aus">Disk /dev/nvme0n1: 52428800 sectors, 25.0 GiB</span>
+<span class="t-zeile t-aus">Model: VMware Virtual NVMe Disk</span>
+<span class="t-zeile t-aus">Sector size (logical/physical): 512/512 bytes</span>
+<span class="t-zeile t-aus">Disk identifier (GUID): 62DAC08C-87B4-4455-A8CD-6CF21931EFDA</span>
+<span class="t-zeile t-aus">Partition table holds up to 128 entries</span>
+<span class="t-zeile t-aus">Main partition table begins at sector 2 and ends at sector 33</span>
+<span class="t-zeile t-aus">First usable sector is 34, last usable sector is 52428766</span>
+<span class="t-zeile t-aus">Partitions will be aligned on 2048-sector boundaries</span>
+<span class="t-zeile t-aus">Total free space is 4029 sectors (2.0 MiB)</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Number  Start (sector)    End (sector)  Size       Code  Name</span>
+<span class="t-zeile t-aus">   1            2048           34815   16.0 MiB    8300</span>
+<span class="t-zeile t-aus">   2           34816         2035711   977.0 MiB   EF00</span>
+<span class="t-zeile t-aus">   3         2035712         4036607   977.0 MiB   8300</span>
+<span class="t-zeile t-aus">   4         4036608        52426751   23.1 GiB    8E00</span></code></pre></div>
+
+<p>Unter <code>Partition table scan</code> steht <code>MBR: protective</code> und <code>GPT: present</code>. <code>-l</code> zeigt nur an und ändert nichts.</p>
+<p><strong>Prüfungstipp:</strong> GPT = Schutz-MBR vorn, Tabelle vorn, Kopie hinten.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 7 von 43</span><span>Frage 104.1.07</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Welche Typ-Kennungen stehen für Linux und Swap — bei MBR und bei GPT?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>MBR: <code>83</code> Linux und <code>82</code> Linux-Swap; GPT in gdisk: <code>8300</code> Linux-Dateisystem und <code>8200</code> Linux-Swap.</strong></p>
+<p>Die erweiterte Partition hat bei MBR die Kennung <code>5</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>MBR hat für den Typ ein Byte, also zwei Hex-Ziffern. gdisk kürzt die GUID mit vier Hex-Ziffern ab — die sehen den MBR-Werten verdächtig ähnlich.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Werkzeug</th>
+<th>Linux</th>
+<th>Swap</th>
+<th>wie ändern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fdisk (MBR)</td>
+<td><code>83</code></td>
+<td><code>82</code></td>
+<td><code>t</code>, Liste mit <code>l</code></td>
+</tr>
+<tr>
+<td>gdisk (GPT)</td>
+<td><code>8300</code></td>
+<td><code>8200</code></td>
+<td>bei <code>n</code> direkt gefragt (Enter = <code>8300</code>), später <code>t</code></td>
+</tr>
+<tr>
+<td>parted</td>
+<td>nichts oder <code>ext4</code></td>
+<td><code>linux-swap</code></td>
+<td>Typ in <code>mkpart</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>83 Linux</code> ist in fdisk die Vorgabe für jede neue Partition.</p>
+<p><strong>Prüfungstipp:</strong> 83 = Linux, 82 = Swap; bei GPT zwei Nullen dahinter.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 8 von 43</span><span>Frage 104.1.08</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Hat eine Partition vom Typ <code>83</code> schon ein Dateisystem?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Nein: Der Partitionstyp ist nur ein Etikett in der Tabelle; das Dateisystem legt erst <code>mkfs</code> an, Swap erst <code>mkswap</code>.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Ein Etikett im Inhaltsverzeichnis sagt, wofür ein Kapitel gedacht ist. Stehen damit schon Linien darin?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Eine frisch angelegte Partition ist ein leerer Bereich von Sektoren. Der Typ sagt Menschen und Installationsprogrammen, wofür sie gedacht ist. Linux selbst achtet beim Einhängen kaum darauf.</p>
+<p>Wer auf einer Partition mit Typ <code>82</code> ohne <code>mkswap</code> Swap einschalten will, bekommt <code>read swap header failed</code>. Umgekehrt prüfen <code>mkswap</code> und <code>swapon</code> den Typ <code>82</code> gar nicht.</p>
+<p><strong>Prüfungstipp:</strong> Typ = Etikett; <code>mkfs</code> bzw. <code>mkswap</code> = Inhalt.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 9 von 43</span><span>Frage 104.1.09</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: fdisk für eine Platte starten</h3><p>Welchen vollständigen Befehl tippst du, um die Partitionstabelle der Platte <code>/dev/sda</code> im Dialog mit fdisk zu bearbeiten?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>fdisk /dev/sda</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>fdisk bekommt die ganze Platte, keine Partition.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Ohne <code>sudo</code> meldet die Shell unter Debian <code>bash: fdisk: command not found</code>: <code>/usr/sbin</code> steht nicht im <code>PATH</code> normaler Benutzer. <code>sudo</code> sucht auch dort und hat die nötigen Rechte.</p>
+<table>
+<thead>
+<tr>
+<th>bekommt die ganze Platte (<code>/dev/sdb</code>)</th>
+<th>bekommt eine Partition (<code>/dev/sdb1</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fdisk</code>, <code>gdisk</code>, <code>parted</code></td>
+<td><code>mkfs</code>, <code>mkswap</code></td>
+</tr>
+</tbody>
+</table>
+<p>Mit <code>/dev/sda1</code> würde fdisk die Partition wie eine Platte behandeln und mit <code>w</code> eine Tabelle hineinschreiben.</p>
+<p><strong>Prüfungstipp:</strong> Partitionieren auf der Platte, formatieren auf der Partition.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 10 von 43</span><span>Frage 104.1.10</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was passiert mit deinen Änderungen, wenn du fdisk mit <code>q</code> beendest?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Sie gehen verloren: fdisk ändert die Platte erst mit <code>w</code> (write), <code>q</code> (quit) beendet ohne Schreiben.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Wo hält fdisk alle Änderungen fest, bis du einen bestimmten Buchstaben tippst?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Bis zum <code>w</code> bleibt alles im Arbeitsspeicher. Wer sich vertippt, beendet mit <code>q</code> und fängt neu an.</p>
+<table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Wirkung</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>m</code></td>
+<td>Hilfe</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>Tabelle anzeigen</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td>neue Partition</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>Partition löschen</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>Typ ändern</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>w</code> / <code>q</code></td>
+<td>schreiben / ohne Schreiben beenden</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>l</code></td>
+<td>Typ-Kennungen auflisten</td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>freien Bereich zeigen</td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>Boot-Kennzeichen (Spalte <code>Boot</code>)</td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table>
+<p>gdisk arbeitet genauso, fragt bei <code>w</code> aber noch einmal nach.</p>
+<p><strong>Prüfungstipp:</strong> fdisk: Vor <code>w</code> ist nichts passiert.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 11 von 43</span><span>Frage 104.1.11</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Wie gibst du in fdisk eine Partition von genau 1 GiB an?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Mit <code>+1G</code> bei der Frage <code>Last sector</code>: Das Ende liegt dann 1 GiB hinter dem ersten Sektor.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Bei der Frage nach dem letzten Sektor darf statt einer Sektornummer auch eine Größe stehen — gerechnet ab dem Anfang.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Frage</th>
+<th>Eingabe</th>
+<th>bedeutet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Command (m for help):</code></td>
+<td><code>n</code></td>
+<td>neue Partition</td>
+</tr>
+<tr>
+<td><code>Select (default p):</code></td>
+<td><code>p</code></td>
+<td>primär</td>
+</tr>
+<tr>
+<td><code>Partition number …</code></td>
+<td>Enter</td>
+<td>Vorgabe übernehmen</td>
+</tr>
+<tr>
+<td><code>First sector (2048-…, default 2048):</code></td>
+<td>Enter</td>
+<td>Anfang bei Sektor 2048</td>
+</tr>
+<tr>
+<td><code>Last sector, +/-sectors or +/-size…</code></td>
+<td><code>+1G</code></td>
+<td>1 GiB weiter</td>
+</tr>
+</tbody>
+</table>
+<p><code>+1G</code> zählt binär: 1024 × 1024 × 1024 Byte sind 2 097 152 Sektoren zu 512 Byte. Die erste Partition beginnt bei Sektor 2048, das ist genau 1 MiB. Partitionen auf ganzen MiB passen zu den internen Blöcken moderner Platten; das heißt Ausrichtung (alignment).</p>
+<p><strong>Prüfungstipp:</strong> <code>+1G</code> = 1 GiB ab dem Anfang; Anfang 2048 = 1 MiB Ausrichtung.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 12 von 43</span><span>Frage 104.1.12</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Partitionstabellen aller Platten ohne Dialog</h3><p>Welchen vollständigen Befehl tippst du, um mit fdisk die Partitionstabellen aller Platten anzuzeigen, ohne einen Dialog zu starten?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>fdisk -l</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor. Mit Gerätenamen nur diese Platte, etwa <code>fdisk -l /dev/sda</code>. Für GPT gibt es ebenso <code>gdisk -l /dev/sdb</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Die Option ist der Anfangsbuchstabe von <em>list</em>.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo fdisk -l /dev/nvme0n1</span></span>
+<span class="t-zeile t-aus">Disk /dev/nvme0n1: 25 GiB, 26843545600 bytes, 52428800 sectors</span>
+<span class="t-zeile t-aus">Disk model: VMware Virtual NVMe Disk</span>
+<span class="t-zeile t-aus">Units: sectors of 1 * 512 = 512 bytes</span>
+<span class="t-zeile t-aus">Sector size (logical/physical): 512 bytes / 512 bytes</span>
+<span class="t-zeile t-aus">I/O size (minimum/optimal): 512 bytes / 512 bytes</span>
+<span class="t-zeile t-aus">Disklabel type: gpt</span>
+<span class="t-zeile t-aus">Disk identifier: 62DAC08C-87B4-4455-A8CD-6CF21931EFDA</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Device           Start      End  Sectors  Size Type</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p1    2048    34815    32768   16M Linux filesystem</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p2   34816  2035711  2000896  977M EFI System</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p3 2035712  4036607  2000896  977M Linux filesystem</span>
+<span class="t-zeile t-aus">/dev/nvme0n1p4 4036608 52426751 48390144 23.1G Linux LVM</span></code></pre></div>
+
+<p>Oben stehen die Daten der Platte: Größe, Sektorgröße und <code>Disklabel type</code>. Hier, auf der Systemplatte der Laborkiste, steht <code>gpt</code>; bei einer MBR-Tabelle stünde <code>dos</code>. Darunter folgt je Partition eine Zeile mit Anfang, Ende, Größe und Typ.</p>
+<p><strong>Prüfungstipp:</strong> <code>fdisk -l</code> liest nur; geschrieben wird allein im Dialog mit <code>w</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 13 von 43</span><span>Frage 104.1.13</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Wie legst du auf einer Platte eine neue, leere Partitionstabelle an?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>In fdisk mit <code>o</code> (MBR) oder <code>g</code> (GPT), in gdisk mit <code>o</code> (GPT) und in parted mit <code>mklabel msdos</code> oder <code>mklabel gpt</code>.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Jedes der drei Werkzeuge hat dafür einen eigenen Befehl. Bei fdisk entscheidet der Buchstabe auch das Format.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Auf einer leeren Platte legen fdisk und gdisk die Tabelle beim Start selbst im Speicher an: fdisk meldet <code>Created a new DOS (MBR) disklabel</code>, gdisk <code>Creating new GPT entries in memory</code>. Das ist Schritt 1, von selbst. In parted tippst du <code>mklabel</code> auf einer leeren Platte selbst.</p>
+<p>Auf einer benutzten Platte löscht eine neue Tabelle alle Partitionen. fdisk und gdisk tun das erst mit <code>w</code>. parted fragt <code>Yes/No?</code> und schreibt nach <code>Yes</code> sofort.</p>
+<p><strong>Prüfungstipp:</strong> MBR heißt in fdisk <code>dos</code>, in parted <code>msdos</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 14 von 43</span><span>Frage 104.1.14</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was unterscheidet die Bedienung von gdisk von der von fdisk?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>gdisk ist das fdisk für GPT: Die Hilfe heißt <code>?</code>, nach <code>n</code> fragt es zusätzlich nach dem Typ-Kürzel (Enter = <code>8300</code>), und <code>w</code> schreibt erst nach der Rückfrage <code>Y</code>.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Achte auf drei Stellen: die Hilfe, die Fragen nach <code>n</code> und das Schreiben.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><ul>
+<li>Eine Frage nach primär oder erweitert gibt es nicht; die Nummer darf bis 128 gehen.</li>
+<li><code>p</code> zeigt die Kennung der Platte als GUID, <code>up to 128 entries</code> und eine Spalte <code>Name</code>.</li>
+<li><code>d</code>, <code>t</code>, <code>l</code> und <code>q</code> arbeiten wie bei fdisk; <code>o</code> legt eine neue, leere GPT an.</li>
+<li><code>gdisk -l GERÄT</code> zeigt die Tabelle ohne Dialog.</li>
+</ul>
+<p><strong>Prüfungstipp:</strong> fdisk ↔ MBR, gdisk ↔ GPT — gleiche Buchstaben, Hilfe mit <code>?</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 15 von 43</span><span>Frage 104.1.15</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was ist der wichtigste Unterschied zwischen parted und fdisk?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>parted schreibt jede Änderung sofort auf die Platte; es gibt kein <code>w</code> und kein Verwerfen mit <code>q</code>.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Gibt es in parted ein <code>w</code>?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>parted bearbeitet MBR (bei parted <code>msdos</code>) und GPT und kennt zwei Arbeitsweisen:</p>
+<table>
+<thead>
+<tr>
+<th>Arbeitsweise</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>im Dialog</td>
+<td><code>sudo parted /dev/sdb</code>, dann Befehle an <code>(parted)</code>, Ende mit <code>quit</code></td>
+</tr>
+<tr>
+<td>auf der Kommandozeile</td>
+<td><code>sudo parted /dev/sdb print</code> — ausführen und enden</td>
+</tr>
+</tbody>
+</table>
+<p><code>rm 4</code> löscht Partition 4 ohne Rückfrage. Nach jeder Änderung erinnert parted mit <code>Information: You may need to update /etc/fstab.</code> an die Liste der Dateisysteme, die beim Start eingehängt werden.</p>
+<p><strong>Prüfungstipp:</strong> fdisk und gdisk schreiben mit <code>w</code>, parted sofort.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 16 von 43</span><span>Frage 104.1.16</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Neue GPT mit parted</h3><p>Welchen vollständigen Befehl tippst du, um auf der leeren Platte <code>/dev/sdb</code> mit parted ohne Dialog eine GPT anzulegen?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>parted /dev/sdb mklabel gpt</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor. Für MBR: <code>parted /dev/sdb mklabel msdos</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><em>make label</em> — dahinter der Name des Formats in Kleinbuchstaben.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Ohne Tabelle kann parted keine Partition anlegen; auf einer leeren Platte kommt <code>mklabel</code> deshalb zuerst. Auf einer benutzten Platte warnt parted, dass alle Daten verloren gehen, und fragt <code>Yes/No?</code>. <code>No</code> bricht ab.</p>
+<p><strong>Prüfungstipp:</strong> In parted heißt MBR <code>msdos</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 17 von 43</span><span>Frage 104.1.17</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Partition mit parted anlegen</h3><p>Auf <code>/dev/sdb</code> (GPT) endet Partition 2 bei 2049 MiB. Welchen vollständigen Befehl tippst du, um ohne Dialog direkt dahinter die Partition <code>daten</code> mit genau 1 GiB anzulegen?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>parted /dev/sdb mkpart daten 2049MiB 3073MiB</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor. Zwischen Name und Anfang darf ein Typ stehen, etwa <code>ext4</code> oder <code>linux-swap</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Die Form lautet <code>mkpart NAME START ENDE</code>. Anfang und Ende zählen vom Plattenanfang, und die Einheit soll binär sein.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>bedeutet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mkpart</code></td>
+<td>neue Partition</td>
+</tr>
+<tr>
+<td><code>daten</code></td>
+<td>Name der Partition (bei GPT); bei MBR steht hier <code>primary</code>, <code>extended</code> oder <code>logical</code></td>
+</tr>
+<tr>
+<td><code>2049MiB 3073MiB</code></td>
+<td>Anfang und Ende, gemessen vom Plattenanfang</td>
+</tr>
+</tbody>
+</table>
+<p>Ein Typ wie <code>ext4</code> setzt nur die Typ-Kennung und legt kein Dateisystem an. <code>MiB</code> und <code>GiB</code> zählen binär, <code>MB</code> und <code>GB</code> dezimal; ohne Einheit nimmt parted MB. Den freien Platz zeigt vorher <code>parted /dev/sdb print free</code> als <code>Free Space</code>.</p>
+<p><strong>Prüfungstipp:</strong> Das zweite Argument ist das Ende, nicht die Größe.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 18 von 43</span><span>Frage 104.1.18</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: ext4 mit dem Verteiler mkfs anlegen</h3><p>Welchen vollständigen Befehl tippst du, um mit <code>mkfs</code> und dessen Typ-Option ein ext4 auf <code>/dev/sda1</code> anzulegen?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>mkfs -t ext4 /dev/sda1</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor. Gleichwertig: <code>mkfs.ext4 /dev/sda1</code> und <code>mke2fs -t ext4 /dev/sda1</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><code>mkfs</code> ist nur ein Verteiler. Eine Option sagt ihm den Typ (<em>type</em>).</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p><code>mkfs</code> ist nur ein Verteiler (front end): Es ruft das Programm <code>mkfs.TYP</code> auf. Welche es gibt, zeigt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /usr/sbin/mkfs*</span></span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs</span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs.bfs</span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs.btrfs</span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs.cramfs</span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs.exfat</span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs.ext2</span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs.ext3</span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs.ext4</span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs.fat</span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs.minix</span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs.msdos</span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs.ntfs</span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs.vfat</span>
+<span class="t-zeile t-aus">/usr/sbin/mkfs.xfs</span></code></pre></div>
+
+<p>Für jeden Typ steht dort ein eigenes Programm, darunter <code>mkfs.ext4</code>, <code>mkfs.xfs</code>, <code>mkfs.vfat</code>, <code>mkfs.exfat</code> und <code>mkfs.btrfs</code>. Was vorher auf der Partition lag, ist nach <code>mkfs</code> verloren.</p>
+<p><strong>Prüfungstipp:</strong> <code>mkfs -t ext4</code> = <code>mkfs.ext4</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 19 von 43</span><span>Frage 104.1.19</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was unterscheidet ext2, ext3 und ext4 — und was ist ein Journal?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>ext3 ist ext2 mit Journal und ext4 dessen Nachfolger für größere Dateien und Dateisysteme; das Journal notiert geplante Änderungen, damit nach einem Absturz nicht das ganze Dateisystem geprüft werden muss.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Was muss ein System nach einem Stromausfall tun, wenn es nicht weiß, welche Änderung halb fertig war?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Merkmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ext2</td>
+<td>ohne Journal; für kleine Partitionen</td>
+</tr>
+<tr>
+<td>ext3</td>
+<td>ext2 mit Journal</td>
+</tr>
+<tr>
+<td>ext4</td>
+<td>der Nachfolger: größere Dateien und Dateisysteme; Vorgabe bei Debian</td>
+</tr>
+</tbody>
+</table>
+<p>Hinter allen drei steckt dasselbe Programm:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /usr/sbin/mkfs.ext4 /usr/sbin/mke2fs</span></span>
+<span class="t-zeile t-aus">-rwxr-xr-x 1 root root 199152 Jul 12 20:01 /usr/sbin/mke2fs</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root      6 Jul 12 20:01 /usr/sbin/mkfs.ext4 -&gt; mke2fs</span></code></pre></div>
+
+<p><code>mkfs.ext4</code> ist ein symbolischer Link (<code>l</code> vorn, <code>-&gt;</code>) auf <code>mke2fs</code>. Ein Journal haben ext3, ext4 und XFS, ext2 und FAT nicht.</p>
+<p><strong>Prüfungstipp:</strong> ext3 = ext2 + Journal; das Programm dahinter heißt <code>mke2fs</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 20 von 43</span><span>Frage 104.1.20</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: XFS mit Label anlegen</h3><p>Welchen vollständigen Befehl tippst du, um auf <code>/dev/sdb1</code> ein XFS mit dem Label <code>archiv</code> anzulegen?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>mkfs.xfs -L archiv /dev/sdb1</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Programmname nach dem Muster <code>mkfs.TYP</code>. Das Label setzt dieselbe Option wie bei ext4.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>XFS ist auf große Dateien und viele gleichzeitige Zugriffe ausgelegt, hat ein Journal (bei XFS „Log") und ist die Vorgabe bei Red Hat. Ein XFS-Label hat höchstens 12 Zeichen, ein ext-Label höchstens 16.</p>
+<p>Ein XFS lässt sich vergrößern, aber <strong>nicht verkleinern</strong>.</p>
+<p><strong>Prüfungstipp:</strong> XFS wächst, schrumpft aber nicht.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 21 von 43</span><span>Frage 104.1.21</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Wie reagieren die mkfs-Programme, wenn schon ein Dateisystem auf dem Gerät liegt?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>mke2fs</code> fragt nach, <code>mkfs.xfs</code> und <code>mkfs.btrfs</code> brechen ohne <code>-f</code> ab, und <code>mkfs.vfat</code> und <code>mkfs.exfat</code> überschreiben ohne Rückfrage.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Es gibt drei Gruppen: Eine fragt nach, eine verweigert, eine schweigt.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Programm</th>
+<th>Verhalten</th>
+<th>erzwingen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mke2fs</code> / <code>mkfs.ext4</code></td>
+<td>fragt nach</td>
+<td><code>-F</code></td>
+</tr>
+<tr>
+<td><code>mkfs.xfs</code>, <code>mkfs.btrfs</code></td>
+<td>bricht ab: <code>appears to contain an existing filesystem</code></td>
+<td><code>-f</code></td>
+</tr>
+<tr>
+<td><code>mkfs.vfat</code>, <code>mkfs.exfat</code></td>
+<td>überschreibt still</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Vorher mit <code>lsblk -f</code> prüfen, welches Gerät gemeint ist. <code>mkfs</code> gehört auf eine Partition; auf der ganzen Platte wäre die Partitionstabelle weg.</p>
+<p><strong>Prüfungstipp:</strong> ext: großes <code>-F</code>; XFS und Btrfs: kleines <code>-f</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 22 von 43</span><span>Frage 104.1.22</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: VFAT mit Label anlegen</h3><p>Welchen vollständigen Befehl tippst du, um auf <code>/dev/sda5</code> ein VFAT mit dem Label <code>STICK</code> anzulegen?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>mkfs.vfat -n STICK /dev/sda5</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor. <code>mkfs.vfat</code> ist ein anderer Name für <code>mkfs.fat</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Bei VFAT heißt die Label-Option anders als bei ext4 und XFS — nach <em>name</em>.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>FAT gibt es als FAT12, FAT16 und FAT32; VFAT ist FAT mit langen Dateinamen. Die FAT-Größe wählt <code>mkfs.vfat</code> selbst — bei 1 GiB FAT32. <code>-F 16</code> oder <code>-F 32</code> gibt sie vor.</p>
+<table>
+<thead>
+<tr>
+<th>Eigenschaft</th>
+<th>VFAT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Label</td>
+<td><code>-n</code>, höchstens 11 Zeichen</td>
+</tr>
+<tr>
+<td>Rechte und Eigentümer</td>
+<td>keine</td>
+</tr>
+<tr>
+<td>größte Datei</td>
+<td>4 GiB − 1 Byte</td>
+</tr>
+<tr>
+<td>wofür</td>
+<td>USB-Sticks für fast jedes Gerät, EFI-Systempartition</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prüfungstipp:</strong> Label bei VFAT <code>-n</code>, bei ext, XFS, Btrfs und exFAT <code>-L</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 23 von 43</span><span>Frage 104.1.23</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Ein USB-Datenträger soll unter Windows, macOS und Linux eine 6-GiB-Videodatei aufnehmen. VFAT oder exFAT?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>exFAT: VFAT erlaubt Dateien nur bis 4 GiB − 1 Byte, exFAT auch größere.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Wie groß darf eine einzelne Datei auf FAT höchstens sein?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>exFAT (<em>extended FAT</em>, Microsoft 2006) ist der Nachfolger von FAT32 für große Wechseldatenträger; SD-Karten über 32 GB (SDXC) kommen damit formatiert. Wie FAT kennt es keine Linux-Rechte. Das Programm <code>mkfs.exfat</code> kommt aus dem Paket exfatprogs; das Label setzt <code>-L</code>, nicht <code>-n</code> wie bei VFAT.</p>
+<p><strong>Prüfungstipp:</strong> Datei über 4 GiB auf einem Datenträger für alle Systeme → exFAT.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 24 von 43</span><span>Frage 104.1.24</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was heißt Copy-on-Write bei Btrfs?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Btrfs überschreibt nie einen Block an Ort und Stelle, sondern schreibt die geänderte Fassung an eine freie Stelle und biegt erst danach den Verweis um.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Was bleibt von einer Datei übrig, wenn beim Überschreiben an Ort und Stelle der Strom ausfällt — und wie ließe sich das vermeiden?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Bricht der Vorgang ab, ist die alte Fassung noch heil. Dazu prüft Btrfs Daten und Verwaltungsdaten mit Prüfsummen (checksums). Auf Copy-on-Write (CoW) bauen die Snapshots auf.</p>
+<p>Btrfs ist die Vorgabe bei openSUSE; Red Hat und Rocky unterstützen es seit Version 8 nicht mehr. Das Lernziel verlangt drei Merkmale: mehrere Geräte, Kompression und Subvolumes.</p>
+<p><strong>Prüfungstipp:</strong> CoW = neu schreiben, dann umbiegen — die Grundlage der Snapshots.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 25 von 43</span><span>Frage 104.1.25</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Btrfs gespiegelt über zwei Partitionen</h3><p>Welchen vollständigen Befehl tippst du, um aus <code>/dev/sda7</code> und <code>/dev/sdb2</code> ein Btrfs zu machen, das Daten und Verwaltungsdaten auf beiden Geräten speichert?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>mkfs.btrfs -d raid1 -m raid1 /dev/sda7 /dev/sdb2</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor. Mit Label: <code>-L pool</code> dazu.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Ein Profil für die Daten, eins für die Verwaltungsdaten — beide als Spiegel.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Profil</th>
+<th>verteilt so</th>
+<th>Platz bei zwei Geräten zu 1 GiB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>single</code></td>
+<td>jeder Block einmal</td>
+<td>2 GiB</td>
+</tr>
+<tr>
+<td><code>dup</code></td>
+<td>jeder Block zweimal auf demselben Gerät</td>
+<td>(für ein Gerät)</td>
+</tr>
+<tr>
+<td><code>raid0</code></td>
+<td>abwechselnd auf alle Geräte, keine Kopie</td>
+<td>2 GiB</td>
+</tr>
+<tr>
+<td><code>raid1</code></td>
+<td>jeder Block auf zwei verschiedenen Geräten</td>
+<td>1 GiB</td>
+</tr>
+<tr>
+<td><code>raid10</code></td>
+<td>raid1 und raid0 kombiniert</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Welche Geräte dazugehören, zeigt <code>btrfs filesystem show pool</code>. <code>lsblk -f</code> zeigt auf beiden Partitionen dieselbe UUID — es ist ein Dateisystem.</p>
+<p><strong>Prüfungstipp:</strong> <code>-d</code> = Daten (data), <code>-m</code> = Verwaltungsdaten (metadata).</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 26 von 43</span><span>Frage 104.1.26</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage"><code>mkfs.btrfs -m raid1</code> über zwei Geräte — sind die Daten dann gespiegelt?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Nein: <code>-m raid1</code> spiegelt nur die Verwaltungsdaten; ohne <code>-d</code> bekommen die Daten das Profil <code>single</code> und liegen nur einmal vor.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Für welche Blöcke gilt <code>-m</code>? Und welches Profil bekommen die Daten, wenn niemand eines angibt?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p><code>-d</code> (data) gilt für die Daten, <code>-m</code> (metadata) für die Verwaltungsdaten. Fällt ein Gerät aus, fehlen bei <code>single</code> die Daten, die dort lagen. Ein Spiegel der Daten braucht <code>-d raid1</code>.</p>
+<p><strong>Prüfungstipp:</strong> Ohne <code>-d raid1</code> kein Spiegel der Daten.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 27 von 43</span><span>Frage 104.1.27</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Subvolume anlegen</h3><p>Das Btrfs ist unter <code>/mnt/pool</code> eingehängt. Welchen vollständigen Befehl tippst du, um dort das Subvolume <code>projekte</code> anzulegen?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>btrfs subvolume create /mnt/pool/projekte</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Der Befehl <code>btrfs</code> hat Unterbefehle: erst das Objekt, dann die Tätigkeit.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Ein Subvolume ist ein eigener Verzeichnisbaum innerhalb eines Btrfs. Von außen sieht es aus wie ein Verzeichnis. Es lässt sich aber allein einhängen und hat keine feste Größe — alle Subvolumes teilen sich den freien Platz. <code>btrfs subvolume list /mnt/pool</code> zeigt alle mit ihrer <code>ID</code>; das oberste, das Btrfs selbst, trägt die Nummer 5 (<code>top level 5</code>).</p>
+<p><strong>Prüfungstipp:</strong> Subvolume ≠ Partition: keine feste Größe, einzeln einhängbar.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 28 von 43</span><span>Frage 104.1.28</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Ein Subvolume einzeln einhängen</h3><p>Welchen vollständigen Befehl tippst du, um nur das Subvolume <code>projekte</code> des Btrfs auf <code>/dev/sda7</code> unter <code>/mnt/projekte</code> einzuhängen?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>mount -o subvol=projekte /dev/sda7 /mnt/projekte</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Eine Option von <code>mount</code> nennt das Subvolume beim Namen.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Einhängen (mount) macht ein Dateisystem an einem Verzeichnis sichtbar (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount">104.3 › mount</a>); das Verzeichnis entsteht vorher mit <code>mkdir /mnt/projekte</code>. Unter <code>/mnt/projekte</code> erscheint dann nur der Inhalt des Subvolumes, nicht das ganze Btrfs.</p>
+<p><strong>Prüfungstipp:</strong> <code>-o subvol=NAME</code> hängt ein Subvolume statt des ganzen Btrfs ein.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 29 von 43</span><span>Frage 104.1.29</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Btrfs mit Kompression einhängen</h3><p>Welchen vollständigen Befehl tippst du, um das Btrfs auf <code>/dev/sda7</code> unter <code>/mnt/pool</code> so einzuhängen, dass es neue Daten mit zstd komprimiert?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>mount -o compress=zstd /dev/sda7 /mnt/pool</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor. Weitere Verfahren: <code>zlib</code> und <code>lzo</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Die Kompression ist keine Option von <code>mkfs.btrfs</code>, sondern eine Einhänge-Option.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Btrfs komprimiert beim Schreiben, unsichtbar für die Programme. <code>ls -lh</code> zeigt deshalb die volle Größe einer Datei. Was Btrfs für Daten wirklich belegt, zeigt <code>btrfs filesystem df /mnt/pool</code> in der Zeile <code>Data</code> bei <code>used=</code>. Schon komprimierte Dateien wie Fotos lässt Btrfs, wie sie sind.</p>
+<p><strong>Prüfungstipp:</strong> Kompression = <code>mount -o compress=…</code>; sichtbar mit <code>btrfs filesystem df</code>, nicht mit <code>ls -lh</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 30 von 43</span><span>Frage 104.1.30</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was ist ein Btrfs-Snapshot, und warum belegt er zunächst keinen Platz?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Ein Snapshot ist ein Subvolume, das den Stand eines anderen festhält; dank Copy-on-Write teilen sich beide die Blöcke, bis Original oder Snapshot etwas ändert.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Denk an Copy-on-Write: Was passiert mit gemeinsamen Blöcken, solange niemand etwas ändert?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p><code>btrfs subvolume snapshot -r /mnt/pool/projekte /mnt/pool/projekte-stand</code> hält den Stand von <code>projekte</code> fest. <code>-r</code> macht den Snapshot schreibgeschützt (read-only) — gut als Sicherung vor einem Update. <code>btrfs subvolume list</code>, <code>show</code> und <code>delete</code> listen, beschreiben und löschen Subvolumes und Snapshots.</p>
+<p><strong>Prüfungstipp:</strong> Snapshot = Subvolume mit festgehaltenem Stand; <code>-r</code> = schreibgeschützt.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 31 von 43</span><span>Frage 104.1.31</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Swap-Partition einrichten</h3><p>Die Partition <code>/dev/sda2</code> hat schon die Typ-Kennung <code>82</code>. Welchen vollständigen Befehl tippst du, um darauf Swap einzurichten?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>mkswap /dev/sda2</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor. Danach nimmt <code>swapon /dev/sda2</code> den Bereich in Betrieb.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Das Gegenstück zu <code>mkfs</code> für Auslagerungsspeicher.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Ohne <code>mkswap</code> scheitert <code>swapon</code> mit <code>read swap header failed</code>: Am Anfang der Partition fehlt die Swap-Kennung (swap header). <code>mkswap</code> meldet die Größe und vergibt eine UUID, wie <code>mkfs</code>. <code>swapon</code> meldet nichts, wenn es klappt; <code>swapon --show</code> listet alle aktiven Swap-Bereiche, <code>swapoff</code> schaltet einen ab. Dauerhaft wird Swap über <code>/etc/fstab</code> eingeschaltet (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#fstab">104.3 › fstab</a>).</p>
+<p><strong>Prüfungstipp:</strong> Swap in zwei Handgriffen: <code>mkswap</code> (Schritt 3), dann <code>swapon</code> (Schritt 4).</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 32 von 43</span><span>Frage 104.1.32</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Wie richtest du Swap ohne eigene Partition ein?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Mit einer Swap-Datei: mit <code>dd</code> anlegen, mit <code>chmod 600</code> schützen, mit <code>mkswap</code> einrichten und mit <code>swapon</code> einschalten.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Eine Datei voller Nullen, gut gegen neugierige Blicke geschützt — danach dieselben zwei Handgriffe wie bei einer Partition.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo dd if=/dev/zero of=swapdatei bs=1M count=64</span></span>
+<span class="t-zeile t-aus">64+0 records in</span>
+<span class="t-zeile t-aus">64+0 records out</span>
+<span class="t-zeile t-aus">67108864 bytes (67 MB, 64 MiB) copied, 0.022755 s, 2.9 GB/s</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chmod 600 swapdatei</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo mkswap swapdatei</span></span>
+<span class="t-zeile t-aus">Setting up swapspace version 1, size = 64 MiB (67104768 bytes)</span>
+<span class="t-zeile t-aus">no label, UUID=3ad2e11c-0337-4191-8fb3-c158faf9d89f</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo swapon swapdatei</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo swapon --show</span></span>
+<span class="t-zeile t-aus">NAME                                   TYPE      SIZE USED PRIO</span>
+<span class="t-zeile t-aus">/dev/dm-1                              partition 1.2G   0B   -2</span>
+<span class="t-zeile t-aus">/home/sebastian/lerntext1041/swapdatei file       64M   0B   -3</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo swapoff swapdatei</span></span></code></pre></div>
+
+<p><code>dd</code> schreibt 64 MiB Nullen in die Datei. <code>chmod 600</code> erlaubt nur root Lesen und Schreiben — im Swap können Passwörter landen. <code>swapon --show</code> nennt die Datei mit dem Typ <code>file</code>, den Swap des Systems mit <code>partition</code>. <code>swapoff</code> schaltet die Datei wieder ab.</p>
+<p><strong>Prüfungstipp:</strong> Swap-Datei: <code>dd</code> → <code>chmod 600</code> → <code>mkswap</code> → <code>swapon</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 33 von 43</span><span>Frage 104.1.33</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">In welcher Reihenfolge vergrößerst du eine Partition mit ext4?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Erst die Partition mit parted <code>resizepart NUMMER ENDE</code>, dann das Dateisystem mit <code>resize2fs GERÄT</code>.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Im Heft-Bild: Linien auf neuen Seiten gibt es erst, wenn das Kapitel die Seiten hat.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Das sind Schritt 2 und Schritt 3 aus dem <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#ablauf">Gesamtbild</a> noch einmal (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#vergroessern">Vergrößern</a>). Hinter der Partition muss Platz frei sein. <code>resize2fs</code> ohne Größe dehnt das ext-Dateisystem auf die ganze Partition aus. Ein schon benutztes ext prüft man vorher ausgehängt mit <code>e2fsck -f GERÄT</code>.</p>
+<p>Verkleinern geht umgekehrt: erst das Dateisystem (<code>resize2fs GERÄT GRÖSSE</code>), dann die Partition. Wer die Reihenfolge vertauscht, schneidet das Dateisystem ab. Ein XFS lässt sich gar nicht verkleinern.</p>
+<p><strong>Prüfungstipp:</strong> Wachsen: Partition → Dateisystem. Schrumpfen: Dateisystem → Partition.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 34 von 43</span><span>Frage 104.1.35</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">In welcher Reihenfolge wird aus der leeren Platte <code>sdb</code> ein benutzbares Dateisystem?</h3><p>Bring in die richtige Reihenfolge und nenne je Schritt ein Werkzeug: Dateisystem anlegen · einhängen · Partitionstabelle anlegen · Partition eintragen.</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Partitionstabelle anlegen (<code>parted … mklabel gpt</code> oder <code>gdisk</code>) → Partition eintragen (<code>mkpart</code> bzw. <code>n</code>) → Dateisystem anlegen (<code>mkfs.xfs /dev/sdb1</code>) → einhängen (<code>mount</code>).</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Denk an das leere Heft: Was muss vorne stehen, bevor es Kapitel geben kann — und was braucht ein Kapitel, bevor man darin schreibt?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Schritt</th>
+<th>was</th>
+<th>Werkzeug</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Partitionstabelle</td>
+<td><code>gdisk</code> oder <code>fdisk</code> (erst mit <code>w</code>), <code>parted … mklabel gpt</code> (sofort)</td>
+<td><code>sdb</code> bekommt eine GPT</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Partitionen</td>
+<td><code>n</code> in <code>gdisk</code>, <code>mkpart</code> in <code>parted</code></td>
+<td><code>sdb1</code> bis <code>sdb3</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dateisystem oder Swap</td>
+<td><code>mkfs.TYP</code>, für Swap <code>mkswap</code></td>
+<td><code>sdb1</code> XFS <code>archiv</code>, <code>sdb3</code> ext4 <code>wachsen</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>einhängen</td>
+<td><code>mount</code> (Lernziel 104.3)</td>
+<td>Btrfs <code>pool</code> unter <code>/mnt/pool</code></td>
+</tr>
+</tbody>
+</table>
+<p>Die Werkzeuge für Schritt 1 und 2 bekommen die ganze Platte (<code>/dev/sdb</code>), <code>mkfs</code> eine Partition (<code>/dev/sdb1</code>). Danach geht die Kette im <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#ablauf">Gesamtbild</a> weiter: 5 benutzen und überwachen, 6 prüfen, 7 beim Start einhängen.</p>
+<p><strong>Prüfungstipp:</strong> Tabelle → Partition → Dateisystem → einhängen. Partitionieren auf der Platte, formatieren auf der Partition.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 35 von 43</span><span>Frage 104.1.36</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was meint „Label“ in <code>parted /dev/sdb mklabel gpt</code> — und was in <code>mkfs.ext4 -L wachsen /dev/sdb3</code>?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>In <code>mklabel</code> heißt „Label“ die Partitionstabelle (Schritt 1); bei <code>mkfs.ext4 -L</code> ist das Label der Name des Dateisystems (Schritt 3).</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Ein Wort, zwei Ebenen: das Inhaltsverzeichnis der ganzen Platte — oder der Name auf einem einzelnen Kapitel?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>mklabel gpt</code></th>
+<th><code>mkfs.ext4 -L wachsen</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Werkzeug</td>
+<td><code>parted</code></td>
+<td><code>mkfs.ext4</code> (= <code>mke2fs</code>)</td>
+</tr>
+<tr>
+<td>bekommt</td>
+<td>die ganze Platte: <code>/dev/sdb</code></td>
+<td>eine Partition: <code>/dev/sdb3</code></td>
+</tr>
+<tr>
+<td>was entsteht</td>
+<td>eine neue, leere Partitionstabelle; vorhandene Partitionen sind weg</td>
+<td>ein Dateisystem mit dem Namen <code>wachsen</code></td>
+</tr>
+<tr>
+<td>Schritt</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>sichtbar in</td>
+<td><code>Partition Table: gpt</code> bei <code>parted … print</code></td>
+<td>Spalte <code>LABEL</code> bei <code>lsblk -f</code></td>
+</tr>
+</tbody>
+</table>
+<p>Auch fdisk nennt die Partitionstabelle so: <code>Created a new DOS (MBR) disklabel</code>. Das Label eines Dateisystems setzt bei ext, XFS, Btrfs und exFAT die Option <code>-L</code>, bei VFAT <code>-n</code>. Über dieses Label hängt man später ein, auch wenn sich der Gerätename ändert (Lernziel 104.3).</p>
+<p><strong>Prüfungstipp:</strong> <code>mklabel</code> = neue Partitionstabelle („disk label“); <code>-L</code> = Name des Dateisystems.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 36 von 43</span><span>Frage 104.1.37</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: GPT im Dialog bearbeiten</h3><p>Welchen vollständigen Befehl tippst du, um die neue Platte <code>/dev/sdb</code> mit dem GPT-Werkzeug im Dialog zu partitionieren, das wie fdisk bedient wird?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>gdisk /dev/sdb</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor. Nur anzeigen, ohne Dialog: <code>gdisk -l /dev/sdb</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Der Name ist fdisk mit dem Anfangsbuchstaben von GUID statt des <code>f</code>.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Auf einer leeren Platte meldet gdisk <code>GPT: not present</code> und legt die GPT im Speicher an (Schritt 1). Wie fdisk bekommt es die ganze Platte, nicht <code>/dev/sdb1</code>, und schreibt erst mit <code>w</code>, nach der Rückfrage <code>Y</code>. Eine MBR-Tabelle legt gdisk nie an; dafür nimmt man fdisk oder <code>parted … mklabel msdos</code> (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#gdisk">gdisk</a>).</p>
+<p><strong>Prüfungstipp:</strong> gdisk = fdisk für GPT: gleiche Buchstaben, Hilfe mit <code>?</code>, <code>w</code> mit Rückfrage.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 37 von 43</span><span>Frage 104.1.38</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: exFAT mit Label anlegen</h3><p>Welchen vollständigen Befehl tippst du, um auf <code>/dev/sda6</code> ein exFAT mit dem Label <code>TRANSFER</code> anzulegen?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>mkfs.exfat -L TRANSFER /dev/sda6</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Programmname nach dem Muster <code>mkfs.TYP</code>. Anders als VFAT nimmt exFAT die Label-Option von ext4 und XFS.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p><code>mkfs.exfat</code> kommt aus dem Paket exfatprogs. Ein vorhandenes Dateisystem überschreibt es ohne Rückfrage; vorher deshalb mit <code>lsblk -f</code> das Gerät prüfen. Danach zeigt <code>lsblk -f</code> in <code>FSTYPE</code> <code>exfat</code> und in <code>LABEL</code> <code>TRANSFER</code> (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#exfat">exFAT</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Label-Option</th>
+<th>Dateisysteme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-L</code></td>
+<td>ext2, ext3, ext4, XFS, Btrfs, exFAT</td>
+</tr>
+<tr>
+<td><code>-n</code></td>
+<td>VFAT</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prüfungstipp:</strong> Nur VFAT setzt das Label mit <code>-n</code>; exFAT gehört zur <code>-L</code>-Gruppe.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 38 von 43</span><span>Frage 104.1.39</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: ext3 mit dem Programm hinter mkfs.ext3</h3><p><code>mkfs.ext2</code>, <code>mkfs.ext3</code> und <code>mkfs.ext4</code> sind dasselbe Programm. Welchen vollständigen Befehl tippst du, um mit dem Programm selbst ein ext3 auf <code>/dev/sdb3</code> anzulegen?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>mke2fs -t ext3 /dev/sdb3</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor. Gleichwertig: <code>mkfs.ext3 /dev/sdb3</code> und <code>mkfs -t ext3 /dev/sdb3</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Das Programm trägt ext2 im Namen. Den Typ bekommt es hinter derselben Option wie <code>mkfs</code>.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Für jeden Typ liegt ein Programm <code>/usr/sbin/mkfs.TYP</code> bereit. Bei der ext-Familie verweisen sie alle auf <code>mke2fs</code>; <code>mkfs.ext4</code> ist ein symbolischer Link darauf (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#ext4">ext4</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Merkmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ext2</td>
+<td>ohne Journal</td>
+</tr>
+<tr>
+<td>ext3</td>
+<td>ext2 mit Journal</td>
+</tr>
+<tr>
+<td>ext4</td>
+<td>der Nachfolger: größere Dateien und Dateisysteme</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prüfungstipp:</strong> Hinter allen ext-Typen steht <code>mke2fs</code>; den Typ wählt <code>-t</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 39 von 43</span><span>Frage 104.1.40</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Erste Partition einer virtuellen Platte</h3><p>Ein Linux läuft als virtuelle Maschine unter KVM/QEMU. Welchen vollständigen Pfad tippst du für die erste Partition seiner ersten virtuellen Platte?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>/dev/vda1</code></strong></p>
+<p>Die Platte selbst heißt <code>/dev/vda</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Bei SATA-Platten beginnt der Name mit <code>sd</code>. Für virtuelle Platten ändert sich nur der erste Buchstabe.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Der Gerätename verrät, wie die Platte angeschlossen ist (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#lsblk">Gerätenamen</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Platte</th>
+<th>Anschluss</th>
+<th>erste Partition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/dev/sda</code></td>
+<td>SATA, SAS oder USB</td>
+<td><code>/dev/sda1</code></td>
+</tr>
+<tr>
+<td><code>/dev/nvme0n1</code></td>
+<td>NVMe</td>
+<td><code>/dev/nvme0n1p1</code></td>
+</tr>
+<tr>
+<td><code>/dev/vda</code></td>
+<td>virtuelle Platte unter KVM/QEMU</td>
+<td><code>/dev/vda1</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prüfungstipp:</strong> <code>sd</code> = SATA, SAS, USB; <code>vd</code> = virtuell; bei NVMe ein <code>p</code> vor der Partitionsnummer.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 40 von 43</span><span>Frage 104.1.41</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Swap dauerhaft einschalten</h3><p><code>swapon /dev/sda2</code> gilt nur bis zum Neustart. In welche Datei (vollständiger Pfad) gehört der Eintrag, der den Swap bei jedem Start einschaltet?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>/etc/fstab</code></strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Dieselbe Datei, an die parted nach jeder Änderung erinnert.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Beim Start liest systemd <code>/etc/fstab</code>, hängt die Dateisysteme ein und schaltet Swap ein: Schritt 7 im <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#ablauf">Gesamtbild</a>. Wie ein Eintrag aussieht, zeigt Lernziel 104.3 (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#fstab">104.3 › fstab</a>). parted meldet nach jeder Änderung <code>Information: You may need to update /etc/fstab.</code></p>
+<p><strong>Prüfungstipp:</strong> <code>mkswap</code> richtet ein, <code>swapon</code> schaltet ein, <code>/etc/fstab</code> macht es dauerhaft.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 41 von 43</span><span>Frage 104.1.42</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Aktive Swap-Bereiche anzeigen</h3><p>Welchen vollständigen Befehl tippst du, um alle gerade aktiven Swap-Bereiche mit Typ, Größe und Priorität aufzulisten?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>swapon --show</code></strong></p>
+<p>Die Beispiele im Lerntext setzen <code>sudo</code> davor.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Derselbe Befehl, der Swap einschaltet, dazu eine lange Option zum Zeigen.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>heißt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NAME</code></td>
+<td>Partition oder Datei</td>
+</tr>
+<tr>
+<td><code>TYPE</code></td>
+<td><code>partition</code> oder <code>file</code></td>
+</tr>
+<tr>
+<td><code>SIZE</code>, <code>USED</code></td>
+<td>Größe, davon belegt</td>
+</tr>
+<tr>
+<td><code>PRIO</code></td>
+<td>Priorität: Höhere Werte nimmt der Kernel zuerst</td>
+</tr>
+</tbody>
+</table>
+<p><code>swapon GERÄT</code> meldet nichts, wenn es klappt; erst <code>swapon --show</code> zeigt den Erfolg. <code>swapoff GERÄT</code> schaltet einen Bereich wieder ab (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#swap">Swap</a>).</p>
+<p><strong>Prüfungstipp:</strong> <code>swapon</code> schaltet ein und schweigt; <code>swapon --show</code> beweist es.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 42 von 43</span><span>Frage 104.1.43</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Schreibgeschützter Snapshot</h3><p>Das Btrfs ist unter <code>/mnt/pool</code> eingehängt. Welchen vollständigen Befehl tippst du, um vom Subvolume <code>/mnt/pool/projekte</code> den schreibgeschützten Snapshot <code>/mnt/pool/projekte-stand</code> anzulegen?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>btrfs subvolume snapshot -r /mnt/pool/projekte /mnt/pool/projekte-stand</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor. Ohne <code>-r</code> ist der Snapshot beschreibbar.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Ein Unterbefehl von <code>btrfs subvolume</code>. Schreibgeschützt heißt englisch <em>read-only</em>.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Erst kommt die Quelle, dann das Ziel. Ein Snapshot ist ein Subvolume, das den Stand eines anderen festhält; dank Copy-on-Write entsteht er sofort und belegt zunächst keinen Platz. Ändert sich <code>projekte</code>, bleibt <code>projekte-stand</code> beim alten Stand (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#subvolume">Snapshots</a>).</p>
+<p><strong>Prüfungstipp:</strong> <code>snapshot -r QUELLE ZIEL</code> — erst das Original, dann der Name des Stands.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 43 von 43</span><span>Frage 104.1.44</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Das ext nach dem Vergrößern der Partition</h3><p>In parted hat die Partition <code>/dev/sdb3</code> mit <code>resizepart</code> ein neues Ende bekommen. Welchen vollständigen Befehl tippst du, damit das ext4 darin die ganze Partition ausfüllt?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>resize2fs /dev/sdb3</code></strong></p>
+<p>Als normaler Benutzer mit <code>sudo</code> davor.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><em>resize</em> und ext2, das für die ganze ext-Familie steht. Ohne Größenangabe nimmt es den ganzen Platz.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p><code>resize2fs</code> (resize ext2 filesystem) ändert die Größe eines ext-Dateisystems. Ohne Größe dehnt es das Dateisystem auf die ganze Partition aus. Mit Größe, <code>resize2fs GERÄT GRÖSSE</code>, verkleinert man es, bevor die Partition gekürzt wird (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#vergroessern">Vergrößern</a>).</p>
+<p><strong>Prüfungstipp:</strong> <code>resizepart</code> für die Partition (Schritt 2), <code>resize2fs</code> für das ext (Schritt 3).</p></div></details></div></article><nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Systemdateien finden und richtig ablegen</div></a><a class="blatt blatt--weiter" href="a104_ka_02-die-integritaet-von-dateisystemen-sichern.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Die Integrität von Dateisystemen sichern</div></a></nav></main></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

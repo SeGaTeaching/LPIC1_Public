@@ -1,0 +1,945 @@
+/* ===========================================================================
+   Lernportal – Komponenten
+   ---------------------------------------------------------------------------
+   Karteikarte, Übung und Multiple-Choice-Frage sind drei Ausprägungen EINER
+   Grundform (.karte), nicht drei zufällig ähnliche Kästen. Das ist der Grund,
+   warum sie nicht mehr auseinanderdriften können.
+
+   Wie portal.css enthält diese Datei keine einzige Farbe und keinen
+   Schriftnamen — nur Tokens aus theme.json. Der Token-Vertrag steht im Kopf
+   von portal.css.
+
+     1  Abschnittsliste (Startseite)
+     2  Materialliste (Abschnittsseite)
+     3  Grundform Karte
+     4  Karteikarten
+     5  Übungen
+     6  Multiple Choice
+     7  Glossar
+    7b  Themen- und Ergänzungs-Filter (Glossar + Befehlsreferenz)
+    7c  Befehlsreferenz
+     8  Merkkästen (Boxen)
+     9  Schemata (Blaupause)
+    10  Kompakte Dichte
+    11  Druck
+   =========================================================================== */
+
+/* ------------------------------------------------- 1 Abschnittsliste (Start) */
+/* Einspaltige Liste statt Kachelraster. Das Raster hat für jede Anzahl außer
+   2, 3, 4 und 6 ein Layoutproblem (bei 4 Kacheln: 3 oben, 1 gestreckt darunter).
+   Die Liste hat für keine eins – sie funktioniert mit 1 wie mit 12 Abschnitten. */
+.abschnittsliste {
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-l);
+  overflow: hidden;
+  background: var(--flaeche);
+  box-shadow: var(--schatten-1);
+  margin: var(--s5) 0;
+}
+.abschnitt {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s5);
+  padding: var(--s5);
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid var(--linie);
+  transition: background .12s;
+}
+.abschnitt:last-child { border-bottom: 0; }
+.abschnitt:hover { background: var(--flaeche-2); }
+.abschnitt:hover .abschnitt-pfeil { transform: translateX(3px); color: var(--c, var(--akzent)); }
+
+/* Das Kennzeichen-Quadrat trägt die Wiedererkennungsfarbe des Abschnitts, die
+   der Generator als --c an die Zeile schreibt (theme.json, akzentpalette).
+   Es ist gefüllt, nicht getönt: die Startseite ist der einzige Ort, an dem
+   alle Abschnittsfarben nebeneinander stehen – dort müssen sie sich
+   unterscheiden lassen, und eine 10-%-Tönung tut das nicht. */
+.abschnitt-nr {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--rund-m);
+  background: var(--c, var(--akzent));
+  color: var(--auf-palette);
+  display: grid;
+  place-items: center;
+  font-family: var(--schrift-fest);
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* Ergänzungsabschnitte fallen bewusst aus der Palette: nicht Prüfungsstoff ist
+   eine wichtigere Aussage als die Abschnittsnummer. */
+.abschnitt--erg .abschnitt-nr { background: var(--erg); color: var(--auf-palette); }
+.abschnitt-text { display: block; min-width: 0; }
+.abschnitt-titel {
+  display: block;
+  font-family: var(--schrift-titel);
+  font-weight: 600;
+  font-size: 1.06rem;
+  line-height: 1.35;
+  letter-spacing: var(--titel-sperrung);
+}
+.abschnitt-unter { display: block; color: var(--text-2); font-size: .9rem; line-height: 1.45; margin-top: 2px; }
+.abschnitt-meta { display: block; color: var(--text-3); font-size: .8rem; line-height: 1.4; margin-top: var(--s2); }
+.abschnitt-gewicht {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--text-2);
+  background: var(--flaeche-2);
+  border: 1px solid var(--linie);
+  border-radius: 20px;
+  padding: 2px var(--s3);
+  white-space: nowrap;
+}
+.abschnitt-pfeil { color: var(--text-3); font-size: 1.5rem; line-height: 1; transition: transform .12s, color .12s; }
+
+@media (max-width: 640px) {
+  .abschnitt { grid-template-columns: auto minmax(0, 1fr); gap: var(--s4); padding: var(--s4); }
+  .abschnitt-gewicht, .abschnitt-pfeil { display: none; }
+}
+
+/* Lernweg auf der Startseite */
+.lernweg { counter-reset: schritt; list-style: none; padding: 0; margin: var(--s5) 0; }
+.lernweg li {
+  counter-increment: schritt;
+  position: relative;
+  padding-left: var(--s8);
+  margin: 0 0 var(--s4);
+  min-height: 34px;
+}
+.lernweg li:before {
+  content: counter(schritt);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--flaeche);
+  border: 1px solid var(--linie-2);
+  color: var(--text-2);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+/* ------------------------------------------ 2 Materialliste (Abschnittsseite) */
+.gattung { margin: var(--s6) 0; }
+/* Gattungsetiketten stehen im Theme in Festschrift und gesperrt – dieselbe
+   Sprache wie Tabellenköpfe, Dateileisten und Boxenetiketten. Alles, was
+   "beschriftet" statt "erzählt", trägt die Festschrift. */
+.gattung-titel {
+  font-family: var(--schrift-fest);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: var(--etikett-sperrung);
+  font-weight: 600;
+  color: var(--text-3);
+  margin-bottom: var(--s3);
+}
+.materialliste {
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-m);
+  overflow: hidden;
+  background: var(--flaeche);
+}
+.material {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--linie);
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 550;
+}
+.material:last-child { border-bottom: 0; }
+.material:hover { background: var(--flaeche-2); color: var(--akzent); }
+.material:after { content: "›"; margin-left: auto; color: var(--text-3); font-size: 1.3rem; line-height: 1; }
+.material:hover:after { color: var(--akzent); }
+
+/* --------------------------------------------------------- 3 Grundform Karte */
+/* Die Oberkante in der Abschnittsfarbe ist das eine Mittel, mit dem alle drei
+   Kartenarten sofort zum Abschnitt gehören, ohne dass eine von ihnen ihre
+   eigene Form verliert. */
+.karte {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-top: 3px solid var(--c, var(--akzent));
+  border-radius: var(--rund-l);
+  box-shadow: var(--schatten-2);
+  margin: 0 0 var(--s6);          /* 32 px statt vorher 10 px */
+  overflow: hidden;
+}
+.karte-marke {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s3);
+  font-family: var(--schrift-fest);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: var(--etikett-sperrung);
+  font-weight: 600;
+  color: var(--text-3);
+  margin: 0 0 var(--s2);
+  padding: 0 var(--s1);
+}
+.karte-koerper { padding: var(--s6) var(--s5); }
+.karte-fuss {
+  border-top: 1px solid var(--linie);
+  background: var(--flaeche-2);
+  padding: var(--s3) var(--s4);
+}
+/* Die Klappboxen im Kartenfuß sind bewusst NICHT dieselbe Komponente wie ein
+   Exkurs-Einschub im Lerntext. */
+.karte-fuss details {
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-s);
+  background: var(--flaeche);
+  margin: var(--s2) 0;
+}
+.karte-fuss details > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: var(--s2) var(--s3);
+  font-weight: 640;
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--text-2);
+}
+.karte-fuss details > summary::-webkit-details-marker { display: none; }
+.karte-fuss details > summary:before {
+  content: "▸"; color: var(--text-3); font-size: .8em; width: 10px;
+}
+.karte-fuss details[open] > summary:before { content: "▾"; }
+.karte-fuss details[open] > summary { color: var(--text); border-bottom: 1px solid var(--linie); }
+.karte-fuss .klappinhalt { padding: var(--s3) var(--s4); font-size: .96rem; }
+.karte-fuss .klappinhalt > *:last-child { margin-bottom: 0; }
+.karte-fuss details[data-gesperrt] { opacity: .4; }
+.karte-fuss details[data-gesperrt] > summary { cursor: not-allowed; }
+
+/* ------------------------------------------------------------ 4 Karteikarten */
+.kartenleiste {
+  position: sticky;
+  top: var(--kopf-hoehe);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-m);
+  padding: var(--s2) var(--s4);
+  margin: var(--s5) 0 var(--s6);
+  font-size: .88rem;
+  box-shadow: var(--schatten-1);
+}
+.kartenleiste .zaehler { font-weight: 650; color: var(--text-2); }
+.kartenleiste .knopf { margin-left: auto; }
+
+.karte--frage .karte-koerper { text-align: left; }
+.karte-frage {
+  font-family: var(--schrift-titel);
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: var(--titel-sperrung);
+  margin: 0;
+}
+.karte-aufdecken { margin-top: var(--s5); }
+.karte-antwort {
+  margin-top: var(--s5);
+  padding-top: var(--s5);
+  border-top: 1px dashed var(--linie-2);
+}
+.karte-antwort > *:last-child { margin-bottom: 0; }
+.karte-antwort-marke {
+  font-family: var(--schrift-fest);
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: var(--etikett-sperrung);
+  font-weight: 600;
+  color: var(--ok);
+  margin-bottom: var(--s2);
+}
+/* Ohne JavaScript (Ausdruck, JS aus) ist die Antwort einfach sichtbar –
+   die Karte funktioniert, nur ohne Aufdeck-Effekt. */
+.js .karte--frage:not(.aufgedeckt) .karte-antwort { display: none; }
+.js .karte--frage.aufgedeckt .karte-aufdecken { display: none; }
+.karte--frage.aufgedeckt { border-color: var(--linie-2); }
+
+/* ---------------------------------------------------------------- 5 Übungen */
+.karte--uebung .karte-koerper { padding: var(--s5); }
+.karte--uebung .karte-koerper > *:first-child { margin-top: 0; }
+.karte--uebung .karte-koerper > *:last-child { margin-bottom: 0; }
+.uebung-titel {
+  font-family: var(--schrift-titel);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: var(--titel-sperrung);
+  margin: 0 0 var(--s3);
+  line-height: 1.4;
+}
+
+/* -------------------------------------------------------- 6 Multiple Choice */
+.mc-leiste {
+  position: sticky;
+  top: var(--kopf-hoehe);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-m);
+  padding: var(--s2) var(--s4);
+  margin: var(--s5) 0 var(--s6);
+  font-weight: 640;
+  font-size: .9rem;
+  box-shadow: var(--schatten-1);
+}
+.mc-leiste .knopf { margin-left: auto; }
+
+.mc {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-l);
+  box-shadow: var(--schatten-2);
+  margin: 0 0 var(--s6);
+  padding: var(--s5);
+}
+.mc-kopf { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; margin-bottom: var(--s2); }
+.mc-nr { font-weight: 700; }
+.mc-stufe {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  background: var(--flaeche-2);
+  border: 1px solid var(--linie);
+  color: var(--text-2);
+  border-radius: 20px;
+  padding: 1px var(--s2);
+}
+.mc-frage { margin-bottom: var(--s4); }
+.mc-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-m);
+  padding: var(--s3) var(--s4);
+  margin: var(--s2) 0;
+  cursor: pointer;
+  background: var(--flaeche);
+  transition: border-color .12s, background .12s;
+}
+.mc-option:hover { border-color: var(--akzent); background: var(--akzent-weich); }
+.mc-option input { margin-top: 6px; accent-color: var(--akzent); }
+.mc-buchstabe { font-weight: 700; min-width: 1.4em; }
+.mc.beantwortet .mc-option { cursor: default; }
+.mc.beantwortet .mc-option:hover { border-color: var(--linie); background: var(--flaeche); }
+.mc-option.richtig { background: var(--ok-weich); border-color: var(--ok); }
+.mc-option.richtig .mc-buchstabe { color: var(--ok); }
+.mc-option.falsch { background: var(--fehler-weich); border-color: var(--fehler); }
+.mc-option.falsch .mc-buchstabe { color: var(--fehler); }
+.mc-zeichen { margin-left: auto; font-weight: 700; font-size: .85rem; white-space: nowrap; }
+.mc-option.richtig .mc-zeichen:after { content: "✔ richtig"; color: var(--ok); }
+.mc-option.falsch .mc-zeichen:after { content: "✖ falsch"; color: var(--fehler); }
+.mc-loesung { display: none; margin-top: var(--s4); padding-top: var(--s4); border-top: 1px dashed var(--linie-2); font-size: .96rem; }
+.mc.beantwortet .mc-loesung { display: block; }
+.mc-loesung > *:last-child { margin-bottom: 0; }
+
+/* --------------------------------------------------------------- 7 Glossar */
+.glossar-kopf {
+  position: sticky;
+  top: var(--kopf-hoehe);
+  z-index: 6;
+  background: var(--grund);
+  padding: var(--s4) 0 var(--s3);
+  margin-bottom: var(--s3);
+  border-bottom: 1px solid var(--linie);
+}
+.suchfeld {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--linie-2);
+  border-radius: var(--rund-m);
+  background: var(--flaeche);
+  color: var(--text);
+}
+.suchfeld::placeholder { color: var(--text-3); }
+.suchfeld:focus { border-color: var(--akzent); outline: none; box-shadow: 0 0 0 3px var(--akzent-weich); }
+
+.az { display: flex; flex-wrap: wrap; gap: 3px; margin-top: var(--s3); }
+.az a {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--rund-s);
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.az a:hover { background: var(--akzent-weich); color: var(--akzent); }
+.az a.leer { opacity: .28; pointer-events: none; }
+
+.treffer { font-size: .84rem; color: var(--text-3); margin-top: var(--s2); }
+
+.buchstabe {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--akzent);
+  margin: var(--s7) 0 var(--s2);
+  padding-bottom: var(--s2);
+  border-bottom: 2px solid var(--akzent-weich);
+  scroll-margin-top: 140px;
+}
+.eintrag { padding: var(--s4) 0; border-bottom: 1px solid var(--linie); }
+.eintrag-begriff { font-weight: 700; font-size: 1.03rem; line-height: 1.35; }
+.eintrag-en { font-size: .83rem; color: var(--text-3); margin-top: 1px; font-style: italic; }
+.eintrag-text { margin-top: var(--s2); color: var(--text-2); }
+.eintrag[hidden] { display: none; }
+
+/* "Nicht zu verwechseln mit ..." kommt im Glossar auffällig oft vor – und ist
+   genau der Stoff, den die Prüfung abfragt. Deshalb aus dem Fließtext heraus. */
+.verwechseln {
+  margin-top: var(--s3);
+  padding: var(--s2) var(--s4);
+  border-left: 3px solid var(--warn);
+  background: var(--warn-weich);
+  border-radius: 0 var(--rund-s) var(--rund-s) 0;
+  font-size: .9rem;
+  color: var(--text);
+}
+.verwechseln:before {
+  content: "Verwechslungsgefahr";
+  display: block;
+  font-family: var(--schrift-fest);
+  font-size: .66rem;
+  letter-spacing: var(--etikett-sperrung);
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--warn);
+}
+
+/* --------------------------------------- 7b Themen- und Ergänzungs-Filter */
+/* Eine globale Nachschlage-Seite über alle Abschnitte wird erst durch die
+   Filter brauchbar: "nur Abschnitt 2" bzw. "nur Prüfungsstoff". Glossar und
+   Befehlsreferenz nutzen dieselben Chips. */
+/* Legende über dem klebrigen Kopf: erklärt das Ergänzungs-Badge einmal. */
+.filter-legende {
+  font-size: .88rem;
+  color: var(--text-2);
+  margin: var(--s4) 0 var(--s2);
+}
+.filter-legende .merker-erg { margin-left: 0; margin-right: var(--s1); }
+
+/* Chip-Zeile im klebrigen Kopf, direkt unter dem Suchfeld. Die Chips tragen
+   die Festschrift mit Etikett-Sperrung wie alle Etiketten des Themes — aber
+   bewusst OHNE Großbuchstaben: "ERGÄNZUNG AUSBLENDEN" ist als Schaltfläche
+   lauter als der Inhalt, den sie filtert. */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+.filter-chip {
+  font-family: var(--schrift-fest);
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: var(--etikett-sperrung);
+  line-height: 1.2;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--linie-2);
+  border-radius: 20px;
+  background: var(--flaeche);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.filter-chip:hover { border-color: var(--akzent); color: var(--akzent); }
+.filter-chip.aktiv {
+  background: var(--akzent);
+  border-color: var(--akzent);
+  color: var(--auf-akzent);
+}
+.filter-chip:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+/* Ergänzungs-Umschalter sitzt hinter einem Trenner, in Erg.-Farbe wenn aktiv.
+   Die Schriftfarbe darauf ist --auf-palette: derselbe Token, den das Theme für
+   Schrift auf gefüllter Bedeutungsfläche vorsieht (hell: Weiß, dunkel: der
+   Blaupausen-Ton) — ein hartes Weiß wäre im dunklen Modus unlesbar. */
+.chip-trenner {
+  width: 1px;
+  align-self: stretch;
+  margin: 2px var(--s1);
+  background: var(--linie);
+}
+.filter-chip.erg-toggle.aktiv,
+.filter-chip.erg-umschalter.aktiv {
+  background: var(--erg);
+  border-color: var(--erg);
+  color: var(--auf-palette);
+}
+
+/* ------------------------------------------------- 7c Befehlsreferenz */
+/* Dieselbe A–Z-Mechanik wie das Glossar, aber je Eintrag ein Block statt einer
+   Karte: Optionen brauchen Erklärung UND Beispiel, und beides passt in keine
+   Tabellenzelle. Das Glossar bleibt bewusst kompakt — Bullets nur hier. */
+.ref-eintrag {
+  padding: var(--s4) 0;
+  border-bottom: 1px solid var(--linie);
+}
+.ref-eintrag[hidden] { display: none; }
+.ref-kopfzeile {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  line-height: 1.5;
+}
+.ref-name {
+  font-weight: 700;
+  font-size: 1.02rem;
+  background: var(--akzent-weich);
+  color: var(--akzent);
+  padding: 1px var(--s2);
+  border-radius: var(--rund-s);
+}
+.ref-beschreibung { color: var(--text); }
+/* Optionen als echte Bullet-Liste – der Kern dieser Ansicht. */
+.ref-optionen {
+  margin: var(--s3) 0 0;
+  padding-left: var(--s5);
+  list-style: disc;
+}
+.ref-optionen li {
+  margin: var(--s2) 0;
+  color: var(--text-2);
+  line-height: 1.55;
+}
+.ref-optionen li code {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ------------------------------------------------------- 8 Merkkästen (Boxen) */
+/* Fünf Kästen, eine Grundform. Sie sind keine Dekoration, sondern eine
+   Lesehilfe: der Teilnehmer soll aus zwei Metern Abstand sehen, ob ein Absatz
+   eine Definition, eine Warnung, ein Merksatz, eine Geschichte oder ein
+   Prüfungshinweis ist. Deshalb tragen sie unterschiedliche RÄNDER und
+   ETIKETTEN, aber nur zwei verschiedene Flächen — fünf farbige Flächen im
+   Lerntext wären ein Jahrmarkt.
+   Erzeugt werden sie aus einem Zitatblock mit Etikett in der Markdown-SSOT,
+   siehe standards/lerntext.md. Ohne Etikett bleibt es ein normales Zitat. */
+.box {
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-m);
+  padding: var(--s4) var(--s5);
+  margin: var(--s5) 0;
+  background: var(--flaeche);
+}
+.box > *:last-child { margin-bottom: 0; }
+.box:before {
+  content: attr(data-marke);
+  display: block;
+  font-family: var(--schrift-fest);
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: var(--etikett-sperrung);
+  font-weight: 600;
+  color: var(--text-3);
+  margin-bottom: var(--s2);
+}
+
+/* Definition: der ruhigste Kasten. Er kommt am häufigsten vor, deshalb trägt
+   er keine Farbe – sonst ist der Lerntext gestreift. */
+.box--def { }
+
+/* Merksatz: der einzige Kasten mit Goldfläche und Titelschrift. Ein Lerntext
+   sollte drei bis fünf davon haben, nicht dreißig; die Fläche ist das
+   Sparsamkeitssignal. */
+.box--merksatz {
+  background: var(--gold-weich);
+  border-color: var(--gold-linie);
+  font-family: var(--schrift-titel);
+  font-size: 1.01rem;
+}
+.box--merksatz:before { color: var(--gold-text); }
+
+/* Geschichte / Alltagsbild: weiße Fläche, Goldkante links. Erzählt, warnt
+   nicht — deshalb Kante statt Fläche. */
+.box--story { border-left: 4px solid var(--gold-kante); }
+.box--story:before { color: var(--gold-text); }
+
+/* Prüfungshinweis: trägt die Kursfarbe, weil "das kommt in der Prüfung" die
+   kursspezifischste Aussage im ganzen Material ist. */
+.box--exam {
+  background: var(--akzent-weich);
+  border-color: var(--akzent);
+}
+.box--exam:before { color: var(--akzent); }
+
+/* Stolperstelle: die einzige echte Warnfläche. */
+.box--warn {
+  background: var(--fehler-weich);
+  border-color: var(--fehler);
+}
+.box--warn:before { color: var(--fehler); }
+
+/* -------------------------------------------------- 9 Schemata (Blaupause) */
+/* Eingebettete SVG-Schemata stehen auf dem Blaupausen-Grund mit Rasterbild —
+   dieselbe Fläche wie Kopf- und Fußzeile. Der dunkle Grund ist hier
+   funktional: ein Schema mit hellen Linien ist in beiden Ansichten identisch
+   lesbar, ein Schema auf Papier müsste für den dunklen Modus zweimal gezeichnet
+   werden. SVG statt Rasterbild, weil es offline-sicher ist (keine externe
+   Datei, kein CDN) und beim Zoomen scharf bleibt. */
+/* Welche Fläche gilt, entscheidet `schema_grund` in theme.json — hier steht
+   keine Verzweigung, nur der Token. Ein Projekt, dessen Schemata schon einen
+   eigenen hellen Hintergrund tragen, setzt dort 'papier' und braucht keine
+   einzige SVG anzufassen. */
+figure.schema {
+  margin: var(--s5) 0;
+  padding: var(--s5) var(--s4);
+  border: 1px solid var(--schema-rahmen);
+  border-radius: var(--rund-m);
+  overflow-x: auto;
+  text-align: center;
+  background: var(--schema-flaeche);
+  background-size: var(--schema-groesse);
+}
+figure.schema svg { max-width: 100%; height: auto; }
+figure.schema img { margin: 0; border-radius: var(--rund-s); }
+figure.schema figcaption {
+  margin-top: var(--s3);
+  font-family: var(--schrift-fest);
+  font-size: .72rem;
+  color: var(--schema-text);
+  text-align: center;
+}
+
+/* ------------------------------------------- 9b Gesamtbild (Grundregeln A17) */
+/* „Wer ist wer“ als Steckbriefe, „Der Ablauf“ als Staffel. build.py baut sie
+   aus der ersten Tabelle unter #wer-ist-wer bzw. #ablauf; die Quelle bleibt
+   eine Tabelle. Zwei Spalten, wo Platz ist, sonst eine. */
+.steckbriefe {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--s3);
+  margin: var(--s4) 0 var(--s5);
+}
+.steckbrief {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-top: 3px solid var(--c, var(--akzent));
+  border-radius: var(--rund-m);
+  padding: var(--s3) var(--s4);
+  min-width: 0;
+}
+.steckbrief-titel { margin: 0; font-weight: 700; line-height: 1.35; }
+.steckbrief-art {
+  display: inline-block;
+  margin-left: var(--s2);
+  padding: 0 var(--s2);
+  border-radius: 20px;
+  background: var(--akzent-weich);
+  color: var(--text-2);
+  font-size: .72rem;
+  font-weight: 600;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.steckbrief-text { margin: var(--s2) 0 0; }
+.steckbrief-fakten {
+  margin: var(--s2) 0 0;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--linie);
+  font-size: .88rem;
+}
+.steckbrief-fakten div { margin: 2px 0; }
+.steckbrief-fakten dt {
+  display: inline;
+  color: var(--text-3);
+  font-weight: 600;
+}
+.steckbrief-fakten dt::after { content: ": "; }
+.steckbrief-fakten dd { display: inline; margin: 0; color: var(--text-2); }
+.steckbrief code, .staffel code { overflow-wrap: anywhere; }
+
+.staffel {
+  list-style: none;
+  margin: var(--s4) 0 var(--s5);
+  padding: 0;
+  position: relative;
+}
+.staffel-schritt {
+  position: relative;
+  display: flex;
+  gap: var(--s3);
+  padding-bottom: var(--s4);
+}
+.staffel-schritt::before {            /* der Staffelstab: Linie zum nächsten Schritt */
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 2rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--linie-2);
+}
+.staffel-schritt:last-child::before { display: none; }
+.staffel-nr {
+  flex: 0 0 auto;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 var(--s1);
+  border-radius: 1rem;
+  border: 2px solid var(--c, var(--akzent));
+  background: var(--flaeche);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: .9rem;
+  position: relative;
+}
+.staffel-nr--breit { font-size: .75rem; }
+.staffel-inhalt { min-width: 0; flex: 1; padding-top: .2rem; }
+.staffel-wer { margin: 0; font-weight: 700; }
+.staffel-text { margin: var(--s1) 0 0; }
+.staffel .steckbrief-fakten { border-top: 0; padding-top: 0; margin-top: var(--s1); }
+
+/* ------------------------------------------- 9c Legende statt Erklärtabelle */
+/* Zweispaltige Tabellen „Ding · heißt“ im Lerntext (build.py: legenden).
+   Direkt hinter einem Code-Kasten hängt die Legende an ihm. */
+.legende {
+  margin: var(--s4) 0 var(--s5);
+  padding: var(--s2) var(--s4) var(--s3);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-m);
+  background: var(--flaeche);
+  /* Schriftfarbe ausdrücklich: im Abschlussband erbt die Legende sonst die
+     helle Blaupausen-Schrift und steht hell auf ihrer eigenen weißen Fläche. */
+  color: var(--text);
+  font-size: .94rem;
+}
+.legende--angehaengt {
+  margin-top: calc(-1 * var(--s5));
+  border-color: var(--leiste-grund);
+  border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.codewrap:has(+ .legende--angehaengt) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.legende-titel {
+  margin: var(--s1) 0 var(--s1);
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--text-3);
+}
+.legende-kopf {
+  display: grid;
+  grid-template-columns: minmax(0, 16em) minmax(0, 1fr);
+  gap: var(--s3);
+  padding: var(--s1) 0;
+  font-size: .72rem;
+  letter-spacing: var(--etikett-sperrung);
+  text-transform: uppercase;
+  color: var(--text-3);
+  border-bottom: 1px solid var(--linie);
+}
+.legende-titel + .legende-kopf { display: none; }      /* der Titel sagt es schon */
+.legende-zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 16em) minmax(0, 1fr);
+  gap: var(--s3);
+  padding: var(--s2) 0;
+  border-bottom: 1px dashed var(--linie);
+  line-height: 1.45;
+}
+.legende-zeile:last-child { border-bottom: 0; }
+.legende-ding { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.legende-ding code { font-weight: 600; }
+.legende-text { min-width: 0; color: var(--text-2); }
+.legende-zeile.plus-zeile { background: var(--plus-weich); margin: 0 calc(-1 * var(--s4)); padding-left: var(--s4); padding-right: var(--s4); }
+@media (max-width: 640px) {
+  .legende-zeile, .legende-kopf { grid-template-columns: 1fr; gap: 2px; }
+  .legende-kopf span:last-child { display: none; }
+}
+
+/* ---------------------------------------- 9d Befehlsliste statt Eingabetabelle */
+/* Tabellen „Befehl | Wirkung“ bzw. „Eintrag | Wirkung“ im Lerntext (build.py:
+   befehlslisten). Je Eintrag eine dunkle Zeile wie im Terminal, darunter die
+   Wirkung. Warum dunkel: Der Anfänger soll auf einen Blick sehen, was er
+   eintippt – genau wie im Terminal-Kasten. Die Stufe steht als Etikett am
+   Befehl; ohne Etikett ist es Kern. */
+.befehle {
+  margin: var(--s4) 0 var(--s5);
+  display: grid;
+  gap: var(--s2);
+}
+.befehle-titel {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--text-3);
+}
+.befehl-eintrag {
+  border: 1px solid var(--leiste-grund);
+  border-radius: var(--rund-m);
+  overflow: hidden;
+  background: var(--flaeche);
+}
+.befehl-zeile {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s4);
+  background: var(--block-grund);
+  font-family: var(--schrift-fest);
+  font-size: .85rem;
+  line-height: 1.5;
+}
+.befehl-cmd { min-width: 0; flex: 1; overflow-wrap: anywhere; color: var(--terminal-befehl); font-weight: 600; }
+.befehle--datei .befehl-cmd { color: var(--block-text); }
+.befehl-cmd code { background: none; padding: 0; color: inherit; font-size: 1em; font-weight: inherit; }
+.befehl-cmd .t-prompt { color: var(--terminal-prompt); user-select: none; -webkit-user-select: none; }
+.befehl-zeile .merker-plus,
+.befehl-zeile .merker-erg { flex: 0 0 auto; margin-left: auto; background: transparent; }
+.befehl-zeile .merker-plus { color: var(--plus-auf-block); border-color: var(--plus-auf-block); }
+.befehl-zeile .merker-erg { color: var(--erg-auf-block); border-color: var(--erg-auf-block); }
+.befehl-text {
+  padding: var(--s2) var(--s4);
+  color: var(--text-2);
+  font-size: .94rem;
+  line-height: 1.45;
+}
+.befehl-eintrag.plus-zeile .befehl-text { background: var(--plus-weich); }
+@media print {
+  .befehl-eintrag { break-inside: avoid; }
+}
+
+/* ------------------------------------------------------ 10 Kompakte Dichte */
+/* Nachschlage-Material wird überflogen und ausgedruckt, nicht am Stück
+   gelesen. Die Dichte kommt aus theme.json (Schriftgröße, Zeilenhöhe,
+   Rahmenbreite); hier steht nur, was sich am LAYOUT ändert: aus der einen
+   Lesespalte wird ein Kartenraster, das sich nach Fensterbreite füllt.
+   Welche Gattung kompakt gesetzt wird, steht in theme.json unter
+   'dichte_je_renderer' — nicht hier und nicht im Generatorcode. */
+:root[data-dichte="kompakt"] .inhalt > * { max-width: none; }
+
+:root[data-dichte="kompakt"] .kartenraster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--karte-min), 1fr));
+  gap: var(--s4);
+  align-items: start;
+}
+/* break-inside verhindert, dass eine Karte über den Seitenumbruch reißt —
+   der halbe Grund, warum es die kompakte Dichte überhaupt gibt. */
+:root[data-dichte="kompakt"] .kartenraster > * {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 0;
+}
+/* In der Kartenansicht braucht die Karte keinen Schlagschatten: bei zwanzig
+   Karten nebeneinander addieren sich die Schatten zu Grauschleier. */
+:root[data-dichte="kompakt"] .karte {
+  box-shadow: none;
+  border-radius: var(--rund-s);
+}
+:root[data-dichte="kompakt"] .karte-koerper { padding: var(--s4); }
+:root[data-dichte="kompakt"] .karte-frage { font-size: 1.02rem; }
+:root[data-dichte="kompakt"] table { font-size: .86rem; }
+:root[data-dichte="kompakt"] th,
+:root[data-dichte="kompakt"] td { padding: var(--s1) var(--s3); }
+:root[data-dichte="kompakt"] .eintrag,
+:root[data-dichte="kompakt"] .ref-eintrag { padding: var(--s3) 0; }
+:root[data-dichte="kompakt"] .buchstabe { margin-top: var(--s5); }
+
+/* ------------------------------------------------------------------ 11 Druck */
+@media print {
+  .steckbrief, .staffel-schritt, .legende-zeile { break-inside: avoid; }
+  /* Klappboxen öffnen sich vor dem Drucken – ein zugeklappter Aufklapper ist
+     auf Papier ein Loch im Material. */
+  .karte-fuss details > div,
+  .mc-loesung { display: block !important; }
+  .karte--frage .karte-antwort { display: block !important; }
+  .karte-aufdecken, .kartenleiste, .mc-leiste, .glossar-kopf { display: none !important; }
+  .karte { box-shadow: none; border: 0.5pt solid #999; border-top: 2pt solid #000; }
+  /* Die Filter sind auf Papier bedeutungslos: Legende weg, und was ein Filter
+     gerade ausblendet, wird gedruckt – ein gefilterter Ausdruck wäre ein
+     unvollständiges Nachschlagewerk. */
+  .filter-legende { display: none !important; }
+  .eintrag[hidden], .ref-eintrag[hidden] { display: block !important; }
+  /* Schemata drucken ohne Volltonfläche: das Rasterbild wird zu Rahmen. */
+  figure.schema { background: #fff; border: 0.5pt solid #999; padding: 6pt; }
+  figure.schema figcaption { color: #444; }
+  .box { border: 0.5pt solid #999; background: #fff; break-inside: avoid; }
+  .box--merksatz { border: 1.5pt solid #000; }
+  .box:before { color: #000; }
+  .kartenraster { grid-template-columns: 1fr 1fr; gap: 8pt; }
+}
+
+@media print {
+  .kartenleiste, .mc-leiste, .glossar-kopf { display: none !important; }
+  .karte, .mc { box-shadow: none; break-inside: avoid; }
+  .karte-antwort { display: block !important; }
+  .mc-loesung { display: block !important; }
+}
+
+/* ------------------------------------------------- Stufen im Lerntext (A7) */
+/* Ergänzungsstoff (weder Lernziel noch LPI-Lernmaterial) bleibt lesbar, tritt
+   aber zurück: Abschnitte mit Erg.-Kante, Tabellenzeilen und Listenpunkte in
+   der leisen Schriftfarbe. Der Schalter oben blendet alles mit erg-stoff aus. */
+.erg-schalter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s4) 0 var(--s5);
+}
+.erg-schalter .filter-legende { margin: 0; color: var(--text-3); font-size: .85rem; }
+.erg-abschnitt {
+  border-left: 3px solid var(--erg);
+  background: var(--erg-weich);
+  border-radius: 0 var(--rund-m) var(--rund-m) 0;
+  padding: var(--s1) var(--s4) var(--s2);
+  margin: var(--s5) 0;
+}
+.erg-abschnitt > h3 { margin-top: var(--s3); }
+.erg-zeile td,
+.erg-punkt,
+.erg-satz { color: var(--text-3); }
+.erg-zeile td:last-child { color: var(--erg); font-weight: 700; }
+body.erg-aus .erg-stoff { display: none; }
+/* Plus (nicht im Lernziel, aber im LPI-Lernmaterial): farbig hinterlegt,
+   nicht ausblendbar — der Leser entscheidet selbst, ob er es mitnimmt. */
+.plus-zeile td { background: var(--plus-weich); }
+.plus-zeile td:last-child { color: var(--plus); font-weight: 700; }
+td.plus-spalte, th.plus-spalte { background: var(--plus-weich); }
+th.plus-spalte { color: var(--plus); }
+.merker-plus {
+  display: inline-block;
+  background: var(--plus-weich);
+  color: var(--plus);
+  border: 1px solid var(--plus);
+  border-radius: 20px;
+  padding: 0 var(--s2);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  vertical-align: middle;
+  line-height: 1.6;
+}

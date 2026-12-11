@@ -1,0 +1,1202 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-2)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Systemaufgaben per Zeitplanung automatisieren · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_107.html">Bereich 107</a><span>›</span>Systemaufgaben per Zeitplanung automatisieren</nav><p class="auftakt-etikett">Lerntext · Bereich 107</p><h1 class="auftakt-titel">Systemaufgaben per Zeitplanung automatisieren</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>107.2 Systemadministrationsaufgaben durch Zeitplanung automatisieren (/etc/cron.{d,daily,hourly,monthly,weekly}/ · /etc/at.deny · /etc/at.allow · /etc/crontab · /etc/cron.allow · /etc/cron.deny · /var/spool/cron/ · crontab · at · atq · atrm · systemctl · systemd-run)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>4</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>12 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 107: Administrative Aufgaben</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 107</div><a href="../Bereich_107.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html">Benutzer- und Gruppenkonten verwalten</a><a href="a107_lt_02-systemaufgaben-per-zeitplanung-automatisieren.html" class="hier">Systemaufgaben per Zeitplanung automatisieren</a><a href="a107_lt_03-lokalisierung-und-internationalisierung.html">Lokalisierung und Internationalisierung</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a107_ka_01-benutzer-und-gruppenkonten-verwalten.html">Benutzer- und Gruppenkonten verwalten</a><a href="a107_ka_02-systemaufgaben-per-zeitplanung-automatisieren.html">Systemaufgaben per Zeitplanung automatisieren</a><a href="a107_ka_03-lokalisierung-und-internationalisierung.html">Lokalisierung und Internationalisierung</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a107_ue_01-benutzer-und-gruppenkonten-verwalten.html">Benutzer- und Gruppenkonten verwalten</a><a href="a107_ue_02-systemaufgaben-per-zeitplanung-automatisieren.html">Systemaufgaben per Zeitplanung automatisieren</a><a href="a107_ue_03-lokalisierung-und-internationalisierung.html">Lokalisierung und Internationalisierung</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a107_mu_01-benutzer-und-gruppenkonten-verwalten-level1.html">Benutzer- und Gruppenkonten verwalten – Level 1</a><a href="a107_mu_01-benutzer-und-gruppenkonten-verwalten-level2.html">Benutzer- und Gruppenkonten verwalten – Level 2</a><a href="a107_mu_02-systemaufgaben-per-zeitplanung-automatisieren-level1.html">Systemaufgaben per Zeitplanung automatisieren – Level 1</a><a href="a107_mu_02-systemaufgaben-per-zeitplanung-automatisieren-level2.html">Systemaufgaben per Zeitplanung automatisieren – Level 2</a><a href="a107_mu_03-lokalisierung-und-internationalisierung-level1.html">Lokalisierung und Internationalisierung – Level 1</a><a href="a107_mu_03-lokalisierung-und-internationalisierung-level2.html">Lokalisierung und Internationalisierung – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: drei Wege, einen Befehl später zu starten</a></li><li><a href="#zeitzeile">Die Zeitzeile: wann ein Auftrag läuft</a></li><li><a href="#crontab">Eigene Aufträge: crontab</a></li><li><a href="#systemtabellen">Aufträge für das System: /etc/crontab und die cron.*-Verzeichnisse</a></li><li><a href="#at">Einmal ausführen: at</a></li><li><a href="#zugang">Wer darf: allow und deny</a></li><li><a href="#timer">Timer von systemd</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Manche Arbeiten fallen immer wieder an: jede Nacht eine Sicherung, jeden Sonntag alte Protokolle aufräumen, jede Stunde den Plattenplatz prüfen. Andere sollen genau einmal laufen, aber später — etwa heute Abend um elf, wenn niemand mehr arbeitet. Niemand will dafür nachts am Rechner sitzen. Linux hat deshalb Dienste, die Befehle zu festgelegten Zeiten selbst starten. Dieser Text zeigt die drei Wege dafür: <strong>cron</strong> für Wiederkehrendes, <strong>at</strong> für Einmaliges und die <strong>Timer von systemd</strong>. Dazu kommt, wie du festlegst, wer diese Dienste benutzen darf.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>eine Zeitangabe für cron lesen und schreiben — <a href="#zeitzeile">Die Zeitzeile</a></li>
+<li>eigene wiederkehrende Aufträge anlegen, ansehen und löschen: <code>crontab</code> — <a href="#crontab">Eigene Aufträge</a></li>
+<li>die Aufträge des Systems finden: <code>/etc/crontab</code>, <code>/etc/cron.d/</code>, <code>/etc/cron.daily/</code> … — <a href="#systemtabellen">Systemaufträge</a></li>
+<li>einen Befehl einmal zu einer bestimmten Zeit starten: <code>at</code>, <code>atq</code>, <code>atrm</code> — <a href="#at">Einmal ausführen</a></li>
+<li>festlegen, wer cron und at benutzen darf: <code>cron.allow</code>, <code>cron.deny</code>, <code>at.allow</code>, <code>at.deny</code> — <a href="#zugang">Wer darf</a></li>
+<li>einen systemd-Timer lesen, einschalten und prüfen: <code>systemctl</code>, <code>systemd-run</code> — <a href="#timer">Timer</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit Debian. Du arbeitest als <code>BENUTZER</code> und darfst mit <code>sudo</code> Befehle als root ausführen (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#su-sudo">105.1 › su und sudo</a>). Die Kästen zu cron und at zeigen echte Ausgaben einer kleinen <strong>Laborumgebung</strong>; die Kästen zu systemd zeigen die <strong>erwartete Ausgabe</strong> des Lehrbuch-Rechners, weil das Labor ohne systemd läuft. Auf deinem Rechner weichen Zeiten, Nummern und Namen ab; Aufbau und Bedeutung sind gleich.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>Debian mit systemd, Dienste <code>cron</code> und <code>atd</code> laufen</td>
+<td>Ubuntu 24.04, eine Ableitung von Debian; <code>cron</code> und <code>atd</code> laufen, systemd nicht</td>
+</tr>
+<tr>
+<td>dein Konto</td>
+<td><code>BENUTZER</code>, darf <code>sudo</code></td>
+<td>ein Konto mit anderem Namen; in den Ausgaben durch <code>BENUTZER</code> ersetzt</td>
+</tr>
+<tr>
+<td>das Sicherungsprogramm</td>
+<td><code>/usr/local/bin/sicherung.sh</code>, ein eigenes ausführbares Skript (Platzhalter); zum Ausprobieren reicht ein Befehl wie <code>date &gt;&gt; ~/zeit.txt</code></td>
+<td>wird nur eingeplant, nicht ausgeführt</td>
+</tr>
+<tr>
+<td>Datum</td>
+<td>Mittwoch, 2. Dezember 2026, abends</td>
+<td>Tag der Aufnahme</td>
+</tr>
+<tr>
+<td><code>crontab -e</code></td>
+<td>öffnet deinen Editor; du tippst die Zeile und speicherst</td>
+<td>ein kleines Skript hängt die Zeile an, als hättest du sie getippt</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> — einen Auftrag wirklich laufen lassen, die Mail mit seiner Ausgabe lesen, einen eigenen Timer bauen — stehen in den Übungen.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, Pfad oder eine Option tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a107_ka_02-systemaufgaben-per-zeitplanung-automatisieren.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/var/spool/cron/</code></td>
+<td>die persönlichen Tabellen, eine je Konto; Debian: <code>/var/spool/cron/crontabs/NAME</code>, Red Hat: <code>/var/spool/cron/NAME</code>; nie direkt bearbeiten</td>
+<td><a href="#crontab">Eigene Aufträge</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/crontab</code></td>
+<td>Systemtabelle; sechstes Feld = Konto, unter dem der Befehl läuft</td>
+<td><a href="#systemtabellen">Systemaufträge</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/cron.d/</code></td>
+<td>weitere Systemtabellen im Format von <code>/etc/crontab</code>, etwa aus Paketen</td>
+<td><a href="#systemtabellen">Systemaufträge</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/cron.hourly/</code>, <code>cron.daily/</code>, <code>cron.weekly/</code>, <code>cron.monthly/</code></td>
+<td>ausführbare Skripte, die stündlich, täglich, wöchentlich, monatlich laufen — ohne Zeitzeile</td>
+<td><a href="#systemtabellen">Systemaufträge</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/cron.allow</code>, <code>/etc/cron.deny</code></td>
+<td>wer <code>crontab</code> benutzen darf</td>
+<td><a href="#zugang">Wer darf</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/at.allow</code>, <code>/etc/at.deny</code></td>
+<td>wer <code>at</code> benutzen darf</td>
+<td><a href="#zugang">Wer darf</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/systemd/system/NAME.timer</code></td>
+<td>eigene Timer-Unit, dazu <code>NAME.service</code></td>
+<td><a href="#timer">Timer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>[Timer]</code> <code>OnCalendar=…</code> · <code>[Install]</code> <code>WantedBy=timers.target</code></td>
+<td>Zeit des Timers · <code>enable</code> hängt ihn an den Start</td>
+<td><a href="#timer">Timer</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crontab -e</code> · <code>crontab -l</code> · <code>crontab -r</code></td>
+<td>eigene Tabelle bearbeiten · anzeigen · löschen</td>
+<td><a href="#crontab">Eigene Aufträge</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>crontab -u NAME -e</code></td>
+<td>Tabelle eines anderen Kontos (nur root)</td>
+<td><a href="#crontab">Eigene Aufträge</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>at ZEIT</code></td>
+<td>Befehle einmal ausführen; eingeben am Prompt <code>at&gt;</code>, Ende mit Strg+D</td>
+<td><a href="#at">Einmal ausführen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>atq</code></td>
+<td>wartende at-Aufträge auflisten; als Benutzer nur die eigenen</td>
+<td><a href="#at">Einmal ausführen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>atrm NR</code></td>
+<td>at-Auftrag löschen</td>
+<td><a href="#at">Einmal ausführen</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Dienste <code>atd</code>, <code>cron</code> (Red Hat <code>crond</code>)</td>
+<td>müssen laufen, damit Aufträge ausgeführt werden</td>
+<td><a href="#at">Einmal ausführen</a>, <a href="#crontab">Eigene Aufträge</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>at -l</code> (= <code>atq</code>) · <code>at -d NR</code> (= <code>atrm</code>) · <code>atrm 3 4 5</code></td>
+<td>auflisten · löschen · mehrere löschen</td>
+<td><a href="#at">Einmal ausführen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>at -f DATEI ZEIT</code> · <code>at -c NR</code> · <code>at -m</code></td>
+<td>Befehle aus Datei · Auftrag anzeigen · Mail auch ohne Ausgabe</td>
+<td><a href="#at">Einmal ausführen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>batch</code></td>
+<td>Befehle ausführen, sobald die Last niedrig ist</td>
+<td><a href="#at">Einmal ausführen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>systemctl enable --now NAME.timer</code></td>
+<td>Timer einschalten und starten</td>
+<td><a href="#timer">Timer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>systemctl list-timers</code> (<code>--all</code>)</td>
+<td>Timer mit nächstem und letztem Lauf</td>
+<td><a href="#timer">Timer</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl daemon-reload</code></td>
+<td>systemd liest neue oder geänderte Unit-Dateien</td>
+<td><a href="#timer">Timer</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>systemd-run --on-active=ZEIT BEFEHL</code> · <code>--on-calendar=…</code></td>
+<td>einmaliger Timer ohne Unit-Datei</td>
+<td><a href="#systemd-run">systemd-run</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl --user …</code> · <code>systemd-run --user …</code> · <code>journalctl --user</code></td>
+<td>Timer eines gewöhnlichen Kontos, ohne root; <code>journalctl</code> zeigt die Ausgaben (108.2)</td>
+<td><a href="#timer">Timer</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fünf Zeitfelder: Minute 0–59, Stunde 0–23, Tag 1–31, Monat 1–12, Wochentag 0–7 (0 und 7 = Sonntag)</td>
+<td><code>30 2 * * 1-5</code></td>
+<td><a href="#zeitzeile">Zeitzeile</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>*</code> jeder Wert · <code>,</code> Liste · <code>-</code> Bereich · <code>/</code> Schrittweite</td>
+<td><code>*/15</code>, <code>1,15</code>, <code>9-17</code></td>
+<td><a href="#zeitzeile">Zeitzeile</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>Namen statt Zahlen: <code>jan</code>–<code>dec</code>, <code>sun</code>–<code>sat</code>; keine Bereiche oder Listen aus Namen</td>
+<td><code>0 8 * * mon</code></td>
+<td><a href="#zeitzeile">Zeitzeile</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Kurzformen <code>@reboot</code>, <code>@hourly</code>, <code>@daily</code> (= <code>@midnight</code>), <code>@weekly</code>, <code>@monthly</code>, <code>@yearly</code> (= <code>@annually</code>)</td>
+<td><code>@daily befehl</code></td>
+<td><a href="#zeitzeile">Zeitzeile</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Tag <strong>und</strong> Wochentag eingeschränkt: Es genügt, wenn <strong>eins</strong> passt</td>
+<td><code>0 9 1 * mon</code> = am 1. und jeden Montag</td>
+<td><a href="#zeitzeile">Zeitzeile</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Systemtabellen haben ein sechstes Feld (Konto), persönliche nicht</td>
+<td><code>30 2 * * * root befehl</code></td>
+<td><a href="#systemtabellen">Systemaufträge</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>cron schickt die Ausgabe eines Auftrags per Mail an das Konto; <code>MAILTO</code> ändert den Empfänger, <code>MAILTO=""</code> schaltet ab</td>
+<td><code>MAILTO=BENUTZER</code></td>
+<td><a href="#umgebung">Umgebung</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>SHELL</code> (Vorgabe <code>/bin/sh</code>), <code>PATH</code>, <code>HOME</code> in der Tabelle setzbar; Ausgabe umleiten mit <code>&gt;&gt; datei 2&gt;&amp;1</code></td>
+<td><code>MAILTO=""</code> + <code>&gt;&gt; ~/log 2&gt;&amp;1</code></td>
+<td><a href="#umgebung">Umgebung</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Gibt es <code>cron.allow</code>, darf nur, wer drinsteht; sonst alle außer denen in <code>cron.deny</code> (leer = alle); root darf immer</td>
+<td>—</td>
+<td><a href="#zugang">Wer darf</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Gibt es weder <code>at.allow</code> noch <code>at.deny</code>, darf nur root <code>at</code></td>
+<td>—</td>
+<td><a href="#zugang">Wer darf</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Gibt es weder <code>cron.allow</code> noch <code>cron.deny</code>: Debian alle, Red Hat nur root</td>
+<td>—</td>
+<td><a href="#zugang">Wer darf</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Skripte in <code>/etc/cron.daily/</code> &amp; Co. müssen ausführbar sein</td>
+<td><code>chmod +x</code></td>
+<td><a href="#systemtabellen">Systemaufträge</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Ein Timer <code>NAME.timer</code> startet <code>NAME.service</code></td>
+<td><code>sicherung.timer</code> → <code>sicherung.service</code></td>
+<td><a href="#timer">Timer</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>Persistent=true</code> holt einen verpassten Lauf nach dem Einschalten nach; cron holt nichts nach</td>
+<td>Rechner war um 02:30 aus</td>
+<td><a href="#timer">Timer</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>OnCalendar=</code>: <code>Wochentag JJJJ-MM-TT hh:mm:ss</code>, <code>..</code> Bereich, <code>,</code> Liste, <code>/</code> Schritt; <code>daily</code>, <code>weekly</code> (montags) …</td>
+<td><code>Mon..Fri *-*-* 07:00</code></td>
+<td><a href="#timer">Timer</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>at-Zeiten: <code>23:00</code>, <code>now + 5 minutes</code>, <code>noon</code>, <code>midnight</code>, <code>teatime</code> (16 Uhr), <code>tomorrow</code></td>
+<td><code>at 23:00</code></td>
+<td><a href="#at">Einmal ausführen</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>at mit Datum hinter der Uhrzeit, <code>AM</code>/<code>PM</code>; vergangene Uhrzeit = morgen</td>
+<td><code>at 23:00 2026-12-24</code></td>
+<td><a href="#at">Einmal ausführen</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong>Persönliche Tabelle mit Kontofeld</strong> — in <code>crontab -e</code> gibt es kein sechstes Feld; ein Name dort würde als Befehl gelesen.</li>
+<li><strong><code>crontab -r</code> statt <code>crontab -e</code></strong> — <code>r</code> und <code>e</code> liegen nebeneinander; <code>-r</code> löscht die ganze Tabelle ohne Rückfrage.</li>
+<li><strong>Dateien in <code>/var/spool/cron/</code> mit dem Editor ändern</strong> — cron bemerkt das nicht zuverlässig; immer <code>crontab -e</code>.</li>
+<li><strong><code>cron.allow</code> und <code>cron.deny</code> beide vorhanden</strong> — dann zählt nur <code>cron.allow</code>.</li>
+<li><strong>Timer bearbeitet, aber nichts passiert</strong> — erst <code>systemctl daemon-reload</code>.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>30 20 1-15 1,6 1-5</code> läuft nur an Werktagen zwischen dem 1. und 15.</td>
+<td>Tag und Wochentag sind beide eingeschränkt: Es läuft an den Tagen 1–15 <strong>und</strong> an jedem Werktag, im Januar und Juni</td>
+<td><a href="#zeitzeile">Zeitzeile</a></td>
+</tr>
+<tr>
+<td>ohne <code>at.allow</code> und <code>at.deny</code> hängt es von der Distribution ab, wer <code>at</code> benutzen darf</td>
+<td>dann darf nur root</td>
+<td><a href="#zugang">Wer darf</a></td>
+</tr>
+<tr>
+<td>der Wochentag läuft von 0 bis 6</td>
+<td>0 bis 7; 0 und 7 sind Sonntag</td>
+<td><a href="#zeitzeile">Zeitzeile</a></td>
+</tr>
+<tr>
+<td>manche Distributionen nutzen <code>/etc/cron.d/hourly</code>, <code>/etc/cron.d/daily</code> …</td>
+<td>die Verzeichnisse heißen <code>/etc/cron.hourly/</code>, <code>/etc/cron.daily/</code> …; in <code>/etc/cron.d/</code> liegen Tabellen (bei Red Hat etwa die Datei <code>0hourly</code>, die <code>cron.hourly</code> startet)</td>
+<td><a href="#systemtabellen">Systemaufträge</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: drei Wege, einen Befehl später zu starten</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, wie cron, at und die systemd-Timer zusammenhängen und wo ein Auftrag auf seinem Weg vorbeikommt; jedes Kapitel danach nennt seinen Schritt. Das Bild durch den ganzen Text: ein <strong>Wecker</strong>. cron ist der Wecker mit Wiederholung, at ein Küchenwecker, der einmal klingelt, und ein systemd-Timer der Wecker im Handy, der auf Wunsch (<code>Persistent=true</code>) einen verpassten Alarm nachholt.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 380" role="img" aria-label="Drei Spuren von links nach rechts mit den Schritten 1 bis 5. Spur cron: 1 crontab -e schreibt, dabei prüft crontab cron.allow und cron.deny; 2 abgelegt in /var/spool/cron/crontabs/NAME; darunter gestrichelt die Systemtabellen /etc/crontab, /etc/cron.d und die Verzeichnisse /etc/cron.daily, die cron zusätzlich liest, in die crontab -e aber nie schreibt; 3 der Dienst cron prüft jede Minute; 4 der Befehl läuft; 5 die Ausgabe geht per Mail an das Konto. Spur at: 1 at ZEIT, dabei Prüfung von at.allow und at.deny; 2 abgelegt in /var/spool/cron/atjobs; 3 der Dienst atd wartet; 4 der Befehl läuft einmal; 5 Mail. Spur systemd-Timer: 1 Unit-Dateien NAME.timer und NAME.service schreiben, systemctl enable --now; 2 /etc/systemd/system; 3 systemd selbst wacht; 4 der Timer startet den Service; 5 Ausgabe ins Journal.">
+<defs><marker id="pf1072" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9" text-anchor="middle">
+<text x="150" y="20">1 Auftrag erstellen</text><text x="300" y="20">2 abgelegt in</text><text x="430" y="20">3 wer wacht</text><text x="530" y="20">4 läuft</text><text x="625" y="20">5 Ausgabe</text>
+</g>
+<g font-family="sans-serif" font-size="12" font-weight="700" fill="#E8EDF5">
+<text x="10" y="62">cron</text><text x="10" y="172">at</text><text x="10" y="282">Timer</text>
+</g>
+<g font-family="monospace" font-size="11" fill="#E8EDF5" text-anchor="middle">
+<rect x="80" y="36" width="140" height="56" rx="5" fill="none" stroke="#E8756B" stroke-width="2"/><text x="150" y="58">crontab -e</text><text x="150" y="78" font-size="9" fill="#C4CAD9">prüft cron.allow/deny</text>
+<rect x="230" y="36" width="140" height="56" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="300" y="58" font-size="10">/var/spool/cron/</text><text x="300" y="74" font-size="10">crontabs/NAME</text>
+<rect x="226" y="104" width="248" height="34" rx="5" fill="none" stroke="#5E6A80" stroke-width="1" stroke-dasharray="4 3"/><text x="350" y="118" font-size="9" fill="#C4CAD9" font-family="sans-serif">liest cron zusätzlich (nicht von crontab -e geschrieben):</text><text x="350" y="131" font-size="9" fill="#C4CAD9">/etc/crontab · /etc/cron.d · /etc/cron.daily</text><rect x="390" y="40" width="80" height="48" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="430" y="62">cron</text><text x="430" y="78" font-size="9" fill="#C4CAD9">jede Minute</text>
+<rect x="490" y="40" width="80" height="48" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="530" y="68">Befehl</text>
+<rect x="585" y="40" width="80" height="48" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="625" y="68">Mail</text>
+<rect x="80" y="146" width="140" height="56" rx="5" fill="none" stroke="#E8756B" stroke-width="2"/><text x="150" y="168">at ZEIT</text><text x="150" y="188" font-size="9" fill="#C4CAD9">prüft at.allow/deny</text>
+<rect x="230" y="146" width="140" height="56" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="300" y="168" font-size="10">/var/spool/cron/</text><text x="300" y="184" font-size="10">atjobs</text>
+<rect x="390" y="150" width="80" height="48" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="430" y="178">atd</text>
+<rect x="490" y="150" width="80" height="48" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="530" y="172">Befehl</text><text x="530" y="188" font-size="9" fill="#C4CAD9">einmal</text>
+<rect x="585" y="150" width="80" height="48" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="625" y="178">Mail</text>
+<rect x="80" y="256" width="140" height="56" rx="5" fill="none" stroke="#E8756B" stroke-width="2"/><text x="150" y="276" font-size="10">NAME.timer</text><text x="150" y="290" font-size="10">+ NAME.service</text><text x="150" y="305" font-size="9" fill="#C4CAD9">systemctl enable --now</text>
+<rect x="230" y="256" width="140" height="56" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="300" y="288" font-size="10">/etc/systemd/system</text>
+<rect x="390" y="260" width="80" height="48" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="430" y="288">systemd</text>
+<rect x="490" y="260" width="80" height="48" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="530" y="280" font-size="10">Service</text><text x="530" y="296" font-size="9" fill="#C4CAD9">startet Befehl</text>
+<rect x="585" y="260" width="80" height="48" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="625" y="288">Journal</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pf1072)">
+<line x1="220" y1="64" x2="228" y2="64"/><line x1="370" y1="64" x2="388" y2="64"/><line x1="470" y1="64" x2="488" y2="64"/><line x1="570" y1="64" x2="583" y2="64"/><line x1="430" y1="104" x2="430" y2="90" stroke-dasharray="4 3"/>
+<line x1="220" y1="174" x2="228" y2="174"/><line x1="370" y1="174" x2="388" y2="174"/><line x1="470" y1="174" x2="488" y2="174"/><line x1="570" y1="174" x2="583" y2="174"/>
+<line x1="220" y1="284" x2="228" y2="284"/><line x1="370" y1="284" x2="388" y2="284"/><line x1="470" y1="284" x2="488" y2="284"/><line x1="570" y1="284" x2="583" y2="284"/>
+</g>
+<g font-family="sans-serif" font-size="11" font-style="italic" fill="#C4CAD9" text-anchor="middle">
+<text x="340" y="345">rot: das tippst du · gelb: dort liegt der Auftrag · grün: der Dienst, der wacht · grau: was danach geschieht</text>
+<text x="340" y="365">cron wiederholt · at einmal · Timer wiederholt oder einmal (systemd-run)</text>
+</g>
+</svg>
+<figcaption>Drei Wege, dieselben fünf Schritte. Die Nummern 1–5 verwenden die Kapitel danach.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Namen bezeichnen einen <strong>Dienst</strong>, der im Hintergrund wacht, andere einen <strong>Befehl</strong>, den du tippst, oder eine <strong>Datei</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">cron</p><p class="steckbrief-text"><strong>bestimmtes Programm</strong> (Dienst): startet wiederkehrende Aufträge, prüft jede Minute</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Dienst <code>cron</code> (Red Hat: <code>crond</code>)</dd></div><div><dt>Im Bild</dt><dd>Wecker mit Wiederholung</dd></div><div><dt>Mehr in</dt><dd><a href="#crontab">Eigene Aufträge</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">crontab (cron table)<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Die Liste der Aufträge eines Kontos — und <strong>Befehl</strong> <code>crontab</code>, der sie bearbeitet</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>crontab -e</code></dd></div><div><dt>Im Bild</dt><dd>die eingestellten Weckzeiten</dd></div><div><dt>Mehr in</dt><dd><a href="#crontab">Eigene Aufträge</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Zeitzeile<span class="steckbrief-art">Format</span></p><p class="steckbrief-text">Fünf Zeitfelder und ein Befehl</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>30 2 * * * befehl</code></dd></div><div><dt>Im Bild</dt><dd>eine Weckzeit</dd></div><div><dt>Mehr in</dt><dd><a href="#zeitzeile">Zeitzeile</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/crontab</code>, <code>/etc/cron.d/</code><span class="steckbrief-art">Dateien</span></p><p class="steckbrief-text">Systemtabellen mit Kontofeld</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/etc/cron.d/sicherung</code></dd></div><div><dt>Im Bild</dt><dd>der Wecker im Haus, für alle</dd></div><div><dt>Mehr in</dt><dd><a href="#systemtabellen">Systemaufträge</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/cron.daily/</code> &amp; Co.<span class="steckbrief-art">Orte</span></p><p class="steckbrief-text">Skripte ohne Zeitzeile, laufen einmal je Stunde, Tag, Woche, Monat</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/etc/cron.daily/dpkg</code></dd></div><div><dt>Im Bild</dt><dd>die feste Morgenrunde</dd></div><div><dt>Mehr in</dt><dd><a href="#systemtabellen">Systemaufträge</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">at<span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Plant einen Auftrag für genau einen Zeitpunkt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>at 23:00</code></dd></div><div><dt>Im Bild</dt><dd>Küchenwecker</dd></div><div><dt>Mehr in</dt><dd><a href="#at">Einmal ausführen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">atd</p><p class="steckbrief-text"><strong>bestimmtes Programm</strong> (Dienst): führt die at-Aufträge aus</p><dl class="steckbrief-fakten"><div><dt>Im Bild</dt><dd>das Werk im Küchenwecker</dd></div><div><dt>Mehr in</dt><dd><a href="#at">Einmal ausführen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>cron.allow</code>, <code>at.deny</code> …<span class="steckbrief-art">Dateien</span></p><p class="steckbrief-text">Listen, wer cron bzw. at benutzen darf</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/etc/cron.deny</code></dd></div><div><dt>Im Bild</dt><dd>Liste an der Tür</dd></div><div><dt>Mehr in</dt><dd><a href="#zugang">Wer darf</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Timer-Unit (timer unit)</p><p class="steckbrief-text"><strong>Datei</strong> für systemd: wann eine Service-Unit starten soll</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sicherung.timer</code></dd></div><div><dt>Im Bild</dt><dd>Handywecker</dd></div><div><dt>Mehr in</dt><dd><a href="#timer">Timer</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Service-Unit (service unit)</p><p class="steckbrief-text"><strong>Datei</strong> für systemd: was gestartet wird (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#dienste">101.3 › Dienste</a>)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sicherung.service</code></dd></div><div><dt>Im Bild</dt><dd>die Aufgabe, an die der Wecker erinnert</dd></div><div><dt>Mehr in</dt><dd><a href="#timer">Timer</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>systemd-run</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Legt einen Timer für einmal an, ohne Datei</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>systemd-run --on-active=2m …</code></dd></div><div><dt>Im Bild</dt><dd>Kurzzeitwecker im Handy</dd></div><div><dt>Mehr in</dt><dd><a href="#systemd-run">systemd-run</a></dd></div></dl></section></div>
+<p>Zwei Paare setzt man leicht gleich: <strong>cron</strong> (der Dienst) und <strong>crontab</strong> (die Liste und der Befehl dazu). Und <strong>at</strong> (der Befehl, mit dem du planst) und <strong>atd</strong> (der Dienst, der ausführt).</p>
+<h3 id="ablauf">Der Ablauf: vom Auftrag zur Ausführung</h3>
+<p>Die Übersicht ordnet die Schritte, die ein Auftrag auf allen drei Wegen durchläuft:</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">1</span><div class="staffel-inhalt"><p class="staffel-wer">du, mit <code>crontab</code>, <code>at</code> oder <code>systemctl</code></p><p class="staffel-text">Auftrag erstellen; <code>crontab</code> und <code>at</code> prüfen dabei, ob du darfst</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>crontab -e</code></dd></div><div><dt>Mehr in</dt><dd><a href="#crontab">Eigene Aufträge</a>, <a href="#zugang">Wer darf</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">2</span><div class="staffel-inhalt"><p class="staffel-wer">das Werkzeug</p><p class="staffel-text">Legt den Auftrag ab</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/var/spool/cron/crontabs/BENUTZER</code></dd></div><div><dt>Mehr in</dt><dd><a href="#crontab">Eigene Aufträge</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer">Dienst <code>cron</code>, <code>atd</code> oder systemd</p><p class="staffel-text">Wartet und vergleicht mit der Uhr</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>cron: jede Minute</dd></div><div><dt>Mehr in</dt><dd><a href="#zeitzeile">Zeitzeile</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">4</span><div class="staffel-inhalt"><p class="staffel-wer">der Dienst</p><p class="staffel-text">Startet den Befehl unter dem Konto des Auftrags</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/usr/local/bin/sicherung.sh</code></dd></div><div><dt>Mehr in</dt><dd><a href="#crontab">Eigene Aufträge</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">5</span><div class="staffel-inhalt"><p class="staffel-wer">der Dienst</p><p class="staffel-text">Sammelt die Ausgabe: per Mail (cron, at) oder ins Journal (systemd)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Mail an <code>BENUTZER</code></dd></div><div><dt>Mehr in</dt><dd><a href="#crontab">Eigene Aufträge</a>, <a href="#timer">Timer</a></dd></div></dl></div></li></ol>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cron und at</td>
+<td>wiederkehrend</td>
+<td>einmal</td>
+</tr>
+<tr>
+<td><code>crontab -e</code> und <code>/etc/crontab</code></td>
+<td>persönliche Tabelle, <strong>ohne</strong> Kontofeld</td>
+<td>Systemtabelle, <strong>mit</strong> Kontofeld</td>
+</tr>
+<tr>
+<td><code>cron.allow</code> und <code>cron.deny</code></td>
+<td>nur wer drinsteht, darf</td>
+<td>wer drinsteht, darf nicht</td>
+</tr>
+<tr>
+<td><code>atq</code> und <code>atrm</code></td>
+<td>auflisten (= <code>at -l</code>)</td>
+<td>löschen (= <code>at -d</code>)</td>
+</tr>
+<tr>
+<td><code>NAME.timer</code> und <code>NAME.service</code></td>
+<td><strong>wann</strong></td>
+<td><strong>was</strong></td>
+</tr>
+<tr>
+<td><code>crontab -e</code> und <code>crontab -r</code></td>
+<td>bearbeiten</td>
+<td>alles löschen</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Wiederkehrend: <code>crontab -e</code> (oder ein Timer). Einmal: <code>at</code> (oder <code>systemd-run</code>). Erlaubt? <code>*.allow</code> vor <code>*.deny</code>. Dienst wacht → Befehl läuft → Ausgabe per Mail oder ins Journal.</p>
+</blockquote>
+<h2 id="zeitzeile" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Die Zeitzeile: wann ein Auftrag läuft</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 3 im <a href="#gesamtbild">Gesamtbild</a>: Woran erkennt cron, dass ein Auftrag jetzt dran ist? An seiner Zeitzeile. Sie kommt zuerst, weil alle Beispiele danach sie benutzen.</p>
+<p>Jede Zeile einer cron-Tabelle beginnt mit <strong>fünf Zeitfeldern</strong>, getrennt durch Leerzeichen; danach folgt der Befehl. Passen alle Felder zur aktuellen Uhrzeit, startet cron den Befehl.</p>
+<p>Im Bild stellst du einen Wecker mit Wiederholung: Die fünf Felder sind seine Einstellräder. Jede Minute vergleicht cron die Uhrzeit mit allen Zeilen. So sieht eine Zeile aus:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Aufbau einer Zeile in einer persönlichen crontab</span></div><pre><code class="language-bash"># Minute  Stunde  Tag  Monat  Wochentag  Befehl
+  30      2       *    *      *          /usr/local/bin/sicherung.sh
+</code></pre></div>
+<p>Lies die Felder von links nach rechts: „in Minute 30, Stunde 2, an jedem Tag, in jedem Monat, an jedem Wochentag“ — also jede Nacht um 02:30. Zeilen mit <code>#</code> am Anfang sind Kommentare.</p>
+<div class="legende"><div class="legende-kopf"><span>Feld</span><span>erlaubte Werte</span></div><div class="legende-zeile"><div class="legende-ding">Minute</div><div class="legende-text">0–59</div></div><div class="legende-zeile"><div class="legende-ding">Stunde</div><div class="legende-text">0–23</div></div><div class="legende-zeile"><div class="legende-ding">Tag des Monats</div><div class="legende-text">1–31</div></div><div class="legende-zeile"><div class="legende-ding">Monat</div><div class="legende-text">1–12, oder <code>jan</code>–<code>dec</code></div></div><div class="legende-zeile"><div class="legende-ding">Wochentag</div><div class="legende-text">0–7, 0 und 7 = Sonntag, 1 = Montag; oder <code>sun</code>–<code>sat</code></div></div></div>
+<p>Vier Zeichen machen aus einem Wert mehrere; dazu kommen Namen:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*</code></td>
+<td>jeder Wert</td>
+<td><code>*</code> im Feld Stunde: jede Stunde</td>
+<td></td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>Liste</td>
+<td><code>1,15</code> im Feld Tag: am 1. und 15.</td>
+<td></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Bereich</td>
+<td><code>1-5</code> im Feld Wochentag: Montag bis Freitag</td>
+<td></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>Schrittweite</td>
+<td><code>*/15</code> im Feld Minute: alle 15 Minuten, also 0, 15, 30, 45</td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>Namen</td>
+<td>Monat und Wochentag als Wort; Bereiche und Listen nur mit Zahlen</td>
+<td><code>mon</code> im Feld Wochentag: montags</td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Für häufige Fälle gibt es <strong>Kurzformen</strong>. Sie ersetzen alle fünf Felder:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td><code>@reboot</code></td>
+<td>einmal beim Start von cron, also nach dem Hochfahren</td>
+<td><code>@reboot /usr/local/bin/sicherung.sh</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>@hourly</code></td>
+<td>wie <code>0 * * * *</code></td>
+<td><code>@hourly /usr/local/bin/sicherung.sh</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>@daily</code> (= <code>@midnight</code>)</td>
+<td>wie <code>0 0 * * *</code></td>
+<td><code>@daily /usr/local/bin/sicherung.sh</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>@weekly</code></td>
+<td>wie <code>0 0 * * 0</code></td>
+<td><code>@weekly /usr/local/bin/sicherung.sh</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>@monthly</code></td>
+<td>wie <code>0 0 1 * *</code></td>
+<td><code>@monthly /usr/local/bin/sicherung.sh</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>@yearly</code> (= <code>@annually</code>)</td>
+<td>wie <code>0 0 1 1 *</code></td>
+<td><code>@yearly /usr/local/bin/sicherung.sh</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: ganze Zeitangaben lesen</strong></p>
+<p>Ein paar ganze Zeitangaben, zerlegt:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Zeitfelder</th>
+<th>Minute · Stunde · Tag · Monat · Wochentag</th>
+<th>läuft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0 * * * *</code></td>
+<td>0 · jede · jeder · jeder · jeder</td>
+<td>zu jeder vollen Stunde</td>
+</tr>
+<tr>
+<td><code>*/10 8-17 * * 1-5</code></td>
+<td>alle 10 · 8 bis 17 · jeder · jeder · Mo–Fr</td>
+<td>werktags von 08:00 bis 17:50 alle zehn Minuten</td>
+</tr>
+<tr>
+<td><code>15 3 1 * *</code></td>
+<td>15 · 3 · am 1. · jeder · jeder</td>
+<td>am Ersten jedes Monats um 03:15</td>
+</tr>
+<tr>
+<td><code>0 18 * * 5</code></td>
+<td>0 · 18 · jeder · jeder · Freitag</td>
+<td>jeden Freitag um 18:00</td>
+</tr>
+<tr>
+<td><code>0 9 1 * 1</code></td>
+<td>0 · 9 · am 1. · jeder · Montag</td>
+<td>um 09:00 am 1. <strong>und</strong> an jedem Montag</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Die letzte Zeile hat einen Haken:</strong> Sind <strong>Tag und Wochentag beide eingeschränkt</strong> (keins ist <code>*</code>), genügt es, wenn <strong>eins</strong> passt. Gedacht ist das für „am Ersten oder montags“. Wer „am ersten Montag“ meint, kann das mit cron allein nicht ausdrücken — ein <a href="#timer">Timer</a> kann es.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Minute, Stunde, Tag, Monat, Wochentag — „<strong>M</strong>eine <strong>S</strong>tunde <strong>T</strong>ickt <strong>M</strong>orgens <strong>W</strong>ieder“. <code>*</code> jeder, <code>,</code> Liste, <code>-</code> Bereich, <code>/</code> Schritt. Tag und Wochentag zugleich eingeschränkt: eins genügt.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Prüfungsfalle bei der Zeitzeile.</p>
+<ul>
+<li><strong>Tag und Wochentag:</strong> Tag des Monats und Wochentag verbindet cron mit <strong>oder</strong>, sobald beide eingeschränkt sind. Alle anderen Felder müssen zugleich passen.</li>
+</ul>
+</blockquote>
+
+<h2 id="crontab" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Eigene Aufträge: <code>crontab</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte 1, 2, 4 und 5 im <a href="#gesamtbild">Gesamtbild</a> für den Weg über cron: Auftrag schreiben, ablegen, ausführen, Ausgabe zustellen.</p>
+<p>Jedes Konto kann eine eigene cron-Tabelle (<strong>crontab</strong>) haben. Du bearbeitest sie nie direkt, sondern mit dem Befehl <strong><code>crontab</code></strong>.</p>
+<p>Im Bild ist die crontab die Liste deiner Weckzeiten, und <code>crontab</code> ist das Bedienfeld des Weckers. <code>-e</code> öffnet sie im Editor, <code>-l</code> zeigt sie, <code>-r</code> löscht sie. Der Dienst <code>cron</code> liest sie danach von selbst; du musst ihn nicht neu starten.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crontab -e</code></td>
+<td>eigene Tabelle bearbeiten (edit)</td>
+<td><code>crontab -e</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>crontab -l</code></td>
+<td>eigene Tabelle anzeigen (list)</td>
+<td><code>crontab -l</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>crontab -r</code></td>
+<td>eigene Tabelle ganz löschen (remove), ohne Rückfrage</td>
+<td><code>crontab -r</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>crontab -u NAME -e</code></td>
+<td>Tabelle des Kontos NAME bearbeiten; nur root</td>
+<td><code>sudo crontab -u lena -e</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Welchen Editor <code>crontab -e</code> öffnet, bestimmen die Variablen <code>VISUAL</code> und <code>EDITOR</code>.</p>
+<p><strong>Praxis 1: die erste eigene Tabelle</strong></p>
+<p>Wir sehen nach, ob es schon eine Tabelle gibt, und legen eine an:</p>
+<!--lab export VISUAL=/srv/l107/anhaengen EDITOR=/srv/l107/anhaengen ZEILE='30 2 * * * /usr/local/bin/sicherung.sh'-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">crontab -l</span></span>
+<span class="t-zeile t-aus">no crontab for BENUTZER</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">crontab -e</span></span>
+<span class="t-zeile t-aus">no crontab for BENUTZER - using an empty one</span>
+<span class="t-zeile t-aus">crontab: installing new crontab</span></code></pre></div>
+<ul>
+<li><strong><code>no crontab for BENUTZER</code>:</strong> Noch hat <code>BENUTZER</code> keine Tabelle; <code>crontab -l</code> sagt das.</li>
+<li><strong><code>using an empty one</code>:</strong> <code>crontab -e</code> öffnet den Standard-Editor (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#andere-editoren">103.8 › Standardeditor</a>) mit einer leeren Tabelle. Beim allerersten Mal fragt Debian, welchen Editor du willst; der Kasten zeigt nur, was vor und nach dem Editor erscheint. Du tippst die Zeile aus dem Kapitel <a href="#zeitzeile">Zeitzeile</a>, speicherst und beendest den Editor.</li>
+<li><strong><code>installing new crontab</code>:</strong> Erst dann prüft <code>crontab</code> die Zeile und installiert die Tabelle. Ist eine Zeile falsch, meldet es <code>errors in crontab file, can't install</code> und bietet an, weiter zu bearbeiten.</li>
+</ul>
+<p><strong>Praxis 2: die Tabelle ansehen und finden</strong></p>
+<!--lab unset VISUAL EDITOR ZEILE-->
+<!--kurz -2-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">crontab -l</span></span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-aus"># m h  dom mon dow   command</span>
+<span class="t-zeile t-aus">30 2 * * * /usr/local/bin/sicherung.sh</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ls -l /var/spool/cron/crontabs</span></span>
+<span class="t-zeile t-aus">total 4</span>
+<span class="t-zeile t-aus">-rw------- 1 BENUTZER crontab 1129 Dec  2 18:50 BENUTZER</span></code></pre></div>
+<ul>
+<li><strong><code>…</code> und <code># m h  dom mon dow   command</code>:</strong> Beim ersten Mal legt Debian eine Vorlage mit vielen Kommentarzeilen an; der Kasten zeigt nur die letzten zwei Zeilen. Die vorletzte erinnert an die Reihenfolge der Felder: m(inute), h(our), d(ay) o(f) m(onth), mon(th), d(ay) o(f) w(eek).</li>
+<li><strong><code>/var/spool/cron/crontabs/BENUTZER</code>:</strong> Die Tabelle liegt jetzt als Datei mit deinem Namen in <strong><code>/var/spool/cron/crontabs/</code></strong>. Das Verzeichnis darfst du selbst nicht lesen, damit niemand fremde Aufträge sieht — daher <code>sudo</code>. Der Befehl <code>crontab</code> kommt über die Gruppe <code>crontab</code> hinein.</li>
+<li><strong>Nichts von Hand ändern:</strong> Dort nichts von Hand ändern: <code>crontab -e</code> prüft die Zeilen und sagt dem Dienst Bescheid.</li>
+</ul>
+<h3 id="umgebung">Die Umgebung eines Auftrags</h3>
+<p>Ein Auftrag läuft ohne dich: ohne Terminal, ohne deine Startdateien. cron startet ihn mit <code>/bin/sh</code> — bei Debian nicht die Bash — und dem knappen Suchpfad <code>/usr/bin:/bin</code>. Was er ausgibt, schickt cron dir als <strong>Mail</strong> in dein lokales Postfach <code>/var/mail/BENUTZER</code>, lesbar mit <code>mail</code> (<a href="a108_lt_03-grundlagen-von-mail-transfer-agents.html">Lernziel 108.3</a>). Das klappt nur, wenn ein Mailserver (MTA, etwa exim4 oder postfix) installiert ist; sonst geht die Ausgabe verloren. Vier Variablen am Anfang der Tabelle steuern die Umgebung:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td><code>MAILTO</code></td>
+<td>Empfänger der Ausgabe; <code>MAILTO=""</code> = keine Mail</td>
+<td><code>MAILTO=""</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>SHELL</code></td>
+<td>Shell für die Befehle, Vorgabe <code>/bin/sh</code></td>
+<td><code>SHELL=/bin/bash</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>PATH</code></td>
+<td>Suchpfad für Befehle ohne vollen Pfad</td>
+<td><code>PATH=/usr/local/bin:/usr/bin:/bin</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>HOME</code></td>
+<td>Home-Verzeichnis, Vorgabe aus <code>/etc/passwd</code></td>
+<td><code>HOME=/home/BENUTZER</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ohne Mailserver schaltest du die Mail ab und schreibst die Ausgabe stattdessen in eine Datei:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">crontab von BENUTZER mit Variable</span></div><pre><code class="language-bash">MAILTO=&quot;&quot;
+30 2 * * * /usr/local/bin/sicherung.sh &gt;&gt; /home/BENUTZER/sicherung.log 2&gt;&amp;1
+</code></pre></div>
+<p>Statt einer Mail landet die Ausgabe in einer Protokolldatei: <code>&gt;&gt;</code> hängt an, <code>2&gt;&amp;1</code> nimmt die Fehlermeldungen mit (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#zusammenfuehren">103.4 › Umleitungen</a>).</p>
+<p><strong>Praxis 3: aufräumen</strong></p>
+<p>Zum Schluss räumt <code>BENUTZER</code> auf:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">crontab -r</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">crontab -l</span></span>
+<span class="t-zeile t-aus">no crontab for BENUTZER</span></code></pre></div>
+<ul>
+<li><strong>Keine Rückfrage:</strong> <code>-r</code> fragt nicht nach. Danach ist die Tabelle weg, als hätte es sie nie gegeben.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>crontab -e</code> bearbeiten, <code>-l</code> zeigen, <code>-r</code> löschen (ohne Rückfrage). Abgelegt in <code>/var/spool/cron/</code> (Debian <code>crontabs/NAME</code>). Ausgabe per Mail, <code>MAILTO</code> ändert den Empfänger.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei eigenen Aufträgen.</p>
+<ul>
+<li><strong>Im Terminal läuft es, in cron nicht:</strong> Ein Befehl, der im Terminal läuft, findet in cron oft nichts: anderer Suchpfad, keine Startdateien. Im Auftrag Befehle mit vollem Pfad schreiben oder <code>PATH</code> setzen.</li>
+<li><strong>Lief der Auftrag?</strong> Ob cron einen Auftrag gestartet hat, steht im Systemprotokoll (<a href="a108_lt_02-systemprotokollierung.html">Lernziel 108.2</a>).</li>
+</ul>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian legt die Tabellen in <code>/var/spool/cron/crontabs/NAME</code> ab, Red Hat (Paket cronie) in <code>/var/spool/cron/NAME</code>. Der Dienst heißt bei Debian <code>cron</code>, bei Red Hat <code>crond</code>. Ob er läuft, zeigt <code>systemctl status cron</code> bzw. <code>crond</code> (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#dienste">101.3 › Dienste</a>).</p>
+</blockquote>
+
+<h2 id="systemtabellen" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Aufträge für das System: <code>/etc/crontab</code> und die <code>cron.*</code>-Verzeichnisse</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 2 im <a href="#gesamtbild">Gesamtbild</a>, Weg cron: Neben den persönlichen Tabellen liest cron die Tabellen des Systems.</p>
+<p>Für Aufgaben des Systems gibt es <strong>drei Orte</strong>; sie gehören root. Die Zeilen der Systemtabellen haben ein <strong>sechstes Feld</strong>: das Konto, unter dem der Befehl läuft.</p>
+<p>Im Bild sind das die Wecker des ganzen Hauses, nicht deine eigenen. Du bearbeitest sie mit dem Editor, etwa <code>sudo nano /etc/cron.d/sicherung</code>, nicht mit <code>crontab</code>. cron bemerkt Änderungen von selbst. Ein Paket, das eine regelmäßige Aufgabe mitbringt, legt seine Datei an einem dieser Orte ab.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/crontab</code></td>
+<td><strong>Datei:</strong> die Haupttabelle des Systems; Zeitzeile mit Kontofeld</td>
+<td><code>sudo nano /etc/crontab</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/cron.d/</code></td>
+<td><strong>Ort:</strong> weitere Tabellen, eine Datei je Paket oder Aufgabe; Zeitzeile mit Kontofeld</td>
+<td><code>sudo nano /etc/cron.d/sicherung</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/cron.hourly/</code>, <code>/etc/cron.daily/</code>, <code>/etc/cron.weekly/</code>, <code>/etc/cron.monthly/</code></td>
+<td><strong>Orte:</strong> ausführbare Skripte; keine Zeitzeile — der Ort bestimmt den Takt</td>
+<td><code>/etc/cron.daily/dpkg</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: wie die Verzeichnisse zu ihrem Takt kommen</strong></p>
+<p>Wir suchen in <code>/etc/crontab</code> die Zeile für <code>hourly</code> und sehen in ein Verzeichnis:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep hourly /etc/crontab</span></span>
+<span class="t-zeile t-aus">17 *    * * *   root    cd / &amp;&amp; run-parts --report /etc/cron.hourly</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc/cron.daily</span></span>
+<span class="t-zeile t-aus">apt-compat  dpkg</span></code></pre></div>
+<p><code>grep</code> zeigt nur die Zeilen mit dem Wort <code>hourly</code> (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>). So liest du die Zeile aus <code>/etc/crontab</code>; sie hat sechs Felder vor dem Befehl:</p>
+<div class="legende"><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>17 * * * *</code></div><div class="legende-text">in Minute 17 jeder Stunde</div></div><div class="legende-zeile"><div class="legende-ding"><code>root</code></div><div class="legende-text">Konto, unter dem der Befehl läuft</div></div><div class="legende-zeile"><div class="legende-ding"><code>cd / &amp;&amp; run-parts --report /etc/cron.hourly</code></div><div class="legende-text">wechselt nach <code>/</code> und führt alle Skripte in <code>/etc/cron.hourly</code> aus; <code>run-parts</code> startet die ausführbaren Dateien eines Verzeichnisses der Reihe nach</div></div></div>
+<p>So kommen die Verzeichnisse zu ihrem Takt: Eine Zeile in <code>/etc/crontab</code> ruft sie auf; die Zeilen für <code>daily</code>, <code>weekly</code> und <code>monthly</code> laufen frühmorgens. Die Skripte in <code>/etc/cron.daily</code> laufen also einmal täglich, ohne eigene Zeitzeile. Wer ein Skript dort ablegt, macht es ausführbar (<code>chmod +x</code>, <a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#chmod">104.5 › chmod</a>).</p>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Bei Debian braucht das Skript einen Namen <strong>ohne Punkt</strong> — <code>run-parts</code> übergeht <code>sicherung.sh</code>, startet aber <code>sicherung</code>.</p>
+<p><strong>Praxis 2: eine eigene Systemaufgabe</strong></p>
+<p>Eine eigene Systemaufgabe mit genauer Zeit gehört nach <code>/etc/cron.d/</code>. <code>sudo crontab -e</code> ginge auch, aber eine Datei je Aufgabe ist leichter zu finden und zu entfernen:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/cron.d/sicherung — Lehrbuch-Rechner</span></div><pre><code class="language-bash"># jede Nacht um 02:30 als root
+30 2 * * * root /usr/local/bin/sicherung.sh
+</code></pre></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>System: <code>/etc/crontab</code> und <code>/etc/cron.d/</code> mit Kontofeld; <code>/etc/cron.daily/</code> &amp; Co. ohne Zeitzeile, nur Skripte. Persönlich: <code>crontab -e</code>, ohne Kontofeld.</p>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian ruft die Verzeichnisse über Zeilen in <code>/etc/crontab</code> auf. Red Hat startet <code>cron.hourly</code> über <code>/etc/cron.d/0hourly</code>, die übrigen über das Hilfsprogramm anacron; das Ergebnis ist gleich. Namen mit Punkt laufen dort ebenfalls ⚠️ vor Einsatz verifizieren.</p>
+</blockquote>
+
+<h2 id="at" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Einmal ausführen: <code>at</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Die Schritte 1–5 im <a href="#gesamtbild">Gesamtbild</a> für den Weg über at.</p>
+<p><strong><code>at ZEIT</code></strong> nimmt Befehle entgegen und führt sie <strong>einmal</strong> zur genannten Zeit aus. Du tippst sie am Prompt <code>at&gt;</code> und beendest die Eingabe mit <strong>Strg+D</strong>.</p>
+<p>Im Bild ist at der Küchenwecker, der einmal klingelt. Der Dienst <strong><code>atd</code></strong> muss laufen; prüfen mit <code>systemctl status atd</code>. <strong><code>atq</code></strong> listet die wartenden Aufträge, <strong><code>atrm NR</code></strong> löscht einen.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>at ZEIT</code></td>
+<td>Befehle einmal ausführen; eingeben am Prompt <code>at&gt;</code>, Ende mit Strg+D</td>
+<td><code>at 23:00</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>atq</code></td>
+<td>wartende Aufträge auflisten; als Benutzer nur die eigenen</td>
+<td><code>atq</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>atrm NR</code></td>
+<td>Auftrag löschen</td>
+<td><code>atrm 1</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>at -l</code></td>
+<td>wie <code>atq</code></td>
+<td><code>at -l</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>at -d NR</code></td>
+<td>wie <code>atrm NR</code></td>
+<td><code>at -d 1</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>atrm 3 4 5</code></td>
+<td>mehrere Aufträge auf einmal löschen</td>
+<td><code>atrm 3 4 5</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>at -f DATEI ZEIT</code></td>
+<td>Befehle aus einer Datei lesen statt tippen</td>
+<td><code>at -f auftrag.txt 23:00</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>at -c NR</code></td>
+<td>den gespeicherten Auftrag samt Umgebung anzeigen</td>
+<td><code>at -c 1</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>at -m ZEIT</code></td>
+<td>Mail auch dann, wenn der Auftrag nichts ausgibt</td>
+<td><code>at -m 23:00</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>batch</code></td>
+<td>wie <code>at</code>, aber ohne Zeit: läuft, sobald das System wenig zu tun hat (Last unter einem Grenzwert)</td>
+<td><code>batch</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p>So gibst du die Zeit an:</p>
+<div class="legende"><div class="legende-kopf"><span>Zeitangabe</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>23:00</code></div><div class="legende-text">heute um 23 Uhr; ist die Zeit vorbei, morgen</div></div><div class="legende-zeile"><div class="legende-ding"><code>now + 5 minutes</code></div><div class="legende-text">in fünf Minuten</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>now + 2 hours</code>, <code>days</code>, <code>weeks</code></div><div class="legende-text">in Stunden, Tagen, Wochen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>noon</code> · <code>midnight</code> · <code>teatime</code></div><div class="legende-text">12 Uhr · 0 Uhr · 16 Uhr</div></div><div class="legende-zeile"><div class="legende-ding"><code>tomorrow</code></div><div class="legende-text">morgen, etwa <code>9:00 tomorrow</code></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>today</code></div><div class="legende-text">heute <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>9:30 AM</code>, <code>5 PM</code></div><div class="legende-text">Uhrzeit im englischen Format <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>23:00 2026-12-24</code>, <code>23:00 24.12.26</code>, <code>23:00 12/24/26</code>, <code>23:00 Dec 24</code></div><div class="legende-text">mit Datum — das Datum steht <strong>hinter</strong> der Uhrzeit <span class="merker-plus">Plus</span></div></div></div>
+<p><strong>Praxis 1: einen Auftrag für 23 Uhr</strong></p>
+<!--dialog
+/usr/local/bin/sicherung.sh
+Strg+D
+-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">at 23:00</span></span>
+<span class="t-zeile t-aus">warning: commands will be executed using /bin/sh</span>
+<span class="t-zeile t-aus">at Wed Dec  2 23:00:00 2026</span>
+<span class="t-zeile t-aus">at&gt; /usr/local/bin/sicherung.sh</span>
+<span class="t-zeile t-aus">at&gt; &lt;EOT&gt;</span>
+<span class="t-zeile t-aus">job 1 at Wed Dec  2 23:00:00 2026</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Ausgabe</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>warning: commands will be executed using /bin/sh</code></div><div class="legende-text">die Befehle laufen in <code>/bin/sh</code>, nicht in deiner Bash</div></div><div class="legende-zeile"><div class="legende-ding"><code>at Wed Dec  2 23:00:00 2026</code></div><div class="legende-text">der geplante Zeitpunkt</div></div><div class="legende-zeile"><div class="legende-ding"><code>at&gt;</code></div><div class="legende-text">Prompt: hier tippst du die Befehle, je Zeile einen</div></div><div class="legende-zeile"><div class="legende-ding"><code>&lt;EOT&gt;</code></div><div class="legende-text">so zeigt <code>at</code> dein Strg+D (end of transmission)</div></div><div class="legende-zeile"><div class="legende-ding"><code>job 1 at …</code></div><div class="legende-text">der Auftrag hat die Nummer 1</div></div></div>
+<ul>
+<li><strong>Umgebung:</strong> <code>at</code> merkt sich dabei das aktuelle Verzeichnis und die exportierten Variablen; der Befehl läuft später in derselben Umgebung.</li>
+</ul>
+<p><strong>Praxis 2: auflisten und löschen</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">atq</span></span>
+<span class="t-zeile t-aus">1   Wed Dec  2 23:00:00 2026 a BENUTZER</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">atrm 1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">atq</span></span></code></pre></div>
+<ul>
+<li><strong>Die Zeile von <code>atq</code>:</strong> <strong><code>atq</code></strong> zeigt je Auftrag Nummer, Zeitpunkt, Warteschlange (<code>a</code>) und Konto. Normale Konten sehen nur ihre eigenen Aufträge, root sieht alle.</li>
+<li><strong>Keine Ausgabe nach <code>atrm 1</code>:</strong> <strong><code>atrm 1</code></strong> löscht Auftrag 1 ohne Meldung; danach ist die Liste leer.</li>
+</ul>
+<p>Die Ausgabe eines at-Auftrags kommt wie bei cron per Mail. Abgelegt sind die Aufträge unter <code>/var/spool/cron/atjobs</code> (Debian) bzw. <code>/var/spool/at</code> (Red Hat).</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>at ZEIT</code>, Befehle tippen, Strg+D. <code>atq</code> = <code>at -l</code> listet, <code>atrm</code> = <code>at -d</code> löscht. <code>teatime</code> = 16 Uhr. <code>batch</code> wartet auf niedrige Last.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfall bei <code>at</code>.</p>
+<ul>
+<li><strong><code>at</code> fehlt:</strong> Dann installierst du das Paket <code>at</code> und schaltest den Dienst mit <code>sudo systemctl enable --now atd</code> ein (einschalten und sofort starten; mehr unter <a href="#timer">Timer</a>).</li>
+</ul>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="warteschlangen-ergaenzung">Warteschlangen <span class="merker-erg">Ergänzung</span></h3>
+<p><code>atq</code> zeigt in der dritten Spalte die <strong>Warteschlange</strong>: <code>a</code> für <code>at</code>, <code>b</code> für <code>batch</code>. Mit <code>at -q BUCHSTABE</code> wählst du eine andere; spätere Buchstaben laufen mit niedrigerer Priorität, Großbuchstaben verhalten sich wie <code>batch</code>.</p>
+</section><h2 id="zugang" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Wer darf: <code>allow</code> und <code>deny</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 1 im <a href="#gesamtbild">Gesamtbild</a>: Bevor <code>crontab</code> oder <code>at</code> einen Auftrag annimmt, prüfen sie, ob du sie benutzen darfst.</p>
+<p>Für cron und at gibt es je zwei Listen, wer sie benutzen darf: <strong><code>allow</code></strong> und <strong><code>deny</code></strong>. Eine <strong>allow</strong>-Datei gewinnt; root darf immer.</p>
+<p>Im Bild hängt an der Tür eine Gästeliste oder eine Liste mit Hausverboten. Die Dateien heißen <strong><code>/etc/cron.allow</code></strong> und <strong><code>/etc/cron.deny</code></strong>, <strong><code>/etc/at.allow</code></strong> und <strong><code>/etc/at.deny</code></strong>, ein Name je Zeile. Die Regel ist für beide gleich, bis auf den Fall ohne beide Dateien.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/cron.allow</code>, <code>/etc/cron.deny</code></td>
+<td>wer <code>crontab</code> benutzen darf bzw. nicht darf; ein Name je Zeile</td>
+<td><code>BENUTZER</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/at.allow</code>, <code>/etc/at.deny</code></td>
+<td>wer <code>at</code> benutzen darf bzw. nicht darf; ein Name je Zeile</td>
+<td><code>BENUTZER</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>So entscheiden sie:</p>
+<div class="legende"><div class="legende-kopf"><span>Was existiert?</span><span>wer darf crontab bzw. at benutzen?</span></div><div class="legende-zeile"><div class="legende-ding"><code>*.allow</code></div><div class="legende-text">nur, wer darin steht (dann zählt <code>*.deny</code> nicht)</div></div><div class="legende-zeile"><div class="legende-ding">nur <code>*.deny</code></div><div class="legende-text">alle außer denen, die darin stehen; leere <code>deny</code> = alle</div></div><div class="legende-zeile"><div class="legende-ding">keine von beiden, bei <code>at</code></div><div class="legende-text">nur root</div></div><div class="legende-zeile"><div class="legende-ding">keine von beiden, bei cron</div><div class="legende-text">Debian: alle · Red Hat: nur root</div></div></div>
+<p><strong>Praxis 1: welche Listen es gibt</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc/cron.allow /etc/cron.deny /etc/at.allow /etc/at.deny</span></span>
+<span class="t-zeile t-aus">ls: cannot access '/etc/cron.allow': No such file or directory</span>
+<span class="t-zeile t-aus">ls: cannot access '/etc/cron.deny': No such file or directory</span>
+<span class="t-zeile t-aus">ls: cannot access '/etc/at.allow': No such file or directory</span>
+<span class="t-zeile t-aus">/etc/at.deny</span></code></pre></div>
+<ul>
+<li><strong>Nur <code>/etc/at.deny</code>:</strong> Auf dem Lehrbuch-Rechner gibt es nur <code>/etc/at.deny</code>. Sie führt Systemkonten auf, die <code>at</code> nicht benutzen sollen.</li>
+<li><strong>Folge:</strong> Also dürfen alle anderen <code>at</code>, und <code>crontab</code> darf jeder (Debian).</li>
+</ul>
+<p><strong>Praxis 2: ein Konto für cron sperren</strong></p>
+<p>Jetzt sperrt root <code>BENUTZER</code> für cron. Eine Umleitung mit <code>&gt;</code> würde deine Shell ohne root-Rechte ausführen; <code>sudo tee</code> schreibt dagegen als root in die Datei. Achtung: <code>tee</code> überschreibt sie, <code>tee -a</code> hängt an (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#tee">103.4 › tee</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $USER | sudo tee /etc/cron.deny</span></span>
+<span class="t-zeile t-aus">BENUTZER</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">crontab -l</span></span>
+<span class="t-zeile t-aus">You (BENUTZER) are not allowed to use this program (crontab)</span>
+<span class="t-zeile t-aus">See crontab(1) for more information</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo rm /etc/cron.deny</span></span></code></pre></div>
+<ul>
+<li><strong><code>You (BENUTZER) are not allowed …</code>:</strong> <code>crontab</code> verweigert jetzt jede Arbeit, auch das Anzeigen.</li>
+<li><strong>Nach <code>sudo rm /etc/cron.deny</code>:</strong> Nach dem Löschen von <code>/etc/cron.deny</code> darf <code>BENUTZER</code> wieder.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>allow</code> gewinnt: Gibt es sie, darf nur, wer drinsteht. Sonst alle außer <code>deny</code>. Ohne beide: <code>at</code> nur root, cron bei Debian alle, bei Red Hat nur root. root darf immer.</p>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Red Hat (cronie) lässt ohne beide Dateien nur root an <code>crontab</code>; ⚠️ vor Einsatz verifizieren, ob Rocky eine leere <code>/etc/cron.deny</code> mitliefert — dann dürfen dort praktisch alle.</p>
+</blockquote>
+
+<h2 id="timer" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Timer von systemd</span></h2>
+<p><strong>Wo wir stehen.</strong> Die Schritte 1–5 im <a href="#gesamtbild">Gesamtbild</a> für den dritten Weg: systemd startet Dienste ohnehin (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#dienste">101.3 › Dienste</a>); mit einem Timer startet es sie auch zu einer Zeit.</p>
+<p>Ein systemd-Timer besteht aus <strong>zwei Unit-Dateien</strong> mit gleichem Namen: <strong><code>NAME.service</code></strong> sagt, <strong>was</strong> gestartet wird, <strong><code>NAME.timer</code></strong> sagt, <strong>wann</strong>.</p>
+<p>Im Bild ist der Timer der Wecker im Handy, der auf Wunsch (<code>Persistent=true</code>) einen verpassten Alarm nachholt. Eigene Units legst du als root mit dem Editor in <code>/etc/systemd/system/</code> an, etwa mit <code>sudo nano /etc/systemd/system/sicherung.service</code>. Danach liest systemd sie neu ein, und du schaltest den Timer ein. Du tippst also: Dateien schreiben, <code>sudo systemctl daemon-reload</code>, <code>sudo systemctl enable --now NAME.timer</code> (einschalten und sofort starten).</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sicherung.service</code></td>
+<td><strong>Datei</strong> (Service-Unit)</td>
+<td>der Befehl</td>
+<td>ja, einmal schreiben</td>
+</tr>
+<tr>
+<td><code>sicherung.timer</code></td>
+<td><strong>Datei</strong> (Timer-Unit)</td>
+<td>die Zeit; startet den gleichnamigen Service</td>
+<td>ja, einmal schreiben</td>
+</tr>
+<tr>
+<td><code>systemctl</code></td>
+<td><strong>Befehl</strong></td>
+<td>einlesen, einschalten, prüfen</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>timers.target</code></td>
+<td><strong>Ziel</strong> (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#ziele">101.3 › Ziele</a>), das alle eingeschalteten Timer beim Start mitbringt</td>
+<td>Anker für <code>enable</code></td>
+<td>nein</td>
+</tr>
+</tbody>
+</table></div>
+<p>Eine Unit-Datei besteht aus Abschnitten in eckigen Klammern; darunter stehen Einstellungen als <code>Name=Wert</code>. <code>[Unit]</code> beschreibt die Unit, <code>[Service]</code> sagt, was läuft. <code>Description=</code> ist der Name, den <code>systemctl</code> in Anzeigen nutzt.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[Timer]</code></td>
+<td>Abschnitt mit den Zeitangaben</td>
+<td><code>[Timer]</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>OnCalendar=</code></td>
+<td>Kalenderzeit</td>
+<td><code>OnCalendar=*-*-* 02:30:00</code>: jedes Jahr, jeder Monat, jeder Tag, um 02:30:00</td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>Persistent=true</code></td>
+<td>war der Rechner zur Zeit aus, holt systemd den Lauf beim nächsten Start nach; cron holt nichts nach, dort fällt der Lauf aus</td>
+<td><code>Persistent=true</code></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>[Install]</code> · <code>WantedBy=timers.target</code></td>
+<td><code>enable</code> hängt den Timer an <code>timers.target</code>; so startet er bei jedem Hochfahren</td>
+<td><code>WantedBy=timers.target</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl daemon-reload</code></td>
+<td>systemd liest neue oder geänderte Unit-Dateien</td>
+<td><code>sudo systemctl daemon-reload</code></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>systemctl enable --now NAME.timer</code></td>
+<td>Timer einschalten und sofort starten</td>
+<td><code>sudo systemctl enable --now sicherung.timer</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>systemctl list-timers</code> (<code>--all</code>)</td>
+<td>Timer mit nächstem und letztem Lauf</td>
+<td><code>systemctl list-timers sicherung.timer</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Das Kalenderformat von <code>OnCalendar=</code> ist <code>Wochentag JJJJ-MM-TT hh:mm:ss</code>. Wochentag, Datum und Sekunden dürfen fehlen; fehlt das Datum, gilt jeder Tag:</p>
+<div class="legende"><div class="legende-kopf"><span>Ausdruck</span><span>bedeutet</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>*-*-* 02:30:00</code></div><div class="legende-text">täglich 02:30; <code>*</code> = jeder Wert <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>Mon..Fri *-*-* 07:00</code></div><div class="legende-text">werktags 07:00; <code>..</code> = Bereich <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>Sat,Sun 10:00</code></div><div class="legende-text">samstags und sonntags 10:00; <code>,</code> = Liste <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>*-*-01 03:00</code></div><div class="legende-text">am Ersten jedes Monats um 03:00 <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>*:0/15</code></div><div class="legende-text"><code>*</code> jede Stunde, <code>0/15</code> ab Minute 0 alle 15 Minuten; <code>/</code> = Schritt <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>hourly</code>, <code>daily</code>, <code>weekly</code>, <code>monthly</code>, <code>yearly</code></div><div class="legende-text">Kurzformen: zur vollen Stunde bzw. um 00:00; <code>weekly</code> = montags (bei cron ist <code>@weekly</code> sonntags) <span class="merker-plus">Plus</span></div></div></div>
+<p>Anders als bei cron müssen bei <code>OnCalendar=</code> <strong>alle</strong> Angaben passen. Deshalb kann ein Timer, was cron nicht kann: <code>Mon *-*-01..07</code> ist der erste Montag im Monat.</p>
+<p><strong>Praxis 1: die Service-Datei</strong></p>
+<p>Zuerst schreibst du, <strong>was</strong> laufen soll:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/systemd/system/sicherung.service — Lehrbuch-Rechner</span></div><pre><code class="language-bash">[Unit]
+Description=Nächtliche Sicherung
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/sicherung.sh
+</code></pre></div>
+<ul>
+<li><strong><code>ExecStart=</code></strong> nennt den Befehl. <strong><code>Type=oneshot</code></strong> heißt: Er läuft einmal durch und endet.</li>
+</ul>
+<p><strong>Praxis 2: die Timer-Datei</strong></p>
+<p>Dann schreibst du, <strong>wann</strong> es laufen soll:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/systemd/system/sicherung.timer — Lehrbuch-Rechner</span></div><pre><code class="language-bash">[Unit]
+Description=Sicherung jede Nacht um 02:30
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+</code></pre></div>
+<ul>
+<li><strong>Kein Service genannt:</strong> Den Service nennt der Timer nicht: Er startet den mit <strong>gleichem Namen</strong>.</li>
+</ul>
+<p><strong>Praxis 3: einlesen, einschalten, prüfen</strong></p>
+<p>Jetzt liest systemd die neuen Dateien ein, und der Timer wird eingeschaltet und gestartet:</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl daemon-reload</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl enable --now sicherung.timer</span></span>
+<span class="t-zeile t-aus">Created symlink '/etc/systemd/system/timers.target.wants/sicherung.timer' → '/etc/systemd/system/sicherung.timer'.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl list-timers sicherung.timer</span></span>
+<span class="t-zeile t-aus">NEXT                        LEFT LAST PASSED UNIT            ACTIVATES</span>
+<span class="t-zeile t-aus">Thu 2026-12-03 02:30:00 CET   7h -         - sicherung.timer sicherung.service</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">1 timers listed.</span>
+<span class="t-zeile t-aus">Pass --all to see loaded but inactive timers, too.</span></code></pre></div>
+<ul>
+<li><strong><code>daemon-reload</code></strong> liest alle Unit-Dateien neu ein; systemd hält Units im Speicher und bemerkt geänderte Dateien sonst nicht; nach neuen gehört es ebenso dazu — anders als cron, das jede Minute nach geänderten Tabellen schaut.</li>
+<li><strong><code>Created symlink …</code>:</strong> <strong><code>enable</code></strong> legt die Verknüpfung unter <code>timers.target.wants/</code> an; sie wirkt ab dem nächsten Hochfahren. <strong><code>--now</code></strong> startet den Timer zusätzlich sofort.</li>
+<li><strong>Die Tabelle:</strong> <strong><code>systemctl list-timers</code></strong> zeigt je Timer:</li>
+</ul>
+<div class="legende"><div class="legende-kopf"><span>Spalte</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>NEXT</code>, <code>LEFT</code></div><div class="legende-text">nächster Lauf, Zeit bis dahin</div></div><div class="legende-zeile"><div class="legende-ding"><code>LAST</code>, <code>PASSED</code></div><div class="legende-text">letzter Lauf, Zeit seitdem (<code>-</code> = noch nie)</div></div><div class="legende-zeile"><div class="legende-ding"><code>UNIT</code></div><div class="legende-text">der Timer</div></div><div class="legende-zeile"><div class="legende-ding"><code>ACTIVATES</code></div><div class="legende-text">der Service, den er startet</div></div></div>
+<p>Zum Testen startest du den Service sofort, ohne auf die Uhrzeit zu warten: <code>sudo systemctl start sicherung.service</code>. Ohne Namen listet <code>list-timers</code> alle gestarteten Timer; <code>--all</code> zeigt zusätzlich die geladenen, aber nicht gestarteten. Was der Service ausgegeben hat, steht im Journal; <code>journalctl</code> zeigt es (<a href="a108_lt_02-systemprotokollierung.html">Lernziel 108.2</a>). Ein gewöhnliches Konto kann eigene Timer ohne root betreiben; dann gehört <code>--user</code> zu <code>systemctl</code>, <code>systemd-run</code> und <code>journalctl</code>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei Timern.</p>
+<ul>
+<li><strong>Nach jeder Änderung an einer Unit-Datei:</strong> <code>sudo systemctl daemon-reload</code>. Sonst arbeitet systemd mit der alten Fassung weiter.</li>
+<li><strong>Nur <code>start</code> ohne <code>enable</code></strong> hält bis zum nächsten Hochfahren.</li>
+</ul>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Beide liefern viele Systemaufgaben inzwischen als Timer statt als cron-Datei aus, etwa das Aufräumen von <code>/tmp</code> oder die Datenbank von <code>locate</code> (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#locate">104.7 › locate</a>). <code>systemctl list-timers</code> zeigt sie.</p>
+</blockquote>
+
+<h3 id="systemd-run">Einmal, ohne Datei: <code>systemd-run</code></h3>
+<p><strong><code>systemd-run</code></strong> legt einen Timer samt Service nur für einmal an, ohne Unit-Datei; systemd vergisst beide danach wieder (transient units). Es ist das Gegenstück von systemd zu <code>at</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--on-active=ZEIT</code></td>
+<td>Abstand ab jetzt; auch <code>30s</code>, <code>1h</code></td>
+<td><code>--on-active=2m</code>: in zwei Minuten</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--on-calendar='…'</code></td>
+<td>Kalenderzeit wie bei <code>OnCalendar=</code></td>
+<td><code>--on-calendar='2026-12-24 18:00'</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 4: einmal in zwei Minuten, einmal an Heiligabend</strong></p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemd-run --on-active=2m /usr/local/bin/sicherung.sh</span></span>
+<span class="t-zeile t-aus">Running timer as unit: run-p4211-i4212.timer</span>
+<span class="t-zeile t-aus">Will run service as unit: run-p4211-i4212.service</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemd-run --on-calendar='2026-12-24 18:00' /usr/local/bin/sicherung.sh</span></span>
+<span class="t-zeile t-aus">Running timer as unit: run-p4230-i4231.timer</span>
+<span class="t-zeile t-aus">Will run service as unit: run-p4230-i4231.service</span></code></pre></div>
+<ul>
+<li><strong><code>run-p4211-i4212.timer</code></strong> ist der Name, den systemd für die vorübergehende Unit erfindet. <code>systemctl list-timers</code> zeigt sie; <code>sudo systemctl stop run-p4211-i4212.timer</code> bricht den Auftrag ab, wie <code>atrm</code> bei at.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Timer = <code>NAME.timer</code> (wann, <code>OnCalendar=</code>) + <code>NAME.service</code> (was). Dateien nach <code>/etc/systemd/system/</code>, dann <code>daemon-reload</code>, <code>enable --now</code>. Prüfen mit <code>systemctl list-timers</code>. Einmal ohne Datei: <code>systemd-run --on-active=</code> oder <code>--on-calendar=</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="timer-ergaenzung">Timer <span class="merker-erg">Ergänzung</span></h3>
+<p>Neben Kalenderzeiten kennt systemd <strong>monotone Timer</strong>: Sie zählen ab einem Ereignis, etwa „15 Minuten nach dem Hochfahren“ oder „eine Stunde nach dem letzten Lauf“, statt nach der Uhr.</p>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Kontofeld in <code>crontab -e</code>.</strong> — Die persönliche Tabelle hat keins; cron liest den Namen als Befehl.</li>
+<li><strong>Kein Kontofeld in <code>/etc/crontab</code> oder <code>/etc/cron.d/</code>.</strong> — cron liest das erste Wort des Befehls als Kontonamen.</li>
+<li><strong><code>crontab -r</code> vertippt.</strong> — Die ganze Tabelle ist ohne Rückfrage weg.</li>
+<li><strong>Datei in <code>/var/spool/cron/</code> von Hand bearbeitet.</strong> — Ohne <code>crontab -e</code> keine Prüfung und kein sicheres Neueinlesen.</li>
+<li><strong>Tag und Wochentag zugleich eingeschränkt und „und“ erwartet.</strong> — cron startet, wenn eins von beiden passt.</li>
+<li><strong>Befehl ohne vollen Pfad.</strong> — cron hat einen kurzen Suchpfad und liest keine Startdateien.</li>
+<li><strong>Skript in <code>/etc/cron.daily/</code> nicht ausführbar.</strong> — Es wird übergangen.</li>
+<li><strong>Skript nach <code>/etc/cron.d/daily/</code> gelegt.</strong> — Das Verzeichnis heißt <code>/etc/cron.daily/</code>; <code>/etc/cron.d/</code> enthält Tabellen mit Zeitzeile.</li>
+<li><strong><code>at</code> und Uhrzeit nach dem Datum.</strong> — <code>at 2026-12-24 23:00</code> meldet <code>Garbled time</code>; die Uhrzeit kommt zuerst.</li>
+<li class="erg-stoff erg-punkt"><strong>Skript <code>sicherung.sh</code> in <code>/etc/cron.daily/</code> (Debian).</strong> — <code>run-parts</code> übergeht Namen mit Punkt; es läuft nie. <span class="merker-erg">Ergänzung</span></li>
+<li><strong><code>cron.allow</code> angelegt, Konto nicht eingetragen.</strong> — Ab jetzt darf nur, wer drinsteht.</li>
+<li><strong>Ohne <code>at.allow</code> und <code>at.deny</code> <code>at</code> als Benutzer erwartet.</strong> — Dann darf nur root.</li>
+<li><strong>Timer-Datei geändert, ohne <code>daemon-reload</code>.</strong> — systemd kennt nur die alte Fassung.</li>
+<li><strong>Timer nur mit <code>start</code> gestartet.</strong> — Nach dem nächsten Hochfahren läuft er nicht mehr; dafür braucht es <code>enable</code>.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a> am Anfang, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Sätze:</p>
+<ul>
+<li><strong>Felder auswendig:</strong> Minute, Stunde, Tag, Monat, Wochentag; Systemtabellen zusätzlich das Konto vor dem Befehl.</li>
+<li><strong>allow gewinnt:</strong> <code>*.allow</code> vorhanden → nur diese; sonst alle außer <code>*.deny</code>; ohne beide <code>at</code> nur root.</li>
+<li><strong>Paare:</strong> <code>atq</code> = <code>at -l</code>, <code>atrm</code> = <code>at -d</code>; <code>NAME.timer</code> startet <code>NAME.service</code>.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Benutzer- und Gruppenkonten verwalten</div></a><a class="blatt blatt--weiter" href="a107_lt_03-lokalisierung-und-internationalisierung.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Lokalisierung und Internationalisierung</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: drei Wege, einen Befehl später zu starten</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: vom Auftrag zur Ausführung</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#zeitzeile">Die Zeitzeile: wann ein Auftrag läuft</a><a href="#crontab">Eigene Aufträge: crontab</a><a href="#umgebung" class="stufe3">Die Umgebung eines Auftrags</a><a href="#systemtabellen">Aufträge für das System: /etc/crontab und die cron.*-Verzeichnisse</a><a href="#at">Einmal ausführen: at</a><a href="#zugang">Wer darf: allow und deny</a><a href="#timer">Timer von systemd</a><a href="#systemd-run" class="stufe3">Einmal, ohne Datei: systemd-run</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Drei Wege</b><span>cron wiederkehrend, at einmal, systemd-Timer beides.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Zeitzeile</b><span>Minute, Stunde, Tag, Monat, Wochentag; <code>*</code>, <code>,</code>, <code>-</code>, <code>/</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Persönlich und System</b><span><code>crontab -e/-l/-r</code> ohne Kontofeld; <code>/etc/crontab</code>, <code>/etc/cron.d/</code> mit Kontofeld; <code>/etc/cron.daily/</code> &amp; Co. ohne Zeitzeile.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Einmal</b><span><code>at ZEIT</code>, <code>atq</code>, <code>atrm</code>; Dienst <code>atd</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Zugang</b><span><code>allow</code> gewinnt vor <code>deny</code>, root darf immer.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Timer</b><span><code>NAME.timer</code> + <code>NAME.service</code>, <code>systemctl enable --now</code>, <code>list-timers</code>; einmal mit <code>systemd-run</code>.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Tabellen</div><div class="legende-text">„crontab", „/etc/crontab", „/etc/cron.d", „/var/spool/cron"</div></div><div class="legende-zeile"><div class="legende-ding">feste Takte</div><div class="legende-text">„/etc/cron.hourly", „/etc/cron.daily", „/etc/cron.weekly", „/etc/cron.monthly"</div></div><div class="legende-zeile"><div class="legende-ding">Zugang</div><div class="legende-text">„/etc/cron.allow", „/etc/cron.deny", „/etc/at.allow", „/etc/at.deny"</div></div><div class="legende-zeile"><div class="legende-ding">Einmal ausführen</div><div class="legende-text">„at", „atq", „atrm"</div></div><div class="legende-zeile"><div class="legende-ding">systemd</div><div class="legende-text">„timer unit", „OnCalendar", „systemctl list-timers", „systemd-run"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

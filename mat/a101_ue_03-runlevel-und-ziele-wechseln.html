@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-3)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Runlevel und Boot-Targets wechseln, herunterfahren und neu starten · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_101.html">Bereich 101</a><span>›</span>Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</nav><p class="auftakt-etikett">Übungen · Bereich 101</p><h1 class="auftakt-titel">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Umgebung</dt><dd>VMware-VM <code>lpic-vm</code> (Debian 13, systemd), Benutzer mit sudo; Aufgaben 101.3.04 und .05 wechseln das Ziel bzw. starten neu</dd></div><div class="auftakt-fakt"><dt>Syllabus</dt><dd>101.3 Runlevel/Boot-Targets wechseln, herunterfahren und neu starten</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>9 Aufgaben</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 101: Systemarchitektur</summary><div class="nav-wechsler-liste"><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 101</div><a href="../Bereich_101.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext"><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="a101_lt_02-das-system-starten.html">Das System starten</a><a href="a101_lt_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a101_ka_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="a101_ka_02-das-system-starten.html">Das System starten</a><a href="a101_ka_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen" open><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a101_ue_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="a101_ue_02-das-system-starten.html">Das System starten</a><a href="a101_ue_03-runlevel-und-ziele-wechseln.html" class="hier">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a101_mu_01-hardware-ermitteln-und-konfigurieren-level1.html">Hardware-Einstellungen ermitteln und konfigurieren – Level 1</a><a href="a101_mu_01-hardware-ermitteln-und-konfigurieren-level2.html">Hardware-Einstellungen ermitteln und konfigurieren – Level 2</a><a href="a101_mu_02-das-system-starten-level1.html">Das System starten – Level 1</a><a href="a101_mu_02-das-system-starten-level2.html">Das System starten – Level 2</a><a href="a101_mu_03-runlevel-und-ziele-wechseln-level1.html">Runlevel und Ziele wechseln, herunterfahren – Level 1</a><a href="a101_mu_03-runlevel-und-ziele-wechseln-level2.html">Runlevel und Ziele wechseln, herunterfahren – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><blockquote>
+<p><strong>Einrichtung.</strong> Die Aufgaben 101.3.01, .07 und .09 lesen nur. Aufgabe 101.3.02 ändert das Standardziel und setzt es zurück, Aufgabe 101.3.03 stoppt und startet <code>cron</code>, Aufgabe 101.3.06 plant ein Herunterfahren und bricht es ab. Aufgabe 101.3.08 lädt ein Debian-Paket nur herunter. Die Aufgaben 101.3.04 und .05 beenden die grafische Oberfläche bzw. starten neu — <strong>vorher alles speichern und einen Snapshot anlegen.</strong> Ein Arbeitsverzeichnis genügt:</p>
+<p><code>bash
+mkdir -p ~/labor1013 &amp;&amp; cd ~/labor1013</code></p>
+<p><strong>Die Labor-Gänge des Lerntexts stehen hier.</strong> Die Laborkiste läuft mit systemd; SysVinit gibt es dort nur als Muster (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#worum-geht-es">Lerntext</a>).</p>
+</blockquote>
+<hr>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 101.3.01 [Easy]: Standardziel und Runlevel</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1013</code></p>
+<p>Mit welchem Ziel startet die Laborkiste? Welche Ziele stecken hinter Runlevel 3 und 5? Was meldet <code>runlevel</code>?</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Für jeden Runlevel gibt es einen Link <code>runlevelN.target</code> in <code>/usr/lib/systemd/system/</code> (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#ziele">Lerntext › Ziele</a>). Der Befehl <code>runlevel</code> liegt in <code>/sbin</code>.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl get-default</span></span>
+<span class="t-zeile t-aus">graphical.target</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /usr/lib/systemd/system/runlevel3.target /usr/lib/systemd/system/runlevel5.target</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 17 Apr 13  2026 /usr/lib/systemd/system/runlevel3.target -&gt; multi-user.target</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 16 Apr 13  2026 /usr/lib/systemd/system/runlevel5.target -&gt; graphical.target</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">runlevel</span></span>
+<span class="t-zeile t-aus">bash: runlevel: command not found</span></code></pre></div>
+
+<p><strong>Erwartetes Ergebnis:</strong> <code>graphical.target</code>. <code>runlevel3.target -&gt; multi-user.target</code>, <code>runlevel5.target -&gt; graphical.target</code>. <code>runlevel</code> meldet <code>command not found</code>: Der Befehl liegt in <code>/sbin</code>, das ein normaler Benutzer unter Debian nicht im Suchpfad hat. Mit vollem Pfad, <code>/sbin/runlevel</code>, meldet er <code>unknown</code>.</p>
+<p>Auf einem System mit SysVinit stünde dort etwa <code>N 5</code>. Debian 13 führt die Datei nicht mehr, aus der <code>runlevel</code> liest.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 101.3.02 [Medium]: Das Standardziel ändern und zurücksetzen</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1013</code></p>
+<p>Stelle das Standardziel auf Mehrbenutzer ohne Oberfläche, prüfe Ziel und Link, und stelle danach den ursprünglichen Zustand wieder her — so, dass auch der Link in <code>/etc/systemd/system/</code> wieder weg ist.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><code>set-default</code> legt einen Link an (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#standardziel">Lerntext › Standardziel</a>). Ohne diesen Link gilt der Link der Distribution in <code>/usr/lib/systemd/system/</code>.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl set-default multi-user.target</span></span>
+<span class="t-zeile t-aus">Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/multi-user.target'.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl get-default</span></span>
+<span class="t-zeile t-aus">multi-user.target</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /etc/systemd/system/default.target</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 41 Nov 27 22:06 /etc/systemd/system/default.target -&gt; /usr/lib/systemd/system/multi-user.target</span></code></pre></div>
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo rm /etc/systemd/system/default.target</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl get-default</span></span>
+<span class="t-zeile t-aus">graphical.target</span></code></pre></div>
+
+<p><strong>Erwartetes Ergebnis:</strong> <code>set-default</code> meldet, dass es den Link <code>/etc/systemd/system/default.target</code> auf <code>/usr/lib/systemd/system/multi-user.target</code> angelegt hat; <code>get-default</code> sagt <code>multi-user.target</code>. Nach dem Löschen des Links sagt es wieder <code>graphical.target</code> — aus dem Link der Distribution.</p>
+<p>Am laufenden System hat sich in der ganzen Zeit nichts geändert; das Standardziel wirkt erst beim nächsten Start.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 101.3.03 [Medium]: Jetzt und beim Start</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1013</code></p>
+<p>Stoppe den Dienst <code>cron</code> und starte ihn wieder; prüfe jeweils, ob er läuft. Schalte ihn danach für den Start aus und wieder ein; prüfe jeweils, ob er mitstartet. Welche Datei legt <code>enable</code> an?</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><code>is-active</code> und <code>is-enabled</code> antworten mit einem Wort (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#dienste">Lerntext › Dienste</a>).</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl stop cron</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl is-active cron</span></span>
+<span class="t-zeile t-aus">inactive</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl start cron</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl is-active cron</span></span>
+<span class="t-zeile t-aus">active</span></code></pre></div>
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl disable cron</span></span>
+<span class="t-zeile t-aus">Synchronizing state of cron.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.</span>
+<span class="t-zeile t-aus">Executing: /usr/lib/systemd/systemd-sysv-install disable cron</span>
+<span class="t-zeile t-aus">Removed '/etc/systemd/system/multi-user.target.wants/cron.service'.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl is-enabled cron</span></span>
+<span class="t-zeile t-aus">disabled</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl enable cron</span></span>
+<span class="t-zeile t-aus">Synchronizing state of cron.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.</span>
+<span class="t-zeile t-aus">Executing: /usr/lib/systemd/systemd-sysv-install enable cron</span>
+<span class="t-zeile t-aus">Created symlink '/etc/systemd/system/multi-user.target.wants/cron.service' → '/usr/lib/systemd/system/cron.service'.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl is-enabled cron</span></span>
+<span class="t-zeile t-aus">enabled</span></code></pre></div>
+
+<p><strong>Erwartetes Ergebnis:</strong> <code>inactive</code> nach <code>stop</code>, <code>active</code> nach <code>start</code>. <code>disable</code> meldet <code>Removed '/etc/systemd/system/multi-user.target.wants/cron.service'</code>, danach <code>disabled</code>; <code>enable</code> meldet <code>Created symlink '/etc/systemd/system/multi-user.target.wants/cron.service' → '/usr/lib/systemd/system/cron.service'</code>, danach <code>enabled</code>. Die Zeilen davor mit <code>systemd-sysv-install</code> gleichen das alte Startskript von <code>cron</code> mit ab.</p>
+<p><code>stop</code>/<code>start</code> wirken jetzt, <code>disable</code>/<code>enable</code> beim nächsten Start. <code>enable</code> legt einen Link in <code>/etc/systemd/system/</code> an, der auf die Unit-Datei des Pakets zeigt.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 101.3.04 [Hard]: Im Betrieb ohne Oberfläche</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>; die grafische Oberfläche wird beendet — vorher alles speichern</p>
+<p>Wechsle im Betrieb in den Mehrbenutzerbetrieb ohne grafische Oberfläche, melde dich an der Text-Anmeldung an und wechsle zurück.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Jetzt wechselt <code>isolate</code> (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#isolate">Lerntext › isolate</a>).</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><p>In einem Terminal der Oberfläche:</p>
+<pre><code class="language-bash">sudo systemctl isolate multi-user.target</code></pre>
+
+<p>Die Oberfläche verschwindet. An der Text-Anmeldung <code>lpic-vm login:</code> anmelden. Zeigt der Bildschirm keine Anmeldung, auf eine Text-Konsole wechseln: in VMware Fusion über das Menü „Virtuelle Maschine → Tastenkombination senden“ Strg+Alt+F3. Dann:</p>
+<pre><code class="language-bash">systemctl list-units --type=target
+sudo systemctl isolate graphical.target</code></pre>
+
+<p><strong>Erwartetes Ergebnis:</strong> Nach dem ersten Befehl ist die Oberfläche samt Terminal weg; anmelden kann man sich nur noch an einer Text-Konsole. In der Liste der Ziele fehlt <code>graphical.target</code>, <code>multi-user.target</code> ist <code>active</code>. Nach dem zweiten Befehl erscheint wieder der grafische Anmeldebildschirm.</p>
+<p>⚠️ vor Einsatz verifizieren: was der Bildschirm der Laborkiste nach dem ersten und dem zweiten <code>isolate</code> zeigt und ob ein Wechsel der Konsole nötig ist (27.11.2026).</p>
+<p><code>isolate</code> ändert nichts am Standardziel; nach einem Neustart käme ohnehin wieder die Oberfläche.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 101.3.05 [Hard]: In den Rettungsmodus starten</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Neustart mit GRUB-Menü</p>
+<p>Starte die Laborkiste einmal im Einzelbenutzermodus. Was verlangt sie, bevor du arbeiten darfst? Starte danach normal neu.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Der Kernelparameter für systemd nennt das Ziel; anhängen mit <code>e</code> im GRUB-Menü (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#rescue">Lerntext › Einzelbenutzermodus</a>).</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><p>Die Handgriffe:</p>
+<ol>
+<li>Neu starten, im GRUB-Menü <code>e</code> drücken.</li>
+<li>An die Zeile <code>linux …</code> den Parameter <code>systemd.unit=rescue.target</code> anhängen.</li>
+<li>Strg+X drücken.</li>
+</ol>
+<p><strong>Erwartetes Ergebnis:</strong> Statt der Anmeldung fragt das System nach dem Passwort von root, um die Wartungs-Shell zu öffnen. Nach dem Passwort steht eine Shell als root bereit; mit <code>reboot</code> startet die Laborkiste normal neu.</p>
+<p>⚠️ vor Einsatz verifizieren: Ist das Konto root gesperrt (Debian-Installation mit <code>sudo</code> ohne root-Passwort), meldet der Rettungsmodus, dass er keine Shell öffnen kann, und bietet nur an, mit Enter weiterzustarten (27.11.2026).</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 101.3.06 [Medium]: Ankündigen und abbrechen</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, zwei Terminal-Fenster</p>
+<p>Plane in Terminal 1 ein Herunterfahren in 15 Minuten mit einer Meldung an alle. Sieh in Terminal 2 nach, was ankommt. Brich das Herunterfahren ab und schicke zum Schluss eine eigene Nachricht an alle.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><code>shutdown</code> nimmt Zeit und Meldung, <code>-c</code> bricht ab; <code>wall</code> schickt nur eine Nachricht (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#shutdown">Lerntext › shutdown und wall</a>).</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo shutdown -h +15 "Wartung: bitte Arbeit speichern"</span></span>
+<span class="t-zeile t-aus">Shutdown scheduled for Fri 2026-11-27 22:21:29 CET, use 'shutdown -c' to cancel.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo shutdown -c</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">wall "Wartung fällt aus"</span></span></code></pre></div>
+
+<p><strong>Erwartetes Ergebnis:</strong> <code>shutdown</code> meldet <code>Shutdown scheduled for …, use 'shutdown -c' to cancel.</code> In Terminal 2 erscheint eine Kopfzeile <code>Broadcast message from root@lpic-vm …</code> mit der Meldung und der Uhrzeit des Herunterfahrens. Nach <code>shutdown -c</code> kommt eine Nachricht, dass das Herunterfahren abgebrochen ist; nach <code>wall</code> die eigene Nachricht.</p>
+<p>Ob die Nachricht im zweiten Fenster ankommt, hängt davon ab, ob das Terminal als Anmeldung zählt; eine Anmeldung auf einer Text-Konsole (in VMware Fusion: Strg+Alt+F3 über das Menü „Virtuelle Maschine → Tastenkombination senden“) bekommt sie sicher.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 101.3.07 [Easy]: Startskripte und ihre Links</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1013</code></p>
+<p>Welche alten Startskripte bringen Pakete auf der Laborkiste noch mit? Welche davon starten in Runlevel 2, welche werden beim Wechsel in Runlevel 0 gestoppt?</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Skripte in <code>/etc/init.d</code>, Links je Runlevel in <code>/etc/rcN.d</code>; <code>S</code> = starten, <code>K</code> = stoppen (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#init-d">Lerntext › Startskripte</a>).</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc/init.d</span></span>
+<span class="t-zeile t-aus">alsa-utils</span>
+<span class="t-zeile t-aus">anacron</span>
+<span class="t-zeile t-aus">apparmor</span>
+<span class="t-zeile t-aus">console-setup.sh</span>
+<span class="t-zeile t-aus">cron</span>
+<span class="t-zeile t-aus">cups</span>
+<span class="t-zeile t-aus">cups-browsed</span>
+<span class="t-zeile t-aus">dbus</span>
+<span class="t-zeile t-aus">keyboard-setup.sh</span>
+<span class="t-zeile t-aus">lightdm</span>
+<span class="t-zeile t-aus">lm-sensors</span>
+<span class="t-zeile t-aus">networking</span>
+<span class="t-zeile t-aus">open-vm-tools</span>
+<span class="t-zeile t-aus">plymouth</span>
+<span class="t-zeile t-aus">plymouth-log</span>
+<span class="t-zeile t-aus">procps</span>
+<span class="t-zeile t-aus">pulseaudio-enable-autospawn</span>
+<span class="t-zeile t-aus">saned</span>
+<span class="t-zeile t-aus">speech-dispatcher</span>
+<span class="t-zeile t-aus">ssh</span>
+<span class="t-zeile t-aus">sudo</span>
+<span class="t-zeile t-aus">wtmpdb-update-boot</span>
+<span class="t-zeile t-aus">x11-common</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc/rc2.d</span></span>
+<span class="t-zeile t-aus">K01speech-dispatcher</span>
+<span class="t-zeile t-aus">S01anacron</span>
+<span class="t-zeile t-aus">S01console-setup.sh</span>
+<span class="t-zeile t-aus">S01cron</span>
+<span class="t-zeile t-aus">S01cups</span>
+<span class="t-zeile t-aus">S01cups-browsed</span>
+<span class="t-zeile t-aus">S01dbus</span>
+<span class="t-zeile t-aus">S01lightdm</span>
+<span class="t-zeile t-aus">S01open-vm-tools</span>
+<span class="t-zeile t-aus">S01plymouth</span>
+<span class="t-zeile t-aus">S01pulseaudio-enable-autospawn</span>
+<span class="t-zeile t-aus">S01saned</span>
+<span class="t-zeile t-aus">S01ssh</span>
+<span class="t-zeile t-aus">S01sudo</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc/rc0.d</span></span>
+<span class="t-zeile t-aus">K01alsa-utils</span>
+<span class="t-zeile t-aus">K01cups-browsed</span>
+<span class="t-zeile t-aus">K01lightdm</span>
+<span class="t-zeile t-aus">K01networking</span>
+<span class="t-zeile t-aus">K01open-vm-tools</span>
+<span class="t-zeile t-aus">K01plymouth</span>
+<span class="t-zeile t-aus">K01pulseaudio-enable-autospawn</span>
+<span class="t-zeile t-aus">K01saned</span>
+<span class="t-zeile t-aus">K01speech-dispatcher</span>
+<span class="t-zeile t-aus">K01wtmpdb-update-boot</span></code></pre></div>
+
+<p>Im Terminal stehen die Namen in Spalten nebeneinander; der Inhalt ist derselbe.</p>
+<p><strong>Erwartetes Ergebnis:</strong> In <code>/etc/init.d</code> stehen gut zwanzig Skripte, etwa <code>cron</code>, <code>cups</code>, <code>ssh</code>. In <code>/etc/rc2.d</code> beginnen fast alle Links mit <code>S01</code> (starten), in <code>/etc/rc0.d</code> alle mit <code>K01</code> (stoppen), etwa <code>K01lightdm</code> und <code>K01networking</code>.</p>
+<p>Unter systemd laufen diese Skripte nur noch, wenn ein Paket keine eigene Unit hat; die Links pflegt Debian trotzdem weiter.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 101.3.08 [Medium]: Eine inittab lesen</h3><p><strong>Umgebung:</strong> VMware-VM <code>lpic-vm</code>, Verzeichnis <code>~/labor1013</code>; braucht Netz</p>
+<p>Hole die Muster-inittab aus dem Debian-Paket <code>sysvinit-core</code>, ohne es zu installieren. In welchen Runlevel würde ein Debian mit SysVinit starten? Welche Zeilen bieten Text-Anmeldungen an, und auf welchen Konsolen?</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><code>apt download</code> lädt ein Paket, <code>dpkg-deb -x</code> packt es in einen Ordner aus. Der Standard steht in der Zeile mit <code>initdefault</code>, Anmeldungen in Zeilen mit <code>respawn</code> (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#inittab">Lerntext › inittab</a>).</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">apt download sysvinit-core</span></span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">WARNING: apt does not have a stable CLI interface. Use with caution in scripts.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Get:1 http://deb.debian.org/debian trixie/main arm64 sysvinit-core arm64 3.14-4 [202 kB]</span>
+<span class="t-zeile t-aus">Fetched 202 kB in 0s (1493 kB/s)</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg-deb -x sysvinit-core_*.deb sysv</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep initdefault sysv/usr/share/sysvinit/inittab</span></span>
+<span class="t-zeile t-aus">id:2:initdefault:</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep respawn sysv/usr/share/sysvinit/inittab</span></span>
+<span class="t-zeile t-aus">z6:6:respawn:/sbin/sulogin --force</span>
+<span class="t-zeile t-aus">1:2345:respawn:/sbin/getty --noclear 38400 tty1</span>
+<span class="t-zeile t-aus">2:23:respawn:/sbin/getty 38400 tty2</span>
+<span class="t-zeile t-aus">3:23:respawn:/sbin/getty 38400 tty3</span>
+<span class="t-zeile t-aus">4:23:respawn:/sbin/getty 38400 tty4</span>
+<span class="t-zeile t-aus">5:23:respawn:/sbin/getty 38400 tty5</span>
+<span class="t-zeile t-aus">6:23:respawn:/sbin/getty 38400 tty6</span>
+<span class="t-zeile t-aus">#T0:23:respawn:/sbin/getty -L ttyS0 9600 vt100</span>
+<span class="t-zeile t-aus">#T1:23:respawn:/sbin/getty -L ttyS1 9600 vt100</span>
+<span class="t-zeile t-aus">#U0:23:respawn:/sbin/getty -L ttyUSB0 9600 vt100</span>
+<span class="t-zeile t-aus">#T3:23:respawn:/sbin/mgetty -x0 -s 57600 ttyS3</span>
+<span class="t-zeile t-aus">#C0:2345:respawn:/sbin/getty -8 --noclear --keep-baud console 115200,38400,9600</span></code></pre></div>
+
+<p><strong>Erwartetes Ergebnis:</strong> <code>id:2:initdefault:</code> — Debian startete in Runlevel 2. Die <code>respawn</code>-Zeilen starten <code>getty</code> auf <code>tty1</code> bis <code>tty6</code>, die erste in den Runleveln 2 bis 5, die übrigen nur in 2 und 3. Dazu kommen <code>z6</code> (eine Notfall-Anmeldung für root, falls Runlevel 6 hängen bleibt) und mit <code>#</code> auskommentierte Muster für serielle Konsolen. <code>apt</code> warnt beim Herunterladen nur, dass seine Ausgabe sich für Skripte ändern kann.</p>
+<p><code>respawn</code> heißt: Endet die Anmeldung, startet init sie neu, damit die Konsole nie ohne Anmeldung bleibt.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 101.3.09 [Medium]: Welcher Befehl passt?</h3><p><strong>Szenario:</strong> Ein Administrator hat mehrere Aufträge:</p>
+<ol>
+<li>Der Server soll ab sofort bei jedem Start ohne Oberfläche laufen.</li>
+<li>Jetzt sofort, ohne Neustart, in den Wartungsmodus.</li>
+<li>Heute um 23 Uhr neu starten; alle sollen vorher den Grund erfahren.</li>
+<li>Der Neustart um 23 Uhr wird abgesagt.</li>
+<li>Ein Dienst <code>backup</code> soll beim Start nicht mehr mitlaufen, aber jetzt weiterlaufen.</li>
+<li>Auf einem alten Server mit SysVinit soll der Standard-Runlevel 3 sein.</li>
+</ol>
+<p>Nenne zu jedem Auftrag den Befehl bzw. die Zeile.</p></div><div class="karte-fuss"><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Auftrag</th>
+<th>Befehl bzw. Zeile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>systemctl set-default multi-user.target</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>systemctl rescue</code> (vorher warnen, etwa mit <code>wall</code>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>shutdown -r 23:00 "Neustart wegen Update"</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>shutdown -c</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>systemctl disable backup</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>id:3:initdefault:</code> in <code>/etc/inittab</code></td>
+</tr>
+</tbody>
+</table>
+<p>Bei 1 und 6 wirkt die Änderung beim nächsten Start; bei 2 und 3 jetzt bzw. zur genannten Zeit. <code>disable</code> stoppt den Dienst nicht — genau das ist hier gewollt.</p></div></details></div></article><nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a101_ue_02-das-system-starten.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Das System starten</div></a><a class="blatt blatt--weiter" href="a101_mu_01-hardware-ermitteln-und-konfigurieren-level1.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Hardware-Einstellungen ermitteln und konfigurieren – Level 1</div></a></nav></main></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

@@ -1,0 +1,2021 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-5)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grundlegende Dateiverwaltung · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_103.html">Bereich 103</a><span>›</span>Grundlegende Dateiverwaltung</nav><p class="auftakt-etikett">Lerntext · Bereich 103</p><h1 class="auftakt-titel">Grundlegende Dateiverwaltung</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>103.3 Grundlegende Dateiverwaltung (cp · find · mkdir · mv · ls · rm · rmdir · touch · tar · cpio · dd · file · gzip · gunzip · bzip2 · bunzip2 · xz · unxz · Globbing)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>4</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>14 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 103: GNU- und Unix-Befehle</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 103</div><a href="../Bereich_103.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_lt_03-grundlegende-dateiverwaltung.html" class="hier">Grundlegende Dateiverwaltung</a><a href="a103_lt_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_lt_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_lt_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ka_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ka_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ka_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ka_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ka_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ka_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ka_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ka_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ue_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ue_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ue_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ue_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ue_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">16</span></summary><div class="nav-gruppe-inhalt"><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level1.html">Auf der Kommandozeile arbeiten – Level 1</a><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level2.html">Auf der Kommandozeile arbeiten – Level 2</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level1.html">Textströme mit Filtern verarbeiten – Level 1</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level2.html">Textströme mit Filtern verarbeiten – Level 2</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level1.html">Grundlegende Dateiverwaltung – Level 1</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level2.html">Grundlegende Dateiverwaltung – Level 2</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level1.html">Streams, Pipes und Umleitungen – Level 1</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level2.html">Streams, Pipes und Umleitungen – Level 2</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level1.html">Prozesse erzeugen, überwachen und beenden – Level 1</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level2.html">Prozesse erzeugen, überwachen und beenden – Level 2</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level1.html">Prozess-Prioritäten ändern – Level 1</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level2.html">Prozess-Prioritäten ändern – Level 2</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level1.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 1</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level2.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 2</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level1.html">Grundlegende Dateibearbeitung – Level 1</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level2.html">Grundlegende Dateibearbeitung – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#ls">Auflisten und Dateityp erkennen: ls, Pfade und file</a></li><li><a href="#anlegen">Anlegen: touch und mkdir</a></li><li><a href="#globbing">Globbing: Platzhalter, die die Shell auflöst</a></li><li><a href="#cp-mv">Kopieren und verschieben: cp und mv</a></li><li><a href="#loeschen">Löschen: rm und rmdir</a></li><li><a href="#find">find: Dateien suchen und bearbeiten</a></li><li><a href="#komprimieren">Komprimieren: gzip, bzip2, xz</a></li><li><a href="#archivieren">Archivieren: tar und cpio</a></li><li><a href="#dd">Blockweise kopieren: dd</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Ein Administrator bewegt jeden Tag Dateien. Er sichert eine Konfiguration, bevor er sie ändert, räumt alte Protokolle weg und packt Verzeichnisse für einen anderen Rechner zusammen. Auf einem Server geht das nur an der Kommandozeile, und dort gibt es <strong>keinen Papierkorb und keine Rückfrage</strong>: <code>rm</code> löscht endgültig, <code>cp</code> und <code>mv</code> überschreiben ohne Warnung, <code>dd</code> schreibt auf das, was hinter <code>of=</code> steht.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>Verzeichnisse auflisten, Pfade lesen und den Dateityp bestimmen: <code>ls</code>, <code>cd</code>, <code>file</code> — <a href="#ls">Auflisten</a>, <a href="#pfade">Pfade</a></li>
+<li>Dateien und Verzeichnisse anlegen: <code>touch</code>, <code>mkdir</code> — <a href="#anlegen">Anlegen</a></li>
+<li>viele Dateien mit Platzhaltern ansprechen: <code>*</code>, <code>?</code>, <code>[ ]</code> — <a href="#globbing">Globbing</a></li>
+<li>kopieren, verschieben und umbenennen: <code>cp</code>, <code>mv</code> — <a href="#cp-mv">Kopieren</a></li>
+<li>Dateien und Verzeichnisse löschen: <code>rm</code>, <code>rmdir</code> — <a href="#loeschen">Löschen</a></li>
+<li>Dateien nach Name, Typ, Größe und Zeit finden und bearbeiten: <code>find</code> — <a href="#find">find</a></li>
+<li>Dateien komprimieren und Archive anlegen: <code>gzip</code>, <code>bzip2</code>, <code>xz</code>, <code>tar</code>, <code>cpio</code> — <a href="#komprimieren">Komprimieren</a>, <a href="#archivieren">Archivieren</a></li>
+<li>Daten blockweise kopieren, etwa den MBR sichern: <code>dd</code> — <a href="#dd">dd</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit dem Konto <code>BENUTZER</code> und der Platte <code>/dev/sda</code>. Die Terminal-Kästen zeigen echte Ausgaben einer kleinen <strong>Laborumgebung</strong>; dort heißt einiges anders.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<p>Gemeint ist immer dasselbe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>eine beliebige Distribution mit den GNU-Werkzeugen</td>
+<td>Ubuntu 22.04 mit GNU coreutils 8.32, findutils 4.8.0, tar 1.34 und cpio 2.13. Die Kästen liefen in dieser kleinen Umgebung; die Übungen laufen auf der echten Debian-Maschine <code>lpic-deb</code></td>
+</tr>
+<tr>
+<td>Konto</td>
+<td><code>BENUTZER</code>, Home-Verzeichnis <code>/home/BENUTZER</code></td>
+<td><code>anna</code>, Home-Verzeichnis <code>/home/anna</code></td>
+</tr>
+<tr>
+<td>Arbeitsverzeichnis</td>
+<td>beliebig</td>
+<td><code>~/lerntext103</code>; die Dateien darin legt der Einrichtungsblock am Anfang der <a href="a103_ue_03-grundlegende-dateiverwaltung.html">Übungen</a> an. Die Altersangaben in <code>daten/logs</code> stimmen am Tag, an dem du ihn ausführst</td>
+</tr>
+<tr>
+<td>Platte für <code>dd</code></td>
+<td><code>/dev/sda</code>, Zugriff nur mit <code>sudo</code></td>
+<td><code>platte.img</code>, ein Image von 20 MiB mit echter MBR-Partitionstabelle; OrbStack-Maschinen haben keine eigenen Platten</td>
+</tr>
+<tr>
+<td>Spracheinstellung</td>
+<td>deutsch oder englisch</td>
+<td>englisch (<code>LANG=C.UTF-8</code>): Meldungen englisch, <code>ls</code> sortiert Großbuchstaben vor kleine</td>
+</tr>
+<tr>
+<td>Ausgabe von <code>ls</code></td>
+<td>im Terminal mehrere Namen je Zeile</td>
+<td>ein Name je Zeile, weil die Ausgabe nicht direkt in einem Terminal landete</td>
+</tr>
+<tr>
+<td><code>file /bin/ls</code></td>
+<td><code>x86-64</code> auf einem PC</td>
+<td><code>aarch64</code>, der Prozessor der Laborumgebung</td>
+</tr>
+<tr>
+<td>Eigentümer von <code>/dev/null</code></td>
+<td><code>root</code></td>
+<td><code>nobody</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>file</code> und <code>cpio</code> fehlen in Minimalinstallationen manchmal: Debian <code>apt install file cpio</code>, Rocky <code>dnf install file cpio</code>, openSUSE <code>zypper install file cpio</code>.</p>
+<p><strong>Die Labor-Gänge</strong> stehen in den <a href="a103_ue_03-grundlegende-dateiverwaltung.html">Übungen</a>: Glob-Muster, Logdateien in jeder Schreibweise finden, leere Dateien aufräumen, archivieren und gezielt zurückholen, ein cpio-Archiv aus einer Trefferliste, einen Sektor sichern und wiederherstellen.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, eine Option, ein Muster oder einen Pfad tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a103_ka_03-grundlegende-dateiverwaltung.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Zeichen, Name oder Stelle</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td>erstes Zeichen bei <code>ls -l</code></td>
+<td>Dateityp: <code>-</code> normale Datei · <code>d</code> Verzeichnis · <code>l</code> symbolischer Link · <code>c</code> Gerätedatei (zeichenorientiert)</td>
+<td><a href="#die-lange-liste-ls-l">ls -l</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/</code> am Anfang eines Pfads</td>
+<td>absoluter Pfad, gilt ab der Wurzel; ohne <code>/</code> relativ, ab dem Arbeitsverzeichnis</td>
+<td><a href="#pfade">Pfade</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>.</code> · <code>..</code> · <code>~</code></td>
+<td>dieses Verzeichnis · das Verzeichnis darüber · dein Home-Verzeichnis</td>
+<td><a href="#pfade">Pfade</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Name mit <code>.</code> am Anfang</td>
+<td>versteckte Datei: <code>ls</code> zeigt sie nur mit <code>-a</code>, <code>*</code> trifft sie nicht</td>
+<td><a href="#globbing">Globbing</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>erste Bytes einer Datei</td>
+<td>magische Zahl; daraus bestimmt <code>file</code> den Typ, nicht aus der Endung</td>
+<td><a href="#file">file</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>.gz</code> · <code>.bz2</code> · <code>.xz</code></td>
+<td>Datei, verkleinert mit gzip · bzip2 · xz</td>
+<td><a href="#komprimieren">Komprimieren</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>.tar.xz</code></td>
+<td>tar-Archiv, verkleinert mit xz (<code>tar -J</code>)</td>
+<td><a href="#tar">tar</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>.tar.gz</code> = <code>.tgz</code> · <code>.tar.bz2</code> = <code>.tbz</code></td>
+<td>tar-Archiv, verkleinert mit gzip · bzip2</td>
+<td><a href="#tar">tar</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>erste 512 Bytes einer Platte, etwa <code>/dev/sda</code></td>
+<td>MBR: Startcode und Partitionstabelle</td>
+<td><a href="#dd">dd</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ls</code> · <code>ls VERZ</code></td>
+<td>Inhalt des Arbeitsverzeichnisses · eines Verzeichnisses auflisten</td>
+<td><a href="#ls">ls</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ls -l</code> · <code>-a</code> · <code>-h</code> · <code>-R</code> · <code>-d</code></td>
+<td>lange Liste · auch versteckte Einträge · Größen lesbar · rekursiv · das Verzeichnis selbst</td>
+<td><a href="#weitere-optionen-von-ls">ls</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>cd VERZ</code> · <code>cd</code> · <code>pwd</code></td>
+<td>Arbeitsverzeichnis wechseln · ins Home-Verzeichnis · anzeigen</td>
+<td><a href="#pfade">Pfade</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>file DATEI</code></td>
+<td>Dateityp aus dem Inhalt bestimmen</td>
+<td><a href="#file">file</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>touch DATEI</code></td>
+<td>leere Datei anlegen; vorhandene auf „jetzt“ setzen</td>
+<td><a href="#touch">touch</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>touch D1 D2</code> · <code>-a</code> · <code>-m</code></td>
+<td>mehrere Dateien · nur Zugriffszeit · nur Änderungszeit</td>
+<td><a href="#touch">touch</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>mkdir VERZ</code></td>
+<td>Verzeichnis anlegen</td>
+<td><a href="#mkdir">mkdir</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>mkdir V1 V2</code> · <code>mkdir -p a/b/c</code></td>
+<td>mehrere · fehlende Elternverzeichnisse mit anlegen</td>
+<td><a href="#mkdir">mkdir</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>cp QUELLE ZIEL</code> · <code>cp Q1 Q2 VERZ</code></td>
+<td>eine Datei kopieren · mehrere in ein Verzeichnis</td>
+<td><a href="#cp">cp</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>cp -r</code> = <code>cp -R</code></td>
+<td>Verzeichnisse rekursiv kopieren</td>
+<td><a href="#cp">cp</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>cp -r QUELLE/* ZIEL</code></td>
+<td>nur den Inhalt in ein vorhandenes Verzeichnis kopieren</td>
+<td><a href="#cp">cp</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>mv ALT NEU</code> · <code>mv DATEI VERZ</code></td>
+<td>umbenennen · verschieben; Verzeichnisse ohne <code>-r</code></td>
+<td><a href="#mv">mv</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>mv -i</code> · <code>mv -f</code></td>
+<td>vor dem Überschreiben fragen · nie fragen</td>
+<td><a href="#mv">mv</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>rm DATEI</code> · <code>rm -r VERZ</code> (= <code>-R</code>)</td>
+<td>Datei löschen · Verzeichnis samt Inhalt</td>
+<td><a href="#rm">rm</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>rm -i</code> · <code>-f</code> · <code>-ri</code> · <code>-rf</code></td>
+<td>vor jeder Datei fragen · nie fragen, fehlende still übergehen · rekursiv mit Rückfrage · rekursiv ohne</td>
+<td><a href="#rm">rm</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>rmdir VERZ</code></td>
+<td>leeres Verzeichnis löschen</td>
+<td><a href="#rmdir">rmdir</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>rmdir V1 V2</code> · <code>rmdir -p a/b/c</code></td>
+<td>mehrere · leer gewordene Elternverzeichnisse mitlöschen</td>
+<td><a href="#rmdir">rmdir</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>find PFAD TESTS AKTION</code></td>
+<td>Verzeichnisbaum durchsuchen</td>
+<td><a href="#find">find</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>-name "MUSTER"</code></td>
+<td>Name passt auf das Muster; Groß- und Kleinschreibung zählen</td>
+<td><a href="#find-name">Nach Name</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-iname "MUSTER"</code></td>
+<td>wie <code>-name</code>, Groß- und Kleinschreibung egal</td>
+<td><a href="#find-name">Nach Name</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>-type f</code> · <code>d</code> · <code>l</code></td>
+<td>normale Datei · Verzeichnis · symbolischer Link</td>
+<td><a href="#find-typ">Typ und Größe</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>-size +N</code> · <code>-N</code> · <code>N</code></td>
+<td>größer · kleiner · genau N Einheiten: <code>c</code> Bytes, <code>k</code> KiB, <code>M</code> MiB, <code>G</code> GiB; ohne Buchstabe 512-Byte-Blöcke</td>
+<td><a href="#find-typ">Typ und Größe</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-empty</code></td>
+<td>leere Dateien und Verzeichnisse</td>
+<td><a href="#find-typ">Typ und Größe</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>-mtime N</code> · <code>-atime N</code> · <code>-ctime N</code></td>
+<td>Inhalt geändert · gelesen · Verwaltungsdaten geändert, in Tagen</td>
+<td><a href="#nach-zeit">Nach Zeit</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>-mmin N</code> · <code>-amin N</code> · <code>-cmin N</code></td>
+<td>dasselbe in Minuten</td>
+<td><a href="#nach-zeit">Nach Zeit</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>T1 T2</code> · <code>T1 -o T2</code> · <code>! T</code> oder <code>-not T</code></td>
+<td>UND · ODER · NICHT</td>
+<td><a href="#find-verknuepfen">Verknüpfen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-maxdepth N</code></td>
+<td>höchstens N Ebenen unter dem Startpfad</td>
+<td><a href="#find-verknuepfen">Verknüpfen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>-exec BEFEHL {} \;</code> · <code>-exec BEFEHL {} +</code></td>
+<td>Befehl einmal je Treffer · einmal für viele Treffer</td>
+<td><a href="#find-aktionen">Aktionen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>-ok BEFEHL {} \;</code> · <code>-delete</code></td>
+<td>wie <code>-exec … \;</code>, fragt vorher · Treffer löschen</td>
+<td><a href="#find-aktionen">Aktionen</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-print</code></td>
+<td>Pfad ausgeben; gilt, wenn keine Aktion dasteht</td>
+<td><a href="#find">find</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>gzip DATEI</code> · <code>bzip2 DATEI</code> · <code>xz DATEI</code></td>
+<td>komprimieren; die Datei wird ersetzt</td>
+<td><a href="#komprimieren">Komprimieren</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>gunzip DATEI.gz</code> · <code>bunzip2 DATEI.bz2</code> · <code>unxz DATEI.xz</code></td>
+<td>entpacken; die Datei wird ersetzt</td>
+<td><a href="#komprimieren">Komprimieren</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>tar -cf A.tar VERZ</code> · <code>-xf A.tar</code> · <code>-tf A.tar</code></td>
+<td>Archiv erstellen · entpacken · auflisten</td>
+<td><a href="#tar">tar</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>tar -z</code> · <code>-j</code> · <code>-J</code></td>
+<td>durch gzip · bzip2 · xz</td>
+<td><a href="#tar">tar</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>tar -v</code> · <code>-C VERZ</code></td>
+<td>jede Datei melden · vorher nach VERZ wechseln</td>
+<td><a href="#tar">tar</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>tar cvf A.tar VERZ</code></td>
+<td>Form ohne Bindestrich; gleich, solange <code>f</code> zuletzt steht</td>
+<td><a href="#tar">tar</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>tar -xzf A.tar.gz PFAD</code></td>
+<td>nur diese Datei entpacken; Pfad wie im Archiv</td>
+<td><a href="#tar">tar</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>find VERZ | cpio -o &gt; A.cpio</code></td>
+<td>Archiv aus einer Dateiliste erstellen</td>
+<td><a href="#cpio">cpio</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>cpio -i &lt; A.cpio</code> · <code>cpio -t &lt; A.cpio</code></td>
+<td>entpacken · auflisten</td>
+<td><a href="#cpio">cpio</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>cpio -id &lt; A.cpio</code></td>
+<td>entpacken und fehlende Verzeichnisse anlegen</td>
+<td><a href="#cpio">cpio</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ls | cpio -o &gt; A.cpio</code></td>
+<td>nur die Namen eines Verzeichnisses archivieren</td>
+<td><a href="#cpio">cpio</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>dd if=QUELLE of=ZIEL bs=N count=N</code></td>
+<td>blockweise kopieren</td>
+<td><a href="#dd">dd</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>dd if=/dev/sda of=mbr.bak bs=512 count=1</code></td>
+<td>den MBR sichern</td>
+<td><a href="#dd">dd</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>dd if=/dev/sda of=sda.img bs=4M</code></td>
+<td>ganze Platte als Image, ohne <code>count=</code></td>
+<td><a href="#dd">dd</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>dd … status=progress</code></td>
+<td>Fortschritt laufend anzeigen</td>
+<td><a href="#dd">dd</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Globbing macht die Shell, bevor der Befehl startet</td>
+<td><code>echo *.log</code> bekommt fertige Namen</td>
+<td><a href="#globbing">Globbing</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>*</code> beliebig viele Zeichen, auch keines · <code>?</code> genau eines · <code>[abc]</code> eines aus der Auswahl · <code>[a-z]</code> aus dem Bereich · <code>[!abc]</code> oder <code>[^abc]</code> keines davon</td>
+<td><code>a?.log</code> trifft <code>a1.log</code>, nicht <code>a10.log</code></td>
+<td><a href="#globbing">Globbing</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>versteckte Dateien trifft nur ein Muster mit Punkt</td>
+<td><code>.*</code></td>
+<td><a href="#globbing">Globbing</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Muster in Anführungszeichen wertet die Shell nicht aus</td>
+<td><code>find . -name "*.log"</code></td>
+<td><a href="#globbing">Globbing</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>cp -r QUELLE ZIEL</code>: fehlt das Ziel, wird die Kopie <strong>zum</strong> Ziel; ist es ein Verzeichnis, landet sie <strong>darin</strong></td>
+<td>zweiter Aufruf: <code>ZIEL/QUELLE</code></td>
+<td><a href="#cp">cp</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>mehrere Quellen: letztes Argument muss ein Verzeichnis sein</td>
+<td><code>target '…' is not a directory</code></td>
+<td><a href="#cp">cp</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>cp</code>, <code>mv</code>, <code>rm</code> fragen in der Vorgabe nicht</td>
+<td><code>mv -i</code>, <code>rm -i</code> fragen</td>
+<td><a href="#mv">mv</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>rmdir</code> löscht nur leere Verzeichnisse</td>
+<td>sonst <code>Directory not empty</code></td>
+<td><a href="#rmdir">rmdir</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>rm -f</code> meldet auch bei fehlender Datei Erfolg</td>
+<td>Rückgabewert <code>0</code></td>
+<td><a href="#rm">rm</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Zeit-Tests zählen ganze 24-Stunden-Blöcke</td>
+<td><code>-mtime +30</code> mindestens 31 Tage alt · <code>-mtime -7</code> weniger als 7 · <code>-mtime 7</code> genau 7 (7 bis 8 Tage)</td>
+<td><a href="#nach-zeit">Nach Zeit</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>ctime</code> ist <strong>keine</strong> Erstellungszeit</td>
+<td>letzte Änderung der Verwaltungsdaten</td>
+<td><a href="#nach-zeit">Nach Zeit</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>-size</code> rundet auf ganze Einheiten auf</td>
+<td><code>-size -1M</code> trifft nur leere Dateien; „kleiner als 1 MiB“ ist <code>-size -1024k</code></td>
+<td><a href="#find-typ">Typ und Größe</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>UND bindet stärker als ODER</td>
+<td>Aktion an jede Seite des <code>-o</code></td>
+<td><a href="#find-verknuepfen">Verknüpfen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Aktion ans Ende</td>
+<td><code>-delete</code> vor <code>-name</code> löscht alles</td>
+<td><a href="#find-aktionen">Aktionen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Kompressoren ersetzen die Datei und verarbeiten keine Verzeichnisse</td>
+<td><code>gzip VERZ</code> → <code>is a directory -- ignored</code></td>
+<td><a href="#komprimieren">Komprimieren</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>gzip ist schneller, bzip2 verkleinert meist stärker</td>
+<td>xz meist am stärksten</td>
+<td><a href="#komprimieren">Komprimieren</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>tar</code>: genau eine Betriebsart; <code>f</code> direkt vor dem Archivnamen</td>
+<td><code>tar -cfv A.tar</code> nennt das Archiv <code>v</code></td>
+<td><a href="#tar">tar</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>cpio</code> liest Liste und Archiv von der Standardeingabe</td>
+<td><code>cpio -id &lt; A.cpio</code>, nicht <code>cpio -i A.cpio</code></td>
+<td><a href="#cpio">cpio</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>dd</code> fragt nicht</td>
+<td>vertauschte <code>if=</code> und <code>of=</code> überschreiben die Quelle</td>
+<td><a href="#dd">dd</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>bs=</code> Vorgabe 512 Bytes; ohne <code>count=</code> bis zum Ende der Quelle</td>
+<td><code>dd if=/dev/sda of=sda.img bs=4M</code> liest die ganze Platte</td>
+<td><a href="#dd">dd</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gleicher Buchstabe, andere Bedeutung:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Buchstabe</th>
+<th>Befehl</th>
+<th>Bedeutung</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td><code>-i</code></td>
+<td><code>mv</code>, <code>rm</code></td>
+<td>vor dem Überschreiben oder Löschen fragen (<em>interactive</em>)</td>
+<td><a href="#mv">mv</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>-i</code></td>
+<td><code>cpio</code></td>
+<td>Archiv entpacken (<em>copy-in</em>)</td>
+<td><a href="#cpio">cpio</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-f</code></td>
+<td><code>mv</code>, <code>rm</code></td>
+<td>nie fragen (<em>force</em>)</td>
+<td><a href="#rm">rm</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>-f</code></td>
+<td><code>tar</code></td>
+<td>Name der Archivdatei (<em>file</em>)</td>
+<td><a href="#tar">tar</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>-r</code></td>
+<td><code>cp</code>, <code>rm</code></td>
+<td>rekursiv, wie <code>-R</code>; bei <code>ls</code> ist nur <code>-R</code> rekursiv</td>
+<td><a href="#cp">cp</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-p</code></td>
+<td><code>mkdir</code>, <code>rmdir</code></td>
+<td>Elternverzeichnisse anlegen bzw. mitlöschen (<em>parents</em>)</td>
+<td><a href="#mkdir">mkdir</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>-t</code></td>
+<td><code>tar</code>, <code>cpio</code></td>
+<td>Inhalt auflisten (<em>list</em>)</td>
+<td><a href="#tar">tar</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-d</code></td>
+<td><code>ls</code></td>
+<td>das Verzeichnis selbst zeigen</td>
+<td><a href="#weitere-optionen-von-ls">ls</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-d</code></td>
+<td><code>cpio</code></td>
+<td>fehlende Verzeichnisse anlegen</td>
+<td><a href="#cpio">cpio</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>-c</code></td>
+<td><code>tar</code></td>
+<td>Archiv erstellen (<em>create</em>)</td>
+<td><a href="#tar">tar</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-a</code></td>
+<td><code>ls</code></td>
+<td>alle Einträge, auch versteckte (<em>all</em>)</td>
+<td><a href="#weitere-optionen-von-ls">ls</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-a</code></td>
+<td><code>touch</code></td>
+<td>nur die Zugriffszeit ändern (<em>access</em>)</td>
+<td><a href="#touch">touch</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>ls -l VERZ</code> statt <code>ls -ld VERZ</code></strong> — zeigt den Inhalt, nicht das Verzeichnis selbst.</li>
+<li><strong><code>?</code> als „beliebig viele“</strong> — <code>?</code> ist genau ein Zeichen.</li>
+<li><strong><code>cp -r</code> zweimal</strong> — beim zweiten Mal landet die Kopie als <code>ZIEL/QUELLE</code> im Ziel.</li>
+<li><strong>Verzeichnis ohne <code>-r</code></strong> — <code>cp</code> lässt es aus, <code>rm</code> meldet <code>Is a directory</code>; nur <code>mv</code> braucht kein <code>-r</code>.</li>
+<li><strong><code>find -name *.log</code> ohne Anführungszeichen</strong> — die Shell setzt vorher Namen ein.</li>
+<li><strong><code>-o</code> mit einer Aktion nur rechts</strong> — die Aktion gilt nur für die rechte Seite.</li>
+<li><strong><code>gzip VERZ</code></strong> — Kompressoren verarbeiten keine Verzeichnisse; erst <code>tar</code>.</li>
+<li><strong><code>cpio -i archiv.cpio</code></strong> — das Archiv gehört mit <code>&lt;</code> auf die Standardeingabe.</li>
+<li><strong><code>ls | cpio -o</code> für einen Baum</strong> — <code>ls</code> liefert nur die Namen einer Ebene; für Bäume <code>find</code>.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>find -mtime 7</code> findet, was in den letzten sieben Tagen geändert wurde.</td>
+<td><code>-mtime 7</code> heißt „vor genau 7 vollen Tagen“ (7 bis 8 Tage alt); die letzten sieben Tage sind <code>-mtime -7</code>.</td>
+<td><a href="#nach-zeit">Nach Zeit</a></td>
+</tr>
+<tr>
+<td><code>-size -20M</code> findet alle Dateien unter 20 MB.</td>
+<td><code>find</code> rundet auf ganze MiB auf; getroffen wird nur, was höchstens 19 MiB belegt.</td>
+<td><a href="#find-typ">Typ und Größe</a></td>
+</tr>
+<tr>
+<td><code>rm *</code> löscht alle Dateien im Verzeichnis.</td>
+<td><code>*</code> trifft keine versteckten Dateien, und Verzeichnisse lässt <code>rm</code> ohne <code>-r</code> stehen.</td>
+<td><a href="#globbing">Globbing</a></td>
+</tr>
+<tr>
+<td>Das Muster nach <code>-name</code> steht ohne Anführungszeichen.</td>
+<td>Muster quoten: <code>-name "*.png"</code>. Sonst setzt die Shell vorher passende Namen ein: Fehlermeldung oder stilles Falschergebnis.</td>
+<td><a href="#find-name">Nach Name</a></td>
+</tr>
+<tr>
+<td>Ein relativer Pfad trifft dieselbe Datei, auch nach einem <code>cd</code>.</td>
+<td>Ein relativer Pfad gilt ab dem Arbeitsverzeichnis. Nach <code>cd</code> braucht er einen anderen Anfang oder <code>~/…</code>, sonst <code>No such file or directory</code>.</td>
+<td><a href="#pfade">Pfade</a></td>
+</tr>
+<tr>
+<td>Mit dem Befehl <code>bzip</code> komprimieren.</td>
+<td>Der Befehl heißt <code>bzip2</code>, sein Gegenstück <code>bunzip2</code>.</td>
+<td><a href="#komprimieren">Komprimieren</a></td>
+</tr>
+<tr>
+<td><code>cpio -d</code> legt den Zielordner an.</td>
+<td><code>-d</code> legt fehlende Verzeichnisse aus den Pfaden im Archiv an; entpackt wird ins Arbeitsverzeichnis.</td>
+<td><a href="#cpio">cpio</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="ls" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Auflisten und Dateityp erkennen: <code>ls</code>, Pfade und <code>file</code></span></h2>
+<h3 id="ls-was-in-einem-verzeichnis-liegt"><code>ls</code>: was in einem Verzeichnis liegt</h3>
+<p><strong><code>ls</code></strong> (<em>list</em>) listet auf, was in einem <strong>Verzeichnis (directory)</strong> liegt; so heißt unter Linux ein Ordner. Ohne Argument zeigt <code>ls</code> das Verzeichnis, in dem du gerade bist, mit einem Verzeichnisnamen dessen Inhalt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls</span></span>
+<span class="t-zeile t-aus">alt.txt</span>
+<span class="t-zeile t-aus">bild.jpg</span>
+<span class="t-zeile t-aus">daten</span>
+<span class="t-zeile t-aus">platte.img</span>
+<span class="t-zeile t-aus">projekt</span>
+<span class="t-zeile t-aus">skript.sh</span>
+<span class="t-zeile t-aus">zugriff.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls projekt</span></span>
+<span class="t-zeile t-aus">notiz.txt</span>
+<span class="t-zeile t-aus">texte</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls projekt/texte</span></span>
+<span class="t-zeile t-aus">kap1.txt</span>
+<span class="t-zeile t-aus">kap2.txt</span></code></pre></div>
+<ol>
+<li>Im Übungsverzeichnis liegen Dateien wie <code>bild.jpg</code> und Verzeichnisse wie <code>projekt</code>. Was was ist, verraten die Namen nicht; das zeigt gleich <code>ls -l</code>.</li>
+<li><code>projekt/texte</code> heißt: das Verzeichnis <code>texte</code> <strong>in</strong> <code>projekt</code>. Der Schrägstrich trennt die Verzeichnisse auf dem Weg.</li>
+</ol>
+<h3 id="pfade">Pfade: wo eine Datei liegt</h3>
+<p><code>projekt/texte</code> ist ein <strong>Pfad (path)</strong>: der Weg zu einer Datei durch die Verzeichnisse. Es gibt zwei Arten:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Art</th>
+<th>beginnt mit</th>
+<th>gilt ab</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>absoluter Pfad</strong></td>
+<td><code>/</code></td>
+<td>der Wurzel <code>/</code>, von überall gleich</td>
+<td><code>/home/BENUTZER/lerntext103/projekt</code></td>
+</tr>
+<tr>
+<td><strong>relativer Pfad</strong></td>
+<td>etwas anderem</td>
+<td>dem Verzeichnis, in dem du gerade bist</td>
+<td><code>projekt/texte</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Das Verzeichnis, in dem du gerade bist, heißt <strong>Arbeitsverzeichnis (working directory)</strong>. <code>pwd</code> zeigt es (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#aufbau">103.1 › Aufbau</a>), <strong><code>cd</code></strong> (<em>change directory</em>) wechselt es:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">pwd</span></span>
+<span class="t-zeile t-aus">/home/anna/lerntext103</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd projekt/texte</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">pwd</span></span>
+<span class="t-zeile t-aus">/home/anna/lerntext103/projekt/texte</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd ../..</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">pwd</span></span>
+<span class="t-zeile t-aus">/home/anna/lerntext103</span></code></pre></div>
+<p><code>cd</code> gibt nichts aus. <code>..</code> steht für das Verzeichnis <strong>darüber</strong>, das Elternverzeichnis; <code>../..</code> heißt zwei Ebenen hinauf. <code>.</code> steht für das Verzeichnis selbst: <code>./skript.sh</code> heißt „<code>skript.sh</code> hier“ (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#path">103.1 › PATH</a>). <code>~</code> steht für dein Home-Verzeichnis (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#shell">103.1 › Shell</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">pwd</span></span>
+<span class="t-zeile t-aus">/home/anna</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd ~/lerntext103</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">pwd</span></span>
+<span class="t-zeile t-aus">/home/anna/lerntext103</span></code></pre></div>
+<p><code>cd</code> ohne Argument führt ins Home-Verzeichnis; mit <code>cd ~/lerntext103</code> kommst du von überall zurück.</p>
+<h3 id="die-lange-liste-ls-l">Die lange Liste: <code>ls -l</code></h3>
+<p>Mit <strong><code>-l</code></strong> (<em>long</em>) zeigt <code>ls</code> eine Zeile je Eintrag mit allen Verwaltungsdaten:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l</span></span>
+<span class="t-zeile t-aus">total 20720</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna        0 Dec 31  2025 alt.txt</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna       20 Nov 23 00:26 bild.jpg</span>
+<span class="t-zeile t-aus">drwxr-xr-x 5 anna anna     4096 Nov 23 00:26 daten</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 20971520 Nov 23 00:26 platte.img</span>
+<span class="t-zeile t-aus">drwxr-xr-x 3 anna anna     4096 Nov 23 00:26 projekt</span>
+<span class="t-zeile t-aus">-rwxr-xr-x 1 anna anna       23 Nov 23 00:26 skript.sh</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna   228894 Nov 23 00:26 zugriff.log</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil der Zeile</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding">1. Zeichen, etwa <code>-</code> oder <code>d</code></div><div class="legende-text">Dateityp: <code>-</code> normale Datei, <code>d</code> Verzeichnis</div></div><div class="legende-zeile"><div class="legende-ding"><code>rw-r--r--</code></div><div class="legende-text">Rechte für Eigentümer, Gruppe und alle anderen (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#eigentum">104.5 › Eigentum</a>)</div></div><div class="legende-zeile"><div class="legende-ding">Zahl dahinter, etwa <code>1</code></div><div class="legende-text">Anzahl der harten Links (<a href="a104_lt_06-harte-und-symbolische-links.html#hart">104.6 › Harte Links</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>anna anna</code></div><div class="legende-text">Eigentümer und Gruppe</div></div><div class="legende-zeile"><div class="legende-ding"><code>228894</code></div><div class="legende-text">Größe in Bytes</div></div><div class="legende-zeile"><div class="legende-ding"><code>Dec 31  2025</code></div><div class="legende-text">letzte Änderung des Inhalts; bei Dateien, die älter als ein halbes Jahr sind, das Jahr statt der Uhrzeit</div></div><div class="legende-zeile"><div class="legende-ding"><code>zugriff.log</code></div><div class="legende-text">Name</div></div></div>
+<p>Zwei weitere Typzeichen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l daten</span></span>
+<span class="t-zeile t-aus">total 24</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna    8 Nov 23 00:26 bericht.txt</span>
+<span class="t-zeile t-aus">drwxr-xr-x 2 anna anna 4096 Nov 23 00:26 bilder</span>
+<span class="t-zeile t-aus">drwxr-xr-x 2 anna anna 4096 Nov 23 00:26 leer</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna    0 Nov 23 00:26 leer.txt</span>
+<span class="t-zeile t-aus">drwxr-xr-x 2 anna anna 4096 Nov 23 00:26 logs</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna    5 Nov 23 00:26 temp1.tmp</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna    5 Nov 23 00:26 temp2.tmp</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 anna anna   11 Nov 23 00:26 verweis.txt -&gt; bericht.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /dev/null</span></span>
+<span class="t-zeile t-aus">crw-rw-rw- 1 nobody nogroup 1, 3 Nov 22 18:11 /dev/null</span></code></pre></div>
+<ul>
+<li><code>l</code> ist ein <strong>symbolischer Link (symbolic link)</strong>, ein Verweis auf eine andere Datei; hinter dem Pfeil steht das Ziel (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6 › Symbolische Links</a>).</li>
+<li><code>c</code> ist eine <strong>Gerätedatei (device file)</strong>, hier zeichenorientiert (<em>character device</em>). Dahinter steckt kein Inhalt, sondern eine Funktion des Systems: <code>/dev/null</code> verschluckt alles, was man hineinschreibt. Statt der Größe stehen zwei Gerätenummern (<code>1, 3</code>).</li>
+</ul>
+<h3 id="weitere-optionen-von-ls">Weitere Optionen von <code>ls</code></h3>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-l</code></div><div class="legende-text">lange Liste mit Typ, Rechten, Eigentümer, Größe, Datum <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-a</code></div><div class="legende-text"><strong>alle</strong> Einträge, auch versteckte, dazu <code>.</code> und <code>..</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-h</code></div><div class="legende-text">Größen lesbar, etwa <code>224K</code> oder <code>20M</code>; zusammen mit <code>-l</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-R</code></div><div class="legende-text"><strong>rekursiv (recursive)</strong>: alle Unterverzeichnisse mit auflisten <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-d</code></div><div class="legende-text">das Verzeichnis <strong>selbst</strong> zeigen, nicht seinen Inhalt <span class="merker-plus">Plus</span></div></div></div>
+<p>Rekursiv heißt allgemein: Ein Vorgang schließt alle Unterverzeichnisse ein. Kurzoptionen lassen sich zusammenschreiben (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#optionen">103.1 › Optionen</a>): <code>ls -lah</code> ist dasselbe wie <code>ls -l -a -h</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -a</span></span>
+<span class="t-zeile t-aus">.</span>
+<span class="t-zeile t-aus">..</span>
+<span class="t-zeile t-aus">.versteckt</span>
+<span class="t-zeile t-aus">alt.txt</span>
+<span class="t-zeile t-aus">bild.jpg</span>
+<span class="t-zeile t-aus">daten</span>
+<span class="t-zeile t-aus">platte.img</span>
+<span class="t-zeile t-aus">projekt</span>
+<span class="t-zeile t-aus">skript.sh</span>
+<span class="t-zeile t-aus">zugriff.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -lh zugriff.log platte.img</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna  20M Nov 23 00:26 platte.img</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 224K Nov 23 00:26 zugriff.log</span></code></pre></div>
+<ol>
+<li>Ein Name, der mit einem Punkt beginnt, gilt als <strong>versteckt (hidden)</strong>; <code>ls</code> zeigt ihn nur mit <code>-a</code>. Dazu kommen <code>.</code> und <code>..</code>.</li>
+<li><code>-h</code> rechnet in Schritten von 1024: <code>K</code> steht für <strong>Kibibyte (KiB)</strong> = 1024 Bytes, <code>M</code> für <strong>Mebibyte (MiB)</strong> = 1024 KiB. Aus 228 894 Bytes wird <code>224K</code>.</li>
+</ol>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -R projekt</span></span>
+<span class="t-zeile t-aus">projekt:</span>
+<span class="t-zeile t-aus">notiz.txt</span>
+<span class="t-zeile t-aus">texte</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">projekt/texte:</span>
+<span class="t-zeile t-aus">kap1.txt</span>
+<span class="t-zeile t-aus">kap2.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l projekt</span></span>
+<span class="t-zeile t-aus">total 8</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna    6 Nov 23 00:26 notiz.txt</span>
+<span class="t-zeile t-aus">drwxr-xr-x 2 anna anna 4096 Nov 23 00:26 texte</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -ld projekt</span></span>
+<span class="t-zeile t-aus">drwxr-xr-x 3 anna anna 4096 Nov 23 00:26 projekt</span></code></pre></div>
+<ol>
+<li><code>-R</code> steigt in jedes Unterverzeichnis hinab; jedes bekommt eine Überschrift mit Doppelpunkt.</li>
+<li><code>ls -l projekt</code> zeigt den <strong>Inhalt</strong> von <code>projekt</code>, <code>ls -ld projekt</code> das Verzeichnis <strong>selbst</strong>, mit seinen Rechten und seinem Datum.</li>
+</ol>
+<h3 id="file"><code>file</code>: der Typ steht im Inhalt</h3>
+<p><strong><code>file</code></strong> bestimmt, was in einer Datei steckt. Linux kennt keine verbindlichen Dateiendungen: <code>.jpg</code> ist nur ein Teil des Namens. <code>file</code> liest deshalb die ersten Bytes und vergleicht sie mit bekannten Kennungen, den <strong>magischen Zahlen (magic numbers)</strong>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">file bild.jpg skript.sh projekt /bin/ls</span></span>
+<span class="t-zeile t-aus">bild.jpg:  ASCII text</span>
+<span class="t-zeile t-aus">skript.sh: Bourne-Again shell script, ASCII text executable</span>
+<span class="t-zeile t-aus">projekt:   directory</span>
+<span class="t-zeile t-aus">/bin/ls:   ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=9e90119fddeb86aacb482a3f7980004f62405df8, for GNU/Linux 3.7.0, stripped</span></code></pre></div>
+<p><code>bild.jpg</code> heißt wie ein Foto, enthält aber Text; <code>file</code> lässt sich von der Endung nicht täuschen. <code>skript.sh</code> ist ein Skript für die Bash, <code>projekt</code> ein Verzeichnis, <code>/bin/ls</code> ein Programm (<em>ELF executable</em>).</p>
+<h2 id="anlegen" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Anlegen: <code>touch</code> und <code>mkdir</code></span></h2>
+<h3 id="touch"><code>touch</code>: leere Datei anlegen, Zeitstempel setzen</h3>
+<p><strong><code>touch</code></strong> setzt die <strong>Zeitstempel (timestamps)</strong> einer Datei auf „jetzt“; ein Zeitstempel ist ein gespeicherter Zeitpunkt. Fehlt die Datei, legt <code>touch</code> sie leer an. Meist benutzt man es genau dafür, auch für mehrere Dateien in einem Aufruf:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch eins.txt zwei.txt drei.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls</span></span>
+<span class="t-zeile t-aus">alt.txt</span>
+<span class="t-zeile t-aus">bild.jpg</span>
+<span class="t-zeile t-aus">daten</span>
+<span class="t-zeile t-aus">drei.txt</span>
+<span class="t-zeile t-aus">eins.txt</span>
+<span class="t-zeile t-aus">platte.img</span>
+<span class="t-zeile t-aus">projekt</span>
+<span class="t-zeile t-aus">skript.sh</span>
+<span class="t-zeile t-aus">zugriff.log</span>
+<span class="t-zeile t-aus">zwei.txt</span></code></pre></div>
+<p>Drei neue, leere Dateien; <code>touch</code> selbst gibt nichts aus.</p>
+<p>Zwei Zeitstempel setzt <code>touch</code>: die <strong>Änderungszeit (mtime, modification time)</strong>, wann der Inhalt zuletzt geändert wurde, und die <strong>Zugriffszeit (atime, access time)</strong>, wann die Datei zuletzt gelesen wurde. <code>ls -l</code> zeigt die Änderungszeit:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l alt.txt</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 0 Dec 31  2025 alt.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch alt.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l alt.txt</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 0 Nov 23 00:26 alt.txt</span></code></pre></div>
+<p><code>alt.txt</code> trug den 31. Dezember 2025. Nach <code>touch</code> zeigt <code>ls -l</code> das heutige Datum; der Inhalt bleibt, wie er ist.</p>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>touch datei</code></div><div class="legende-text">fehlende Datei leer anlegen, vorhandene auf „jetzt“ setzen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>touch d1 d2 d3</code></div><div class="legende-text">mehrere Dateien in einem Aufruf <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>touch -a datei</code></div><div class="legende-text">nur die Zugriffszeit ändern (<em>access</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>touch -m datei</code></div><div class="legende-text">nur die Änderungszeit ändern (<em>modification</em>) <span class="merker-plus">Plus</span></div></div></div>
+<p><code>touch -m</code> ändert also, was <code>ls -l</code> zeigt, <code>touch -a</code> nicht. <code>touch -am</code> setzt beide, wie <code>touch</code> ohne Option.</p>
+<h3 id="mkdir"><code>mkdir</code>: Verzeichnisse anlegen</h3>
+<p><strong><code>mkdir</code></strong> (<em>make directory</em>) legt ein Verzeichnis an, mit mehreren Namen mehrere (<code>mkdir a b c</code>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir archiv</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir archiv</span></span>
+<span class="t-zeile t-aus">mkdir: cannot create directory ‘archiv’: File exists</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir neu/unter/tief</span></span>
+<span class="t-zeile t-aus">mkdir: cannot create directory ‘neu/unter/tief’: No such file or directory</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir -p neu/unter/tief</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -R neu</span></span>
+<span class="t-zeile t-aus">neu:</span>
+<span class="t-zeile t-aus">unter</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">neu/unter:</span>
+<span class="t-zeile t-aus">tief</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">neu/unter/tief:</span></code></pre></div>
+<ol>
+<li><code>archiv</code> entsteht ohne Meldung; der Name ist frei gewählt und meint kein Archiv im Sinn von <code>tar</code>. Ein zweites Mal scheitert <code>mkdir</code>: <code>File exists</code>.</li>
+<li><code>neu/unter/tief</code> scheitert, weil <code>neu</code> und <code>neu/unter</code> fehlen: <code>mkdir</code> legt nur die letzte Ebene an.</li>
+<li><strong><code>-p</code></strong> (<em>parents</em>) legt fehlende Elternverzeichnisse mit an; <code>ls -R</code> zeigt alle drei Ebenen.</li>
+</ol>
+<p><code>mkdir -p</code> meldet auch keinen Fehler, wenn es das Verzeichnis schon gibt. Deshalb steht es gern in Skripten.</p>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>mkdir verz</code></div><div class="legende-text">ein Verzeichnis anlegen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>mkdir v1 v2 v3</code></div><div class="legende-text">mehrere in einem Aufruf <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>mkdir -p a/b/c</code></div><div class="legende-text">fehlende Elternverzeichnisse mit anlegen; kein Fehler, wenn es das Ziel schon gibt <span class="merker-plus">Plus</span></div></div></div>
+<section class="erg-stoff erg-abschnitt"><h3 id="zeitpunkt-gezielt-setzen-touch-d-t-r-ergaenzung">Zeitpunkt gezielt setzen: <code>touch -d</code> <span class="merker-erg">Ergänzung</span></h3>
+<p>Ein Hilfsmittel für das Übungsverzeichnis: So entstehen dort die Dateien mit altem Datum. <code>-d</code> nimmt eine lesbare Angabe wie <code>"2026-01-15 09:30"</code> oder <code>"3 days ago"</code>, <code>-t</code> eine Zahlenfolge <code>JJJJMMTThhmm</code>, <code>-r</code> übernimmt die Zeit einer anderen Datei:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch -d &quot;2026-01-15 09:30&quot; termin.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch -t 202512312359 silvester.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch -r silvester.txt kopie-zeit.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l termin.txt silvester.txt kopie-zeit.txt</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 0 Dec 31  2025 kopie-zeit.txt</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 0 Dec 31  2025 silvester.txt</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 0 Jan 15  2026 termin.txt</span></code></pre></div>
+</section><h2 id="globbing" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Globbing: Platzhalter, die die Shell auflöst</span></h2>
+<p><strong>Kurz vorweg.</strong> Du tippst ein Muster wie <code>*.log</code>. Die Shell ersetzt es durch die passenden vorhandenen Dateinamen, bevor der Befehl startet; der Befehl sieht nur die fertigen Namen. Steht das Muster in Anführungszeichen, lässt die Shell es stehen. Labor-Gang: <a href="a103_ue_03-grundlegende-dateiverwaltung.html">Übung 103.3.02</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Muster, etwa <code>*.log</code></td>
+<td><strong>Text</strong> mit Platzhaltern</td>
+<td>beschreibt, welche Namen passen</td>
+<td>ja, du tippst es</td>
+</tr>
+<tr>
+<td>Shell (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#shell">103.1 › Shell</a>)</td>
+<td><strong>Programm</strong>, das deine Zeile liest</td>
+<td>ersetzt das Muster durch vorhandene Namen</td>
+<td>nein, das passiert von selbst</td>
+</tr>
+<tr>
+<td>Befehl, etwa <code>echo</code> oder <code>ls</code></td>
+<td><strong>Befehl</strong></td>
+<td>bekommt nur die fertigen Namen</td>
+<td>du rufst ihn auf</td>
+</tr>
+<tr>
+<td>Anführungszeichen (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#quoting">103.1 › Quoting</a>)</td>
+<td><strong>Zeichen</strong> zum Schützen</td>
+<td>die Shell lässt das Muster stehen</td>
+<td>ja, wenn der Befehl das Muster selbst auswerten soll</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="schema">
+<svg viewBox="0 0 680 236" role="img" aria-label="Zwei Bahnen. Oben, ohne Anführungszeichen: Du tippst das Muster *.log. Die Shell setzt die passenden Namen aus dem Verzeichnis ein: B2.log a1.log a10.log a2.log b1.log. Erst dann startet echo und sieht nur diese fünf Namen. Unten, in Anführungszeichen: Du tippst &quot;*.log&quot;. Die Shell lässt das Muster stehen, und echo bekommt die Zeichen *.log unverändert. So braucht es find -name, denn dort prüft find das Muster selbst.">
+<defs><marker id="pfeil1033glob" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" fill="#C4CAD9">
+<text x="10" y="22">ohne Anführungszeichen</text>
+<text x="10" y="132">in Anführungszeichen</text>
+</g>
+<g font-family="monospace" font-size="13" text-anchor="middle" fill="#E8EDF5">
+<rect x="10" y="34" width="130" height="54" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="75" y="57">*.log</text>
+<rect x="185" y="34" width="150" height="54" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="260" y="57" font-family="sans-serif">Shell</text>
+<rect x="380" y="34" width="165" height="54" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="462" y="56" font-size="12">B2.log a1.log a10.log</text>
+<text x="462" y="74" font-size="12">a2.log b1.log</text>
+<rect x="575" y="34" width="95" height="54" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="622" y="57">echo</text>
+<rect x="10" y="144" width="130" height="54" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="75" y="167">"*.log"</text>
+<rect x="185" y="144" width="150" height="54" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="260" y="167" font-family="sans-serif">Shell</text>
+<rect x="380" y="144" width="165" height="54" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="462" y="167">*.log</text>
+<rect x="575" y="144" width="95" height="54" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="622" y="167">echo</text>
+</g>
+<g font-family="sans-serif" font-size="10" text-anchor="middle" fill="#C4CAD9">
+<text x="75" y="78">du tippst</text>
+<text x="260" y="78">setzt passende Namen ein</text>
+<text x="622" y="78">sieht 5 Namen</text>
+<text x="75" y="188">du tippst</text>
+<text x="260" y="188">lässt das Muster stehen</text>
+<text x="462" y="188">unverändert</text>
+<text x="622" y="188">sieht das Muster</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1033glob)">
+<line x1="140" y1="61" x2="183" y2="61"/>
+<line x1="335" y1="61" x2="378" y2="61"/>
+<line x1="545" y1="61" x2="573" y2="61"/>
+<line x1="140" y1="171" x2="183" y2="171"/>
+<line x1="335" y1="171" x2="378" y2="171"/>
+<line x1="545" y1="171" x2="573" y2="171"/>
+</g>
+<text x="340" y="224" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#C4CAD9">Die untere Bahn braucht find -name: Dort prüft find das Muster selbst an jedem Namen.</text>
+</svg>
+<figcaption>Wer wertet das Muster aus? Oben die Shell, bevor echo startet; echo sieht nur die fertigen Namen. Unten schützen die Anführungszeichen das Muster, und echo bekommt es unverändert. Die Namen stammen aus dem Verzeichnis glob im Kasten darunter. Grün: was du tippst. Rot: der Befehl. Grau: was die Shell tut und was dabei entsteht.</figcaption>
+</figure>
+
+<p>Für die Beispiele entsteht ein eigenes Verzeichnis mit acht leeren Dateien:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir glob</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd glob</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch a1.log a2.log a10.log b1.log B2.log bericht2026.txt notiz.txt .alt.log</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls</span></span>
+<span class="t-zeile t-aus">B2.log</span>
+<span class="t-zeile t-aus">a1.log</span>
+<span class="t-zeile t-aus">a10.log</span>
+<span class="t-zeile t-aus">a2.log</span>
+<span class="t-zeile t-aus">b1.log</span>
+<span class="t-zeile t-aus">bericht2026.txt</span>
+<span class="t-zeile t-aus">notiz.txt</span></code></pre></div>
+<p><code>ls</code> zeigt sieben Namen; <code>.alt.log</code> ist versteckt.</p>
+<p><code>echo</code> gibt aus, was es bekommt (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#echo">103.1 › echo</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo *.log</span></span>
+<span class="t-zeile t-aus">B2.log a1.log a10.log a2.log b1.log</span></code></pre></div>
+<p><code>echo</code> hat nicht <code>*.log</code> bekommen, sondern fünf Dateinamen: Die Shell hat das Muster vorher ersetzt.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>Globbing</strong> (auch <em>Dateinamenserweiterung, pathname expansion</em>) heißt: Die Shell ersetzt ein Muster mit Platzhaltern (<em>wildcards</em>) durch die Liste der passenden, <strong>vorhandenen</strong> Dateinamen. Das geschieht, bevor der Befehl startet.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Platzhalter</th>
+<th>trifft</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*</code></td>
+<td>beliebig viele Zeichen, auch keines</td>
+<td><code>*.log</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td><strong>genau ein</strong> beliebiges Zeichen</td>
+<td><code>a?.log</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>[abc]</code></td>
+<td><strong>ein</strong> Zeichen aus der Aufzählung</td>
+<td><code>[ab]1.log</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>[a-z]</code></td>
+<td>ein Zeichen aus dem Bereich</td>
+<td><code>[A-Z]*</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>[!abc]</code> oder <code>[^abc]</code></td>
+<td>ein Zeichen, das <strong>nicht</strong> in der Aufzählung steht</td>
+<td><code>[!a]*.log</code></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls a?.log</span></span>
+<span class="t-zeile t-aus">a1.log</span>
+<span class="t-zeile t-aus">a2.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls a??.log</span></span>
+<span class="t-zeile t-aus">a10.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls ?1.log</span></span>
+<span class="t-zeile t-aus">a1.log</span>
+<span class="t-zeile t-aus">b1.log</span></code></pre></div>
+<ol>
+<li><code>a?.log</code>: <code>a</code>, genau ein Zeichen, <code>.log</code>. <code>a10.log</code> passt nicht, dort stehen zwei Zeichen dazwischen.</li>
+<li><code>a??.log</code> verlangt genau zwei; jetzt passt nur <code>a10.log</code>.</li>
+<li><code>?1.log</code>: irgendein Zeichen, dann <code>1.log</code>.</li>
+</ol>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls [ab]1.log</span></span>
+<span class="t-zeile t-aus">a1.log</span>
+<span class="t-zeile t-aus">b1.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls [ab]?.log</span></span>
+<span class="t-zeile t-aus">a1.log</span>
+<span class="t-zeile t-aus">a2.log</span>
+<span class="t-zeile t-aus">b1.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls [A-Z]*</span></span>
+<span class="t-zeile t-aus">B2.log</span></code></pre></div>
+<ol>
+<li><code>[ab]</code> ist genau ein Zeichen, <code>a</code> oder <code>b</code>.</li>
+<li>Platzhalter lassen sich kombinieren: <code>a</code> oder <code>b</code>, ein beliebiges Zeichen, <code>.log</code>.</li>
+<li><code>[A-Z]</code> ist ein Großbuchstabe; nur <code>B2.log</code> beginnt groß.</li>
+</ol>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls [!a]*.log</span></span>
+<span class="t-zeile t-aus">B2.log</span>
+<span class="t-zeile t-aus">b1.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls *[0-9].txt</span></span>
+<span class="t-zeile t-aus">bericht2026.txt</span></code></pre></div>
+<ol>
+<li><code>[!a]</code> ist ein Zeichen, das <strong>kein</strong> <code>a</code> ist. <code>[!a]</code> und <code>[^a]</code> meinen dasselbe; du tippst <code>[!a]</code>.</li>
+<li><code>*[0-9].txt</code>: beliebig viel, eine Ziffer, <code>.txt</code>. <code>notiz.txt</code> endet vor dem Punkt auf einen Buchstaben.</li>
+</ol>
+<p>Zwei Regeln muss man kennen:</p>
+<div class="legende"><div class="legende-kopf"><span>Regel</span><span>Folge</span></div><div class="legende-zeile"><div class="legende-ding">Versteckte Dateien trifft kein Platzhalter</div><div class="legende-text"><code>*</code> erfasst <code>.alt.log</code> nicht; das Muster braucht den Punkt: <code>.*</code></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">Platzhalter in Anführungszeichen wirken nicht</div><div class="legende-text"><code>"*.log"</code> und <code>\*.log</code> übergeben das Sternchen unverändert <span class="merker-plus">Plus</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo .*.log</span></span>
+<span class="t-zeile t-aus">.alt.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;*.log&quot;</span></span>
+<span class="t-zeile t-aus">*.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo \*.log</span></span>
+<span class="t-zeile t-aus">*.log</span></code></pre></div>
+<p>In Anführungszeichen oder hinter einem Backslash bekommt <code>echo</code> die Zeichen <code>*.log</code>; du tippst <code>"*.log"</code>. Genau das braucht <a href="#find-name"><code>find -name</code></a>: Dort wertet <code>find</code> das Muster selbst aus, wie die untere Bahn im Bild oben zeigt.</p>
+<blockquote class="box box--exam" data-marke="PRÜFUNG"><p>Einfache Platzhalter (<em>simple wildcards</em>) sind <code>*</code> und <code>?</code>, erweiterte (<em>advanced</em>) die eckigen Klammern: Auswahl <code>[abc]</code>, Bereich <code>[a-z]</code>, Verneinung <code>[!abc]</code>.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>*</code> beliebig viele Zeichen, <code>?</code> genau eines, <code>[ ]</code> eines aus der Auswahl, <code>[!…]</code> keines davon. Die Shell löst das Muster auf, nicht der Befehl. Versteckte Dateien trifft nur ein Muster mit Punkt.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="zeichenklassen-muster-ohne-treffer-klammererweiterung-ergaenzung">Klammererweiterung <span class="merker-erg">Ergänzung</span></h3>
+<p>Ein Hilfsmittel für Beispiele in anderen Lerntexten: Die <strong>Klammererweiterung (brace expansion)</strong> <code>{a,b}</code> oder <code>{1..3}</code> <strong>erzeugt</strong> Wörter, ob es passende Dateien gibt oder nicht. Sie gehört nicht zum Globbing:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo bericht{1..3}.txt</span></span>
+<span class="t-zeile t-aus">bericht1.txt bericht2.txt bericht3.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo {x,y}.zzz</span></span>
+<span class="t-zeile t-aus">x.zzz y.zzz</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo [xy].zzz</span></span>
+<span class="t-zeile t-aus">[xy].zzz</span></code></pre></div>
+<p><code>{x,y}.zzz</code> liefert zwei Namen, obwohl es die Dateien nicht gibt. <code>[xy].zzz</code> ist ein Glob-Muster ohne Treffer; ein solches Muster lässt die Shell unverändert stehen.</p>
+</section><h2 id="cp-mv" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Kopieren und verschieben: <code>cp</code> und <code>mv</code></span></h2>
+<h3 id="cp"><code>cp</code>: kopieren</h3>
+<p><strong><code>cp</code></strong> (<em>copy</em>) kopiert: Das Original bleibt, am Ziel entsteht eine zweite, unabhängige Datei.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd ~/lerntext103</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp projekt/notiz.txt kopie.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp bild.jpg skript.sh archiv</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls archiv</span></span>
+<span class="t-zeile t-aus">bild.jpg</span>
+<span class="t-zeile t-aus">skript.sh</span></code></pre></div>
+<ol>
+<li><code>cd ~/lerntext103</code> führt aus <code>glob</code> zurück.</li>
+<li><code>notiz.txt</code> wird als <code>kopie.txt</code> ins Arbeitsverzeichnis kopiert.</li>
+<li>Zwei Dateien landen <strong>in</strong> dem Verzeichnis <code>archiv</code>.</li>
+</ol>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>cp quelle ziel</code></div><div class="legende-text">eine Datei kopieren; <code>ziel</code> ist ein neuer Name oder ein Verzeichnis</div></div><div class="legende-zeile"><div class="legende-ding"><code>cp quelle1 quelle2 … verzeichnis</code></div><div class="legende-text">mehrere Dateien <strong>in</strong> ein Verzeichnis; das letzte Argument muss ein Verzeichnis sein</div></div></div>
+<p>Ist das letzte Argument kein Verzeichnis, scheitert <code>cp</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp eins.txt zwei.txt drei.txt</span></span>
+<span class="t-zeile t-aus">cp: target 'drei.txt' is not a directory</span></code></pre></div>
+<p><code>cp</code> hält <code>drei.txt</code> für das Ziel, und zwei Dateien passen nicht in eine Datei.</p>
+<p><strong>Verzeichnisse</strong> kopiert <code>cp</code> nur rekursiv, mit <strong><code>-r</code></strong> oder <strong><code>-R</code></strong>. Beide meinen dasselbe; du tippst <code>-r</code>. Bei <code>rm</code> gilt dasselbe, bei <code>ls</code> ist nur das große <code>-R</code> rekursiv.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp projekt sicherung</span></span>
+<span class="t-zeile t-aus">cp: -r not specified; omitting directory 'projekt'</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp -r projekt sicherung</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls sicherung</span></span>
+<span class="t-zeile t-aus">notiz.txt</span>
+<span class="t-zeile t-aus">texte</span></code></pre></div>
+<p>Ohne <code>-r</code> lässt <code>cp</code> das Verzeichnis aus und sagt es. Mit <code>-r</code> entsteht <code>sicherung</code> als Kopie von <code>projekt</code>.</p>
+<p><strong>Was <code>cp -r</code> tut, hängt davon ab, ob das Ziel schon existiert.</strong> Derselbe Befehl noch einmal:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp -r projekt sicherung</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls sicherung</span></span>
+<span class="t-zeile t-aus">notiz.txt</span>
+<span class="t-zeile t-aus">projekt</span>
+<span class="t-zeile t-aus">texte</span></code></pre></div>
+<p>Jetzt existiert <code>sicherung</code>, und <code>cp</code> kopiert <code>projekt</code> <strong>hinein</strong>: Neben dem alten Inhalt liegt <code>sicherung/projekt</code>.</p>
+<figure class="schema">
+<svg viewBox="0 0 640 210" role="img" aria-label="Zwei Fälle von cp -r projekt sicherung: Existiert sicherung noch nicht, wird es eine Kopie von projekt. Existiert sicherung schon, landet die Kopie als Unterverzeichnis sicherung/projekt darin." xmlns="http://www.w3.org/2000/svg">
+<text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#E8EDF5">Ziel existiert noch nicht</text>
+<text x="480" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#E8EDF5">Ziel existiert schon</text>
+<text x="160" y="48" text-anchor="middle" font-family="monospace" font-size="12" fill="#E9AE93">cp -r projekt sicherung</text>
+<text x="480" y="48" text-anchor="middle" font-family="monospace" font-size="12" fill="#E9AE93">cp -r projekt sicherung</text>
+<rect x="70" y="66" width="180" height="104" rx="8" fill="none" stroke="#5E6A80" stroke-width="1.6"/>
+<text x="86" y="90" font-family="monospace" font-size="12" fill="#E8EDF5">sicherung/</text>
+<text x="102" y="114" font-family="monospace" font-size="12" fill="#E8EDF5">notiz.txt</text>
+<text x="102" y="138" font-family="monospace" font-size="12" fill="#E8EDF5">texte/</text>
+<text x="160" y="160" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">Kopie heißt sicherung</text>
+<rect x="390" y="66" width="180" height="104" rx="8" fill="none" stroke="#5E6A80" stroke-width="1.6"/>
+<text x="406" y="90" font-family="monospace" font-size="12" fill="#E8EDF5">sicherung/</text>
+<text x="422" y="110" font-family="monospace" font-size="12" fill="#C4CAD9">(alter Inhalt)</text>
+<text x="422" y="132" font-family="monospace" font-size="12" fill="#C9A24B">projekt/</text>
+<text x="438" y="152" font-family="monospace" font-size="11" fill="#E8EDF5">notiz.txt texte/</text>
+<line x1="320" y1="20" x2="320" y2="180" stroke="#5E6A80" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="320" y="200" text-anchor="middle" font-family="sans-serif" font-size="12" font-style="italic" fill="#C4CAD9">Derselbe Befehl, zwei Ergebnisse — es entscheidet, ob das Ziel schon da ist.</text>
+</svg>
+<figcaption>Existiert das Ziel als Verzeichnis, landet die Kopie darin, sonst wird sie zum Ziel. Rot: der Befehl, den du aufrufst. Grau: was dabei entsteht. Gold: die Kopie, die im vorhandenen Ziel landet.</figcaption>
+</figure>
+
+<p>Soll nur der <strong>Inhalt</strong> eines Verzeichnisses in ein vorhandenes Ziel, hilft ein <a href="#globbing">Platzhalter</a>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch projekt/.versteckt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir ziel</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp -r projekt/* ziel</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -a ziel</span></span>
+<span class="t-zeile t-aus">.</span>
+<span class="t-zeile t-aus">..</span>
+<span class="t-zeile t-aus">notiz.txt</span>
+<span class="t-zeile t-aus">texte</span></code></pre></div>
+<ol>
+<li><code>projekt</code> bekommt eine versteckte Datei; <code>ziel</code> ist ein leeres Verzeichnis.</li>
+<li>Die Shell macht aus <code>projekt/*</code> die Liste <code>projekt/notiz.txt projekt/texte</code>; <code>cp</code> kopiert beides in <code>ziel</code>.</li>
+<li><code>.versteckt</code> fehlt: <code>*</code> trifft keine versteckten Dateien.</li>
+</ol>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>-r</code>, <code>-R</code></div><div class="legende-text">Verzeichnisse rekursiv kopieren</div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>--recursive</code></div><div class="legende-text">Langform von <code>-r</code> <span class="merker-erg">Ergänzung</span></div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>cp</code> überschreibt eine vorhandene Zieldatei <strong>ohne Rückfrage</strong>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="kopie-mit-altem-datum-cp-p-ergaenzung">Kopie mit altem Datum: <code>cp -p</code> <span class="merker-erg">Ergänzung</span></h3>
+<p>Der Kasten legt <code>kopie.log</code> an, die der Abschnitt <a href="#loeschen">Löschen</a> wieder entfernt. <code>-p</code> (<em>preserve</em>) erhält dabei die Änderungszeit des Originals:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp daten/logs/alt.log kopie.log</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cp -p daten/logs/alt.log kopie-p.log</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l daten/logs/alt.log kopie.log kopie-p.log</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 292 Oct 14 01:26 daten/logs/alt.log</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 292 Oct 14 01:26 kopie-p.log</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 292 Nov 23 00:26 kopie.log</span></code></pre></div>
+</section><h3 id="mv"><code>mv</code>: verschieben und umbenennen</h3>
+<p><strong><code>mv</code></strong> (<em>move</em>) verschiebt. Umbenennen heißt: an denselben Ort unter neuem Namen verschieben; einen eigenen Befehl dafür gibt es nicht.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mv kopie.txt brief.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mv brief.txt projekt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls projekt</span></span>
+<span class="t-zeile t-aus">brief.txt</span>
+<span class="t-zeile t-aus">notiz.txt</span>
+<span class="t-zeile t-aus">texte</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mv ziel ziel-alt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -d ziel*</span></span>
+<span class="t-zeile t-aus">ziel-alt</span></code></pre></div>
+<ol>
+<li><code>kopie.txt</code> heißt jetzt <code>brief.txt</code> und wandert dann in das Verzeichnis <code>projekt</code>.</li>
+<li>Auch ein Verzeichnis benennt <code>mv</code> um, <strong>ohne</strong> <code>-r</code>.</li>
+<li><code>ls -d ziel*</code> zeigt nur die passenden Namen, ohne in die Verzeichnisse hineinzuschauen.</li>
+</ol>
+<p>Auch <code>mv</code> überschreibt ohne Rückfrage. <strong><code>-i</code></strong> (<em>interactive</em>) fragt vorher; <code>y</code> und Enter überschreibt, <code>n</code> und Enter lässt die Datei stehen:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">$ mv -i eins.txt zwei.txt
+mv: overwrite 'zwei.txt'? n
+</pre></div>
+<p><strong><code>-f</code></strong> (<em>force</em>) fragt nie. So verhält sich <code>mv</code> ohnehin; <code>-f</code> hebt nur ein <code>-i</code> davor auf, etwa aus einem Alias, einem Kurznamen mit eingebauter Option (Ergänzung unten).</p>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding">(keine)</div><div class="legende-text">verschieben oder umbenennen, auch Verzeichnisse</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-i</code></div><div class="legende-text">vor dem Überschreiben nachfragen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-f</code></div><div class="legende-text">ohne Rückfrage überschreiben; hebt ein <code>-i</code> davor auf <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-t verz</code></div><div class="legende-text">Zielverzeichnis <strong>vor</strong> den Quellen angeben (<em>target</em>) <span class="merker-erg">Ergänzung</span></div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>cp -r</code> kopiert in ein vorhandenes Ziel <strong>hinein</strong>, sonst <strong>als</strong> Ziel. Mehrere Quellen brauchen ein Verzeichnis als letztes Argument. <code>mv</code> verschiebt und benennt um, ohne <code>-r</code>. Beide überschreiben ohne Frage.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="mv-t-und-rueckfrage-aliase-ergaenzung"><code>mv -t</code> und Rückfrage-Aliase <span class="merker-erg">Ergänzung</span></h3>
+<p>Mit <code>-t</code> steht das Ziel vorn, die Quellen folgen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir kiste</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mv -t kiste eins.txt zwei.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls kiste</span></span>
+<span class="t-zeile t-aus">eins.txt</span>
+<span class="t-zeile t-aus">zwei.txt</span></code></pre></div>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Auf Rocky Linux und anderen Red-Hat-Systemen setzt <code>/root/.bashrc</code> für <strong>root</strong> die Aliase <code>rm='rm -i'</code>, <code>cp='cp -i'</code> und <code>mv='mv -i'</code>; ein <strong>Alias</strong> ist ein Kurzname, der dem Befehl Optionen mitgibt. Dort fragen die drei Befehle als root also von selbst nach. Debian setzt diese Aliase nicht. ⚠️ vor Einsatz verifizieren: Alias-Vorgabe auf <code>lpic-rocky</code> mit <code>alias</code> als root prüfen (Stand 16.11.2026).</p>
+</blockquote>
+</section><h2 id="loeschen" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Löschen: <code>rm</code> und <code>rmdir</code></span></h2>
+<p><strong>Kurz vorweg.</strong> Eine Datei löschst du mit <code>rm</code>, ein Verzeichnis samt Inhalt mit <code>rm -r</code>, ein leeres Verzeichnis mit <code>rmdir</code>. Einen Papierkorb gibt es nicht: Gelöscht ist gelöscht.</p>
+<h3 id="rm"><code>rm</code>: Dateien und Verzeichnisse löschen</h3>
+<p><strong><code>rm</code></strong> (<em>remove</em>) löscht sofort und ohne Rückfrage. Verzeichnisse löscht es nur mit <code>-r</code> (<em>recursive</em>) oder <code>-R</code>, dann samt Inhalt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm kopie.log</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm sicherung</span></span>
+<span class="t-zeile t-aus">rm: cannot remove 'sicherung': Is a directory</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm -r sicherung</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls</span></span>
+<span class="t-zeile t-aus">alt.txt</span>
+<span class="t-zeile t-aus">archiv</span>
+<span class="t-zeile t-aus">bild.jpg</span>
+<span class="t-zeile t-aus">daten</span>
+<span class="t-zeile t-aus">drei.txt</span>
+<span class="t-zeile t-aus">glob</span>
+<span class="t-zeile t-aus">kiste</span>
+<span class="t-zeile t-aus">kopie-p.log</span>
+<span class="t-zeile t-aus">kopie-zeit.txt</span>
+<span class="t-zeile t-aus">neu</span>
+<span class="t-zeile t-aus">platte.img</span>
+<span class="t-zeile t-aus">projekt</span>
+<span class="t-zeile t-aus">silvester.txt</span>
+<span class="t-zeile t-aus">skript.sh</span>
+<span class="t-zeile t-aus">termin.txt</span>
+<span class="t-zeile t-aus">ziel-alt</span>
+<span class="t-zeile t-aus">zugriff.log</span></code></pre></div>
+<ol>
+<li><code>kopie.log</code> ist weg, ohne Meldung.</li>
+<li>Ein Verzeichnis lehnt <code>rm</code> ohne <code>-r</code> ab: <code>Is a directory</code>. Mit <code>-r</code> verschwindet <code>sicherung</code> mit allem darin.</li>
+</ol>
+<p>Mit <strong><code>-i</code></strong> fragt <code>rm</code> vor <strong>jeder</strong> Datei; <code>y</code> löscht, <code>n</code> lässt sie stehen:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">$ rm -i drei.txt
+rm: remove regular empty file 'drei.txt'? n
+</pre></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls drei.txt</span></span>
+<span class="t-zeile t-aus">drei.txt</span></code></pre></div>
+<p>Nach <code>n</code> ist <code>drei.txt</code> noch da.</p>
+<p><strong><code>-f</code></strong> (<em>force</em>) fragt nie und schweigt, wenn eine Datei fehlt. Der Rückgabewert <code>$?</code> zeigt den Unterschied (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#befehlsfolgen">103.1 › Rückgabewert</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm gibtsnicht.txt; echo $?</span></span>
+<span class="t-zeile t-aus">rm: cannot remove 'gibtsnicht.txt': No such file or directory</span>
+<span class="t-zeile t-aus">1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm -f gibtsnicht.txt; echo $?</span></span>
+<span class="t-zeile t-aus">0</span></code></pre></div>
+<p>Ohne <code>-f</code> meldet <code>rm</code> die fehlende Datei als Fehler, Rückgabewert <code>1</code>; mit <code>-f</code> kommt <code>0</code>. Deshalb steht <code>rm -f</code> in Skripten, die nur sicherstellen wollen, dass eine Datei weg ist.</p>
+<p>Optionen lassen sich kombinieren: <code>rm -ri</code> fragt beim rekursiven Löschen vor jedem Schritt, <code>rm -rf</code> gar nicht. Für das Beispiel entsteht ein kleiner Baum:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir -p verz/unter</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch verz/unter/x</span></span></code></pre></div>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">$ rm -ri verz
+rm: descend into directory 'verz'? y
+rm: descend into directory 'verz/unter'? y
+rm: remove regular empty file 'verz/unter/x'? n
+rm: remove directory 'verz/unter'? n
+rm: remove directory 'verz'? n
+</pre></div>
+<p>Nach <code>n</code> bleibt alles stehen. <code>rm -rf</code> löscht denselben Baum ohne Frage:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm -rf verz</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls verz</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'verz': No such file or directory</span></code></pre></div>
+<p><code>ls</code> findet <code>verz</code> nicht mehr.</p>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>-r</code>, <code>-R</code></div><div class="legende-text">Verzeichnisse samt Inhalt löschen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-i</code></div><div class="legende-text">vor <strong>jeder</strong> Datei nachfragen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-f</code></div><div class="legende-text">nie nachfragen, fehlende Dateien still übergehen (<em>force</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-ri</code>, <code>-rf</code></div><div class="legende-text">rekursiv mit Rückfrage · rekursiv ohne jede Rückfrage <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>rm -rf</code> mit einem Platzhalter löscht alles, was das Muster trifft, auch mehr als gedacht. Vorher dasselbe Muster mit <code>ls</code> testen.</p>
+</blockquote>
+<h3 id="rmdir"><code>rmdir</code>: leere Verzeichnisse löschen</h3>
+<p><strong><code>rmdir</code></strong> (<em>remove directory</em>) löscht nur <strong>leere</strong> Verzeichnisse, auch mehrere auf einmal (<code>rmdir v1 v2</code>). Das schützt: Ein <code>rmdir</code> auf ein volles Verzeichnis richtet keinen Schaden an.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rmdir ziel-alt</span></span>
+<span class="t-zeile t-aus">rmdir: failed to remove 'ziel-alt': Directory not empty</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rmdir neu</span></span>
+<span class="t-zeile t-aus">rmdir: failed to remove 'neu': Directory not empty</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rmdir -p neu/unter/tief</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls neu</span></span>
+<span class="t-zeile t-aus">ls: cannot access 'neu': No such file or directory</span></code></pre></div>
+<ol>
+<li><code>ziel-alt</code> enthält Dateien: <code>Directory not empty</code>. <code>neu</code> enthält das Verzeichnis <code>unter</code>; auch das zählt als Inhalt.</li>
+<li><code>rmdir -p</code> ist das Gegenstück zu <code>mkdir -p</code>: Es löscht <code>tief</code>, dann das leer gewordene <code>unter</code>, dann <code>neu</code>.</li>
+</ol>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>rm</code> löscht endgültig, Verzeichnisse nur mit <code>-r</code>. <code>rmdir</code> löscht nur leere Verzeichnisse. <code>-i</code> fragt nach, <code>-f</code> nie.</p>
+</blockquote>
+<h2 id="find" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text"><code>find</code>: Dateien suchen und bearbeiten</span></h2>
+<p><strong><code>find</code></strong> durchsucht einen Verzeichnisbaum mit allen Unterverzeichnissen. Jeden Eintrag prüft es gegen <strong>Tests</strong>; was alle besteht, gibt es aus oder bearbeitet es mit einer <strong>Aktion</strong>:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Beispiel</th>
+<th>bedeutet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Startpfad</td>
+<td><code>/var/log</code></td>
+<td>hier beginnt die Suche, mit allen Unterverzeichnissen</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td><code>-name "*.log"</code></td>
+<td>Bedingungen, die ein Treffer erfüllen muss</td>
+</tr>
+<tr>
+<td>Aktion</td>
+<td><code>-print</code></td>
+<td>was mit jedem Treffer geschieht; fehlt sie, gilt <code>-print</code> als Vorgabe: den Pfad ausgeben</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ohne Tests gibt <code>find</code> alles aus. Das zeigt den Baum der Beispiele:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten</span></span>
+<span class="t-zeile t-aus">daten</span>
+<span class="t-zeile t-aus">daten/leer</span>
+<span class="t-zeile t-aus">daten/bericht.txt</span>
+<span class="t-zeile t-aus">daten/logs</span>
+<span class="t-zeile t-aus">daten/logs/heute.LOG</span>
+<span class="t-zeile t-aus">daten/logs/woche.log</span>
+<span class="t-zeile t-aus">daten/logs/alt.log</span>
+<span class="t-zeile t-aus">daten/logs/neu.log</span>
+<span class="t-zeile t-aus">daten/bilder</span>
+<span class="t-zeile t-aus">daten/bilder/gross.bin</span>
+<span class="t-zeile t-aus">daten/bilder/mittel.bin</span>
+<span class="t-zeile t-aus">daten/temp1.tmp</span>
+<span class="t-zeile t-aus">daten/leer.txt</span>
+<span class="t-zeile t-aus">daten/temp2.tmp</span>
+<span class="t-zeile t-aus">daten/verweis.txt</span></code></pre></div>
+<p>Die erste Zeile ist der Startpfad selbst, danach folgt jeder Eintrag mit vollem Pfad.</p>
+<h3 id="find-name">Nach Name</h3>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -name &quot;*.log&quot;</span></span>
+<span class="t-zeile t-aus">daten/logs/woche.log</span>
+<span class="t-zeile t-aus">daten/logs/alt.log</span>
+<span class="t-zeile t-aus">daten/logs/neu.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -iname &quot;*.log&quot;</span></span>
+<span class="t-zeile t-aus">daten/logs/heute.LOG</span>
+<span class="t-zeile t-aus">daten/logs/woche.log</span>
+<span class="t-zeile t-aus">daten/logs/alt.log</span>
+<span class="t-zeile t-aus">daten/logs/neu.log</span></code></pre></div>
+<p><code>-name</code> vergleicht den Dateinamen mit einem Muster, mit denselben Platzhaltern wie beim <a href="#globbing">Globbing</a>. Groß- und Kleinschreibung zählen: <code>heute.LOG</code> fehlt. <code>-iname</code> (<em>ignore case</em>) ignoriert sie.</p>
+<div class="legende"><div class="legende-kopf"><span>Test</span><span>trifft</span></div><div class="legende-zeile"><div class="legende-ding"><code>-name MUSTER</code></div><div class="legende-text">Name passt auf das Muster, Groß- und Kleinschreibung genau</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-iname MUSTER</code></div><div class="legende-text">wie <code>-name</code>, Groß- und Kleinschreibung egal <span class="merker-plus">Plus</span></div></div></div>
+<p>Das Muster gehört <strong>in Anführungszeichen</strong>, sonst löst die Shell es vorher auf:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd daten/logs</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find .. -name *.log</span></span>
+<span class="t-zeile t-aus">find: paths must precede expression: `neu.log'</span>
+<span class="t-zeile t-aus">find: possible unquoted pattern after predicate `-name'?</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd ~/lerntext103</span></span></code></pre></div>
+<p>In <code>daten/logs</code> liegen drei <code>.log</code>-Dateien. Die Shell machte aus <code>*.log</code> die Namen <code>alt.log neu.log woche.log</code>; <code>find</code> bekam <code>-name alt.log neu.log woche.log</code> und versteht <code>neu.log</code> nicht. Liegt nur <strong>eine</strong> passende Datei im Arbeitsverzeichnis, kommt keine Meldung: <code>find</code> sucht dann still nur nach diesem Namen.</p>
+<h3 id="find-typ">Nach Typ und Größe</h3>
+<div class="legende"><div class="legende-kopf"><span>Test</span><span>trifft</span></div><div class="legende-zeile"><div class="legende-ding"><code>-type f</code> · <code>-type d</code> · <code>-type l</code></div><div class="legende-text">normale Dateien (<em>file</em>) · Verzeichnisse (<em>directory</em>) · symbolische Links (<em>link</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>-size +N</code> · <code>-size -N</code> · <code>-size N</code></div><div class="legende-text">größer als · kleiner als · genau N Einheiten</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-empty</code></div><div class="legende-text">leere Dateien und leere Verzeichnisse <span class="merker-plus">Plus</span></div></div></div>
+<p>Die Einheit hängt als Buchstabe an der Zahl: <code>c</code> Bytes, <code>k</code> KiB, <code>M</code> MiB, <code>G</code> <strong>Gibibyte (GiB)</strong> = 1024 MiB. Ohne Buchstabe zählt <code>find</code> in Blöcken zu 512 Bytes. <code>-size 0c</code> trifft Dateien mit null Bytes.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -type d</span></span>
+<span class="t-zeile t-aus">daten</span>
+<span class="t-zeile t-aus">daten/leer</span>
+<span class="t-zeile t-aus">daten/logs</span>
+<span class="t-zeile t-aus">daten/bilder</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -type l</span></span>
+<span class="t-zeile t-aus">daten/verweis.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -type f -size +10k</span></span>
+<span class="t-zeile t-aus">daten/bilder/gross.bin</span>
+<span class="t-zeile t-aus">daten/bilder/mittel.bin</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -empty</span></span>
+<span class="t-zeile t-aus">daten/leer</span>
+<span class="t-zeile t-aus">daten/leer.txt</span></code></pre></div>
+<ol>
+<li>Alle Verzeichnisse, der Startpfad eingeschlossen; dann der einzige symbolische Link.</li>
+<li>Zwei Tests hintereinander: normale Datei <strong>und</strong> größer als 10 KiB. Das trifft die <code>.bin</code>-Dateien mit 3 MiB und 20 KiB.</li>
+<li><code>-empty</code> trifft die leere Datei und das leere Verzeichnis.</li>
+</ol>
+<p><strong><code>find</code> rundet die Größe auf ganze Einheiten auf</strong>, bevor es vergleicht. Bei <code>-size -1M</code> zählt eine Datei mit 20 KiB als 1 MiB, und 1 ist nicht kleiner als 1:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -type f -size -1M</span></span>
+<span class="t-zeile t-aus">daten/leer.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -type f -size -1024k</span></span>
+<span class="t-zeile t-aus">daten/bericht.txt</span>
+<span class="t-zeile t-aus">daten/logs/heute.LOG</span>
+<span class="t-zeile t-aus">daten/logs/woche.log</span>
+<span class="t-zeile t-aus">daten/logs/alt.log</span>
+<span class="t-zeile t-aus">daten/logs/neu.log</span>
+<span class="t-zeile t-aus">daten/bilder/mittel.bin</span>
+<span class="t-zeile t-aus">daten/temp1.tmp</span>
+<span class="t-zeile t-aus">daten/leer.txt</span>
+<span class="t-zeile t-aus">daten/temp2.tmp</span></code></pre></div>
+<p><code>-size -1M</code> trifft nur die leere Datei. Wer „kleiner als 1 MiB“ meint, rechnet in Kibibyte: <code>-size -1024k</code>.</p>
+<h3 id="nach-zeit">Nach Zeit</h3>
+<p>Jede Datei trägt drei Zeitstempel, und <code>find</code> prüft jeden:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Zeitstempel</th>
+<th>ändert sich, wenn …</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-mtime N</code></td>
+<td>Änderungszeit (<em>modification time</em>)</td>
+<td>der <strong>Inhalt</strong> geändert wird</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>-atime N</code></td>
+<td>Zugriffszeit (<em>access time</em>)</td>
+<td>die Datei <strong>gelesen</strong> wird</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>-ctime N</code></td>
+<td>Statusänderung (<em>change time</em>)</td>
+<td>sich die <strong>Verwaltungsdaten</strong> ändern (Rechte, Eigentümer, Name) oder der Inhalt</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>-mmin N</code>, <code>-amin N</code>, <code>-cmin N</code></td>
+<td>dieselben</td>
+<td>gezählt in Minuten statt in Tagen</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>ctime</code> heißt nicht <em>creation time</em>. Die klassischen Werkzeuge kennen keinen Erstellungszeitpunkt.</p>
+</blockquote>
+<p>Gezählt wird in ganzen <strong>24-Stunden-Blöcken</strong>; Bruchteile fallen weg. Eine Datei, die vor 7 Tagen und 5 Stunden geändert wurde, ist „7 Tage alt“.</p>
+<div class="legende"><div class="legende-kopf"><span>Angabe</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>-mtime 0</code></div><div class="legende-text">in den letzten 24 Stunden geändert</div></div><div class="legende-zeile"><div class="legende-ding"><code>-mtime -7</code></div><div class="legende-text">vor weniger als 7 Tagen geändert</div></div><div class="legende-zeile"><div class="legende-ding"><code>-mtime +30</code></div><div class="legende-text">vor mehr als 30 Tagen geändert, also mindestens 31 volle Tage alt</div></div><div class="legende-zeile"><div class="legende-ding"><code>-mtime 7</code></div><div class="legende-text">vor <strong>genau</strong> 7 Tagen geändert (zwischen 7 und 8 Tagen alt)</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l daten/logs</span></span>
+<span class="t-zeile t-aus">total 16</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 292 Oct 14 01:26 alt.log</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna   6 Nov 23 00:26 heute.LOG</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 692 Nov 20 00:26 neu.log</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 141 Nov 16 00:26 woche.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten/logs -mtime 7</span></span>
+<span class="t-zeile t-aus">daten/logs/woche.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten/logs -mtime -7</span></span>
+<span class="t-zeile t-aus">daten/logs</span>
+<span class="t-zeile t-aus">daten/logs/heute.LOG</span>
+<span class="t-zeile t-aus">daten/logs/neu.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten/logs -mtime +30</span></span>
+<span class="t-zeile t-aus">daten/logs/alt.log</span></code></pre></div>
+<ol>
+<li><code>alt.log</code> ist rund 40 Tage alt, <code>woche.log</code> 7, <code>neu.log</code> 3, <code>heute.LOG</code> ist von heute.</li>
+<li><code>-mtime 7</code> trifft nur die Datei, die genau 7 Tage alt ist.</li>
+<li><code>-mtime -7</code> heißt „jünger als 7 Tage“; 7 ist nicht kleiner als 7. Das Verzeichnis <code>daten/logs</code> ist dabei, weil es beim Anlegen der Dateien geändert wurde.</li>
+<li><code>-mtime +30</code> findet nur <code>alt.log</code>.</li>
+</ol>
+<p>Die Minuten-Tests arbeiten genauso; in der letzten Stunde wurde nur <code>heute.LOG</code> geändert:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten/logs -type f -mmin -60</span></span>
+<span class="t-zeile t-aus">daten/logs/heute.LOG</span></code></pre></div>
+<h3 id="find-verknuepfen">Tests verknüpfen und die Tiefe begrenzen</h3>
+<p>Tests hintereinander sind <strong>UND</strong>-verknüpft: Ein Treffer muss alle bestehen. Für andere Verknüpfungen gibt es Operatoren:</p>
+<div class="legende"><div class="legende-kopf"><span>Angabe</span><span>Bedeutung</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>test1 test2</code></div><div class="legende-text">UND <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>test1 -o test2</code></div><div class="legende-text">ODER (<em>or</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>! test</code> oder <code>-not test</code></div><div class="legende-text">NICHT; beide meinen dasselbe, du tippst <code>!</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-maxdepth N</code></div><div class="legende-text">höchstens N Ebenen unter dem Startpfad durchsuchen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>-mindepth N</code></div><div class="legende-text">erst ab Ebene N Treffer melden <span class="merker-erg">Ergänzung</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -maxdepth 1 -type f</span></span>
+<span class="t-zeile t-aus">daten/bericht.txt</span>
+<span class="t-zeile t-aus">daten/temp1.tmp</span>
+<span class="t-zeile t-aus">daten/leer.txt</span>
+<span class="t-zeile t-aus">daten/temp2.tmp</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -name &quot;*.tmp&quot; -o -name &quot;*.LOG&quot;</span></span>
+<span class="t-zeile t-aus">daten/logs/heute.LOG</span>
+<span class="t-zeile t-aus">daten/temp1.tmp</span>
+<span class="t-zeile t-aus">daten/temp2.tmp</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -maxdepth 1 -type f ! -name &quot;*.tmp&quot;</span></span>
+<span class="t-zeile t-aus">daten/bericht.txt</span>
+<span class="t-zeile t-aus">daten/leer.txt</span></code></pre></div>
+<ol>
+<li><code>-maxdepth 1</code> bleibt in <code>daten</code> selbst; dazu <code>-type f</code>: nur normale Dateien.</li>
+<li><code>-o</code>: Name endet auf <code>.tmp</code> <strong>oder</strong> auf <code>.LOG</code>.</li>
+<li><code>!</code> kehrt den Test um: Dateien direkt in <code>daten</code>, die <strong>nicht</strong> auf <code>.tmp</code> enden.</li>
+</ol>
+<p><strong>UND bindet stärker als ODER.</strong> Steht am Ende eine Aktion, gehört sie nur zur rechten Seite des <code>-o</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -name &quot;*.tmp&quot; -o -name &quot;*.LOG&quot; -print</span></span>
+<span class="t-zeile t-aus">daten/logs/heute.LOG</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -name &quot;*.tmp&quot; -print -o -name &quot;*.LOG&quot; -print</span></span>
+<span class="t-zeile t-aus">daten/logs/heute.LOG</span>
+<span class="t-zeile t-aus">daten/temp1.tmp</span>
+<span class="t-zeile t-aus">daten/temp2.tmp</span></code></pre></div>
+<ol>
+<li><code>find</code> liest: „<code>.tmp</code>“ <strong>oder</strong> „<code>.LOG</code> und ausgeben“. Für die <code>.tmp</code>-Dateien steht keine Aktion da, und weil der Ausdruck eine Aktion enthält, fällt das automatische <code>-print</code> weg.</li>
+<li>Mit einer Aktion an <strong>jeder</strong> Seite erscheinen alle drei.</li>
+</ol>
+<h3 id="find-aktionen">Aktionen: mit den Treffern etwas tun</h3>
+<p><strong>Kurz vorweg.</strong> Eine Aktion steht am Ende des Aufrufs und wirkt auf jeden Treffer. Du tippst den Aufruf zuerst ohne Aktion und hängst sie erst an, wenn die Trefferliste stimmt. Labor-Gang: <a href="a103_ue_03-grundlegende-dateiverwaltung.html">Übungen 103.3.04 und 103.3.09</a>.</p>
+<p>Eine <code>-exec</code>-Aktion, zerlegt:</p>
+<div class="legende"><div class="legende-kopf"><span>Teil</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>-exec</code></div><div class="legende-text">startet für die Treffer einen anderen Befehl</div></div><div class="legende-zeile"><div class="legende-ding"><code>BEFEHL</code>, etwa <code>ls -l</code></div><div class="legende-text">was mit den Treffern geschehen soll</div></div><div class="legende-zeile"><div class="legende-ding"><code>{}</code></div><div class="legende-text">hier setzt <code>find</code> den Pfad des Treffers ein</div></div><div class="legende-zeile"><div class="legende-ding"><code>\;</code> oder <code>+</code></div><div class="legende-text">Abschluss: ein Aufruf je Treffer oder einer für viele</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten/logs -name &quot;*.log&quot; -exec echo {} \;</span></span>
+<span class="t-zeile t-aus">daten/logs/woche.log</span>
+<span class="t-zeile t-aus">daten/logs/alt.log</span>
+<span class="t-zeile t-aus">daten/logs/neu.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten/logs -name &quot;*.log&quot; -exec echo {} +</span></span>
+<span class="t-zeile t-aus">daten/logs/woche.log daten/logs/alt.log daten/logs/neu.log</span></code></pre></div>
+<ol>
+<li>Mit <code>\;</code> startet <code>find</code> für jeden Treffer ein eigenes <code>echo</code>: drei Aufrufe, drei Zeilen.</li>
+<li>Mit <code>+</code> sammelt <code>find</code> die Pfade und startet <code>echo</code> <strong>einmal</strong>: eine Zeile. Bei vielen Treffern ist das schneller.</li>
+</ol>
+<p>Das <code>;</code> braucht den Backslash; sonst liest die Shell es als Trenner zwischen zwei Befehlen (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#befehlsfolgen">103.1 › Befehlsfolgen</a>).</p>
+<p><strong>Handgriffe</strong>, bevor eine Aktion etwas löscht oder verändert:</p>
+<ol>
+<li>Den Aufruf ohne Aktion laufen lassen oder die Treffer mit <code>-exec ls -l {} +</code> ansehen.</li>
+<li>Stimmt die Liste, denselben Aufruf mit der Aktion am Ende wiederholen.</li>
+<li>Zur Kontrolle noch einmal ohne Aktion: Die Liste ist jetzt leer.</li>
+</ol>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -name &quot;*.tmp&quot; -exec ls -l {} +</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 5 Nov 23 00:26 daten/temp1.tmp</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 5 Nov 23 00:26 daten/temp2.tmp</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -name &quot;*.tmp&quot; -delete</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -name &quot;*.tmp&quot;</span></span></code></pre></div>
+<p>Der Kasten folgt den Handgriffen: erst die beiden <code>.tmp</code>-Dateien mit <code>ls -l</code>, dann <code>-delete</code>, dann eine leere Liste.</p>
+<p><strong><code>-ok</code></strong> fragt vor jedem Aufruf; <code>y</code> führt ihn aus, <code>n</code> überspringt ihn:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">$ find daten -name &quot;*.txt&quot; -type f -ok rm {} \;
+&lt; rm ... daten/bericht.txt &gt; ? n
+&lt; rm ... daten/leer.txt &gt; ? n
+</pre></div>
+<p>Beide Male <code>n</code>, beide Dateien bleiben.</p>
+<div class="legende"><div class="legende-kopf"><span>Aktion</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>-exec BEFEHL {} \;</code></div><div class="legende-text">den Befehl <strong>einmal je Treffer</strong> ausführen</div></div><div class="legende-zeile"><div class="legende-ding"><code>-exec BEFEHL {} +</code></div><div class="legende-text">den Befehl <strong>einmal für viele Treffer</strong> ausführen, alle Pfade als Argumente</div></div><div class="legende-zeile"><div class="legende-ding"><code>-ok BEFEHL {} \;</code></div><div class="legende-text">wie <code>-exec … \;</code>, fragt aber vor jedem Aufruf</div></div><div class="legende-zeile"><div class="legende-ding"><code>-delete</code></div><div class="legende-text">Treffer löschen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-print</code></div><div class="legende-text">Pfad ausgeben (Vorgabe) <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>-delete</code> und <code>-exec rm</code> löschen ohne Rückfrage. Die Aktion gehört ans <strong>Ende</strong>, denn <code>find</code> wertet von links nach rechts aus: Stünde <code>-delete</code> vor <code>-name</code>, würde es jeden Eintrag löschen, bevor der Name geprüft ist.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>find PFAD TESTS AKTION</code>. Muster quoten, <code>-size</code> rundet auf, <code>-mtime +30</code> heißt „mindestens 31 Tage“, <code>-mtime 7</code> „genau 7“. <code>-exec … \;</code> einmal je Treffer, <code>-exec … +</code> einmal für alle.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="exec-als-test-ergaenzung"><code>-exec</code> als Test <span class="merker-erg">Ergänzung</span></h3>
+<p><code>-exec</code> ist zugleich ein Test: Er gilt als bestanden, wenn der Befehl Erfolg meldet. <code>grep -q</code> sucht still nach einem Text und meldet nur über den Rückgabewert, ob er vorkommt (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>; <code>-q</code> selbst ist nicht prüfungsrelevant). So erreichen nur Dateien mit dem Wort das <code>-print</code> dahinter:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find projekt -type f -exec grep -q &quot;Fehler&quot; {} \; -print</span></span>
+<span class="t-zeile t-aus">projekt/texte/kap2.txt</span></code></pre></div>
+<p>Nur <code>kap2.txt</code> enthält „Fehler“. Einfacher sucht <code>grep</code> selbst nach Inhalt (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>).</p>
+</section><h2 id="komprimieren" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Komprimieren: <code>gzip</code>, <code>bzip2</code>, <code>xz</code></span></h2>
+<p><strong>Kurz vorweg.</strong> Ein <strong>Kompressor</strong> verkleinert <strong>eine</strong> Datei verlustfrei; das heißt <strong>Kompression (compression)</strong>. Er ersetzt die Datei durch eine kleinere mit neuer Endung, das Original verschwindet. Je Verfahren gibt es einen Befehl zum Packen und einen zum Entpacken: Du tippst <code>gzip datei</code> und <code>gunzip datei.gz</code>.</p>
+<p>„Entpacken“ heißt hier: die Datei wieder groß machen (<em>decompress</em>). Bei <code>tar</code> heißt es etwas anderes: Dateien aus einem Archiv holen (<em>extract</em>).</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Komprimieren</th>
+<th>Entpacken</th>
+<th>Endung</th>
+<th>Eigenschaft</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gzip</code></td>
+<td><code>gunzip</code></td>
+<td><code>.gz</code></td>
+<td>schnell, überall vorhanden</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>bzip2</code></td>
+<td><code>bunzip2</code></td>
+<td><code>.bz2</code></td>
+<td>langsamer, meist kleiner als gzip</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>xz</code></td>
+<td><code>unxz</code></td>
+<td><code>.xz</code></td>
+<td>am langsamsten, meist am kleinsten</td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tempo und Größe hängen vom Inhalt ab; die Reihenfolge der Tabelle ist die Regel.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l zugriff.log</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 228894 Nov 23 00:26 zugriff.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">gzip zugriff.log</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l zugriff.log*</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 87745 Nov 23 00:26 zugriff.log.gz</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">gunzip zugriff.log.gz</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l zugriff.log*</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 228894 Nov 23 00:26 zugriff.log</span></code></pre></div>
+<ol>
+<li>Die Datei ist rund 224 KiB groß; <code>gzip</code> gibt nichts aus.</li>
+<li>Übrig ist nur <code>zugriff.log.gz</code>, viel kleiner; das Original ist weg. <code>zugriff.log*</code> ist ein <a href="#globbing">Glob-Muster</a>.</li>
+<li><code>gunzip</code> entpackt: Die <code>.gz</code>-Datei ist weg, das Original wieder da.</li>
+</ol>
+<p><code>bzip2</code> und <code>xz</code> verhalten sich genauso:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bzip2 zugriff.log</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls zugriff.log*</span></span>
+<span class="t-zeile t-aus">zugriff.log.bz2</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bunzip2 zugriff.log.bz2</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">xz zugriff.log</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls zugriff.log*</span></span>
+<span class="t-zeile t-aus">zugriff.log.xz</span></code></pre></div>
+<p>Der nächste Kasten entpackt mit <code>xz -d</code>, das wie <code>unxz</code> arbeitet. Ein Verzeichnis dagegen kann kein Kompressor verarbeiten:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">xz -d zugriff.log.xz</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls zugriff.log*</span></span>
+<span class="t-zeile t-aus">zugriff.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">gzip projekt</span></span>
+<span class="t-zeile t-aus">gzip: projekt is a directory -- ignored</span></code></pre></div>
+<p><code>gzip</code> übergeht das Verzeichnis mit einer Meldung. Für Verzeichnisse braucht es zuerst ein <a href="#archivieren">Archiv</a>.</p>
+<p>Eine komprimierte Datei lesen, ohne sie zu entpacken, können <code>zcat</code>, <code>bzcat</code> und <code>xzcat</code> (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#ansehen">103.2 › Komprimiert lesen</a>).</p>
+<h2 id="archivieren" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Archivieren: <code>tar</code> und <code>cpio</code></span></h2>
+<p>Zwei Vorgänge treten fast immer zusammen auf, aber zwei getrennte Werkzeuge erledigen sie:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Vorgang</th>
+<th>was passiert</th>
+<th>Werkzeug</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Archivieren</strong></td>
+<td>viele Dateien samt Verzeichnissen, Rechten und Zeitstempeln in <strong>eine</strong> Datei bündeln, nicht kleiner</td>
+<td><code>tar</code>, <code>cpio</code></td>
+<td><code>projekt.tar</code></td>
+</tr>
+<tr>
+<td><strong>Komprimieren</strong></td>
+<td><strong>eine</strong> Datei verlustfrei verkleinern</td>
+<td><code>gzip</code>, <code>bzip2</code>, <code>xz</code></td>
+<td><code>projekt.tar.gz</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Eine Datei, in der viele Dateien stecken, heißt <strong>Archiv (archive)</strong>; nur das heißt in diesem Text so. <code>tar -czf</code> erledigt beide Vorgänge in einem Aufruf:</p>
+<figure class="schema">
+<svg viewBox="0 0 640 170" role="img" aria-label="Ein Verzeichnis mit vielen Dateien wird von tar zu einer Archivdatei gebündelt, die nicht kleiner wird; gzip verkleinert diese eine Datei zu projekt.tar.gz. tar -czf erledigt beide Vorgänge in einem Aufruf." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pf3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#C4CAD9"/></marker></defs>
+<rect x="20" y="40" width="150" height="70" rx="8" fill="none" stroke="#5E6A80" stroke-width="1.6"/>
+<text x="95" y="64" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">projekt/</text>
+<text x="95" y="84" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">viele Dateien</text>
+<rect x="245" y="40" width="150" height="70" rx="8" fill="none" stroke="#5E6A80" stroke-width="1.6"/>
+<text x="320" y="64" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">projekt.tar</text>
+<text x="320" y="84" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">eine Datei</text>
+<text x="320" y="100" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">nicht kleiner</text>
+<rect x="470" y="40" width="150" height="70" rx="8" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="545" y="64" text-anchor="middle" font-family="monospace" font-size="12" fill="#E8EDF5">projekt.tar.gz</text>
+<text x="545" y="84" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">eine Datei</text>
+<text x="545" y="100" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#C4CAD9">kleiner</text>
+<path d="M170 75 L243 75" stroke="#C4CAD9" stroke-width="1.8" marker-end="url(#pf3)"/>
+<path d="M395 75 L468 75" stroke="#C4CAD9" stroke-width="1.8" marker-end="url(#pf3)"/>
+<text x="207" y="66" text-anchor="middle" font-family="monospace" font-size="11" fill="#E9AE93">tar -c</text>
+<text x="432" y="66" text-anchor="middle" font-family="monospace" font-size="11" fill="#E9AE93">gzip</text>
+<path d="M95 120 L95 140 L545 140 L545 112" fill="none" stroke="#C4CAD9" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#pf3)"/>
+<text x="320" y="160" text-anchor="middle" font-family="monospace" font-size="12" fill="#E9AE93">tar -czf projekt.tar.gz projekt  — beide Vorgänge in einem Aufruf</text>
+</svg>
+<figcaption>tar bündelt, gzip verkleinert. Die Doppelendung erzählt die Reihenfolge. Rot: die Befehle, die du aufrufst; unten die Abkürzung, die du im Alltag tippst. Grau: was gelesen oder erzeugt wird. Gold: das Ergebnis.</figcaption>
+</figure>
+
+<h3 id="tar"><code>tar</code>: bündeln und entpacken</h3>
+<p><strong>Kurz vorweg.</strong> Ein <code>tar</code>-Aufruf besteht aus einer Betriebsart, wahlweise einem Kompressor-Buchstaben und <code>f</code> mit dem Archivnamen direkt dahinter; beim Erstellen folgt am Ende, was hinein soll. Du tippst <code>tar -czf projekt.tar.gz projekt</code>. Labor-Gang: <a href="a103_ue_03-grundlegende-dateiverwaltung.html">Übung 103.3.05</a>.</p>
+<p><strong><code>tar</code></strong> (<em>tape archive</em>, ursprünglich für Magnetbänder) bündelt Dateien und Verzeichnisse samt Rechten, Eigentümer und Zeitstempeln. Jeder Aufruf braucht genau <strong>eine</strong> Betriebsart, <code>-c</code>, <code>-x</code> oder <code>-t</code>, und fast immer <code>-f</code>:</p>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>-c</code></div><div class="legende-text">Archiv erstellen (<em>create</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>-x</code></div><div class="legende-text">Archiv entpacken (<em>extract</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>-t</code></div><div class="legende-text">Inhalt auflisten, ohne zu entpacken (<em>list</em>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>-f DATEI</code></div><div class="legende-text">Name des Archivs (<em>file</em>); der Name folgt <strong>unmittelbar</strong> auf <code>f</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>-z</code></div><div class="legende-text">durch gzip schicken → <code>.tar.gz</code>, kurz <code>.tgz</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>-j</code></div><div class="legende-text">durch bzip2 schicken → <code>.tar.bz2</code>, kurz <code>.tbz</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>-J</code></div><div class="legende-text">durch xz schicken → <code>.tar.xz</code> (großes J)</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-v</code></div><div class="legende-text">jede verarbeitete Datei anzeigen (<em>verbose</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-C VERZ</code></div><div class="legende-text">vorher nach VERZ wechseln, etwa zum Entpacken (großes C) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>--create</code>, <code>--extract</code>, <code>--list</code>, <code>--file=</code>, <code>--verbose</code></div><div class="legende-text">Langformen von <code>-c</code>, <code>-x</code>, <code>-t</code>, <code>-f</code>, <code>-v</code> <span class="merker-erg">Ergänzung</span></div></div></div>
+<p><code>.tar.gz</code> und <code>.tgz</code> meinen dasselbe, ebenso <code>.tar.bz2</code> und <code>.tbz</code>; du schreibst die lange Endung.</p>
+<p><strong>Handgriffe</strong>, etwa um ein Verzeichnis auf einen anderen Rechner zu bringen:</p>
+<ol>
+<li>Archiv erstellen: <code>tar -czf projekt.tar.gz projekt</code>.</li>
+<li>Inhalt prüfen, ohne zu entpacken: <code>tar -tzf projekt.tar.gz</code>.</li>
+<li>Am Ziel entpacken, bei Bedarf in ein anderes Verzeichnis: <code>tar -xzf projekt.tar.gz -C ziel</code>.</li>
+</ol>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tar -cf projekt.tar projekt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l projekt.tar</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 10240 Nov 23 00:26 projekt.tar</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tar -tf projekt.tar</span></span>
+<span class="t-zeile t-aus">projekt/</span>
+<span class="t-zeile t-aus">projekt/texte/</span>
+<span class="t-zeile t-aus">projekt/texte/kap2.txt</span>
+<span class="t-zeile t-aus">projekt/texte/kap1.txt</span>
+<span class="t-zeile t-aus">projekt/.versteckt</span>
+<span class="t-zeile t-aus">projekt/notiz.txt</span>
+<span class="t-zeile t-aus">projekt/brief.txt</span></code></pre></div>
+<ol>
+<li><code>-c</code> erstellt, <code>-f projekt.tar</code> nennt das Archiv, <code>projekt</code> soll hinein.</li>
+<li>Das Archiv ist 10 240 Bytes groß, größer als die Dateien zusammen: <code>tar</code> verkleinert nicht, es füllt auf feste Blockgrößen auf.</li>
+<li><code>-t</code> listet den Inhalt. Die Pfade stehen relativ im Archiv, so wie sie beim Erstellen angegeben wurden.</li>
+</ol>
+<p>Mit <code>-C</code> entpackt <code>tar</code> in ein anderes Verzeichnis:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir wiederher</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tar -xf projekt.tar -C wiederher</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls wiederher/projekt</span></span>
+<span class="t-zeile t-aus">brief.txt</span>
+<span class="t-zeile t-aus">notiz.txt</span>
+<span class="t-zeile t-aus">texte</span></code></pre></div>
+<p><code>-C wiederher</code> lässt <code>tar</code> vorher dorthin wechseln; du selbst bleibst im Arbeitsverzeichnis. Ohne <code>-C</code> entpackt <code>tar</code> ins Arbeitsverzeichnis. <code>-v</code> meldet jede Datei, beim Erstellen, Entpacken und Auflisten; <code>tar -tvf</code> zeigt dazu Rechte, Eigentümer und Größe wie <code>ls -l</code>.</p>
+<p><strong>Mit Kompression</strong> geschehen Archivieren und Komprimieren in einem Aufruf:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tar -czf projekt.tar.gz projekt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tar -cjf projekt.tar.bz2 projekt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tar -cJf projekt.tar.xz projekt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l projekt.tar*</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 10240 Nov 23 00:26 projekt.tar</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna   744 Nov 23 00:26 projekt.tar.bz2</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna   879 Nov 23 00:26 projekt.tar.gz</span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna   592 Nov 23 00:26 projekt.tar.xz</span></code></pre></div>
+<p>Die Doppelendung erzählt die Reihenfolge: erst <code>tar</code>, dann der Kompressor. Zum Auflisten und Entpacken schreibst du denselben Buchstaben: <code>tar -tzf</code>, <code>tar -xzf</code>.</p>
+<p>Eine einzelne Datei holst du heraus, indem du ihren Pfad anhängst, <strong>genau so, wie er im Archiv steht</strong>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tar -xzvf projekt.tar.gz projekt/notiz.txt</span></span>
+<span class="t-zeile t-aus">projekt/notiz.txt</span></code></pre></div>
+<p><code>-v</code> bestätigt, dass nur diese eine Datei herauskam.</p>
+<p><strong>Auf <code>f</code> folgt unmittelbar der Archivname.</strong> Wer die Buchstaben anders ordnet, bekommt ein falsch benanntes Archiv:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tar -cfv falsch.tar projekt</span></span>
+<span class="t-zeile t-aus">tar: falsch.tar: Cannot stat: No such file or directory</span>
+<span class="t-zeile t-aus">tar: Exiting with failure status due to previous errors</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l v</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 10240 Nov 23 00:26 v</span></code></pre></div>
+<p>Hier ist <code>v</code> der Archivname, und <code>falsch.tar</code> gilt als Datei, die hinein soll. <code>tar</code> meldet den Fehler, packt <code>projekt</code> aber trotzdem ein.</p>
+<p>Der Bindestrich vor den Buchstaben darf bei <code>tar</code> fehlen:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>tar -cvf projekt.tar projekt</code></div><div class="legende-text">so tippst du es</div></div><div class="legende-zeile"><div class="legende-ding"><code>tar cvf projekt.tar projekt</code></div><div class="legende-text">alte Form ohne Bindestrich; steht oft in Anleitungen</div></div></div>
+<p>Beide meinen dasselbe, solange <code>f</code> am Ende der Buchstabengruppe steht. Du schreibst <code>f</code> deshalb immer zuletzt.</p>
+<h3 id="cpio"><code>cpio</code>: Archiv aus einer Dateiliste</h3>
+<p><strong>Kurz vorweg.</strong> <strong><code>cpio</code></strong> (<em>copy in, copy out</em>) nimmt <strong>keine</strong> Dateinamen als Argumente. Beim Erstellen liest es die Dateiliste von der Standardeingabe, einen Pfad je Zeile, und schreibt das Archiv auf die Standardausgabe; beim Entpacken liest es das Archiv von der Standardeingabe (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#pipe">103.2 › Pipe und Umleitung</a>). Du tippst <code>find projekt | cpio -o &gt; projekt.cpio</code> und <code>cpio -id &lt; projekt.cpio</code>. Labor-Gang: <a href="a103_ue_03-grundlegende-dateiverwaltung.html">Übung 103.3.07</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>find projekt</code></td>
+<td><strong>Befehl</strong></td>
+<td>liefert die Dateiliste, ein Pfad je Zeile</td>
+<td>ja, den Startpfad</td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td><strong>Pipe</strong></td>
+<td>reicht die Liste an <code>cpio</code> weiter</td>
+<td>nein</td>
+</tr>
+<tr>
+<td><code>cpio -o</code> · <code>cpio -id</code></td>
+<td><strong>Befehl</strong> mit Betriebsart</td>
+<td>erstellt das Archiv · entpackt es</td>
+<td>ja, die Betriebsart</td>
+</tr>
+<tr>
+<td><code>&gt; projekt.cpio</code> · <code>&lt; projekt.cpio</code></td>
+<td><strong>Umleitung</strong></td>
+<td>schreibt das Archiv in die Datei · liest es aus ihr</td>
+<td>ja, den Dateinamen</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="schema">
+<svg viewBox="0 0 680 276" role="img" aria-label="Oben das Erstellen: find projekt liefert die Dateiliste, die Pipe reicht sie an cpio -o weiter, und cpio schreibt das Archiv über &gt; in die Datei projekt.cpio. Unten das Entpacken: cpio -id liest projekt.cpio über &lt; ein und legt die Dateien unter projekt wieder an. In der Mitte die Meldung 3 blocks: Beide cpio-Aufrufe schreiben sie auf die Standardfehlerausgabe, also ins Terminal und nicht ins Archiv.">
+<defs><marker id="pfeil1033cpio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" fill="#C4CAD9">
+<text x="10" y="22">Erstellen:</text>
+<text x="10" y="266">Entpacken:</text>
+</g>
+<g font-family="monospace" font-size="12" fill="#E8EDF5">
+<text x="78" y="22">find projekt | cpio -o &gt; projekt.cpio</text>
+<text x="82" y="266">cpio -id &lt; projekt.cpio</text>
+</g>
+<g font-family="monospace" font-size="13" text-anchor="middle" fill="#E8EDF5">
+<rect x="10" y="34" width="140" height="54" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="80" y="57">find projekt</text>
+<rect x="220" y="34" width="150" height="54" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="295" y="57">cpio -o</text>
+<rect x="470" y="34" width="200" height="204" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="570" y="132">projekt.cpio</text>
+<rect x="220" y="184" width="150" height="54" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="295" y="207">cpio -id</text>
+<rect x="10" y="184" width="140" height="54" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="80" y="207">projekt/…</text>
+<rect x="230" y="116" width="130" height="40" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="295" y="141" font-size="12">3 blocks</text>
+</g>
+<g font-family="sans-serif" font-size="10" text-anchor="middle" fill="#C4CAD9">
+<text x="80" y="78">liefert die Liste</text>
+<text x="295" y="78">baut das Archiv</text>
+<text x="570" y="152">die Archivdatei</text>
+<text x="295" y="228">entpackt</text>
+<text x="80" y="228">Dateien wieder da</text>
+<text x="184" y="54">Liste</text>
+<text x="184" y="76">über |</text>
+<text x="419" y="54">Archiv</text>
+<text x="419" y="76">über &gt;</text>
+<text x="419" y="204">Archiv</text>
+<text x="419" y="226">über &lt;</text>
+<text x="184" y="204">Dateien</text>
+</g>
+<g font-family="sans-serif" font-size="10" text-anchor="end" fill="#C4CAD9">
+<text x="220" y="132">Meldung auf der</text>
+<text x="220" y="145">Standardfehlerausgabe:</text>
+<text x="220" y="158">ins Terminal, nicht ins Archiv</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1033cpio)">
+<line x1="150" y1="61" x2="218" y2="61"/>
+<line x1="370" y1="61" x2="468" y2="61"/>
+<line x1="470" y1="211" x2="372" y2="211"/>
+<line x1="220" y1="211" x2="152" y2="211"/>
+<line x1="295" y1="88" x2="295" y2="114" stroke-dasharray="4 3"/>
+<line x1="295" y1="184" x2="295" y2="158" stroke-dasharray="4 3"/>
+</g>
+</svg>
+<figcaption>Liste und Archiv laufen nur über Pipe und Umleitungen; Dateinamen als Argumente nimmt cpio nicht. Die Meldung 3 blocks geht einen eigenen Weg ins Terminal. Rot: die Befehle, die du aufrufst. Grau: was gelesen oder erzeugt wird. Die Werte stammen aus den Kästen dieses Abschnitts.</figcaption>
+</figure>
+
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>-o</code></div><div class="legende-text"><em>copy-out</em>: Archiv erstellen; die Dateiliste kommt über die Standardeingabe</div></div><div class="legende-zeile"><div class="legende-ding"><code>-i</code></div><div class="legende-text"><em>copy-in</em>: Archiv entpacken; das Archiv kommt über die Standardeingabe</div></div><div class="legende-zeile"><div class="legende-ding"><code>-t</code></div><div class="legende-text">Inhalt auflisten</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-d</code></div><div class="legende-text">beim Entpacken fehlende Verzeichnisse anlegen <span class="merker-plus">Plus</span></div></div></div>
+<p>Jeder Aufruf braucht genau eine der Betriebsarten <code>-o</code>, <code>-i</code> oder <code>-t</code>. <code>-i</code> heißt hier nicht <em>interactive</em> wie bei <code>mv</code> und <code>rm</code>, sondern <em>copy-in</em>.</p>
+<p>Die Liste liefert meist <code>find</code>, denn es gibt jeden Pfad auf einer eigenen Zeile aus:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find projekt | cpio -o &gt; projekt.cpio</span></span>
+<span class="t-zeile t-aus">3 blocks</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cpio -t &lt; projekt.cpio</span></span>
+<span class="t-zeile t-aus">projekt</span>
+<span class="t-zeile t-aus">projekt/texte</span>
+<span class="t-zeile t-aus">projekt/texte/kap2.txt</span>
+<span class="t-zeile t-aus">projekt/texte/kap1.txt</span>
+<span class="t-zeile t-aus">projekt/.versteckt</span>
+<span class="t-zeile t-aus">projekt/notiz.txt</span>
+<span class="t-zeile t-aus">projekt/brief.txt</span>
+<span class="t-zeile t-aus">3 blocks</span></code></pre></div>
+<p><code>&gt;</code> schreibt das Archiv in die Datei; <code>&lt;</code> macht es beim Auflisten zur Standardeingabe. Die Meldung <code>3 blocks</code> (Größe in Blöcken zu 512 Bytes) geht auf die Standardfehlerausgabe (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#kanaele">103.4 › Standardkanäle</a>), nicht ins Archiv.</p>
+<p>Statt <code>find</code> kann <code>ls</code> die Liste liefern, dann aber nur die Namen in einem Verzeichnis:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd projekt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls | cpio -o &gt; ../flach.cpio</span></span>
+<span class="t-zeile t-aus">1 block</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cpio -t &lt; ../flach.cpio</span></span>
+<span class="t-zeile t-aus">brief.txt</span>
+<span class="t-zeile t-aus">notiz.txt</span>
+<span class="t-zeile t-aus">texte</span>
+<span class="t-zeile t-aus">1 block</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd ..</span></span></code></pre></div>
+<p>Im Archiv stehen genau <code>brief.txt</code>, <code>notiz.txt</code> und <code>texte</code>; von <code>texte</code> nur der Verzeichniseintrag, nicht sein Inhalt.</p>
+<p>Beim Entpacken legt <code>cpio</code> fehlende Verzeichnisse nur mit <code>-d</code> an:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find projekt -type f | cpio -o &gt; nurdateien.cpio</span></span>
+<span class="t-zeile t-aus">3 blocks</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir leer-ziel</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd leer-ziel</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cpio -i &lt; ../nurdateien.cpio</span></span>
+<span class="t-zeile t-aus">cpio: projekt/texte/kap2.txt: Cannot open: No such file or directory</span>
+<span class="t-zeile t-aus">cpio: projekt/texte/kap1.txt: Cannot open: No such file or directory</span>
+<span class="t-zeile t-aus">cpio: projekt/.versteckt: Cannot open: No such file or directory</span>
+<span class="t-zeile t-aus">cpio: projekt/notiz.txt: Cannot open: No such file or directory</span>
+<span class="t-zeile t-aus">cpio: projekt/brief.txt: Cannot open: No such file or directory</span>
+<span class="t-zeile t-aus">3 blocks</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cpio -id &lt; ../nurdateien.cpio</span></span>
+<span class="t-zeile t-aus">3 blocks</span></code></pre></div>
+<ol>
+<li><code>-type f</code>: Im Archiv stehen nur Dateien, keine Verzeichnisse.</li>
+<li>In einem leeren Verzeichnis scheitert <code>cpio -i</code> an jeder Datei, weil das Verzeichnis <code>projekt</code> fehlt.</li>
+<li>Mit <code>-d</code> legt <code>cpio</code> die fehlenden Verzeichnisse an. Entpackt wird ins Arbeitsverzeichnis.</li>
+</ol>
+<p><code>cpio -id &lt; archiv.cpio</code> ist deshalb die übliche Form zum Entpacken.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>cpio -i archiv.cpio</code> funktioniert nicht. <code>cpio</code> liest <code>archiv.cpio</code> dann als <strong>Muster</strong> für die Dateien, die es entpacken soll, und wartet auf das Archiv von der Tastatur.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>tar</code> und <code>cpio</code> bündeln, Kompressoren verkleinern <strong>eine</strong> Datei. <code>tar</code>: <code>c</code> erstellt, <code>x</code> entpackt, <code>t</code> listet; <code>f</code> steht direkt vor dem Archivnamen; <code>z</code> gzip, <code>j</code> bzip2, großes <code>J</code> xz. <code>cpio</code> liest Liste und Archiv von der Standardeingabe.</p>
+</blockquote>
+
+<h2 id="dd" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Blockweise kopieren: <code>dd</code></span></h2>
+<p><strong>Kurz vorweg.</strong> <code>dd</code> liest aus der Quelle hinter <code>if=</code> und schreibt in das Ziel hinter <code>of=</code>, in Blöcken der Größe <code>bs=</code>, und hört nach <code>count=</code> Blöcken auf. Ob es Dateien, ein Dateisystem oder eine Partitionstabelle sind, ist ihm gleich. Du tippst etwa <code>dd if=/dev/sda of=mbr.bak bs=512 count=1</code> und liest <code>if=</code> und <code>of=</code> vor dem Absenden zweimal.</p>
+<p>Damit kann <code>dd</code>, was <code>cp</code> nicht kann: eine ganze Platte als <strong>Image</strong> sichern, also als Datei, die einen Datenträger Byte für Byte enthält; den ersten Sektor herausschneiden; einen USB-Stick mit einem Installations-Image beschreiben. Der erste Sektor ist der <strong>MBR (Master Boot Record)</strong>: die ersten 512 Bytes einer Platte mit Startcode und Partitionstabelle (<a href="a102_lt_02-einen-bootmanager-installieren.html#start-bios">102.2 › Start mit BIOS</a>).</p>
+<figure class="schema">
+<svg viewBox="0 0 680 330" role="img" aria-label="Zwei Aufrufe von dd an derselben Quelle platte.img, die nur gelesen wird. Oben: dd if=platte.img of=mbr.bak bs=512 count=1. bs=512 teilt das Image in Blöcke zu 512 Bytes, count=1 nimmt nur den ersten Block; heraus kommt mbr.bak mit 512 Bytes. Unten: dd if=platte.img of=kopie.img bs=4M. bs=4M teilt dasselbe Image in fünf Blöcke zu 4 MiB; ohne count= liest dd bis zum Ende; heraus kommt kopie.img mit 20 MiB.">
+<defs><marker id="pfeil1033dd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="monospace" font-size="12" fill="#E9AE93">
+<text x="10" y="18">dd if=platte.img of=mbr.bak bs=512 count=1</text>
+<text x="10" y="192">dd if=platte.img of=kopie.img bs=4M</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="10" y="40">platte.img (nur gelesen), geteilt in Blöcke zu 512 Bytes: <tspan font-family="monospace" fill="#7FC8A9">bs=512</tspan></text>
+<text x="214" y="137"><tspan font-family="monospace" fill="#7FC8A9">count=1</tspan>: nach einem Block ist Schluss</text>
+<text x="10" y="214">dasselbe Image, geteilt in Blöcke zu 4 MiB: <tspan font-family="monospace" fill="#7FC8A9">bs=4M</tspan>; ohne <tspan font-family="monospace" fill="#7FC8A9">count=</tspan> bis zum Ende</text>
+</g>
+<g fill="none" stroke="#5E6A80" stroke-width="1.5">
+<rect x="60" y="48" width="50" height="36"/>
+<rect x="110" y="48" width="50" height="36"/>
+<rect x="160" y="48" width="50" height="36"/>
+<rect x="210" y="48" width="460" height="36"/>
+</g>
+<g fill="none" stroke="#E8EDF5" stroke-width="2">
+<rect x="10" y="48" width="50" height="36"/>
+<rect x="10" y="222" width="132" height="36"/>
+<rect x="142" y="222" width="132" height="36"/>
+<rect x="274" y="222" width="132" height="36"/>
+<rect x="406" y="222" width="132" height="36"/>
+<rect x="538" y="222" width="132" height="36"/>
+</g>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="35" y="71">1</text>
+<text x="85" y="71" fill="#C4CAD9">2</text>
+<text x="135" y="71" fill="#C4CAD9">3</text>
+<text x="185" y="71" fill="#C4CAD9">4</text>
+<text x="440" y="71" fill="#C4CAD9" font-size="11">… und so weiter bis zum Ende, 20 MiB</text>
+<text x="76" y="245">1</text>
+<text x="208" y="245">2</text>
+<text x="340" y="245">3</text>
+<text x="472" y="245">4</text>
+<text x="604" y="245">5</text>
+</g>
+<g fill="none" stroke="#C9A24B" stroke-width="2">
+<rect x="10" y="114" width="190" height="40" rx="6"/>
+<rect x="250" y="286" width="180" height="40" rx="6"/>
+</g>
+<g font-family="monospace" font-size="12" fill="#E8EDF5">
+<text x="22" y="138">mbr.bak</text>
+<text x="262" y="310">kopie.img</text>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="88" y="138">1 Block, 512 Bytes</text>
+<text x="340" y="310">5 Blöcke, 20 MiB</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1033dd)">
+<line x1="35" y1="84" x2="35" y2="112"/>
+<line x1="340" y1="258" x2="340" y2="284"/>
+</g>
+</svg>
+<figcaption>Oben teilt bs=512 das Image in Blöcke zu 512 Bytes, und count=1 nimmt nur den ersten: den MBR. Unten teilt bs=4M dasselbe Image in fünf Blöcke; ohne count= liest dd bis zum Ende. Rot: der Befehl. Grün: die Werte, die du wählst. Grau: die Quelle, die nur gelesen wird; hell umrandet die Blöcke, die dd kopiert. Gold: das Ergebnis. Die Werte stammen aus den Kästen dieses Abschnitts.</figcaption>
+</figure>
+
+<p>Die Angaben in der Form <code>name=wert</code> heißen <strong>Operanden (operands)</strong>; Bindestriche gibt es nicht:</p>
+<div class="legende"><div class="legende-kopf"><span>Operand</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>if=QUELLE</code></div><div class="legende-text">Eingabe (<em>input file</em>); fehlt es, liest <code>dd</code> von der Standardeingabe</div></div><div class="legende-zeile"><div class="legende-ding"><code>of=ZIEL</code></div><div class="legende-text">Ausgabe (<em>output file</em>); fehlt es, schreibt <code>dd</code> auf die Standardausgabe</div></div><div class="legende-zeile"><div class="legende-ding"><code>bs=N</code></div><div class="legende-text">Blockgröße (<em>block size</em>), etwa <code>512</code>, <code>4K</code>, <code>1M</code>; Vorgabe 512 Bytes</div></div><div class="legende-zeile"><div class="legende-ding"><code>count=N</code></div><div class="legende-text">nur N Blöcke kopieren</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>status=progress</code></div><div class="legende-text">laufend den Fortschritt anzeigen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>conv=ucase</code>, <code>conv=lcase</code></div><div class="legende-text">Text in Groß- bzw. Kleinbuchstaben umwandeln <span class="merker-erg">Ergänzung</span></div></div></div>
+<p><strong>Handgriffe</strong>, um den MBR einer Platte zu sichern:</p>
+<ol>
+<li>Prüfen, welches Gerät welche Platte ist, etwa mit <code>lsblk</code> (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#lsblk">104.1 › lsblk</a>).</li>
+<li><code>sudo dd if=/dev/sda of=mbr.bak bs=512 count=1</code> tippen. <code>sudo</code> führt einen einzelnen Befehl als root aus; normale Benutzer dürfen nicht direkt auf eine Platte zugreifen (Lernziel 110.1, kurz in <a href="a102_lt_01-festplattenaufteilung-planen.html#worum-geht-es">102.1 › Worum geht es?</a>).</li>
+<li>Mit <code>ls -l mbr.bak</code> prüfen, dass die Sicherung genau 512 Bytes groß ist.</li>
+</ol>
+<p>Die Kästen arbeiten statt an <code>/dev/sda</code> an der Image-Datei <code>platte.img</code> (<a href="#worum-geht-es">Lehrbuch und Labor</a>); <code>dd</code> behandelt sie wie eine Platte. Zuerst eine Datei aus Null-Bytes. <code>/dev/zero</code> ist eine Gerätedatei, die beim Lesen endlos Null-Bytes liefert:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd ~/lerntext103</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dd if=/dev/zero of=leer.img bs=1M count=10</span></span>
+<span class="t-zeile t-aus">10+0 records in</span>
+<span class="t-zeile t-aus">10+0 records out</span>
+<span class="t-zeile t-aus">10485760 bytes (10 MB, 10 MiB) copied, 0.00201838 s, 5.2 GB/s</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -lh leer.img</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 10M Nov 23 00:26 leer.img</span></code></pre></div>
+<p>Zehn Blöcke zu 1 MiB, also 10 MiB. <code>10+0 records in</code> heißt: zehn ganze Blöcke gelesen, kein angebrochener; <code>records out</code> zählt das Schreiben, die dritte Zeile nennt Menge und Tempo. Diese Statistik geht auf die Standardfehlerausgabe (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#kanaele">103.4 › Standardkanäle</a>).</p>
+<p>Die MBR-Sicherung, hier am Image:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">file platte.img</span></span>
+<span class="t-zeile t-aus">platte.img: DOS/MBR boot sector; partition 1 : ID=0x83, start-CHS (0x0,32,33), end-CHS (0x1,102,37), startsector 2048, 20480 sectors; partition 2 : ID=0x83, start-CHS (0x1,102,38), end-CHS (0x2,140,10), startsector 22528, 18432 sectors</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dd if=platte.img of=mbr.bak bs=512 count=1</span></span>
+<span class="t-zeile t-aus">1+0 records in</span>
+<span class="t-zeile t-aus">1+0 records out</span>
+<span class="t-zeile t-aus">512 bytes copied, 1.3459e-05 s, 38.0 MB/s</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l mbr.bak</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 anna anna 512 Nov 23 00:26 mbr.bak</span></code></pre></div>
+<p><code>file</code> erkennt den Startsektor mit zwei Partitionen. Ein Block zu 512 Bytes geht von der Quelle ins Ziel; <code>mbr.bak</code> ist genau 512 Bytes groß.</p>
+<p>Ohne <code>count=</code> liest <code>dd</code> bis zum Ende der Quelle. So wird aus einer ganzen Platte ein Image, auf dem Lehrbuch-Rechner etwa mit <code>sudo dd if=/dev/sda of=sda.img bs=4M</code>, das Ziel auf einer anderen Platte:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dd if=platte.img of=kopie.img bs=4M</span></span>
+<span class="t-zeile t-aus">5+0 records in</span>
+<span class="t-zeile t-aus">5+0 records out</span>
+<span class="t-zeile t-aus">20971520 bytes (21 MB, 20 MiB) copied, 0.00516029 s, 4.1 GB/s</span></code></pre></div>
+<p>Fünf Blöcke zu 4 MiB ergeben die 20 MiB des Images. Eine größere Blockgröße macht das Kopieren großer Datenmengen schneller.</p>
+<p><strong><code>status=progress</code></strong> meldet laufend den Stand; die erste Zeile wird im Terminal an Ort und Stelle aktualisiert:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">$ dd if=/dev/zero of=gross.img bs=1M count=3000 status=progress
+2973761536 bytes (3.0 GB, 2.8 GiB) copied, 1 s, 3.0 GB/s
+3000+0 records in
+3000+0 records out
+3145728000 bytes (3.1 GB, 2.9 GiB) copied, 1.12331 s, 2.8 GB/s
+</pre></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>dd</code> fragt nicht nach. Vertauschte <code>if=</code> und <code>of=</code> überschreiben die Quelle. Ein falscher Gerätename (<code>/dev/sdb</code> statt <code>/dev/sdc</code>) zerstört die falsche Platte. Vor jedem <code>dd</code> auf ein Gerät mit <code>lsblk</code> prüfen, welches Gerät welches ist.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="conv-ucase-und-mbr-zurueckspielen-ergaenzung"><code>conv=ucase</code> und MBR zurückspielen <span class="merker-erg">Ergänzung</span></h3>
+<p><code>conv=ucase</code> wandelt Text in Großbuchstaben um. <code>skip=</code> überspringt Blöcke am Anfang der Eingabe, mit <code>bs=1</code> einzelne Bytes. <code>2&gt;/dev/null</code> blendet die Statistik aus (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#umleiten">103.4 › Umleiten</a>), <code>echo</code> am Ende setzt den Zeilenumbruch:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo ABCDEFGHIJ &gt; buchst.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dd if=buchst.txt bs=1 skip=3 count=4 2&gt;/dev/null; echo</span></span>
+<span class="t-zeile t-aus">DEFG</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;hallo welt&quot; | dd conv=ucase 2&gt;/dev/null</span></span>
+<span class="t-zeile t-aus">HALLO WELT</span></code></pre></div>
+<p>Ein gesicherter MBR wird mit vertauschten Rollen zurückgespielt: <code>sudo dd if=mbr.bak of=/dev/sda bs=512 count=1</code>. Schreibt <code>dd</code> in eine <strong>Datei</strong>, die größer bleiben soll als das Geschriebene, braucht es <code>conv=notrunc</code>; sonst kürzt <code>dd</code> sie hinter dem letzten Block. Ein Gerät lässt sich nicht kürzen. Labor-Gang: <a href="a103_ue_03-grundlegende-dateiverwaltung.html">Übung 103.3.08</a>.</p>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>cp -r quelle ziel</code> zweimal ausführen.</strong> — Beim zweiten Mal landet die Kopie als <code>ziel/quelle</code> im Ziel.</li>
+<li><strong>Verzeichnis ohne <code>-r</code> kopieren oder löschen.</strong> — <code>cp</code> meldet <code>-r not specified; omitting directory</code>, <code>rm</code> meldet <code>Is a directory</code>.</li>
+<li><strong>Mehrere Quellen, das letzte Argument ist kein Verzeichnis.</strong> — <code>cp a b c</code> meldet <code>target 'c' is not a directory</code>.</li>
+<li><strong><code>rmdir</code> auf ein volles Verzeichnis.</strong> — <code>Directory not empty</code>; volle Verzeichnisse löscht <code>rm -r</code>.</li>
+<li><strong><code>ls -l verzeichnis</code> statt <code>ls -ld verzeichnis</code>.</strong> — Man sieht den Inhalt statt des Verzeichnisses selbst.</li>
+<li><strong><code>*</code> für „alle Dateien“ halten.</strong> — Versteckte Dateien fehlen, etwa bei <code>cp -r quelle/* ziel</code>.</li>
+<li><strong><code>?</code> als „beliebig viele“ lesen.</strong> — <code>a?.log</code> trifft <code>a1.log</code>, nicht <code>a10.log</code>.</li>
+<li><strong><code>find -name *.log</code> ohne Anführungszeichen.</strong> — Die Shell löst das Muster vorher auf: Fehlermeldung oder falsches Ergebnis.</li>
+<li><strong><code>find -mtime 7</code> für „in den letzten sieben Tagen“.</strong> — Getroffen wird nur, was 7 bis 8 Tage alt ist; richtig ist <code>-mtime -7</code>.</li>
+<li><strong><code>find -size -1M</code> für „kleiner als 1 MiB“.</strong> — Trifft nur leere Dateien; richtig ist <code>-size -1024k</code>.</li>
+<li><strong><code>ctime</code> als Erstellungszeit lesen.</strong> — Es ist die letzte Änderung der Verwaltungsdaten.</li>
+<li><strong><code>-o</code> mit einer Aktion nur am Ende.</strong> — Die Aktion gilt nur für die rechte Seite.</li>
+<li><strong><code>gzip datei</code> und das Original vermissen.</strong> — Die Kompressoren ersetzen die Datei.</li>
+<li><strong><code>tar -cfv archiv.tar …</code>.</strong> — Das Archiv heißt dann <code>v</code>.</li>
+<li><strong><code>cpio -i archiv.cpio</code>.</strong> — Das Archiv gehört auf die Standardeingabe: <code>cpio -id &lt; archiv.cpio</code>.</li>
+<li><strong><code>ls | cpio -o</code> für einen ganzen Baum.</strong> — Unterverzeichnisse kommen leer ins Archiv; für Bäume <code>find</code>.</li>
+<li><strong><code>if=</code> und <code>of=</code> vertauschen.</strong> — <code>dd</code> überschreibt ohne Frage die Quelle.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu zwei Sätze:</p>
+<ul>
+<li><strong>Gleicher Buchstabe, anderer Befehl:</strong> <code>-i</code> fragt bei <code>mv</code> und <code>rm</code>, entpackt aber bei <code>cpio</code>; <code>-f</code> heißt bei <code>rm</code> „nie fragen“, bei <code>tar</code> „Archivdatei“. Lerne jede Option mit ihrem Befehl.</li>
+<li><strong>Genaue Schreibweisen:</strong> das Muster nach <code>-name</code> in Anführungszeichen, <code>-mtime -7</code> für „jünger als sieben Tage“, großes <code>-J</code> für xz.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Textströme mit Filtern verarbeiten</div></a><a class="blatt blatt--weiter" href="a103_lt_04-streams-pipes-und-umleitungen.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Streams, Pipes und Umleitungen</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#ls">Auflisten und Dateityp erkennen: ls, Pfade und file</a><a href="#ls-was-in-einem-verzeichnis-liegt" class="stufe3">ls: was in einem Verzeichnis liegt</a><a href="#pfade" class="stufe3">Pfade: wo eine Datei liegt</a><a href="#die-lange-liste-ls-l" class="stufe3">Die lange Liste: ls -l</a><a href="#weitere-optionen-von-ls" class="stufe3">Weitere Optionen von ls</a><a href="#file" class="stufe3">file: der Typ steht im Inhalt</a><a href="#anlegen">Anlegen: touch und mkdir</a><a href="#touch" class="stufe3">touch: leere Datei anlegen, Zeitstempel setzen</a><a href="#mkdir" class="stufe3">mkdir: Verzeichnisse anlegen</a><a href="#globbing">Globbing: Platzhalter, die die Shell auflöst</a><a href="#cp-mv">Kopieren und verschieben: cp und mv</a><a href="#cp" class="stufe3">cp: kopieren</a><a href="#mv" class="stufe3">mv: verschieben und umbenennen</a><a href="#loeschen">Löschen: rm und rmdir</a><a href="#rm" class="stufe3">rm: Dateien und Verzeichnisse löschen</a><a href="#rmdir" class="stufe3">rmdir: leere Verzeichnisse löschen</a><a href="#find">find: Dateien suchen und bearbeiten</a><a href="#find-name" class="stufe3">Nach Name</a><a href="#find-typ" class="stufe3">Nach Typ und Größe</a><a href="#nach-zeit" class="stufe3">Nach Zeit</a><a href="#find-verknuepfen" class="stufe3">Tests verknüpfen und die Tiefe begrenzen</a><a href="#find-aktionen" class="stufe3">Aktionen: mit den Treffern etwas tun</a><a href="#komprimieren">Komprimieren: gzip, bzip2, xz</a><a href="#archivieren">Archivieren: tar und cpio</a><a href="#tar" class="stufe3">tar: bündeln und entpacken</a><a href="#cpio" class="stufe3">cpio: Archiv aus einer Dateiliste</a><a href="#dd">Blockweise kopieren: dd</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Kein Papierkorb</b><span><code>rm</code>, <code>cp</code> und <code>mv</code> handeln ohne Rückfrage; <code>mv -i</code> und <code>rm -i</code> fragen.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b><code>cp -r</code> hängt vom Ziel ab</b><span>vorhandenes Verzeichnis: Kopie hinein; fehlendes: Kopie wird zum Ziel.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Globbing macht die Shell</b><span>der Befehl sieht nur fertige Namen; versteckte Dateien nur mit Punkt.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b><code>find</code> prüft und handelt</b><span>Name, Typ, Größe, Zeit als Tests; <code>-exec</code>, <code>-ok</code> und <code>-delete</code> als Aktionen.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Bündeln und verkleinern sind getrennt</b><span><code>tar</code> und <code>cpio</code> bündeln, <code>gzip</code>, <code>bzip2</code>, <code>xz</code> verkleinern eine Datei.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b><code>dd</code> kopiert Blöcke</b><span>ohne Rücksicht auf Dateien; <code>if=</code> und <code>of=</code> vor dem Absenden zweimal lesen.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding"><code>ls -a</code></div><div class="legende-text">„zeigt auch versteckte Dateien"</div></div><div class="legende-zeile"><div class="legende-ding"><code>file</code></div><div class="legende-text">„bestimmt den Typ aus dem Inhalt"</div></div><div class="legende-zeile"><div class="legende-ding"><code>touch</code></div><div class="legende-text">„legt eine leere Datei an oder setzt den Zeitstempel auf jetzt"</div></div><div class="legende-zeile"><div class="legende-ding"><code>mkdir -p</code></div><div class="legende-text">„legt fehlende Elternverzeichnisse mit an"</div></div><div class="legende-zeile"><div class="legende-ding"><code>cp -r</code></div><div class="legende-text">„kopiert Verzeichnisse rekursiv"</div></div><div class="legende-zeile"><div class="legende-ding"><code>rmdir</code></div><div class="legende-text">„löscht nur leere Verzeichnisse"</div></div><div class="legende-zeile"><div class="legende-ding"><code>?</code> im Glob</div><div class="legende-text">„genau ein Zeichen"</div></div><div class="legende-zeile"><div class="legende-ding"><code>[!abc]</code></div><div class="legende-text">„ein Zeichen, das nicht a, b oder c ist"</div></div><div class="legende-zeile"><div class="legende-ding"><code>find -mtime +7</code></div><div class="legende-text">„vor mehr als sieben Tagen geändert"</div></div><div class="legende-zeile"><div class="legende-ding"><code>find -exec … {} \;</code></div><div class="legende-text">„führt den Befehl für jeden Treffer aus"</div></div><div class="legende-zeile"><div class="legende-ding"><code>tar -tf</code></div><div class="legende-text">„listet den Inhalt, ohne zu entpacken"</div></div><div class="legende-zeile"><div class="legende-ding"><code>tar -J</code></div><div class="legende-text">„komprimiert mit xz"</div></div><div class="legende-zeile"><div class="legende-ding"><code>gunzip</code></div><div class="legende-text">„entpackt eine .gz-Datei und ersetzt sie"</div></div><div class="legende-zeile"><div class="legende-ding"><code>cpio -id</code></div><div class="legende-text">„entpackt von der Standardeingabe und legt Verzeichnisse an"</div></div><div class="legende-zeile"><div class="legende-ding"><code>dd bs=512 count=1</code></div><div class="legende-text">„kopiert genau den ersten Sektor"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

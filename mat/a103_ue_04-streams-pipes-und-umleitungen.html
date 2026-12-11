@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-5)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Streams, Pipes und Umleitungen · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_103.html">Bereich 103</a><span>›</span>Streams, Pipes und Umleitungen</nav><p class="auftakt-etikett">Übungen · Bereich 103</p><h1 class="auftakt-titel">Streams, Pipes und Umleitungen</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Umgebung</dt><dd>OrbStack-Maschine <code>lpic-deb</code> (Debian)</dd></div><div class="auftakt-fakt"><dt>Syllabus</dt><dd>103.4 Streams, Pipes und Umleitungen</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>8 Aufgaben</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 103: GNU- und Unix-Befehle</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 103</div><a href="../Bereich_103.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext"><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_lt_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_lt_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_lt_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_lt_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ka_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ka_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ka_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ka_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ka_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ka_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ka_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ka_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen" open><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ue_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ue_04-streams-pipes-und-umleitungen.html" class="hier">Streams, Pipes und Umleitungen</a><a href="a103_ue_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ue_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ue_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">16</span></summary><div class="nav-gruppe-inhalt"><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level1.html">Auf der Kommandozeile arbeiten – Level 1</a><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level2.html">Auf der Kommandozeile arbeiten – Level 2</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level1.html">Textströme mit Filtern verarbeiten – Level 1</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level2.html">Textströme mit Filtern verarbeiten – Level 2</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level1.html">Grundlegende Dateiverwaltung – Level 1</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level2.html">Grundlegende Dateiverwaltung – Level 2</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level1.html">Streams, Pipes und Umleitungen – Level 1</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level2.html">Streams, Pipes und Umleitungen – Level 2</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level1.html">Prozesse erzeugen, überwachen und beenden – Level 1</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level2.html">Prozesse erzeugen, überwachen und beenden – Level 2</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level1.html">Prozess-Prioritäten ändern – Level 1</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level2.html">Prozess-Prioritäten ändern – Level 2</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level1.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 1</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level2.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 2</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level1.html">Grundlegende Dateibearbeitung – Level 1</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level2.html">Grundlegende Dateibearbeitung – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><p class="filter-legende erg-hinweis">1 Aufgabe zu <span class="merker-erg">Ergänzung</span>-Stoff (weder Lernziel noch LPI-Lernmaterial) sind hier ausgeblendet.</p><blockquote>
+<p><strong>Einrichtung.</strong> Alle Aufgaben laufen als gewöhnlicher Benutzer in zwei Arbeitsverzeichnissen; am System ändert sich nichts. Die Befehle einfach abtippen: <code>mkdir -p</code> und <code>cd</code> legen ein Verzeichnis an und wechseln hinein (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#anlegen">103.3 › mkdir</a>), <code>echo -e</code> schreibt Zeilen mit <code>\n</code> als Zeilenumbruch (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#echo">103.1 › echo</a>), <code>chmod +x</code> macht ein Skript ausführbar (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#chmod">104.5 › chmod</a>), <code>touch</code> legt leere Dateien an (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#touch">103.3 › touch</a>).</p>
+<p><strong>Für die Beispiele des <a href="a103_lt_04-streams-pipes-und-umleitungen.html">Lerntexts</a></strong> legt der erste Block die kleinen Dateien an:</p>
+<p><code>bash
+mkdir -p ~/lerntext104 &amp;&amp; cd ~/lerntext104
+echo da &gt; da.txt
+echo -e 'kirsche\napfel\nbanane' &gt; obst.txt
+echo -e '#!/bin/bash\necho "normal"\necho "Fehler: etwas fehlt" &gt;&amp;2' &gt; meld.sh
+chmod +x meld.sh
+echo -e 'eins.txt\nzwei.txt\ndrei.txt' &gt; liste.txt
+mkdir xargs-find
+touch xargs-find/anderer.log "xargs-find/mein bericht.log"</code></p>
+<p><strong>Für die Aufgaben</strong> dient ein eigenes Verzeichnis. Das Skript <code>pruefe.sh</code> schreibt absichtlich auf beide Kanäle — zwei Zeilen auf stdout, eine Fehlermeldung von <code>ls</code> und eine Warnung über <code>&gt;&amp;2</code> auf stderr, dazu eine Trefferzeile von <code>ls</code> auf stdout. <code>cat &gt; datei &lt;&lt;EOF</code> schreibt alle Zeilen bis <code>EOF</code> in die Datei, ein Here-Document (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#here-document">103.4 › Here-Document</a>):</p>
+<p>```bash
+mkdir -p ~/labor104 &amp;&amp; cd ~/labor104
+cat &gt; pruefe.sh &lt;&lt;EOF</p>
+<h1 id="bin-bash">!/bin/bash</h1>
+<p>echo "Pruefung startet"
+ls /etc/hostname /gibtsnicht
+echo "Warnung: Speicher knapp" &gt;&amp;2
+echo "Pruefung beendet"
+EOF
+chmod +x pruefe.sh
+echo -e 'alpha\nbeta\ngamma' &gt; namen.txt
+cat &gt; konten.txt &lt;&lt;EOF
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+sync:x:4:65534:sync:/bin:/bin/sync
+anna:x:1000:1000:Anna:/home/anna:/bin/bash
+bernd:x:1001:1001:Bernd:/home/bernd:/bin/bash
+EOF
+mkdir -p daten
+echo -e 'a\nb' &gt; "daten/Rechnung Mai.txt"
+echo -e 'a\nb\nc' &gt; "daten/Rechnung Juni.txt"
+echo x &gt; daten/notiz.txt
+```</p>
+<p><code>konten.txt</code> ist wie <code>/etc/passwd</code> aufgebaut: sieben Felder, getrennt durch Doppelpunkte, das letzte ist die Anmelde-Shell.</p>
+<p><strong>Die Labor-Gänge des Lerntexts stehen hier:</strong> Ergebnis und Fehler trennen (103.4.01), ein Protokoll über mehrere Läufe (103.4.02), die Reihenfolge von <code>2&gt;&amp;1</code> sichtbar machen (103.4.03), was durch die Pipe kommt (103.4.05), ein Zwischenstand mit <code>tee</code> (103.4.06), <code>xargs</code> mit Platzhalter (103.4.07) und mit Leerzeichen im Namen (103.4.08), ein Archiv mit Datum im Namen (103.4.09).
+Echte Ausgaben als Terminal-Sitzung zeigen die Aufgaben 103.4.01 bis 103.4.03 und 103.4.05 bis 103.4.09. Sie stammen aus derselben kleinen Laborumgebung wie die Kästen des Lerntexts (Ubuntu mit Bash 5.1, GNU coreutils 8.32 und findutils 4.8.0), nicht von <code>lpic-deb</code>. Aufgabe 103.4.04 zeigt die Sitzung als Abschrift des Bildschirms, weil ein Here-Document über mehrere Zeilen getippt wird.
+Das Labor heißt manches anders als der Lehrbuch-Rechner im Lerntext (Konto <code>anna</code> statt <code>BENUTZER</code>, Arbeitsverzeichnisse <code>~/lerntext104</code> und <code>~/labor104</code>, englische Meldungen, <code>echo -e</code> als Lieferant kleiner Listen); die Übersetzung steht im <a href="a103_lt_04-streams-pipes-und-umleitungen.html#worum-geht-es">Lerntext</a>. Datum und Uhrzeiten weichen bei dir ab.</p>
+</blockquote>
+<hr>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 103.4.01 [Easy]: Ergebnis und Fehler trennen</h3><p><strong>Umgebung:</strong> OrbStack-Maschine <code>lpic-deb</code>, Verzeichnis <code>~/labor104</code></p>
+<p>Rufe <code>ls /etc/hostname /gibtsnicht</code> so auf, dass das Ergebnis in <code>ok.txt</code> und die Fehlermeldung in <code>fehler.txt</code> landet. Am Bildschirm soll nichts erscheinen. Zeige danach beide Dateien an.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Zwei Umleitungen in einer Zeile — eine ohne Nummer (oder mit 1), eine mit der Nummer des Fehlerkanals.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc/hostname /gibtsnicht &gt; ok.txt 2&gt; fehler.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat ok.txt</span></span>
+<span class="t-zeile t-aus">/etc/hostname</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat fehler.txt</span></span>
+<span class="t-zeile t-aus">ls: cannot access '/gibtsnicht': No such file or directory</span></code></pre></div>
+
+<p>Die Reihenfolge der beiden Umleitungen ist hier gleichgültig, weil keine von der anderen abhängt — <code>2&gt; fehler.txt &gt; ok.txt</code> wirkt genauso. Erst <code>2&gt;&amp;1</code> macht die Reihenfolge bedeutsam (Aufgabe 103.4.03).</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 103.4.02 [Medium]: Protokoll über mehrere Läufe</h3><p><strong>Umgebung:</strong> OrbStack-Maschine <code>lpic-deb</code>, Verzeichnis <code>~/labor104</code></p>
+<p>Führe <code>./pruefe.sh</code> zweimal hintereinander aus. Beide Läufe sollen <strong>vollständig</strong> — normale Ausgaben und Fehler — in <code>protokoll.log</code> landen, ohne dass der zweite Lauf den ersten überschreibt. Prüfe anschließend die Zeilenzahl.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Der doppelte Pfeil für stdout, dahinter die Duplizierung von Kanal 2. Ein Lauf erzeugt fünf Zeilen.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./pruefe.sh &gt;&gt; protokoll.log 2&gt;&amp;1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./pruefe.sh &gt;&gt; protokoll.log 2&gt;&amp;1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">wc -l protokoll.log</span></span>
+<span class="t-zeile t-aus">10 protokoll.log</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">head -n 5 protokoll.log</span></span>
+<span class="t-zeile t-aus">Pruefung startet</span>
+<span class="t-zeile t-aus">ls: cannot access '/gibtsnicht': No such file or directory</span>
+<span class="t-zeile t-aus">/etc/hostname</span>
+<span class="t-zeile t-aus">Warnung: Speicher knapp</span>
+<span class="t-zeile t-aus">Pruefung beendet</span></code></pre></div>
+
+<p>Zehn Zeilen: zweimal fünf. Die Fehlermeldung von <code>ls</code> steht vor <code>/etc/hostname</code>, weil <code>ls</code> fehlende Argumente meldet, bevor es die Liste ausgibt.</p>
+<p>Typische Fehlversuche: <code>&gt;</code> statt <code>&gt;&gt;</code> (nur fünf Zeilen) und <code>2&gt;&amp;1 &gt;&gt; protokoll.log</code> (die drei stdout-Zeilen in der Datei, die zwei stderr-Zeilen am Bildschirm).</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 103.4.03 [Medium]: Die Reihenfolge sichtbar machen</h3><p><strong>Umgebung:</strong> OrbStack-Maschine <code>lpic-deb</code>, Verzeichnis <code>~/labor104</code></p>
+<p>Führe <code>./pruefe.sh</code> einmal mit <code>&gt; a.log 2&gt;&amp;1</code> und einmal mit <code>2&gt;&amp;1 &gt; b.log</code> aus. Vergleiche, was am Bildschirm erscheint und was in den beiden Dateien steht, und erkläre den Unterschied.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Die Shell liest Umleitungen von links nach rechts. Notiere nach jeder einzelnen Umleitung, wohin Kanal 1 und Kanal 2 gerade zeigen.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./pruefe.sh &gt; a.log 2&gt;&amp;1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat a.log</span></span>
+<span class="t-zeile t-aus">Pruefung startet</span>
+<span class="t-zeile t-aus">ls: cannot access '/gibtsnicht': No such file or directory</span>
+<span class="t-zeile t-aus">/etc/hostname</span>
+<span class="t-zeile t-aus">Warnung: Speicher knapp</span>
+<span class="t-zeile t-aus">Pruefung beendet</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./pruefe.sh 2&gt;&amp;1 &gt; b.log</span></span>
+<span class="t-zeile t-aus">ls: cannot access '/gibtsnicht': No such file or directory</span>
+<span class="t-zeile t-aus">Warnung: Speicher knapp</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat b.log</span></span>
+<span class="t-zeile t-aus">Pruefung startet</span>
+<span class="t-zeile t-aus">/etc/hostname</span>
+<span class="t-zeile t-aus">Pruefung beendet</span></code></pre></div>
+
+<p>Beim ersten Aufruf erscheint nichts am Bildschirm: Alles steht in <code>a.log</code>. Beim zweiten erscheinen die beiden stderr-Zeilen am Bildschirm, und <code>b.log</code> enthält nur die drei stdout-Zeilen.</p>
+<table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>zuerst</th>
+<th>dann</th>
+<th>stderr landet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&gt; a.log 2&gt;&amp;1</code></td>
+<td>1 → a.log</td>
+<td>2 → wohin 1 zeigt = a.log</td>
+<td>in der Datei</td>
+</tr>
+<tr>
+<td><code>2&gt;&amp;1 &gt; b.log</code></td>
+<td>2 → wohin 1 zeigt = Terminal</td>
+<td>1 → b.log</td>
+<td>am Bildschirm</td>
+</tr>
+</tbody>
+</table></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 103.4.05 [Medium]: Was durch die Pipe kommt</h3><p><strong>Umgebung:</strong> OrbStack-Maschine <code>lpic-deb</code>, Verzeichnis <code>~/labor104</code></p>
+<p>Zähle mit <code>wc -l</code> die Zeilen, die <code>./pruefe.sh</code> ausgibt — einmal nur stdout, einmal stdout und stderr zusammen, einmal <strong>nur</strong> stderr. Erkläre jeweils, was am Bildschirm zusätzlich erscheint.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Für „nur stderr" muss stderr in die Pipe und stdout weg. Die Reihenfolge der beiden Umleitungen ist dabei entscheidend.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./pruefe.sh | wc -l</span></span>
+<span class="t-zeile t-aus">ls: cannot access '/gibtsnicht': No such file or directory</span>
+<span class="t-zeile t-aus">Warnung: Speicher knapp</span>
+<span class="t-zeile t-aus">3</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./pruefe.sh 2&gt;&amp;1 | wc -l</span></span>
+<span class="t-zeile t-aus">5</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./pruefe.sh 2&gt;&amp;1 &gt;/dev/null | wc -l</span></span>
+<span class="t-zeile t-aus">2</span></code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>gezählt</th>
+<th>am Bildschirm zusätzlich</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>| wc -l</code></td>
+<td>3 stdout-Zeilen</td>
+<td>die 2 stderr-Zeilen, die an der Pipe vorbeilaufen</td>
+</tr>
+<tr>
+<td><code>2&gt;&amp;1 | wc -l</code></td>
+<td>alle 5</td>
+<td>nichts</td>
+</tr>
+<tr>
+<td><code>2&gt;&amp;1 &gt;/dev/null | wc -l</code></td>
+<td>nur die 2 stderr-Zeilen</td>
+<td>nichts</td>
+</tr>
+</tbody>
+</table>
+<p>Die dritte Zeile nutzt die Reihenfolge-Regel bewusst: <code>2&gt;&amp;1</code> setzt stderr auf die Pipe (das aktuelle Ziel von stdout; die Pipe steht da schon, Schritt C vor Schritt D im <a href="a103_lt_04-streams-pipes-und-umleitungen.html#ablauf">Gesamtbild</a>), danach wird stdout nach <code>/dev/null</code> umgelenkt. So lassen sich Fehlermeldungen gezielt durch eine Pipe schicken.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 103.4.06 [Medium]: Häufigkeitsliste mit Zwischenstand</h3><p><strong>Umgebung:</strong> OrbStack-Maschine <code>lpic-deb</code>, Verzeichnis <code>~/labor104</code>, Datei <code>konten.txt</code></p>
+<p>Ermittle, wie viele Konten in <code>konten.txt</code> jede Anmelde-Shell verwenden, absteigend nach Häufigkeit. Halte dabei die <strong>sortierte, noch nicht gezählte</strong> Liste der Shells in <code>shells_sortiert.txt</code> fest — ohne die Pipeline zu unterbrechen.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Die Kette <code>cut | sort | uniq -c | sort -nr</code> aus <a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#cut">103.2 › cut</a>, dazu ein Glied, das speichert und weiterreicht. An welcher Stelle steht der gewünschte Zwischenstand?</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cut -d: -f7 konten.txt | sort | tee shells_sortiert.txt | uniq -c | sort -nr</span></span>
+<span class="t-zeile t-aus">      3 /bin/bash</span>
+<span class="t-zeile t-aus">      2 /usr/sbin/nologin</span>
+<span class="t-zeile t-aus">      1 /bin/sync</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat shells_sortiert.txt</span></span>
+<span class="t-zeile t-aus">/bin/bash</span>
+<span class="t-zeile t-aus">/bin/bash</span>
+<span class="t-zeile t-aus">/bin/bash</span>
+<span class="t-zeile t-aus">/bin/sync</span>
+<span class="t-zeile t-aus">/usr/sbin/nologin</span>
+<span class="t-zeile t-aus">/usr/sbin/nologin</span></code></pre></div>
+
+<p><code>tee</code> steht direkt hinter <code>sort</code>: Dort fließt die sortierte, ungezählte Liste vorbei. Stünde es am Ende, enthielte die Datei die fertige Häufigkeitsliste.</p>
+<p>Der typische Fehlversuch ist eine Umleitung mitten in der Kette — <code>… | sort &gt; shells_sortiert.txt | uniq -c</code> gibt nichts aus, weil der Strom in der Datei endet und <code>uniq</code> eine leere Eingabe bekommt.</p>
+<p>Mit der echten Datei: <code>cut -d: -f7 /etc/passwd | …</code> — die Zahlen hängen dann vom System ab.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 103.4.07 [Hard]: Verzeichnisse aus einer Namensliste</h3><p><strong>Umgebung:</strong> OrbStack-Maschine <code>lpic-deb</code>, Verzeichnis <code>~/labor104</code>, Datei <code>namen.txt</code></p>
+<p>Lege für jeden Namen in <code>namen.txt</code> die Verzeichnisstruktur <code>projekte/&lt;name&gt;/doc</code> an — mit <code>xargs</code> und <strong>einer</strong> Befehlszeile, ohne Schleife.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Der Name steht nicht am Ende des Befehls, sondern mitten im Pfad. Dafür braucht <code>xargs</code> einen Platzhalter. Die Liste kommt über eine Eingabeumleitung.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">xargs -I {} mkdir -p projekte/{}/doc &lt; namen.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find projekte | sort</span></span>
+<span class="t-zeile t-aus">projekte</span>
+<span class="t-zeile t-aus">projekte/alpha</span>
+<span class="t-zeile t-aus">projekte/alpha/doc</span>
+<span class="t-zeile t-aus">projekte/beta</span>
+<span class="t-zeile t-aus">projekte/beta/doc</span>
+<span class="t-zeile t-aus">projekte/gamma</span>
+<span class="t-zeile t-aus">projekte/gamma/doc</span></code></pre></div>
+
+<p><code>-I {}</code> startet <code>mkdir</code> je Zeile einmal und setzt die Zeile an die Stelle von <code>{}</code>. <code>-p</code> legt <code>projekte</code> und das Namensverzeichnis gleich mit an.</p>
+<p>Ohne <code>-I</code> hängt <code>xargs</code> alle Namen ans <strong>Ende</strong> an: <code>xargs mkdir -p projekte/doc &lt; namen.txt</code> ergäbe <code>mkdir -p projekte/doc alpha beta gamma</code> — vier Verzeichnisse an falscher Stelle. Gleichwertig mit Pipe: <code>cat namen.txt | xargs -I {} mkdir -p projekte/{}/doc</code>.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 103.4.08 [Hard]: Zeilen zählen trotz Leerzeichen im Namen</h3><p><strong>Umgebung:</strong> OrbStack-Maschine <code>lpic-deb</code>, Verzeichnis <code>~/labor104</code>, Verzeichnis <code>daten</code></p>
+<p>Zähle mit <code>find</code>, <code>xargs</code> und <code>wc -l</code> die Zeilen aller <code>.txt</code>-Dateien unter <code>daten</code>. Zwei der Dateien haben ein Leerzeichen im Namen. Zeige zuerst, woran die naive Form scheitert, dann die robuste.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Das Problem ist das Trennzeichen zwischen den Namen, die <code>find</code> an <code>xargs</code> übergibt. Es gibt ein Zeichen, das in keinem Dateinamen vorkommen kann.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -name "*.txt" | xargs wc -l</span></span>
+<span class="t-zeile t-aus">wc: daten/Rechnung: No such file or directory</span>
+<span class="t-zeile t-aus">wc: Mai.txt: No such file or directory</span>
+<span class="t-zeile t-aus">wc: daten/Rechnung: No such file or directory</span>
+<span class="t-zeile t-aus">wc: Juni.txt: No such file or directory</span>
+<span class="t-zeile t-aus">1 daten/notiz.txt</span>
+<span class="t-zeile t-aus">1 total</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">find daten -name "*.txt" -print0 | xargs -0 wc -l</span></span>
+<span class="t-zeile t-aus"> 2 daten/Rechnung Mai.txt</span>
+<span class="t-zeile t-aus"> 3 daten/Rechnung Juni.txt</span>
+<span class="t-zeile t-aus"> 1 daten/notiz.txt</span>
+<span class="t-zeile t-aus"> 6 total</span></code></pre></div>
+
+<p>In der naiven Form zerlegt <code>xargs</code> jeden Namen am Leerzeichen in zwei Argumente, die es nicht gibt. <code>-print0</code> trennt mit Null-Bytes, <code>xargs -0</code> liest genau das.</p>
+<p>Ohne Pipe gleichwertig: <code>find daten -name "*.txt" -exec wc -l {} +</code>. Die Reihenfolge der Dateien folgt dem Verzeichnis, nicht dem Alphabet.</p></div></details></div></article>
+<article class="karte karte--uebung"><div class="karte-koerper"><h3 class="uebung-titel">Aufgabe 103.4.09 [Hard]: Sicherung mit Datum im Namen</h3><p><strong>Umgebung:</strong> OrbStack-Maschine <code>lpic-deb</code>, Verzeichnis <code>~/labor104</code></p>
+<p>Packe <code>daten</code> in ein gzip-komprimiertes Archiv, dessen Name das heutige Datum enthält, etwa <code>sicherung-2026-11-16.tar.gz</code>. Speichere danach die Zahl der Einträge im Archiv in einer Variablen <code>anzahl</code> und gib einen Satz damit aus. Das Datum soll nicht von Hand getippt werden.</p></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Zweimal Befehlssubstitution: einmal mit <code>date +%F</code> im Dateinamen, einmal mit <code>tar -tzf … | wc -l</code> in der Zuweisung.</p></div></details><details data-rolle="loesung"><summary>Lösung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tar -czf sicherung-$(date +%F).tar.gz daten</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls sicherung-*</span></span>
+<span class="t-zeile t-aus">sicherung-2026-11-23.tar.gz</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">anzahl=$(tar -tzf sicherung-$(date +%F).tar.gz | wc -l)</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo "Archiv enthält $anzahl Einträge"</span></span>
+<span class="t-zeile t-aus">Archiv enthält 4 Einträge</span></code></pre></div>
+
+<p>Vier Einträge: das Verzeichnis <code>daten/</code> und die drei Dateien. Die Befehlssubstitution darf mitten in einem Wort stehen — die Shell setzt das Ergebnis genau dort ein. In der Zuweisung steckt eine zweite <code>$(…)</code> in der ersten; die Shell ersetzt die innere zuerst.</p>
+<p>Mit Backticks geht es auch (<code>tar -czf sicherung-`date +%F`.tar.gz daten</code>). Ein Fehlversuch ist <code>'$(date +%F)'</code> in einfachen Anführungszeichen: Dann heißt das Archiv wörtlich <code>sicherung-$(date +%F).tar.gz</code>.</p></div></details></div></article><nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a103_ue_03-grundlegende-dateiverwaltung.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Grundlegende Dateiverwaltung</div></a><a class="blatt blatt--weiter" href="a103_ue_05-prozesse-erzeugen-ueberwachen-beenden.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Prozesse erzeugen, überwachen und beenden</div></a></nav></main></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

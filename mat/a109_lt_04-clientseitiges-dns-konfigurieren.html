@@ -1,0 +1,1214 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-4)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Client-seitiges DNS konfigurieren · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_109.html">Bereich 109</a><span>›</span>Client-seitiges DNS konfigurieren</nav><p class="auftakt-etikett">Lerntext · Bereich 109</p><h1 class="auftakt-titel">Client-seitiges DNS konfigurieren</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>109.4 Client-seitiges DNS konfigurieren (entfernte DNS-Server abfragen · lokale Namensauflösung einrichten · Reihenfolge der Namensauflösung ändern · Fehler der Namensauflösung finden · Kenntnis von systemd-resolved · /etc/hosts · /etc/resolv.conf · /etc/nsswitch.conf · host · dig · getent)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>2</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>15 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 109: Netzwerk-Grundlagen</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 109</div><a href="../Bereich_109.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a109_lt_01-grundlagen-der-internetprotokolle.html">Grundlagen der Internetprotokolle</a><a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html">Dauerhafte Netzwerkkonfiguration</a><a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html">Grundlegende Netzwerk-Fehlersuche</a><a href="a109_lt_04-clientseitiges-dns-konfigurieren.html" class="hier">Client-seitiges DNS konfigurieren</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a109_ka_01-grundlagen-der-internetprotokolle.html">Grundlagen der Internetprotokolle</a><a href="a109_ka_02-dauerhafte-netzwerkkonfiguration.html">Dauerhafte Netzwerkkonfiguration</a><a href="a109_ka_03-grundlegende-netzwerk-fehlersuche.html">Grundlegende Netzwerk-Fehlersuche</a><a href="a109_ka_04-clientseitiges-dns-konfigurieren.html">Client-seitiges DNS konfigurieren</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a109_mu_01-grundlagen-der-internetprotokolle-level1.html">Grundlagen der Internetprotokolle – Level 1</a><a href="a109_mu_01-grundlagen-der-internetprotokolle-level2.html">Grundlagen der Internetprotokolle – Level 2</a><a href="a109_mu_02-dauerhafte-netzwerkkonfiguration-level1.html">Dauerhafte Netzwerkkonfiguration – Level 1</a><a href="a109_mu_02-dauerhafte-netzwerkkonfiguration-level2.html">Dauerhafte Netzwerkkonfiguration – Level 2</a><a href="a109_mu_03-grundlegende-netzwerk-fehlersuche-level1.html">Grundlegende Netzwerk-Fehlersuche – Level 1</a><a href="a109_mu_03-grundlegende-netzwerk-fehlersuche-level2.html">Grundlegende Netzwerk-Fehlersuche – Level 2</a><a href="a109_mu_04-clientseitiges-dns-konfigurieren-level1.html">Client-seitiges DNS konfigurieren – Level 1</a><a href="a109_mu_04-clientseitiges-dns-konfigurieren-level2.html">Client-seitiges DNS konfigurieren – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#gesamtbild">Das Gesamtbild: wie ein Name zur Adresse wird</a></li><li><a href="#nsswitch">Die Reihenfolge: /etc/nsswitch.conf</a></li><li><a href="#hosts">Die eigene Liste: /etc/hosts</a></li><li><a href="#resolv-conf">Den DNS-Server einstellen: /etc/resolv.conf</a></li><li><a href="#getent">Nachschlagen wie ein Programm: getent</a></li><li><a href="#host">Den DNS-Server fragen: host</a></li><li><a href="#dig">Ausführlich fragen: dig</a></li><li><a href="#resolved">systemd-resolved</a></li><li><a href="#nicht-verwechseln">Nicht verwechseln</a></li><li><a href="#fehlersuche">Wenn ein Name nicht aufgelöst wird</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Menschen merken sich <code>www.example.org</code>, Rechner brauchen <code>203.0.113.10</code>. Die Übersetzung heißt <strong>Namensauflösung</strong> (name resolution); den weltweiten Dienst dafür nennt man <strong>DNS</strong> (Domain Name System). Ein DNS-Name liest sich von rechts nach links, vom Großen zum Kleinen: <code>www.example.org</code> ist der Rechner <code>www</code> in der <strong>Domäne</strong> (domain) <code>example.org</code>, und die gehört zur Endung <code>org</code>.</p>
+<p>Eine Domäne ist ein Namensbereich mit einem Besitzer, der festlegt, welcher Name darin welche Adresse hat. <code>zuhause.lan</code> ist so ein Bereich in deinem Heimnetz; ihn kennt nur dein Router.</p>
+<p>In <a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#namen">109.2</a> hast du die drei Dateien kennengelernt, die die Namensauflösung auf einem Linux-Rechner steuern. Dieser Lerntext zeigt, in welcher Reihenfolge sie wirken, wie du die Reihenfolge änderst und wie du mit <strong><code>getent</code></strong>, <strong><code>host</code></strong> und <strong><code>dig</code></strong> prüfst, wo eine Auflösung hängt — dazu den lokalen Dienst <strong>systemd-resolved</strong>, den du kennen musst.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>erklären, in welcher Reihenfolge ein Programm einen Namen sucht — <a href="#gesamtbild">Gesamtbild</a></li>
+<li>die Reihenfolge in <code>/etc/nsswitch.conf</code> lesen und ändern — <a href="#nsswitch">nsswitch.conf</a></li>
+<li><code>/etc/hosts</code> und <code>/etc/resolv.conf</code> einrichten — <a href="#hosts">hosts</a>, <a href="#resolv-conf">resolv.conf</a></li>
+<li>Namen mit <code>getent</code>, <code>host</code> und <code>dig</code> nachschlagen, auch bei einem bestimmten DNS-Server — <a href="#getent">getent</a>, <a href="#host">host</a>, <a href="#dig">dig</a></li>
+<li>Fehler der Namensauflösung eingrenzen — <a href="#fehlersuche">Fehlersuche</a></li>
+<li>sagen, was systemd-resolved tut — <a href="#resolved">systemd-resolved</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p>Die Beispiele spielen im <strong>Lehrbuch-Netz</strong> aus <a href="a109_lt_01-grundlagen-der-internetprotokolle.html#ipv4">109.1</a>: <code>pc1</code> fragt den Router <code>192.168.1.1</code> als DNS-Server. Kennt der Router eine Antwort nicht, fragt er weiter — für <code>example.org</code> beim Nameserver dieser Domäne (dem Rechner, der ihre Namensliste führt), <code>ns1.example.org</code> (<code>203.0.113.53</code>). Im Heimnetz gibt es die Domäne <code>zuhause.lan</code> mit <code>nas</code> (<code>192.168.1.30</code>) und <code>drucker</code> (<code>192.168.1.40</code>).</p>
+<p>Das Konto auf <code>pc1</code> heißt <code>anna</code>. <code>sudo</code> vor einem Befehl führt ihn als root aus, dem Verwalterkonto. Versionen, Namen, Zeiten und Zahlen weichen bei dir ab; Aufbau und Bedeutung sind gleich.</p>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Das Gesamtbild: wie ein Name zur Adresse wird</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, wo ein Programm nachschaut, bis aus einem Namen eine Adresse wird, und welches Werkzeug welchen Teil prüft; jedes Kapitel sagt, welche der Schritte ①–⑥ aus der Grafik unten es zeigt.</p>
+<p>Der Vergleich durch den ganzen Text ist wieder die <strong>Briefpost</strong> aus <a href="a109_lt_01-grundlagen-der-internetprotokolle.html#gesamtbild">109.1</a>, hier mit fünf Rollen. Ein Programm auf <code>pc1</code> kennt nur den Namen des Empfängers und braucht seine <strong>Anschrift</strong> (die Adresse). Es sucht nicht selbst, sondern fragt den <strong>Pförtner</strong> des Hauses <code>pc1</code>: die Bibliothek <strong>glibc</strong>. Eine Bibliothek ist hier ein Werkzeugkasten mit fertigen Programmteilen, den fast jedes Programm benutzt, statt alles selbst zu bauen.</p>
+<p>Der Pförtner liest zuerst ein <strong>Merkblatt</strong> (<code>/etc/nsswitch.conf</code>): wo zuerst suchen? Dann schaut er ins <strong>Adressbuch</strong> des Hauses (<code>/etc/hosts</code>). Findet er dort nichts, ruft er die <strong>Auskunft</strong> an, den DNS-Server; welche Auskunft er anruft, steht in <code>/etc/resolv.conf</code>. Die Auskunft ist hier der Router <code>192.168.1.1</code>.</p>
+<p>Weil alle Programme denselben Pförtner fragen, suchen alle gleich — und eine Änderung an diesen drei Dateien wirkt sofort für alle. Der Vergleich endet bei systemd-resolved und bei den Eintragsarten im DNS: Dafür hat die Briefpost kein Gegenstück.</p>
+<p>Warum nicht alles ins Adressbuch schreiben? Es gibt Milliarden Namen, und Adressen ändern sich; kein Haus kann ein Adressbuch für die ganze Welt pflegen. Das eigene Adressbuch braucht man nur für wenige Namen: für solche, die die Auskunft nicht kennt, und für solche, die immer gehen müssen wie <code>localhost</code>.</p>
+<figure class="schema">
+<svg viewBox="0 0 760 330" role="img" aria-label="Namensauflösung in sechs Schritten. 1 Ein Programm auf pc1 will www.example.org erreichen und fragt die C-Bibliothek glibc, den Pförtner des Hauses. Die Schritte 2 bis 4 erledigt glibc. 2 glibc liest das Merkblatt /etc/nsswitch.conf, Zeile hosts: files dns. 3 Erst die Quelle files: glibc liest das Adressbuch /etc/hosts; steht der Name dort, geht die Adresse gleich an das Programm, DNS wird nicht gefragt. 4 Kein Treffer, dann die Quelle dns: glibc liest in /etc/resolv.conf, welche Auskunft es fragt, nameserver 192.168.1.1, und fragt dort. 5 Die Auskunft, der DNS-Server im Router, antwortet; kennt sie den Namen nicht, fragt sie weiter beim zuständigen Nameserver ns1.example.org (Rekursion). 6 Die Adresse, etwa 203.0.113.10, geht an das Programm. getent prüft den ganzen Weg 1 bis 6; host und dig fragen nur den DNS-Server, Schritte 4 und 5.">
+<defs><marker id="pf1094" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<rect x="172" y="24" width="412" height="206" rx="8" fill="none" stroke="#5E6A80" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="182" y="40" font-family="sans-serif" font-size="10.5" fill="#C4CAD9">glibc, der Pförtner des Hauses: arbeitet ②–④ ab</text>
+<g font-family="monospace" font-size="11" fill="#E8EDF5" text-anchor="middle">
+<rect x="20" y="55" width="130" height="70" rx="6" fill="#1B2330" stroke="#5E6A80" stroke-width="1.5"/><text x="85" y="76" font-family="sans-serif" font-weight="700">① Programm</text><text x="85" y="95">fragt glibc</text><text x="85" y="113" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">etwa ping</text>
+<rect x="185" y="55" width="170" height="70" rx="6" fill="#1B2330" stroke="#7FC8A9" stroke-width="2"/><text x="270" y="76" font-family="sans-serif" font-weight="700">② nsswitch.conf</text><text x="270" y="95">hosts: files dns</text><text x="270" y="113" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">das Merkblatt</text>
+<rect x="400" y="55" width="170" height="70" rx="6" fill="#1B2330" stroke="#7FC8A9" stroke-width="2"/><text x="485" y="76" font-family="sans-serif" font-weight="700">③ /etc/hosts</text><text x="485" y="95">Quelle files</text><text x="485" y="113" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">das Adressbuch</text>
+<rect x="400" y="150" width="170" height="70" rx="6" fill="#1B2330" stroke="#7FC8A9" stroke-width="2"/><text x="485" y="171" font-family="sans-serif" font-weight="700">④ resolv.conf</text><text x="485" y="190">nameserver 192.168.1.1</text><text x="485" y="208" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">welche Auskunft</text>
+<rect x="610" y="150" width="135" height="70" rx="6" fill="#1B2330" stroke="#C9A24B" stroke-width="2"/><text x="677" y="171" font-family="sans-serif" font-weight="700">⑤ DNS-Server</text><text x="677" y="190">192.168.1.1</text><text x="677" y="208" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">die Auskunft (Router)</text>
+<rect x="610" y="40" width="135" height="60" rx="6" fill="#1B2330" stroke="#C9A24B" stroke-width="1.2" stroke-dasharray="4 3"/><text x="677" y="62" font-size="10.5">ns1.example.org</text><text x="677" y="82" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">zuständiger Nameserver</text>
+<rect x="20" y="150" width="130" height="70" rx="6" fill="#1B2330" stroke="#5E6A80" stroke-width="1.5"/><text x="85" y="171" font-family="sans-serif" font-weight="700">⑥ Adresse</text><text x="85" y="190">203.0.113.10</text><text x="85" y="208" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">ans Programm</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pf1094)">
+<line x1="150" y1="90" x2="183" y2="90"/><line x1="355" y1="90" x2="398" y2="90"/>
+<line x1="485" y1="125" x2="485" y2="148"/>
+<line x1="570" y1="185" x2="608" y2="185"/>
+<line x1="665" y1="148" x2="665" y2="102"/><line x1="690" y1="102" x2="690" y2="148"/>
+<path d="M677 222 V262 H85 V222"/>
+<path d="M415 125 V138 H85 V148" stroke-dasharray="4 3"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="362" y="83">erst</text>
+<text x="495" y="141">kein Treffer: dns</text>
+<text x="190" y="150">Treffer: fertig</text>
+<text x="700" y="129">fragt weiter</text>
+<text x="380" y="278" text-anchor="middle">Antwort der Auskunft</text>
+<text x="20" y="302" font-size="10.5">getent hosts prüft den ganzen Weg ①–⑥ · host und dig fragen nur den DNS-Server (④–⑤)</text><text x="20" y="320" font-size="10.5">grau: Programme und Dienste auf pc1 · grün: Dateien auf pc1 · gelb: DNS-Server im Netz</text></g>
+</svg>
+<figcaption>Wie aus <code>www.example.org</code> die Adresse wird. Die Kapitel danach verwenden diese Zeichen ①–⑥.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Die Übersicht ordnet alle Begriffe dieses Textes.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">DNS (Domain Name System)</p><p class="steckbrief-text"><strong>Dienst</strong> im Netz: weltweites, verteiltes Namensverzeichnis</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>das ganze Auskunftsnetz</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">IP-Adresse<span class="steckbrief-art">Nummer</span></p><p class="steckbrief-text">Kennzeichnet einen Rechner im Netz (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#ipv4">109.1</a>)</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Anschrift</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">DNS-Server, Nameserver</p><p class="steckbrief-text"><strong>Rechner</strong>, der DNS-Fragen beantwortet oder weiterreicht</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Auskunft (Router); <code>ns1.example.org</code> ist die zuständige Auskunft für <code>example.org</code></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Resolver</p><p class="steckbrief-text"><strong>Programmteil</strong> in glibc, der DNS-Fragen stellt; liest <code>/etc/resolv.conf</code></p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Teil des Pförtners, der die Auskunft anruft</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">glibc</p><p class="steckbrief-text"><strong>Bibliothek</strong> (GNU C Library): Sammlung von Funktionen, die fast jedes Programm mitbenutzt (<a href="a102_lt_03-shared-libraries-verwalten.html#gesamtbild">102.3</a>), darunter das Nachschlagen von Namen</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Pförtner des Hauses</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/nsswitch.conf</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Welche Quelle in welcher Reihenfolge</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>Merkblatt „erst Adressbuch, dann Auskunft“</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/hosts</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Feste Liste Name ↔ Adresse</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>eigenes Adressbuch</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/resolv.conf</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Welche DNS-Server, welche Suchdomänen</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>welche Auskunft der Pförtner anruft</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Suchdomäne (<code>search</code>)</p><p class="steckbrief-text"><strong>Einstellung</strong> in <code>resolv.conf</code>: hängt an Kurznamen die Heimdomäne an</p></section><section class="steckbrief"><p class="steckbrief-titel">systemd-resolved<span class="steckbrief-art">Dienst</span></p><p class="steckbrief-text">Lokaler Vermittler auf <code>127.0.0.53</code>, merkt sich Antworten</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>getent</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Schlägt nach wie ein Programm</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>den Pförtner fragen, wie es jedes Programm tut</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>host</code> · <code>dig</code><span class="steckbrief-art">Befehle</span></p><p class="steckbrief-text">Fragen einen DNS-Server direkt, knapp · ausführlich</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>selbst die Auskunft anrufen</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Eintrag (resource record)</p><p class="steckbrief-text"><strong>Datensatz</strong> im DNS mit einem Typ</p></section></div>
+<p>Zwei Paare setzt man leicht gleich: <strong><code>getent hosts</code></strong> (ganzer Weg über nsswitch, sieht <code>/etc/hosts</code>) und <strong><code>host</code>/<code>dig</code></strong> (fragen nur einen DNS-Server). Und <strong><code>/etc/nsswitch.conf</code></strong> (Reihenfolge der Quellen) gegen <strong><code>/etc/resolv.conf</code></strong> (Einstellungen der Quelle <code>dns</code>).</p>
+<h3 id="ablauf">Der Ablauf der Namensauflösung</h3>
+<p>Die Übersicht ordnet die sechs Schritte aus der Grafik. Schritte sind die Stationen der Namensauflösung (①–⑥ wie in der Grafik), Kapitel sind die Abschnitte dieses Textes.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">①</span><div class="staffel-inhalt"><p class="staffel-wer">das Programm</p><p class="staffel-text">Fragt die C-Bibliothek glibc nach der Adresse</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>ping www.example.org</code></dd></div><div><dt>Mehr in</dt><dd><a href="#gesamtbild">Gesamtbild</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">②</span><div class="staffel-inhalt"><p class="staffel-wer">glibc</p><p class="staffel-text">Liest in <code>/etc/nsswitch.conf</code> die Zeile <code>hosts:</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>hosts: files dns</code></dd></div><div><dt>Mehr in</dt><dd><a href="#nsswitch">nsswitch.conf</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">③</span><div class="staffel-inhalt"><p class="staffel-wer">glibc</p><p class="staffel-text">Quelle <code>files</code>: liest <code>/etc/hosts</code>; Treffer → weiter mit ⑥</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>192.168.1.30 nas</code></dd></div><div><dt>Mehr in</dt><dd><a href="#hosts">hosts</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">④</span><div class="staffel-inhalt"><p class="staffel-wer">glibc (Resolver)</p><p class="staffel-text">Quelle <code>dns</code>: liest <code>/etc/resolv.conf</code>, ergänzt Kurznamen um <code>search</code>, fragt den ersten <code>nameserver</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>nameserver 192.168.1.1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#resolv-conf">resolv.conf</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑤</span><div class="staffel-inhalt"><p class="staffel-wer">DNS-Server</p><p class="staffel-text">Antwortet — oder fragt erst die zuständigen Nameserver und merkt sich die Antwort</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>203.0.113.10</code></dd></div><div><dt>Mehr in</dt><dd><a href="#dig">dig</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑥</span><div class="staffel-inhalt"><p class="staffel-wer">glibc</p><p class="staffel-text">Gibt die Adresse an das Programm zurück</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>203.0.113.10</code></dd></div></dl></div></li></ol>
+<p>Nicht jede Quelle kommt dran: Hat <code>files</code> den Namen gefunden, fragt glibc DNS gar nicht mehr.</p>
+<p>Die Auskunft kennt nicht jeden Namen selbst. Kennt sie einen Namen nicht, fragt sie für dich weiter: zuerst die Wurzel-Nameserver ganz oben, dann die Nameserver für <code>.org</code>, dann den <strong>zuständigen</strong> Nameserver für <code>example.org</code>, hier <code>ns1.example.org</code>. Zuständig (authoritative) heißt: Dieser Nameserver führt die Liste der Domäne selbst.</p>
+<p>Das Weiterfragen für dich heißt <strong>Rekursion</strong> (recursion). Die Antwort merkt sich die Auskunft eine Weile — wie lange, steht als TTL (time to live: Gültigkeit in Sekunden) dabei —, damit sie nicht jedes Mal neu fragen muss.</p>
+<p>Die Kapitel folgen den Schritten: ② <code>nsswitch.conf</code>, ③ <code>/etc/hosts</code>, ④ <code>resolv.conf</code>. Danach kommen die Werkzeuge, die den Weg prüfen: <code>getent</code> den ganzen Weg ①–⑥, <code>host</code> und <code>dig</code> nur ④ und ⑤. systemd-resolved sitzt auf <code>pc1</code> vor dem DNS-Server (⑤) und wird über ④ oder ② erreicht; sein Kapitel steht zuletzt, weil es <code>host</code> und <code>dig</code> voraussetzt.</p>
+<p>Klappt die Auflösung nicht, gehst du dieselben Schritte durch; die Übersicht dazu steht nach den Kapiteln unter <a href="#fehlersuche">Wenn ein Name nicht aufgelöst wird</a>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Programm → glibc → <code>nsswitch.conf</code> → <code>files</code> (<code>/etc/hosts</code>) → <code>dns</code> (<code>resolv.conf</code> → DNS-Server) → Adresse. <code>getent</code> geht den ganzen Weg, <code>host</code> und <code>dig</code> nur den DNS-Teil.</p>
+</blockquote>
+<h2 id="nsswitch" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Die Reihenfolge: <code>/etc/nsswitch.conf</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ② im <a href="#gesamtbild">Gesamtbild</a>: Wo sucht glibc, und in welcher Reihenfolge?</p>
+<p>Du hast einen Namen in <code>/etc/hosts</code> eingetragen, aber ein Programm landet trotzdem bei der Adresse aus DNS — oder umgekehrt. Wer zuerst gefragt wird, entscheidet eine einzige Zeile.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Die Zeile hosts: in /etc/nsswitch.conf. glibc liest in Schritt 2 die Zeile hosts: files dns. Erst fragt glibc die Quelle files, also /etc/hosts. Nur ohne Treffer folgt die Quelle dns, der DNS-Server. Stellt man die Zeile zu hosts: dns files um, dreht sich die Reihenfolge. Eine Bedingung wie [NOTFOUND=return] hinter einer Quelle beendet die Suche dort.">
+<defs><marker id="pf1094a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="22" font-size="11" fill="#C4CAD9">Wer zuerst gefragt wird, steht in einer Zeile</text>
+<rect x="20" y="90" width="130" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="85" y="115" font-weight="700">glibc</text>
+<text x="85" y="134" font-size="11" fill="#C4CAD9">liest die Zeile</text>
+<rect x="185" y="80" width="220" height="80" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="295" y="108" font-family="monospace" font-size="11.5" font-weight="700">② /etc/nsswitch.conf</text>
+<text x="295" y="132" font-family="monospace" font-size="12">hosts: files dns</text>
+<rect x="450" y="40" width="210" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="555" y="65" font-family="monospace" font-weight="700">files</text>
+<text x="555" y="84" font-family="monospace" font-size="11">③ /etc/hosts</text>
+<rect x="450" y="150" width="210" height="60" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="555" y="175" font-family="monospace" font-weight="700">dns</text>
+<text x="555" y="194" font-size="11">④⑤ DNS-Server</text>
+<text x="427" y="60" font-size="11" fill="#C4CAD9">erst</text>
+<text x="612" y="128" font-size="11" fill="#C4CAD9">kein Treffer</text>
+<text x="340" y="232" font-size="10.5" fill="#C4CAD9">Umstellen zu hosts: dns files dreht die Reihenfolge · [NOTFOUND=return] beendet die Suche hinter einer Quelle</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="150" y1="120" x2="181" y2="120" stroke="#E8EDF5" marker-end="url(#pf1094a)"/>
+<path d="M405 105 L425 105 L425 70 L446 70" stroke="#E8EDF5" marker-end="url(#pf1094a)"/>
+<path d="M555 100 L555 146" stroke="#C4CAD9" stroke-dasharray="5 4" marker-end="url(#pf1094a)"/>
+</g>
+</svg>
+<figcaption>Die Zeile <code>hosts:</code> in <code>/etc/nsswitch.conf</code> (Schritt ②): Quellen von links nach rechts. Grün wie im Gesamtbild: Dateien auf <code>pc1</code>, gelb: DNS-Server.</figcaption>
+</figure>
+
+<p><strong><code>/etc/nsswitch.conf</code></strong> (Name Service Switch) legt fest, aus welchen <strong>Quellen</strong> (sources) glibc Einträge liest — und in welcher <strong>Reihenfolge</strong>. Für Rechnernamen gilt die Zeile <strong><code>hosts:</code></strong>.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wie ist die Datei aufgebaut? — <a href="#nsswitch-lesen">Aufbau</a></li>
+<li>Wie ändere ich die Reihenfolge? — <a href="#nsswitch-aendern">Reihenfolge</a></li>
+<li>Was bedeuten Bedingungen in eckigen Klammern? — <a href="#nsswitch-bedingungen">Bedingungen</a></li>
+</ul>
+<h3 id="nsswitch-lesen">Wie ist die Datei aufgebaut?</h3>
+<p>In der Grafik oben ist das die Zeile <code>hosts:</code> mit ihren Quellen.</p>
+<p>Die Datei regelt mehrere <strong>Datenbanken</strong> (databases). „Datenbank“ heißt hier nur: eine Art von Einträgen — Konten, Gruppen, Rechnernamen, Ports. Jede Zeile beginnt mit der Datenbank. Dahinter stehen die Quellen, die glibc von links nach rechts fragt. Für Namen sind das meist zwei: die eigene Liste <code>/etc/hosts</code> und DNS. Wer zuerst gefragt wird und den Namen kennt, gewinnt.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/nsswitch.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>DATENBANK: QUELLE QUELLE …</code></span></div><div class="befehl-text">Aufbau jeder Zeile</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>files</code></span></div><div class="befehl-text">Quelle: die Dateien unter <code>/etc</code>, für <code>hosts:</code> also <code>/etc/hosts</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>dns</code></span></div><div class="befehl-text">Quelle: der DNS-Server</div></div></div>
+<p>Der erste <code>grep</code> lässt Kommentarzeilen weg, der zweite leere Zeilen.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -v '^#' /etc/nsswitch.conf | grep .</span></span>
+<span class="t-zeile t-aus">passwd:         files</span>
+<span class="t-zeile t-aus">group:          files</span>
+<span class="t-zeile t-aus">shadow:         files</span>
+<span class="t-zeile t-aus">gshadow:        files</span>
+<span class="t-zeile t-aus">hosts:          files dns</span>
+<span class="t-zeile t-aus">networks:       files</span>
+<span class="t-zeile t-aus">protocols:      db files</span>
+<span class="t-zeile t-aus">services:       db files</span>
+<span class="t-zeile t-aus">ethers:         db files</span>
+<span class="t-zeile t-aus">rpc:            db files</span>
+<span class="t-zeile t-aus">netgroup:       nis</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>passwd:</code>, <code>group:</code>, <code>shadow:</code></div><div class="legende-text">Konten und Gruppen (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#getent">107.1 › getent</a>) aus <code>files</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>hosts: files dns</code></div><div class="legende-text">Rechnernamen: erst <code>/etc/hosts</code>, dann DNS</div></div><div class="legende-zeile"><div class="legende-ding"><code>services:</code> · <code>protocols:</code></div><div class="legende-text">Ports wie in <code>/etc/services</code> (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#services">109.1 › /etc/services</a>) · Protokollnummern aus <code>/etc/protocols</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>db</code></div><div class="legende-text">Quelle: eigene Datenbankdateien</div></div><div class="legende-zeile"><div class="legende-ding">übrige Zeilen (<code>gshadow</code>, <code>networks</code>, <code>ethers</code>, <code>rpc</code>, <code>netgroup</code>)</div><div class="legende-text">für dieses Lernziel unwichtig</div></div></div>
+<h3 id="nsswitch-aendern">Wie ändere ich die Reihenfolge?</h3>
+<p>In der Grafik oben ist das die Reihenfolge der Pfeile: Wer links steht, wird zuerst gefragt.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/nsswitch.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>hosts: dns files</code></span></div><div class="befehl-text">erst DNS, dann <code>/etc/hosts</code> — die Datei nur, wenn DNS den Namen nicht kennt</div></div></div>
+<p>Nötig ist das selten. Mit <code>files</code> vorn gelten deine eigenen Einträge immer — gut zum Testen eines neuen Servers, den DNS noch nicht kennt. Mit <code>dns</code> vorn gilt die Auskunft, und ein vergessener Eintrag im Adressbuch stört nicht mehr.</p>
+<ol>
+<li>Die Datei als root öffnen: <code>sudo vi /etc/nsswitch.conf</code>.</li>
+<li>In der Zeile <code>hosts:</code> die Wörter umstellen, etwa zu <code>hosts: dns files</code>. Dann fragt glibc zuerst DNS und liest <code>/etc/hosts</code> nur, wenn DNS den Namen nicht kennt.</li>
+<li>Speichern. Die Änderung wirkt <strong>ohne Neustart</strong>.</li>
+<li>Prüfen: <code>grep '^hosts' /etc/nsswitch.conf</code>. Dann <code>getent hosts NAME</code> (<a href="#getent">getent</a>) für einen Namen, der in <code>/etc/hosts</code> anders steht als im DNS.</li>
+</ol>
+<h3 id="nsswitch-bedingungen">Was bedeuten Bedingungen in eckigen Klammern?</h3>
+<p>In der Grafik oben ist das der Stopp hinter einer Quelle, etwa <code>[NOTFOUND=return]</code>.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/nsswitch.conf</code></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><code>[STATUS=Aktion]</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Bedingung hinter einer Quelle: was bei einem bestimmten Ergebnis geschieht, etwa <code>[NOTFOUND=return]</code></div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><code>SUCCESS</code> · <code>NOTFOUND</code> · <code>UNAVAIL</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Status: gefunden · Quelle hat geantwortet, kennt den Namen aber nicht · Quelle nicht erreichbar (Dienst läuft nicht)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><code>return</code> · <code>continue</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Aktion: aufhören und Ergebnis zurückgeben · mit der nächsten Quelle weitermachen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><code>!</code> vor dem Status</span><span class="merker-plus">Plus</span></div><div class="befehl-text">„wenn <strong>nicht</strong> …“, etwa <code>[!UNAVAIL=return]</code></div></div></div>
+<p>Ohne Klammern gilt: Bei <code>SUCCESS</code> aufhören, sonst weitermachen. Zwei Zeilen, wie sie auf Debian-Systemen vorkommen:</p>
+<ul>
+<li><strong><code>hosts: files mdns4_minimal [NOTFOUND=return] dns</code>:</strong> Erst <code>/etc/hosts</code>, dann die Namenssuche im lokalen Netz (mDNS, multicast DNS, nur für Namen auf <code>.local</code>). Sagt sie für so einen Namen „gibt es nicht“, wird DNS nicht mehr gefragt. Andere Namen gehen weiter an <code>dns</code>.</li>
+<li><strong><code>hosts: files resolve [!UNAVAIL=return] dns</code>:</strong> Erst <code>/etc/hosts</code>, dann systemd-resolved (<a href="#resolved">unten</a>). Lautet dessen Ergebnis <strong>nicht</strong> <code>UNAVAIL</code> — er hat also gefunden oder sicher nicht gefunden —, hört glibc auf. Nur wenn resolved nicht läuft, fragt glibc selbst DNS.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>nsswitch.conf</code>: Datenbank, dann Quellen von links nach rechts. Reihenfolge ändern = Quellen umstellen. <code>[NOTFOUND=return]</code> = hier aufhören, wenn die Quelle den Namen nicht kennt.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Die Datei ändern darf nur root (<code>sudo</code>).</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-quellen-ergaenzung">Weitere Quellen <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Quelle</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>nis</code></div><div class="legende-text">der alte Verzeichnisdienst NIS (Network Information Service)</div></div><div class="legende-zeile"><div class="legende-ding"><code>compat</code></div><div class="legende-text">alte Schreibweise für Konten aus Datei und NIS</div></div></div>
+</section><h2 id="hosts" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Die eigene Liste: <code>/etc/hosts</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ③ im <a href="#gesamtbild">Gesamtbild</a>: die Quelle <code>files</code>.</p>
+<p>Ein Gerät im Heimnetz hat keinen Namen im DNS, oder DNS klemmt gerade. Trotzdem soll der Name gehen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 270" role="img" aria-label="Die eigene Liste /etc/hosts in Schritt 3. Jede Zeile: Adresse, voller Name, Aliase, etwa 192.168.1.30 nas.zuhause.lan nas. getent hosts nas liest die Liste über glibc; bei einem Treffer kommt die Adresse sofort zurück, DNS wird nicht gefragt. host nas geht an der Liste vorbei und fragt nur den DNS-Server 192.168.1.1.">
+<defs><marker id="pf1094b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="22" font-size="11" fill="#C4CAD9">Die eigene Namensliste von pc1</text>
+<rect x="20" y="65" width="150" height="55" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="95" y="89" font-family="monospace" font-size="11">getent hosts nas</text>
+<text x="95" y="108" font-size="11" fill="#C4CAD9">über glibc</text>
+<rect x="200" y="40" width="290" height="110" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="345" y="62" font-family="monospace" font-weight="700">③ /etc/hosts</text>
+<text x="345" y="84" font-family="monospace" font-size="10.5" fill="#C4CAD9">ADRESSE  NAME  ALIAS</text>
+<text x="345" y="104" font-family="monospace" font-size="11">127.0.0.1     localhost</text>
+<text x="345" y="124" font-family="monospace" font-size="11">192.168.1.30  nas.zuhause.lan nas</text>
+<rect x="530" y="65" width="130" height="55" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="595" y="89" font-weight="700">DNS-Server</text>
+<text x="595" y="108" font-family="monospace" font-size="11">192.168.1.1</text>
+<text x="400" y="172" font-size="11" fill="#C4CAD9">Treffer: Adresse sofort zurück, DNS wird nicht gefragt</text>
+<rect x="20" y="195" width="150" height="55" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="95" y="219" font-family="monospace" font-size="11">host nas</text>
+<text x="95" y="238" font-size="11" fill="#C4CAD9">fragt nur DNS</text>
+<text x="400" y="242" font-size="11" fill="#C4CAD9">sieht /etc/hosts nicht</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="170" y1="92" x2="196" y2="92" stroke="#E8EDF5" marker-end="url(#pf1094b)"/>
+<path d="M170 222 L595 222 L595 124" stroke="#C9A24B" marker-end="url(#pf1094b)"/>
+<line x1="150" y1="195" x2="230" y2="152" stroke="#C4CAD9" stroke-dasharray="5 4"/>
+<path d="M185 168 L195 178 M195 168 L185 178" stroke="#C4CAD9"/>
+</g>
+</svg>
+<figcaption>Die eigene Liste <code>/etc/hosts</code> (Schritt ③): <code>getent</code> liest sie über glibc, <code>host</code> geht an ihr vorbei zum DNS-Server.</figcaption>
+</figure>
+
+<p><strong><code>/etc/hosts</code></strong> ist die eigene <strong>Namensliste</strong> des Rechners: je Zeile eine Adresse, dahinter ihre Namen. Du kennst sie aus <a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#namen">109.2 › Namen</a>.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Was steht in der Datei? — <a href="#hosts-lesen">Aufbau</a></li>
+<li>Wie trage ich einen Namen ein? — <a href="#hosts-eintragen">Eintragen</a></li>
+</ul>
+<h3 id="hosts-lesen">Was steht in der Datei?</h3>
+<p>In der Grafik oben ist das die Liste in der Mitte: je Zeile eine Adresse, dahinter ihre Namen.</p>
+<p>Man trägt dort Namen ein, die es im DNS nicht gibt: <code>localhost</code>, den eigenen Rechner, Geräte im Heimnetz ohne eigenen DNS-Server. Oder Namen, die immer erreichbar sein sollen, auch wenn DNS klemmt. Steht <code>files</code> in <code>nsswitch.conf</code> vor <code>dns</code> — die übliche Vorgabe —, <strong>schlägt</strong> ein Eintrag hier jede DNS-Antwort. Das ist praktisch zum Testen. Es ist aber auch eine typische Fehlerquelle, wenn ein alter Eintrag vergessen wurde (<a href="#fehlersuche">Fehlersuche</a>).</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/hosts</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>ADRESSE NAME ALIAS …</code></span></div><div class="befehl-text">eine Zeile: Adresse, voller Name, dann Aliase (weitere, meist kürzere Namen für dasselbe Gerät), etwa <code>192.168.1.40    drucker.zuhause.lan drucker</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd">Leerzeichen oder Tabs</span></div><div class="befehl-text">Trennzeichen zwischen den Spalten</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code># …</code></span></div><div class="befehl-text">Kommentar</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/hosts</span></span>
+<span class="t-zeile t-aus">127.0.0.1   localhost</span>
+<span class="t-zeile t-aus">127.0.1.1   pc1</span>
+<span class="t-zeile t-aus">192.168.1.30    nas.zuhause.lan nas</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus"># IPv6</span>
+<span class="t-zeile t-aus">::1 localhost ip6-localhost ip6-loopback</span>
+<span class="t-zeile t-aus">ff02::1 ip6-allnodes</span>
+<span class="t-zeile t-aus">ff02::2 ip6-allrouters</span></code></pre></div>
+<ul>
+<li><strong><code>127.0.0.1 localhost</code>:</strong> der eigene Rechner über Loopback.</li>
+<li><strong><code>127.0.1.1 pc1</code>:</strong> trägt Debian für den eigenen Rechnernamen ein.</li>
+<li><strong><code>192.168.1.30 nas.zuhause.lan nas</code>:</strong> Adresse, voller Name, Alias.</li>
+<li><strong><code>::1</code>:</strong> die Loopback-Adresse von IPv6.</li>
+<li><strong><code>ff02::1</code>, <code>ff02::2</code>:</strong> Gruppenadressen von IPv6 aus der Grundausstattung; für dieses Lernziel unwichtig.</li>
+</ul>
+<h3 id="hosts-eintragen">Wie trage ich einen Namen ein?</h3>
+<p>In der Grafik oben ist das eine neue Zeile in der Liste; sie gilt sofort für alle Programme, die über glibc fragen.</p>
+<ol>
+<li>Die Datei als root öffnen: <code>sudo vi /etc/hosts</code>.</li>
+<li>Eine Zeile anhängen: <code>192.168.1.40    drucker.zuhause.lan drucker</code>.</li>
+<li>Speichern. Das wirkt <strong>sofort</strong>.</li>
+</ol>
+<ul>
+<li><strong><code>getent hosts drucker</code></strong> (<a href="#getent">getent</a>) zeigt jetzt <code>192.168.1.40</code>.</li>
+<li><strong><code>host drucker</code></strong> (<a href="#host">host</a>) zeigt den Eintrag <strong>nicht</strong>, denn <code>host</code> fragt nur DNS.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei <code>/etc/hosts</code>.</p>
+<ul>
+<li><strong>Die erste Spalte ist immer die Adresse.</strong> <code>localhost 127.0.0.1</code> ist falsch herum.</li>
+<li><strong>Ändern nur als root</strong> (<code>sudo</code>).</li>
+</ul>
+</blockquote>
+<h2 id="resolv-conf" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Den DNS-Server einstellen: <code>/etc/resolv.conf</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ④ im <a href="#gesamtbild">Gesamtbild</a>: die Quelle <code>dns</code>.</p>
+<p>Adressen gehen, Namen nicht. Oder der DNS-Server, den du eingetragen hast, ist nach dem nächsten Verbinden wieder weg. Beides führt zur selben Datei.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 290" role="img" aria-label="Die Datei /etc/resolv.conf in Schritt 4. Der Resolver in glibc liest sie: nameserver 192.168.1.1 sagt, welchen DNS-Server er fragt; search zuhause.lan hängt an Kurznamen die Heimdomäne an, aus drucker wird drucker.zuhause.lan. Oft schreibt ein Dienst die Datei, NetworkManager oder systemd-resolved; steht oben Generated by oder Do not edit, stellst du den Server im Dienst ein.">
+<defs><marker id="pf1094c" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">Welchen DNS-Server der Resolver fragt</text>
+<rect x="200" y="32" width="280" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="340" y="53" font-family="monospace" font-size="11">NetworkManager · systemd-resolved</text>
+<text x="340" y="71" font-size="11" fill="#C4CAD9">schreiben die Datei oft</text>
+<rect x="200" y="110" width="280" height="80" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="340" y="133" font-family="monospace" font-weight="700">④ /etc/resolv.conf</text>
+<text x="340" y="155" font-family="monospace" font-size="11.5">nameserver 192.168.1.1</text>
+<text x="340" y="175" font-family="monospace" font-size="11.5">search zuhause.lan</text>
+<rect x="20" y="125" width="150" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="95" y="147" font-weight="700">Resolver</text>
+<text x="95" y="165" font-size="11" fill="#C4CAD9">in glibc</text>
+<rect x="520" y="125" width="140" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="590" y="147" font-weight="700">⑤ DNS-Server</text>
+<text x="590" y="165" font-family="monospace" font-size="11">192.168.1.1</text>
+<text x="372" y="98" font-size="11" fill="#C4CAD9">schreibt</text>
+<text x="498" y="137" font-size="11" fill="#C4CAD9">fragt</text>
+<text x="340" y="222" font-size="11" fill="#C4CAD9">search hängt an Kurznamen an: drucker wird zu drucker.zuhause.lan</text>
+<text x="340" y="246" font-size="11" fill="#C4CAD9">Steht oben „Generated by“ oder „Do not edit“: den Server im Dienst einstellen</text>
+<text x="340" y="270" font-size="11" fill="#C4CAD9">Der zweite nameserver kommt nur dran, wenn der erste schweigt</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="340" y1="82" x2="340" y2="106" stroke="#C4CAD9" marker-end="url(#pf1094c)"/>
+<line x1="170" y1="150" x2="196" y2="150" stroke="#E8EDF5" marker-end="url(#pf1094c)"/>
+<line x1="480" y1="150" x2="516" y2="150" stroke="#C9A24B" marker-end="url(#pf1094c)"/>
+</g>
+</svg>
+<figcaption><code>/etc/resolv.conf</code> (Schritt ④): <code>nameserver</code> nennt den DNS-Server, <code>search</code> ergänzt Kurznamen; oft schreibt ein Dienst die Datei.</figcaption>
+</figure>
+
+<p>Der <strong>Resolver</strong> in glibc liest <strong><code>/etc/resolv.conf</code></strong>. Dort steht, welchen <strong>DNS-Server</strong> er fragt und wie er <strong>Kurznamen</strong> ergänzt.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Welchen Server fragt der Resolver? — <a href="#resolv-lesen">Server</a></li>
+<li>Wie ergänzt <code>search</code> Kurznamen? — <a href="#resolv-search">search</a></li>
+<li>Wie trage ich den Server selbst ein? — <a href="#resolv-eintragen">Eintragen</a></li>
+</ul>
+<h3 id="resolv-lesen">Welchen Server fragt der Resolver?</h3>
+<p>In der Grafik oben ist das die Zeile <code>nameserver</code> und der Pfeil zum DNS-Server.</p>
+<p>Jede Zeile beginnt mit einem Schlüsselwort, dahinter stehen die Werte.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/resolv.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>nameserver ADRESSE</code></span></div><div class="befehl-text">diesen DNS-Server fragen; IPv4 oder IPv6; höchstens drei Zeilen, der Reihe nach</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><code>options timeout:N</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">so viele Sekunden auf einen Server warten, etwa <code>options timeout:2</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>#</code> oder <code>;</code> am Zeilenanfang</span></div><div class="befehl-text">Kommentar, etwa <code># Generated by NetworkManager</code></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/resolv.conf</span></span>
+<span class="t-zeile t-aus">nameserver 192.168.1.1</span>
+<span class="t-zeile t-aus">search zuhause.lan</span></code></pre></div>
+<ul>
+<li><strong><code>nameserver 192.168.1.1</code>:</strong> Der Router ist der DNS-Server.</li>
+<li><strong><code>search zuhause.lan</code>:</strong> Kurznamen bekommen <code>.zuhause.lan</code> angehängt.</li>
+</ul>
+<h3 id="resolv-search">Wie ergänzt <code>search</code> Kurznamen?</h3>
+<p>In der Grafik oben ist das die Zeile <code>search</code>, die an <code>drucker</code> die Heimdomäne anhängt.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/resolv.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>search DOMÄNE …</code></span></div><div class="befehl-text">Kurznamen ohne Punkt der Reihe nach um diese Domänen ergänzen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>domain DOMÄNE</code></span></div><div class="befehl-text">alte Form von <code>search</code>, mit genau einer Domäne, etwa <code>domain zuhause.lan</code></div></div></div>
+<p>Der Kurzname <code>drucker</code> hat keinen Punkt. <code>host</code> fragt den DNS-Server aus <code>resolv.conf</code> und beachtet <code>search</code> (<a href="#host">host</a> erklärt es genauer).</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">host drucker</span></span>
+<span class="t-zeile t-aus">drucker.zuhause.lan has address 192.168.1.40</span></code></pre></div>
+<ul>
+<li><strong><code>drucker.zuhause.lan has address …</code>:</strong> Gefragt wurde nach <code>drucker.zuhause.lan</code>.</li>
+</ul>
+<h3 id="resolv-eintragen">Wie trage ich den Server selbst ein?</h3>
+<p>In der Grafik oben ist das der Dienst, der die Datei schreibt.</p>
+<p>Oft schreibt nicht der Mensch die Datei, sondern ein Dienst: NetworkManager mit den DNS-Servern aus DHCP, oder systemd-resolved. Dann ist eine Handänderung beim nächsten Verbindungsaufbau wieder weg. Darum schaust du vor jeder Änderung zuerst nach, wer die Datei schreibt.</p>
+<ol>
+<li>Erst prüfen, wer die Datei schreibt: <code>ls -l /etc/resolv.conf</code> und <code>head -n 3 /etc/resolv.conf</code>.</li>
+<li>Ist sie ein <strong>Link</strong> (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">symbolischer Link</a>, ein Verweis auf eine andere Datei) nach <code>/run/…</code>, oder steht oben „Generated by“ oder „Do not edit“: den Server im Dienst einstellen — bei NetworkManager mit <code>nmcli connection modify NAME ipv4.dns …</code> (<a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#fest-einstellen">109.2 › Fest einstellen</a>), bei systemd-resolved in <a href="#resolved"><code>/etc/systemd/resolved.conf</code></a>.</li>
+<li>Sonst: <code>sudo vi /etc/resolv.conf</code> und die Zeile <code>nameserver 192.168.1.1</code> eintragen.</li>
+<li>Prüfen mit <code>dig www.example.org</code>: In der Zeile <code>SERVER:</code> muss der neue Server stehen (<a href="#dig">dig</a>).</li>
+</ol>
+<ul>
+<li><strong>Kopfzeile <code># Generated by NetworkManager</code></strong> oder <strong><code>… managed by man:systemd-resolved(8). Do not edit.</code>:</strong> Ein Dienst schreibt die Datei.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei <code>/etc/resolv.conf</code>.</p>
+<ul>
+<li><strong>„Generated by …“ oder „Do not edit“: nicht von Hand ändern.</strong> Der Dienst überschreibt die Datei.</li>
+<li><strong>Der zweite <code>nameserver</code></strong> wird nur gefragt, wenn der erste <strong>nicht antwortet</strong> — nicht, wenn er „gibt es nicht“ (<code>NXDOMAIN</code>) meldet.</li>
+<li><strong>Fehlt jede <code>nameserver</code>-Zeile,</strong> fragt der Resolver den eigenen Rechner (<code>127.0.0.1</code>). Läuft dort kein DNS-Dienst, schlägt jede DNS-Frage fehl.</li>
+<li><strong><code>domain</code> und <code>search</code> zusammen:</strong> Die letzte Zeile gilt.</li>
+<li><strong>Zahl der <code>search</code>-Domänen:</strong> heute ohne feste Höchstzahl; bis glibc 2.25 waren es sechs.</li>
+</ul>
+</blockquote>
+<h2 id="getent" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Nachschlagen wie ein Programm: <code>getent</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Die Schritte ①–⑥ im <a href="#gesamtbild">Gesamtbild</a> auf einmal.</p>
+<p><code>host</code> liefert für einen Namen die richtige Adresse, aber <code>ssh</code> landet woanders. Du willst sehen, was Programme wirklich bekommen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 270" role="img" aria-label="getent hosts NAME geht den ganzen Weg 1 bis 6 wie jedes Programm: über glibc, die Zeile hosts: in /etc/nsswitch.conf, dann /etc/hosts und DNS; die Adresse kommt zurück. Mit -s files fragt getent nur /etc/hosts, mit -s dns nur DNS.">
+<defs><marker id="pf1094d" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">getent schlägt nach wie jedes Programm</text>
+<rect x="20" y="60" width="140" height="55" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="90" y="84" font-family="monospace" font-size="11">① getent hosts</text>
+<text x="90" y="103" font-family="monospace" font-size="11">NAME</text>
+<rect x="185" y="60" width="100" height="55" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="235" y="84" font-weight="700">glibc</text>
+<text x="235" y="103" font-size="11" fill="#C4CAD9">der Weg</text>
+<rect x="310" y="60" width="160" height="55" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="390" y="84" font-family="monospace" font-size="11" font-weight="700">② nsswitch.conf</text>
+<text x="390" y="103" font-family="monospace" font-size="11">hosts: files dns</text>
+<rect x="510" y="35" width="150" height="45" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="585" y="63" font-family="monospace" font-size="11">③ /etc/hosts</text>
+<rect x="510" y="100" width="150" height="45" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="585" y="128" font-weight="700">④⑤ DNS</text>
+<text x="340" y="168" font-size="11" fill="#C4CAD9">⑥ die Adresse kommt zurück</text>
+<rect x="20" y="200" width="640" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="340" y="221" font-family="monospace" font-size="11">getent -s files hosts NAME: nur /etc/hosts</text>
+<text x="340" y="240" font-family="monospace" font-size="11">getent -s dns hosts NAME: nur DNS</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="160" y1="87" x2="181" y2="87" stroke="#E8EDF5" marker-end="url(#pf1094d)"/>
+<line x1="285" y1="87" x2="306" y2="87" stroke="#E8EDF5" marker-end="url(#pf1094d)"/>
+<path d="M470 80 L490 80 L490 57 L506 57" stroke="#E8EDF5" marker-end="url(#pf1094d)"/>
+<path d="M470 95 L490 95 L490 122 L506 122" stroke="#E8EDF5" marker-end="url(#pf1094d)"/>
+<path d="M585 145 L585 175 L90 175 L90 119" stroke="#C4CAD9" marker-end="url(#pf1094d)"/>
+</g>
+</svg>
+<figcaption><code>getent hosts</code> geht den ganzen Weg ①–⑥; mit <code>-s</code> fragt es nur eine Quelle.</figcaption>
+</figure>
+
+<p><strong><code>getent</code></strong> (get entries) fragt eine Datenbank aus <code>/etc/nsswitch.conf</code> ab — genau so, wie jedes Programm es täte. Für Rechnernamen heißt die Datenbank <strong><code>hosts</code></strong>.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Welche Adresse bekommen Programme? — <a href="#getent-hosts">Nachschlagen</a></li>
+<li>Welche Quelle kennt den Namen? — <a href="#getent-quelle">eine Quelle</a></li>
+</ul>
+<h3 id="getent-hosts">Welche Adresse bekommen Programme?</h3>
+<p>In der Grafik oben ist das der ganze Weg von <code>getent</code> über glibc bis zur Adresse.</p>
+<p>Du kennst <code>getent</code> aus <a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#getent">107.1 › getent</a>, dort für Konten. Bei Namen ist es das ehrlichste Werkzeug: Es geht denselben Weg wie ein Browser oder <code>ssh</code> — erst <code>/etc/hosts</code>, dann DNS, in der Reihenfolge aus <code>nsswitch.conf</code>. Was <code>getent</code> zeigt, bekommen also auch deine Programme.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>getent hosts NAME</code></span></div><div class="befehl-text">Rechnernamen nachschlagen, über alle Quellen der Reihe nach</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>getent hosts</code></span></div><div class="befehl-text">ohne Namen: die IPv4-Einträge aus <code>/etc/hosts</code> auflisten (zum Nachschlagen)</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent hosts nas</span></span>
+<span class="t-zeile t-aus">192.168.1.30    nas.zuhause.lan nas</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent hosts www.example.org</span></span>
+<span class="t-zeile t-aus">2001:db8:113::10 www.example.org</span></code></pre></div>
+<ul>
+<li><strong><code>nas</code></strong> kam aus <code>/etc/hosts</code>: Adresse, voller Name, Alias.</li>
+<li><strong><code>www.example.org</code></strong> kam aus DNS. Welche Quelle geantwortet hat, zeigt <code>getent</code> nicht.</li>
+<li><strong>Nur eine Adresse je Name:</strong> Hat der Name eine IPv6-Adresse, zeigt <code>getent hosts</code> nur diese. Sonst die IPv4-Adresse, wie bei <code>nas</code>.</li>
+</ul>
+<h3 id="getent-quelle">Welche Quelle kennt den Namen?</h3>
+<p>In der Grafik oben ist das der gestrichelte Kasten unten: <code>-s files</code> fragt nur <code>/etc/hosts</code>, <code>-s dns</code> nur DNS.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>getent -s QUELLE hosts NAME</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">nur diese eine Quelle fragen (source)</div></div></div>
+<p>So findest du heraus, welche Quelle einen Namen kennt.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent -s files hosts www.example.org; echo $?</span></span>
+<span class="t-zeile t-aus">2</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent -s dns hosts www.example.org</span></span>
+<span class="t-zeile t-aus">2001:db8:113::10 www.example.org</span></code></pre></div>
+<ul>
+<li><strong><code>-s files</code> – keine Ausgabe, Rückgabewert <code>2</code>:</strong> <code>/etc/hosts</code> kennt den Webserver nicht. <code>2</code> heißt bei <code>getent</code> „nicht gefunden“, <code>0</code> hieße „gefunden“ (gezeigt mit <code>echo $?</code>, <a href="a105_lt_02-einfache-skripte-schreiben.html#exit">105.2 › Rückgabewerte</a>).</li>
+<li><strong><code>-s dns</code> – Adresse:</strong> DNS kennt ihn.</li>
+</ul>
+<h2 id="host" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Den DNS-Server fragen: <code>host</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Die Schritte ④ und ⑤ im <a href="#gesamtbild">Gesamtbild</a>, ohne <code>/etc/hosts</code> und ohne nsswitch.</p>
+<p><code>getent</code> zeigt, was Programme bekommen. Du willst aber wissen, was der DNS-Server selbst sagt. Oder du brauchst den Mailserver einer Domäne.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 290" role="img" aria-label="host fragt den DNS-Server direkt, Schritte 4 und 5. /etc/nsswitch.conf und /etc/hosts übergeht es. host NAME und host ADRESSE lesen /etc/resolv.conf und fragen den Router 192.168.1.1. Der DNS-Server führt Einträge der Typen A, AAAA, MX, PTR, NS und SOA. host NAME SERVER fragt einen anderen Server, etwa den zuständigen Nameserver ns1.example.org, 203.0.113.53; host -t TYP NAME wählt den Typ beim gewohnten Server.">
+<defs><marker id="pf1094e" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">host fragt nur DNS</text>
+<rect x="185" y="32" width="130" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="250" y="57" font-family="monospace" font-size="11" fill="#C4CAD9">nsswitch.conf</text>
+<rect x="330" y="32" width="130" height="40" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="395" y="57" font-family="monospace" font-size="11" fill="#C4CAD9">/etc/hosts</text>
+<rect x="20" y="100" width="150" height="75" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="95" y="122" font-family="monospace" font-size="11.5">host NAME</text>
+<text x="95" y="141" font-family="monospace" font-size="11.5">host ADRESSE</text>
+<text x="95" y="160" font-family="monospace" font-size="11.5">host -t TYP NAME</text>
+<rect x="200" y="105" width="150" height="55" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="275" y="129" font-family="monospace" font-size="11" font-weight="700">④ resolv.conf</text>
+<text x="275" y="148" font-family="monospace" font-size="11">nameserver</text>
+<rect x="390" y="95" width="270" height="75" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="525" y="119" font-weight="700">⑤ DNS-Server 192.168.1.1</text>
+<text x="525" y="140" font-family="monospace" font-size="11">Einträge: A · AAAA · MX</text>
+<text x="525" y="158" font-family="monospace" font-size="11">PTR · NS · SOA</text>
+<rect x="20" y="205" width="200" height="55" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="120" y="229" font-family="monospace" font-size="11.5">host NAME SERVER</text>
+<text x="120" y="248" font-size="11" fill="#C4CAD9">anderer Server</text>
+<rect x="390" y="205" width="270" height="55" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="525" y="229" font-family="monospace" font-weight="700">ns1.example.org</text>
+<text x="525" y="248" font-size="11" fill="#C4CAD9">zuständiger Nameserver, 203.0.113.53</text>
+<text x="303" y="224" font-size="11" fill="#C4CAD9">SERVER hinten</text>
+<text x="340" y="282" font-size="11" fill="#C4CAD9">Gestrichelt: übergangen. Ein Eintrag in /etc/hosts erscheint bei host nicht.</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="170" y1="132" x2="196" y2="132" stroke="#E8EDF5" marker-end="url(#pf1094e)"/>
+<line x1="350" y1="132" x2="386" y2="132" stroke="#C9A24B" marker-end="url(#pf1094e)"/>
+<line x1="140" y1="100" x2="205" y2="74" stroke="#C4CAD9" stroke-dasharray="5 4"/>
+<path d="M167 85 L177 95 M177 85 L167 95" stroke="#C4CAD9"/>
+<line x1="160" y1="100" x2="350" y2="74" stroke="#C4CAD9" stroke-dasharray="5 4"/>
+<path d="M250 87 L260 97 M260 87 L250 97" stroke="#C4CAD9"/>
+<line x1="220" y1="232" x2="386" y2="232" stroke="#C9A24B" marker-end="url(#pf1094e)"/>
+</g>
+</svg>
+<figcaption><code>host</code> fragt den DNS-Server aus <code>resolv.conf</code> oder einen genannten Server (Schritte ④ und ⑤); <code>/etc/hosts</code> und <code>nsswitch.conf</code> übergeht es.</figcaption>
+</figure>
+
+<p><strong><code>host</code></strong> fragt den <strong>DNS-Server</strong> aus <code>/etc/resolv.conf</code> direkt und antwortet in ganzen Sätzen. <code>/etc/hosts</code> und <code>nsswitch.conf</code> übergeht es.</p>
+<p><code>getent</code> zeigt, was Programme bekommen. <code>host</code> zeigt dagegen nur, was DNS sagt. Genau dieser Unterschied hilft bei der Fehlersuche. Ohne Option fragt <code>host</code> nach den Adressen (IPv4 und IPv6) und nach dem Mailserver. Gibst du eine Adresse statt eines Namens an, sucht es rückwärts den Namen dazu. Die verschiedenen Arten von DNS-Einträgen heißen <strong>Typen</strong>; sie stehen am Ende dieses Kapitels.</p>
+<p>Das Kapitel beantwortet fünf Fragen:</p>
+<ul>
+<li>Welche Adressen hat ein Name? — <a href="#host-name">Adressen</a></li>
+<li>Welcher Name gehört zu einer Adresse? — <a href="#host-rueckwaerts">rückwärts</a></li>
+<li>Wie frage ich einen Typ oder einen anderen Server? — <a href="#host-typ-server">Typ und Server</a></li>
+<li>Was meldet <code>host</code>, wenn es den Namen nicht gibt? — <a href="#host-nxdomain">nicht gefunden</a></li>
+<li>Welche Arten von Einträgen gibt es? — <a href="#eintragsarten">Eintragsarten</a></li>
+</ul>
+<h3 id="host-name">Welche Adressen hat ein Name?</h3>
+<p>In der Grafik oben ist das der Weg von <code>host</code> über <code>resolv.conf</code> zum DNS-Server — vorbei an <code>/etc/hosts</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>host NAME</code></span></div><div class="befehl-text">Adressen und Mailserver erfragen</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">host www.example.org</span></span>
+<span class="t-zeile t-aus">www.example.org has address 203.0.113.10</span>
+<span class="t-zeile t-aus">www.example.org has IPv6 address 2001:db8:113::10</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">host example.org</span></span>
+<span class="t-zeile t-aus">example.org has address 203.0.113.10</span>
+<span class="t-zeile t-aus">example.org mail is handled by 10 mail.example.org.</span></code></pre></div>
+<ul>
+<li><strong><code>has address 203.0.113.10</code>:</strong> Eintrag <code>A</code>, die IPv4-Adresse.</li>
+<li><strong><code>has IPv6 address 2001:db8:113::10</code>:</strong> Eintrag <code>AAAA</code>, die IPv6-Adresse.</li>
+<li><strong><code>mail is handled by 10 mail.example.org.</code>:</strong> Eintrag <code>MX</code>, der Mailserver der Domäne mit Vorrangzahl.</li>
+<li><strong>Fehlende Zeilen:</strong> Gibt es einen Typ nicht, fehlt seine Zeile einfach. <code>www.example.org</code> hat keinen Mailserver, <code>example.org</code> keine IPv6-Adresse.</li>
+<li><strong>Der Punkt am Ende</strong> (<code>mail.example.org.</code>) heißt: vollständiger Name, nichts mehr anhängen.</li>
+</ul>
+<h3 id="host-rueckwaerts">Welcher Name gehört zu einer Adresse?</h3>
+<p>In der Grafik oben ist das derselbe Weg, nur mit einer Adresse als Frage.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>host ADRESSE</code></span></div><div class="befehl-text">rückwärts: den Namen zur Adresse suchen</div></div></div>
+<p>Gebraucht wird das etwa, damit Logdateien und Prüfwerkzeuge zu einer Adresse einen Namen zeigen.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">host 203.0.113.10</span></span>
+<span class="t-zeile t-aus">10.113.0.203.in-addr.arpa domain name pointer www.example.org.</span></code></pre></div>
+<ul>
+<li><strong><code>domain name pointer www.example.org.</code>:</strong> Zur Adresse gehört dieser Name. Der Eintrag dafür hat den Typ <code>PTR</code> (pointer).</li>
+<li><strong><code>10.113.0.203.in-addr.arpa</code>:</strong> Gesucht wird unter einem umgedrehten Namen: die Oktette rückwärts, dazu <code>.in-addr.arpa</code> (Plus).</li>
+<li><strong>Klappt nur,</strong> wenn der Besitzer der Adresse einen PTR-Eintrag gepflegt hat.</li>
+</ul>
+<h3 id="host-typ-server">Wie frage ich einen Typ oder einen anderen Server?</h3>
+<p>In der Grafik oben ist das der untere Pfeil direkt zu <code>ns1.example.org</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>host -t TYP NAME</code></span></div><div class="befehl-text">nur diesen Eintragstyp erfragen (type)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>host NAME SERVER</code></span></div><div class="befehl-text">einen anderen DNS-Server fragen</div></div></div>
+<p>Das zweite Beispiel fragt den zuständigen Nameserver selbst, unabhängig vom Router. Das brauchst du, wenn sich eine Adresse gerade geändert hat: Der Router merkt sich Antworten bis zum Ende ihrer TTL und liefert vielleicht noch die alte; <code>ns1</code> kennt den aktuellen Stand.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">host -t NS example.org</span></span>
+<span class="t-zeile t-aus">example.org name server ns1.example.org.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">host www.example.org 203.0.113.53</span></span>
+<span class="t-zeile t-aus">Using domain server:</span>
+<span class="t-zeile t-aus">Name: 203.0.113.53</span>
+<span class="t-zeile t-aus">Address: 203.0.113.53#53</span>
+<span class="t-zeile t-aus">Aliases:</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">www.example.org has address 203.0.113.10</span>
+<span class="t-zeile t-aus">www.example.org has IPv6 address 2001:db8:113::10</span></code></pre></div>
+<ul>
+<li><strong><code>name server ns1.example.org.</code>:</strong> der zuständige Nameserver der Domäne.</li>
+<li><strong><code>Using domain server: … 203.0.113.53#53</code>:</strong> Zuerst nennt <code>host</code> den gefragten Server. <code>#53</code> heißt Port 53, der Port von DNS (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#ports">109.1 › Ports</a>).</li>
+<li><strong><code>Aliases:</code>:</strong> weitere Namen des Servers; bleibt meist leer.</li>
+<li><strong>Danach die Antwort</strong> dieses Servers.</li>
+</ul>
+<h3 id="host-nxdomain">Was meldet <code>host</code>, wenn es den Namen nicht gibt?</h3>
+<p>In der Grafik oben ist das derselbe Weg zum DNS-Server; nur kommt keine Adresse zurück.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">host nichtda.example.org</span></span>
+<span class="t-zeile t-aus">Host nichtda.example.org not found: 3(NXDOMAIN)</span></code></pre></div>
+<ul>
+<li><strong><code>not found: 3(NXDOMAIN)</code>:</strong> Die Auskunft hat geantwortet. Den Namen gibt es nicht.</li>
+<li><strong>Zum Vergleich: Antwortet gar niemand</strong> — falsche Adresse in <code>resolv.conf</code> oder Server aus —, melden <code>host</code> und <code>dig</code> nach einer Wartezeit <code>communications error to …#53: timed out</code> und <code>no servers could be reached</code>.</li>
+</ul>
+<h3 id="eintragsarten">Die Eintragsarten</h3>
+<p>In der Grafik oben sind das die Einträge, die der DNS-Server führt.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>heißt</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code></td>
+<td>Name → IPv4-Adresse</td>
+<td><code>www.example.org</code> → <code>203.0.113.10</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>AAAA</code></td>
+<td>Name → IPv6-Adresse</td>
+<td>→ <code>2001:db8:113::10</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>MX</code></td>
+<td>Mailserver der Domäne, kleinere Zahl = zuerst</td>
+<td><code>10 mail.example.org.</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>PTR</code></td>
+<td>Adresse → Name</td>
+<td><code>10.113.0.203.in-addr.arpa</code> → <code>www.example.org.</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>NS</code></td>
+<td>zuständige Nameserver der Domäne</td>
+<td><code>ns1.example.org.</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>SOA</code></td>
+<td>Kopf der <strong>Zone</strong> (des Bereichs, für den ein Nameserver zuständig ist)</td>
+<td><code>ns1.example.org. hostmaster.example.org. 2026120201 …</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Wozu die Typen? Schickt jemand eine Mail an <code>anna@example.org</code>, fragt sein Mailserver nach dem <code>MX</code>-Eintrag von <code>example.org</code> und liefert die Mail dorthin. <code>SOA</code> ist der Kopf der Liste einer Domäne: Es sagt, wer sie führt und welcher Stand es ist.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">host -t SOA example.org</span></span>
+<span class="t-zeile t-aus">example.org has SOA record ns1.example.org. hostmaster.example.org. 2026120201 10800 3600 1209600 3600</span></code></pre></div>
+<ul>
+<li><strong><code>ns1.example.org.</code>:</strong> der erste Nameserver.</li>
+<li><strong><code>hostmaster.example.org.</code>:</strong> die Mailadresse des Verwalters. Der erste Punkt steht für <code>@</code>.</li>
+<li><strong><code>2026120201</code>:</strong> die Seriennummer. Hier liest sie sich als Datum 2026-12-02, Änderung 01.</li>
+<li><strong>Die vier Zahlen danach:</strong> Zeiten.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><strong><code>host</code> übergeht <code>/etc/hosts</code>.</strong> Ein Eintrag dort erscheint bei <code>host</code> nicht, bei <code>getent</code> schon.</p>
+</blockquote>
+<h2 id="dig" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Ausführlich fragen: <code>dig</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Die Schritte ④ und ⑤ im <a href="#gesamtbild">Gesamtbild</a>, mit allen Einzelheiten.</p>
+<p><code>host</code> liefert eine alte Adresse oder meldet „gibt es nicht“. Jetzt willst du wissen, wer geantwortet hat und wie lange die Antwort gilt.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="dig zeigt die ganze Antwort eines DNS-Servers, Schritte 4 und 5. dig NAME fragt den Router 192.168.1.1, dig @SERVER NAME einen genannten Server, etwa den zuständigen ns1.example.org mit dem Flag aa. Die Antwort besteht aus dem Kopf mit status und flags, QUESTION, ANSWER mit Name, TTL, Typ und Wert, AUTHORITY und ADDITIONAL, unten SERVER: wer geantwortet hat. +short zeigt nur den Wert aus ANSWER; NXDOMAIN im Kopf heißt, den Namen gibt es nicht.">
+<defs><marker id="pf1094f" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">dig zeigt die ganze Antwort</text>
+<rect x="20" y="40" width="170" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="105" y="62" font-family="monospace" font-size="11.5">dig NAME</text>
+<text x="105" y="80" font-size="11" fill="#C4CAD9">fragt den Router</text>
+<rect x="20" y="125" width="170" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="105" y="147" font-family="monospace" font-size="11.5">dig @SERVER NAME</text>
+<text x="105" y="165" font-size="11" fill="#C4CAD9">@ vor dem Namen</text>
+<rect x="215" y="40" width="150" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="290" y="62" font-family="monospace" font-size="11.5">⑤ 192.168.1.1</text>
+<text x="290" y="80" font-size="11" fill="#C4CAD9">der Router</text>
+<rect x="215" y="125" width="150" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="290" y="147" font-family="monospace" font-size="11">ns1.example.org</text>
+<text x="290" y="165" font-size="11" fill="#C4CAD9">zuständig: Flag aa</text>
+<rect x="400" y="30" width="260" height="225" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="530" y="48" font-size="11" fill="#C4CAD9">die Antwort</text>
+<rect x="410" y="58" width="240" height="30" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="455" y="78" font-family="monospace" font-size="11" font-weight="700">Kopf</text>
+<text x="572" y="78" font-size="10.5" fill="#C4CAD9">status · flags</text>
+<rect x="410" y="96" width="240" height="30" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="455" y="116" font-family="monospace" font-size="11" font-weight="700">QUESTION</text>
+<text x="572" y="116" font-size="10.5" fill="#C4CAD9">die Frage</text>
+<rect x="410" y="134" width="240" height="30" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="455" y="154" font-family="monospace" font-size="11" font-weight="700">ANSWER</text>
+<text x="572" y="154" font-size="10.5" fill="#C4CAD9">Name · TTL · Typ · Wert</text>
+<rect x="410" y="172" width="240" height="30" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="530" y="192" font-family="monospace" font-size="11" font-weight="700">AUTHORITY · ADDITIONAL</text>
+<rect x="410" y="210" width="240" height="30" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="455" y="230" font-family="monospace" font-size="11" font-weight="700">SERVER</text>
+<text x="572" y="230" font-size="10.5" fill="#C4CAD9">wer geantwortet hat</text>
+<text x="200" y="225" font-family="monospace" font-size="11">+short: nur der Wert aus ANSWER</text>
+<text x="200" y="250" font-family="monospace" font-size="11">status: NXDOMAIN = den Namen gibt es nicht</text>
+<text x="340" y="285" font-size="11" fill="#C4CAD9">Ohne -t fragt dig nach Typ A; die search-Zeile beachtet es nicht</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="190" y1="65" x2="211" y2="65" stroke="#E8EDF5" marker-end="url(#pf1094f)"/>
+<line x1="190" y1="150" x2="211" y2="150" stroke="#E8EDF5" marker-end="url(#pf1094f)"/>
+<line x1="365" y1="65" x2="396" y2="90" stroke="#C4CAD9" marker-end="url(#pf1094f)"/>
+<line x1="365" y1="150" x2="396" y2="135" stroke="#C4CAD9" marker-end="url(#pf1094f)"/>
+</g>
+</svg>
+<figcaption><code>dig</code> zeigt die Antwort des DNS-Servers in Abschnitten (Schritte ④ und ⑤); <code>@SERVER</code> wählt den Server, <code>+short</code> kürzt.</figcaption>
+</figure>
+
+<p><strong><code>dig</code></strong> (domain information groper) fragt wie <code>host</code>, zeigt aber die <strong>ganze Antwort</strong> des Servers in Abschnitten. Das ist das Werkzeug, wenn du einen DNS-Fehler genau verstehen willst.</p>
+<p>Die Antwort eines DNS-Servers besteht aus mehreren Teilen. Oben steht ein Kopf mit dem Ergebnis: gefunden, gibt es nicht oder Fehler. Dann wiederholt der Server die Frage. Darunter folgt die Antwort, und ein zuständiger Server nennt zusätzlich seine Nameserver. <code>dig</code> zeigt all das. Ohne Typ fragt es nach <code>A</code>.</p>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Was steht in der ganzen Antwort? — <a href="#dig-antwort">ganze Antwort</a></li>
+<li>Wie bekomme ich nur das Ergebnis? — <a href="#dig-kurz">kurz fassen</a></li>
+<li>Wie frage ich den zuständigen Server? — <a href="#dig-server">zuständiger Server</a></li>
+<li>Was meldet <code>dig</code>, wenn es den Namen nicht gibt? — <a href="#dig-nxdomain">nicht gefunden</a></li>
+</ul>
+<h3 id="dig-antwort">Was steht in der ganzen Antwort?</h3>
+<p>In der Grafik oben ist das die Antwort mit ihren Abschnitten, vom Kopf bis <code>SERVER</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>dig NAME</code></span></div><div class="befehl-text">nach Typ <code>A</code> fragen, ganze Antwort zeigen</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dig www.example.org</span></span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">; &lt;&lt;&gt;&gt; DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu &lt;&lt;&gt;&gt; www.example.org</span>
+<span class="t-zeile t-aus">;; global options: +cmd</span>
+<span class="t-zeile t-aus">;; Got answer:</span>
+<span class="t-zeile t-aus">;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 21116</span>
+<span class="t-zeile t-aus">;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">;; OPT PSEUDOSECTION:</span>
+<span class="t-zeile t-aus">; EDNS: version: 0, flags:; udp: 1232</span>
+<span class="t-zeile t-aus">;; QUESTION SECTION:</span>
+<span class="t-zeile t-aus">;www.example.org.       IN  A</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">;; ANSWER SECTION:</span>
+<span class="t-zeile t-aus">www.example.org.    3427    IN  A   203.0.113.10</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">;; Query time: 0 msec</span>
+<span class="t-zeile t-aus">;; SERVER: 192.168.1.1#53(192.168.1.1) (UDP)</span>
+<span class="t-zeile t-aus">;; WHEN: Fri Dec 04 15:06:01 UTC 2026</span>
+<span class="t-zeile t-aus">;; MSG SIZE  rcvd: 60</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">Zeilen mit <code>;</code> am Anfang</div><div class="legende-text">Erklärzeilen von <code>dig</code>, auch die Frage; echte Daten stehen ohne <code>;</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>; &lt;&lt;&gt;&gt; DiG …</code></div><div class="legende-text">Version und gestellte Frage</div></div><div class="legende-zeile"><div class="legende-ding"><code>status: NOERROR</code></div><div class="legende-text">Antwortcode: <code>NOERROR</code> = gefunden, <code>NXDOMAIN</code> = Name existiert nicht, <code>SERVFAIL</code> = Server hatte ein Problem</div></div><div class="legende-zeile"><div class="legende-ding"><code>flags: qr rd ra</code></div><div class="legende-text"><code>qr</code>: eine Antwort · <code>rd</code> (recursion desired): Weiterfragen erwünscht — das heißt <strong>Rekursion</strong> · <code>ra</code> (recursion available): der Server fragt weiter</div></div><div class="legende-zeile"><div class="legende-ding"><code>QUERY: 1, ANSWER: 1, …</code></div><div class="legende-text">Zahl der Einträge je Abschnitt</div></div><div class="legende-zeile"><div class="legende-ding"><code>QUESTION SECTION</code></div><div class="legende-text">die Frage: Name, Klasse <code>IN</code> (Internet), Typ</div></div><div class="legende-zeile"><div class="legende-ding"><code>ANSWER SECTION</code></div><div class="legende-text">die Antwort: Name, <strong>TTL</strong> in Sekunden (so lange darf man sie sich merken), <code>IN</code>, Typ, Wert</div></div><div class="legende-zeile"><div class="legende-ding"><code>Query time</code> · <code>SERVER</code></div><div class="legende-text">Dauer · welcher Server geantwortet hat, <code>#53</code> = Port 53</div></div><div class="legende-zeile"><div class="legende-ding"><code>OPT PSEUDOSECTION</code>, <code>EDNS</code></div><div class="legende-text">Zusatzangaben der DNS-Erweiterung EDNS (Extension Mechanisms for DNS); zählen bei <code>ADDITIONAL: 1</code> mit</div></div><div class="legende-zeile"><div class="legende-ding"><code>WHEN</code> · <code>MSG SIZE rcvd</code></div><div class="legende-text">Zeitpunkt · Größe der Antwort</div></div><div class="legende-zeile"><div class="legende-ding"><code>global options</code>, <code>opcode</code>, <code>id</code></div><div class="legende-text">Technik, kein Prüfungsstoff</div></div></div>
+<ul>
+<li><strong><code>www.example.org. 3427 IN A 203.0.113.10</code>:</strong> die Adresse. Die TTL 3427 ist kleiner als die 3600 beim Nameserver: Der Router hat die Antwort gespeichert und zählt herunter.</li>
+<li><strong><code>SERVER: 192.168.1.1#53</code>:</strong> Der Router hat geantwortet.</li>
+<li><strong>Keine <code>AUTHORITY SECTION</code>:</strong> Der Router hat nur die Antwort geschickt. Ein zuständiger Nameserver nennt in <strong><code>AUTHORITY SECTION</code></strong> zusätzlich seine <code>NS</code>-Einträge (<a href="#dig-server">zuständiger Server</a>). In <strong><code>ADDITIONAL SECTION</code></strong> stünden Zusatzeinträge, etwa die Adressen dieser Nameserver.</li>
+</ul>
+<h3 id="dig-kurz">Wie bekomme ich nur das Ergebnis?</h3>
+<p>In der Grafik oben ist das nur der Wert aus <code>ANSWER</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>dig -t TYP NAME</code></span></div><div class="befehl-text">Typ wählen, wie bei <code>host</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>dig +short NAME</code></span></div><div class="befehl-text">nur das Ergebnis zeigen</div></div></div>
+<p>Optionen dürfen vor oder hinter dem Namen stehen.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dig -t MX example.org +short</span></span>
+<span class="t-zeile t-aus">10 mail.example.org.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dig +short www.example.org</span></span>
+<span class="t-zeile t-aus">203.0.113.10</span></code></pre></div>
+<ul>
+<li><strong><code>10 mail.example.org.</code>:</strong> nur der <code>MX</code>-Eintrag.</li>
+<li><strong><code>203.0.113.10</code>:</strong> nur die Adresse.</li>
+</ul>
+<h3 id="dig-server">Wie frage ich den zuständigen Server?</h3>
+<p>In der Grafik oben ist das der untere Pfeil mit <code>@</code> direkt zu <code>ns1.example.org</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>dig @SERVER NAME</code></span></div><div class="befehl-text">diesen Server fragen; <code>@SERVER</code> steht vor dem Namen</div></div></div>
+<!--kurz 22-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dig @203.0.113.53 www.example.org</span></span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">; &lt;&lt;&gt;&gt; DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu &lt;&lt;&gt;&gt; @203.0.113.53 www.example.org</span>
+<span class="t-zeile t-aus">; (1 server found)</span>
+<span class="t-zeile t-aus">;; global options: +cmd</span>
+<span class="t-zeile t-aus">;; Got answer:</span>
+<span class="t-zeile t-aus">;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 21169</span>
+<span class="t-zeile t-aus">;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1</span>
+<span class="t-zeile t-aus">;; WARNING: recursion requested but not available</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">;; OPT PSEUDOSECTION:</span>
+<span class="t-zeile t-aus">; EDNS: version: 0, flags:; udp: 1232</span>
+<span class="t-zeile t-aus">;; QUESTION SECTION:</span>
+<span class="t-zeile t-aus">;www.example.org.       IN  A</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">;; ANSWER SECTION:</span>
+<span class="t-zeile t-aus">www.example.org.    3600    IN  A   203.0.113.10</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">;; AUTHORITY SECTION:</span>
+<span class="t-zeile t-aus">example.org.        3600    IN  NS  ns1.example.org.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">;; Query time: 0 msec</span>
+<span class="t-zeile t-aus">;; SERVER: 203.0.113.53#53(203.0.113.53) (UDP)</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<ul>
+<li><strong><code>flags: qr aa rd</code>:</strong> <code>aa</code> (authoritative answer) heißt: Dieser Server ist für <code>example.org</code> selbst zuständig.</li>
+<li><strong><code>WARNING: recursion requested but not available</code>:</strong> Für andere Domänen fragt er nicht weiter.</li>
+<li><strong>TTL <code>3600</code>:</strong> der volle Wert beim zuständigen Server.</li>
+<li><strong><code>AUTHORITY SECTION</code>:</strong> Er nennt den Nameserver der Domäne, <code>ns1.example.org.</code>.</li>
+</ul>
+<h3 id="dig-nxdomain">Was meldet <code>dig</code>, wenn es den Namen nicht gibt?</h3>
+<p>In der Grafik oben ist das der Kopf der Antwort mit <code>status: NXDOMAIN</code>.</p>
+<!--kurz 5-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dig nichtda.example.org</span></span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">; &lt;&lt;&gt;&gt; DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu &lt;&lt;&gt;&gt; nichtda.example.org</span>
+<span class="t-zeile t-aus">;; global options: +cmd</span>
+<span class="t-zeile t-aus">;; Got answer:</span>
+<span class="t-zeile t-aus">;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NXDOMAIN, id: 37447</span>
+<span class="t-zeile t-aus">…</span></code></pre></div>
+<ul>
+<li><strong><code>status: NXDOMAIN</code>:</strong> Der Name existiert nicht. Das ist eine klare Antwort.</li>
+<li><strong>Zum Vergleich ein ausgefallener Server:</strong> nach einer Wartezeit <code>communications error to …#53: timed out</code> und <code>no servers could be reached</code>. Ältere Versionen schreiben „connection timed out; no servers could be reached“.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>host NAME</code> knapp, <code>dig NAME</code> ausführlich; <code>-t TYP</code> bei beiden; anderer Server: <code>host NAME SERVER</code>, <code>dig @SERVER NAME</code>; nur das Ergebnis: <code>dig +short</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei <code>dig</code>.</p>
+<ul>
+<li><strong><code>dig</code> beachtet die <code>search</code>-Zeile nicht</strong> — anders als <code>host</code>. Frag mit vollem Namen.</li>
+<li><strong>Die DNS-TTL ist nicht der Hop-Zähler aus 109.1.</strong> Sie sagt, wie lange man sich eine Antwort merken darf.</li>
+</ul>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> <code>host</code> und <code>dig</code> kommen bei Debian aus den Paketen <code>bind9-host</code> und <code>bind9-dnsutils</code> (früher <code>dnsutils</code>). Bei Red Hat und Rocky kommen sie aus <code>bind-utils</code>.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="weiteres-zu-dig-und-dns-ergaenzung">Weiteres zu dig und DNS <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>dig -x ADRESSE</code></div><div class="legende-text">rückwärts suchen, wie <code>host ADRESSE</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>dig +noall +answer NAME</code></div><div class="legende-text">nur den Antwortabschnitt zeigen</div></div></div>
+<p>Woher der Router die Antwort holt: Er fragt der Reihe nach die Wurzel-Nameserver, die Nameserver von <code>.org</code> und schließlich <code>ns1.example.org</code>. Jede Stufe nennt die zuständige nächste.</p>
+</section><h2 id="resolved" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">systemd-resolved</span></h2>
+<p><strong>Wo wir stehen.</strong> Vor dem DNS-Server (⑤ im <a href="#gesamtbild">Gesamtbild</a>): ein Vermittler auf dem eigenen Rechner. Programme erreichen ihn über <code>resolv.conf</code> (④) oder direkt über die Quelle <code>resolve</code> in <code>nsswitch.conf</code> (②). Das Lernziel verlangt <strong>Kenntnis</strong>.</p>
+<p>In <code>/etc/resolv.conf</code> steht <code>nameserver 127.0.0.53</code>, eine Adresse des eigenen Rechners, und von Hand eingetragene DNS-Server verschwinden wieder. Wer fragt hier wen?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 320" role="img" aria-label="systemd-resolved, ein Dienst auf pc1 vor dem DNS-Server, Schritt 5. Zwei Wege führen zu ihm: host und dig lesen /etc/resolv.conf mit nameserver 127.0.0.53; glibc spricht ihn über die Quelle resolve in /etc/nsswitch.conf direkt an. Der Dienst lauscht auf 127.0.0.53, merkt sich Antworten und fragt den DNS-Server 192.168.1.1. Seine Einstellungen stehen in /etc/systemd/resolved.conf, etwa DNS=192.168.1.1.">
+<defs><marker id="pf1094g" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">Ein Vermittler auf dem eigenen Rechner</text>
+<rect x="20" y="45" width="150" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="95" y="67" font-family="monospace" font-size="11.5">host · dig</text>
+<text x="95" y="85" font-size="11" fill="#C4CAD9">lesen resolv.conf</text>
+<rect x="20" y="165" width="150" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="95" y="187" font-weight="700">glibc</text>
+<text x="95" y="205" font-size="11" fill="#C4CAD9">Quelle resolve</text>
+<rect x="195" y="45" width="200" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="295" y="67" font-family="monospace" font-size="11" font-weight="700">/etc/resolv.conf</text>
+<text x="295" y="85" font-family="monospace" font-size="11">nameserver 127.0.0.53</text>
+<rect x="195" y="165" width="200" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="295" y="187" font-family="monospace" font-size="11" font-weight="700">/etc/nsswitch.conf</text>
+<text x="295" y="205" font-family="monospace" font-size="11">hosts: files resolve …</text>
+<rect x="430" y="30" width="230" height="45" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="545" y="57" font-family="monospace" font-size="11">/etc/systemd/resolved.conf</text>
+<rect x="430" y="110" width="230" height="75" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="545" y="134" font-weight="700">systemd-resolved</text>
+<text x="545" y="154" font-family="monospace" font-size="11.5">127.0.0.53</text>
+<text x="545" y="173" font-size="11" fill="#C4CAD9">merkt sich Antworten</text>
+<rect x="430" y="230" width="230" height="45" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="545" y="257" font-size="11.5" font-weight="700">⑤ DNS-Server 192.168.1.1</text>
+<text x="590" y="95" font-size="11" fill="#C4CAD9">Einstellungen</text>
+<text x="578" y="211" font-size="11" fill="#C4CAD9">fragt</text>
+<text x="340" y="305" font-size="11" fill="#C4CAD9">Beide Wege landen beim selben Dienst; erst er fragt den DNS-Server im Netz</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="170" y1="70" x2="191" y2="70" stroke="#E8EDF5" marker-end="url(#pf1094g)"/>
+<line x1="170" y1="190" x2="191" y2="190" stroke="#E8EDF5" marker-end="url(#pf1094g)"/>
+<line x1="395" y1="70" x2="426" y2="130" stroke="#E8EDF5" marker-end="url(#pf1094g)"/>
+<line x1="395" y1="190" x2="426" y2="165" stroke="#E8EDF5" marker-end="url(#pf1094g)"/>
+<line x1="545" y1="75" x2="545" y2="106" stroke="#C4CAD9" marker-end="url(#pf1094g)"/>
+<line x1="545" y1="185" x2="545" y2="226" stroke="#C9A24B" marker-end="url(#pf1094g)"/>
+</g>
+</svg>
+<figcaption>systemd-resolved: zwei Wege führen zum Dienst auf <code>127.0.0.53</code>, erst er fragt den DNS-Server (⑤). Grau wie im Gesamtbild: Programme und Dienste, grün: Dateien, gelb: DNS-Server.</figcaption>
+</figure>
+
+<p><strong>systemd-resolved</strong> ist ein lokaler <strong>Vermittler</strong> für DNS. Er nimmt Fragen der Programme auf <strong><code>127.0.0.53</code></strong> an, reicht sie an die eigentlichen DNS-Server weiter und <strong>merkt sich die Antworten</strong> eine Zeit lang.</p>
+<p>glibc fragt dann nicht mehr selbst den DNS-Server im Netz, sondern systemd-resolved auf dem eigenen Rechner. Erst der Dienst fragt den DNS-Server und merkt sich die Antworten. Fragt danach ein zweites Programm nach demselben Namen, kommt die Antwort sofort aus dem Zwischenspeicher, ohne neue Anfrage.</p>
+<p>Außerdem kann systemd-resolved je Verbindung einen anderen DNS-Server fragen — etwa im Firmen-VPN (einer verschlüsselten Verbindung ins Firmennetz) den Server der Firma, sonst den Router. Die eigentlichen Server bekommt er vom Netzwerkdienst oder aus <strong><code>/etc/systemd/resolved.conf</code></strong>.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wer steckt hinter <code>resolv.conf</code>? — <a href="#resolved-resolvconf">resolv.conf</a></li>
+<li>Wie fragen Programme den Dienst? — <a href="#resolved-wege">zwei Wege</a></li>
+<li>Wie stelle ich einen anderen DNS-Server ein? — <a href="#resolved-server">Server einstellen</a></li>
+</ul>
+<h3 id="resolved-resolvconf">Wer steckt hinter <code>resolv.conf</code>?</h3>
+<p>In der Grafik oben ist das die Datei <code>/etc/resolv.conf</code> mit <code>nameserver 127.0.0.53</code>.</p>
+<p><strong>Der Link auf <code>resolv.conf</code></strong> (erwartete Ausgabe, gekürzt)</p>
+<p>Läuft systemd-resolved — auf vielen Systemen ist er aktiv —, ist <code>/etc/resolv.conf</code> meist ein <a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">symbolischer Link</a>.</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /etc/resolv.conf</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 39 Nov 28 09:12 /etc/resolv.conf -&gt; ../run/systemd/resolve/stub-resolv.conf</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tail -n 3 /etc/resolv.conf</span></span>
+<span class="t-zeile t-aus">nameserver 127.0.0.53</span>
+<span class="t-zeile t-aus">options edns0 trust-ad</span>
+<span class="t-zeile t-aus">search zuhause.lan</span></code></pre></div>
+<ul>
+<li><strong><code>/etc/resolv.conf -&gt; ../run/systemd/resolve/stub-resolv.conf</code>:</strong> ein Link auf eine Datei, die der Dienst schreibt.</li>
+<li><strong><code>nameserver 127.0.0.53</code>:</strong> die einzige wichtige Zeile. Die Programme fragen also <code>127.0.0.53</code>, und erst systemd-resolved fragt den Router.</li>
+<li><strong><code>options edns0 trust-ad</code>:</strong> technische Schalter.</li>
+</ul>
+<h3 id="resolved-wege">Wie fragen Programme den Dienst?</h3>
+<p>In der Grafik oben sind das die zwei Pfeile, die bei systemd-resolved ankommen.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/nsswitch.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd">Quelle <code>resolve</code></span></div><div class="befehl-text">glibc fragt systemd-resolved direkt, nicht über die Quelle <code>dns</code> und <code>resolv.conf</code>, etwa <code>hosts: files resolve [!UNAVAIL=return] dns</code></div></div></div>
+<p>Zu systemd-resolved führen damit zwei Wege. Wer <code>resolv.conf</code> liest — etwa <code>host</code> und <code>dig</code> —, fragt die Adresse <code>127.0.0.53</code> wie jeden DNS-Server. Steht in <code>nsswitch.conf</code> die Quelle <code>resolve</code>, spricht glibc dagegen direkt mit dem Dienst, ohne den Umweg über die Quelle <code>dns</code>. Beide Wege landen beim selben Dienst.</p>
+<h3 id="resolved-server">Wie stelle ich einen anderen DNS-Server ein?</h3>
+<p>In der Grafik oben ist das die Datei <code>resolved.conf</code>, aus der der Dienst seine Server liest.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl is-active systemd-resolved</code></span></div><div class="befehl-text">prüfen, ob der Dienst läuft</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl restart systemd-resolved</code></span></div><div class="befehl-text">geänderte Einstellungen übernehmen, etwa <code>sudo systemctl restart systemd-resolved</code></div></div></div>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/systemd/resolved.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>DNS=ADRESSE</code> unter <code>[Resolve]</code></span></div><div class="befehl-text">der DNS-Server, den systemd-resolved fragt</div></div></div>
+<p><strong>Einen anderen DNS-Server einstellen</strong> (erwartete Ausgabe)</p>
+<p>Willst du andere DNS-Server, trägst du sie nicht in <code>/etc/resolv.conf</code> ein, sondern in <code>/etc/systemd/resolved.conf</code> oder im Netzwerkdienst. Ob der Dienst läuft, zeigt vorher <code>systemctl is-active systemd-resolved</code> mit <code>active</code>.</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -A1 '^\[Resolve\]' /etc/systemd/resolved.conf</span></span>
+<span class="t-zeile t-aus">[Resolve]</span>
+<span class="t-zeile t-aus">DNS=192.168.1.1</span></code></pre></div>
+<ul>
+<li><strong><code>[Resolve]</code>:</strong> eine Überschrift in der Datei.</li>
+<li><strong><code>DNS=192.168.1.1</code>:</strong> der Server.</li>
+<li><strong>Danach</strong> übernimmt <code>sudo systemctl restart systemd-resolved</code> die Änderung.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>systemd-resolved: lokaler Vermittler auf <code>127.0.0.53</code> mit Zwischenspeicher; <code>resolv.conf</code> zeigt dann <code>nameserver 127.0.0.53</code>; Einstellungen in <code>/etc/systemd/resolved.conf</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Einstellungen ändern und den Dienst neu starten nur als root (<code>sudo</code>).</p>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> systemd-resolved ist auf Debian 13 ein eigenes Paket (<code>systemd-resolved</code>) und nicht vorinstalliert. Dort schreibt meist NetworkManager oder ifupdown die <code>/etc/resolv.conf</code>. Auf Rocky schreibt sie NetworkManager. ⚠️ vor Einsatz verifizieren (Debian 13, Rocky 10).</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-namensdienste-ergaenzung">Weitere Namensdienste <span class="merker-erg">Ergänzung</span></h3>
+<p>systemd-resolved beantwortet auch <strong>mDNS</strong> (multicast DNS) und <strong>LLMNR</strong> (Link-Local Multicast Name Resolution). Mit diesen Verfahren geben Rechner im lokalen Netz ihre Namen ohne DNS-Server bekannt.</p>
+</section><h2 id="nicht-verwechseln" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Nicht verwechseln</span></h2>
+<p>Diese Paare aus den Kapiteln verwechselt man leicht. Die zwei wichtigsten — <code>getent hosts</code> und <code>host</code>/<code>dig</code>, <code>/etc/nsswitch.conf</code> und <code>/etc/resolv.conf</code> — stehen schon im <a href="#wer-ist-wer">Gesamtbild</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/hosts</code> und <code>/etc/resolv.conf</code></td>
+<td>Namen mit Adressen</td>
+<td>welcher DNS-Server, welche Suchdomäne</td>
+</tr>
+<tr>
+<td><code>search</code> und <code>nameserver</code></td>
+<td>ergänzt Kurznamen</td>
+<td>wen der Resolver fragt</td>
+</tr>
+<tr>
+<td><code>/etc/systemd/resolved.conf</code> und <code>/etc/resolv.conf</code></td>
+<td>Einstellungen von systemd-resolved</td>
+<td>Datei des Resolvers; bei systemd-resolved steht dort <code>nameserver 127.0.0.53</code></td>
+</tr>
+<tr>
+<td><code>A</code> und <code>PTR</code></td>
+<td>Name → IPv4-Adresse</td>
+<td>Adresse → Name</td>
+</tr>
+<tr>
+<td>TTL im DNS und TTL im IP-Paket</td>
+<td>Sekunden, so lange man eine Antwort merken darf</td>
+<td>Zähler, den jeder Router um 1 senkt (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#icmp">109.1 › ICMP</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fehlersuche" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Wenn ein Name nicht aufgelöst wird</span></h2>
+<p><strong>Wo wir stehen.</strong> In der Fehlersuche aus <a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html#fehlersuche">109.3</a> heißt dieser Fall „⑥ Name geht nicht“. Die Zeichen ②–⑤ hier meinen dagegen die Schritte der Namensauflösung aus dem <a href="#gesamtbild">Gesamtbild</a>. Die Adresse ist erreichbar, der Name nicht — oder er führt zur falschen Adresse.</p>
+<p>Programme wie <code>ping</code> melden dann etwa <code>Name or service not known</code>; welcher Fall dahinter steckt, zeigen <code>getent</code> und <code>host</code>.</p>
+<p>Der wichtigste Handgriff bei Namensfehlern ist der <strong>Vergleich</strong>: <strong><code>getent hosts NAME</code></strong> zeigt, was Programme bekommen; <strong><code>host NAME</code></strong> zeigt, was DNS sagt.</p>
+<p>Liefern beide dieselbe Adresse, stimmt der Weg über <code>/etc/hosts</code> und <code>nsswitch.conf</code>. Weichen sie ab, liegt es an <code>/etc/hosts</code> oder an der Reihenfolge in <code>/etc/nsswitch.conf</code>. Antwortet <code>host</code> gar nicht, stimmt etwas mit dem DNS-Server in <code>resolv.conf</code> nicht. Hat der Name eine IPv6-Adresse, vergleichst du mit der IPv6-Zeile von <code>host</code>, denn <code>getent</code> zeigt dann nur diese.</p>
+<p>Die Übersicht ordnet die Symptome nach den Schritten ②–⑤.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>so sieht es aus</th>
+<th>was du tippst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>② Programme bekommen etwas anderes als DNS</td>
+<td>Name im DNS richtig, aber <code>getent hosts NAME</code> und <code>host NAME</code> liefern verschiedene Adressen</td>
+<td><code>grep '^hosts' /etc/nsswitch.conf</code>: Welche Quelle steht vorn? Steht <code>files</code> vorn, weiter mit ③ (<a href="#nsswitch-aendern">Reihenfolge</a>)</td>
+</tr>
+<tr>
+<td>③ Programme landen bei einer alten Adresse</td>
+<td>wie bei ②; in <code>/etc/hosts</code> steht der Name mit einer alten Adresse</td>
+<td><code>grep NAME /etc/hosts</code>: ein alter Eintrag? Zeile löschen (<a href="#hosts-eintragen">hosts</a>, Beispiel unten)</td>
+</tr>
+<tr>
+<td>④ DNS antwortet nicht</td>
+<td><code>host</code> meldet nach einer Wartezeit <code>communications error to …#53: timed out</code> und <code>no servers could be reached</code></td>
+<td><code>cat /etc/resolv.conf</code>: kein oder falscher <code>nameserver</code>? Dann <code>ping</code> an die Adresse hinter <code>nameserver</code> (<a href="#resolv-lesen">resolv.conf</a>)</td>
+</tr>
+<tr>
+<td>④ Kurznamen gehen nicht</td>
+<td>Kurzname geht nicht, voller Name schon</td>
+<td><code>cat /etc/resolv.conf</code>: <code>search</code> fehlt oder ist falsch (<a href="#resolv-search">search</a>)</td>
+</tr>
+<tr>
+<td>④ Änderung an <code>resolv.conf</code> ist wieder weg</td>
+<td>Kopfzeile „Generated by …“ oder „Do not edit“, oder ein Link auf systemd-resolved</td>
+<td><code>ls -l /etc/resolv.conf</code>, <code>head -n 3 /etc/resolv.conf</code>; den Server im Dienst einstellen (<a href="#resolv-eintragen">resolv.conf</a>, <a href="#resolved-server">systemd-resolved</a>)</td>
+</tr>
+<tr>
+<td>⑤ Den Namen gibt es nicht</td>
+<td><code>host</code> meldet <code>not found: 3(NXDOMAIN)</code>, <code>dig</code> meldet <code>status: NXDOMAIN</code></td>
+<td>Tippfehler? Mit vollem Namen prüfen: <code>dig VOLLER_NAME</code> (<code>dig</code> beachtet <code>search</code> nicht); Kurznamen siehe ④ (<a href="#dig-nxdomain">dig</a>)</td>
+</tr>
+<tr>
+<td>⑤ Der Router liefert noch die alte Adresse</td>
+<td>Adresse hat sich gerade geändert; der Router merkt sich Antworten bis zum Ende ihrer TTL</td>
+<td>erst <code>host -t NS DOMÄNE</code>, dann <code>dig @ZUSTÄNDIGER_SERVER NAME</code>: Was sagt der zuständige Nameserver? (<a href="#host-typ-server">host</a>, <a href="#dig-server">dig</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis: der umgezogene Drucker</strong></p>
+<p>Der Drucker hatte früher die Adresse <code>192.168.1.41</code>, und jemand hat sie damals in <code>/etc/hosts</code> eingetragen. Inzwischen hat er <code>192.168.1.40</code>, und der DNS-Dienst des Routers kennt die neue Adresse.</p>
+<!--lab echo '192.168.1.41    drucker.zuhause.lan drucker' | sudo tee -a /etc/hosts >/dev/null-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep drucker /etc/hosts</span></span>
+<span class="t-zeile t-aus">192.168.1.41    drucker.zuhause.lan drucker</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent hosts drucker</span></span>
+<span class="t-zeile t-aus">192.168.1.41    drucker.zuhause.lan drucker</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">host drucker</span></span>
+<span class="t-zeile t-aus">drucker.zuhause.lan has address 192.168.1.40</span></code></pre></div>
+<!--lab printf '127.0.0.1\tlocalhost\n127.0.1.1\tpc1\n192.168.1.30\tnas.zuhause.lan nas\n\n# IPv6\n::1\tlocalhost ip6-localhost ip6-loopback\nff02::1\tip6-allnodes\nff02::2\tip6-allrouters\n' | sudo tee /etc/hosts >/dev/null-->
+
+<ul>
+<li><strong><code>grep drucker /etc/hosts</code>:</strong> In <code>/etc/hosts</code> steht noch die alte Adresse.</li>
+<li><strong><code>getent hosts drucker</code> – <code>192.168.1.41</code>:</strong> Programme landen bei der alten Adresse, weil <code>files</code> vor <code>dns</code> steht.</li>
+<li><strong><code>host drucker</code> – <code>192.168.1.40</code>:</strong> DNS kennt die richtige.</li>
+<li><strong>Ergebnis:</strong> Der Fehler steckt in <code>/etc/hosts</code>.</li>
+</ul>
+<p>So reparierst du ihn:</p>
+<ol>
+<li><code>sudo vi /etc/hosts</code> öffnen.</li>
+<li>Die Zeile mit <code>192.168.1.41</code> löschen und speichern.</li>
+<li>Prüfen: <code>getent hosts drucker</code> zeigt jetzt wie <code>host drucker</code> die Adresse <code>192.168.1.40</code>. Ein Neustart ist nicht nötig.</li>
+</ol>
+<p><strong>Die Handgriffe für jeden Namensfehler:</strong></p>
+<ol>
+<li><code>getent hosts NAME</code> — was bekommen Programme?</li>
+<li><code>host NAME</code> — was sagt DNS?</li>
+<li>Verschiedene Adressen? <code>grep NAME /etc/hosts</code> und <code>grep '^hosts' /etc/nsswitch.conf</code>.</li>
+<li><code>host</code> meldet <code>timed out</code>? <code>cat /etc/resolv.conf</code> und <code>ping</code> an die Adresse hinter <code>nameserver</code>.</li>
+<li><code>NXDOMAIN</code>? Den vollen Namen probieren und die <code>search</code>-Zeile prüfen.</li>
+<li>Zum Schluss <code>dig @ZUSTÄNDIGER_SERVER NAME</code>: Hat der zuständige Nameserver selbst den Eintrag?</li>
+</ol>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Erst <code>getent hosts NAME</code> (was Programme bekommen), dann <code>host NAME</code> (was DNS sagt). Unterschied → <code>/etc/hosts</code> oder <code>nsswitch.conf</code>. Keine Antwort → <code>resolv.conf</code>. <code>NXDOMAIN</code> → Name falsch.</p>
+</blockquote>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, Pfad oder Eintrag tippst. Kern verlangt das Lernziel, Plus gehört zum Alltag und wird ebenso gelernt; Plus-Zeilen sind farbig hinterlegt. Jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a109_ka_04-clientseitiges-dns-konfigurieren.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/nsswitch.conf</code></td>
+<td>je Datenbank die Quellen in Reihenfolge, etwa <code>hosts: files dns</code></td>
+<td><a href="#nsswitch">nsswitch.conf</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/hosts</code></td>
+<td><code>Adresse Name Aliase</code></td>
+<td><a href="#hosts">hosts</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/resolv.conf</code></td>
+<td><code>nameserver</code> (höchstens drei), <code>search</code>, <code>domain</code>, <code>options</code></td>
+<td><a href="#resolv-conf">resolv.conf</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/systemd/resolved.conf</code></td>
+<td>Einstellungen von systemd-resolved</td>
+<td><a href="#resolved">systemd-resolved</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getent hosts NAME</code></td>
+<td>Namen so auflösen wie jedes Programm (über nsswitch)</td>
+<td><a href="#getent">getent</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>getent -s files hosts NAME</code></td>
+<td>nur eine Quelle fragen</td>
+<td><a href="#getent">getent</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>host NAME</code></td>
+<td>A, AAAA und MX nachschlagen</td>
+<td><a href="#host">host</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>host ADRESSE</code></td>
+<td>Rückwärtssuche: Name zur Adresse (PTR)</td>
+<td><a href="#host">host</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>host -t TYP NAME</code> · <code>host NAME SERVER</code></td>
+<td>bestimmter Eintragstyp · bestimmten DNS-Server fragen</td>
+<td><a href="#host">host</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dig NAME</code> · <code>dig -t TYP NAME</code></td>
+<td>ausführliche DNS-Abfrage (Vorgabe: Typ A) · bestimmter Typ</td>
+<td><a href="#dig">dig</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dig +short NAME</code></td>
+<td>nur das Ergebnis</td>
+<td><a href="#dig">dig</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dig @SERVER NAME</code></td>
+<td>bestimmten DNS-Server fragen</td>
+<td><a href="#dig">dig</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programm → glibc → <code>/etc/nsswitch.conf</code> → Quellen von links nach rechts</td>
+<td><code>hosts: files dns</code> = erst <code>/etc/hosts</code>, dann DNS</td>
+<td><a href="#gesamtbild">Gesamtbild</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Reihenfolge ändern = Quellen in der Zeile umstellen</td>
+<td><code>hosts: dns files</code></td>
+<td><a href="#nsswitch">nsswitch.conf</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>[STATUS=Aktion]</code> hinter einer Quelle: <code>NOTFOUND</code>, <code>UNAVAIL</code>, <code>SUCCESS</code>; <code>return</code>, <code>continue</code>; <code>!</code> = nicht</td>
+<td><code>[NOTFOUND=return]</code></td>
+<td><a href="#nsswitch">nsswitch.conf</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>nameserver</code>: höchstens drei, der Reihe nach; ohne Eintrag der eigene Rechner</td>
+<td><code>nameserver 192.168.1.1</code></td>
+<td><a href="#resolv-conf">resolv.conf</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>search</code> ergänzt Kurznamen; <code>domain</code> = alte Form mit einer Domäne; die letzte der beiden Zeilen gilt</td>
+<td><code>search zuhause.lan</code></td>
+<td><a href="#resolv-conf">resolv.conf</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>options timeout:N</code></td>
+<td>Wartezeit je Server in Sekunden</td>
+<td><a href="#resolv-conf">resolv.conf</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Einträge: <code>A</code> IPv4 · <code>AAAA</code> IPv6 · <code>MX</code> Mailserver · <code>PTR</code> Adresse → Name · <code>NS</code> Nameserver · <code>SOA</code> Kopf der Zone</td>
+<td><code>host -t MX example.org</code></td>
+<td><a href="#eintragsarten">Eintragsarten</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>Rückwärtsname: Oktette umgedreht + <code>.in-addr.arpa</code></td>
+<td><code>10.113.0.203.in-addr.arpa</code></td>
+<td><a href="#host">host</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>getent</code> geht über nsswitch (sieht <code>/etc/hosts</code>); <code>host</code> und <code>dig</code> fragen nur DNS</td>
+<td>—</td>
+<td><a href="#fehlersuche">Fehlersuche</a></td>
+<td></td>
+</tr>
+<tr>
+<td>systemd-resolved: lauscht auf <code>127.0.0.53</code>, <code>resolv.conf</code> zeigt <code>nameserver 127.0.0.53</code>, Quelle <code>resolve</code> in nsswitch</td>
+<td>—</td>
+<td><a href="#resolved">systemd-resolved</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>resolv.conf</code> mit Kopf „Generated by …“ oder „managed by … Do not edit“ nicht von Hand ändern: der Dienst überschreibt sie</td>
+<td>—</td>
+<td><a href="#resolv-conf">resolv.conf</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dig</code>-Ausgabe: <code>status:</code> <code>NOERROR</code> · <code>NXDOMAIN</code> (Name gibt es nicht) · <code>SERVFAIL</code>; Abschnitte QUESTION, ANSWER, AUTHORITY, ADDITIONAL; TTL in Sekunden; <code>SERVER</code> = wer antwortete; Flag <code>aa</code> = zuständiger Server</td>
+<td><code>status: NXDOMAIN</code></td>
+<td><a href="#dig">dig</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>getent hosts</code> ohne Namen listet die IPv4-Einträge aus <code>/etc/hosts</code>; <code>#</code> oder <code>;</code> am Zeilenanfang von <code>resolv.conf</code> = Kommentar; Punkt am Namensende = vollständiger Name</td>
+<td><code>mail.example.org.</code></td>
+<td><a href="#getent">getent</a>, <a href="#resolv-conf">resolv.conf</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong>„<code>/etc/hosts</code> wird immer zuerst gelesen“</strong> — nur, wenn <code>files</code> in <code>nsswitch.conf</code> vor <code>dns</code> steht.</li>
+<li><strong><code>host</code> oder <code>dig</code> nehmen, um <code>/etc/hosts</code> zu testen</strong> — die beiden fragen nur DNS; <code>getent hosts</code> nimmt den Weg der Programme.</li>
+<li><strong>In <code>/etc/hosts</code> den Namen vorn schreiben</strong> — vorn steht immer die Adresse.</li>
+<li><strong>Server bei <code>host</code> und <code>dig</code></strong> — <code>host NAME SERVER</code> (hinten, ohne <code>@</code>), <code>dig @SERVER NAME</code> (vorn, mit <code>@</code>).</li>
+<li><strong>Zweiten <code>nameserver</code> bei „gibt es nicht“</strong> — Meldet der erste Server <code>NXDOMAIN</code>, fragt der Resolver den zweiten nicht; nur wenn der erste schweigt.</li>
+<li><strong><code>getent hosts</code> und IPv6</strong> — hat ein Name eine IPv6-Adresse, zeigt <code>getent hosts</code> nur diese.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>option timeout:3</code></td>
+<td>das Schlüsselwort heißt <code>options</code></td>
+<td><a href="#resolv-conf">resolv.conf</a></td>
+</tr>
+<tr>
+<td>systemd-resolved liest seine Server aus <code>/etc/systemd/resolv.conf</code></td>
+<td>die Einstellungsdatei heißt <code>/etc/systemd/resolved.conf</code></td>
+<td><a href="#resolved">systemd-resolved</a></td>
+</tr>
+<tr>
+<td><code>connection timed out; no servers could be reached</code></td>
+<td>ältere Fassung der Meldung; heute: <code>communications error to …#53: timed out</code> und <code>no servers could be reached</code></td>
+<td><a href="#dig">dig</a></td>
+</tr>
+<tr>
+<td>In <code>/etc/resolv.conf</code> sind höchstens sechs Suchdomänen erlaubt</td>
+<td>die Grenze von sechs Domänen galt bis glibc 2.25; heute gibt es keine feste Grenze. Ältere Lehrbücher nennen noch sechs</td>
+<td><a href="#resolv-conf">resolv.conf</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>host</code> oder <code>dig</code> zum Testen von <code>/etc/hosts</code>.</strong> — Die beiden fragen nur DNS; <code>getent hosts</code> nimmt den Weg der Programme.</li>
+<li><strong>Annehmen, <code>/etc/hosts</code> gelte immer zuerst.</strong> — Nur bei <code>files</code> vor <code>dns</code> in <code>nsswitch.conf</code>.</li>
+<li><strong>Name und Adresse in <code>/etc/hosts</code> vertauschen.</strong> — Die Adresse steht vorn.</li>
+<li><strong>Mehr als drei <code>nameserver</code> eintragen.</strong> — Nur die ersten drei zählen.</li>
+<li><strong><code>domain</code> und <code>search</code> zugleich setzen.</strong> — Nur die letzte der beiden Zeilen gilt.</li>
+<li><strong><code>option timeout:3</code> schreiben.</strong> — Das Schlüsselwort heißt <code>options</code>.</li>
+<li><strong>Eine erzeugte <code>resolv.conf</code> von Hand ändern.</strong> — Im Dienst einstellen (NetworkManager, systemd-resolved).</li>
+<li><strong><code>nameserver 127.0.0.53</code> für einen Fehler halten.</strong> — So sieht es mit systemd-resolved aus.</li>
+<li><strong><code>dig SERVER NAME</code> statt <code>dig @SERVER NAME</code>.</strong> — Ohne <code>@</code> hält <code>dig</code> den Server für einen zweiten Namen.</li>
+<li><strong>Bei <code>NXDOMAIN</code> den zweiten <code>nameserver</code> erwarten.</strong> — Er wird nur gefragt, wenn der erste nicht antwortet.</li>
+<li><strong>Bei <code>getent hosts</code> immer die IPv4-Adresse erwarten.</strong> — Hat der Name eine IPv6-Adresse, kommt nur diese.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">14</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen samt Fallen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, Irrtümer aus dem Alltag unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Merkpunkte:</p>
+<ul>
+<li><strong>Reihenfolge:</strong> <code>nsswitch.conf</code> → <code>hosts: files dns</code>; umstellen ändert die Reihenfolge.</li>
+<li><strong>Werkzeuge:</strong> <code>getent hosts</code> = wie ein Programm; <code>host</code>/<code>dig</code> = nur DNS; <code>-t TYP</code>; <code>@SERVER</code> bei <code>dig</code>, Server hinten bei <code>host</code>.</li>
+<li><strong>resolv.conf:</strong> <code>nameserver</code> (≤ 3), <code>search</code>, <code>domain</code>, <code>options</code>; systemd-resolved: <code>127.0.0.53</code>, <code>resolved.conf</code>.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Grundlegende Netzwerk-Fehlersuche</div></a><a class="blatt blatt--weiter" href="a109_ka_01-grundlagen-der-internetprotokolle.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Grundlagen der Internetprotokolle</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#gesamtbild">Das Gesamtbild: wie ein Name zur Adresse wird</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf der Namensauflösung</a><a href="#nsswitch">Die Reihenfolge: /etc/nsswitch.conf</a><a href="#nsswitch-lesen" class="stufe3">Wie ist die Datei aufgebaut?</a><a href="#nsswitch-aendern" class="stufe3">Wie ändere ich die Reihenfolge?</a><a href="#nsswitch-bedingungen" class="stufe3">Was bedeuten Bedingungen in eckigen Klammern?</a><a href="#hosts">Die eigene Liste: /etc/hosts</a><a href="#hosts-lesen" class="stufe3">Was steht in der Datei?</a><a href="#hosts-eintragen" class="stufe3">Wie trage ich einen Namen ein?</a><a href="#resolv-conf">Den DNS-Server einstellen: /etc/resolv.conf</a><a href="#resolv-lesen" class="stufe3">Welchen Server fragt der Resolver?</a><a href="#resolv-search" class="stufe3">Wie ergänzt search Kurznamen?</a><a href="#resolv-eintragen" class="stufe3">Wie trage ich den Server selbst ein?</a><a href="#getent">Nachschlagen wie ein Programm: getent</a><a href="#getent-hosts" class="stufe3">Welche Adresse bekommen Programme?</a><a href="#getent-quelle" class="stufe3">Welche Quelle kennt den Namen?</a><a href="#host">Den DNS-Server fragen: host</a><a href="#host-name" class="stufe3">Welche Adressen hat ein Name?</a><a href="#host-rueckwaerts" class="stufe3">Welcher Name gehört zu einer Adresse?</a><a href="#host-typ-server" class="stufe3">Wie frage ich einen Typ oder einen anderen Server?</a><a href="#host-nxdomain" class="stufe3">Was meldet host, wenn es den Namen nicht gibt?</a><a href="#eintragsarten" class="stufe3">Die Eintragsarten</a><a href="#dig">Ausführlich fragen: dig</a><a href="#dig-antwort" class="stufe3">Was steht in der ganzen Antwort?</a><a href="#dig-kurz" class="stufe3">Wie bekomme ich nur das Ergebnis?</a><a href="#dig-server" class="stufe3">Wie frage ich den zuständigen Server?</a><a href="#dig-nxdomain" class="stufe3">Was meldet dig, wenn es den Namen nicht gibt?</a><a href="#resolved">systemd-resolved</a><a href="#resolved-resolvconf" class="stufe3">Wer steckt hinter resolv.conf?</a><a href="#resolved-wege" class="stufe3">Wie fragen Programme den Dienst?</a><a href="#resolved-server" class="stufe3">Wie stelle ich einen anderen DNS-Server ein?</a><a href="#nicht-verwechseln">Nicht verwechseln</a><a href="#fehlersuche">Wenn ein Name nicht aufgelöst wird</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Ablauf</b><span>Programm → glibc → <code>nsswitch.conf</code> → <code>/etc/hosts</code> → <code>resolv.conf</code> → DNS-Server.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>nsswitch.conf</b><span>Datenbank, Quellen von links nach rechts; <code>[STATUS=Aktion]</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>hosts und resolv.conf</b><span>feste Liste vorn mit Adresse; <code>nameserver</code>, <code>search</code>, <code>domain</code>, <code>options</code>; oft von einem Dienst geschrieben.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Werkzeuge</b><span><code>getent hosts</code> (ganzer Weg), <code>host</code> (knapp), <code>dig</code> (ausführlich, <code>@SERVER</code>, <code>+short</code>); Einträge A, AAAA, MX, PTR, NS, SOA.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>systemd-resolved</b><span>lokaler Vermittler auf <code>127.0.0.53</code>, Einstellungen in <code>/etc/systemd/resolved.conf</code>.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Dateien</div><div class="legende-text">„/etc/nsswitch.conf“, „/etc/hosts“, „/etc/resolv.conf“, „/etc/systemd/resolved.conf“</div></div><div class="legende-zeile"><div class="legende-ding">Reihenfolge</div><div class="legende-text">„hosts: files dns“, „[NOTFOUND=return]“</div></div><div class="legende-zeile"><div class="legende-ding">Werkzeuge</div><div class="legende-text">„getent hosts“, „host -t MX“, „dig @server“, „dig +short“</div></div><div class="legende-zeile"><div class="legende-ding">Einträge</div><div class="legende-text">„A“, „AAAA“, „MX“, „PTR“, „NS“, „SOA“</div></div><div class="legende-zeile"><div class="legende-ding">systemd-resolved</div><div class="legende-text">„127.0.0.53“, „resolve“</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

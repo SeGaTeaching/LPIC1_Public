@@ -1,0 +1,1548 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-4)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Einen Bootmanager installieren · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_102.html">Bereich 102</a><span>›</span>Einen Bootmanager installieren</nav><p class="auftakt-etikett">Lerntext · Bereich 102</p><h1 class="auftakt-titel">Einen Bootmanager installieren</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>102.2 Einen Bootmanager installieren (GRUB Legacy · GRUB 2 · menu.lst · grub.cfg · grub.conf · grub-install · grub-mkconfig · MBR)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>2</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>14 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 102: Installation und Paketverwaltung</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 102</div><a href="../Bereich_102.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_lt_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="a102_lt_02-einen-bootmanager-installieren.html" class="hier">Einen Bootmanager installieren</a><a href="a102_lt_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_lt_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_lt_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ka_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="a102_ka_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_ka_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ka_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ka_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ka_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a102_ue_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen<span class="merker-erg" title="Ergänzung">Ergänzung</span></a><a href="a102_ue_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="a102_ue_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="a102_ue_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="a102_ue_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="a102_ue_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="a102_mu_01-festplattenaufteilung-planen-level1.html">Festplattenaufteilung planen – Level 1</a><a href="a102_mu_01-festplattenaufteilung-planen-level2.html">Festplattenaufteilung planen – Level 2</a><a href="a102_mu_02-einen-bootmanager-installieren-level1.html">Einen Bootmanager installieren – Level 1</a><a href="a102_mu_02-einen-bootmanager-installieren-level2.html">Einen Bootmanager installieren – Level 2</a><a href="a102_mu_03-shared-libraries-verwalten-level1.html">Shared Libraries verwalten – Level 1</a><a href="a102_mu_03-shared-libraries-verwalten-level2.html">Shared Libraries verwalten – Level 2</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level1.html">Debian-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_04-debian-paketverwaltung-verwenden-level2.html">Debian-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level1.html">RPM- und YUM-Paketverwaltung verwenden – Level 1</a><a href="a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level2.html">RPM- und YUM-Paketverwaltung verwenden – Level 2</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level1.html">Linux als Virtualisierungsgast – Level 1</a><a href="a102_mu_06-linux-als-virtualisierungsgast-level2.html">Linux als Virtualisierungsgast – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#gesamtbild">Das Gesamtbild: vom Einschalten bis zum Kernel</a></li><li><a href="#bootloader">Vom Einschalten zum Kernel</a></li><li><a href="#grub-install">GRUB installieren: grub-install</a></li><li><a href="#boot-inhalt">Was GRUB in /boot braucht</a></li><li><a href="#einstellen">GRUB 2 einstellen</a></li><li><a href="#menue">Mit GRUB beim Start arbeiten</a></li><li><a href="#ausweichen">Ausweichen und Sicherungen</a></li><li><a href="#grub-legacy">GRUB Legacy</a></li><li><a href="#nicht-verwechseln">Nicht verwechseln</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Nach dem Einschalten liegt der Kernel noch auf der Platte, in <code>/boot</code> (<a href="a102_lt_01-festplattenaufteilung-planen.html#boot">102.1 › /boot</a>). Ein Programm muss ihn von dort holen und starten, bevor Linux selbst läuft. Dieses Programm ist der <strong>Bootloader</strong> (boot loader). Ist er beschädigt oder falsch eingestellt, startet der Rechner nicht.</p>
+<p>Unter Linux ist der Bootloader fast immer <strong>GRUB</strong> (<em>GRand Unified Bootloader</em>). Es gibt ihn in zwei Generationen: dem alten <strong>GRUB Legacy</strong> und dem heutigen <strong>GRUB 2</strong>. Die Lernziele verlangen beide.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>den Start vom Einschalten bis zum Kernel erklären, mit UEFI und mit BIOS — <a href="#gesamtbild">Gesamtbild</a>, <a href="#bootloader">Kernel-Start</a></li>
+<li>GRUB mit <code>grub-install</code> an seinen Platz bringen — <a href="#grub-install">grub-install</a></li>
+<li>die Dateien von GRUB in <code>/boot</code> nennen — <a href="#boot-inhalt">/boot/grub</a></li>
+<li>GRUB 2 einstellen: <code>/etc/default/grub</code> ändern, dann <code>sudo update-grub</code> — <a href="#einstellen">GRUB 2 einstellen</a></li>
+<li>beim Start eingreifen: Tasten <code>e</code> und <code>c</code>, <code>grub rescue&gt;</code> — <a href="#menue">Beim Start</a></li>
+<li>Ausweichwege nutzen und eine <code>menu.lst</code> von GRUB Legacy lesen — <a href="#ausweichen">Ausweichen</a>, <a href="#grub-legacy">GRUB Legacy</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Der Lehrbuch-Rechner.</strong> Erklärt wird an einem <strong>Lehrbuch-PC</strong>, wie ihn die Prüfung kennt; denselben benutzen 101.1, 101.2 und 102.1: x86_64-Prozessor, UEFI als Firmware, Debian und eine Platte <code>/dev/sda</code>. Darauf liegen drei Partitionen: die ESP <code>sda1</code> unter <code>/boot/efi</code> (die Startpartition für UEFI, <a href="#start-uefi">Start mit UEFI</a>), <code>/boot</code> auf <code>sda2</code> und <code>/</code> auf <code>sda3</code>.</p>
+<p>Du arbeitest mit einem normalen Konto. <code>sudo</code> vor einem Befehl führt ihn als root aus, dem Verwalterkonto.</p>
+<p>Die Terminal-Kästen zeigen einen zweiten Rechner: eine <strong>virtuelle Maschine</strong> (VM) mit Debian 13 auf einem arm64-Prozessor, dieselbe wie in <a href="a101_lt_02-das-system-starten.html">101.2</a>. Sie startet nur per UEFI. Ihre Systemplatte heißt <code>/dev/nvme0n1</code>, ihr <code>/</code> liegt auf einem logischen Volume (<a href="a102_lt_01-festplattenaufteilung-planen.html#lvm">102.1 › LVM</a>).</p>
+<p>Wo der PC <code>amd64</code> oder <code>x64</code> im Namen trägt, steht bei der VM <code>arm64</code> oder <code>aa64</code>: <code>vmlinuz-…-arm64</code>, <code>grubaa64.efi</code>, <code>shimaa64.efi</code>, <code>EFI/BOOT/BOOTAA64.EFI</code>, der Modulordner <code>arm64-efi/</code>. Menü und Editor von GRUB stehen nur beim Start auf dem Bildschirm; diese Kästen sind abgeschrieben.</p>
+<p>Wo der Lehrbuch-PC anders aussieht, steht es unter dem Kasten. Versionen, Namen, Zeiten und Zahlen weichen bei dir ab; Aufbau und Bedeutung sind gleich.</p>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Das Gesamtbild: vom Einschalten bis zum Kernel</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, was vom Einschalten bis zum laufenden System passiert und wo die Werkzeuge dieses Textes eingreifen; jedes Kapitel sagt, welche der Schritte ①–⑦ aus der Grafik unten es zeigt.</p>
+<p>Beim Start reichen mehrere Programme die Arbeit weiter. Die <strong>Firmware</strong> prüft die Hardware und startet den Bootloader <strong>GRUB</strong>. GRUB liest seine Konfiguration <code>grub.cfg</code>, zeigt ein Menü und lädt den <strong>Kernel</strong> mit dem <strong>Startabbild</strong> (initrd, ein kleines Dateisystem, das der Kernel zuerst benutzt). Der Kernel hängt <code>/</code> ein und startet <strong>systemd</strong>, das die Dienste startet. Dieser Text handelt von ②–⑤, dem Teil von GRUB.</p>
+<p>Eingreifen kannst du auf zwei Arten. <strong>Dauerhaft</strong> über Befehle und Dateien: <code>grub-install</code> bringt GRUB an seinen Platz, <code>update-grub</code> schreibt nach einer Änderung in <code>/etc/default/grub</code> die <code>grub.cfg</code> neu. <strong>Nur für einen Start</strong> über Tasten im Menü von GRUB. Die Grafik zeigt, wo jedes Werkzeug angreift.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 320" role="img" aria-label="Die sieben Schritte des Starts nebeneinander: 1 Firmware prüft, 2 NVRAM bzw. MBR, 3 GRUB startet, 4 grub.cfg und Menü, 5 Kernel laden, 6 Wurzel einhängen, 7 systemd startet die Dienste. Die Schritte 2 bis 5 sind der Teil von GRUB. Oben, dauerhaft: grub-install verändert die Schritte 2 und 3; eine Änderung in /etc/default/grub oder 40_custom, danach update-grub, verändert die Schritte 4 und 5. Unten gestrichelt, nur für diesen einen Start: grub rescue greift in die Schritte 3 und 4 ein, die Taste c in 4 und 5, die Taste e in Schritt 5.">
+<defs><marker id="pf1022g" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="130" width="82" height="62" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="61" y="149" font-size="13">①</text>
+<text x="61" y="167" font-family="monospace">Firmware</text>
+<text x="61" y="182" font-size="10" fill="#C4CAD9">prüft</text>
+<rect x="113" y="130" width="82" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="154" y="149" font-size="13">②</text>
+<text x="154" y="167" font-family="monospace">NVRAM</text>
+<text x="154" y="182" font-size="10" fill="#C4CAD9">bzw. MBR</text>
+<rect x="206" y="130" width="82" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="247" y="149" font-size="13">③</text>
+<text x="247" y="167" font-family="monospace">GRUB</text>
+<text x="247" y="182" font-size="10" fill="#C4CAD9">startet</text>
+<rect x="299" y="130" width="82" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="340" y="149" font-size="13">④</text>
+<text x="340" y="167" font-family="monospace">grub.cfg</text>
+<text x="340" y="182" font-size="10" fill="#C4CAD9">Menü</text>
+<rect x="392" y="130" width="82" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="433" y="149" font-size="13">⑤</text>
+<text x="433" y="167" font-family="monospace">Kernel</text>
+<text x="433" y="182" font-size="10" fill="#C4CAD9">laden</text>
+<rect x="485" y="130" width="82" height="62" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="526" y="149" font-size="13">⑥</text>
+<text x="526" y="167" font-family="monospace">/</text>
+<text x="526" y="182" font-size="10" fill="#C4CAD9">einhängen</text>
+<rect x="578" y="130" width="82" height="62" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="619" y="149" font-size="13">⑦</text>
+<text x="619" y="167" font-family="monospace">systemd</text>
+<text x="619" y="182" font-size="10" fill="#C4CAD9">Dienste</text>
+<text x="58" y="84" font-size="11" fill="#C4CAD9">dauerhaft</text>
+<text x="200" y="84" font-family="monospace" fill="#E9AE93">grub-install</text>
+<text x="386" y="66" font-family="monospace" font-size="11" fill="#7FC8A9">/etc/default/grub · 40_custom</text>
+<text x="386" y="84" font-family="monospace" font-size="11" fill="#E9AE93">danach update-grub</text>
+<text x="294" y="242" font-family="monospace" fill="#C9A24B">grub rescue&gt;</text>
+<text x="386" y="282" fill="#C9A24B">Taste c</text>
+<text x="433" y="318" fill="#C9A24B">Taste e</text>
+<text x="110" y="266" font-size="11" fill="#C4CAD9">nur für diesen einen Start</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="102" y1="161" x2="112" y2="161" stroke="#C4CAD9" marker-end="url(#pf1022g)"/>
+<line x1="195" y1="161" x2="205" y2="161" stroke="#C4CAD9" marker-end="url(#pf1022g)"/>
+<line x1="288" y1="161" x2="298" y2="161" stroke="#C4CAD9" marker-end="url(#pf1022g)"/>
+<line x1="381" y1="161" x2="391" y2="161" stroke="#C4CAD9" marker-end="url(#pf1022g)"/>
+<line x1="474" y1="161" x2="484" y2="161" stroke="#C4CAD9" marker-end="url(#pf1022g)"/>
+<line x1="567" y1="161" x2="577" y2="161" stroke="#C4CAD9" marker-end="url(#pf1022g)"/>
+<path d="M113 104 L113 94 L288 94 L288 104" stroke="#E9AE93"/>
+<path d="M299 104 L299 94 L474 94 L474 104" stroke="#7FC8A9"/>
+<path d="M206 216 L206 226 L381 226 L381 216" stroke="#C9A24B" stroke-dasharray="5 4"/>
+<path d="M299 256 L299 266 L474 266 L474 256" stroke="#C9A24B" stroke-dasharray="5 4"/>
+<path d="M392 294 L392 304 L474 304 L474 294" stroke="#C9A24B" stroke-dasharray="5 4"/>
+</g>
+</svg>
+<figcaption>Die sieben Schritte vom Einschalten bis zum laufenden System und wo die Werkzeuge dieses Textes eingreifen. Die Farben gelten für alle Grafiken dieses Textes: hellgrau der Teil von GRUB (②–⑤), dunkelgrau die übrigen Stationen, grün eine Datei, die du änderst, orange ein Befehl, den du aufrufst, gelb gestrichelt ein Eingriff beim Start, der nur für diesen einen Start gilt, grau gestrichelt etwas, das an dieser Stelle nicht geschieht oder zu keiner Partition gehört.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Gattung</strong>, andere ein <strong>bestimmtes Programm</strong>, einen <strong>Ort</strong>, eine <strong>Datei</strong>, einen <strong>Befehl</strong> oder eine <strong>Einstellung</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Firmware (UEFI, BIOS)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Startsoftware der Hauptplatine, BIOS (alt) oder UEFI (neu); startet den Bootloader</p></section><section class="steckbrief"><p class="steckbrief-titel">NVRAM (non-volatile RAM)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Speicher der Hauptplatine, der ohne Strom erhalten bleibt; hält die Booteinträge der UEFI-Firmware</p></section><section class="steckbrief"><p class="steckbrief-titel">MBR (Master Boot Record)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Erster Sektor einer Platte mit Partitionstabelle und Bootcode; den Bootcode braucht nur der Start per BIOS</p></section><section class="steckbrief"><p class="steckbrief-titel">ESP (EFI System Partition)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Kleine FAT-Partition mit den Startprogrammen für UEFI</p></section><section class="steckbrief"><p class="steckbrief-titel">Bootloader (boot loader)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Programm, das die Firmware startet und das den Kernel lädt; mit Auswahlmenü auch <strong>Bootmanager</strong> (boot manager)</p></section><section class="steckbrief"><p class="steckbrief-titel">GRUB 2<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Der heutige Bootloader unter Linux</p></section><section class="steckbrief"><p class="steckbrief-titel">GRUB Legacy<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Der alte Vorgänger, bis Version 0.97</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>grub.cfg</code> (die große)<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Konfiguration, die GRUB 2 beim Start liest: Menü und Einträge</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>grub.cfg</code> in der ESP<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Drei Zeilen, die auf die große <code>grub.cfg</code> zeigen</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/default/grub</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Einstellungen, aus denen <code>grub.cfg</code> entsteht</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/grub.d/</code><span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Ordner mit den Vorlagen (Skripten), aus denen <code>grub.cfg</code> entsteht</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>update-grub</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Schreibt <code>grub.cfg</code> neu; lange Form <code>grub-mkconfig -o /boot/grub/grub.cfg</code></p></section><section class="steckbrief"><p class="steckbrief-titel"><code>grub-install</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Stellt GRUB an seinen Platz (MBR bzw. ESP)</p></section><section class="steckbrief"><p class="steckbrief-titel">Kernel, Startabbild (initial RAM disk, initrd)<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Der Kern von Linux und ein kleines Dateisystem, das er zuerst benutzt</p></section><section class="steckbrief"><p class="steckbrief-titel">Kernelparameter (kernel parameters, kernel command line)<span class="steckbrief-art">Einstellung</span></p><p class="steckbrief-text">Anweisungen, die GRUB dem Kernel mitgibt</p></section></div>
+<p>Zwei Paare setzt man leicht gleich: <strong><code>grub-install</code></strong> stellt GRUB an seinen Platz (②③) und schreibt <strong>keine</strong> <code>grub.cfg</code>; <strong><code>grub-mkconfig</code></strong> (Debian: <code>update-grub</code>) schreibt <code>grub.cfg</code> (④) und installiert nichts. Und <strong><code>/etc/default/grub</code></strong> änderst du von Hand, die daraus erzeugte <strong><code>/boot/grub/grub.cfg</code></strong> nie.</p>
+<h3 id="ablauf">Der Ablauf beim Einschalten</h3>
+<p>Die Übersicht ordnet die sieben Schritte aus der Grafik. Schritte sind die Stationen des Starts (①–⑦ wie in der Grafik), Kapitel sind die Abschnitte dieses Textes; die Beispiele tragen die Namen des Lehrbuch-PCs.</p>
+<p>Dieselben Schritte stehen in <a href="a102_lt_01-festplattenaufteilung-planen.html#gesamtbild">102.1 › Das Gesamtbild</a>; alle sieben im Einzelnen zeigt <a href="a101_lt_02-das-system-starten.html#gesamtbild">101.2 › Das Gesamtbild</a>. Dieser Text schaut auf ②–⑤, den Teil von GRUB.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">①</span><div class="staffel-inhalt"><p class="staffel-wer">Firmware</p><p class="staffel-text">Prüft die Hardware</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>UEFI des PCs</dd></div><div><dt>Mehr in</dt><dd><a href="#bootloader">Kernel-Start</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">②</span><div class="staffel-inhalt"><p class="staffel-wer">Firmware</p><p class="staffel-text"><strong>UEFI:</strong> liest den Booteintrag im NVRAM · <strong>BIOS:</strong> lädt den Bootcode aus dem MBR</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Eintrag „debian“ → ESP <code>sda1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#start-uefi">UEFI</a>, <a href="#start-bios">BIOS</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">③</span><div class="staffel-inhalt"><p class="staffel-wer">Firmware → GRUB</p><p class="staffel-text">Startet GRUB: aus der ESP (UEFI) bzw. aus der Lücke hinter dem MBR (BIOS)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>EFI/debian/grubx64.efi</code></dd></div><div><dt>Mehr in</dt><dd><a href="#start-uefi">UEFI</a>, <a href="#start-bios">BIOS</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">④</span><div class="staffel-inhalt"><p class="staffel-wer">GRUB</p><p class="staffel-text">Liest <code>grub.cfg</code>, zeigt das Menü; hier kann man eingreifen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/boot/grub/grub.cfg</code></dd></div><div><dt>Mehr in</dt><dd><a href="#grub-cfg">grub.cfg</a>, <a href="#menue">Menü</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑤</span><div class="staffel-inhalt"><p class="staffel-wer">GRUB → Kernel</p><p class="staffel-text">Lädt Kernel und Startabbild, übergibt die Kernelparameter</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/boot/vmlinuz-…</code></dd></div><div><dt>Mehr in</dt><dd><a href="#menuentry">Menüeintrag</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑥</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Hängt <code>/</code> ein (laut <code>root=</code>), startet systemd</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/dev/sda3</code></dd></div><div><dt>Mehr in</dt><dd><a href="a101_lt_02-das-system-starten.html#initramfs">101.2 › initramfs</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑦</span><div class="staffel-inhalt"><p class="staffel-wer">systemd</p><p class="staffel-text">Hängt laut fstab den Rest ein, startet die Dienste</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/boot</code>, <code>/boot/efi</code></dd></div><div><dt>Mehr in</dt><dd><a href="a102_lt_01-festplattenaufteilung-planen.html#einhaengepunkte">102.1 › Einhängepunkte</a></dd></div></dl></div></li></ol>
+<p>Scheitert der Start an einer Stelle, zeigt das Kapitel <a href="#ausweichen">Ausweichen und Sicherungen</a> den Ausweg für jeden Schritt.</p>
+<h3 id="werkzeug-schritt">Welches Werkzeug greift wo ein?</h3>
+<p>Die Grafik oben zeigt, welcher Befehl welchen Schritt verändert. Die Übersicht nennt dazu, wann man ihn braucht:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Werkzeug</th>
+<th>verändert Schritt</th>
+<th>wann nötig</th>
+<th>gilt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grub-install</code></td>
+<td>②③: wo GRUB sitzt</td>
+<td>neue Startplatte, Bootloader zerstört, Ersatzplatte</td>
+<td>dauerhaft</td>
+</tr>
+<tr>
+<td><code>/etc/default/grub</code> oder <code>40_custom</code> ändern, dann <code>update-grub</code></td>
+<td>④⑤: Menü, Einträge, Kernelparameter</td>
+<td>Wartezeit, Vorgabe-Eintrag, eigene Einträge</td>
+<td>dauerhaft, ab dem nächsten Start</td>
+</tr>
+<tr>
+<td>Taste <code>e</code> im Menü</td>
+<td>⑤: Kernelparameter eines Eintrags</td>
+<td>einmal anders starten, etwa im Rettungsmodus</td>
+<td>nur für diesen Start</td>
+</tr>
+<tr>
+<td>Taste <code>c</code>, Kommandozeile</td>
+<td>④⑤ von Hand</td>
+<td><code>grub.cfg</code> kaputt, Eintrag fehlt</td>
+<td>nur für diesen Start</td>
+</tr>
+<tr>
+<td><code>grub rescue&gt;</code></td>
+<td>③④</td>
+<td>GRUB findet seine Dateien nicht</td>
+<td>nur für diesen Start</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Kapitel folgen den Schritten: erst wie die Firmware GRUB findet (①–③) und wie <code>grub-install</code> ihn dorthin bringt (②③), dann was GRUB in <code>/boot</code> liest (④), wie du es einstellst (④⑤) und wie du beim Start eingreifst (③–⑤). Danach kommen die Auswege für jeden Schritt und der Vorgänger GRUB Legacy.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Firmware → NVRAM bzw. MBR → GRUB → <code>grub.cfg</code> und Menü → Kernel und Startabbild → <code>/</code> → systemd. Dauerhaft: <code>grub-install</code> (②③), <code>/etc/default/grub</code> und <code>update-grub</code> (④⑤). Nur für einen Start: Tasten <code>e</code> und <code>c</code>.</p>
+</blockquote>
+<h2 id="bootloader" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Vom Einschalten zum Kernel</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ①–③ im <a href="#gesamtbild">Gesamtbild</a>: wie die Firmware GRUB findet und startet. Ab ④ liest GRUB seine eigenen Dateien; die zeigt das Kapitel <a href="#boot-inhalt">Was GRUB in /boot braucht</a>, nach dem Kapitel <a href="#grub-install">grub-install</a>.</p>
+<p>Beim Einschalten kennt die Hauptplatine noch kein Dateisystem und keinen Ordner <code>/boot</code>. Sie braucht eine feste Stelle, an der der Bootloader liegt.</p>
+<figure class="schema">
+<svg viewBox="0 0 660 250" role="img" aria-label="Oben der Start mit BIOS: BIOS, dann MBR in Sektor 0 mit Bootcode, dann core.img in der Lücke nach dem MBR oder in der BIOS-Boot-Partition, dann /boot/grub mit Modulen und grub.cfg, dann Kernel und initrd. Unten der Start mit UEFI: UEFI-Firmware, dann Booteintrag im NVRAM, dann EFI-Programm in der ESP, dann /boot/grub/grub.cfg, dann Kernel und initrd.">
+<defs><marker id="pfeil102" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="13" fill="#E8EDF5">
+<text x="10" y="22">BIOS: ② MBR, ③ GRUB-Kern in der Lücke</text>
+<text x="10" y="142">UEFI: ② NVRAM, ③ GRUB als Datei in der ESP</text>
+</g>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="10" y="34" width="112" height="56" rx="4" fill="none" stroke="#5E6A80" stroke-width="2"/>
+<text x="66" y="58">BIOS</text><text x="66" y="76" font-size="10" fill="#C4CAD9">Firmware</text>
+<rect x="140" y="34" width="112" height="56" rx="4" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="196" y="54">MBR</text><text x="196" y="69" font-size="10" fill="#C4CAD9">Sektor 0</text><text x="196" y="82" font-size="10" fill="#C4CAD9">Bootcode</text>
+<rect x="270" y="34" width="112" height="56" rx="4" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="326" y="58">core.img</text><text x="326" y="76" font-size="10" fill="#C4CAD9">Lücke bzw. EF02</text>
+<rect x="400" y="34" width="112" height="56" rx="4" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="456" y="58">/boot/grub</text><text x="456" y="76" font-size="10" fill="#C4CAD9">Module, grub.cfg</text>
+<rect x="530" y="34" width="120" height="56" rx="4" fill="none" stroke="#5E6A80" stroke-width="2"/>
+<text x="590" y="58">Kernel</text><text x="590" y="76" font-size="10" fill="#C4CAD9">vmlinuz + initrd</text>
+<rect x="10" y="154" width="112" height="56" rx="4" fill="none" stroke="#5E6A80" stroke-width="2"/>
+<text x="66" y="178">UEFI</text><text x="66" y="196" font-size="10" fill="#C4CAD9">Firmware</text>
+<rect x="140" y="154" width="112" height="56" rx="4" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="196" y="178">NVRAM</text><text x="196" y="196" font-size="10" fill="#C4CAD9">Booteintrag</text>
+<rect x="270" y="154" width="112" height="56" rx="4" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="326" y="178">ESP</text><text x="326" y="196" font-size="10" fill="#C4CAD9">EFI/debian/*.efi</text>
+<rect x="400" y="154" width="112" height="56" rx="4" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="456" y="178">/boot/grub</text><text x="456" y="196" font-size="10" fill="#C4CAD9">grub.cfg</text>
+<rect x="530" y="154" width="120" height="56" rx="4" fill="none" stroke="#5E6A80" stroke-width="2"/>
+<text x="590" y="178">Kernel</text><text x="590" y="196" font-size="10" fill="#C4CAD9">vmlinuz + initrd</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" marker-end="url(#pfeil102)">
+<line x1="122" y1="62" x2="138" y2="62"/><line x1="252" y1="62" x2="268" y2="62"/><line x1="382" y1="62" x2="398" y2="62"/><line x1="512" y1="62" x2="528" y2="62"/>
+<line x1="122" y1="182" x2="138" y2="182"/><line x1="252" y1="182" x2="268" y2="182"/><line x1="382" y1="182" x2="398" y2="182"/><line x1="512" y1="182" x2="528" y2="182"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="140" y="236">wie im Gesamtbild: hellgrau der Teil von GRUB (②–⑤) · dunkelgrau Firmware und Kernel</text>
+</g>
+</svg>
+<figcaption>Zwei Wege zum Kernel (①–⑤), Farben wie im Gesamtbild; dunkelgrau der Kernel selbst, geladen wird er in ⑤ noch von GRUB. Mit BIOS liegt der Anfang von GRUB im MBR und dahinter, mit UEFI als Datei in der ESP. Ab /boot/grub sind beide Wege gleich.</figcaption>
+</figure>
+
+<p>Der <strong>Bootloader</strong> ist das erste Programm von der Platte, das die Firmware startet. Unter Linux ist das fast immer GRUB.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>Bootloader (boot loader)</strong> ist das Programm, das die Firmware nach dem Einschalten startet. Er lädt den Kernel und das Startabbild (initrd) und übergibt die Kernelparameter. Bietet er eine Auswahl zwischen mehreren Systemen oder Kerneln, heißt er auch <strong>Bootmanager</strong>.</p>
+</blockquote>
+<p>Wie die Firmware den Bootloader findet, hängt von ihrer Art ab: BIOS oder UEFI (<a href="a102_lt_01-festplattenaufteilung-planen.html#hardware">102.1 › Hardware</a>). Mit BIOS liegt der Anfang von GRUB an einer festen Stelle der Platte, mit UEFI als Datei in einer eigenen Partition; ab <code>/boot/grub</code> sind beide Wege gleich.</p>
+<p>Du tippst hier nichts: Das alles passiert beim Einschalten von selbst. Eingerichtet hat es <a href="#grub-install"><code>grub-install</code></a>, meist schon das Installationsprogramm.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie startet GRUB mit BIOS? — <a href="#start-bios">BIOS</a></li>
+<li>Wie startet GRUB mit UEFI? — <a href="#start-uefi">UEFI</a></li>
+</ul>
+<h3 id="start-bios">Wie startet GRUB mit BIOS?</h3>
+<p>In der Grafik oben ist das die obere Reihe.</p>
+<p><strong>Theorie</strong> (in der VM nicht vorführbar): BIOS-Start, die VM startet per UEFI auf arm64; nach GRUB-Handbuch „BIOS installation“ (25.11.2026).</p>
+<p>Ein BIOS kann kein Dateisystem lesen. Es kennt nur eine feste Stelle: den ersten Sektor der Startplatte, den <strong>MBR</strong> (<em>Master Boot Record</em>, <a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#mbr">104.1 › MBR</a>). Der MBR ist 512 Byte groß. Darin stehen die Partitionstabelle und ein winziges Startprogramm, der <strong>Bootcode</strong>. Das BIOS lädt diesen Sektor und springt in den Bootcode.</p>
+<p>In 512 Byte passt kein Bootloader mit Menü. GRUB verteilt sich deshalb auf drei Stücke. Die Grafik darunter zeigt, wo sie auf einer Platte mit MBR-Tabelle liegen:</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="Der Anfang einer Startplatte mit MBR-Tabelle beim Start mit BIOS. Links Sektor 0, der MBR, 512 Byte: Bootcode 446 Byte, Partitionstabelle 64 Byte, Kennung 55 aa 2 Byte. In der Mitte die Lücke, Sektor 1 bis 2047, knapp 1 MiB; darin der GRUB-Kern core.img. Rechts sda1 ab Sektor 2048 mit /boot/grub, darin Module und grub.cfg. Pfeile: Der Bootcode lädt den GRUB-Kern, der GRUB-Kern liest /boot/grub. Unten die Lücke als Balken, 1 048 064 Byte; der GRUB-Kern belegt nur einen kleinen Teil davon.">
+<defs><marker id="pfeil102bios" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="13" fill="#E8EDF5">
+<text x="40" y="22">Startplatte mit MBR-Tabelle, von vorn gelesen (BIOS)</text>
+</g>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="40" y="34" width="170" height="156" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="125" y="54">Sektor 0 · MBR</text><text x="125" y="68" font-size="10" fill="#C4CAD9">512 Byte</text>
+<rect x="52" y="78" width="146" height="38" rx="4" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="125" y="94">Bootcode</text><text x="125" y="109" font-size="10" fill="#C4CAD9">446 Byte</text>
+<rect x="52" y="122" width="146" height="30" rx="4" fill="none" stroke="#5E6A80" stroke-width="2"/>
+<text x="125" y="141">Tabelle · 64 Byte</text>
+<rect x="52" y="158" width="146" height="24" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="125" y="174" font-size="10">Kennung 55 aa · 2 Byte</text>
+<rect x="230" y="34" width="190" height="156" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="325" y="54">Lücke</text><text x="325" y="70" font-size="10" fill="#C4CAD9">Sektor 1 bis 2047</text><text x="325" y="84" font-size="10" fill="#C4CAD9">knapp 1 MiB</text>
+<rect x="245" y="110" width="160" height="56" rx="4" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="325" y="133">GRUB-Kern</text><text x="325" y="151" font-size="10" fill="#C4CAD9">core.img</text>
+<rect x="440" y="34" width="200" height="156" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="540" y="54">sda1</text><text x="540" y="70" font-size="10" fill="#C4CAD9">ab Sektor 2048</text><text x="540" y="84" font-size="10" fill="#C4CAD9">Dateisystem, z. B. ext4</text>
+<rect x="455" y="110" width="170" height="56" rx="4" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="540" y="133">/boot/grub</text><text x="540" y="151" font-size="10" fill="#C4CAD9">Module, grub.cfg</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil102bios)">
+<path d="M198 97 L219 97 L219 138 L243 138"/>
+<line x1="405" y1="138" x2="453" y2="138"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="40" y="222">Größenvergleich: die Lücke als Balken, 2047 × 512 Byte = 1 048 064 Byte</text>
+</g>
+<rect x="40" y="230" width="600" height="22" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="40" y="230" width="30" height="22" rx="4" fill="#C4CAD9" fill-opacity="0.55" stroke="#C4CAD9" stroke-width="1.5"/>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="40" y="270">der helle Anteil: der GRUB-Kern, einige Dutzend KiB — er belegt nur einen kleinen Teil der Lücke</text>
+<text x="40" y="292">hellgrau: die Stücke von GRUB · dunkelgrau: Platte, Tabelle · gestrichelt: keine Partition</text>
+</g>
+</svg>
+<figcaption>Start mit BIOS von einer Platte mit MBR-Tabelle (②③), Farben wie im Gesamtbild. Der Bootcode in Sektor 0 lädt den GRUB-Kern aus der Lücke; der GRUB-Kern liest /boot/grub. Die Lücke ist knapp 1 MiB groß, der GRUB-Kern nur einige Dutzend KiB.</figcaption>
+</figure>
+
+<ol>
+<li><strong>Der Bootcode im MBR</strong> (bei GRUB <code>boot.img</code>). Er weiß nur, wo das nächste Stück liegt.</li>
+<li><strong>Der GRUB-Kern <code>core.img</code>.</strong> Er liegt in der <strong>Lücke (MBR gap)</strong> zwischen MBR und erster Partition, die keiner Partition gehört: heute knapp 1 MiB, denn die erste Partition beginnt bei Sektor 2048. Achtung: Der GRUB-Kern ist ein Stück von GRUB, nicht der Kernel von Linux.</li>
+<li><strong><code>/boot/grub</code>.</strong> Der GRUB-Kern kann Dateisysteme lesen. Er lädt von dort Module und <code>grub.cfg</code>, zeigt das Menü und lädt den Kernel.</li>
+</ol>
+<p><strong>Bei GPT</strong> liegt der GRUB-Kern nicht in der Lücke, denn Platz außerhalb von Partitionen ist nirgends geschützt. GRUB verlangt dort eine eigene kleine <strong>BIOS-Boot-Partition</strong> (Typ <code>EF02</code>, <a href="a102_lt_01-festplattenaufteilung-planen.html#bios-boot">102.1 › BIOS-Boot-Partition</a>). Mit UEFI braucht man weder Lücke noch BIOS-Boot-Partition.</p>
+<p>Der Stern in der Spalte <code>Boot</code> von <code>fdisk -l</code> (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#fdisk">104.1 › fdisk</a>) ist das <strong>Aktiv-Kennzeichen</strong> (bootable flag) einer MBR-Partition. Alter Bootcode von DOS und Windows braucht es, GRUB nicht.</p>
+<h3 id="start-uefi">Wie startet GRUB mit UEFI?</h3>
+<p>In der Grafik am Kapitelanfang ist das die untere Reihe.</p>
+<p>Eine UEFI-Firmware kann FAT lesen und braucht keinen Bootcode. In ihrem <strong>NVRAM</strong> steht der Booteintrag „debian“. Er nennt die Datei <code>EFI/debian/grubx64.efi</code> in der ESP (<a href="a102_lt_01-festplattenaufteilung-planen.html#esp">102.1 › ESP</a>) — das ist GRUB. GRUB liest daneben einen Wegweiser <code>grub.cfg</code> und springt zur großen <code>/boot/grub/grub.cfg</code>.</p>
+<p>Die ESP hängt unter <code>/boot/efi</code>:</p>
+<div class="legende"><div class="legende-kopf"><span>Datei in der ESP</span><span>was</span></div><div class="legende-zeile"><div class="legende-ding"><code>EFI/debian/grubx64.efi</code></div><div class="legende-text">GRUB selbst, als EFI-Programm</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>EFI/debian/grub.cfg</code></div><div class="legende-text">der Wegweiser auf die große <code>grub.cfg</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>EFI/BOOT/BOOTX64.EFI</code></div><div class="legende-text">der <strong>Rückfallpfad</strong>: eine Kopie des Startprogramms unter genormtem Namen. Ihn startet die Firmware, wenn sie keinen Booteintrag kennt, etwa bei einer frisch eingesteckten Platte <span class="merker-plus">Plus</span></div></div></div>
+<p>So sieht der Wegweiser in der VM aus; die ESP darf nur root lesen, daher <code>sudo</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo cat /boot/efi/EFI/debian/grub.cfg</span></span>
+<span class="t-zeile t-aus">search.fs_uuid cce6c3d9-fa6d-4606-bdf8-452a26118c42 root</span>
+<span class="t-zeile t-aus">set prefix=($root)'/grub'</span>
+<span class="t-zeile t-aus">configfile $prefix/grub.cfg</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>search.fs_uuid cce6… root</code></div><div class="legende-text">das Dateisystem mit dieser UUID (Kennnummer, <a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#uuid-label">104.3 › UUID</a>) suchen und als <code>root</code> merken — das ist <code>/boot</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>set prefix=($root)'/grub'</code></div><div class="legende-text">GRUBs eigene Dateien liegen dort im Ordner <code>/grub</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>configfile $prefix/grub.cfg</code></div><div class="legende-text">die große <code>grub.cfg</code> lesen und dort weitermachen</div></div></div>
+<p>Es heißt <code>/grub</code>, nicht <code>/boot/grub</code>: GRUB liest die Partition <code>/boot</code> für sich allein (<a href="#menuentry">Menüeintrag</a>).</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>BIOS: Bootcode im MBR → GRUB-Kern in der Lücke (MBR) oder BIOS-Boot-Partition (GPT) → <code>/boot/grub</code>. UEFI: Booteintrag im NVRAM → <code>.efi</code>-Datei in der ESP → <code>/boot/grub/grub.cfg</code>. Rückfallpfad: <code>EFI/BOOT/BOOTX64.EFI</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="start-ergaenzung">Vom Einschalten zum Kernel <span class="merker-erg">Ergänzung</span></h3>
+<p><strong>Der MBR im Einzelnen.</strong> Sektor 0 hat drei Teile: 446 Byte Bootcode, 64 Byte Partitionstabelle (vier Einträge zu 16 Byte) und 2 Byte Kennung <code>55 aa</code>, an der das BIOS einen gültigen MBR erkennt; das Schema dazu steht <a href="#start-bios">oben</a>.</p>
+<p>Die Lücke umfasst die Sektoren 1 bis 2047, also 2047 × 512 Byte. Der GRUB-Kern braucht davon nur einige Dutzend KiB. Früher begann die erste Partition schon bei Sektor 63; dann blieben nur 31 KiB, zu wenig für manche Fälle.</p>
+<p><strong>MBR und GPT von vorn gelesen</strong> (<a href="a104_lt_01-partitionen-und-dateisysteme-anlegen.html#gpt">104.1 › GPT</a>). Der Unterschied betrifft nur den GRUB-Kern:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Platte mit MBR-Tabelle</th>
+<th>Platte mit GPT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sektor 0</td>
+<td>MBR: Bootcode und Partitionstabelle</td>
+<td>Schutz-MBR: Bootcode, Tabelle nur als Platzhalter</td>
+</tr>
+<tr>
+<td>Sektor 1 bis 33</td>
+<td>Lücke, frei</td>
+<td>GPT-Kopf und GPT-Tabelle</td>
+</tr>
+<tr>
+<td>Sektor 34 bis 2047</td>
+<td>Lücke, frei</td>
+<td>frei, aber GRUB nutzt ihn nicht</td>
+</tr>
+<tr>
+<td><strong>wo der GRUB-Kern liegt</strong></td>
+<td><strong>in der Lücke</strong></td>
+<td><strong>in einer eigenen BIOS-Boot-Partition</strong> (<code>EF02</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bei MBR gibt es keine bessere Stelle als die Lücke. GPT dagegen kann Platz fest vergeben, als eigene Partition; dort überschreibt kein anderes Programm den GRUB-Kern.</p>
+<p><strong>Der MBR einer UEFI-Platte.</strong> <code>od</code> zeigt eine Datei Byte für Byte; <code>-t x1</code> hexadezimal, <code>-N 512</code> nur die ersten 512 Byte, <code>-A d</code> die Stellen dezimal (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#split-od">103.2 › od</a>). Ein Stern steht für Zeilen, die der vorigen gleichen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo od -A d -t x1 -N 512 /dev/nvme0n1</span></span>
+<span class="t-zeile t-aus">0000000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span>
+<span class="t-zeile t-aus">*</span>
+<span class="t-zeile t-aus">0000448 02 00 ee ff ff ff 01 00 00 00 ff ff 1f 03 00 00</span>
+<span class="t-zeile t-aus">0000464 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span>
+<span class="t-zeile t-aus">*</span>
+<span class="t-zeile t-aus">0000496 00 00 00 00 00 00 00 00 00 00 00 00 00 00 55 aa</span>
+<span class="t-zeile t-aus">0000512</span></code></pre></div>
+<p>Hier ist der Bootcode leer — lauter Nullen, denn UEFI braucht ihn nicht. Ab Stelle 446 steht ein einziger Tabelleneintrag mit dem Typ <code>ee</code>: der Schutz-MBR einer GPT-Platte. Die letzten zwei Byte sind die Kennung <code>55 aa</code>.</p>
+<p><strong>Secure Boot und shim.</strong> Mit Secure Boot startet die Firmware nur Programme mit einer gültigen Unterschrift. Dann steht vor GRUB ein Vorlader, <code>EFI/debian/shimx64.efi</code>. Er ist mit einem Schlüssel von Microsoft unterschrieben, den fast jede Firmware kennt; shim prüft dann GRUB. Der Booteintrag nennt in diesem Fall shim statt GRUB. Daneben liegen <code>mmx64.efi</code> (Schlüsselverwaltung), <code>fbx64.efi</code> und <code>BOOTX64.CSV</code> (Rückfallhelfer von shim). <code>mokutil --sb-state</code> zeigt, ob Secure Boot an ist:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mokutil --sb-state</span></span>
+<span class="t-zeile t-aus">SecureBoot disabled</span></code></pre></div>
+<p>In der VM ist es aus. shim startet GRUB trotzdem — der Weg über shim ist derselbe. Red Hat empfiehlt auf UEFI-Rechnern mit Secure Boot statt <code>grub2-install</code>, die Pakete neu zu installieren (<code>dnf reinstall grub2-efi shim</code>), weil nur die signierten Dateien aus dem Paket starten.</p>
+<p><strong>Die Booteinträge im NVRAM.</strong> <code>efibootmgr</code> zeigt sie an und kann sie ändern (<code>-o</code> Reihenfolge, <code>-n</code> nur beim nächsten Start, <code>-c</code> anlegen, <code>-B</code> löschen):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo efibootmgr</span></span>
+<span class="t-zeile t-aus">BootCurrent: 0004</span>
+<span class="t-zeile t-aus">BootOrder: 0004,0000,0001,0002,0003,0005,0006</span>
+<span class="t-zeile t-aus">Boot0000* EFI VMware Virtual NVME Namespace (NSID 1)    PciRoot(0x0)/Pci(0x17,0x0)/Pci(0x0,0x0)/NVMe(0x1,00-00-00-00-00-00-00-00)</span>
+<span class="t-zeile t-aus">Boot0001* EFI VMware Virtual SATA CDROM Drive (1.0) PciRoot(0x0)/Pci(0x11,0x0)/Pci(0x3,0x0)/Sata(1,0,0)</span>
+<span class="t-zeile t-aus">Boot0002* EFI Network   PciRoot(0x0)/Pci(0x15,0x0)/Pci(0x0,0x0)/MAC(000c2935c9fb,0)</span>
+<span class="t-zeile t-aus">Boot0003* EFI Internal Shell (Unsupported option)   MemoryMapped(11,0x17f601000,0x17fae527f)/FvFile(7c04a583-9e3e-4f1c-ad65-e05268d0b4d1)</span>
+<span class="t-zeile t-aus">Boot0004* debian    HD(2,GPT,cf64cdbb-ca56-4af0-b250-84b4016add37,0x8800,0x1e8800)/File(\EFI\debian\shimaa64.efi)</span>
+<span class="t-zeile t-aus">Boot0005* EFI VMware Virtual SATA Hard Drive (0.0)  PciRoot(0x0)/Pci(0x11,0x0)/Pci(0x3,0x0)/Sata(0,0,0)</span>
+<span class="t-zeile t-aus">Boot0006* EFI VMware Virtual SATA Hard Drive (2.0)  PciRoot(0x0)/Pci(0x11,0x0)/Pci(0x3,0x0)/Sata(2,0,0)</span></code></pre></div>
+<p><code>BootCurrent</code> nennt den Eintrag, mit dem die Maschine gestartet ist, <code>BootOrder</code> die Reihenfolge. <code>Boot0004</code> heißt <code>debian</code> und zeigt auf <code>\EFI\debian\shimaa64.efi</code> in Partition 2. Die Firmware schreibt Pfade mit Rückstrichen und zählt ab der ESP; unter Linux heißt die Datei <code>/boot/efi/EFI/debian/shimaa64.efi</code>. Die übrigen Einträge hat die Firmware von VMware selbst angelegt: je einen für die NVMe-Platte, das DVD-Laufwerk, den Start übers Netzwerk, die eingebaute UEFI-Shell und die beiden SATA-Platten. Die Einträge für Platten und DVD versuchen auf ihrem Datenträger den Rückfallpfad <code>EFI/BOOT/BOOTAA64.EFI</code>.</p>
+</section><h2 id="grub-install" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">GRUB installieren: <code>grub-install</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ② und ③ im <a href="#gesamtbild">Gesamtbild</a>. Das vorige Kapitel hat gezeigt, wo GRUB beim Start liegt: im MBR und in der Lücke dahinter oder als Datei in der ESP. Dieses Kapitel zeigt, wie er dorthin kommt.</p>
+<p>Meist erledigt das das Installationsprogramm. Von Hand brauchst du es für eine neue Startplatte, einen zerstörten Bootloader oder eine Ersatz-Startplatte.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="grub-install, ein Befehl, den du aufrufst, schreibt vier Dinge: beim Start mit BIOS den Bootcode in den MBR und den GRUB-Kern in die Lücke der Platte /dev/sda; beim Start mit UEFI GRUB als Datei in die ESP unter EFI/debian und einen Booteintrag ins NVRAM; in beiden Fällen die Module nach /boot/grub/PLATTFORM. Die Konfiguration /boot/grub/grub.cfg schreibt es nicht; das macht update-grub.">
+<defs><marker id="pf1022i" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="105" width="150" height="56" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="95.0" y="130.0" font-family="monospace">grub-install</text>
+<text x="95.0" y="146.0" font-size="10" fill="#C4CAD9">du rufst es auf</text>
+<rect x="280" y="15" width="210" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="385.0" y="37.0" font-family="monospace">MBR + Lücke</text>
+<text x="385.0" y="53.0" font-size="10" fill="#C4CAD9">BIOS: auf /dev/sda</text>
+<rect x="280" y="80" width="210" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="385.0" y="102.0" font-family="monospace">ESP: EFI/debian/</text>
+<text x="385.0" y="118.0" font-size="10" fill="#C4CAD9">UEFI: grubx64.efi, Wegweiser</text>
+<rect x="280" y="145" width="210" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="385.0" y="167.0" font-family="monospace">NVRAM</text>
+<text x="385.0" y="183.0" font-size="10" fill="#C4CAD9">UEFI: Booteintrag „debian“</text>
+<rect x="280" y="210" width="210" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="385.0" y="232.0" font-family="monospace">/boot/grub/PLATTFORM/</text>
+<text x="385.0" y="248.0" font-size="10" fill="#C4CAD9">beide: Module</text>
+<rect x="515" y="210" width="150" height="50" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="590.0" y="232.0" font-family="monospace">grub.cfg</text>
+<text x="590.0" y="248.0" font-size="10" fill="#C4CAD9">schreibt update-grub</text>
+<text x="340" y="288" font-size="11" fill="#C4CAD9">grub-install schreibt keine grub.cfg — danach kommt update-grub</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="170" y1="133" x2="278" y2="40" stroke="#C4CAD9" marker-end="url(#pf1022i)"/>
+<line x1="170" y1="133" x2="278" y2="105" stroke="#C4CAD9" marker-end="url(#pf1022i)"/>
+<line x1="170" y1="133" x2="278" y2="170" stroke="#C4CAD9" marker-end="url(#pf1022i)"/>
+<line x1="170" y1="133" x2="278" y2="235" stroke="#C4CAD9" marker-end="url(#pf1022i)"/>
+<path d="M498 230 L508 240 M508 230 L498 240" stroke="#E9AE93"/>
+</g>
+</svg>
+<figcaption><code>grub-install</code> (②③): orange der Befehl, hellgrau wie im Gesamtbild die Teile von GRUB, die es schreibt. Die große <code>grub.cfg</code> (gestrichelt) schreibt es nicht.</figcaption>
+</figure>
+
+<p><strong><code>grub-install</code></strong> schreibt GRUB an die Stelle, an der die Firmware ihn sucht. Du rufst es als root auf, meist nur einmal.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>grub-install</code></strong> installiert GRUB an seinen Startort: bei BIOS in MBR und Lücke der angegebenen Platte (<code>grub-install /dev/sda</code>), bei UEFI in die ESP samt Booteintrag im NVRAM. Dazu kopiert es die Module nach <code>/boot/grub/PLATTFORM/</code> (etwa <code>i386-pc</code>, <code>x86_64-efi</code>). Die Konfiguration schreibt es nicht.</p>
+</blockquote>
+<p>In der ESP legt es nur den Wegweiser an; die große <code>grub.cfg</code> schreibt danach <code>update-grub</code> (<a href="#grub-mkconfig">Wie schreibe ich grub.cfg neu?</a>); was in <code>/boot/grub</code> liegt, zeigt das <a href="#boot-inhalt">nächste Kapitel</a>. Nach einem Kernel-Update braucht man <code>grub-install</code> nicht.</p>
+<p><strong>Module</strong> sind Bausteine, die GRUB bei Bedarf nachlädt, etwa für Dateisysteme. <code>i386-pc</code> steht für einen PC mit BIOS, <code>x86_64-efi</code> für einen PC mit UEFI. Bei BIOS mit GPT schreibt <code>grub-install</code> den GRUB-Kern statt in die Lücke in die BIOS-Boot-Partition (<a href="#start-bios">Start mit BIOS</a>).</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie installiere ich GRUB mit BIOS? — <a href="#grub-install-bios">mit BIOS</a></li>
+<li>Wie installiere ich GRUB mit UEFI? — <a href="#grub-install-uefi">mit UEFI</a></li>
+</ul>
+<h3 id="grub-install-bios">Wie installiere ich GRUB mit BIOS?</h3>
+<p>In der Grafik oben ist das das oberste Ziel: MBR und Lücke.</p>
+<p><strong>Theorie</strong> (in der VM nicht vorführbar): BIOS-Start, die VM startet per UEFI auf arm64; nach GRUB-Handbuch „Invoking grub-install“ (25.11.2026).</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>grub-install /dev/sda</code></span></div><div class="befehl-text">GRUB in MBR und Lücke der Platte <code>/dev/sda</code> schreiben</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>grub-install --boot-directory=/mnt/boot /dev/sda</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">ebenso, die GRUB-Dateien aber nach <code>/mnt/boot/grub</code></div></div></div>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span></div><pre><code class="language-bash">sudo grub-install /dev/sda
+</code></pre></div>
+<p>Das Ziel ist die <strong>Platte</strong> (<code>/dev/sda</code>), nicht eine Partition (<code>/dev/sda1</code>). Den MBR hat nur die Platte.</p>
+<p>Arbeitet man von einem <strong>Rettungsmedium</strong> aus (Live-USB-Stick, Installations-DVD) und hat das Zielsystem unter <code>/mnt</code> eingehängt, sagt <strong><code>--boot-directory</code></strong>, wohin die GRUB-Dateien kommen:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span></div><pre><code class="language-bash">sudo grub-install --boot-directory=/mnt/boot /dev/sda
+</code></pre></div>
+<h3 id="grub-install-uefi">Wie installiere ich GRUB mit UEFI?</h3>
+<p>In der Grafik oben sind das die beiden mittleren Ziele: die ESP und das NVRAM.</p>
+<p>Im Alltag genügt <code>sudo grub-install</code> ohne Platte, danach <code>sudo update-grub</code>; die ESP findet es unter <code>/boot/efi</code>. Die Optionen braucht man vor allem für eine Ersatz-Startplatte (unten).</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>grub-install</code></span></div><div class="befehl-text">GRUB in die ESP unter <code>/boot/efi</code>, Booteintrag ins NVRAM; etwa <code>sudo grub-install</code></div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>grub-install --efi-directory=DIR</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">wo die ESP eingehängt ist (Vorgabe <code>/boot/efi</code>)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>grub-install --boot-directory=DIR</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">GRUB-Dateien nach <code>DIR/grub</code> statt <code>/boot/grub</code></div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>grub-install --removable</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">auf den Rückfallpfad <code>EFI/BOOT/BOOT….EFI</code> installieren</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>grub-install --no-nvram</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">keinen Booteintrag im NVRAM anlegen oder ändern</div></div><div class="befehl-eintrag erg-stoff erg-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>grub-install --target=PLATTFORM</code></span><span class="merker-erg">Ergänzung</span></div><div class="befehl-text">zum Nachschlagen: Plattform wählen, etwa <code>x86_64-efi</code>, <code>i386-pc</code>, <code>arm64-efi</code>; ohne Angabe die des laufenden Rechners</div></div></div>
+<p><strong>Eine Ersatz-Startplatte.</strong> Die zweite Platte bekommt eine eigene ESP und ein eigenes Boot-Verzeichnis, eingehängt etwa unter <code>/mnt/esp</code> und <code>/mnt/boot</code>. <code>--removable</code> legt GRUB auf den Rückfallpfad, den jede Firmware ohne Booteintrag findet; <code>--no-nvram</code> lässt die Booteinträge der Maschine in Ruhe:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span></div><pre><code class="language-bash">sudo grub-install --removable --no-nvram --efi-directory=/mnt/esp --boot-directory=/mnt/boot
+sudo grub-mkconfig -o /mnt/boot/grub/grub.cfg
+</code></pre></div>
+<p>Die zweite Zeile schreibt die Konfiguration der Ersatzplatte (<a href="#grub-mkconfig">grub-mkconfig</a>); <code>update-grub</code> schriebe nach <code>/boot/grub/grub.cfg</code>. Nach jedem Kernel-Update musst du diese zweite Zeile selbst wiederholen. Zum Üben: <a href="a102_ue_02-einen-bootmanager-installieren.html">Übung 102.2.08</a>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Eine Ersatz-Startplatte hilft beim Ausfall der ersten Platte nur, wenn auch <code>/boot</code> und <code>/</code> auf ihr liegen, etwa gespiegelt (RAID 1). Sonst startet GRUB zwar, findet aber keinen Kernel.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>grub-install /dev/sda</code> (BIOS): Platte, nicht Partition. UEFI: <code>sudo grub-install</code> ohne Platte, Ziel ist die ESP samt Booteintrag im NVRAM. Die Konfiguration schreibt danach <code>update-grub</code>.</p>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Bei Red Hat, Rocky und openSUSE heißt der Befehl <code>grub2-install</code>. Auf UEFI-Rechnern mit Secure Boot empfiehlt Red Hat statt dessen, die Pakete neu zu installieren (<a href="#start-ergaenzung">Ergänzung</a>).</p>
+</blockquote>
+
+<h2 id="boot-inhalt" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Was GRUB in /boot braucht</span></h2>
+<p><strong>Wo wir stehen.</strong> Beide Startwege enden in <code>/boot/grub</code> — Schritt ④ im <a href="#gesamtbild">Gesamtbild</a>. Den Rest von <code>/boot</code> hat 102.1 gezeigt: Kernel <code>vmlinuz-…</code>, Startabbild <code>initrd.img-…</code>, dazu <code>config-…</code> und <code>System.map-…</code> (<a href="a102_lt_01-festplattenaufteilung-planen.html#boot">102.1 › /boot</a>).</p>
+<p><code>grub-install</code> hat die Module dorthin kopiert. Startet ein Rechner nicht mehr, willst du wissen, welche GRUB-Generation läuft und welche Dateien GRUB lesen muss.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="Was GRUB auf dem Lehrbuch-PC braucht. Links die Partition /boot (sda2): Kernel vmlinuz-VERSION, Startabbild initrd.img-VERSION, config-VERSION und System.map-VERSION, daneben der Ordner grub mit grub.cfg, dem Modulordner x86_64-efi, fonts und unicode.pf2, locale und grubenv. Rechts die ESP unter /boot/efi (sda1) mit EFI/debian/grubx64.efi, dem Wegweiser EFI/debian/grub.cfg und dem Rückfallpfad EFI/BOOT/BOOTX64.EFI. Der Wegweiser zeigt auf die große grub.cfg.">
+<defs><marker id="pf1022b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="20" width="410" height="260" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="225" y="42" font-family="monospace" font-weight="700">/boot  (sda2)</text>
+<rect x="32" y="62" width="160" height="34" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="112" y="84" font-family="monospace" font-size="11">vmlinuz-VERSION</text>
+<rect x="32" y="110" width="160" height="34" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="112" y="132" font-family="monospace" font-size="11">initrd.img-VERSION</text>
+<rect x="32" y="158" width="160" height="34" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="112" y="180" font-family="monospace" font-size="11">config-VERSION</text>
+<rect x="32" y="206" width="160" height="34" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="112" y="228" font-family="monospace" font-size="11">System.map-VERSION</text>
+<text x="112" y="268" font-size="10" fill="#C4CAD9">Kernel und Startabbild</text>
+<rect x="205" y="58" width="212" height="210" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="311" y="78" font-family="monospace" font-weight="700">grub/</text>
+<text x="311" y="104" font-family="monospace" font-size="11">grub.cfg</text>
+<text x="311" y="117" font-size="9" fill="#C4CAD9">Menü und Einträge</text>
+<text x="311" y="140" font-family="monospace" font-size="11">x86_64-efi/</text>
+<text x="311" y="153" font-size="9" fill="#C4CAD9">Module</text>
+<text x="311" y="176" font-family="monospace" font-size="11">fonts/, unicode.pf2</text>
+<text x="311" y="189" font-size="9" fill="#C4CAD9">Schriften</text>
+<text x="311" y="212" font-family="monospace" font-size="11">locale/</text>
+<text x="311" y="225" font-size="9" fill="#C4CAD9">Übersetzungen</text>
+<text x="311" y="248" font-family="monospace" font-size="11">grubenv</text>
+<text x="311" y="261" font-size="9" fill="#C4CAD9">merkt sich Werte</text>
+<rect x="450" y="20" width="215" height="170" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="557" y="42" font-family="monospace" font-weight="700">/boot/efi  (ESP, sda1)</text>
+<text x="557" y="72" font-family="monospace" font-size="11">EFI/debian/grubx64.efi</text>
+<text x="557" y="86" font-size="9" fill="#C4CAD9">GRUB selbst</text>
+<text x="557" y="112" font-family="monospace" font-size="11">EFI/debian/grub.cfg</text>
+<text x="557" y="126" font-size="9" fill="#C4CAD9">Wegweiser</text>
+<text x="557" y="152" font-family="monospace" font-size="11">EFI/BOOT/BOOTX64.EFI</text>
+<text x="557" y="166" font-size="9" fill="#C4CAD9">Rückfallpfad</text>
+<text x="557" y="220" font-size="10" fill="#C4CAD9">der Wegweiser zeigt</text>
+<text x="557" y="234" font-size="10" fill="#C4CAD9">auf die große grub.cfg</text>
+</g>
+<g stroke-width="2" fill="none">
+<path d="M488 117 L440 117 L440 100 L362 100" stroke="#C4CAD9" marker-end="url(#pf1022b)"/>
+</g>
+</svg>
+<figcaption>Was GRUB in <code>/boot</code> braucht (④), auf dem Lehrbuch-PC: hellgrau wie im Gesamtbild die Teile von GRUB, dunkelgrau Kernel und Startabbild. Der Wegweiser in der ESP zeigt auf die große <code>grub.cfg</code>.</figcaption>
+</figure>
+
+<p><strong><code>/boot/grub</code></strong> ist der Ordner von GRUB 2 in <code>/boot</code>. Darin liegen die große <code>grub.cfg</code> und die Module, die GRUB bei Bedarf nachlädt.</p>
+<p>Kernel und Startabbild liegen eine Ebene höher, direkt in <code>/boot</code>. Du änderst hier nichts von Hand: <code>grub-install</code> legt die Module an, <code>update-grub</code> die <code>grub.cfg</code>.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Welche GRUB-Version ist installiert? — <a href="#grub-version">Version</a></li>
+<li>Was liegt in /boot/grub? — <a href="#boot-grub">/boot/grub</a></li>
+</ul>
+<h3 id="grub-version">Welche GRUB-Version ist installiert?</h3>
+<p>In der Grafik oben steht keine Versionsnummer; der Modulordner <code>x86_64-efi/</code> zeigt nur, dass es GRUB 2 ist. Sicher ist erst die Ausgabe von <code>grub-install --version</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>grub-install --version</code></span></div><div class="befehl-text">die Version von GRUB zeigen; installiert nichts</div></div></div>
+<p>Ob GRUB 2 oder GRUB Legacy installiert ist, zeigt <code>grub-install --version</code>; so installiert es nichts. Es liegt in <code>/usr/sbin</code>, daher unter Debian mit <code>sudo</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grub-install --version</span></span>
+<span class="t-zeile t-aus">grub-install (GRUB) 2.12-9+deb13u2</span></code></pre></div>
+<p>Version 2.12 ist GRUB 2 (alles ab 1.9x); GRUB Legacy meldet sich mit <code>(GNU GRUB 0.97)</code>.</p>
+<h3 id="boot-grub">Was liegt in /boot/grub?</h3>
+<p>In der Grafik oben ist das der hellgraue Ordner <code>grub/</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls /boot/grub</code></span></div><div class="befehl-text">den Ordner von GRUB auflisten</div></div></div>
+<p>Den Ordner <code>/boot/grub</code> darf jeder auflisten:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /boot/grub</span></span>
+<span class="t-zeile t-aus">arm64-efi</span>
+<span class="t-zeile t-aus">fonts</span>
+<span class="t-zeile t-aus">grub.cfg</span>
+<span class="t-zeile t-aus">grubenv</span>
+<span class="t-zeile t-aus">locale</span>
+<span class="t-zeile t-aus">unicode.pf2</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Eintrag</span><span>was</span></div><div class="legende-zeile"><div class="legende-ding"><code>grub.cfg</code></div><div class="legende-text">die große Konfiguration: Menü, Einträge, Einstellungen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>x86_64-efi/</code> bzw. <code>i386-pc/</code></div><div class="legende-text">Module für einen PC mit UEFI bzw. BIOS (in der VM <code>arm64-efi/</code>): Bausteine, die GRUB bei Bedarf nachlädt, etwa für Dateisysteme <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>fonts/</code>, <code>unicode.pf2</code></div><div class="legende-text">Schriften für das grafische Menü <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>locale/</code></div><div class="legende-text">Übersetzungen der Menütexte <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>grubenv</code></div><div class="legende-text">kleine Datei, die GRUB beim Start lesen und schreiben kann, etwa für den zuletzt gewählten Eintrag <span class="merker-plus">Plus</span></div></div></div>
+<p>GRUB Legacy kannte keine Module; seine Konfiguration hieß <code>menu.lst</code> (<a href="#grub-legacy">GRUB Legacy</a>).</p>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Red Hat, Rocky und openSUSE legen GRUB 2 unter <strong><code>/boot/grub2/</code></strong> ab, die Konfiguration ist <code>/boot/grub2/grub.cfg</code>. Die Befehle heißen <code>grub2-mkconfig</code> und <code>grub2-install</code>. Das Startabbild heißt bei Red Hat <code>initramfs-VERSION.img</code>, bei openSUSE <code>initrd-VERSION</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="was-grub-in-boot-braucht-ergaenzung">Was GRUB in /boot braucht <span class="merker-erg">Ergänzung</span></h3>
+<p><strong>Wie viele Module?</strong> <code>ls</code> mit <code>wc -l</code> zählt die Dateien im Modulordner der VM; fast alle sind Module (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#wc-sort-uniq">103.2 › wc</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /boot/grub/arm64-efi | wc -l</span></span>
+<span class="t-zeile t-aus">232</span></code></pre></div>
+<p><strong>Ältere Red-Hat-Versionen</strong> (bis 8) erwarten auf UEFI-Rechnern die Konfiguration in der ESP: <code>grub2-mkconfig -o /boot/efi/EFI/redhat/grub.cfg</code>. Dort ist die <code>grub.cfg</code> in der ESP die volle Konfiguration, kein kurzer Wegweiser wie bei Debian.</p>
+</section><h2 id="einstellen" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">GRUB 2 einstellen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ④ und ⑤ im <a href="#gesamtbild">Gesamtbild</a>: was in der großen <code>/boot/grub/grub.cfg</code> steht und wo man es ändert. Wo sie liegt, hat das vorige Kapitel gezeigt.</p>
+<p>Du willst, dass das Menü länger wartet oder einen eigenen Eintrag zeigt. <code>grub.cfg</code> selbst darfst du dafür nicht ändern.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 400" role="img" aria-label="Oben drei Zutaten: /etc/default/grub mit den Werten, hier ändert man; /etc/grub.d mit den Skripten, nur 40_custom ändert man; die Kernel in /boot, die 10_linux findet. Alle drei fließen in grub-mkconfig, gleichbedeutend mit update-grub, das man selbst aufruft. Es schreibt /boot/grub/grub.cfg, die man nie von Hand ändert. Beim nächsten Neustart liest GRUB nur diese Datei.">
+<defs><marker id="pfeilmk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="50" y="20" width="180" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="140" y="42">/etc/default/grub</text><text x="140" y="62" font-size="10" fill="#C4CAD9">Werte · hier ändern</text>
+<rect x="250" y="20" width="180" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="340" y="42">/etc/grub.d/</text><text x="340" y="62" font-size="10" fill="#C4CAD9">Skripte · nur 40_custom</text>
+<rect x="450" y="20" width="180" height="56" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="540" y="42">Kernel in /boot</text><text x="540" y="62" font-size="10" fill="#C4CAD9">findet 10_linux</text>
+<rect x="170" y="140" width="340" height="56" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="340" y="162">grub-mkconfig = update-grub</text><text x="340" y="182" font-size="10" fill="#C4CAD9">du rufst es auf</text>
+<rect x="210" y="246" width="260" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="340" y="268">/boot/grub/grub.cfg</text><text x="340" y="288" font-size="10" fill="#C4CAD9">fertig · nie von Hand</text>
+<rect x="210" y="330" width="260" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="340" y="352">GRUB beim Start</text><text x="340" y="372" font-size="10" fill="#C4CAD9">liest nur grub.cfg</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeilmk)">
+<line x1="150" y1="76" x2="250" y2="138"/>
+<line x1="340" y1="76" x2="340" y2="138"/>
+<line x1="530" y1="76" x2="430" y2="138"/>
+<line x1="340" y1="196" x2="340" y2="244"/>
+<line x1="340" y1="302" x2="340" y2="328" stroke-dasharray="4 3"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="352" y="224">schreibt</text>
+<text x="352" y="320">beim nächsten Neustart</text>
+</g>
+</svg>
+<figcaption>Wie <code>grub.cfg</code> entsteht (④⑤), Farben wie im Gesamtbild: grün die Dateien, die du änderst, orange der Befehl, den du aufrufst, hellgrau die erzeugte <code>grub.cfg</code> und GRUB beim Start, dunkelgrau die Kernel. GRUB sieht beim Start nur das Ergebnis.</figcaption>
+</figure>
+
+<p><strong><code>grub.cfg</code> schreibt man nicht von Hand.</strong> <code>update-grub</code> erzeugt sie aus Werten und aus Skripten, die diese Werte einsetzen.</p>
+<p>Du änderst die Werte in <code>/etc/default/grub</code> und rufst dann <code>sudo update-grub</code> auf (Red Hat: <code>grub2-mkconfig -o /boot/grub2/grub.cfg</code>, <a href="#grub-mkconfig">drei Namen</a>). Alles andere passiert von selbst: Die Skripte in <code>/etc/grub.d/</code> schreiben je einen Teil, <code>10_linux</code> findet die Kernel in <code>/boot</code>. Beim nächsten Start liest GRUB nur das Ergebnis.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/default/grub</code></td>
+<td><strong>Datei</strong> mit Einstellungen wie <code>GRUB_TIMEOUT=5</code></td>
+<td><strong>ja</strong>, fast immer hier</td>
+</tr>
+<tr>
+<td><code>/etc/grub.d/</code></td>
+<td><strong>Ordner</strong> mit kleinen Skripten; jedes schreibt einen Teil von <code>grub.cfg</code></td>
+<td>nur <code>40_custom</code> (eigene Einträge)</td>
+</tr>
+<tr>
+<td>die Kernel in <code>/boot</code></td>
+<td><strong>Dateien</strong> <code>vmlinuz-…</code>, <code>initrd.img-…</code>; je Kernel ein Eintrag</td>
+<td>nein, Pakete legen sie an</td>
+</tr>
+<tr>
+<td><code>update-grub</code></td>
+<td><strong>Befehl</strong>, der die Zutaten zusammenführt (<a href="#grub-mkconfig">drei Namen</a>)</td>
+<td>— du rufst ihn auf</td>
+</tr>
+<tr>
+<td><code>/boot/grub/grub.cfg</code></td>
+<td><strong>Datei</strong>, das Ergebnis; nur sie liest GRUB beim Start</td>
+<td><strong>nein</strong>, der nächste Aufruf von <code>update-grub</code> überschreibt sie</td>
+</tr>
+</tbody>
+</table></div>
+<p>Das Kapitel beantwortet acht Fragen:</p>
+<ul>
+<li>Wie entsteht <code>grub.cfg</code>? — <a href="#entstehung">Entstehung</a></li>
+<li>Was steht in <code>grub.cfg</code>? — <a href="#grub-cfg">grub.cfg</a></li>
+<li>Wie ist ein Menüeintrag aufgebaut? — <a href="#menuentry">Menüeintrag</a></li>
+<li>Was stellt <code>/etc/default/grub</code> ein? — <a href="#default-grub">/etc/default/grub</a></li>
+<li>Was tun die Skripte in <code>/etc/grub.d/</code>? — <a href="#grub-d">/etc/grub.d</a></li>
+<li>Wie schreibe ich <code>grub.cfg</code> neu? — <a href="#grub-mkconfig">grub-mkconfig</a></li>
+<li>Wie ändere ich eine Einstellung? — <a href="#aendern">ändern</a></li>
+<li>Wie lege ich einen eigenen Eintrag an? — <a href="#eigener-eintrag">eigener Eintrag</a></li>
+</ul>
+<h3 id="entstehung">Wie entsteht <code>grub.cfg</code>?</h3>
+<p>In der Grafik oben sind das die drei Pfeile zu <code>update-grub</code> und der Pfeil „schreibt“.</p>
+<p>Die Handgriffe bei jeder Änderung:</p>
+<ol>
+<li><code>/etc/default/grub</code> (oder <code>40_custom</code>) ändern.</li>
+<li><code>sudo update-grub</code> aufrufen.</li>
+<li>Neu starten. Erst jetzt sieht GRUB die Änderung.</li>
+</ol>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Ein Neustart allein schreibt <code>grub.cfg</code> <strong>nicht</strong> neu; ohne Handgriff 2 startet der Rechner mit den alten Einstellungen. Von selbst ruft Debian <code>update-grub</code> nur nach einem Kernel-Update auf — eine vergessene Änderung wird dann Tage später plötzlich wirksam.</p>
+</blockquote>
+<h3 id="grub-cfg">Was steht in <code>grub.cfg</code>?</h3>
+<p>In der Grafik oben ist das der hellgraue Kasten <code>/boot/grub/grub.cfg</code>.</p>
+<p>Die Datei darf nur root lesen. <code>head</code> zeigt ihren Anfang (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#head-tail-nl">103.2 › head</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo head -n 6 /boot/grub/grub.cfg</span></span>
+<span class="t-zeile t-aus">#</span>
+<span class="t-zeile t-aus"># DO NOT EDIT THIS FILE</span>
+<span class="t-zeile t-aus">#</span>
+<span class="t-zeile t-aus"># It is automatically generated by grub-mkconfig using templates</span>
+<span class="t-zeile t-aus"># from /etc/grub.d and settings from /etc/default/grub</span>
+<span class="t-zeile t-aus">#</span></code></pre></div>
+<p>Der Kopf sagt es selbst: <code>DO NOT EDIT THIS FILE</code>. Die Datei wird erzeugt; eine Änderung von Hand wäre beim nächsten <code>update-grub</code> weg.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>grub.cfg</code></strong> ist die Konfiguration von GRUB 2, unter Debian <code>/boot/grub/grub.cfg</code>, unter Red Hat <code>/boot/grub2/grub.cfg</code>. Sie wird von <code>grub-mkconfig</code> erzeugt und nicht von Hand bearbeitet.</p>
+</blockquote>
+<h3 id="menuentry">Wie ist ein Menüeintrag aufgebaut?</h3>
+<p>In der Grafik oben steckt das in <code>grub.cfg</code>: Jeder Eintrag des Menüs ist dort ein Block.</p>
+<p>Jeder Eintrag im Menü ist in <code>grub.cfg</code> ein Block <code>menuentry</code>. Er braucht nur fünf Zeilen. Auf dem Lehrbuch-PC (<code>/boot</code> auf <code>sda2</code>, <code>/</code> auf <code>sda3</code>):</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Ein Menüeintrag in grub.cfg — Lehrbuch-PC</span></div><pre><code class="language-bash">menuentry 'Debian GNU/Linux' {
+    set root=(hd0,gpt2)
+    linux /vmlinuz-6.12.117+deb13-amd64 root=/dev/sda3 ro quiet
+    initrd /initrd.img-6.12.117+deb13-amd64
+}
+</code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>menuentry 'Debian GNU/Linux' {</code></div><div class="legende-text">Anfang eines Eintrags; der Text in Anführungszeichen erscheint im Menü</div></div><div class="legende-zeile"><div class="legende-ding"><code>set root=(hd0,gpt2)</code></div><div class="legende-text">GRUBs <code>root</code>: die Partition, aus der GRUB die Dateien liest — hier <code>/boot</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>linux /vmlinuz-… root=/dev/sda3 ro quiet</code></div><div class="legende-text">den Kernel laden; dahinter stehen die Kernelparameter</div></div><div class="legende-zeile"><div class="legende-ding"><code>initrd /initrd.img-…</code></div><div class="legende-text">das Startabbild laden</div></div><div class="legende-zeile"><div class="legende-ding"><code>}</code></div><div class="legende-text">Ende des Eintrags</div></div></div>
+<p><strong>Zwei <code>root</code> auseinanderhalten.</strong> GRUBs <code>root</code> ist <code>(hd0,gpt2)</code>, erste Platte, zweite GPT-Partition (<a href="#shell">Kommandozeile</a>). GRUB liest sie für sich allein; den Ordner <code>/boot</code> davor gibt es erst unter Linux. Deshalb heißt der Kernel <code>/vmlinuz-…</code>, nicht <code>/boot/vmlinuz-…</code>. Der Kernelparameter <code>root=</code> dagegen nennt dem Kernel sein Wurzeldateisystem: <code>/dev/sda3</code>.</p>
+<p><strong>Suchen statt fest nennen.</strong> <code>update-grub</code> schreibt statt <code>set root=…</code> meist eine Suche: <code>search --fs-uuid --set=root UUID</code>. Sie macht das Dateisystem mit dieser UUID zu GRUBs <code>root</code> und findet <code>/boot</code> auch, wenn sich die Reihenfolge der Platten ändert. Die UUID zeigen <code>ls -l /dev/disk/by-uuid/</code> und <code>blkid</code> (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#uuid-label">104.3 › UUID und Label</a>). Ein echter Eintrag steht in der <a href="#einstellen-ergaenzung">Ergänzung</a>.</p>
+<p>Die Kernelparameter in der <code>linux</code>-Zeile:</p>
+<div class="legende"><div class="legende-kopf"><span>Parameter</span><span>heißt</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>root=GERÄT</code></div><div class="legende-text">dort liegt das Wurzeldateisystem <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>ro</code></div><div class="legende-text"><code>/</code> zuerst nur lesend einhängen; später hängt das System es beschreibbar ein <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>quiet</code></div><div class="legende-text">weniger Meldungen beim Start <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>splash</code></div><div class="legende-text">ein Startbild statt Textmeldungen (bei Ubuntu üblich) <span class="merker-plus">Plus</span></div></div></div>
+<p>Ein Eintrag hat also immer diese Form: <code>menuentry 'Titel' {</code> — <code>set root=(hdX,Y)</code> oder <code>search … --set=root UUID</code> — <code>linux /vmlinuz… root=… ro</code> — <code>initrd /initrd…</code> — <code>}</code>. GRUBs <code>root</code> = woher GRUB liest, <code>root=</code> = Wurzeldateisystem für Linux.</p>
+<h3 id="default-grub">Was stellt <code>/etc/default/grub</code> ein?</h3>
+<p>In der Grafik oben ist das die grüne Datei links.</p>
+<p>Die meisten Änderungen gehören in <code>/etc/default/grub</code>: eine Liste von Variablen, eine je Zeile. <code>grep '^GRUB'</code> zeigt nur die Zeilen, die mit <code>GRUB</code> beginnen; Kommentare fallen weg:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep '^GRUB' /etc/default/grub</span></span>
+<span class="t-zeile t-aus">GRUB_DEFAULT=0</span>
+<span class="t-zeile t-aus">GRUB_TIMEOUT=5</span>
+<span class="t-zeile t-aus">GRUB_DISTRIBUTOR=`( . /etc/os-release &amp;&amp; echo ${NAME} )`</span>
+<span class="t-zeile t-aus">GRUB_CMDLINE_LINUX_DEFAULT=&quot;quiet&quot;</span>
+<span class="t-zeile t-aus">GRUB_CMDLINE_LINUX=&quot;&quot;</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Variable</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>GRUB_DEFAULT</code></div><div class="legende-text">welcher Eintrag ohne Eingriff startet: eine Nummer (der erste ist <code>0</code>), der Titel des Eintrags oder <code>saved</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>GRUB_TIMEOUT</code></div><div class="legende-text">Sekunden bis zum automatischen Start; <code>0</code> startet sofort ohne Menü, <code>-1</code> wartet ohne Ende</div></div><div class="legende-zeile"><div class="legende-ding"><code>GRUB_CMDLINE_LINUX</code></div><div class="legende-text">Kernelparameter für <strong>alle</strong> Linux-Einträge, auch die Wiederherstellung</div></div><div class="legende-zeile"><div class="legende-ding"><code>GRUB_CMDLINE_LINUX_DEFAULT</code></div><div class="legende-text">Kernelparameter nur für die <strong>normalen</strong> Einträge; von hier stammt <code>quiet</code></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>GRUB_DISTRIBUTOR</code></div><div class="legende-text">Name im Menütitel; hier ein kleines Skript, das „Debian GNU/Linux“ liefert <span class="merker-erg">Ergänzung</span></div></div></div>
+<p>Weitere Variablen, als Kommentar in der Datei oder neu hinzugefügt:</p>
+<div class="legende"><div class="legende-kopf"><span>Variable</span><span>heißt</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>GRUB_SAVEDEFAULT=true</code></div><div class="legende-text">mit <code>GRUB_DEFAULT=saved</code>: der zuletzt gewählte Eintrag startet beim nächsten Mal <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>GRUB_TIMEOUT_STYLE</code></div><div class="legende-text"><code>menu</code> (Menü mit Countdown, Vorgabe), <code>countdown</code> (nur Countdown), <code>hidden</code> (nichts sichtbar) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>GRUB_DISABLE_RECOVERY=true</code></div><div class="legende-text">keine Wiederherstellungs-Einträge erzeugen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>GRUB_DISABLE_OS_PROBER=false</code></div><div class="legende-text">andere Systeme wie Windows ins Menü nehmen (braucht das Programm os-prober); seit GRUB 2.06 ist das in der Vorgabe aus <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>GRUB_TERMINAL</code>, <code>GRUB_GFXMODE</code>, <code>GRUB_BACKGROUND</code>, <code>GRUB_ENABLE_CRYPTODISK</code></div><div class="legende-text">Textmenü statt Grafik, Bildschirmauflösung, Hintergrundbild, verschlüsseltes <code>/boot</code> <span class="merker-erg">Ergänzung</span></div></div></div>
+<h3 id="grub-d">Was tun die Skripte in <code>/etc/grub.d/</code>?</h3>
+<p>In der Grafik oben ist das die grüne Datei in der Mitte; davon änderst du nur <code>40_custom</code>.</p>
+<p>Die Menüeinträge selbst schreiben kleine Skripte im Verzeichnis <code>/etc/grub.d/</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls /etc/grub.d</span></span>
+<span class="t-zeile t-aus">00_header</span>
+<span class="t-zeile t-aus">05_debian_theme</span>
+<span class="t-zeile t-aus">10_linux</span>
+<span class="t-zeile t-aus">20_linux_xen</span>
+<span class="t-zeile t-aus">25_bli</span>
+<span class="t-zeile t-aus">30_os-prober</span>
+<span class="t-zeile t-aus">30_uefi-firmware</span>
+<span class="t-zeile t-aus">40_custom</span>
+<span class="t-zeile t-aus">41_custom</span>
+<span class="t-zeile t-aus">README</span></code></pre></div>
+<p><code>update-grub</code> führt sie in der Reihenfolge ihrer Nummern aus; jedes schreibt seinen Teil von <code>grub.cfg</code>. Nur ausführbare Skripte laufen, <code>README</code> wird übersprungen. Abschalten heißt also: Ausführrecht nehmen mit <code>chmod -x</code> (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#chmod">104.5 › chmod</a>). Für die Prüfung zählen vier:</p>
+<div class="legende"><div class="legende-kopf"><span>Skript</span><span>erzeugt</span></div><div class="legende-zeile"><div class="legende-ding"><code>00_header</code></div><div class="legende-text">allgemeine Einstellungen am Anfang: Wartezeit, Vorgabe-Eintrag, Grafik</div></div><div class="legende-zeile"><div class="legende-ding"><code>10_linux</code></div><div class="legende-text">je installiertem Kernel einen Eintrag, dazu das Untermenü mit älteren Kerneln und Wiederherstellung</div></div><div class="legende-zeile"><div class="legende-ding"><code>30_os-prober</code></div><div class="legende-text">Einträge für andere Systeme, wenn os-prober eingeschaltet ist</div></div><div class="legende-zeile"><div class="legende-ding"><code>40_custom</code></div><div class="legende-text">eigene Einträge, von Hand geschrieben</div></div></div>
+<p><code>40_custom</code> gibt alles unverändert aus, was unter seinen Kommentarzeilen steht. So landet ein angefügter Eintrag in <code>grub.cfg</code> (<a href="#eigener-eintrag">eigener Eintrag</a>). Die übrigen Skripte: <a href="#einstellen-ergaenzung">Ergänzung</a>.</p>
+<h3 id="grub-mkconfig">Wie schreibe ich <code>grub.cfg</code> neu?</h3>
+<p>In der Grafik oben ist das der orange Kasten.</p>
+<p>Zum Neuschreiben von <code>grub.cfg</code> gibt es <strong>einen</strong> Befehl; man ruft ihn <strong>einmal</strong> auf. Seine drei Namen meinen dasselbe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>du tippst</th>
+<th>wo</th>
+<th>was passiert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo update-grub</code></td>
+<td>Debian, Ubuntu</td>
+<td><code>grub.cfg</code> wird neu geschrieben — fertig</td>
+</tr>
+<tr>
+<td><code>sudo grub-mkconfig -o /boot/grub/grub.cfg</code></td>
+<td>jede Distribution mit GRUB 2</td>
+<td>genau dasselbe, nur lang geschrieben</td>
+</tr>
+<tr>
+<td><code>sudo grub2-mkconfig -o /boot/grub2/grub.cfg</code></td>
+<td>Red Hat, Rocky, openSUSE</td>
+<td>genau dasselbe; dort heißt der Befehl so</td>
+</tr>
+</tbody>
+</table></div>
+<p>Alle drei meinen dasselbe: <code>update-grub</code> = <code>grub-mkconfig -o /boot/grub/grub.cfg</code> = (Red Hat) <code>grub2-mkconfig -o /boot/grub2/grub.cfg</code>. Du tippst einen davon, einmal; ohne <code>-o</code> gibt es nur eine Vorschau.</p>
+<p><strong>Was <code>-o</code> bedeutet.</strong> Die Option <strong><code>-o DATEI</code></strong> (<em>output</em>) sagt nur, <strong>wohin</strong> das Ergebnis geht:</p>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>grub-mkconfig -o /boot/grub/grub.cfg</code></div><div class="legende-text">Ergebnis in die echte <code>grub.cfg</code> — der Normalfall</div></div><div class="legende-zeile"><div class="legende-ding"><code>grub-mkconfig</code> (ohne <code>-o</code>)</div><div class="legende-text">Ergebnis nur auf dem Bildschirm, eine Vorschau; nichts ändert sich</div></div></div>
+<p>Der Aufruf ohne <code>-o</code> ist <strong>kein</strong> Vorschritt. Zum Üben: <a href="a102_ue_02-einen-bootmanager-installieren.html">Übung 102.2.04</a>.</p>
+<h3 id="aendern">Wie ändere ich eine Einstellung?</h3>
+<p>In der Grafik oben ist das der Weg von der grünen Datei links über <code>update-grub</code> zur <code>grub.cfg</code>.</p>
+<p>Ein Beispiel für die <a href="#entstehung">Handgriffe</a>: Die Wartezeit im Menü soll 10 statt 5 Sekunden betragen. Im Alltag nimmt man dafür einen Editor (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#andere-editoren">103.8 › Editoren</a>); hier ersetzt <code>sed -i</code> die Zeile direkt in der Datei (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#sed">103.2 › sed</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo sed -i 's/^GRUB_TIMEOUT=5/GRUB_TIMEOUT=10/' /etc/default/grub</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep '^GRUB_TIMEOUT' /etc/default/grub</span></span>
+<span class="t-zeile t-aus">GRUB_TIMEOUT=10</span></code></pre></div>
+<p>Dann Handgriff 2:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span></div><pre><code class="language-bash">sudo update-grub
+</code></pre></div>
+<p>Erst jetzt steht in <code>grub.cfg</code> die Zeile <code>set timeout=10</code>, und der nächste Start wartet 10 Sekunden. Zum Üben: <a href="a102_ue_02-einen-bootmanager-installieren.html">Übung 102.2.04</a>.</p>
+<h3 id="eigener-eintrag">Wie lege ich einen eigenen Eintrag an?</h3>
+<p>In der Grafik oben ist das <code>40_custom</code> in der grünen Datei in der Mitte.</p>
+<p>Die Handgriffe:</p>
+<ol>
+<li>herausfinden, wo <code>/boot</code> und <code>/</code> liegen,</li>
+<li>den Eintrag unten an <code>/etc/grub.d/40_custom</code> anfügen,</li>
+<li><code>sudo update-grub</code>.</li>
+</ol>
+<p>Beispiel auf dem Lehrbuch-PC: ein Eintrag, der Debian im Rettungsmodus startet. Diese Zeilen kommen ans Ende von <code>40_custom</code>:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/grub.d/40_custom — angefügt am Ende (Lehrbuch-PC)</span></div><pre><code class="language-bash">menuentry 'Debian (Rettungsmodus)' {
+    set root=(hd0,gpt2)
+    linux /vmlinuz-6.12.117+deb13-amd64 root=/dev/sda3 ro systemd.unit=rescue.target
+    initrd /initrd.img-6.12.117+deb13-amd64
+}
+</code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>menuentry 'Debian (Rettungsmodus)' {</code></div><div class="legende-text">neuer Eintrag mit diesem Titel</div></div><div class="legende-zeile"><div class="legende-ding"><code>set root=(hd0,gpt2)</code></div><div class="legende-text">GRUB liest aus <code>/boot</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>linux /vmlinuz-… root=/dev/sda3 ro systemd.unit=rescue.target</code></div><div class="legende-text">der Kernel mit vollem Namen (<a href="a102_lt_01-festplattenaufteilung-planen.html#boot">102.1 › /boot</a>); den Link <code>/vmlinuz</code> auf den neuesten Kernel legt Debian in <code>/</code> an, nicht in <code>/boot</code>, und GRUB liest hier nur <code>/boot</code>; <code>systemd.unit=rescue.target</code> startet ein Minimalsystem für Reparaturen (<a href="#editor">Notstart</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>initrd /initrd.img-…</code></div><div class="legende-text">das passende Startabbild, ebenfalls mit vollem Namen</div></div><div class="legende-zeile"><div class="legende-ding"><code>}</code></div><div class="legende-text">Ende</div></div></div>
+<p>Nach <code>update-grub</code> erscheint der Eintrag hinter denen aus <code>10_linux</code>, denn <code>40_custom</code> läuft später. Zum Entfernen die Zeilen löschen, wieder <code>update-grub</code>. Zum Üben: <a href="a102_ue_02-einen-bootmanager-installieren.html">Übung 102.2.05</a>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Werte in <code>/etc/default/grub</code>, Bausteine in <code>/etc/grub.d/</code>, Kernel in <code>/boot</code> → <code>update-grub</code> → <code>grub.cfg</code> → GRUB beim nächsten Start.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="einstellen-ergaenzung">GRUB 2 einstellen <span class="merker-erg">Ergänzung</span></h3>
+<p><strong>Ein echter Eintrag.</strong> So schreibt <code>update-grub</code> den ersten Eintrag in der VM. <code>grep</code> sucht die Zeile, mit der er beginnt. <code>^</code> heißt „am Zeilenanfang“ (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#bausteine">103.7 › Bausteine</a>); das Muster steht in doppelten Anführungszeichen, weil es selbst ein einfaches enthält. <code>-A 11</code> zeigt zusätzlich die elf Zeilen danach (<em>after</em>, <a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grep -A 11 &quot;^menuentry 'Debian&quot; /boot/grub/grub.cfg</span></span>
+<span class="t-zeile t-aus">menuentry 'Debian GNU/Linux' --class debian --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-99efda73-0b6f-4243-a85a-828bcd78206a' {</span>
+<span class="t-zeile t-aus">    load_video</span>
+<span class="t-zeile t-aus">    insmod gzio</span>
+<span class="t-zeile t-aus">    if [ x$grub_platform = xxen ]; then insmod xzio; insmod lzopio; fi</span>
+<span class="t-zeile t-aus">    insmod part_gpt</span>
+<span class="t-zeile t-aus">    insmod ext2</span>
+<span class="t-zeile t-aus">    search --no-floppy --fs-uuid --set=root cce6c3d9-fa6d-4606-bdf8-452a26118c42</span>
+<span class="t-zeile t-aus">    echo    'Loading Linux 6.12.117+deb13-arm64 ...'</span>
+<span class="t-zeile t-aus">    linux   /vmlinuz-6.12.117+deb13-arm64 root=/dev/mapper/lpic--vm--vg-root ro  quiet</span>
+<span class="t-zeile t-aus">    echo    'Loading initial ramdisk ...'</span>
+<span class="t-zeile t-aus">    initrd  /initrd.img-6.12.117+deb13-arm64</span>
+<span class="t-zeile t-aus">}</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>menuentry 'Debian GNU/Linux' … {</code></div><div class="legende-text">Anfang des Eintrags; <code>--class</code> und die ID dahinter brauchen nur Themen und Skripte</div></div><div class="legende-zeile"><div class="legende-ding"><code>load_video</code>, <code>insmod gzio</code>, <code>insmod part_gpt</code>, <code>insmod ext2</code></div><div class="legende-text">Module laden: Grafik, Entpacken, GPT-Tabellen, ext2/3/4</div></div><div class="legende-zeile"><div class="legende-ding"><code>if [ x$grub_platform = xxen ] …</code></div><div class="legende-text">nur für den Xen-Hypervisor</div></div><div class="legende-zeile"><div class="legende-ding"><code>search --no-floppy --fs-uuid --set=root cce6…</code></div><div class="legende-text"><code>/boot</code> über seine UUID suchen; <code>--no-floppy</code> lässt Diskettenlaufwerke aus</div></div><div class="legende-zeile"><div class="legende-ding"><code>echo 'Loading Linux …'</code></div><div class="legende-text">Text auf den Bildschirm schreiben</div></div><div class="legende-zeile"><div class="legende-ding"><code>linux …</code>, <code>initrd …</code></div><div class="legende-text">wie im kurzen Eintrag; <code>root=</code> nennt hier das logische Volume <code>/dev/mapper/lpic--vm--vg-root</code> (<a href="a102_lt_01-festplattenaufteilung-planen.html#lvm">102.1 › LVM</a>)</div></div></div>
+<p><strong>Die übrigen Skripte in <code>/etc/grub.d/</code>:</strong></p>
+<div class="legende"><div class="legende-kopf"><span>Skript</span><span>erzeugt</span></div><div class="legende-zeile"><div class="legende-ding"><code>05_debian_theme</code></div><div class="legende-text">das Aussehen unter Debian</div></div><div class="legende-zeile"><div class="legende-ding"><code>20_linux_xen</code></div><div class="legende-text">Einträge für den Xen-Hypervisor</div></div><div class="legende-zeile"><div class="legende-ding"><code>25_bli</code></div><div class="legende-text">Angaben für systemd in UEFI-Variablen</div></div><div class="legende-zeile"><div class="legende-ding"><code>30_uefi-firmware</code></div><div class="legende-text">den Eintrag „UEFI Firmware Settings“</div></div><div class="legende-zeile"><div class="legende-ding"><code>41_custom</code></div><div class="legende-text">liest eine Datei <code>custom.cfg</code> neben <code>grub.cfg</code>, wenn es sie gibt</div></div></div>
+<p><strong>Wie <code>40_custom</code> funktioniert:</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/grub.d/40_custom</span></span>
+<span class="t-zeile t-aus">#!/bin/sh</span>
+<span class="t-zeile t-aus">exec tail -n +3 $0</span>
+<span class="t-zeile t-aus"># This file provides an easy way to add custom menu entries.  Simply type the</span>
+<span class="t-zeile t-aus"># menu entries you want to add after this comment.  Be careful not to change</span>
+<span class="t-zeile t-aus"># the 'exec tail' line above.</span></code></pre></div>
+<p>Die erste Zeile <code>#!/bin/sh</code> sagt, dass die Shell die Datei als Skript ausführt (<a href="a105_lt_02-einfache-skripte-schreiben.html#starten">105.2 › Starten</a>). Wirksam ist nur die zweite: <code>exec tail -n +3 $0</code>. <code>$0</code> ist der Name des Skripts selbst, <code>exec</code> ersetzt das Skript durch <code>tail</code>. Zusammen heißt das: Gib diese Datei ab Zeile 3 aus (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#head-tail-nl">103.2 › tail</a>). Was man unten anfügt, landet also unverändert in <code>grub.cfg</code>. Die Kommentarzeilen erscheinen dort ebenso — für GRUB sind sie auch Kommentare.</p>
+<p><strong>Was in <code>update-grub</code> steht:</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /usr/sbin/update-grub</span></span>
+<span class="t-zeile t-aus">#!/bin/sh</span>
+<span class="t-zeile t-aus">set -e</span>
+<span class="t-zeile t-aus">exec grub-mkconfig -o /boot/grub/grub.cfg &quot;$@&quot;</span></code></pre></div>
+<p><code>update-grub</code> ist ein Shell-Skript. <code>set -e</code> bricht es beim ersten Fehler ab. Die eigentliche Arbeit macht eine Zeile: <code>grub-mkconfig -o /boot/grub/grub.cfg</code>. <code>"$@"</code> reicht weitere Optionen durch.</p>
+<p><strong>Weitere Werkzeuge:</strong></p>
+<ul>
+<li><strong><code>grub-editenv list</code></strong> zeigt den Inhalt von <code>grubenv</code>; <strong><code>grub-set-default</code></strong> und <strong><code>grub-reboot</code></strong> schreiben dort einen Vorgabe-Eintrag dauerhaft bzw. nur für den nächsten Start hinein (nur mit <code>GRUB_DEFAULT=saved</code>).</li>
+<li><strong>Einträge im Untermenü</strong> wählt <code>GRUB_DEFAULT</code> mit <code>&gt;</code>: <code>"1&gt;2"</code> ist im zweiten Eintrag der oberen Ebene (dem Untermenü) der dritte Eintrag. Statt des Titels nimmt <code>GRUB_DEFAULT</code> auch die ID hinter <code>$menuentry_id_option</code>, etwa <code>gnulinux-simple-99efda73-…</code>.</li>
+<li><strong>Passwort für GRUB:</strong> <code>grub-mkpasswd-pbkdf2</code> erzeugt einen Hash; in <code>40_custom</code> legen <code>set superusers="admin"</code> und <code>password_pbkdf2 admin HASH</code> fest, wer Einträge bearbeiten darf; Einträge ohne <code>--unrestricted</code> fragen dann auch beim normalen Start nach dem Passwort.</li>
+<li><strong>Red Hat:</strong> Kernelparameter dauerhaft ändern mit <code>grubby --update-kernel=ALL --args="…"</code>; die Einträge stehen in <code>/boot/loader/entries/*.conf</code>.</li>
+</ul>
+</section><h2 id="menue" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Mit GRUB beim Start arbeiten</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ③–⑤ im <a href="#gesamtbild">Gesamtbild</a>: Der Rechner startet, GRUB zeigt sein Menü. Eingriffe hier wirken in ⑤, aber nur für diesen einen Start; <code>grub rescue&gt;</code> erscheint schon in ③.</p>
+<p>Der neue Kernel startet nicht, oder du willst einmal mit einem anderen Kernelparameter starten. Dafür änderst du nichts dauerhaft, sondern greifst beim Start ein.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 260" role="img" aria-label="Eingriffe beim Start. Oben in der Mitte das GRUB-Menü, Schritt 4. Enter startet den markierten Eintrag, Schritt 5, der Kernel startet. Die Taste e öffnet den Editor; Strg+X startet mit der Änderung. Die Taste c öffnet die Kommandozeile grub&gt;; dort startet man von Hand bis boot. Links oben grub rescue: erscheint statt des Menüs, wenn GRUB seine Dateien nicht findet; mit normal kommt das Menü zurück. Alle Eingriffe gelten nur für diesen einen Start.">
+<defs><marker id="pf1022m" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="20" width="175" height="56" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="107.5" y="45.0" font-family="monospace">grub rescue&gt;</text>
+<text x="107.5" y="61.0" font-size="10" fill="#C4CAD9">statt des Menüs (③④)</text>
+<rect x="260" y="20" width="190" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="355.0" y="45.0">GRUB-Menü</text>
+<text x="355.0" y="61.0" font-size="10" fill="#C4CAD9">④ Wartezeit GRUB_TIMEOUT</text>
+<text x="227" y="40" font-family="monospace" font-size="10" fill="#C9A24B">normal</text>
+<rect x="20" y="140" width="190" height="56" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="115.0" y="165.0">Editor</text>
+<text x="115.0" y="181.0" font-size="10" fill="#C4CAD9">Zeilen des Eintrags</text>
+<rect x="245" y="140" width="190" height="56" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="340.0" y="165.0" font-family="monospace">grub&gt;</text>
+<text x="340.0" y="181.0" font-size="10" fill="#C4CAD9">Kommandozeile</text>
+<rect x="470" y="140" width="190" height="56" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="565.0" y="165.0">⑤ Kernel</text>
+<text x="565.0" y="181.0" font-size="10" fill="#C4CAD9">startet</text>
+<text x="198" y="104" font-family="monospace" fill="#C9A24B">e</text>
+<text x="352" y="110" font-family="monospace" fill="#C9A24B">c</text>
+<text x="490" y="102" font-size="11" fill="#C4CAD9">Enter</text>
+<text x="452" y="160" font-family="monospace" font-size="10" fill="#C9A24B">boot</text>
+<text x="340" y="244" font-size="11" fill="#C9A24B">Strg+X</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="195" y1="48" x2="258" y2="48" stroke="#C9A24B" stroke-dasharray="5 4" marker-end="url(#pf1022m)"/>
+<line x1="310" y1="76" x2="130" y2="138" stroke="#C9A24B" stroke-dasharray="5 4" marker-end="url(#pf1022m)"/>
+<line x1="340" y1="76" x2="340" y2="138" stroke="#C9A24B" stroke-dasharray="5 4" marker-end="url(#pf1022m)"/>
+<line x1="400" y1="76" x2="555" y2="138" stroke="#C4CAD9" marker-end="url(#pf1022m)"/>
+<line x1="435" y1="168" x2="468" y2="168" stroke="#C9A24B" stroke-dasharray="5 4" marker-end="url(#pf1022m)"/>
+<path d="M115 196 L115 226 L565 226 L565 199" stroke="#C9A24B" stroke-dasharray="5 4" marker-end="url(#pf1022m)"/>
+</g>
+</svg>
+<figcaption>Eingriffe beim Start (③–⑤): gelb gestrichelt wie im Gesamtbild, denn sie gelten nur für diesen einen Start; hellgrau das Menü, dunkelgrau der Kernel selbst (geladen wird er in ⑤ noch von GRUB).</figcaption>
+</figure>
+
+<p><strong>Beim Start</strong> zeigt GRUB sein Menü; mit wenigen Tasten wählst, änderst oder startest du einen Eintrag. Was du hier tust, gilt nur für diesen einen Start, denn GRUB schreibt nichts zurück.</p>
+<p>Findet GRUB seine Dateien nicht, erscheint statt des Menüs die Notfall-Eingabe <code>grub rescue&gt;</code>.</p>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Was zeigt das Menü? — <a href="#menue-ansehen">Menü</a></li>
+<li>Wie ändere ich einen Eintrag für einen Start? — <a href="#editor">Editor</a></li>
+<li>Wie starte ich von Hand? — <a href="#shell">Kommandozeile</a></li>
+<li>Was tun, wenn nur <code>grub rescue&gt;</code> erscheint? — <a href="#rescue">grub rescue</a></li>
+</ul>
+<h3 id="menue-ansehen">Was zeigt das Menü?</h3>
+<p>In der Grafik oben ist das der hellgraue Kasten oben in der Mitte.</p>
+<p><strong>Das Menü erscheint</strong> für die Zeit aus <code>GRUB_TIMEOUT</code>. Ein verstecktes Menü (<code>GRUB_TIMEOUT_STYLE=hidden</code>) holt Esc hervor, ebenso Shift, beim Start gedrückt gehalten. Abschrift aus der VM:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">                    GNU GRUB  Version 2.12-9+deb13u2
+
+ *Debian GNU/Linux
+  Advanced options for Debian GNU/Linux
+  UEFI Firmware Settings
+
+     Verwenden Sie die Tasten ↑ und ↓ zum Markieren eines Eintrags.
+     »Enter« zum Booten des markierten Betriebssystems, »e« zum Bearbeiten der Befehle vor dem Booten oder »c« für
+     eine Befehlszeile. Mit »ESC« kehren Sie zum vorherigen Menü zurück.
+</pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>*Debian GNU/Linux</code></div><div class="legende-text">markiert; startet ohne Eingriff, denn <code>GRUB_DEFAULT=0</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>Advanced options …</code></div><div class="legende-text">das Untermenü aus <code>10_linux</code>: je Kernel, auch für den älteren, ein normaler und ein Wiederherstellungs-Eintrag (recovery mode, mit <code>single</code> statt <code>quiet</code>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>UEFI Firmware Settings</code></div><div class="legende-text">öffnet die Einstellungen der Firmware</div></div></div>
+<div class="legende"><div class="legende-kopf"><span>Taste im Menü</span><span>wirkt</span></div><div class="legende-zeile"><div class="legende-ding">↑ ↓</div><div class="legende-text">Eintrag wählen, Countdown anhalten</div></div><div class="legende-zeile"><div class="legende-ding">Enter</div><div class="legende-text">markierten Eintrag starten</div></div><div class="legende-zeile"><div class="legende-ding"><code>e</code></div><div class="legende-text">markierten Eintrag für diesen einen Start bearbeiten</div></div><div class="legende-zeile"><div class="legende-ding"><code>c</code></div><div class="legende-text">GRUB-Kommandozeile</div></div><div class="legende-zeile"><div class="legende-ding">Esc</div><div class="legende-text">zurück: aus Untermenü, Editor oder Kommandozeile ins Menü</div></div></div>
+<h3 id="editor">Wie ändere ich einen Eintrag für einen Start?</h3>
+<p>In der Grafik oben ist das der Pfeil <code>e</code> zum Editor und der Weg <code>Strg+X</code> zum Kernel.</p>
+<p><code>e</code> öffnet den markierten Eintrag in einem kleinen Editor: die Zeilen seines <code>menuentry</code>-Blocks (<a href="#menuentry">Menüeintrag</a>). Mit den Pfeiltasten geht man in eine Zeile und ändert sie wie in einem Texteditor. Dann:</p>
+<div class="legende"><div class="legende-kopf"><span>Taste im Editor</span><span>wirkt</span></div><div class="legende-zeile"><div class="legende-ding">Strg+X oder F10</div><div class="legende-text">mit den Änderungen starten</div></div><div class="legende-zeile"><div class="legende-ding">Esc</div><div class="legende-text">Änderungen verwerfen, zurück ins Menü</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">Strg+C oder F2</div><div class="legende-text">zur Kommandozeile <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">Tab</div><div class="legende-text">Befehle und Dateinamen ergänzen <span class="merker-plus">Plus</span></div></div></div>
+<p><strong>Wofür?</strong> Meist, um einen Kernelparameter anzuhängen: ans Ende der <code>linux</code>-Zeile, Leerzeichen, Parameter, dann Strg+X. Typische Fälle:</p>
+<div class="legende"><div class="legende-kopf"><span>Parameter</span><span>wirkt</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>systemd.unit=rescue.target</code></div><div class="legende-text">Rettungsmodus: nur ein Minimalsystem, Anmeldung als root; ältere Schreibweise <code>single</code> oder <code>1</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>init=/bin/bash</code></div><div class="legende-text">statt systemd direkt eine Shell als root — der letzte Ausweg, etwa bei vergessenem root-Passwort <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>quiet</code> entfernen</div><div class="legende-text">alle Meldungen des Kernels sehen, etwa wenn der Start hängt <span class="merker-plus">Plus</span></div></div></div>
+<p>Der Rettungsmodus fragt nach dem root-Passwort; hat root keins (Ubuntu), bleibt <code>init=/bin/bash</code>. Ziele wie <code>rescue.target</code> erklärt <a href="a101_lt_03-runlevel-und-ziele-wechseln.html#rescue">101.3 › Einzelbenutzermodus</a>.</p>
+<p>⚠️ vor Einsatz verifizieren: Notstart mit <code>systemd.unit=rescue.target</code> und <code>init=/bin/bash</code> noch nicht vorgeführt (Stand 25.11.2026).</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Die Änderung mit <code>e</code> gilt <strong>nur für diesen einen Start</strong>; GRUB schreibt nichts zurück. Dauerhaft wird ein Parameter erst in <code>/etc/default/grub</code> — <code>GRUB_CMDLINE_LINUX_DEFAULT</code> für die normalen Starts, <code>GRUB_CMDLINE_LINUX</code> für alle — und nach <code>sudo update-grub</code>.</p>
+</blockquote>
+<h3 id="shell">Wie starte ich von Hand?</h3>
+<p>In der Grafik oben ist das der Pfeil <code>c</code> zur Kommandozeile und <code>boot</code> zum Kernel.</p>
+<p><code>c</code> im Menü öffnet die Kommandozeile von GRUB mit der Eingabeaufforderung <code>grub&gt;</code>. Hier sagt man GRUB jeden Schritt einzeln.</p>
+<p><strong>Wie GRUB 2 Platten und Partitionen nennt.</strong> <code>ls</code> ohne Argument listet alle Geräte, die GRUB sieht — auf dem Lehrbuch-PC <code>(hd0)</code>, <code>(hd0,gpt1)</code>, <code>(hd0,gpt2)</code> und <code>(hd0,gpt3)</code>. Platten zählen ab <strong>0</strong>, Partitionen bei GRUB 2 ab <strong>1</strong>. Die lange Form nennt die Art der Partitionstabelle: <code>msdos</code> für MBR, <code>gpt</code> für GPT.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>unter Linux</th>
+<th>GRUB 2</th>
+<th>GRUB Legacy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/dev/sda</code></td>
+<td><code>(hd0)</code></td>
+<td><code>(hd0)</code></td>
+</tr>
+<tr>
+<td><code>/dev/sda1</code></td>
+<td><code>(hd0,1)</code>, <code>(hd0,msdos1)</code> oder <code>(hd0,gpt1)</code></td>
+<td><code>(hd0,0)</code></td>
+</tr>
+<tr>
+<td><code>/dev/sdb2</code></td>
+<td><code>(hd1,2)</code></td>
+<td><code>(hd1,1)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Eingaben, um ein System von Hand zu starten:</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>wirkt</span></div><div class="legende-zeile"><div class="legende-ding"><code>ls</code>, <code>ls (hd0,gpt2)/</code></div><div class="legende-text">alle Geräte bzw. die Dateien einer Partition zeigen; Tab ergänzt Namen</div></div><div class="legende-zeile"><div class="legende-ding"><code>set root=(hd0,gpt2)</code></div><div class="legende-text">GRUBs <code>root</code> setzen: ab jetzt aus <code>/boot</code> lesen</div></div><div class="legende-zeile"><div class="legende-ding"><code>linux /vmlinuz-… root=/dev/sda3 ro</code></div><div class="legende-text">den Kernel laden und ihm sagen, wo <code>/</code> liegt</div></div><div class="legende-zeile"><div class="legende-ding"><code>initrd /initrd.img-…</code></div><div class="legende-text">das Startabbild laden</div></div><div class="legende-zeile"><div class="legende-ding"><code>boot</code></div><div class="legende-text">starten</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>help</code></div><div class="legende-text">alle Befehle auflisten <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>echo $root</code>, <code>set</code>, <code>cat</code>, <code>insmod</code>, <code>lsmod</code></div><div class="legende-text">Variablen zeigen, Datei anzeigen, Module laden und auflisten <span class="merker-erg">Ergänzung</span></div></div></div>
+<p><strong>Ein System von Hand starten.</strong> So startet man Linux auch, wenn <code>grub.cfg</code> fehlt oder kaputt ist. Vorher zeigt <code>ls (hd0,gpt2)/</code>, wie Kernel und Startabbild heißen; mit eigener <code>/boot</code>-Partition braucht es die vollen Namen. Auf dem Lehrbuch-PC:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">GRUB-Kommandozeile grub&gt; — Lehrbuch-PC</span></div><pre><code class="language-bash">set root=(hd0,gpt2)
+linux /vmlinuz-6.12.117+deb13-amd64 root=/dev/sda3 ro
+initrd /initrd.img-6.12.117+deb13-amd64
+boot
+</code></pre></div>
+<p>Die Reihenfolge ist fest: erst <code>linux</code>, dann <code>initrd</code>, dann <code>boot</code>. Ohne <code>root=</code> findet der Kernel sein Wurzeldateisystem nicht und landet in einer Notfall-Shell des Startabbilds. Zum Üben: <a href="a102_ue_02-einen-bootmanager-installieren.html">Übung 102.2.07</a>.</p>
+<h3 id="rescue">Was tun, wenn nur <code>grub rescue&gt;</code> erscheint?</h3>
+<p>In der Grafik oben ist das der gelbe Kasten links oben.</p>
+<p>⚠️ vor Einsatz verifizieren: noch nicht vorgeführt; nach GRUB-Handbuch „GRUB only offers a rescue shell“ (25.11.2026).</p>
+<p>Findet der GRUB-Kern seine eigenen Dateien nicht, zeigt er statt des Menüs eine Notfall-Eingabe: <strong><code>grub rescue&gt;</code></strong>. Dann zeigt <code>prefix</code>, der Ort von GRUBs eigenen Dateien, ins Leere — etwa weil die Partition mit <code>/boot</code> gelöscht, verschoben oder neu formatiert wurde.</p>
+<p>Sechs Eingaben genügen für den Rückweg. Die Werte gelten für den Lehrbuch-PC mit eigener <code>/boot</code>-Partition <code>sda2</code>, daher <code>(hdX,Y)/grub</code>. Liegt <code>/boot</code> als Ordner in <code>/</code>, heißt der Pfad <code>(hdX,Y)/boot/grub</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Handgriff</th>
+<th>Eingabe</th>
+<th>wirkt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>ls</code></td>
+<td>Geräte auflisten</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>ls (hd0,gpt2)/grub</code></td>
+<td>nachsehen, in welcher Partition <code>grub</code> liegt; nacheinander probieren</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>set prefix=(hd0,gpt2)/grub</code></td>
+<td>GRUB sagen, wo seine Dateien sind</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>set root=(hd0,gpt2)</code></td>
+<td>GRUBs <code>root</code> setzen</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>insmod normal</code></td>
+<td>das Modul für den normalen Betrieb laden</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>normal</code></td>
+<td>in den normalen Modus: Menü und volle Kommandozeile sind zurück</td>
+</tr>
+</tbody>
+</table></div>
+<p>Danach startet man das System und repariert dauerhaft: GRUB neu installieren (<a href="#grub-install">grub-install</a>), dann <code>update-grub</code>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>GRUB 2 zählt Platten ab 0, Partitionen ab 1: <code>(hd0,1)</code> = erste Platte, erste Partition. Von Hand starten: <code>set root=…</code>, <code>linux … root=…</code>, <code>initrd …</code>, <code>boot</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="mit-grub-beim-start-arbeiten-ergaenzung">Mit GRUB beim Start arbeiten <span class="merker-erg">Ergänzung</span></h3>
+<p><strong><code>grub rescue&gt;</code> und UEFI.</strong> Die Notfall-Eingabe ist typisch für den Start per BIOS; der UEFI-GRUB von Debian landet meist gleich bei <code>grub&gt;</code>.</p>
+<p><strong>Weitere Gerätenamen:</strong> <code>(cd0)</code> ist das DVD-Laufwerk, <code>(lvm/VG-LV)</code> ein logisches Volume — GRUB 2 versteht LVM selbst.</p>
+<p><strong>Welche Platte ist <code>hd0</code>?</strong> GRUB zählt Platten in der Reihenfolge der Firmware. <code>hd0</code> ist oft, aber nicht immer <code>sda</code> — in der VM ist die Systemplatte <code>hd2</code>, weil die Firmware zwei weitere Platten zuerst zählt. Wer in einem Eintrag <code>set root=(hd0,1)</code> fest schreibt, landet nach dem Einstecken einer Platte womöglich auf der falschen. Deshalb sucht <code>grub.cfg</code> mit <code>search --fs-uuid</code>.</p>
+<p><strong>Der Editor auf dem Bildschirm.</strong> Abschrift nach <code>e</code> auf „Debian GNU/Linux“ in der VM:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">                    GNU GRUB  Version 2.12-9+deb13u2
+
+ setparams 'Debian GNU/Linux'
+
+         load_video
+         insmod gzio
+         if [ x$grub_platform = xxen ]; then insmod xzio; insmod lzopio; fi
+         insmod part_gpt
+         insmod ext2
+         search --no-floppy --fs-uuid --set=root cce6c3d9-fa6d-4606-bdf8-452a26118c42
+         echo        'Loading Linux 6.12.117+deb13-arm64 ...'
+         linux       /vmlinuz-6.12.117+deb13-arm64 root=/dev/mapper/lpic--vm--vg-root ro  quiet
+         echo        'Loading initial ramdisk ...'
+         initrd      /initrd.img-6.12.117+deb13-arm64
+
+     Minimale Emacs-ähnliche Bildschirmbearbeitung wird unterstützt. TAB listet Vervollständigungen auf. Drücken Sie
+     Strg-X oder F10 zum Booten, Strg-C oder F2 für eine Befehlszeile oder ESC, um abzubrechen und zum GRUB-Menü
+     zurückzukehren.
+</pre></div>
+<p>Statt <code>menuentry</code> steht oben <code>setparams</code> mit dem Titel. Die Zeilen darunter sind der echte Eintrag aus der <a href="#einstellen-ergaenzung">Ergänzung zu GRUB 2 einstellen</a>.</p>
+<p><strong>Nach <code>init=/bin/bash</code></strong> ist <code>/</code> zunächst nur lesbar (<code>ro</code>). Vor jeder Änderung kommt <code>mount -o remount,rw /</code> (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#optionen">104.3 › Optionen</a>).</p>
+<p><strong>Ohne <code>set root</code>.</strong> Der Gerätename darf auch direkt vor dem Pfad stehen: <code>linux (hd0,gpt2)/vmlinuz-… root=/dev/sda3 ro</code>, dann <code>initrd (hd0,gpt2)/initrd.img-…</code> und <code>boot</code>.</p>
+<p><strong>Wenn <code>normal</code> nicht hilft.</strong> In <code>grub rescue&gt;</code> sind fast keine Module geladen. <code>insmod linux</code> lädt das Modul für den Befehl <code>linux</code>; danach startest du wie in der <a href="#shell">Kommandozeile</a> von Hand, mit dem Gerätenamen vor jedem Pfad.</p>
+</section><h2 id="ausweichen" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Ausweichen und Sicherungen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ②–⑤ im <a href="#gesamtbild">Gesamtbild</a>, diesmal vom Fehler her. Die Lernziele verlangen „alternative boot locations and backup boot options“: Auswege, wenn der normale Start scheitert. Fast alle Werkzeuge kennst du schon (<a href="#werkzeug-schritt">Werkzeug → Schritt</a>); neu sind nur <code>chroot</code> und die Sicherung des MBR (<a href="#ausweichen-ergaenzung">Ergänzung</a>).</p>
+<p>Der Rechner startet nicht mehr, und du musst erkennen, an welchem Schritt es hängt und welcher Ausweg dort hilft.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Auswege, nach Schritten geordnet. Schritt 2 Booteintrag bzw. MBR: Rückfallpfad EFI/BOOT/BOOTX64.EFI, oder GRUB mit grub-install auf eine zweite Platte. Schritt 3 GRUB: vom Rettungsmedium aus grub-install, oder grub rescue mit prefix und normal. Schritt 4 grub.cfg und Menü: Taste c, von Hand starten. Schritt 5 Kernel: im Untermenü den älteren Kernel wählen, oder mit der Taste e rescue.target anhängen.">
+<defs><marker id="pf1022a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="20" width="150" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="95.0" y="42.0">② Booteintrag</text>
+<text x="95.0" y="58.0" font-size="10" fill="#C4CAD9">bzw. MBR</text>
+<rect x="20" y="100" width="150" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="95.0" y="122.0">Rückfallpfad</text>
+<text x="95.0" y="138.0" font-size="10" fill="#C4CAD9">BOOTX64.EFI</text>
+<rect x="20" y="170" width="150" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="95.0" y="192.0">zweite Platte</text>
+<text x="95.0" y="208.0" font-size="10" fill="#C4CAD9">grub-install</text>
+<rect x="183" y="20" width="150" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="258.0" y="42.0">③ GRUB</text>
+<text x="258.0" y="58.0" font-size="10" fill="#C4CAD9">startet</text>
+<rect x="183" y="100" width="150" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="258.0" y="122.0">Rettungsmedium</text>
+<text x="258.0" y="138.0" font-size="10" fill="#C4CAD9">grub-install, chroot</text>
+<rect x="183" y="170" width="150" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="258.0" y="192.0">grub rescue&gt;</text>
+<text x="258.0" y="208.0" font-size="10" fill="#C4CAD9">prefix, normal</text>
+<rect x="346" y="20" width="150" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="421.0" y="42.0">④ grub.cfg</text>
+<text x="421.0" y="58.0" font-size="10" fill="#C4CAD9">Menü</text>
+<rect x="346" y="100" width="150" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="421.0" y="122.0">Taste c</text>
+<text x="421.0" y="138.0" font-size="10" fill="#C4CAD9">von Hand starten</text>
+<rect x="509" y="20" width="150" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="584.0" y="42.0">⑤ Kernel</text>
+<text x="584.0" y="58.0" font-size="10" fill="#C4CAD9">laden</text>
+<rect x="509" y="100" width="150" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="584.0" y="122.0">Untermenü</text>
+<text x="584.0" y="138.0" font-size="10" fill="#C4CAD9">älterer Kernel</text>
+<rect x="509" y="170" width="150" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="584.0" y="192.0">Taste e</text>
+<text x="584.0" y="208.0" font-size="10" fill="#C4CAD9">rescue.target</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="95" y1="70" x2="95" y2="98" stroke="#C4CAD9" marker-end="url(#pf1022a)"/>
+<line x1="258" y1="70" x2="258" y2="98" stroke="#C4CAD9" marker-end="url(#pf1022a)"/>
+<line x1="421" y1="70" x2="421" y2="98" stroke="#C4CAD9" marker-end="url(#pf1022a)"/>
+<line x1="584" y1="70" x2="584" y2="98" stroke="#C4CAD9" marker-end="url(#pf1022a)"/>
+</g>
+</svg>
+<figcaption>Auswege, nach Schritten geordnet; untereinander stehen zwei Auswege für denselben Schritt: orange ein Befehl, der dauerhaft repariert, gelb gestrichelt ein Eingriff nur für diesen einen Start, hellgrau wie im Gesamtbild die Schritte von GRUB und der Rückfallpfad, eine Kopie von GRUB, die die Firmware von selbst versucht.</figcaption>
+</figure>
+
+<p><strong>Für jeden Schritt gibt es einen Ausweg.</strong> Manche wirken nur für einen Start, etwa ein Eingriff im Menü; andere reparieren dauerhaft, etwa <code>grub-install</code> vom Rettungsmedium aus.</p>
+<p>Alle Auswege auf einen Blick:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Ausweg</th>
+<th>wo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>der neue Kernel startet nicht</td>
+<td>im Untermenü den älteren Kernel wählen</td>
+<td><a href="#menue-ansehen">Menü</a></td>
+</tr>
+<tr>
+<td>das System startet, aber fehlerhaft</td>
+<td>Wiederherstellungs-Eintrag oder <code>systemd.unit=rescue.target</code> anhängen</td>
+<td><a href="#editor">Editor</a></td>
+</tr>
+<tr>
+<td><code>grub.cfg</code> ist kaputt</td>
+<td>Kommandozeile <code>c</code>, von Hand starten</td>
+<td><a href="#shell">Kommandozeile</a></td>
+</tr>
+<tr>
+<td>GRUB findet seine Dateien nicht</td>
+<td><code>grub rescue&gt;</code>: <code>prefix</code> setzen, <code>normal</code></td>
+<td><a href="#rescue">grub rescue</a></td>
+</tr>
+<tr>
+<td>der Bootloader ist zerstört, etwa von Windows überschrieben</td>
+<td>vom <strong>Rettungsmedium</strong> starten, Zielsystem unter <code>/mnt</code> einhängen, <code>grub-install --boot-directory=/mnt/boot /dev/sda</code>; <code>update-grub</code> erst nach <code>chroot /mnt</code></td>
+<td><a href="#grub-install">grub-install</a>, <a href="#ausweichen-ergaenzung">chroot</a></td>
+</tr>
+<tr>
+<td>die erste Platte fällt aus</td>
+<td>GRUB <strong>zusätzlich auf eine zweite Platte</strong> installieren; das hilft nur, wenn auch <code>/boot</code> und <code>/</code> auf ihr liegen, etwa gespiegelt (BIOS: <code>grub-install /dev/sdb</code>; UEFI: eigene ESP, <code>--removable</code>)</td>
+<td><a href="#grub-install">grub-install</a>, <a href="a102_ue_02-einen-bootmanager-installieren.html">Übung 102.2.08</a></td>
+</tr>
+<tr>
+<td>der Booteintrag im NVRAM fehlt</td>
+<td>Rückfallpfad <code>EFI/BOOT/BOOTX64.EFI</code>; im Startmenü der Firmware eine andere Platte wählen</td>
+<td><a href="#start-uefi">UEFI</a></td>
+</tr>
+<tr>
+<td>der Vorgabe-Eintrag lässt sich nicht laden</td>
+<td>GRUB Legacy: <code>fallback</code></td>
+<td><a href="#menu-lst">menu.lst</a></td>
+</tr>
+<tr>
+<td>der Bootcode im MBR ist überschrieben (BIOS)</td>
+<td>den gesicherten Bootcode mit <code>dd</code> zurückspielen, die ersten 446 Byte</td>
+<td><a href="#ausweichen-ergaenzung">MBR sichern</a></td>
+</tr>
+</tbody>
+</table></div>
+<section class="erg-stoff erg-abschnitt"><h3 id="ausweichen-ergaenzung">Ausweichen <span class="merker-erg">Ergänzung</span></h3>
+<p><strong>Die Einträge im Untermenü „Advanced options“.</strong> <code>grep -o</code> gibt nur den gefundenen Teil einer Zeile aus (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>); <code>[^']*</code> steht für beliebig viele Zeichen außer einem Hochkomma (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#bausteine">103.7 › Bausteine</a>). So erscheinen alle Titel:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grep -o &quot;menuentry '[^']*'&quot; /boot/grub/grub.cfg</span></span>
+<span class="t-zeile t-aus">menuentry 'Debian GNU/Linux'</span>
+<span class="t-zeile t-aus">menuentry 'Debian GNU/Linux, with Linux 6.12.117+deb13-arm64'</span>
+<span class="t-zeile t-aus">menuentry 'Debian GNU/Linux, with Linux 6.12.117+deb13-arm64 (recovery mode)'</span>
+<span class="t-zeile t-aus">menuentry 'Debian GNU/Linux, with Linux 6.12.107+deb13-arm64'</span>
+<span class="t-zeile t-aus">menuentry 'Debian GNU/Linux, with Linux 6.12.107+deb13-arm64 (recovery mode)'</span>
+<span class="t-zeile t-aus">menuentry 'UEFI Firmware Settings'</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo grep 'ro single' /boot/grub/grub.cfg</span></span>
+<span class="t-zeile t-aus">        linux   /vmlinuz-6.12.117+deb13-arm64 root=/dev/mapper/lpic--vm--vg-root ro single</span>
+<span class="t-zeile t-aus">        linux   /vmlinuz-6.12.107+deb13-arm64 root=/dev/mapper/lpic--vm--vg-root ro single</span></code></pre></div>
+<p>Für beide Kernel, <code>6.12.117</code> und den älteren <code>6.12.107</code>, gibt es je einen normalen Eintrag und einen mit <code>(recovery mode)</code>. Die Wiederherstellungs-Einträge hängen statt <code>quiet</code> den Parameter <code>single</code> an: Rettungsmodus (<a href="#nicht-verwechseln">Nicht verwechseln</a>). Das Untermenü selbst ist ein Block <code>submenu</code> und fehlt deshalb in der Liste.</p>
+<p><strong>MBR sichern.</strong> <code>dd</code> kopiert den ersten Sektor in eine Datei (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#dd">103.3 › dd</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo dd if=/dev/nvme0n1 of=mbr.bak bs=512 count=1</span></span>
+<span class="t-zeile t-aus">1+0 records in</span>
+<span class="t-zeile t-aus">1+0 records out</span>
+<span class="t-zeile t-aus">512 bytes copied, 0.000369583 s, 1.4 MB/s</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l mbr.bak</span></span>
+<span class="t-zeile t-aus">-rw-r--r-- 1 root root 512 Nov 25 15:18 mbr.bak</span></code></pre></div>
+<p>Die Datei ist genau 512 Byte groß. Zurück spielt man oft nur den Bootcode, die ersten 446 Byte. So bleibt eine inzwischen geänderte Partitionstabelle unberührt: <code>sudo dd if=mbr.bak of=/dev/nvme0n1 bs=446 count=1</code> — immer auf dieselbe Platte, von der die Sicherung stammt. Bei einer GPT-Platte sichert das nur den Schutz-MBR, nicht die GPT selbst.</p>
+<p><strong>Rettung mit chroot.</strong> Vom Rettungsmedium aus wird das Zielsystem unter <code>/mnt</code> eingehängt: erst <code>/</code>, dann <code>/boot</code>, dann die ESP. <code>--bind</code> blendet ein vorhandenes Verzeichnis an einer zweiten Stelle ein; so bekommt das Zielsystem <code>/dev</code>, <code>/proc</code> und <code>/sys</code> des laufenden Rettungssystems (<code>--rbind</code> nimmt bei <code>/sys</code> auch die eingehängten UEFI-Variablen mit). <code>chroot /mnt</code> macht dann <code>/mnt</code> zur Wurzel: Alle folgenden Befehle laufen im Zielsystem, als wäre es gestartet. Dort reparieren <code>grub-install</code> und <code>update-grub</code> den Bootloader. Beispiel für eine Platte mit ESP auf <code>sda1</code>, <code>/boot</code> auf <code>sda2</code> und <code>/</code> auf <code>sda3</code>:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span></div><pre><code class="language-bash">sudo mount /dev/sda3 /mnt
+sudo mount /dev/sda2 /mnt/boot
+sudo mount /dev/sda1 /mnt/boot/efi
+sudo mount --bind /dev /mnt/dev
+sudo mount --bind /proc /mnt/proc
+sudo mount --rbind /sys /mnt/sys
+sudo chroot /mnt
+grub-install
+update-grub
+</code></pre></div>
+<p>⚠️ vor Einsatz verifizieren: noch nicht vorgeführt (Stand 25.11.2026). Liegt <code>/</code> auf LVM, muss das Rettungssystem die Volumengruppe vorher mit <code>vgchange -ay</code> einschalten.</p>
+<p><strong>NVRAM bearbeiten.</strong> <code>efibootmgr -o 0004,0000</code> ändert die Startreihenfolge, <code>efibootmgr -n 0005</code> startet nur beim nächsten Mal von Eintrag 5.</p>
+</section><h2 id="grub-legacy" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">GRUB Legacy</span></h2>
+<p><strong>Wo wir stehen.</strong> GRUB Legacy ist der Vorgänger (Version 0.97, seit 2005 nicht mehr gepflegt), etwa in Red Hat Enterprise Linux 6. Im <a href="#gesamtbild">Gesamtbild</a> ändert sich nur ④: Die Konfiguration wird <strong>von Hand</strong> geschrieben und gilt beim nächsten Start.</p>
+<p>Auf alten Servern und in Prüfungsfragen begegnet dir noch die <code>menu.lst</code>; du musst sie lesen können.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 210" role="img" aria-label="Zwei Generationen. Oben GRUB Legacy: Du bearbeitest /boot/grub/menu.lst, bei Red Hat grub.conf, von Hand; GRUB Legacy liest sie beim Start, Schritt 4. Unten GRUB 2: Du änderst /etc/default/grub, rufst update-grub auf, das schreibt /boot/grub/grub.cfg, und GRUB 2 liest sie beim Start.">
+<defs><marker id="pf1022l" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="20" y="22" font-weight="700" text-anchor="start">GRUB Legacy</text>
+<rect x="20" y="34" width="300" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="170.0" y="56.0" font-family="monospace">menu.lst · grub.conf</text>
+<text x="170.0" y="72.0" font-size="10" fill="#C4CAD9">du bearbeitest sie von Hand</text>
+<rect x="515" y="34" width="145" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="587.5" y="56.0">GRUB Legacy</text>
+<text x="587.5" y="72.0" font-size="10" fill="#C4CAD9">④ liest sie</text>
+<text x="20" y="122" font-weight="700" text-anchor="start">GRUB 2</text>
+<rect x="20" y="134" width="145" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="92.5" y="156.0" font-family="monospace">/etc/default/grub</text>
+<text x="92.5" y="172.0" font-size="10" fill="#C4CAD9">du änderst sie</text>
+<rect x="185" y="134" width="145" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="257.5" y="156.0" font-family="monospace">update-grub</text>
+<text x="257.5" y="172.0" font-size="10" fill="#C4CAD9">du rufst es auf</text>
+<rect x="350" y="134" width="145" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="422.5" y="156.0" font-family="monospace">grub.cfg</text>
+<text x="422.5" y="172.0" font-size="10" fill="#C4CAD9">erzeugt</text>
+<rect x="515" y="134" width="145" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="2"/>
+<text x="587.5" y="156.0">GRUB 2</text>
+<text x="587.5" y="172.0" font-size="10" fill="#C4CAD9">④ liest sie</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="320" y1="59" x2="513" y2="59" stroke="#C4CAD9" marker-end="url(#pf1022l)"/>
+<line x1="165" y1="159" x2="183" y2="159" stroke="#C4CAD9" marker-end="url(#pf1022l)"/>
+<line x1="330" y1="159" x2="348" y2="159" stroke="#C4CAD9" marker-end="url(#pf1022l)"/>
+<line x1="495" y1="159" x2="513" y2="159" stroke="#C4CAD9" marker-end="url(#pf1022l)"/>
+</g>
+</svg>
+<figcaption>GRUB Legacy und GRUB 2 (④): grün die Datei, die du änderst, orange der Befehl, hellgrau GRUB und die Datei, die er liest — Farben wie im Gesamtbild.</figcaption>
+</figure>
+
+<p><strong>Theorie</strong> (in der VM nicht vorführbar): GRUB Legacy gibt es auf Debian 13 und auf arm64 nicht; Angaben nach dem GRUB-Legacy-Handbuch (0.97, Stand 25.11.2026).</p>
+<p><strong>GRUB Legacy</strong> liest seine Konfiguration direkt; es gibt keinen Befehl, der sie erzeugt. GRUB 2 ist keine Weiterentwicklung, sondern von Grund auf neu geschrieben; deshalb unterscheiden sich Dateien, Befehle und Zählweise.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>GRUB Legacy</th>
+<th>GRUB 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Konfiguration</td>
+<td><code>/boot/grub/menu.lst</code>; Red Hat <code>/boot/grub/grub.conf</code> (mit <code>menu.lst</code> als Link darauf)</td>
+<td><code>/boot/grub/grub.cfg</code></td>
+</tr>
+<tr>
+<td>bearbeiten</td>
+<td>direkt, von Hand</td>
+<td>erzeugt mit <code>grub-mkconfig</code></td>
+</tr>
+<tr>
+<td>Partitionen zählen ab</td>
+<td><strong>0</strong>: <code>(hd0,0)</code></td>
+<td><strong>1</strong>: <code>(hd0,1)</code></td>
+</tr>
+<tr>
+<td>Kernel laden</td>
+<td><code>kernel</code></td>
+<td><code>linux</code></td>
+</tr>
+<tr>
+<td>Module, LVM, UEFI, GPT</td>
+<td>nein</td>
+<td>ja</td>
+</tr>
+</tbody>
+</table></div>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie liest man eine <code>menu.lst</code>? — <a href="#menu-lst">menu.lst</a></li>
+<li>Wie installiere ich GRUB Legacy? — <a href="#legacy-installieren">installieren</a></li>
+</ul>
+<h3 id="menu-lst">Wie liest man eine <code>menu.lst</code>?</h3>
+<p>In der Grafik oben ist das die grüne Datei oben.</p>
+<p>Eine <code>menu.lst</code> eines älteren Rechners mit BIOS (nicht der Lehrbuch-PC), mit zwei Linux-Einträgen und Windows:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/boot/grub/menu.lst — GRUB Legacy (Beispiel)</span></div><pre><code class="language-bash">default 0
+timeout 5
+fallback 1
+
+title Debian GNU/Linux
+    root (hd0,0)
+    kernel /vmlinuz-2.6.26-2-amd64 root=/dev/sda2 ro quiet
+    initrd /initrd.img-2.6.26-2-amd64
+
+title Debian GNU/Linux (älterer Kernel)
+    root (hd0,0)
+    kernel /vmlinuz-2.6.26-1-amd64 root=/dev/sda2 ro
+    initrd /initrd.img-2.6.26-1-amd64
+
+title Windows
+    rootnoverify (hd0,2)
+    chainloader +1
+</code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>default 0</code></div><div class="legende-text">ohne Eingriff startet der erste Eintrag (gezählt ab 0)</div></div><div class="legende-zeile"><div class="legende-ding"><code>timeout 5</code></div><div class="legende-text">5 Sekunden warten</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>fallback 1</code></div><div class="legende-text">kann GRUB den Vorgabe-Eintrag nicht laden (etwa weil der Kernel fehlt), versucht er Eintrag 1 <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding"><code>title …</code></div><div class="legende-text">Beginn eines Eintrags und sein Text im Menü</div></div><div class="legende-zeile"><div class="legende-ding"><code>root (hd0,0)</code></div><div class="legende-text">GRUBs <code>root</code>: erste Platte, <strong>erste</strong> Partition — hier <code>/boot</code> auf <code>sda1</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>kernel /vmlinuz-… root=/dev/sda2 ro</code></div><div class="legende-text">Kernel mit Parametern; <code>root=/dev/sda2</code> ist das Wurzeldateisystem</div></div><div class="legende-zeile"><div class="legende-ding"><code>initrd /initrd.img-…</code></div><div class="legende-text">Startabbild</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>chainloader +1</code></div><div class="legende-text">den ersten Sektor dieser Partition laden und starten, also an den Bootloader von Windows weitergeben (Chainloading); GRUB 2 kennt denselben Befehl <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>rootnoverify (hd0,2)</code></div><div class="legende-text">wie <code>root</code>, ohne das Dateisystem zu prüfen <span class="merker-erg">Ergänzung</span></div></div></div>
+<h3 id="legacy-installieren">Wie installiere ich GRUB Legacy?</h3>
+<p>In der Grafik oben fehlt dieser Teil: Installieren betrifft ②③, nicht die Datei.</p>
+<p>Auch GRUB Legacy installiert man mit <code>grub-install /dev/sda</code>. Alternativ geht es in seiner eigenen Shell, die der Befehl <code>grub</code> öffnet:</p>
+<div class="legende"><div class="legende-kopf"><span>Eingabe</span><span>wirkt</span></div><div class="legende-zeile"><div class="legende-ding"><code>root (hd0,0)</code></div><div class="legende-text">die Partition mit <code>/boot/grub</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>setup (hd0)</code></div><div class="legende-text">GRUB in den MBR der ersten Platte schreiben</div></div><div class="legende-zeile"><div class="legende-ding"><code>quit</code></div><div class="legende-text">Shell verlassen</div></div></div>
+<section class="erg-stoff erg-abschnitt"><h3 id="grub-legacy-ergaenzung">GRUB Legacy <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>GRUB Legacy lädt sich in Stufen: <strong>stage1</strong> im MBR, optional <strong>stage1.5</strong> in der Lücke dahinter (Dateisystem-Treiber), <strong>stage2</strong> aus <code>/boot/grub</code>. <code>find /boot/grub/stage1</code> in der Legacy-Shell sucht die Partition mit diesen Dateien.</li>
+<li><code>grub-install --root-directory=DIR</code> installiert nach <code>DIR/boot/grub</code> — <code>--boot-directory</code> gibt es erst bei GRUB 2.</li>
+<li>Weitere Zeilen in <code>menu.lst</code>: <code>hiddenmenu</code> (Menü verstecken), <code>splashimage</code> (Hintergrundbild), <code>password</code> (Passwort für Änderungen), <code>makeactive</code> (Aktiv-Kennzeichen der Partition setzen, für alte Windows).</li>
+<li>Menütasten in GRUB Legacy: <code>e</code> bearbeiten, <code>b</code> starten, <code>c</code> Shell, <code>p</code> Passwort eingeben, <code>a</code> die Kernelparameter des markierten Eintrags ergänzen.</li>
+<li><code>setup (hd0,0)</code> schreibt GRUB statt in den MBR in den ersten Sektor der Partition — so startet ein anderer Bootloader GRUB per Chainloading.</li>
+<li>Von Hand starten in der Shell von GRUB Legacy: dieselben Zeilen wie im Eintrag, also <code>root (hd0,0)</code>, <code>kernel /vmlinuz-… root=/dev/sda2 ro</code>, <code>initrd /initrd.img-…</code>, dann <code>boot</code>.</li>
+</ul>
+</section><h2 id="nicht-verwechseln" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Nicht verwechseln</span></h2>
+<p>Diese Paare aus den Kapiteln verwechselt man leicht. Die zwei wichtigsten — <code>grub-install</code> gegen <code>grub-mkconfig</code> und <code>/etc/default/grub</code> gegen <code>grub.cfg</code> — stehen schon im Gesamtbild.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/boot/efi</code> und <code>/boot</code></td>
+<td>die ESP: Startprogramme für die Firmware, FAT</td>
+<td>Kernel, Startabbild, <code>grub/</code>; meist ext4</td>
+</tr>
+<tr>
+<td><code>grub.cfg</code> in der ESP und in <code>/boot/grub</code></td>
+<td>der Wegweiser: drei Zeilen</td>
+<td>die große Konfiguration mit Menü und Einträgen</td>
+</tr>
+<tr>
+<td>GRUBs <code>root</code> und der Kernelparameter <code>root=</code></td>
+<td>woher GRUB Dateien liest (hier <code>/boot</code>)</td>
+<td>wo das Wurzeldateisystem für den Kernel liegt</td>
+</tr>
+<tr>
+<td>GRUB 2 und GRUB Legacy</td>
+<td><code>grub.cfg</code>, erzeugt; Partitionen ab 1</td>
+<td><code>menu.lst</code>/<code>grub.conf</code>, von Hand; Partitionen ab 0</td>
+</tr>
+<tr>
+<td><code>grub rescue&gt;</code> und Rettungsmodus</td>
+<td>Notfall-Eingabe von GRUB, wenn er seine Dateien nicht findet</td>
+<td>Minimalsystem von Linux: <code>systemd.unit=rescue.target</code>, alt <code>single</code>; im Menü der Wiederherstellungs-Eintrag „recovery mode“</td>
+</tr>
+<tr>
+<td>Rettungsmodus und Rettungsmedium</td>
+<td>Startmodus des eigenen Linux</td>
+<td>fremdes Startmedium: Live-USB-Stick, Installations-DVD</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, Pfad oder Eintrag tippst. Kern verlangt das Lernziel, Plus gehört zum Alltag und wird ebenso gelernt; Plus-Zeilen sind farbig hinterlegt. Jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a102_ka_02-einen-bootmanager-installieren.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Menü und Kommandozeile · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/boot/grub/grub.cfg</code></td>
+<td>Konfiguration von GRUB 2: Menü und Einträge. Wird erzeugt — nie von Hand ändern</td>
+<td><a href="#grub-cfg">grub.cfg</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/boot/grub2/grub.cfg</code></td>
+<td>dasselbe bei Red Hat, Rocky, openSUSE</td>
+<td><a href="#boot-inhalt">/boot/grub</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/default/grub</code></td>
+<td>Einstellungen von GRUB 2: <code>GRUB_DEFAULT</code>, <code>GRUB_TIMEOUT</code>, <code>GRUB_CMDLINE_LINUX</code>, <code>GRUB_CMDLINE_LINUX_DEFAULT</code> — hier ändert man</td>
+<td><a href="#default-grub">/etc/default/grub</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/grub.d/</code></td>
+<td>Skripte, aus denen <code>grub.cfg</code> entsteht; sie laufen in Zahlenfolge, nur die ausführbaren</td>
+<td><a href="#grub-d">/etc/grub.d</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/etc/grub.d/40_custom</code></td>
+<td>eigene Menüeinträge</td>
+<td><a href="#eigener-eintrag">40_custom</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/boot/grub/menu.lst</code></td>
+<td>Konfiguration von GRUB Legacy, von Hand bearbeitet</td>
+<td><a href="#grub-legacy">GRUB Legacy</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/boot/grub/grub.conf</code></td>
+<td>dasselbe bei Red Hat (GRUB Legacy)</td>
+<td><a href="#grub-legacy">GRUB Legacy</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>/boot/vmlinuz-VERSION</code>, <code>/boot/initrd.img-VERSION</code></td>
+<td>Kernel und Startabbild (Red Hat: <code>initramfs-VERSION.img</code>)</td>
+<td><a href="#boot-inhalt">/boot/grub</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/boot/grub/</code> daneben</td>
+<td>Module (<code>i386-pc/</code> bei BIOS, <code>x86_64-efi/</code> bei UEFI), <code>fonts/</code>, <code>locale/</code>, <code>grubenv</code></td>
+<td><a href="#boot-inhalt">/boot/grub</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>MBR (Sektor 0, 512 Byte)</td>
+<td>Bootcode und Partitionstabelle; der GRUB-Kern liegt dahinter in der Lücke (MBR) bzw. in der BIOS-Boot-Partition (GPT)</td>
+<td><a href="#start-bios">Start mit BIOS</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>ESP, unter Linux <code>/boot/efi</code></td>
+<td>GRUB als <code>EFI/debian/grubx64.efi</code>; Rückfallpfad <code>EFI/BOOT/BOOTX64.EFI</code></td>
+<td><a href="#start-uefi">Start mit UEFI</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>NVRAM</td>
+<td>die Booteinträge der UEFI-Firmware</td>
+<td><a href="#start-uefi">Start mit UEFI</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>merken</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>update-grub</code></td>
+<td><code>grub.cfg</code> neu schreiben (Debian, Ubuntu)</td>
+<td>derselbe Befehl wie <code>grub-mkconfig -o /boot/grub/grub.cfg</code></td>
+<td><a href="#grub-mkconfig">grub-mkconfig</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>grub-mkconfig -o /boot/grub/grub.cfg</code></td>
+<td>dasselbe, lange Form</td>
+<td>ohne <code>-o</code> nur Vorschau auf dem Bildschirm</td>
+<td><a href="#grub-mkconfig">grub-mkconfig</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>grub2-mkconfig -o /boot/grub2/grub.cfg</code></td>
+<td>dasselbe bei Red Hat</td>
+<td>—</td>
+<td><a href="#grub-mkconfig">grub-mkconfig</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>grub-install /dev/sda</code></td>
+<td>GRUB an seinen Platz bringen; bei BIOS in den MBR</td>
+<td>Platte, nicht Partition; schreibt keine <code>grub.cfg</code></td>
+<td><a href="#grub-install-bios">mit BIOS</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>grub-install</code> (UEFI)</td>
+<td>GRUB in die ESP, Booteintrag ins NVRAM</td>
+<td>ESP unter <code>/boot/efi</code></td>
+<td><a href="#grub-install-uefi">mit UEFI</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>grub-install --version</code></td>
+<td>Version zeigen: 2.x = GRUB 2, 0.97 = GRUB Legacy</td>
+<td>—</td>
+<td><a href="#grub-version">Version</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>--boot-directory=</code>, <code>--efi-directory=</code>, <code>--removable</code>, <code>--no-nvram</code></td>
+<td>Optionen von <code>grub-install</code>: anderes <code>/boot</code>, andere ESP, Rückfallpfad, NVRAM nicht anfassen</td>
+<td>—</td>
+<td><a href="#grub-install-uefi">mit UEFI</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Menü und Kommandozeile</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Taste oder Eingabe</th>
+<th>wirkt</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pfeiltasten, Enter</td>
+<td>Eintrag wählen, starten</td>
+<td><a href="#menue-ansehen">Menü</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>Eintrag bearbeiten — gilt nur für diesen einen Start</td>
+<td><a href="#editor">Editor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Strg+X oder F10</td>
+<td>den bearbeiteten Eintrag starten</td>
+<td><a href="#editor">Editor</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>zurück ins Menü</td>
+<td><a href="#menue-ansehen">Menü</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>Kommandozeile <code>grub&gt;</code></td>
+<td><a href="#shell">Kommandozeile</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Esc oder Shift</td>
+<td>ein verstecktes Menü hervorholen</td>
+<td><a href="#menue-ansehen">Menü</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>ls</code> · <code>set root=(hd0,1)</code> · <code>linux /vmlinuz root=/dev/sda1 ro</code> · <code>initrd /initrd.img</code> · <code>boot</code></td>
+<td>von Hand starten, genau in dieser Reihenfolge</td>
+<td><a href="#shell">Kommandozeile</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>grub rescue&gt;</code>: <code>set prefix=(hd0,1)/boot/grub</code> · <code>set root=(hd0,1)</code> · <code>insmod normal</code> · <code>normal</code></td>
+<td>Notfall-Eingabe, wenn GRUB seine Dateien nicht findet</td>
+<td><a href="#rescue">grub rescue</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GRUB 2 zählt Platten ab 0, Partitionen ab 1</td>
+<td><code>(hd0,1)</code> = <code>/dev/sda1</code>; ebenso <code>(hd0,msdos1)</code>, <code>(hd0,gpt1)</code></td>
+<td><a href="#shell">Kommandozeile</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>GRUB Legacy zählt beides ab 0</td>
+<td><code>(hd0,0)</code> = <code>/dev/sda1</code></td>
+<td><a href="#shell">Kommandozeile</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>GRUBs <code>root</code> ist nicht der Kernelparameter <code>root=</code></td>
+<td><code>set root=(hd0,1)</code>: woher GRUB liest · <code>root=/dev/sda3</code>: wo <code>/</code> liegt</td>
+<td><a href="#menuentry">Menüeintrag</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>GRUB_DEFAULT</code> zählt Einträge ab 0</td>
+<td><code>GRUB_DEFAULT=0</code> = erster Eintrag; <code>saved</code> = zuletzt gestarteter (mit <code>GRUB_SAVEDEFAULT=true</code>)</td>
+<td><a href="#default-grub">/etc/default/grub</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>GRUB_TIMEOUT</code></td>
+<td><code>0</code> = sofort ohne Menü, <code>-1</code> = warten ohne Ende</td>
+<td><a href="#default-grub">/etc/default/grub</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>GRUB_CMDLINE_LINUX</code> gegen <code>…_DEFAULT</code></td>
+<td>für alle Linux-Einträge · nur für die normalen, nicht für die Wiederherstellung</td>
+<td><a href="#default-grub">/etc/default/grub</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Menüeintrag GRUB 2</td>
+<td><code>menuentry 'Titel' {</code> · <code>set root=…</code> · <code>linux … root=… ro</code> · <code>initrd …</code> · <code>}</code></td>
+<td><a href="#menuentry">Menüeintrag</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Menüeintrag GRUB Legacy</td>
+<td><code>title …</code> · <code>root (hd0,0)</code> · <code>kernel /vmlinuz… root=…</code> · <code>initrd …</code></td>
+<td><a href="#menu-lst">menu.lst</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Kopf einer <code>menu.lst</code></td>
+<td><code>default 0</code>, <code>timeout 5</code>; <code>fallback 1</code> = Ausweich-Eintrag</td>
+<td><a href="#menu-lst">menu.lst</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>GRUB Legacy in den MBR schreiben</td>
+<td>in der Legacy-Shell <code>root (hd0,0)</code>, dann <code>setup (hd0)</code></td>
+<td><a href="#legacy-installieren">GRUB Legacy installieren</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>an einen anderen Bootloader weiterreichen</td>
+<td><code>chainloader +1</code></td>
+<td><a href="#menu-lst">menu.lst</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>grub.cfg</code> von Hand ändern</strong> — beim nächsten <code>update-grub</code> ist es weg. (<a href="#grub-cfg">grub.cfg</a>)</li>
+<li><strong><code>/etc/default/grub</code> ändern, <code>update-grub</code> vergessen</strong> — ein Neustart allein ändert nichts. (<a href="#entstehung">Entstehung</a>)</li>
+<li><strong><code>grub-install /dev/sda1</code></strong> — falsch: Platte, nicht Partition. (<a href="#grub-install-bios">mit BIOS</a>)</li>
+<li><strong><code>(hd0,1)</code></strong> — bei GRUB 2 die erste, bei GRUB Legacy die zweite Partition. (<a href="#shell">Kommandozeile</a>)</li>
+<li><strong><code>e</code> im Menü</strong> — wirkt nur für diesen einen Start. (<a href="#editor">Editor</a>)</li>
+<li><strong>Red Hat</strong> — dort <code>grub2-mkconfig</code> und <code>/boot/grub2/grub.cfg</code>; <code>update-grub</code> gibt es nicht. (<a href="#grub-mkconfig">grub-mkconfig</a>)</li>
+<li><strong>Genaue Wörter</strong> — <code>chainloader +1</code>, nicht <code>chainload</code>; in der Kommandozeile <code>ls</code>, nicht <code>list</code>; der Kernel heißt <code>vmlinuz</code>. (<a href="#menu-lst">menu.lst</a>, <a href="#shell">Kommandozeile</a>)</li>
+</ul>
+</details>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>grub.cfg</code> von Hand ändern.</strong> — Beim nächsten <code>update-grub</code> ist die Änderung weg.</li>
+<li><strong><code>/etc/default/grub</code> ändern und <code>update-grub</code> vergessen.</strong> — Ein Neustart allein schreibt <code>grub.cfg</code> nicht neu.</li>
+<li><strong><code>grub-install /dev/sda1</code> statt <code>/dev/sda</code>.</strong> — Der Bootcode gehört in den MBR der Platte.</li>
+<li><strong>Nach <code>grub-install</code> eine Konfiguration erwarten.</strong> — Die schreibt erst <code>update-grub</code> bzw. <code>grub-mkconfig</code>.</li>
+<li><strong>GRUB 2 und GRUB Legacy beim Zählen verwechseln.</strong> — Partitionen: GRUB 2 ab 1, Legacy ab 0. Platten: beide ab 0.</li>
+<li><strong>GRUBs <code>root</code> mit <code>root=</code> verwechseln.</strong> — <code>root</code> = woher GRUB die Kernel-Datei liest; <code>root=</code> = Wurzeldateisystem.</li>
+<li><strong><code>/boot/vmlinuz-…</code> im Eintrag, obwohl <code>/boot</code> eine eigene Partition ist.</strong> — Dort heißt die Datei <code>/vmlinuz-…</code>.</li>
+<li><strong>Mit <code>e</code> eine dauerhafte Änderung erwarten.</strong> — Sie gilt nur für diesen Start.</li>
+<li class="erg-stoff erg-punkt"><strong><code>hd0</code> immer für <code>sda</code> halten.</strong> — GRUB zählt in der Reihenfolge der Firmware. <span class="merker-erg">Ergänzung</span></li>
+<li><strong>Windows-Eintrag fehlt nach <code>update-grub</code>.</strong> — <code>GRUB_DISABLE_OS_PROBER=false</code> setzen.</li>
+<li><strong>Bei <code>grub rescue&gt;</code> gleich <code>linux</code> tippen.</strong> — Erst <code>prefix</code> setzen, <code>insmod normal</code>, <code>normal</code>.</li>
+<li><strong>Unter Red Hat <code>update-grub</code> tippen.</strong> — Dort heißt es <code>grub2-mkconfig -o /boot/grub2/grub.cfg</code>.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen samt Fallen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, Irrtümer aus dem Alltag unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Merkpunkte:</p>
+<ul>
+<li><strong>Drei Dateinamen:</strong> <code>grub.cfg</code> (GRUB 2), <code>menu.lst</code> (Legacy), <code>grub.conf</code> (Legacy bei Red Hat).</li>
+<li><strong>Menü-Tasten:</strong> <code>e</code> ändern (einmalig), <code>c</code> Kommandozeile, Strg+X starten.</li>
+<li><strong>Zwei Befehle:</strong> <code>grub-install</code> bringt GRUB an seinen Platz; <code>grub-mkconfig -o /boot/grub/grub.cfg</code> (Debian <code>update-grub</code>, Red Hat <code>grub2-mkconfig -o /boot/grub2/grub.cfg</code>) schreibt die Konfiguration.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a102_lt_01-festplattenaufteilung-planen.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Festplattenaufteilung planen</div></a><a class="blatt blatt--weiter" href="a102_lt_03-shared-libraries-verwalten.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Shared Libraries verwalten</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#gesamtbild">Das Gesamtbild: vom Einschalten bis zum Kernel</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf beim Einschalten</a><a href="#werkzeug-schritt" class="stufe3">Welches Werkzeug greift wo ein?</a><a href="#bootloader">Vom Einschalten zum Kernel</a><a href="#start-bios" class="stufe3">Wie startet GRUB mit BIOS?</a><a href="#start-uefi" class="stufe3">Wie startet GRUB mit UEFI?</a><a href="#grub-install">GRUB installieren: grub-install</a><a href="#grub-install-bios" class="stufe3">Wie installiere ich GRUB mit BIOS?</a><a href="#grub-install-uefi" class="stufe3">Wie installiere ich GRUB mit UEFI?</a><a href="#boot-inhalt">Was GRUB in /boot braucht</a><a href="#grub-version" class="stufe3">Welche GRUB-Version ist installiert?</a><a href="#boot-grub" class="stufe3">Was liegt in /boot/grub?</a><a href="#einstellen">GRUB 2 einstellen</a><a href="#entstehung" class="stufe3">Wie entsteht grub.cfg?</a><a href="#grub-cfg" class="stufe3">Was steht in grub.cfg?</a><a href="#menuentry" class="stufe3">Wie ist ein Menüeintrag aufgebaut?</a><a href="#default-grub" class="stufe3">Was stellt /etc/default/grub ein?</a><a href="#grub-d" class="stufe3">Was tun die Skripte in /etc/grub.d/?</a><a href="#grub-mkconfig" class="stufe3">Wie schreibe ich grub.cfg neu?</a><a href="#aendern" class="stufe3">Wie ändere ich eine Einstellung?</a><a href="#eigener-eintrag" class="stufe3">Wie lege ich einen eigenen Eintrag an?</a><a href="#menue">Mit GRUB beim Start arbeiten</a><a href="#menue-ansehen" class="stufe3">Was zeigt das Menü?</a><a href="#editor" class="stufe3">Wie ändere ich einen Eintrag für einen Start?</a><a href="#shell" class="stufe3">Wie starte ich von Hand?</a><a href="#rescue" class="stufe3">Was tun, wenn nur grub rescue&gt; erscheint?</a><a href="#ausweichen">Ausweichen und Sicherungen</a><a href="#grub-legacy">GRUB Legacy</a><a href="#menu-lst" class="stufe3">Wie liest man eine menu.lst?</a><a href="#legacy-installieren" class="stufe3">Wie installiere ich GRUB Legacy?</a><a href="#nicht-verwechseln">Nicht verwechseln</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Startkette</b><span>Firmware → Bootloader → Kernel; BIOS über den MBR, UEFI über eine <code>.efi</code>-Datei in der ESP.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Die Konfiguration</b><span><code>grub.cfg</code> wird erzeugt; geändert wird <code>/etc/default/grub</code> oder <code>40_custom</code>, dann <code>update-grub</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Ein Eintrag</b><span><code>menuentry</code>, <code>search</code>/<code>set root</code>, <code>linux … root=…</code>, <code>initrd</code>; GRUBs <code>root</code> ist nicht <code>root=</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Beim Start</b><span><code>e</code> ändert einmalig, <code>c</code> öffnet die Kommandozeile, <code>grub rescue&gt;</code> braucht <code>prefix</code> und <code>normal</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Installieren</b><span><code>grub-install /dev/sda</code> setzt den Bootloader an seinen Platz, schreibt keine Konfiguration.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>GRUB Legacy</b><span><code>menu.lst</code> von Hand, Partitionen ab 0, <code>setup (hd0)</code>.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Schreibweise in der Prüfung</span></div><div class="legende-zeile"><div class="legende-ding">Bootloader, Bootmanager</div><div class="legende-text">„boot loader", „boot manager"</div></div><div class="legende-zeile"><div class="legende-ding">Konfiguration GRUB 2</div><div class="legende-text">„grub.cfg"</div></div><div class="legende-zeile"><div class="legende-ding">Konfiguration GRUB Legacy</div><div class="legende-text">„menu.lst", „grub.conf"</div></div><div class="legende-zeile"><div class="legende-ding">Konfiguration erzeugen</div><div class="legende-text">„grub-mkconfig", „update-grub"</div></div><div class="legende-zeile"><div class="legende-ding">installieren</div><div class="legende-text">„grub-install"</div></div><div class="legende-zeile"><div class="legende-ding">MBR</div><div class="legende-text">„Master Boot Record", „boot sector"</div></div><div class="legende-zeile"><div class="legende-ding">Kernelparameter</div><div class="legende-text">„kernel parameters", „kernel command line"</div></div><div class="legende-zeile"><div class="legende-ding">Wiederherstellungs-Eintrag</div><div class="legende-text">„recovery mode", „single user mode"</div></div><div class="legende-zeile"><div class="legende-ding">Ausweichwege</div><div class="legende-text">„alternative boot locations", „backup boot options"</div></div><div class="legende-zeile"><div class="legende-ding">Kette zu einem anderen Bootloader</div><div class="legende-text">„chainloading", „chainloader +1"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

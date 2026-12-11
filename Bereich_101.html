@@ -1,0 +1,640 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-3)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bereich 101 – Systemarchitektur · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="index.html">Start</a><span>›</span>Bereich 101</nav><p class="auftakt-etikett">Bereich 101 · 8/60 (101) der Prüfung</p><h1 class="auftakt-titel">Bereich 101 – <em>Systemarchitektur</em></h1><p class="auftakt-anriss">Hardware, Bootvorgang, Runlevel und Targets</p><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Prüfungsgewicht</dt><dd>8 (alle Gewichte der Prüfung 101-500 zusammen: 60)</dd></div><div class="auftakt-fakt"><dt>Syllabus-Domäne</dt><dd>System Architecture</dd></div><div class="auftakt-fakt"><dt>Material</dt><dd>15 Seiten</dd></div></dl><nav class="auftakt-karten" aria-label="Bereiche"><a class="auftakt-karte hier" href="Bereich_101.html" style="--c:var(--pal-3)"><b>Bereich 101 · Systemarchitektur</b><span>Hardware, Bootvorgang, Runlevel und Targets</span></a><a class="auftakt-karte" href="Bereich_102.html" style="--c:var(--pal-4)"><b>Bereich 102 · Installation und Paketverwaltung</b><span>Plattenlayout, GRUB, Bibliotheken, dpkg/apt, rpm/dnf/zypper, Virtualisierung</span></a><a class="auftakt-karte" href="Bereich_103.html" style="--c:var(--pal-5)"><b>Bereich 103 · GNU- und Unix-Befehle</b><span>Kommandozeile, Filter, Dateien, Pipes, Prozesse, Regex, vi</span></a><a class="auftakt-karte" href="Bereich_104.html" style="--c:var(--pal-6)"><b>Bereich 104 · Geraete, Dateisysteme, FHS</b><span>Partitionen, Dateisysteme, mount, Rechte, Links, FHS</span></a><a class="auftakt-karte" href="Bereich_105.html" style="--c:var(--pal-7)"><b>Bereich 105 · Shells und Shell-Skripte</b><span>Shell-Umgebung, Skripte</span></a><a class="auftakt-karte" href="Bereich_107.html" style="--c:var(--pal-2)"><b>Bereich 107 · Administrative Aufgaben</b><span>Benutzer, Zeitplanung, Lokalisierung</span></a><a class="auftakt-karte" href="Bereich_108.html" style="--c:var(--pal-3)"><b>Bereich 108 · Grundlegende Systemdienste</b><span>Systemzeit, Logging, MTA, Drucken</span></a><a class="auftakt-karte" href="Bereich_109.html" style="--c:var(--pal-4)"><b>Bereich 109 · Netzwerk-Grundlagen</b><span>Protokolle, Konfiguration, Fehlersuche, DNS</span></a></nav></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 101: Systemarchitektur</summary><div class="nav-wechsler-liste"><a href="Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 101</div><a href="Bereich_101.html" class="hier">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a101_lt_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="mat/a101_lt_02-das-system-starten.html">Das System starten</a><a href="mat/a101_lt_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a101_ka_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="mat/a101_ka_02-das-system-starten.html">Das System starten</a><a href="mat/a101_ka_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a101_ue_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="mat/a101_ue_02-das-system-starten.html">Das System starten</a><a href="mat/a101_ue_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a101_mu_01-hardware-ermitteln-und-konfigurieren-level1.html">Hardware-Einstellungen ermitteln und konfigurieren – Level 1</a><a href="mat/a101_mu_01-hardware-ermitteln-und-konfigurieren-level2.html">Hardware-Einstellungen ermitteln und konfigurieren – Level 2</a><a href="mat/a101_mu_02-das-system-starten-level1.html">Das System starten – Level 1</a><a href="mat/a101_mu_02-das-system-starten-level2.html">Das System starten – Level 2</a><a href="mat/a101_mu_03-runlevel-und-ziele-wechseln-level1.html">Runlevel und Ziele wechseln, herunterfahren – Level 1</a><a href="mat/a101_mu_03-runlevel-und-ziele-wechseln-level2.html">Runlevel und Ziele wechseln, herunterfahren – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="mat/glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="mat/glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="mat/glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="mat/glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#warum-du-das-lernst">Warum du das lernst</a></li><li><a href="#lernziele">Lernziele</a></li><li><a href="#themen-in-diesem-bereich">Themen in diesem Bereich</a></li><li><a href="#empfohlener-lernweg">Empfohlener Lernweg</a></li><li><a href="#selbstcheck">Selbstcheck</a></li><li><a href="#materialien">Materialien</a></li><li><a href="#abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</a></li></ol></nav><h2 id="warum-du-das-lernst">Warum du das lernst</h2>
+<p>Ein Linux-System ist mehr als die Befehle, die man tippt. Darunter liegen Hardware, die der Kernel erkennen und mit Treibern bedienen muss, ein Startvorgang, der vom Einschalten bis zur Anmeldung durch mehrere Hände geht, und Betriebsarten, zwischen denen man wechselt und aus denen man das System geordnet wieder herunterfährt.</p>
+<p>Stell dir den Rechner als Haus vor; dasselbe Bild trägt später Bereich 102. Bevor jemand darin wohnt, muss jedes Gerät angeschlossen und eingerichtet sein (101.1). Morgens schließt der Pförtner auf, ein Bote holt den Hausverwalter, und der Hausmeister macht das Haus betriebsbereit (101.2). Abends wird angekündigt, aufgeräumt und abgeschlossen — oder das Haus läuft im Notbetrieb, damit repariert werden kann (101.3).</p>
+<p>Wer diesen Bereich kann, findet heraus, welche Hardware ein Rechner hat und welcher Treiber sie bedient, greift beim Start ein, wenn etwas nicht stimmt, liest nach, was beim Start passiert ist, und fährt ein System herunter, ohne dass jemand Daten verliert.</p>
+<h3 id="die-woerter-die-du-hier-zum-ersten-mal-triffst">Die Wörter, die du hier zum ersten Mal triffst</h3>
+<p>Geräte hängen an einem <strong>Bus</strong>, etwa <strong>PCI</strong> oder <strong>USB</strong>. Der <strong>Kernel</strong> bedient sie über <strong>Treiber</strong>, die meist als <strong>Kernelmodule</strong> nachgeladen werden. Was der Kernel weiß, zeigt er in den virtuellen Dateisystemen <strong><code>/proc</code></strong> und <strong><code>/sys</code></strong>; die Geräte selbst erscheinen als <strong>Gerätedateien</strong> in <strong><code>/dev</code></strong>. Eingerichtet werden sie von <strong>udev</strong>, den Programmen gemeldet über <strong>D-Bus</strong>. Beim Start übergeben <strong>Firmware</strong> (<strong>BIOS</strong> oder <strong>UEFI</strong>), <strong>Bootloader</strong>, <strong>Kernel</strong> mit seinem <strong>Startabbild (initramfs)</strong> und <strong>init</strong> nacheinander die Arbeit; heute ist init meist <strong>systemd</strong>, früher <strong>SysVinit</strong>. Die Betriebsarten heißen bei SysVinit <strong>Runlevel</strong>, bei systemd <strong>Ziele (targets)</strong>. Heruntergefahren wird mit <strong><code>shutdown</code></strong>, gewarnt mit <strong><code>wall</code></strong>.</p>
+<h2 id="lernziele">Lernziele</h2>
+<p>Nach diesem Bereich kannst du:</p>
+<ul>
+<li>mit <code>lspci</code>, <code>lsusb</code>, <code>/proc</code> und <code>/sys</code> herausfinden, welche Hardware ein Rechner hat und welche Ressourcen sie belegt</li>
+<li>Treiber mit <code>lsmod</code>, <code>modinfo</code> und <code>modprobe</code> anzeigen, laden und entladen und mit <code>/etc/modprobe.d</code> dauerhaft einstellen oder sperren</li>
+<li>Massenspeicher an ihren Namen in <code>/dev</code> unterscheiden und erklären, was udev und D-Bus tun</li>
+<li>den Start vom Einschalten bis zur Anmeldung in sieben Schritten erklären, mit BIOS und mit UEFI</li>
+<li>dem Kernel beim Start Parameter mitgeben, einmalig oder dauerhaft, und sie in <code>/proc/cmdline</code> nachsehen</li>
+<li>init, SysVinit, systemd und Upstart einordnen</li>
+<li>Startmeldungen mit <code>dmesg</code> und <code>journalctl</code> lesen</li>
+<li>Runlevel und systemd-Ziele zuordnen, das Standardziel setzen, im Betrieb wechseln und in den Einzelbenutzermodus gehen</li>
+<li>Dienste mit <code>systemctl</code> starten, stoppen und für den Start einschalten</li>
+<li>mit <code>shutdown</code> geplant herunterfahren oder neu starten und die Benutzer mit <code>wall</code> warnen</li>
+</ul>
+<h2 id="themen-in-diesem-bereich">Themen in diesem Bereich</h2>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>K</th>
+<th>Thema</th>
+<th>Typ</th>
+<th>Gewicht</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>101.1 Hardware-Einstellungen ermitteln und konfigurieren</td>
+<td>Kernstoff</td>
+<td>2</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>2</td>
+<td>101.2 Das System starten</td>
+<td>Kernstoff</td>
+<td>3</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>3</td>
+<td>101.3 Runlevel/Boot-Targets wechseln, herunterfahren und neu starten</td>
+<td>Kernstoff</td>
+<td>3</td>
+<td>nutzbar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="empfohlener-lernweg">Empfohlener Lernweg</h2>
+<ol>
+<li>Überblick (diese Seite) → 2. Verstehen (Lerntexte) → 3. Vertiefen (Karteikarten) → 4. Anwenden (Übungen) → 5. Testen (Multiple Choice, Ziel ≥ 80 %)</li>
+</ol>
+<p>Die Beispiele stammen aus einer virtuellen Maschine mit UEFI und systemd auf arm64. Was dort nicht geht — der Start per BIOS, die Hardware-Ressourcen eines x86-PCs, SysVinit —, ist als Theorie gekennzeichnet. Wer die Übungen nachmacht, legt vorher einen Snapshot an.</p>
+<h2 id="selbstcheck">Selbstcheck</h2>
+<ul>
+<li>[ ] Ich weiß, welche Datei die belegten IRQs, welche die E/A-Ports und welche die DMA-Kanäle zeigt.</li>
+<li>[ ] Ich unterscheide, was <code>lspci</code>, <code>lsusb</code> und <code>lsmod</code> zeigen.</li>
+<li>[ ] Ich weiß, warum <code>blacklist</code> ein Modul nicht ganz sperrt.</li>
+<li>[ ] Ich nenne die Namen von SATA-, NVMe-, SD- und optischen Laufwerken in <code>/dev</code>.</li>
+<li>[ ] Ich erkläre die sieben Schritte des Starts und wozu das Startabbild da ist.</li>
+<li>[ ] Ich gebe dem Kernel einmalig und dauerhaft einen Parameter mit und sehe in <code>/proc/cmdline</code> nach, ob er wirkt.</li>
+<li>[ ] Ich erkläre, was init ist und wie SysVinit, Upstart und systemd arbeiten.</li>
+<li>[ ] Ich lese die Startmeldungen mit <code>dmesg</code> und <code>journalctl</code> und weiß, wann es frühere Starts gibt.</li>
+<li>[ ] Ich ordne jedem Runlevel sein systemd-Ziel zu.</li>
+<li>[ ] Ich weiß, was <code>set-default</code>, <code>isolate</code>, <code>enable</code> und <code>start</code> unterscheidet.</li>
+<li>[ ] Ich plane ein Herunterfahren mit Meldung und breche es wieder ab.</li>
+<li>[ ] Selbsttest mit ≥ 80 % bestanden</li>
+</ul>
+<blockquote>
+<p><strong>Merksatz:</strong> Gerät → Treiber → Gerätedatei; Firmware → Bootloader → Kernel → init; Standardziel erreichen, wechseln, warnen, beenden, aus.</p>
+</blockquote><h2 id="materialien">Materialien</h2><div class="gattung"><div class="gattung-titel">Lerntext – lesen und verstehen</div><div class="materialliste"><a class="material" href="mat/a101_lt_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a class="material" href="mat/a101_lt_02-das-system-starten.html">Das System starten</a><a class="material" href="mat/a101_lt_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></div><div class="gattung"><div class="gattung-titel">Karteikarten – aktiv abfragen</div><div class="materialliste"><a class="material" href="mat/a101_ka_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a class="material" href="mat/a101_ka_02-das-system-starten.html">Das System starten</a><a class="material" href="mat/a101_ka_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></div><div class="gattung"><div class="gattung-titel">Übungen – anwenden</div><div class="materialliste"><a class="material" href="mat/a101_ue_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a class="material" href="mat/a101_ue_02-das-system-starten.html">Das System starten</a><a class="material" href="mat/a101_ue_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></div><div class="gattung"><div class="gattung-titel">Selbsttest – Multiple Choice, Ziel 80 %</div><div class="materialliste"><a class="material" href="mat/a101_mu_01-hardware-ermitteln-und-konfigurieren-level1.html">Hardware-Einstellungen ermitteln und konfigurieren – Level 1</a><a class="material" href="mat/a101_mu_01-hardware-ermitteln-und-konfigurieren-level2.html">Hardware-Einstellungen ermitteln und konfigurieren – Level 2</a><a class="material" href="mat/a101_mu_02-das-system-starten-level1.html">Das System starten – Level 1</a><a class="material" href="mat/a101_mu_02-das-system-starten-level2.html">Das System starten – Level 2</a><a class="material" href="mat/a101_mu_03-runlevel-und-ziele-wechseln-level1.html">Runlevel und Ziele wechseln, herunterfahren – Level 1</a><a class="material" href="mat/a101_mu_03-runlevel-und-ziele-wechseln-level2.html">Runlevel und Ziele wechseln, herunterfahren – Level 2</a></div></div><div class="gattung"><div class="gattung-titel">Übergreifend – Nachschlagen und Prüfen</div><div class="materialliste"><a class="material" href="mat/glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a class="material" href="mat/glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a class="material" href="mat/glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a class="material" href="mat/glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></div><div class="quellenbox"><h2>Offizielle Quellen</h2><blockquote>
+<p>Kuratierte Linkliste der offiziellen Quellen (LPI LPIC-1 Exam Objectives Version 5.0 (101-500, 102-500), lpi.org) für diesen Bereich. Speist die Quellenbox auf der Bereichsseite im HTML. <strong>Nur offizielle Quellen</strong> — keine Drittanbieter, keine Dumps (Regel 5, CLAUDE.md).</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Thema</th>
+<th>Quelle</th>
+<th>URL</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bereich 101 gesamt</td>
+<td>LPI, LPIC-1 Exam 101 Objectives, Version 5.0</td>
+<td>https://www.lpi.org/our-certifications/exam-101-objectives/</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>LPI-Lernmaterial 101.1, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/101/101.1/</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>kmod: <code>man 8 modprobe</code>, <code>man 5 modprobe.d</code> (<code>options</code>, <code>blacklist</code>, <code>install</code>), <code>man 8 lsmod</code>, <code>man 8 modinfo</code></td>
+<td>https://man7.org/linux/man-pages/man8/modprobe.8.html</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td><code>man 8 lspci</code> (pciutils), <code>man 8 lsusb</code> (usbutils)</td>
+<td>https://man7.org/linux/man-pages/man8/lspci.8.html</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td><code>man 7 udev</code> (Regelverzeichnisse, Ereignisse), <code>man 8 udevadm</code>; <code>man 5 proc</code>, <code>man 5 sysfs</code></td>
+<td>https://man7.org/linux/man-pages/man7/udev.7.html</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Linux-Kernel-Dokumentation: devtmpfs, „Linux allocated devices" (Gerätenamen und -nummern)</td>
+<td>https://www.kernel.org/doc/html/latest/admin-guide/devices.html</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>D-Bus Specification (freedesktop.org): System- und Sitzungsbus</td>
+<td>https://dbus.freedesktop.org/doc/dbus-specification.html</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>LPI-Lernmaterial 101.2, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/101/101.2/</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td><code>man 7 bootup</code> (systemd: Startablauf mit und ohne Startabbild), <code>man 7 kernel-command-line</code>, <code>man 7 bootparam</code></td>
+<td>https://man7.org/linux/man-pages/man7/bootup.7.html</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Linux-Kernel-Dokumentation: „The kernel's command-line parameters" (<code>root=</code>, <code>init=</code>, <code>mem=</code>, <code>maxcpus=</code>), „Using the initial RAM disk (initrd)"</td>
+<td>https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td><code>man 1 dmesg</code> (util-linux), <code>man 1 journalctl</code>, <code>man 5 journald.conf</code> (<code>Storage=</code>)</td>
+<td>https://man7.org/linux/man-pages/man1/journalctl.1.html</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td><code>man 8 initramfs-tools</code>, <code>man 8 update-initramfs</code> (Debian); <code>man 8 dracut</code> (Red Hat)</td>
+<td>https://manpages.debian.org/trixie/initramfs-tools/initramfs-tools.7.en.html</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>UEFI Specification: Boot Manager, Removable Media Boot Behavior, File System Format</td>
+<td>https://uefi.org/specifications</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Debian 12 (bookworm) Release Notes, 5.1.7 „Changes to system logging“: rsyslog seit bookworm nicht mehr vorinstalliert</td>
+<td>https://www.debian.org/releases/bookworm/amd64/release-notes/ch-information.en.html#changes-to-system-logging</td>
+<td>28.11.2026</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Linux-Kernel-Dokumentation, sysctl <code>kernel.dmesg_restrict</code>; Labor <code>lpic-vm</code>: <code>sysctl kernel.dmesg_restrict</code> = 1 (<code>INBOX/vm_bestand_101.txt</code>)</td>
+<td>https://www.kernel.org/doc/html/latest/admin-guide/sysctl/kernel.html</td>
+<td>28.11.2026</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>LPI-Lernmaterial 101.3, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/101/101.3/</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td><code>man 1 systemctl</code>, <code>man 5 systemd.unit</code> (Unit-Typen, Ladepfade), <code>man 7 systemd.special</code> (Targets), <code>man 8 systemd-runlevel</code> bzw. <code>man 8 runlevel</code></td>
+<td>https://man7.org/linux/man-pages/man1/systemctl.1.html</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td><code>man 8 shutdown</code> (systemd), <code>man 1 wall</code> (util-linux), <code>man 5 logind.conf</code></td>
+<td>https://man7.org/linux/man-pages/man8/shutdown.8.html</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>sysvinit: <code>man 5 inittab</code>, <code>man 8 init</code>/<code>telinit</code>; Debian-Paket <code>sysvinit-core</code> (Beispiel-inittab)</td>
+<td>https://manpages.debian.org/trixie/sysvinit-core/inittab.5.en.html</td>
+<td>27.11.2026</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td><code>man 8 acpid</code></td>
+<td>https://manpages.debian.org/trixie/acpid/acpid.8.en.html</td>
+<td>27.11.2026</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Prüfbarkeit 101.1–101.3 (Block 6):</strong> Alle Ausgaben stammen aus der VMware-VM <code>lpic-vm</code> (Debian 13, arm64, UEFI, systemd), erzeugt mit <code>00_Kursorganisation/lernsprint/labor-setup/lpic_vm_fuellen.sh</code> (Bestand: <code>INBOX/vm_bestand_101.txt</code>, 27.11.2026). Nicht vorführbar: BIOS-Start, x86-Ressourcen (IRQ/Ports/DMA wie auf einem PC), SysVinit und Upstart (im Text als <strong>Theorie</strong> gekennzeichnet). Was nur beim Start auf dem Bildschirm steht (GRUB-Editor, <code>(initramfs)</code>, Rettungsmodus), zeigt der Lerntext als Lehrbuch-Beispiel; die Übungen beschreiben es als „Erwartetes Ergebnis“.</p>
+</blockquote>
+<h2 id="abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</h2>
+<blockquote>
+<p>Gefunden beim Umfangsabgleich nach Grundregeln A7 (Block 6, 27.11.2026). Die Stufe eines Befehls richtet sich nach dem LPI-Material, die <strong>Richtigkeit</strong> nach Manpage, Handbuch und Labortest (Q1). Was ⚠️ trägt, wird in <code>lpic-vm</code> nachgeprüft.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Lernziel</th>
+<th>Stelle im LPI-Material</th>
+<th>Aussage dort (sinngemäß)</th>
+<th>Richtig ist</th>
+<th>Im Lerntext</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, Speichergeräte</td>
+<td><code>sda</code> ist die Master-, <code>sdb</code> die Slave-Platte</td>
+<td>Die Buchstaben folgen der Reihenfolge, in der der Kernel die Platten erkennt, und können sich von Start zu Start ändern — deshalb UUID oder <code>/dev/disk/by-*</code> (<code>man 7 udev</code>). Master/Slave gab es nur bei IDE (<code>hda</code>/<code>hdb</code>)</td>
+<td>Abschnitt Massenspeicher</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, Speichergeräte</td>
+<td>IDE-Platten heißen <code>/dev/hdX</code>, CD-Laufwerk am zweiten Kanal <code>/dev/hdc</code></td>
+<td>Veraltet: Der alte IDE-Treiber ist seit Kernel 5.14 entfernt; PATA-Geräte laufen über libata als <code>sdX</code>, optische Laufwerke als <code>/dev/sr0</code> (Link <code>/dev/cdrom</code>). <code>hdX</code> nur noch als Prüfungswissen</td>
+<td>Abschnitt Massenspeicher (Kern „hdX" als Geschichte)</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, Speichergeräte</td>
+<td>„IDE-, SSD- und USB-Geräte" heißen <code>sd…</code></td>
+<td>SSD ist keine Anschlussart: eine SATA-SSD heißt <code>sdX</code>, eine NVMe-SSD <code>nvme0n1</code></td>
+<td>Abschnitt Massenspeicher</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, Speichergeräte</td>
+<td>Seit Kernel 2.4 heißen Platten wie SCSI-Geräte</td>
+<td>Ungenau: In 2.4 betraf das SCSI und USB-Speicher; SATA über libata kam mit 2.6, IDE-Platten wurden in den Distributionen erst später zu <code>sdX</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, Speichergeräte</td>
+<td><code>/dev/fdO</code> (Buchstabe O)</td>
+<td><code>/dev/fd0</code> (Ziffer 0); in der deutschen Fassung schon korrigiert</td>
+<td>—</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lösung Offene Übung (Router)</td>
+<td>USB-Platten erscheinen als SATA-Geräte</td>
+<td>USB-Speicher binden die Module <code>usb_storage</code> bzw. <code>uas</code> als SCSI-Geräte ein; der Name <code>/dev/sda</code> stimmt ⚠️ <code>lsblk -o NAME,TRAN</code> mit USB-Stick in <code>lpic-vm</code></td>
+<td>Abschnitt USB</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lösung Offene Übung (ARM)</td>
+<td>Auf ARM-Rechnern gibt es keinen PCI-Bus, deshalb kein <code>lspci</code></td>
+<td>Veraltet: Raspberry Pi 4 und 5 und ARM-Server haben PCI Express; die arm64-Laborkiste zeigt PCI-Geräte ⚠️ <code>lspci</code> in <code>lpic-vm</code></td>
+<td>Abschnitt lspci</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lösung Offene Übung (Meltdown)</td>
+<td>Zeile <code>bugs</code> in <code>/proc/cpuinfo</code> zeigt, ob das System anfällig ist</td>
+<td>Die Zeile gibt es nur auf x86 und sie zeigt nur, ob die CPU betroffen ist, nicht ob das System geschützt ist; den Stand zeigt <code>/sys/devices/system/cpu/vulnerabilities/meltdown</code> (Sandbox arm64: „Not affected"). Meltdown betrifft nicht „fast alle" Prozessoren (AMD nicht)</td>
+<td>Ergänzung „Sicherheitslücken der CPU"</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, udev</td>
+<td>udev erzeugt die Gerätedateien in <code>/dev</code></td>
+<td>Den Knoten legt der Kernel selbst im Dateisystem devtmpfs an; udev setzt Rechte und Eigentümer, legt symbolische Links an (<code>/dev/disk/by-*</code>), lädt Module und führt Regeln aus (<code>man 7 udev</code>; Sandbox: <code>/dev</code> ist devtmpfs)</td>
+<td>Abschnitt udev</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, udev</td>
+<td>Die Regeln liegen in <code>/etc/udev/rules.d/</code></td>
+<td>Die Regeln der Pakete liegen in <code>/usr/lib/udev/rules.d</code> (älter <code>/lib/udev/rules.d</code>); <code>/etc/udev/rules.d</code> ist für eigene Regeln und überschreibt gleichnamige Dateien (<code>man 7 udev</code>, Rules Files)</td>
+<td>Abschnitt udev</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, Modulkonfiguration</td>
+<td>Einstellungen in <code>/etc/modprobe.conf</code> oder <code>/etc/modprobe.d/</code></td>
+<td><code>modprobe</code> (kmod) liest <code>/etc/modprobe.conf</code> nicht mehr, nur <code>*.conf</code> in <code>/etc/modprobe.d</code>, <code>/run/modprobe.d</code>, <code>/usr/local/lib/modprobe.d</code>, <code>/lib/modprobe.d</code> (<code>man 5 modprobe.d</code>; Sandbox: genau diese Pfade in libkmod)</td>
+<td>Abschnitt modprobe.d</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, <code>modprobe -r</code></td>
+<td>entfernt das Modul samt der zugehörigen Sound-Module</td>
+<td><code>-r</code> entfernt das Modul und danach nicht mehr gebrauchte Module, <strong>von denen es abhängt</strong> — nicht die, die es benutzen. Im abgedruckten <code>lsmod</code> ist das Modul noch in Gebrauch (Zähler größer 0); der Befehl schlüge mit „in use" fehl (<code>man 8 modprobe</code>). Labor <code>lpic-vm</code> (27.11.2026): <code>modprobe -r garp</code> bei geladenem <code>8021q</code> → „Module garp is in use“; <code>modprobe -r 8021q</code> entlud <code>8021q</code>, <code>garp</code>, <code>mrp</code>, <code>stp</code> und <code>llc</code> blieben</td>
+<td>Abschnitt modprobe</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, <code>lsmod</code></td>
+<td>Spalte „Used by" nennt die abhängigen Module</td>
+<td>Die Zahl ist ein Benutzungszähler: Module <strong>und</strong> offene Geräte oder Prozesse zählen mit; danach folgen nur die Modulnamen (<code>man 8 lsmod</code>)</td>
+<td>Abschnitt lsmod</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1 und Lösung (bluetooth)</td>
+<td><code>blacklist</code> verhindert das Laden eines Moduls</td>
+<td><code>blacklist</code> schaltet nur die Aliase des Moduls ab: Es lädt nicht mehr automatisch, <code>modprobe MODUL</code> von Hand oder als Abhängigkeit geht weiter. Ganz sperren: <code>install MODUL /bin/false</code> (<code>man 5 modprobe.d</code>) ⚠️ in <code>lpic-vm</code> vorführen</td>
+<td>Abschnitt modprobe.d, Ergänzung</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, <code>lspci -k</code></td>
+<td><code>-k</code> gibt es nur in neueren Versionen</td>
+<td>Seit pciutils 3.0 (2008) vorhanden; die Ausgabe lautet „Kernel driver in use:" und „Kernel modules:" (groß geschrieben) ⚠️ <code>lspci -k</code> in <code>lpic-vm</code></td>
+<td>Abschnitt lspci</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, <code>lsmod</code></td>
+<td><code>lsmod | fgrep -i …</code></td>
+<td><code>fgrep</code> ist veraltet; GNU grep ab 3.8 warnt. <code>grep -F</code> oder einfach <code>grep</code> (Link 103.7)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, Hotplug</td>
+<td>Hotplug gibt es seit Kernel 2.6</td>
+<td>Hotplug (<code>/sbin/hotplug</code>) gab es schon in 2.4; mit 2.6 kamen sysfs und udev</td>
+<td>—</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, Ressourcen</td>
+<td>IRQ und DMA stellt man im BIOS ein; <code>/proc/dma</code> zeigt die DMA-Kanäle</td>
+<td>Stammt aus der ISA-Zeit. Heute vergeben ACPI, APIC und MSI die Ressourcen; auf x86 steht in <code>/proc/dma</code> meist nur <code>4: cascade</code>, auf arm64 fehlt die Datei (Sandbox arm64: fehlt) ⚠️ <code>cat /proc/dma</code> in <code>lpic-vm</code></td>
+<td>Abschnitt Ressourcen, Ergänzung x86</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, <code>/dev</code></td>
+<td>Jede Datei in <code>/dev</code> ist ein Gerät</td>
+<td>Nicht jede: Es gibt symbolische Links (<code>/dev/stdin</code>, <code>/dev/disk/by-uuid/…</code>), Einhängepunkte (<code>/dev/pts</code>, <code>/dev/shm</code>) und Pseudogeräte (<code>/dev/null</code>)</td>
+<td>Abschnitt /dev</td>
+</tr>
+<tr>
+<td>101.1</td>
+<td>Lektion 1, Module</td>
+<td>Treiber sind Kernelmodule</td>
+<td>Treiber können auch fest im Kernel stecken; sie fehlen dann in <code>lsmod</code> (Liste: <code>/lib/modules/VERSION/modules.builtin</code>)</td>
+<td>Abschnitt Kernelmodul</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, System Initialization</td>
+<td>Der Kernel hängt nach <code>/</code> alle Einträge aus <code>/etc/fstab</code> ein und startet danach init</td>
+<td>Der Kernel (bzw. das Startabbild) hängt nur das Wurzeldateisystem ein; die fstab liest erst init — systemd über <code>systemd-fstab-generator</code>, SysVinit mit <code>mount -a</code> in einem Startskript (<code>man 7 bootup</code>, <code>man 8 systemd-fstab-generator</code>)</td>
+<td>Gesamtbild Schritte 6 und 7; Prüfungsspur › Fallen</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, System Initialization</td>
+<td>init startet, danach wird das Startabbild aus dem RAM entfernt</td>
+<td>Mit Startabbild startet der Kernel zuerst dessen Programm <code>/init</code>; es hängt das echte <code>/</code> ein und wechselt per <code>switch_root</code> dorthin, löscht dabei den Inhalt des Startabbilds und startet erst dann <code>/sbin/init</code> (<code>man 8 switch_root</code>, <code>man 7 bootup</code>)</td>
+<td>Abschnitt initramfs (<code>/init</code> gegen <code>/sbin/init</code>), DEFINITION init</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, systemd</td>
+<td>systemd unterstützt Snapshots</td>
+<td>Snapshot-Units und <code>systemctl snapshot</code> wurden mit systemd 228 (2015) entfernt</td>
+<td>Ergänzung init; Prüfungsspur › Fallen</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, Kernelparameter <code>mem</code></td>
+<td>begrenzt den Speicher eines Gastsystems</td>
+<td><code>mem=</code> begrenzt nur, wie viel Speicher der Kernel nutzt, der den Parameter bekommt; wie viel RAM ein Gast hat, legt der Hypervisor fest (Kernel-Doku <code>mem=</code>)</td>
+<td>Plus-Tabelle Kernelparameter; Prüfungsspur › Fallen</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, Kernelparameter <code>vga</code></td>
+<td><code>vga=ask</code> fragt nach dem Bildschirmmodus</td>
+<td>Wirkt nur beim BIOS-Start auf x86; das GRUB-Handbuch führt <code>vga=</code> als veraltet (Ersatz <code>gfxpayload</code>), heute <code>video=</code> oder <code>nomodeset</code></td>
+<td>Plus-Tabelle („veraltet"); Prüfungsspur › Fallen</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, Kernelparameter <code>root</code></td>
+<td><code>root=/dev/sda3</code></td>
+<td>Gerätenamen sind nicht stabil, üblich ist <code>root=UUID=…</code> oder ein LV-Name; <code>UUID=</code> und <code>LABEL=</code> löst erst das Startabbild auf (Kernel-Doku <code>root=</code>). Labor <code>lpic-vm</code> (27.11.2026): <code>root=/dev/mapper/lpic--vm--vg-root</code></td>
+<td>Abschnitt Kernelparameter</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, GRUB</td>
+<td>Dauerhafte Parameter in <code>GRUB_CMDLINE_LINUX</code>, dann <code>grub-mkconfig -o /boot/grub/grub.cfg</code></td>
+<td>Gilt für Debian (<code>update-grub</code>). Daneben <code>GRUB_CMDLINE_LINUX_DEFAULT</code> (nur normale Einträge, Debian: <code>quiet</code>). Red Hat/Rocky: <code>grub2-mkconfig -o /boot/grub2/grub.cfg</code>, wegen BLS-Einträgen besser <code>grubby --update-kernel=ALL --args=…</code> (Link 102.2)</td>
+<td>Box „So machen es Debian und Red Hat"</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, UEFI</td>
+<td>UEFI richtet sich nur nach dem NVRAM und nutzt den MBR nicht</td>
+<td>Ohne passenden Eintrag startet UEFI den Rückfallpfad <code>\EFI\BOOT\BOOTX64.EFI</code>; eine ESP darf auch auf einer MBR-Platte liegen (Typ <code>ef</code>). Startcode im MBR führt UEFI nicht aus; mit CSM ist BIOS-Start möglich (UEFI-Spezifikation)</td>
+<td>Abschnitt UEFI, Ergänzung</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, UEFI</td>
+<td>UEFI liest viele Dateisysteme, CDs als ISO-9660</td>
+<td>Die Spezifikation verlangt nur FAT; CDs starten über El Torito mit einem FAT-Abbild</td>
+<td>Abschnitt UEFI</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, ESP</td>
+<td>Die ESP darf nicht mit Systemdateisystemen geteilt werden</td>
+<td>Zu absolut: Die ESP ist eine eigene Partition, aber mit systemd-boot liegen Kernel und Startabbild darauf (ESP als <code>/boot</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, Secure Boot</td>
+<td>Secure Boot lässt nur Programme des Herstellers zu und erschwert fremde Systeme</td>
+<td>Geprüft wird gegen die Schlüssel in der Firmware (PK, KEK, db, dbx); Linux startet über den von Microsoft signierten shim, eigene Schlüssel per MOK. Debian unterstützt Secure Boot seit Debian 10</td>
+<td>Plus Secure Boot</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, GRUB-Menü</td>
+<td>Shift beim BIOS, Esc bei UEFI</td>
+<td>Laut GRUB-Handbuch wirken bei verstecktem Menü Esc, F4 oder gehaltenes Shift; Debian zeigt das Menü ohnehin 5 Sekunden. Im Lerntext als „Shift (BIOS) oder Esc (UEFI)“ ⚠️ in <code>lpic-vm</code> (siehe Prüfauftrag 102.2)</td>
+<td>Tabelle Taste e, Prüfungsspur</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, Journal</td>
+<td>Unter systemd bleiben die Meldungen früherer Starts erhalten</td>
+<td>Nur bei dauerhaftem Journal (<code>Storage=persistent</code>, oder <code>auto</code> mit vorhandenem <code>/var/log/journal</code>); sonst liegt es flüchtig in <code>/run/log/journal</code> — die eigene Beispielausgabe der Lektion zeigt diesen Pfad (<code>man 5 journald.conf</code>). Labor <code>lpic-vm</code> (27.11.2026): <code>/var/log/journal</code> vorhanden, <code>--list-boots</code> zeigt frühere Starts</td>
+<td>Plus „Journal flüchtig oder dauerhaft"</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, Beispiele</td>
+<td><code>$ dmesg</code> als normaler Benutzer</td>
+<td>Debian setzt <code>kernel.dmesg_restrict=1</code>; als Benutzer meldet <code>dmesg</code> „Operation not permitted". Labor <code>lpic-vm</code> (27.11.2026): <code>kernel.dmesg_restrict = 1</code>, Meldung bestätigt</td>
+<td>Abschnitt dmesg</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, <code>journalctl</code></td>
+<td><code>-b</code> und <code>-k</code> als gleichwertige Wege; <code>--list-boots</code> zeigt einen Hash</td>
+<td><code>-b</code> zeigt alle Meldungen eines Starts, <code>-k</code> nur die des Kernels (und schließt <code>-b</code> ein); <code>--list-boots</code> zeigt eine 128-Bit-Boot-ID; positive Zahlen bei <code>-b</code> zählen vom ältesten Start an (<code>man 1 journalctl</code>)</td>
+<td>Abschnitt journalctl; Prüfungsspur › Fallen („identification hash“ = Boot-ID)</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lösung Offene Übung (<code>dmesg -H</code>)</td>
+<td><code>-H</code> schaltet das Blättern ein</td>
+<td>Hauptzweck ist die lesbare Ausgabe (Zeit, Farbe); der Pager kommt dazu, <code>-P</code> schaltet ihn ab (<code>man 1 dmesg</code>). Verwechslungsgefahr: <code>-c</code> zeigt und leert, <code>-C</code> leert nur</td>
+<td>Plus dmesg</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lösung Geführte Übung („ALERT! … Dropping to a shell!")</td>
+<td>Der Kernel findet das Gerät nicht</td>
+<td>Die Meldung kommt aus den Skripten des Startabbilds (initramfs-tools) in einer Busybox-Shell <code>(initramfs)</code>; Ursachen: falsches <code>root=</code>, fehlender Treiber im Startabbild, geänderter Gerätename</td>
+<td>Plus „(initramfs)"</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lösung Offene Übung (UEFI)</td>
+<td>Bei UEFI kann ein System das andere nicht unerreichbar machen</td>
+<td>Ein neues System kann Startreihenfolge im NVRAM oder den Rückfallpfad überschreiben; das andere bleibt über das Startmenü der Firmware erreichbar</td>
+<td>Firmware (Ergänzung)</td>
+</tr>
+<tr>
+<td>101.2</td>
+<td>Lektion 1, Upstart</td>
+<td>Upstart startet vor allem parallel</td>
+<td>Kern von Upstart ist die ereignisgesteuerte Arbeitsweise (Jobs in <code>/etc/init/*.conf</code>, <code>initctl</code>); parallel startet es ebenfalls</td>
+<td>Abschnitt init (Tabelle); Prüfungsspur › Fallen</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, shutdown</td>
+<td>Ohne <code>-h</code> oder <code>-r</code> wechselt das System in Runlevel 1</td>
+<td>Gilt nur für SysVinit. Unter systemd schaltet <code>shutdown</code> ohne Option aus (<code>-P</code> ist Vorgabe) (<code>man 8 shutdown</code>)</td>
+<td>Abschnitt shutdown, Plus</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, shutdown</td>
+<td>Die Zeitangabe ist Pflicht</td>
+<td>Unter systemd darf sie fehlen; dann gilt <code>+1</code> (<code>man 8 shutdown</code>) ⚠️ in <code>lpic-vm</code></td>
+<td>Abschnitt shutdown</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, Units</td>
+<td>sieben Unit-Typen, darunter snapshot</td>
+<td><code>man 5 systemd.unit</code> nennt elf Typen (service, socket, device, mount, automount, swap, target, path, timer, slice, scope); snapshot ist seit systemd 228 entfernt</td>
+<td>Abschnitt Unit, Ergänzung</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, Targets</td>
+<td><code>runlevelO.target</code> (Buchstabe O)</td>
+<td><code>runlevel0.target</code> (Ziffer 0)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, Targets</td>
+<td><code>shutdown.target</code> entspricht Runlevel 0 und darf nie Standard sein</td>
+<td>Runlevel 0 entspricht <code>poweroff.target</code> (<code>runlevel0.target</code> ist ein Link darauf); <code>shutdown.target</code> ist ein Hilfsziel, gegen das Dienste beim Herunterfahren stoppen (<code>man 7 systemd.special</code>). Labor <code>lpic-vm</code> (27.11.2026): <code>runlevel0.target -&gt; poweroff.target</code></td>
+<td>Abschnitt Ziele (Satz unter der Runlevel-Tabelle); Prüfungsspur › Fallen</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, Unit-Dateien</td>
+<td>Unit-Dateien liegen in <code>/lib/systemd/system/</code></td>
+<td>Unvollständig: gesucht wird in <code>/etc/systemd/system</code>, <code>/run/systemd/system</code>, <code>/usr/lib/systemd/system</code> (in dieser Rangfolge); <code>/lib</code> ist auf heutigen Systemen ein Link auf <code>/usr/lib</code> (<code>man 5 systemd.unit</code>, Unit File Load Path)</td>
+<td>Abschnitt Unit-Verzeichnisse</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, inittab</td>
+<td><code>sysinit</code> läuft nach der Systeminitialisierung</td>
+<td><code>sysinit</code> läuft beim Start, vor den Einträgen <code>boot</code> und <code>bootwait</code> (<code>man 5 inittab</code>); die Aktionsliste der Lektion ist unvollständig (es fehlen <code>once</code>, <code>ondemand</code>, <code>powerfail</code> u. a.)</td>
+<td>Plus inittab-Aktionen</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, <code>telinit q</code></td>
+<td>vermeidet einen Systemhalt durch falsche Konfiguration</td>
+<td><code>telinit q</code> lässt init die inittab neu lesen; ohne das bleiben Änderungen wirkungslos (<code>man 8 init</code>)</td>
+<td>Plus <code>telinit q</code></td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, Runlevel</td>
+<td>Runlevel 1 = <code>s</code> = <code>single</code></td>
+<td>Vereinfacht: <code>S</code> ist ein eigener Zustand; Runlevel 1 führt die rc1-Skripte aus und wechselt dann nach <code>S</code>; <code>single</code> ist ein Kernelparameter, kein Argument für <code>telinit</code> (<code>man 8 init</code>)</td>
+<td>Abschnitt Einzelbenutzermodus</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, <code>is-enabled</code></td>
+<td>Rückgabe 0 = startet mit, 1 = startet nicht</td>
+<td>0 gibt es auch bei <code>static</code>, <code>alias</code>, <code>indirect</code>, <code>generated</code>; ungleich 0 bei <code>disabled</code>, <code>masked</code> (<code>man 1 systemctl</code>, Tabelle zu <code>is-enabled</code>)</td>
+<td>Plus <code>is-enabled</code></td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, Unit-Namen</td>
+<td>Die Endung darf fehlen, wenn es keine gleichnamige Unit anderen Typs gibt</td>
+<td><code>systemctl</code> ergänzt <code>.service</code>, bei <code>isolate</code> <code>.target</code>; ein Pfad wird zu <code>.device</code> bzw. <code>.mount</code> (<code>man 1 systemctl</code>, Parameter Syntax)</td>
+<td>Abschnitt systemctl</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, <code>list-units</code></td>
+<td>zeigt die Units, die in der Sitzung aktiv waren</td>
+<td>zeigt geladene Units, die aktiv sind, einen Auftrag haben oder fehlgeschlagen sind; <code>--all</code> alle geladenen (<code>man 1 systemctl</code>)</td>
+<td>Plus <code>list-units</code></td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, logind und acpid</td>
+<td>Die systemd-Funktion geht nur, wenn kein anderer Energieverwalter wie acpid läuft</td>
+<td><code>systemd-logind</code> behandelt Tasten und Deckel selbst; andere Programme übernehmen über Sperren (inhibitor); acpid ist auf Debian nicht vorinstalliert; Bereitschaft/Ruhezustand stellt <code>sleep.conf</code> ein (<code>man 5 logind.conf</code>). Labor <code>lpic-vm</code> (27.11.2026): <code>acpid.service</code> fehlt; <code>/etc/systemd/logind.conf</code> vorhanden, nur <code>[Login]</code> und auskommentierte Vorgaben (<code>#HandlePowerKey=poweroff</code>, <code>#HandleLidSwitch=suspend</code>)</td>
+<td>Abschnitt acpid</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, <code>systemctl reboot/poweroff</code></td>
+<td>brauchen root</td>
+<td>Lokal angemeldete Benutzer dürfen über polkit oft ohne root ausschalten; über SSH meist nicht</td>
+<td>Ergänzung</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lösung Geführte Übung (<code>sshd.service</code>)</td>
+<td><code>systemctl enable sshd.service</code></td>
+<td>Der Name ist distributionsabhängig: Debian <code>ssh.service</code> (<code>sshd.service</code> nur Alias), Red Hat <code>sshd.service</code>. Labor <code>lpic-vm</code> (27.11.2026): <code>ssh.service enabled</code></td>
+<td>Box „So machen es Debian und Red Hat"</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, shutdown</td>
+<td>Alle Prozesse bekommen SIGTERM, dann SIGKILL</td>
+<td>Vereinfacht: systemd stoppt jede Unit einzeln mit ihrem <code>KillSignal=</code> (Vorgabe SIGTERM) und schickt nach <code>TimeoutStopSec=</code> (Vorgabe 90 s) SIGKILL (<code>man 5 systemd.kill</code>)</td>
+<td>Abschnitt Prozesse beenden</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, wall</td>
+<td>Text oder Datei als Argument</td>
+<td>Eine Datei liest <code>wall</code> nur für root (setgid tty); sonst über die Standardeingabe (<code>man 1 wall</code>)</td>
+<td>Abschnitt wall</td>
+</tr>
+<tr>
+<td>101.3</td>
+<td>Lektion 1, Upstart, <code>shutdown -a</code></td>
+<td>wie heutige Werkzeuge beschrieben</td>
+<td>Upstart und <code>/etc/shutdown.allow</code> gibt es nur noch auf alten Systemen; als Theorie gekennzeichnet</td>
+<td>Ergänzung</td>
+</tr>
+</tbody>
+</table></div></div><nav class="weiterblaettern" aria-label="Blättern"><span></span><a class="blatt blatt--weiter" href="mat/a101_lt_01-hardware-ermitteln-und-konfigurieren.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Hardware-Einstellungen ermitteln und konfigurieren</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#warum-du-das-lernst">Warum du das lernst</a><a href="#die-woerter-die-du-hier-zum-ersten-mal-triffst" class="stufe3">Die Wörter, die du hier zum ersten Mal triffst</a><a href="#lernziele">Lernziele</a><a href="#themen-in-diesem-bereich">Themen in diesem Bereich</a><a href="#empfohlener-lernweg">Empfohlener Lernweg</a><a href="#selbstcheck">Selbstcheck</a><a href="#materialien">Materialien</a><a href="#abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

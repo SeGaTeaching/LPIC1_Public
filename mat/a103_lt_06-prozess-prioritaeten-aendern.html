@@ -1,0 +1,955 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-5)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prozess-Prioritäten ändern · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_103.html">Bereich 103</a><span>›</span>Prozess-Prioritäten ändern</nav><p class="auftakt-etikett">Lerntext · Bereich 103</p><h1 class="auftakt-titel">Prozess-Prioritäten ändern</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>103.6 Prozess-Prioritäten ändern (nice · renice · ps · top)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>2</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>11 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 103: GNU- und Unix-Befehle</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 103</div><a href="../Bereich_103.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_lt_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_lt_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_lt_06-prozess-prioritaeten-aendern.html" class="hier">Prozess-Prioritäten ändern</a><a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_lt_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ka_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ka_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ka_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ka_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ka_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ka_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ka_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ka_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ue_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ue_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ue_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ue_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ue_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">16</span></summary><div class="nav-gruppe-inhalt"><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level1.html">Auf der Kommandozeile arbeiten – Level 1</a><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level2.html">Auf der Kommandozeile arbeiten – Level 2</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level1.html">Textströme mit Filtern verarbeiten – Level 1</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level2.html">Textströme mit Filtern verarbeiten – Level 2</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level1.html">Grundlegende Dateiverwaltung – Level 1</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level2.html">Grundlegende Dateiverwaltung – Level 2</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level1.html">Streams, Pipes und Umleitungen – Level 1</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level2.html">Streams, Pipes und Umleitungen – Level 2</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level1.html">Prozesse erzeugen, überwachen und beenden – Level 1</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level2.html">Prozesse erzeugen, überwachen und beenden – Level 2</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level1.html">Prozess-Prioritäten ändern – Level 1</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level2.html">Prozess-Prioritäten ändern – Level 2</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level1.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 1</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level2.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 2</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level1.html">Grundlegende Dateibearbeitung – Level 1</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level2.html">Grundlegende Dateibearbeitung – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: wer wie viel Rechenzeit bekommt</a></li><li><a href="#nice-wert">Der Nice-Wert</a></li><li><a href="#nice">Mit verändertem Nice-Wert starten: nice</a></li><li><a href="#renice">Laufende Prozesse ändern: renice</a></li><li><a href="#rechte">Wer darf was: Rechte</a></li><li><a href="#anzeigen">Prioritäten anzeigen mit ps und top</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Auf einem Server soll eine Datenbank schnell antworten. Nebenher rechnet eine große Komprimierung eine Stunde lang. Ohne weitere Angabe behandelt der Kernel beide gleich. Mit dem <strong>Nice-Wert</strong> sagst du ihm: „Die Komprimierung darf warten, wenn jemand anderes Rechenzeit braucht.“</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>erklären, was Scheduler, Nice-Wert und Priorität sind und wo sie im Leben eines Prozesses eingreifen — <a href="#gesamtbild">Gesamtbild</a>, <a href="#nice-wert">Nice-Wert</a></li>
+<li>einen Befehl mit niedrigerer oder höherer Priorität starten: <code>nice</code> — <a href="#nice">nice</a></li>
+<li>die Priorität eines laufenden Prozesses ändern: <code>renice</code>, Taste <code>r</code> in <code>top</code> — <a href="#renice">renice</a></li>
+<li>sagen, was ein normaler Benutzer darf und was nur root — <a href="#rechte">Rechte</a></li>
+<li>Nice-Wert und Prioritätszahlen in <code>ps</code> und <code>top</code> ablesen — <a href="#anzeigen">Anzeigen</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p>Der Text baut auf 103.5 auf: <a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#prozesse">Prozesse und PIDs</a>, <code>&amp;</code> und <code>$!</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#jobsteuerung">Jobsteuerung</a>), <code>ps -o</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#ps">ps</a>) und <code>top</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#top">top</a>).</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong>, wie ihn die Prüfung kennt: ein gewöhnliches Konto <code>BENUTZER</code>, root über <code>sudo</code> (führt einen Befehl als root aus, mehr unter <a href="#rechte">Rechte</a>), mehrere Prozessorkerne und viele Prozesse. Die Terminal-Kästen zeigen echte Ausgaben derselben kleinen <strong>Laborumgebung</strong> wie in 103.5; dort sieht einiges anders aus.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<p>Gemeint ist immer dasselbe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>eine beliebige Distribution</td>
+<td>Ubuntu 22.04: <code>nice</code> aus GNU coreutils, <code>renice</code> aus util-linux 2.37, <code>ps</code> und <code>top</code> aus procps-ng 3.3.17</td>
+</tr>
+<tr>
+<td>Rechnername</td>
+<td>der Name deines Rechners</td>
+<td><code>lpic-deb</code>. Die Kästen liefen in einer kleinen Ubuntu-Umgebung, die nur so heißt; die Übungen laufen auf der echten Debian-Maschine <code>lpic-deb</code></td>
+</tr>
+<tr>
+<td>Benutzer</td>
+<td><code>BENUTZER</code></td>
+<td><code>anna</code>, in <code>ps -l</code> als UID 1041</td>
+</tr>
+<tr>
+<td>root</td>
+<td><code>sudo befehl</code></td>
+<td>keiner: Alle Kästen laufen als <code>anna</code>. Die beiden <code>sudo</code>-Aufrufe unter <a href="#rechte">Rechte</a> sind deshalb mit ⚠️ markiert</td>
+</tr>
+<tr>
+<td>Arbeitsverzeichnis</td>
+<td>beliebig</td>
+<td>beliebig; die Beispiele brauchen keine vorbereiteten Dateien</td>
+</tr>
+<tr>
+<td>Prozessliste</td>
+<td>über hundert Zeilen, auch Echtzeitprozesse des Kernels</td>
+<td>kurz, keine Echtzeitprozesse sichtbar</td>
+</tr>
+<tr>
+<td>PIDs</td>
+<td>zählen fortlaufend weiter</td>
+<td>klein und springen zurück: Die Abschrift aus <code>top</code> lief in einer frisch gestarteten Umgebung</td>
+</tr>
+<tr>
+<td>der bremsende Prozess</td>
+<td>läuft schon länger; PID aus <code>top</code> oder <code>pgrep</code></td>
+<td>ein frisch gestarteter <code>sleep 600 &amp;</code>; PID aus <code>$!</code>, weil <code>sleep</code> nichts verbraucht</td>
+</tr>
+<tr>
+<td>eigener Nice-Wert</td>
+<td>Spalte <code>NI</code> in <code>ps</code> oder <code>top</code></td>
+<td>ein zweites <code>nice</code> ohne Befehl gibt den Wert aus, den es bekommen hat: <code>nice -n 5 nice</code></td>
+</tr>
+<tr>
+<td>Streit um einen Prozessorkern</td>
+<td>entsteht von selbst, wenn viele Prozesse rechnen</td>
+<td>erzwungen: <code>taskset -c 0</code> bindet zwei rechnende <code>yes</code> an denselben Kern; ohne bekäme jedes einen eigenen</td>
+</tr>
+<tr>
+<td>Sicherungsskript</td>
+<td><code>nice -n 19 ./sicherung.sh</code></td>
+<td><code>bash -c '…'</code> spielt das Skript, damit eine <code>ps</code>-Ausgabe Shell und Kinder zeigt</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> stehen in den <a href="a103_ue_06-prozess-prioritaeten-aendern.html">Übungen</a>: Vorgaben sichtbar machen, mit niedriger Priorität starten, „hoch geht, runter nicht“, Vererbung nachweisen, der Wettbewerb um einen Prozessorkern, <code>renice</code> aus <code>top</code> und eine ganze Pipeline zurückstufen.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, eine Option, eine Taste oder eine Spalte tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a103_ka_06-prozess-prioritaeten-aendern.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Spalte oder Meldung</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spalte <code>NI</code> in <code>ps -o ni</code>, <code>ps -l</code> und <code>top</code></td>
+<td>der Nice-Wert</td>
+<td><a href="#anzeigen">Anzeigen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Spalte <code>PR</code> in <code>top</code></td>
+<td>Prioritätszahl 20 + NI, also 0 bis 39; kleiner = mehr Vorrang</td>
+<td><a href="#anzeigen">Anzeigen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>old priority … new priority …</code></td>
+<td>Meldung von <code>renice</code>; meint den alten und neuen <strong>Nice-Wert</strong></td>
+<td><a href="#renice">renice</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Spalte <code>PRI</code> in <code>ps -l</code>, <code>ps -el</code>, <code>ps -Al</code></td>
+<td>Prioritätszahl 80 + NI; kleiner = mehr Vorrang</td>
+<td><a href="#anzeigen">Anzeigen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Zusatz in <code>STAT</code></td>
+<td><code>N</code> = Nice-Wert über 0, <code>&lt;</code> = unter 0</td>
+<td><a href="#anzeigen">Anzeigen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ni</code> in der Kopfzeile <code>%Cpu(s)</code> von <code>top</code></td>
+<td>Anteil der Rechenzeit in Prozent für Prozesse mit erhöhtem Nice-Wert; <strong>kein</strong> Nice-Wert</td>
+<td><a href="#anzeigen">Anzeigen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Echtzeitprozess</td>
+<td><code>top</code>: <code>rt</code> oder negative Zahl in <code>PR</code> · <code>ps -el</code>: <code>PRI</code> bis −40, <code>-</code> in <code>NI</code></td>
+<td><a href="#anzeigen">Echtzeit</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl oder Taste</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nice befehl</code></td>
+<td>starten mit Nice-Wert +10</td>
+<td><a href="#nice">nice</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>nice -n ZAHL befehl</code></td>
+<td>starten mit Nice-Wert +ZAHL; negativ nur root</td>
+<td><a href="#nice">nice</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>nice -5 befehl</code> · <code>nice --5 befehl</code></td>
+<td>alte Form: +5 · −5</td>
+<td><a href="#nice">nice</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>renice -n WERT -p PID</code></td>
+<td>laufenden Prozess <strong>auf</strong> WERT setzen; mehrere PIDs erlaubt</td>
+<td><a href="#renice">renice</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>renice WERT PID</code> · <code>renice -10 -p PID</code></td>
+<td>Kurzform · Kurzform mit −10 (nur root)</td>
+<td><a href="#renice">renice</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>top</code>, Taste <code>r</code></td>
+<td>renice aus <code>top</code>: erst PID (Enter = oberster Prozess), dann Wert</td>
+<td><a href="#renice">renice</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>ps -o pid,ni,comm</code></td>
+<td>Nice-Wert in Spalte <code>NI</code></td>
+<td><a href="#anzeigen">Anzeigen</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>renice -n WERT -u BENUTZER</code></td>
+<td>alle Prozesse eines Benutzers</td>
+<td><a href="#renice">renice</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>renice -n WERT -g PGID</code></td>
+<td>alle Prozesse einer Prozessgruppe, über ihre Nummer</td>
+<td><a href="#renice">renice</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ps -l</code> · <code>ps -el</code> oder <code>ps -Al</code></td>
+<td>lange Liste mit <code>PRI</code> und <code>NI</code>: eigenes Terminal · alle Prozesse</td>
+<td><a href="#anzeigen">Anzeigen</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nice-Wert −20 bis 19, 40 Stufen</td>
+<td>−20 höchste, 19 niedrigste Priorität</td>
+<td><a href="#nice-wert">Nice-Wert</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Vorgabe beim normalen Start</td>
+<td>0</td>
+<td><a href="#nice-wert">Nice-Wert</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>höherer Nice-Wert = weniger Vorrang</td>
+<td>„Priorität erhöhen“ heißt Nice-Wert senken</td>
+<td><a href="#nice-wert">Nice-Wert</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>wirkt nur bei Streit um einen Prozessorkern</td>
+<td>freier Kern: auch Nice-Wert 19 rechnet voll</td>
+<td><a href="#nice">nice</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>nice</code> ohne Zahl</td>
+<td>+10, von 0 aus also 10</td>
+<td><a href="#nice">nice</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Kindprozesse erben den Nice-Wert</td>
+<td><code>nice -n 19 ./sicherung.sh</code> stuft alles darin zurück</td>
+<td><a href="#nice">nice</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>renice</code> setzt absolut</td>
+<td><code>renice -n 12</code> = auf 12, nicht um 12</td>
+<td><a href="#renice">renice</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>renice</code> kennt keine Jobnummern</td>
+<td>statt <code>%1</code> die PID aus <code>$!</code>, <code>jobs -l</code>, <code>pgrep</code></td>
+<td><a href="#renice">renice</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>normaler Benutzer</td>
+<td>nur eigene Prozesse, nur erhöhen; zurück auf 0 geht nicht</td>
+<td><a href="#rechte">Rechte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>root</td>
+<td>alles: senken, negativ, fremde Prozesse</td>
+<td><a href="#rechte">Rechte</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>PR</code> in <code>top</code></td>
+<td>20 + NI</td>
+<td><a href="#anzeigen">Anzeigen</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>PRI</code> in <code>ps -l</code></td>
+<td>80 + NI</td>
+<td><a href="#anzeigen">Anzeigen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>präemptiv</td>
+<td>der Scheduler entzieht den Kern, sobald ein wichtigerer Prozess rechnen will</td>
+<td><a href="#nice-wert">Nice-Wert</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>statische Priorität</td>
+<td>Echtzeit 0–99, normal 100–139 = 120 + NI; kleiner = mehr Vorrang</td>
+<td><a href="#nice-wert">Nice-Wert</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>nice -5</code></strong> — heißt plus 5; minus 5 ist <code>nice --5</code> oder <code>nice -n -5</code>.</li>
+<li><strong><code>renice -10 -p PID</code></strong> — heißt minus 10: Bei <code>renice</code> ist die Zahl samt Vorzeichen der neue Wert.</li>
+<li><strong>„Priorität erhöhen“</strong> — heißt Nice-Wert senken, nur root.</li>
+<li><strong>Größere Zahl in <code>PR</code> oder <code>PRI</code></strong> — heißt weniger Vorrang, wie beim Nice-Wert.</li>
+<li><strong><code>ni</code> in <code>%Cpu(s)</code></strong> — ein Prozentanteil, kein Nice-Wert.</li>
+<li><strong><code>renice %1</code></strong> — <code>renice</code> kennt keine Jobnummern.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Die statischen Prioritäten 100 bis 139 ergeben 39 Stufen.</td>
+<td>Es sind 40 Stufen, wie die Nice-Werte −20 bis 19.</td>
+<td><a href="#nice-wert">Nice-Wert</a></td>
+</tr>
+<tr>
+<td><code>renice +5 -g users</code> erhöht den Nice-Wert aller Prozesse der Benutzergruppe <code>users</code> um fünf.</td>
+<td><code>-g</code> erwartet die Nummer einer Prozessgruppe, keine Benutzergruppe. Und <code>renice</code> setzt den Wert auf 5, nicht um 5.</td>
+<td><a href="#renice">renice</a>, <a href="#prozessgruppen">Prozessgruppen (Ergänzung)</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: wer wie viel Rechenzeit bekommt</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Nice-Wert hat keinen eigenen Ablauf. Er greift an vier Stellen in den Lebenslauf eines Prozesses aus <a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#gesamtbild">103.5 › Das Gesamtbild</a> ein; jedes Kapitel danach nennt seine Stelle. Das Bild: ein Wert, zwei Schreiber, ein Leser.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 400" role="img" aria-label="In der Mitte der Nice-Wert, grün, Bereich minus 20 bis 19, Vorgabe 0. Links zwei Befehle, die ihn schreiben, orange: A, nice -n 19 befehl, beim Start; C, renice -n WERT -p PID oder die Taste r in top, im Lauf. Rechts der Scheduler, grau: B, er liest den Wert von selbst und teilt danach die Rechenzeit eines Prozessorkerns zu; das Ergebnis, gold, ist der Anteil an der Rechenzeit. Unten D, ps und top, orange: Sie zeigen den Wert in der Spalte NI, dazu die daraus gerechneten Zahlen PR und PRI. Ganz unten die sieben Schritte des Lebenslaufs aus 103.5: 1 Start, 2 vorn oder hinten, 3 umschalten, 4 beobachten, 5 Signal, 6 Abmelden, 7 Ende. A liegt auf Schritt 1, D auf Schritt 4, B und C gelten im ganzen Lauf.">
+<defs><marker id="pfeil1036gesamt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#C4CAD9">
+<text x="110" y="24">schreiben: du, mit einem Befehl</text>
+<text x="340" y="68">die eine Zahl</text>
+<text x="570" y="24">lesen: von selbst</text>
+</g>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="36" width="180" height="56" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="110" y="58">nice -n 19 befehl</text><text x="110" y="78" font-family="sans-serif" font-size="10" fill="#C4CAD9">A · beim Start</text>
+<rect x="20" y="126" width="180" height="56" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="110" y="148">renice -n WERT -p PID</text><text x="110" y="168" font-family="sans-serif" font-size="10" fill="#C4CAD9">C · im Lauf, auch Taste r in top</text>
+<rect x="250" y="80" width="180" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="340" y="102" font-family="sans-serif" font-size="13" font-weight="700">Nice-Wert (NI)</text><text x="340" y="122" font-size="10" fill="#C4CAD9">−20 … 19, Vorgabe 0</text>
+<rect x="480" y="36" width="180" height="56" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="570" y="58" font-family="sans-serif">Scheduler</text><text x="570" y="78" font-family="sans-serif" font-size="10" fill="#C4CAD9">B · liest ihn bei jedem Streit</text>
+<rect x="480" y="126" width="180" height="56" rx="6" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="570" y="148" font-family="sans-serif">Prozessorkern</text><text x="570" y="168" font-family="sans-serif" font-size="10" fill="#C4CAD9">Anteil an der Rechenzeit</text>
+<rect x="250" y="196" width="180" height="56" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="340" y="218">ps -o ni · top</text><text x="340" y="238" font-family="sans-serif" font-size="10" fill="#C4CAD9">D · zeigen ihn an</text>
+</g>
+<text x="340" y="270" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#C4CAD9">Spalte NI = der Wert · PR, PRI = daraus gerechnet</text>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1036gesamt)">
+<line x1="200" y1="70" x2="248" y2="100"/>
+<line x1="200" y1="150" x2="248" y2="118"/>
+<line x1="430" y1="100" x2="478" y2="70"/>
+<line x1="570" y1="92" x2="570" y2="124"/>
+<line x1="340" y1="136" x2="340" y2="194"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="580" y="112">teilt zu</text>
+<text x="348" y="170">wird angezeigt</text>
+</g>
+<text x="20" y="298" font-family="sans-serif" font-size="11" fill="#C4CAD9">Lebenslauf aus 103.5:</text>
+<path d="M113 318 L113 310 L567 310 L567 318" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="340" y="304" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#E8EDF5">im ganzen Lauf: B ständig, C beliebig oft</text>
+<g font-family="sans-serif" font-size="10" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="324" width="82" height="44" rx="5" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="61" y="342" font-size="12">1</text><text x="61" y="358">Start</text>
+<rect x="113" y="324" width="82" height="44" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="154" y="342" font-size="12">2</text><text x="154" y="358">vorn/hinten</text>
+<rect x="206" y="324" width="82" height="44" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="247" y="342" font-size="12">3</text><text x="247" y="358">umschalten</text>
+<rect x="299" y="324" width="82" height="44" rx="5" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="340" y="342" font-size="12">4</text><text x="340" y="358">beobachten</text>
+<rect x="392" y="324" width="82" height="44" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="433" y="342" font-size="12">5</text><text x="433" y="358">Signal</text>
+<rect x="485" y="324" width="82" height="44" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="526" y="342" font-size="12">6</text><text x="526" y="358">Abmelden</text>
+<rect x="578" y="324" width="82" height="44" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="619" y="342" font-size="12">7</text><text x="619" y="358">Ende</text>
+</g>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#E9AE93">
+<text x="61" y="388">A · nice</text>
+<text x="340" y="388">D · ps, top</text>
+</g>
+</svg>
+<figcaption>Ein Wert, zwei Schreiber, ein Leser. Rot: Befehle, die du aufrufst (A, C, D). Grün: der Wert, den sie setzen. Grau: der Scheduler liest ihn von selbst. Gold: das Ergebnis, der Anteil an der Rechenzeit. Unten liegen A und D auf den Schritten 1 und 4 aus 103.5; B und C gelten im ganzen Lauf.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Die Übersicht ordnet die Begriffe und nennt ihre Art vorn. Das Bild: Ein Prozessorkern ist eine Kreuzung, an der immer nur einer fahren kann.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Scheduler (scheduler)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Der Teil des Kernels, der die Rechenzeit der Prozessorkerne auf die Prozesse verteilt, die rechnen wollen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>wer von zwei rechnenden Programmen als Nächstes dran ist</dd></div><div><dt>Im Bild</dt><dd>regelt die Vorfahrt</dd></div><div><dt>Mehr in</dt><dd><a href="#nice-wert">Nice-Wert</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Prozessorkern (CPU core)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Wo gerechnet wird, immer nur für einen Prozess zugleich. Ein Prozessor (CPU) hat meist mehrere.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Kern 0</dd></div><div><dt>Im Bild</dt><dd>die Kreuzung</dd></div><div><dt>Mehr in</dt><dd><a href="#nice-wert">Nice-Wert</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Nice-Wert (niceness), Spalte <code>NI</code><span class="steckbrief-art">Zahl</span></p><p class="steckbrief-text">−20 bis 19, Vorgabe 0; „nice“ heißt „nett“. Je höher, desto netter: Wird es eng, bekommt der Prozess weniger Rechenzeit.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>NI 19</code> für eine Datensicherung</dd></div><div><dt>Im Bild</dt><dd>die Vorfahrtsregel</dd></div><div><dt>Mehr in</dt><dd><a href="#nice-wert">Nice-Wert</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Priorität (priority)<span class="steckbrief-art">Eigenschaft</span></p><p class="steckbrief-text">Der Vorrang beim Scheduler. Du stellst sie über den Nice-Wert ein: höherer Nice-Wert, weniger Vorrang.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Datenbank vor Komprimierung</dd></div><div><dt>Im Bild</dt><dd>die Vorfahrt</dd></div><div><dt>Mehr in</dt><dd><a href="#nice-wert">Nice-Wert</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Prioritätszahlen <code>PR</code>, <code>PRI</code><span class="steckbrief-art">Zahlen</span></p><p class="steckbrief-text">Rechnet der Kernel aus dem Nice-Wert; du setzt sie nicht. <code>PR</code> = 20 + NI in <code>top</code>, <code>PRI</code> = 80 + NI in <code>ps -l</code>. Kleiner = mehr Vorrang.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>PR 30</code> bei <code>NI 10</code></dd></div><div><dt>Mehr in</dt><dd><a href="#anzeigen">Anzeigen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>nice</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Startet einen Befehl mit verändertem Nice-Wert; ohne Zahl +10</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>nice -n 19 ./sicherung.sh</code></dd></div><div><dt>Mehr in</dt><dd><a href="#nice">nice</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Kindprozess (child process)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Ein Prozess, den ein anderer gestartet hat; erbt dessen Nice-Wert</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>die Programme, die <code>sicherung.sh</code> startet</dd></div><div><dt>Mehr in</dt><dd><a href="#nice">nice</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>renice</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Setzt den Nice-Wert eines laufenden Prozesses, absolut, über die PID</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>renice -n 15 -p 4711</code></dd></div><div><dt>Mehr in</dt><dd><a href="#renice">renice</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Taste <code>r</code> in <code>top</code><span class="steckbrief-art">Taste</span></p><p class="steckbrief-text">Dasselbe wie <code>renice</code>, aus <code>top</code> heraus</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>PID to renice</code></dd></div><div><dt>Mehr in</dt><dd><a href="#renice">renice</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">normaler Benutzer, root<span class="steckbrief-art">Konten</span></p><p class="steckbrief-text">Ein normaler Benutzer darf eigene Prozesse nur netter machen, root alles.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>von 15 zurück auf 3: <code>Permission denied</code></dd></div><div><dt>Mehr in</dt><dd><a href="#rechte">Rechte</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>N</code>, <code>&lt;</code> in <code>STAT</code><span class="steckbrief-art">Zustand</span></p><p class="steckbrief-text"><code>N</code> = Nice-Wert über 0, <code>&lt;</code> = unter 0</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>SN</code> bei <code>NI 15</code></dd></div><div><dt>Mehr in</dt><dd><a href="#anzeigen">Anzeigen</a></dd></div></dl></section></div>
+<p>Zwei Paare hält man leicht für dasselbe. <strong>Nice-Wert und Prioritätszahl:</strong> <code>NI</code> setzt man, <code>PR</code> und <code>PRI</code> rechnet der Kernel daraus; <code>renice</code> meldet <code>old priority … new priority</code>, meint aber den Nice-Wert. <strong>Höherer Nice-Wert und höhere Priorität</strong> sind Gegenteile; auch bei <code>PR</code> und <code>PRI</code> heißt eine größere Zahl weniger Vorrang.</p>
+<h3 id="ablauf">Der Ablauf: wo der Nice-Wert eingreift</h3>
+<p>Der Lebenslauf in 103.5 zählt die Schritte 1 bis 7. Damit die Nummern nicht durcheinandergeraten, heißen die vier Stellen hier A bis D:</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">A</span><div class="staffel-inhalt"><p class="staffel-wer">die Shell, mit <code>nice</code></p><p class="staffel-text">Der Prozess startet mit einem Nice-Wert: ohne <code>nice</code> 0, mit <code>nice</code> ein anderer, als normaler Benutzer nur ein höherer. Kindprozesse erben ihn von selbst.</p><dl class="steckbrief-fakten"><div><dt>In 103.5</dt><dd>Schritt 1, Start</dd></div><div><dt>Beispiel</dt><dd><code>nice -n 19 ./sicherung.sh</code></dd></div><div><dt>Mehr in</dt><dd><a href="#nice">nice</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">B</span><div class="staffel-inhalt"><p class="staffel-wer">der Scheduler</p><p class="staffel-text">Teilt die Rechenzeit zu, von selbst. Der Nice-Wert zählt nur, wenn mehrere Prozesse um denselben Prozessorkern streiten.</p><dl class="steckbrief-fakten"><div><dt>In 103.5</dt><dd>im ganzen Lauf</dd></div><div><dt>Beispiel</dt><dd><code>NI 0</code> bekommt fast alles, <code>NI 19</code> fast nichts</dd></div><div><dt>Mehr in</dt><dd><a href="#nice-wert">Nice-Wert</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">C</span><div class="staffel-inhalt"><p class="staffel-wer">du, mit <code>renice</code> oder Taste <code>r</code> in <code>top</code></p><p class="staffel-text">Ändert den Nice-Wert nachträglich, absolut; als normaler Benutzer nur nach oben</p><dl class="steckbrief-fakten"><div><dt>In 103.5</dt><dd>im ganzen Lauf</dd></div><div><dt>Beispiel</dt><dd><code>renice -n 15 -p 4711</code></dd></div><div><dt>Mehr in</dt><dd><a href="#renice">renice</a>, <a href="#rechte">Rechte</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">D</span><div class="staffel-inhalt"><p class="staffel-wer">du, mit <code>ps</code> oder <code>top</code></p><p class="staffel-text">Liest den Nice-Wert ab: Spalte <code>NI</code>, daneben <code>PR</code> bzw. <code>PRI</code></p><dl class="steckbrief-fakten"><div><dt>In 103.5</dt><dd>Schritt 4, beobachten</dd></div><div><dt>Beispiel</dt><dd><code>PR 27</code> bei <code>NI 7</code></dd></div><div><dt>Mehr in</dt><dd><a href="#anzeigen">Anzeigen</a></dd></div></dl></div></li></ol>
+<p>B läuft ständig. C und D wiederholen sich beliebig oft; im Alltag kommt D vor C: Erst siehst du in <code>top</code>, wer bremst, dann stufst du ihn zurück.</p>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NI</code> und <code>PR</code>, <code>PRI</code></td>
+<td>der Nice-Wert, den man setzt: −20 bis 19</td>
+<td>Prioritätszahlen, die der Kernel daraus rechnet: <code>PR</code> = 20 + NI, <code>PRI</code> = 80 + NI</td>
+</tr>
+<tr>
+<td><code>nice</code> und <code>renice</code></td>
+<td>beim Start (A): zählt die Zahl zum Wert der Shell dazu, ohne Zahl +10</td>
+<td>im Lauf (C): setzt den Wert eines laufenden Prozesses absolut, über die PID</td>
+</tr>
+<tr>
+<td><code>nice -10</code> und <code>renice -10</code></td>
+<td>+10: Der Strich leitet nur die Option ein</td>
+<td>−10: Die Zahl samt Vorzeichen ist der neue Wert (nur root)</td>
+</tr>
+<tr>
+<td><code>nice befehl</code> und <code>befehl</code></td>
+<td>Nice-Wert 10</td>
+<td>Nice-Wert 0, die Vorgabe</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>nice</code> beim Start (A) → der Scheduler gibt Vorfahrt nur bei Streit um einen Prozessorkern (B) → <code>renice</code> im Lauf, absolut; als Benutzer nur nach oben (C) → ablesen in <code>NI</code> (D). Höher = netter.</p>
+</blockquote>
+<h2 id="nice-wert" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Der Nice-Wert</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt B im <a href="#gesamtbild">Gesamtbild</a>: was der Scheduler mit dem Wert macht. Labor-Gang: <a href="a103_ue_06-prozess-prioritaeten-aendern.html">Übung 103.6.01</a>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Der <strong>Scheduler</strong> verteilt die Rechenzeit der Prozessorkerne auf die Prozesse, die rechnen wollen. Der <strong>Nice-Wert (niceness)</strong> beeinflusst, welchen Anteil ein Prozess dabei bekommt. Er reicht von <strong>−20</strong> (höchste Priorität, unfreundlich zu anderen) bis <strong>19</strong> (niedrigste Priorität, sehr nett). Ein Prozess, den man in einer normalen Shell startet, hat den Nice-Wert <strong>0</strong>.</p>
+</blockquote>
+<figure class="schema">
+<svg viewBox="0 0 640 170" role="img" aria-label="Skala der Nice-Werte von minus 20 links bis 19 rechts. Links: höchste Priorität, mehr CPU-Anteil, nur root. In der Mitte die 0 als Vorgabe. Rechts: niedrigste Priorität, weniger CPU-Anteil. Darunter: top zeigt PR gleich 20 plus NI, also 0 bis 39." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pn6" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#9fc4ff"/></marker></defs>
+<line x1="60" y1="60" x2="580" y2="60" stroke="#9fc4ff" stroke-width="2"/>
+<line x1="60" y1="50" x2="60" y2="70" stroke="#ffd98a" stroke-width="2"/>
+<line x1="334" y1="50" x2="334" y2="70" stroke="#ffd98a" stroke-width="2.4"/>
+<line x1="580" y1="50" x2="580" y2="70" stroke="#ffd98a" stroke-width="2"/>
+<text x="60" y="40" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#ffe9b8">−20</text>
+<text x="334" y="40" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#ffe9b8">0</text>
+<text x="580" y="40" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#ffe9b8">19</text>
+<text x="60" y="90" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#e8eefc">höchste Priorität</text>
+<text x="334" y="90" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#e8eefc">Vorgabe</text>
+<text x="580" y="90" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#e8eefc">niedrigste Priorität</text>
+<text x="190" y="112" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#ffd98a">negativ: nur root</text>
+<text x="460" y="112" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#9fc4ff">positiv: jeder für eigene Prozesse</text>
+<path d="M300 130 L100 130" stroke="#9fc4ff" stroke-width="1.4" marker-end="url(#pn6)"/>
+<text x="200" y="146" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#9fc4ff">mehr CPU-Anteil</text>
+<path d="M370 130 L560 130" stroke="#9fc4ff" stroke-width="1.4" marker-end="url(#pn6)"/>
+<text x="465" y="146" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#9fc4ff">weniger CPU-Anteil</text>
+<text x="320" y="166" text-anchor="middle" font-family="monospace" font-size="11" fill="#e8eefc">top: PR = 20 + NI  (0 … 39)   ·   ps -l: PRI = 80 + NI</text>
+</svg>
+<figcaption>Je höher der Nice-Wert, desto netter der Prozess zu anderen — und desto kleiner sein Anteil, wenn es eng wird.</figcaption>
+</figure>
+
+<p>Die Zahlenrichtung ist die erste Stolperfalle: <strong>Ein höherer Nice-Wert bedeutet eine niedrigere Priorität.</strong> Wer „die Priorität erhöhen“ liest, muss den Nice-Wert senken. Und der Wert wirkt nur, wenn mehrere Prozesse um denselben Prozessorkern streiten. Dann kommt der nettere Prozess seltener an die Reihe, nicht nie; wie selten, hängt vom Abstand der Nice-Werte ab. Ist ein Kern frei, rechnet auch ein Prozess mit 19 mit voller Leistung; den Versuch zeigt <a href="#nice">nice</a>.</p>
+<p><code>ps -o pid,ni,comm</code> zeigt den Nice-Wert in der Spalte <code>NI</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#ps">103.5 › ps</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 600 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 5</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -o pid,ni,comm</span></span>
+<span class="t-zeile t-aus">    PID  NI COMMAND</span>
+<span class="t-zeile t-aus">      2   0 bash</span>
+<span class="t-zeile t-aus">      5   0 sleep</span>
+<span class="t-zeile t-aus">      6   0 ps</span></code></pre></div>
+<p>Shell, <code>sleep</code> und <code>ps</code> haben die Vorgabe 0.</p>
+<!--lab kill %1-->
+
+<p><strong>Präemptiv, Echtzeit und normal (Plus).</strong> Linux ist <strong>präemptiv (preemptive)</strong>: Der Scheduler kann einem laufenden Prozess den Prozessorkern jederzeit entziehen, sobald ein wichtigerer rechnen will. Intern rechnet der Kernel mit einer <strong>statischen Priorität (static priority)</strong>; dort heißt eine kleinere Zahl mehr Vorrang:</p>
+<div class="legende"><div class="legende-kopf"><span>Art</span><span>statische Priorität</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding">Echtzeit (real-time): wenige Kernel-Prozesse und Spezialprogramme, immer vor allen normalen</div><div class="legende-text">0 bis 99 <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">normal: fast alle Programme; nur hier wirkt der Nice-Wert</div><div class="legende-text">100 bis 139, also 120 + Nice-Wert <span class="merker-plus">Plus</span></div></div></div>
+<p>Die 40 Nice-Werte von −20 bis 19 entsprechen den 40 Stufen 100 bis 139; Nice-Wert 0 ist 120. Woran man Echtzeitprozesse erkennt, steht unter <a href="#anzeigen">Anzeigen</a>.</p>
+<h2 id="nice" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Mit verändertem Nice-Wert starten: <code>nice</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt A im <a href="#gesamtbild">Gesamtbild</a>, in 103.5 der Schritt 1: Der Nice-Wert wird beim Start festgelegt. Labor-Gang: <a href="a103_ue_06-prozess-prioritaeten-aendern.html">Übungen 103.6.02, 103.6.04 und 103.6.05</a>.</p>
+<p><strong>Kurz vorweg.</strong> <code>nice</code> ist ein Vorsatz vor deinem Befehl und startet ihn mit einem anderen Nice-Wert. Alles, was dein Befehl startet, erbt diesen Wert. Im Alltag tippst du nur <code>nice -n 19 befehl</code>.</p>
+<p><strong><code>nice -n ZAHL befehl</code></strong> zählt die Zahl zum Nice-Wert der Shell dazu; ohne <code>-n</code> sind es 10. Ohne Befehl gibt <code>nice</code> nur den eigenen Nice-Wert aus. So zeigt ein zweites <code>nice</code> hinter dem ersten, welchen Wert ein gestarteter Befehl bekommt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nice</span></span>
+<span class="t-zeile t-aus">0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nice -n 5 nice</span></span>
+<span class="t-zeile t-aus">5</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nice -n 19 nice</span></span>
+<span class="t-zeile t-aus">19</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nice nice</span></span>
+<span class="t-zeile t-aus">10</span></code></pre></div>
+<ol>
+<li><code>nice</code> allein: der Wert der Shell, 0.</li>
+<li><code>nice -n 5 nice</code>: Das hintere <code>nice</code> startet mit 5.</li>
+<li><code>-n 19</code>: der höchste Wert.</li>
+<li><code>nice nice</code> ohne Zahl: +10, von 0 aus also 10.</li>
+</ol>
+<p><strong>Die alte Schreibweise.</strong> Statt <code>-n 5</code> darf man <code>-5</code> schreiben. Der Strich ist dabei nur der Optionsstrich, die Zahl ist positiv. Ein negativer Wert braucht deshalb zwei Striche: <code>nice --5</code> heißt −5.</p>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Nice-Wert des gestarteten Befehls, von 0 aus</span></div><div class="legende-zeile"><div class="legende-ding"><code>nice befehl</code></div><div class="legende-text"><strong>10</strong>; kurz für <code>nice -n 10 befehl</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>nice -n 5 befehl</code></div><div class="legende-text">5; die Form, die du tippst</div></div><div class="legende-zeile"><div class="legende-ding"><code>nice -5 befehl</code></div><div class="legende-text">ebenfalls <strong>5</strong>, alte Form; nur lesen können</div></div><div class="legende-zeile"><div class="legende-ding"><code>nice -n -5 befehl</code></div><div class="legende-text">−5 (nur root); die Form, die du tippst</div></div><div class="legende-zeile"><div class="legende-ding"><code>nice --5 befehl</code></div><div class="legende-text">ebenfalls <strong>−5</strong>, alte Form (nur root); nur lesen können</div></div></div>
+<p>Beide alten Formen im Versuch:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nice -5 nice</span></span>
+<span class="t-zeile t-aus">5</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nice --5 nice</span></span>
+<span class="t-zeile t-aus">nice: cannot set niceness: Permission denied</span>
+<span class="t-zeile t-aus">0</span></code></pre></div>
+<ol>
+<li><code>nice -5</code> heißt +5.</li>
+<li><code>nice --5</code> verlangt −5. Das darf ein normaler Benutzer nicht: <code>nice</code> meldet <code>Permission denied</code>, startet den Befehl aber trotzdem, mit unverändertem Wert 0.</li>
+</ol>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>nice -5</code> heißt <strong>plus</strong> 5, nicht minus 5. Das erste Zeichen ist nur der Optionsstrich. Minus 5 ist <code>nice --5</code> oder, eindeutiger, <code>nice -n -5</code>.</p>
+</blockquote>
+<p><strong>Was bringt das?</strong> Zwei rechnende <code>yes</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#auswaehlen-und-sortieren">103.5 › yes</a>), einer mit Nice-Wert 19, müssen sich einen Prozessorkern teilen; <code>taskset -c 0</code> bindet beide an Kern 0 (<a href="#nice-sonderfaelle">Ergänzung</a>). Nach zehn Sekunden zeigt <code>ps</code> zwei Zeiten; <code>-C yes</code> wählt die Prozesse namens <code>yes</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">taskset -c 0 yes &gt; /dev/null &amp;</span></span>
+<span class="t-zeile t-aus">[1] 13</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">taskset -c 0 nice -n 19 yes &gt; /dev/null &amp;</span></span>
+<span class="t-zeile t-aus">[2] 14</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 10</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -o pid,ni,etime,time,comm -C yes</span></span>
+<span class="t-zeile t-aus">    PID  NI     ELAPSED     TIME COMMAND</span>
+<span class="t-zeile t-aus">     13   0       00:13 00:00:12 yes</span>
+<span class="t-zeile t-aus">     14  19       00:12 00:00:00 yes</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Spalte</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>ELAPSED</code> (Feld <code>etime</code>)</div><div class="legende-text">Zeit seit dem Start</div></div><div class="legende-zeile"><div class="legende-ding"><code>TIME</code></div><div class="legende-text">Rechenzeit, die der Prozess davon bekommen hat</div></div></div>
+<p>Der Prozess mit 0 hat fast die ganze Zeit gerechnet, der mit 19 nicht einmal eine Sekunde: Er musste warten.</p>
+<!--lab kill %1 %2-->
+
+<p>Dasselbe auf zwei verschiedenen Prozessorkernen, 1 und 2:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">taskset -c 1 yes &gt; /dev/null &amp;</span></span>
+<span class="t-zeile t-aus">[1] 17</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">taskset -c 2 nice -n 19 yes &gt; /dev/null &amp;</span></span>
+<span class="t-zeile t-aus">[2] 18</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 10</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -o pid,ni,etime,time,comm -C yes</span></span>
+<span class="t-zeile t-aus">    PID  NI     ELAPSED     TIME COMMAND</span>
+<span class="t-zeile t-aus">     17   0       00:13 00:00:12 yes</span>
+<span class="t-zeile t-aus">     18  19       00:12 00:00:11 yes</span></code></pre></div>
+<p>Jetzt rechnen beide fast die ganze Zeit. Niemand streitet mit dem netten <code>yes</code> um seinen Kern, also bekommt er alles.</p>
+<!--lab kill %1 %2-->
+
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Links Versuch 1: zwei yes, eines mit Nice-Wert 0, eines mit nice -n 19 gestartet und Nice-Wert 19, beide mit taskset -c 0 an denselben Prozessorkern 0 gebunden, die Kreuzung. Nach zehn Sekunden hat das yes mit Nice-Wert 0 die Rechenzeit 00:00:12, das mit 19 die Rechenzeit 00:00:00. Rechts Versuch 2: dieselben zwei yes, aber jedes auf einem eigenen Prozessorkern, 1 und 2. Nach zehn Sekunden haben sie 00:00:12 und 00:00:11.">
+<defs><marker id="pfeil1036kern" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#E8EDF5">
+<text x="170" y="18">Versuch 1: ein Prozessorkern für beide</text>
+<text x="510" y="18">Versuch 2: je ein eigener Prozessorkern</text>
+</g>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E9AE93">
+<text x="250" y="38">nice -n 19</text>
+<text x="590" y="38">nice -n 19</text>
+</g>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="44" width="140" height="44" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="90" y="62">yes</text><text x="90" y="80" font-size="11" fill="#7FC8A9">NI 0</text>
+<rect x="180" y="44" width="140" height="44" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="250" y="62">yes</text><text x="250" y="80" font-size="11" fill="#7FC8A9">NI 19</text>
+<rect x="360" y="44" width="140" height="44" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="430" y="62">yes</text><text x="430" y="80" font-size="11" fill="#7FC8A9">NI 0</text>
+<rect x="520" y="44" width="140" height="44" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="590" y="62">yes</text><text x="590" y="80" font-size="11" fill="#7FC8A9">NI 19</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1036kern)">
+<line x1="90" y1="88" x2="148" y2="124"/>
+<line x1="250" y1="88" x2="192" y2="124"/>
+<line x1="430" y1="88" x2="430" y2="124"/>
+<line x1="590" y1="88" x2="590" y2="124"/>
+</g>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="126" width="300" height="46" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="170" y="145">Prozessorkern 0 (die Kreuzung)</text><text x="170" y="163" font-size="10" fill="#C4CAD9">taskset -c 0 bindet beide hierher</text>
+<rect x="360" y="126" width="140" height="46" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="430" y="145">Prozessorkern 1</text><text x="430" y="163" font-size="10" fill="#C4CAD9">taskset -c 1</text>
+<rect x="520" y="126" width="140" height="46" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="590" y="145">Prozessorkern 2</text><text x="590" y="163" font-size="10" fill="#C4CAD9">taskset -c 2</text>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="20" y="194">TIME nach zehn Sekunden</text>
+<text x="360" y="194">TIME nach zehn Sekunden</text>
+</g>
+<g font-family="monospace" font-size="11" fill="#7FC8A9">
+<text x="20" y="214">NI 0</text><text x="20" y="238">NI 19</text>
+<text x="360" y="214">NI 0</text><text x="360" y="238">NI 19</text>
+</g>
+<g stroke="#C9A24B" stroke-width="8">
+<line x1="60" y1="210" x2="240" y2="210"/>
+<line x1="60" y1="234" x2="62" y2="234"/>
+<line x1="400" y1="210" x2="580" y2="210"/>
+<line x1="400" y1="234" x2="565" y2="234"/>
+</g>
+<g font-family="monospace" font-size="11" fill="#E8EDF5">
+<text x="248" y="214">00:00:12</text><text x="248" y="238">00:00:00</text>
+<text x="588" y="214">00:00:12</text><text x="588" y="238">00:00:11</text>
+</g>
+</svg>
+<figcaption>Links streiten zwei yes um einen Prozessorkern: Der mit Nice-Wert 0 bekommt fast alles, der mit 19 fast nichts. Rechts hat jeder seinen eigenen Prozessorkern, und beide rechnen fast die ganze Zeit. Grün: der Nice-Wert, orange: der Befehl, der ihn setzt, gold: die Rechenzeit, die herauskommt.</figcaption>
+</figure>
+
+<p><strong>Der Nice-Wert vererbt sich.</strong> Ein Kindprozess bekommt den Nice-Wert seines Elternprozesses mit. Im Kasten spielt <code>bash -c</code> ein Skript: Es startet eine neue Shell für eine einzige Befehlszeile (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#umgebung">103.1 › Umgebung</a>). Diese startet <code>sleep</code> im Hintergrund und dann <code>ps</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nice -n 10 bash -c 'sleep 300 &amp; ps -o pid,ppid,ni,comm'</span></span>
+<span class="t-zeile t-aus">    PID    PPID  NI COMMAND</span>
+<span class="t-zeile t-aus">      2       1   0 bash</span>
+<span class="t-zeile t-aus">     21       2  10 bash</span>
+<span class="t-zeile t-aus">     22      21  10 sleep</span>
+<span class="t-zeile t-aus">     23      21  10 ps</span></code></pre></div>
+<p>Die erste Zeile ist deine Shell mit 0. Die neue <code>bash</code> hat 10, ihre Kinder <code>sleep</code> und <code>ps</code> ebenfalls, obwohl dort kein <code>nice</code> steht. Deshalb genügt <code>nice -n 19 ./sicherung.sh</code>: Jedes Programm darin ist ebenso nett.</p>
+<!--lab pkill -f 'sleep 300'-->
+
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>nice</code> ohne Zahl = +10. <code>nice -n 5</code> und <code>nice -5</code> = +5, <code>nice -n -5</code> und <code>nice --5</code> = −5. Kindprozesse erben den Wert.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="nice-sonderfaelle"><code>nice</code>: Sonderfälle <span class="merker-erg">Ergänzung</span></h3>
+<p><code>nice</code> <strong>addiert</strong> seinen Wert zum aktuellen Nice-Wert, mit <code>-n</code> genauso wie ohne Zahl. Da der aktuelle Wert fast immer 0 ist, ergibt die Angabe in der Praxis das Ergebnis. Dass addiert wird, sieht man erst, wenn ein <code>nice</code> im anderen läuft. Werte außerhalb des Bereichs begrenzt <code>nice</code> auf −20 bzw. 19:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nice -n 5 nice -n 3 nice</span></span>
+<span class="t-zeile t-aus">8</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nice -n 30 nice</span></span>
+<span class="t-zeile t-aus">19</span></code></pre></div>
+<p><code>taskset -c 0 befehl</code> bindet einen Befehl an den Prozessorkern 0. Normalerweise verteilt der Scheduler die Prozesse frei auf alle Kerne. Für den Nice-Wert brauchst du <code>taskset</code> nicht; oben erzwingt es nur den Streit.</p>
+</section><h2 id="renice" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Laufende Prozesse ändern: <code>renice</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Läuft der Prozess schon, ist es für <code>nice</code> zu spät. Nachsteuern im Lauf ist Schritt C im <a href="#gesamtbild">Gesamtbild</a>. Labor-Gang: <a href="a103_ue_06-prozess-prioritaeten-aendern.html">Übungen 103.6.03, 103.6.06 und 103.6.07</a>.</p>
+<p><strong>Kurz vorweg.</strong> <code>renice</code> setzt den Nice-Wert eines laufenden Prozesses: absolut, also <strong>auf</strong> die Zahl, und über seine PID. Du tippst <code>renice -n WERT -p PID</code>; die PID findest du in <code>top</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#top">103.5 › top</a>) oder mit <code>pgrep name</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#pgrep">103.5 › pgrep</a>). Die Taste <code>r</code> in <code>top</code> tut dasselbe.</p>
+<p><code>-n</code> gibt den neuen Wert an, <code>-p</code> (<em>process</em>) den Prozess. Im Kasten liefert <code>$!</code> die PID:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 600 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 27</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">renice -n 5 -p $!</span></span>
+<span class="t-zeile t-aus">27 (process ID) old priority 0, new priority 5</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -o pid,ni,comm -p $!</span></span>
+<span class="t-zeile t-aus">    PID  NI COMMAND</span>
+<span class="t-zeile t-aus">     27   5 sleep</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">renice -n 12 -p $!</span></span>
+<span class="t-zeile t-aus">27 (process ID) old priority 5, new priority 12</span></code></pre></div>
+<ol>
+<li><code>renice</code> meldet alten und neuen Wert: <code>old priority 0, new priority 5</code>. Mit <code>priority</code> meint es den Nice-Wert, nicht <code>PR</code> oder <code>PRI</code>.</li>
+<li><code>ps</code> bestätigt: <code>NI</code> ist jetzt 5.</li>
+<li><code>renice -n 12</code> setzt den Wert <strong>auf</strong> 12, nicht um 12 höher.</li>
+</ol>
+<p>Die Kurzform lässt <code>-n</code> und <code>-p</code> weg: <code>renice 15 PID</code> meint dasselbe wie <code>renice -n 15 -p PID</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">renice 15 $!</span></span>
+<span class="t-zeile t-aus">27 (process ID) old priority 12, new priority 15</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>renice -n 10 -p 1234</code></div><div class="legende-text">Prozess 1234 auf Nice-Wert 10 setzen; die Form, die du tippst</div></div><div class="legende-zeile"><div class="legende-ding"><code>renice 10 1234</code></div><div class="legende-text">dasselbe, Kurzform; nur lesen können</div></div><div class="legende-zeile"><div class="legende-ding"><code>renice -n 10 -p 1234 1240</code></div><div class="legende-text">mehrere Prozesse</div></div><div class="legende-zeile"><div class="legende-ding"><code>renice -10 -p 1234</code></div><div class="legende-text">Kurzform mit <strong>negativem</strong> Wert: −10 (nur root)</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>renice -n 10 -u BENUTZER</code></div><div class="legende-text">alle Prozesse dieses Benutzers (<em>user</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>renice -n 10 -g 900</code></div><div class="legende-text">alle Prozesse der Prozessgruppe 900 (<em>group</em>): zusammengehörige Prozesse, etwa die Glieder einer Pipeline; eine Nummer, keine Benutzergruppe (<a href="#prozessgruppen">mehr</a>) <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Bei <code>nice</code> und <code>renice</code> bedeutet dieselbe Schreibweise Gegensätzliches. <code>nice -10</code> ist +10, weil der Strich nur die Option einleitet. <code>renice -10 -p 1234</code> ist −10, weil die Zahl samt Vorzeichen der neue Wert ist.</p>
+</blockquote>
+<p><strong>Keine Jobnummern.</strong> <code>renice</code> ist ein eigenes Programm, kein Befehl der Shell. Jobnummern wie <code>%1</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#jobsteuerung">103.5 › Jobsteuerung</a>) versteht es deshalb nicht. Die PID liefern <code>$!</code>, <code>jobs -l</code> oder <code>pgrep</code>; <code>$(…)</code> setzt die Ausgabe von <code>pgrep</code> ein (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#befehlssubstitution">103.4 › Befehlssubstitution</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">renice -n 16 -p %1</span></span>
+<span class="t-zeile t-aus">renice: bad process ID value: %1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">renice -n 16 -p $(pgrep -x sleep)</span></span>
+<span class="t-zeile t-aus">27 (process ID) old priority 15, new priority 16</span></code></pre></div>
+<!--lab kill %1-->
+
+<p><strong>In <code>top</code></strong> heißt dieselbe Funktion Taste <strong><code>r</code></strong> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#top">103.5 › top</a>). <code>top</code> fragt zuerst nach der PID; Enter übernimmt den obersten Prozess der Liste:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">PID to renice [default pid = 1]
+</pre></div>
+<p>Dann fragt es nach dem neuen Wert, hier für einen <code>sleep</code> mit PID 5:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">Renice PID 5 to value
+</pre></div>
+<p>Nach Eingabe von <code>7</code> zeigt die Liste für den <code>sleep</code> <code>NI</code> 7 und <code>PR</code> 27 (Ausschnitt):</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      2 anna      20   0    7540   3596   3076 S   0.0   0.1   0:00.00 bash
+      5 anna      27   7    5624   1504   1404 S   0.0   0.0   0:00.00 sleep
+</pre></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>renice -n WERT -p PID</code> setzt einen absoluten Nice-Wert für laufende Prozesse; <code>-u</code> trifft alle Prozesse eines Benutzers. In <code>top</code> heißt dieselbe Funktion <code>r</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="prozessgruppen"><code>renice</code>: Prozessgruppen und POSIX <span class="merker-erg">Ergänzung</span></h3>
+<p><strong>Prozessgruppen.</strong> Eine <strong>Prozessgruppe (process group)</strong> fasst zusammengehörige Prozesse unter einer Nummer zusammen, etwa alle Glieder einer Pipeline. In einer interaktiven Shell bildet jeder Job eine eigene Gruppe; ihre Nummer ist die PID seines ersten Prozesses. <code>ps</code> zeigt sie in der Spalte <code>PGID</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 600 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 35</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -o pid,pgid,comm</span></span>
+<span class="t-zeile t-aus">    PID    PGID COMMAND</span>
+<span class="t-zeile t-aus">      2       2 bash</span>
+<span class="t-zeile t-aus">     35      35 sleep</span>
+<span class="t-zeile t-aus">     36      36 ps</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">renice -n 4 -g $!</span></span>
+<span class="t-zeile t-aus">35 (process group ID) old priority 0, new priority 4</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">renice +5 -g users</span></span>
+<span class="t-zeile t-aus">renice: bad process group ID value: users</span></code></pre></div>
+<ol>
+<li><code>sleep</code> bildet die Gruppe mit seiner eigenen PID als Nummer.</li>
+<li><code>renice -g</code> setzt alle Prozesse dieser Gruppe und meldet <code>process group ID</code>.</li>
+<li><code>-g</code> erwartet eine <strong>Nummer</strong>. Der Name einer Benutzergruppe wie <code>users</code> wird abgelehnt. Das <code>+</code> vor der 5 ändert nichts: Auch <code>+5</code> ist ein absoluter Wert.</li>
+</ol>
+<!--lab kill %1-->
+
+<p><strong>POSIX.</strong> Der POSIX-Standard beschreibt <code>renice -n</code> als <strong>relative</strong> Änderung. Die Linux-Fassung aus util-linux setzt den Wert dagegen absolut. In der Laborumgebung (util-linux 2.37) gilt das ohne Ausnahme: Auch mit gesetzter Variable <code>POSIXLY_CORRECT</code> bleibt der Wert absolut, und eine Option <code>--relative</code> gibt es nicht. Die aktuelle Handbuchseite von util-linux nennt beides: <code>--relative</code>, und mit <code>POSIXLY_CORRECT</code> rechnet <code>-n</code> relativ. ⚠️ vor Einsatz verifizieren: <code>renice --version</code> und <code>renice --relative 1 -p $$</code> auf <code>lpic-deb</code> (Stand 23.11.2026). Für die Prüfung gilt: <code>renice</code> setzt den angegebenen Wert.</p>
+</section><h2 id="rechte" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Wer darf was: Rechte</span></h2>
+<p><strong>Wo wir stehen.</strong> Beim Start (Schritt A) und beim Nachsteuern (Schritt C) im <a href="#gesamtbild">Gesamtbild</a> gelten dieselben Rechte. Labor-Gang: <a href="a103_ue_06-prozess-prioritaeten-aendern.html">Übungen 103.6.03 und 103.6.08</a>.</p>
+<p><strong>Kurz vorweg.</strong> Für <code>nice</code>, <code>renice</code> und die Taste <code>r</code> in <code>top</code> gilt eine Regel: Als normaler Benutzer darfst du den Nice-Wert eigener Prozesse nur erhöhen. Alles andere braucht root. Dafür stellst du <code>sudo</code> vor den Befehl; <code>sudo befehl</code> führt einen einzelnen Befehl als root aus (Lernziel 110.1, kurz erklärt in <a href="a102_lt_01-festplattenaufteilung-planen.html#worum-geht-es">102.1 › Worum geht es?</a>).</p>
+<p>Die Regel ist bewusst einseitig. Netter machen schadet niemandem. Bevorzugen darf nur root, sonst würde jeder seine Programme nach vorn drängeln.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Aktion</th>
+<th>normaler Benutzer</th>
+<th>root</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eigenen Prozess mit positivem Wert starten (<code>nice -n 10</code>)</td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>negativen Wert vergeben (<code>nice -n -5</code>, <code>renice -n -5</code>)</td>
+<td><strong>nein</strong></td>
+<td>ja</td>
+</tr>
+<tr>
+<td>Wert eines eigenen Prozesses <strong>erhöhen</strong> (5 → 12)</td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>Wert eines eigenen Prozesses <strong>senken</strong> (12 → 3), auch zurück auf 0</td>
+<td><strong>nein</strong></td>
+<td>ja</td>
+</tr>
+<tr>
+<td>Prozesse anderer Benutzer ändern</td>
+<td><strong>nein</strong></td>
+<td>ja</td>
+</tr>
+</tbody>
+</table></div>
+<p>Der Versuch als normaler Benutzer:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 600 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 39</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">renice -n 15 -p $!</span></span>
+<span class="t-zeile t-aus">39 (process ID) old priority 0, new priority 15</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">renice -n 3 -p $!</span></span>
+<span class="t-zeile t-aus">renice: failed to set priority for 39 (process ID): Permission denied</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">renice -n 0 -p $!</span></span>
+<span class="t-zeile t-aus">renice: failed to set priority for 39 (process ID): Permission denied</span></code></pre></div>
+<p>Hochsetzen auf 15 klappt. Der Weg zurück auf 3 oder 0 endet mit <code>Permission denied</code>, auch über die Taste <code>r</code> in <code>top</code>. Wer einen Prozess versehentlich auf 19 gesetzt hat, braucht deshalb root oder startet den Prozess neu.</p>
+<p>Als root geht beides: <code>sudo renice -n 0 -p PID</code> setzt zurück, <code>sudo nice -n -5 befehl</code> startet mit negativem Wert. ⚠️ vor Einsatz verifizieren: beide <code>sudo</code>-Aufrufe in <code>lpic-deb</code> ausführen (Stand 27.11.2026).</p>
+<!--lab kill %1-->
+
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Kein Unterschied. <code>nice</code> stammt in beiden Familien aus GNU coreutils, <code>renice</code> aus util-linux; Wertebereich, Vorgaben und Rechte sind gleich.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Netter machen darf jeder (nur nach oben, nur eigene Prozesse). Bevorzugen und zurücksetzen darf nur root.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="ausnahmen-ueber-limits-conf-ergaenzung">Ausnahmen über <code>limits.conf</code> <span class="merker-erg">Ergänzung</span></h3>
+<p>Der Systemverwalter kann einzelnen Benutzern oder Gruppen erlauben, den Nice-Wert bis zu einer Grenze zu senken. Das regelt der Eintrag <code>nice</code> in <code>/etc/security/limits.conf</code> (Lernziel 110.1). Die Grenze der aktuellen Shell zeigt <code>ulimit -e</code>; 0 heißt: keine Ausnahme.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ulimit -e</span></span>
+<span class="t-zeile t-aus">0</span></code></pre></div>
+</section><h2 id="anzeigen" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Prioritäten anzeigen mit <code>ps</code> und <code>top</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt D im <a href="#gesamtbild">Gesamtbild</a>, in 103.5 der Schritt 4, das Beobachten. Labor-Gang: <a href="a103_ue_06-prozess-prioritaeten-aendern.html">Übung 103.6.06</a>.</p>
+<p><strong>Kurz vorweg.</strong> Du liest eine Zahl ab: den Nice-Wert in der Spalte <strong><code>NI</code></strong>. Alles andere ist daraus gerechnet oder etwas anderes:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Werkzeug</th>
+<th>Spalte</th>
+<th>bei Nice 0</th>
+<th>bei Nice 15</th>
+<th>Umrechnung</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>top</code></td>
+<td><code>NI</code></td>
+<td>0</td>
+<td>15</td>
+<td>der Nice-Wert selbst</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td><code>PR</code></td>
+<td>20</td>
+<td>35</td>
+<td>20 + NI</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>ps -o ni</code>, <code>ps -l</code></td>
+<td><code>NI</code></td>
+<td>0</td>
+<td>15</td>
+<td>der Nice-Wert selbst</td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ps -l</code>, <code>ps -el</code>, <code>ps -Al</code></td>
+<td><code>PRI</code></td>
+<td>80</td>
+<td>95</td>
+<td>80 + NI</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ps aux</code>, <code>ps -o stat</code></td>
+<td><code>STAT</code></td>
+<td>—</td>
+<td>Zusatz <code>N</code></td>
+<td><code>N</code> bei NI &gt; 0, <code>&lt;</code> bei NI &lt; 0</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>top</code>, Kopfzeile <code>%Cpu(s)</code></td>
+<td><code>ni</code></td>
+<td>—</td>
+<td>—</td>
+<td><strong>kein</strong> Nice-Wert: der Anteil der Rechenzeit in Prozent, der auf Prozesse mit erhöhtem Nice-Wert entfällt</td>
+<td>Plus</td>
+</tr>
+<tr class="erg-stoff erg-zeile">
+<td><code>ps -o pri</code></td>
+<td><code>PRI</code></td>
+<td>19</td>
+<td>4</td>
+<td>19 − NI; hier heißt eine <strong>größere</strong> Zahl mehr Vorrang</td>
+<td>Ergänzung</td>
+</tr>
+<tr class="erg-stoff erg-zeile">
+<td><code>/proc/PID/sched</code></td>
+<td>Zeile <code>prio</code></td>
+<td>120</td>
+<td>135</td>
+<td>120 + NI, die statische Priorität</td>
+<td>Ergänzung</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Gleiche Namen, verschiedene Dinge.</strong> <code>NI</code> ist der Nice-Wert eines Prozesses, <code>ni</code> in <code>%Cpu(s)</code> ein Prozentanteil. Und <code>PRI</code> bei <code>ps -l</code> zählt anders als <code>PRI</code> bei <code>ps -o pri</code> (<a href="#weitere-anzeigen-ergaenzung">Weitere Anzeigen</a>).</p>
+<figure class="schema">
+<svg viewBox="0 0 680 305" role="img" aria-label="Fünf Skalen übereinander, alle nach dem Nice-Wert ausgerichtet. Oben grün der Nice-Wert NI von minus 20 über 0 und 10 bis 19. Darunter grau, gleich gerichtet: PR in top von 0 über 20 und 30 bis 39, also 20 plus NI; PRI in ps -l von 60 über 80 und 90 bis 99, also 80 plus NI; die statische Priorität im Kernel von 100 über 120 und 130 bis 139, also 120 plus NI. Ganz unten gestrichelt, Ergänzung: PRI bei ps -o pri von 39 über 19 und 9 bis 0, also 19 minus NI, gegenläufig. Zwei senkrechte Linien markieren die Vorgabe NI 0 und das Beispiel NI 10. Ein Pfeil nach links: mehr Vorrang; nach rechts: weniger Vorrang.">
+<defs><marker id="pfeil1036skala" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="10" text-anchor="middle" fill="#C4CAD9">
+<text x="436" y="20">Vorgabe</text>
+<text x="548" y="20">Beispiel: NI 10</text>
+</g>
+<g stroke="#5E6A80" stroke-width="1" stroke-dasharray="3 3">
+<line x1="436" y1="60" x2="436" y2="80"/><line x1="436" y1="110" x2="436" y2="130"/><line x1="436" y1="160" x2="436" y2="180"/><line x1="436" y1="210" x2="436" y2="230"/>
+<line x1="548" y1="60" x2="548" y2="80"/><line x1="548" y1="110" x2="548" y2="130"/><line x1="548" y1="160" x2="548" y2="180"/><line x1="548" y1="210" x2="548" y2="230"/>
+</g>
+<line x1="210" y1="54" x2="650" y2="54" stroke="#7FC8A9" stroke-width="2"/>
+<g stroke="#C4CAD9" stroke-width="1.5">
+<line x1="210" y1="104" x2="650" y2="104"/>
+<line x1="210" y1="154" x2="650" y2="154"/>
+<line x1="210" y1="204" x2="650" y2="204"/>
+<line x1="210" y1="254" x2="650" y2="254" stroke-dasharray="5 4"/>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5">
+<line x1="210" y1="50" x2="210" y2="58"/><line x1="436" y1="50" x2="436" y2="58"/><line x1="548" y1="50" x2="548" y2="58"/><line x1="650" y1="50" x2="650" y2="58"/>
+<line x1="210" y1="100" x2="210" y2="108"/><line x1="436" y1="100" x2="436" y2="108"/><line x1="548" y1="100" x2="548" y2="108"/><line x1="650" y1="100" x2="650" y2="108"/>
+<line x1="210" y1="150" x2="210" y2="158"/><line x1="436" y1="150" x2="436" y2="158"/><line x1="548" y1="150" x2="548" y2="158"/><line x1="650" y1="150" x2="650" y2="158"/>
+<line x1="210" y1="200" x2="210" y2="208"/><line x1="436" y1="200" x2="436" y2="208"/><line x1="548" y1="200" x2="548" y2="208"/><line x1="650" y1="200" x2="650" y2="208"/>
+<line x1="210" y1="250" x2="210" y2="258"/><line x1="436" y1="250" x2="436" y2="258"/><line x1="548" y1="250" x2="548" y2="258"/><line x1="650" y1="250" x2="650" y2="258"/>
+</g>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="210" y="44" fill="#7FC8A9">−20</text><text x="436" y="44" fill="#7FC8A9">0</text><text x="548" y="44" fill="#7FC8A9">10</text><text x="650" y="44" fill="#7FC8A9">19</text>
+<text x="210" y="94">0</text><text x="436" y="94">20</text><text x="548" y="94">30</text><text x="650" y="94">39</text>
+<text x="210" y="144">60</text><text x="436" y="144">80</text><text x="548" y="144">90</text><text x="650" y="144">99</text>
+<text x="210" y="194">100</text><text x="436" y="194">120</text><text x="548" y="194">130</text><text x="650" y="194">139</text>
+<text x="210" y="244">39</text><text x="436" y="244">19</text><text x="548" y="244">9</text><text x="650" y="244">0</text>
+</g>
+<g font-family="monospace" font-size="12" fill="#E8EDF5">
+<text x="20" y="50" fill="#7FC8A9">NI</text>
+<text x="20" y="100">PR in top</text>
+<text x="20" y="150">PRI in ps -l</text>
+<text x="20" y="200" font-family="sans-serif">statische Priorität</text>
+<text x="20" y="250">PRI bei ps -o pri</text>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="20" y="64">Nice-Wert, setzt du</text>
+<text x="20" y="114">= 20 + NI</text>
+<text x="20" y="164">= 80 + NI</text>
+<text x="20" y="214">= 120 + NI, im Kernel</text>
+<text x="20" y="264">= 19 − NI · Ergänzung</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1036skala)">
+<line x1="420" y1="292" x2="214" y2="292"/>
+<line x1="452" y1="292" x2="646" y2="292"/>
+</g>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<text x="318" y="285">mehr Vorrang</text>
+<text x="548" y="285">weniger Vorrang</text>
+</g>
+</svg>
+<figcaption>Grün: der Nice-Wert, den du setzt. Grau: daraus gerechnet. In den durchgezogenen Skalen steht links die kleinere Zahl; nur die gestrichelte Skala von ps -o pri läuft andersherum. Links ist überall mehr Vorrang.</figcaption>
+</figure>
+
+<p><code>ps -l</code> (<em>long</em>) zeigt die lange Liste mit <code>PRI</code> und <code>NI</code>; <code>ps -el</code> oder <code>ps -Al</code> dasselbe für alle Prozesse (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#ps">103.5 › ps</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nice -n 15 sleep 700 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 43</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -l</span></span>
+<span class="t-zeile t-aus">F S   UID     PID    PPID  C PRI  NI ADDR SZ WCHAN  TTY          TIME CMD</span>
+<span class="t-zeile t-aus">0 S  1041       2       1  0  80   0 -  1950 do_wai pts/0    00:00:00 bash</span>
+<span class="t-zeile t-aus">0 S  1041      43       2  0  95  15 -  1406 hrtime pts/0    00:00:00 sleep</span>
+<span class="t-zeile t-aus">0 R  1041      44       2  0  80   0 -  2465 -      pts/0    00:00:00 ps</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -o pid,ni,stat,comm -p $!</span></span>
+<span class="t-zeile t-aus">    PID  NI STAT COMMAND</span>
+<span class="t-zeile t-aus">     43  15 SN   sleep</span></code></pre></div>
+<ol>
+<li>In <code>ps -l</code> hat der <code>sleep</code> <code>PRI 95</code> und <code>NI 15</code>; die Shell hat <code>PRI 80</code> und <code>NI 0</code>.</li>
+<li>In <code>STAT</code> zeigt das <code>N</code> hinter dem <code>S</code>: Dieser Prozess läuft mit niedriger Priorität.</li>
+</ol>
+<!--lab kill %1-->
+
+<p>In <code>top</code> stehen <code>PR</code> und <code>NI</code> nebeneinander, wie im Beispiel zur Taste <code>r</code>: <code>PR 27</code> bei <code>NI 7</code>.</p>
+<p><strong>Echtzeitprozesse erkennen (Plus).</strong> Echtzeitprozesse haben keinen Nice-Wert. <code>top</code> zeigt bei ihnen in <code>PR</code> eine negative Zahl oder <code>rt</code> (höchste Echtzeitpriorität). <code>ps -el</code> zeigt einen <code>PRI</code> bis hinab zu −40 und in <code>NI</code> ein <code>-</code>. Auf einem echten System sind das etwa die Kernel-Prozesse <code>migration/0</code>. ⚠️ vor Einsatz verifizieren: <code>ps -el</code> und <code>top</code> auf <code>lpic-deb</code> ansehen — in der Laborumgebung sind keine Echtzeitprozesse sichtbar, und Echtzeit setzen darf nur root (Stand 23.11.2026).</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>NI</code> = Nice-Wert. <code>PR</code> in <code>top</code> = 20 + NI, <code>PRI</code> in <code>ps -l</code> = 80 + NI; bei beiden heißt kleiner = mehr Vorrang. <code>N</code> in <code>STAT</code> = nett, <code>&lt;</code> = bevorzugt; <code>rt</code> in <code>PR</code> = Echtzeit.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-anzeigen-ergaenzung">Weitere Anzeigen <span class="merker-erg">Ergänzung</span></h3>
+<p><strong>Die statische Priorität selbst</strong> steht in der Datei <code>/proc/PID/sched</code>, Zeile <code>prio</code>. Unter <code>/proc</code> stellt der Kernel für jeden Prozess ein Verzeichnis mit seiner PID als Namen bereit, voller Angaben über ihn. <code>grep</code> zeigt nur die Zeilen, die ein Wort enthalten (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nice -n 10 sleep 300 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 46</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep prio /proc/$!/sched</span></span>
+<span class="t-zeile t-aus">prio                                         :                  130</span></code></pre></div>
+<p>Nice-Wert 10 ergibt die statische Priorität 130 = 120 + 10.</p>
+<p><strong><code>ps -o pri</code></strong> zeigt noch eine Skala: 19 − NI. Die Spalte heißt auch hier <code>PRI</code>, aber eine größere Zahl heißt mehr Vorrang. Derselbe Prozess mit Nice-Wert 10 steht dort mit 9:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -o pid,ni,pri,cls,comm -p $!</span></span>
+<span class="t-zeile t-aus">    PID  NI PRI CLS COMMAND</span>
+<span class="t-zeile t-aus">     46  10   9  TS sleep</span></code></pre></div>
+<p><code>cls</code> zeigt die Art der Planung (<em>scheduling class</em>): <code>TS</code> für einen normalen Prozess, <code>FF</code> und <code>RR</code> für Echtzeit.</p>
+<p><strong>Andere Feldnamen.</strong> Für <code>%cpu</code> und <code>%mem</code> versteht <code>ps</code> auch die Namen <code>pcpu</code> und <code>pmem</code>, etwa <code>ps -el --sort=pcpu</code>.</p>
+<!--lab kill %1-->
+
+<p><strong><code>ionice</code>.</strong> Was der Nice-Wert für die CPU ist, ist <code>ionice</code> für Plattenzugriffe. <code>ionice -c 3 befehl</code> startet einen Befehl in der Klasse <em>idle</em>: Er darf die Platte nur benutzen, wenn sonst niemand zugreift. Das wirkt nur, wenn der Kernel für die Platte einen Planer mit Prioritäten benutzt (BFQ); in virtuellen Maschinen und bei SSDs ist das oft nicht so. <code>ionice -p PID</code> zeigt die Klasse eines laufenden Prozesses:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ionice -c 3 sleep 300 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 49</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ionice -p $!</span></span>
+<span class="t-zeile t-aus">idle</span></code></pre></div>
+<!--lab kill %1-->
+
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>„Priorität erhöhen“ mit „Nice-Wert erhöhen“ verwechseln.</strong> — Ein höherer Nice-Wert senkt die Priorität.</li>
+<li><strong><code>nice -5</code> für minus 5 halten.</strong> — Es ist plus 5; minus 5 ist <code>nice --5</code> oder <code>nice -n -5</code>.</li>
+<li><strong>Die Vorgabe von <code>nice</code> für 0 halten.</strong> — Ohne Zahl erhöht <code>nice</code> um 10; 0 ist die Vorgabe beim normalen Start.</li>
+<li><strong><code>renice</code> als relative Änderung lesen.</strong> — <code>renice -n 5</code> setzt den Wert <strong>auf</strong> 5, nicht <strong>um</strong> 5 höher.</li>
+<li><strong><code>renice -10 -p PID</code> für +10 halten.</strong> — Die Zahl samt Vorzeichen ist der neue Wert: −10, nur als root erlaubt.</li>
+<li><strong>Als normaler Benutzer zurücksetzen wollen.</strong> — Nach <code>renice -n 15</code> ist der Weg zurück auf 0 versperrt: <code>Permission denied</code>.</li>
+<li><strong><code>renice %1</code>.</strong> — <code>renice</code> kennt keine Jobnummern; die PID kommt aus <code>$!</code>, <code>jobs -l</code> oder <code>pgrep</code>.</li>
+<li><strong><code>renice -g users</code> für „alle Prozesse der Gruppe users“ halten.</strong> — <code>-g</code> erwartet die Nummer einer Prozessgruppe; für einen Benutzer gibt es <code>-u</code>.</li>
+<li><strong>Wunder von <code>nice</code> erwarten.</strong> — Bei freien Prozessorkernen bekommt auch ein Prozess mit Nice-Wert 19 die volle Leistung.</li>
+<li><strong><code>PR</code> und <code>NI</code> verwechseln.</strong> — <code>top</code> zeigt bei Nice-Wert 10 <code>PR 30</code>; den Nice-Wert zeigt <code>NI</code>.</li>
+<li><strong><code>ni</code> in <code>%Cpu(s)</code> für einen Nice-Wert halten.</strong> — Es ist ein Anteil der Rechenzeit in Prozent.</li>
+<li class="erg-stoff erg-punkt"><strong>Gegen eine langsame Platte auf den Nice-Wert setzen.</strong> — Er regelt nur die CPU; für Plattenzugriffe gibt es <code>ionice</code>. <span class="merker-erg">Ergänzung</span></li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a> am Anfang, die Fallen auch unter <a href="#typische-fehler">Typische Fehler</a>. Dazu zwei Sätze:</p>
+<ul>
+<li><strong>Drei Zahlen:</strong> Nice-Wert −20 bis 19, Vorgabe 0, <code>nice</code> ohne Zahl +10.</li>
+<li><strong>Zwei Vorzeichen:</strong> <code>nice -10</code> ist +10, <code>renice -10 -p PID</code> ist −10.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Prozesse erzeugen, überwachen und beenden</div></a><a class="blatt blatt--weiter" href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Textdateien mit regulären Ausdrücken durchsuchen</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: wer wie viel Rechenzeit bekommt</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: wo der Nice-Wert eingreift</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#nice-wert">Der Nice-Wert</a><a href="#nice">Mit verändertem Nice-Wert starten: nice</a><a href="#renice">Laufende Prozesse ändern: renice</a><a href="#rechte">Wer darf was: Rechte</a><a href="#anzeigen">Prioritäten anzeigen mit ps und top</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Vorfahrt statt Tempo</b><span>Der Nice-Wert regelt nur, wer bei Streit um denselben Prozessorkern öfter rechnen darf.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Skala −20 bis 19</b><span>Vorgabe 0, höher = netter = weniger CPU-Anteil.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Starten mit <code>nice</code></b><span>ohne Zahl +10, <code>-n</code> gibt den Wert an; Kinder erben ihn.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Ändern mit <code>renice</code></b><span>absoluter Wert für PIDs, Benutzer (<code>-u</code>) oder Prozessgruppen (<code>-g</code>).</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Rechte</b><span>Jeder darf eigene Prozesse netter machen; senken und negativ setzen darf nur root.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Ablesen</b><span><code>NI</code> ist der Nice-Wert, <code>PR</code>/<code>PRI</code> sind daraus gerechnete Prioritätszahlen.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Nice-Wert</div><div class="legende-text">„niceness, −20 bis 19, Vorgabe 0"</div></div><div class="legende-zeile"><div class="legende-ding"><code>nice befehl</code></div><div class="legende-text">„erhöht den Nice-Wert um 10, von 0 aus also 10"</div></div><div class="legende-zeile"><div class="legende-ding"><code>nice -n -10</code></div><div class="legende-text">„höhere Priorität, nur root"</div></div><div class="legende-zeile"><div class="legende-ding"><code>renice</code></div><div class="legende-text">„Priorität eines laufenden Prozesses ändern"</div></div><div class="legende-zeile"><div class="legende-ding"><code>renice -u</code></div><div class="legende-text">„alle Prozesse eines Benutzers"</div></div><div class="legende-zeile"><div class="legende-ding"><code>renice -g</code></div><div class="legende-text">„alle Prozesse einer Prozessgruppe"</div></div><div class="legende-zeile"><div class="legende-ding"><code>NI</code> / <code>PR</code></div><div class="legende-text">„Nice-Wert / Priorität in <code>top</code>"</div></div><div class="legende-zeile"><div class="legende-ding">Taste <code>r</code> in <code>top</code></div><div class="legende-text">„renice aus <code>top</code> heraus"</div></div><div class="legende-zeile"><div class="legende-ding"><code>STAT</code> mit <code>N</code></div><div class="legende-text">„läuft mit niedriger Priorität"</div></div><div class="legende-zeile"><div class="legende-ding"><code>rt</code> in Spalte <code>PR</code></div><div class="legende-text">„Echtzeitprozess"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

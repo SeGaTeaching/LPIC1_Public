@@ -1,0 +1,1385 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-5)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Textströme mit Filtern verarbeiten · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_103.html">Bereich 103</a><span>›</span>Textströme mit Filtern verarbeiten</nav><p class="auftakt-etikett">Lerntext · Bereich 103</p><h1 class="auftakt-titel">Textströme mit Filtern verarbeiten</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>103.2 Textströme mit Filtern verarbeiten (cat · less · head · tail · nl · wc · sort · uniq · cut · paste · tr · sed · split · od · md5sum · sha256sum · sha512sum · zcat · bzcat · xzcat)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>2</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>13 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 103: GNU- und Unix-Befehle</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 103</div><a href="../Bereich_103.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html" class="hier">Textströme mit Filtern verarbeiten</a><a href="a103_lt_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_lt_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_lt_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_lt_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ka_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ka_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ka_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ka_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ka_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ka_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ka_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ka_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ue_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ue_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ue_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ue_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ue_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">16</span></summary><div class="nav-gruppe-inhalt"><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level1.html">Auf der Kommandozeile arbeiten – Level 1</a><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level2.html">Auf der Kommandozeile arbeiten – Level 2</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level1.html">Textströme mit Filtern verarbeiten – Level 1</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level2.html">Textströme mit Filtern verarbeiten – Level 2</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level1.html">Grundlegende Dateiverwaltung – Level 1</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level2.html">Grundlegende Dateiverwaltung – Level 2</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level1.html">Streams, Pipes und Umleitungen – Level 1</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level2.html">Streams, Pipes und Umleitungen – Level 2</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level1.html">Prozesse erzeugen, überwachen und beenden – Level 1</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level2.html">Prozesse erzeugen, überwachen und beenden – Level 2</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level1.html">Prozess-Prioritäten ändern – Level 1</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level2.html">Prozess-Prioritäten ändern – Level 2</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level1.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 1</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level2.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 2</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level1.html">Grundlegende Dateibearbeitung – Level 1</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level2.html">Grundlegende Dateibearbeitung – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#filter">Was ein Filter ist</a></li><li><a href="#ansehen">Dateien ansehen: less und komprimierte Dateien</a></li><li><a href="#head-tail-nl">Anfang, Ende, Nummern: head, tail, nl</a></li><li><a href="#wc-sort-uniq">Zählen, sortieren, entdoppeln: wc, sort, uniq</a></li><li><a href="#cut-paste-tr">Spalten und Zeichen: cut, paste, tr</a></li><li><a href="#sed">sed: Text im Strom ersetzen</a></li><li><a href="#split-od">Zerlegen und hineinschauen: split und od</a></li><li><a href="#pruefsummen">Prüfsummen: md5sum, sha256sum, sha512sum</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Auf einem Linux-System steckt fast alles Wichtige in Textdateien: Einstellungen, Protokolle (logs), Benutzerlisten. Ein Protokoll hat schnell Hunderttausende Zeilen. Dafür gibt es <strong>Filter</strong>: kleine Programme, von denen jedes eine Sache gut kann. Man schaltet sie hintereinander, und jeder reicht seinen Text an den nächsten weiter.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>erklären, was ein Filter ist, und Filter mit Pipe und Umleitung verbinden — <a href="#filter">Filter</a>, <a href="#pipe">Pipe</a></li>
+<li>Dateien ausgeben und ansehen, auch komprimierte: <code>cat</code>, <code>less</code>, <code>zcat</code>, <code>bzcat</code>, <code>xzcat</code> — <a href="#cat-dateien-ausgeben">cat</a>, <a href="#ansehen">Ansehen</a></li>
+<li>Anfang und Ende zeigen, einer wachsenden Datei folgen, Zeilen nummerieren: <code>head</code>, <code>tail</code>, <code>nl</code> — <a href="#head-tail-nl">head, tail, nl</a></li>
+<li>Zeilen zählen, sortieren und Wiederholungen zählen: <code>wc</code>, <code>sort</code>, <code>uniq</code> — <a href="#wc-sort-uniq">wc, sort, uniq</a></li>
+<li>Felder ausschneiden, Dateien nebeneinandersetzen, Zeichen ersetzen: <code>cut</code>, <code>paste</code>, <code>tr</code> — <a href="#cut-paste-tr">cut, paste, tr</a></li>
+<li>mit <code>sed</code> Text ersetzen und Zeilen löschen — <a href="#sed">sed</a></li>
+<li>Dateien mit <code>split</code> zerlegen und mit <code>od</code> Byte für Byte ansehen — <a href="#split-od">split, od</a></li>
+<li>Prüfsummen berechnen und prüfen: <code>md5sum</code>, <code>sha256sum</code>, <code>sha512sum</code> — <a href="#pruefsummen">Prüfsummen</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit einem gewöhnlichen Konto <code>BENUTZER</code>. Die Beispiele arbeiten mit kleinen Dateien, vor allem <code>mitarbeiter.csv</code>, einer Liste mit vier Spalten. Die Terminal-Kästen zeigen echte Ausgaben einer kleinen <strong>Laborumgebung</strong>.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<p>Gemeint ist immer dasselbe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>eine Distribution mit GNU coreutils und GNU sed</td>
+<td>eine kleine Ubuntu-Umgebung mit coreutils 8.32 und GNU sed 4.8; die Übungen laufen auf der Debian-Maschine <code>lpic-deb</code></td>
+</tr>
+<tr>
+<td>Konto</td>
+<td><code>BENUTZER</code></td>
+<td><code>anna</code></td>
+</tr>
+<tr>
+<td>Arbeitsverzeichnis</td>
+<td>beliebig</td>
+<td><code>~/lerntext102</code>; der Name gehört zu 103.2, nicht zu Bereich 102</td>
+</tr>
+<tr>
+<td>Beispieldateien</td>
+<td><code>mitarbeiter.csv</code>, <code>namen.txt</code>, <code>abt.txt</code>, <code>nummern.txt</code>, <code>luecken.txt</code>, <code>text.txt.gz</code> und Verwandte</td>
+<td>dieselben, angelegt von <code>labor-setup.sh 103.2</code> oder vom Block am Anfang der Übungen</td>
+</tr>
+<tr>
+<td>wachsendes Protokoll</td>
+<td>ein Dienst schreibt in seine Datei unter <code>/var/log</code></td>
+<td>ein zweites Terminal hängt mit <code>echo … &gt;&gt;</code> Zeilen an</td>
+</tr>
+<tr>
+<td>Datei mit Windows-Zeilenenden</td>
+<td>kommt von einem Windows-Rechner</td>
+<td><code>echo -e</code> baut sie nach</td>
+</tr>
+<tr>
+<td>Datei mit <code>sed -i</code> ändern, Prüfdatei</td>
+<td>die echte Datei; die Prüfdatei liefert der Absender</td>
+<td>eine Kopie, damit <code>mitarbeiter.csv</code> gleich bleibt; die Prüfdatei legst du selbst an</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> stehen in den <a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Übungen</a>: komprimiert lesen, einem Protokoll beim Wachsen zusehen, <code>sed -i</code> an einer Kopie, Windows-Zeilenenden finden, eine Datei zerlegen, eine Prüfsumme festhalten und nachprüfen. Ihr Anfang legt alle Beispieldateien an.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, eine Option oder eine Taste tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a103_ka_02-textstroeme-mit-filtern-verarbeiten.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Tasten und Eingaben · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Ausgabe oder Datei</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ausgabe von <code>wc datei</code></td>
+<td>Zeilen, Wörter, Bytes, dann der Dateiname; aus einer Pipe ohne Namen</td>
+<td><a href="#wc">wc</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Ausgabe von <code>nl</code></td>
+<td>eine Nummer vor jeder nicht leeren Zeile</td>
+<td><a href="#nl">nl</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Ausgabe von <code>uniq -c</code></td>
+<td>vor jeder Zeile, wie oft sie vorkam</td>
+<td><a href="#uniq">uniq</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Teile von <code>split</code></td>
+<td>Präfix + Endung: ohne Präfix <code>xaa</code>, <code>xab</code> …</td>
+<td><a href="#split">split</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Ausgabe von <code>od</code></td>
+<td>die Bytes, in der Vorgabe als Oktalzahlen</td>
+<td><a href="#od">od</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Zahl am Zeilenanfang bei <code>od</code></td>
+<td>Position des ersten Bytes, in Bytes gezählt und oktal geschrieben</td>
+<td><a href="#od">od</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Ausgabe von <code>sha256sum datei</code></td>
+<td>Prüfsumme in Hexadezimalziffern, zwei Leerzeichen, Dateiname</td>
+<td><a href="#pruefsummen">Prüfsummen</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>Prüfdatei, etwa <code>SHA256SUMS</code></td>
+<td>je Zeile Prüfsumme und Dateiname; der Name der Prüfdatei ist frei</td>
+<td><a href="#pruefen-mit-c">Prüfen mit -c</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>datei.bak</code> nach <code>sed -i.bak</code></td>
+<td>die alte Fassung der Datei</td>
+<td><a href="#sed-i">sed -i</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cat datei</code> · <code>cat datei1 datei2</code></td>
+<td>Datei ausgeben · Dateien hintereinander ausgeben</td>
+<td><a href="#cat-dateien-ausgeben">cat</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>befehl1 | befehl2</code></td>
+<td>Pipe: die Ausgabe von <code>befehl1</code> wird die Eingabe von <code>befehl2</code></td>
+<td><a href="#pipe">Pipe</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>&gt; datei</code> · <code>&gt;&gt; datei</code> · <code>&lt; datei</code></td>
+<td>in die Datei schreiben (überschreibt) · anhängen · Datei als Standardeingabe lesen</td>
+<td><a href="#pipe">Pipe</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>less datei</code></td>
+<td>Pager: Text bildschirmweise anzeigen</td>
+<td><a href="#less">less</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>zcat</code> · <code>bzcat</code> · <code>xzcat</code></td>
+<td><code>.gz</code> · <code>.bz2</code> · <code>.xz</code> lesbar ausgeben, ohne zu entpacken</td>
+<td><a href="#zcat">zcat</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>head datei</code> · <code>tail datei</code></td>
+<td>die ersten · letzten zehn Zeilen</td>
+<td><a href="#head-tail">head, tail</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>head -n N</code> · <code>tail -n N</code></td>
+<td>die ersten · letzten <code>N</code> Zeilen</td>
+<td><a href="#head-tail">head, tail</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>tail -f datei</code></td>
+<td>offen bleiben und neue Zeilen zeigen; Ende mit Strg+C</td>
+<td><a href="#head-tail">head, tail</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>nl datei</code></td>
+<td>nicht leere Zeilen nummerieren</td>
+<td><a href="#nl">nl</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>wc datei</code></td>
+<td>Zeilen, Wörter und Bytes zählen</td>
+<td><a href="#wc">wc</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>wc -l</code> · <code>wc -c</code></td>
+<td>nur Zeilen · nur Bytes</td>
+<td><a href="#wc">wc</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>sort datei</code></td>
+<td>Zeilen sortieren, Zeichen für Zeichen</td>
+<td><a href="#sort">sort</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sort -n</code> · <code>sort -u</code></td>
+<td>nach Zahlenwert · jede Zeile einmal, wie <code>sort | uniq</code></td>
+<td><a href="#sort">sort</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>uniq</code></td>
+<td>benachbarte gleiche Zeilen zu einer zusammenfassen</td>
+<td><a href="#uniq">uniq</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>uniq -c</code></td>
+<td>die Anzahl voranstellen</td>
+<td><a href="#uniq">uniq</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>cut</code></td>
+<td>Felder oder Zeichen aus jeder Zeile; Vorgabe-Trennzeichen Tabulator</td>
+<td><a href="#cut">cut</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>cut -d ';' -f 1,3</code> · <code>-f 2-4</code> · <code>cut -c 1-3</code></td>
+<td>Trennzeichen und Felder, als Liste oder Bereich · Zeichenpositionen</td>
+<td><a href="#cut">cut</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>paste datei1 datei2</code></td>
+<td>Zeilen nebeneinander, Tabulator dazwischen</td>
+<td><a href="#paste">paste</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>paste -d ';'</code></td>
+<td>anderes Trennzeichen</td>
+<td><a href="#paste">paste</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>tr 'MENGE1' 'MENGE2' &lt; datei</code></td>
+<td>Zeichen ersetzen; liest nur die Standardeingabe</td>
+<td><a href="#tr">tr</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>tr -d 'MENGE'</code> · <code>tr -s 'MENGE'</code> · <code>'\n'</code>, <code>'\t'</code></td>
+<td>Zeichen löschen · Wiederholungen zusammenfassen · Zeilenumbruch, Tabulator</td>
+<td><a href="#tr">tr</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>sed 's/alt/neu/'</code> · <code>sed 's/alt/neu/g'</code></td>
+<td>ersten Treffer je Zeile · alle Treffer ersetzen</td>
+<td><a href="#sed">sed</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>sed '/muster/d'</code></td>
+<td>passende Zeilen löschen</td>
+<td><a href="#adressen">Adressen</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sed '1d'</code> · <code>'2,4d'</code> · <code>'$d'</code></td>
+<td>Adressen: Zeile 1 · Zeilen 2 bis 4 · letzte Zeile</td>
+<td><a href="#adressen">Adressen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sed -n '/muster/p'</code></td>
+<td>nur die passenden Zeilen ausgeben</td>
+<td><a href="#adressen">Adressen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sed -e '…' -e '…'</code></td>
+<td>mehrere sed-Befehle in einem Aufruf</td>
+<td><a href="#sed-i">sed -i</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sed -i</code> · <code>sed -i.bak</code></td>
+<td>in die Datei schreiben · vorher als <code>datei.bak</code> sichern</td>
+<td><a href="#sed-i">sed -i</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>split datei</code></td>
+<td>in Teile zu 1000 Zeilen zerlegen: <code>xaa</code>, <code>xab</code> …</td>
+<td><a href="#split">split</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>split -l N datei PRÄFIX</code> · <code>split -d</code></td>
+<td><code>N</code> Zeilen je Teil · Ziffern als Endung</td>
+<td><a href="#split">split</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>od datei</code></td>
+<td>Bytes als Oktalzahlen zeigen</td>
+<td><a href="#od">od</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>od -c</code> · <code>od -x</code> · <code>od -An</code></td>
+<td>als Zeichen · hexadezimal · ohne Positionsangabe</td>
+<td><a href="#od">od</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>md5sum</code> · <code>sha256sum</code> · <code>sha512sum</code></td>
+<td>Prüfsumme berechnen</td>
+<td><a href="#pruefsummen">Prüfsummen</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sha256sum datei &gt; datei.sha256</code></td>
+<td>Prüfdatei anlegen</td>
+<td><a href="#pruefen-mit-c">Prüfen mit -c</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sha256sum -c datei.sha256</code></td>
+<td>nachrechnen: <code>OK</code> oder <code>FAILED</code></td>
+<td><a href="#pruefen-mit-c">Prüfen mit -c</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tasten und Eingaben</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>wirkt</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strg+D am Zeilenanfang · Strg+C</td>
+<td>Ende der Eingabe von der Tastatur · Abbruch</td>
+<td><a href="#cat-dateien-ausgeben">cat</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>less</code>: ↑ · ↓</td>
+<td>eine Zeile zurück · vor</td>
+<td><a href="#less">less</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>less</code>: <code>q</code></td>
+<td>beenden</td>
+<td><a href="#less">less</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>less</code>: <code>/wort</code> · <code>?wort</code></td>
+<td>vorwärts · rückwärts suchen</td>
+<td><a href="#less">less</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>less</code>: <code>n</code> · <code>N</code></td>
+<td>nächster Treffer · Treffer in der Gegenrichtung</td>
+<td><a href="#less">less</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ein Filter ändert die Datei nicht</td>
+<td>einzige Ausnahme hier: <code>sed -i</code></td>
+<td><a href="#filter">Filter</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>drei Wege, einem Filter Text zu geben</td>
+<td><code>befehl datei</code> · <code>befehl &lt; datei</code> · <code>cat datei | befehl</code></td>
+<td><a href="#pipe">Pipe</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>zehn Zeilen</td>
+<td>Vorgabe von <code>head</code> und <code>tail</code></td>
+<td><a href="#head-tail">head, tail</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Zeichen für Zeichen</td>
+<td>ohne <code>-n</code> sortiert <code>sort</code> <code>10</code> vor <code>2</code></td>
+<td><a href="#sort">sort</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>uniq</code> sieht nur Nachbarn</td>
+<td>erst <code>sort</code>, dann <code>uniq</code></td>
+<td><a href="#uniq">uniq</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Tabulator als Vorgabe</td>
+<td>Trennzeichen bei <code>cut</code> und <code>paste</code></td>
+<td><a href="#cut">cut</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>split</code> ohne Option</td>
+<td>1000 Zeilen je Teil, Präfix <code>x</code>, Endung <code>aa</code>, <code>ab</code> …</td>
+<td><a href="#split">split</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Länge der Prüfsumme</td>
+<td><code>md5sum</code> 32 · <code>sha256sum</code> 64 · <code>sha512sum</code> 128 Hexadezimalziffern</td>
+<td><a href="#pruefsummen">Prüfsummen</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-c</code> je Befehl</td>
+<td><code>wc</code> Bytes · <code>cut</code> Zeichenposition · <code>od</code> Zeichen · <code>uniq</code> Anzahl · <code>sha256sum</code> prüfen</td>
+<td><a href="#wc">wc</a>, <a href="#cut">cut</a>, <a href="#od">od</a>, <a href="#uniq">uniq</a>, <a href="#pruefen-mit-c">Prüfen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-d</code> je Befehl</td>
+<td><code>cut</code>, <code>paste</code> Trennzeichen · <code>tr</code> löschen · <code>split</code> Ziffern</td>
+<td><a href="#cut">cut</a>, <a href="#tr">tr</a>, <a href="#split">split</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-n</code> je Befehl</td>
+<td><code>head</code>, <code>tail</code> Anzahl · <code>sort</code> Zahlenwert · <code>sed</code> automatische Ausgabe aus</td>
+<td><a href="#head-tail">head, tail</a>, <a href="#sort">sort</a>, <a href="#adressen">Adressen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>-f</code> je Befehl</td>
+<td><code>cut</code> Feld · <code>tail</code> folgen</td>
+<td><a href="#cut">cut</a>, <a href="#head-tail">head, tail</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>cut</code> ohne <code>-d</code></strong> — trennt am Tabulator; in einer Semikolon-Datei kommt jede Zeile ganz heraus.</li>
+<li><strong><code>;</code> ohne Anführungszeichen</strong> — <code>cut -d ; -f 1</code> liest die Shell als zwei Befehle.</li>
+<li><strong><code>uniq</code> ohne <code>sort</code></strong> — fasst nur benachbarte Wiederholungen zusammen.</li>
+<li><strong><code>tr</code> mit Dateinamen</strong> — <code>tr</code> liest nur die Standardeingabe: <code>tr 'a' 'A' &lt; datei</code>.</li>
+<li><strong><code>cat datei.gz</code></strong> — Zeichensalat; richtig sind <code>zcat</code>, <code>bzcat</code>, <code>xzcat</code>.</li>
+<li><strong><code>&gt;</code> statt <code>&gt;&gt;</code></strong> — überschreibt ohne Rückfrage.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wc</code> zählt ohne Option die Wörter, oder: die Zeichen.</td>
+<td>Ohne Option gibt <code>wc</code> drei Zahlen aus: Zeilen, Wörter und Bytes.</td>
+<td><a href="#wc">wc</a></td>
+</tr>
+<tr>
+<td><code>s/alt/neu/</code> ersetzt jedes Vorkommen.</td>
+<td>Nur den ersten Treffer je Zeile; alle mit <code>s/alt/neu/g</code>.</td>
+<td><a href="#sed">sed</a></td>
+</tr>
+<tr>
+<td>In <code>sed -n '$p'</code> ist <code>$</code> ein regulärer Ausdruck für die letzte Zeile.</td>
+<td><code>$</code> ist hier eine Adresse: die letzte Zeile. Als regulärer Ausdruck hieße <code>$</code> Zeilenende. Mehrere <code>-e</code> geben in der Reihenfolge der Datei aus.</td>
+<td><a href="#adressen">Adressen</a>, <a href="#sed-i">sed -i</a></td>
+</tr>
+<tr>
+<td><code>od</code> beginnt jede Zeile mit einem Byte-Offset „von acht Bits“.</td>
+<td>Links steht die Position in Bytes, oktal geschrieben; eine Zeile fasst 16 Bytes.</td>
+<td><a href="#od">od</a></td>
+</tr>
+<tr>
+<td><code>nl</code> zeigt die Zahl der Zeilen.</td>
+<td><code>nl</code> nummeriert nur und lässt leere Zeilen aus; Zeilen zählt <code>wc -l</code>.</td>
+<td><a href="#nl">nl</a></td>
+</tr>
+<tr>
+<td><code>uniq</code> gibt nur die Zeilen aus, die sich nicht wiederholen.</td>
+<td><code>uniq</code> fasst benachbarte gleiche Zeilen zu einer zusammen; eine wiederholte Zeile erscheint einmal.</td>
+<td><a href="#uniq">uniq</a></td>
+</tr>
+<tr>
+<td><code>cut -f 9,3</code> liefert erst Feld 9, dann Feld 3.</td>
+<td><code>cut</code> gibt Felder immer in der Reihenfolge der Zeile aus.</td>
+<td><a href="#cut-reihenfolge">cut (Ergänzung)</a></td>
+</tr>
+<tr>
+<td>Der Text hinter <code>-i</code> ist der Name der Sicherungsdatei.</td>
+<td>Er ist eine Endung: <code>sed -i.bak … datei</code> sichert nach <code>datei.bak</code>.</td>
+<td><a href="#sed-i">sed -i</a></td>
+</tr>
+<tr>
+<td>Die Eingabe von der Tastatur beendet man mit Strg+C.</td>
+<td>Strg+C bricht ab. Das Ende der Eingabe meldet Strg+D am Anfang einer Zeile.</td>
+<td><a href="#cat-dateien-ausgeben">cat</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="filter" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Was ein Filter ist</span></h2>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>Filter</strong> (filter) ist ein Programm, das Text liest — aus einer Datei oder von der Standardeingabe —, ihn verarbeitet und das Ergebnis auf die Standardausgabe schreibt. Die Eingabedatei bleibt dabei unverändert.</p>
+</blockquote>
+<figure class="schema">
+<svg viewBox="0 0 640 190" role="img" aria-label="Ein Filter liest aus einer Datei oder von der Standardeingabe, verarbeitet den Textstrom und schreibt ihn auf die Standardausgabe; die Eingabedatei bleibt unverändert." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pf2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#9fc4ff"/></marker></defs>
+<rect x="24" y="36" width="130" height="50" rx="8" fill="none" stroke="#9fc4ff" stroke-width="1.6"/>
+<text x="89" y="60" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#e8eefc">Datei</text>
+<text x="89" y="77" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#9fc4ff">bleibt unverändert</text>
+<rect x="24" y="106" width="130" height="44" rx="8" fill="none" stroke="#9fc4ff" stroke-width="1.6"/>
+<text x="89" y="133" text-anchor="middle" font-family="monospace" font-size="12" fill="#e8eefc">stdin</text>
+<rect x="246" y="66" width="150" height="58" rx="8" fill="none" stroke="#ffd98a" stroke-width="2.2"/>
+<text x="321" y="90" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffe9b8">Filter</text>
+<text x="321" y="109" text-anchor="middle" font-family="monospace" font-size="11" fill="#ffd98a">sort · cut · tr · sed</text>
+<rect x="488" y="66" width="128" height="58" rx="8" fill="none" stroke="#9fc4ff" stroke-width="1.6"/>
+<text x="552" y="90" text-anchor="middle" font-family="monospace" font-size="12" fill="#e8eefc">stdout</text>
+<text x="552" y="109" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#9fc4ff">Bildschirm oder Pipe</text>
+<path d="M154 61 L200 61 L200 86 L244 86" fill="none" stroke="#9fc4ff" stroke-width="1.8" marker-end="url(#pf2)"/>
+<path d="M154 128 L200 128 L200 104 L244 104" fill="none" stroke="#9fc4ff" stroke-width="1.8" marker-end="url(#pf2)"/>
+<path d="M396 95 L486 95" stroke="#9fc4ff" stroke-width="1.8" marker-end="url(#pf2)"/>
+<text x="320" y="176" text-anchor="middle" font-family="sans-serif" font-size="12" font-style="italic" fill="#9fc4ff">Ein Filter verändert den Strom, nicht die Quelle.</text>
+</svg>
+<figcaption>Dateiname oder Standardeingabe hinein — das Ergebnis geht auf die Standardausgabe.</figcaption>
+</figure>
+
+<p>Die <strong>Standardeingabe</strong> (standard input, stdin) ist im Normalfall die Tastatur, die <strong>Standardausgabe</strong> (standard output, stdout) der Bildschirm. Text, der so von Programm zu Programm fließt, heißt <strong>Textstrom</strong> (stream). Mehr zu den Kanälen: <a href="a103_lt_04-streams-pipes-und-umleitungen.html#kanaele">103.4 › Standardkanäle</a>.</p>
+<h3 id="cat-dateien-ausgeben"><code>cat</code>: Dateien ausgeben</h3>
+<p>Der einfachste Filter ist <strong><code>cat</code></strong>. Er gibt eine Datei unverändert aus:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat mitarbeiter.csv</span></span>
+<span class="t-zeile t-aus">Name;Abteilung;Ort;Jahr</span>
+<span class="t-zeile t-aus">Anna Meier;IT;Berlin;2019</span>
+<span class="t-zeile t-aus">Bernd Schulz;Vertrieb;Hamburg;2021</span>
+<span class="t-zeile t-aus">Clara Weber;IT;Muenchen;2020</span>
+<span class="t-zeile t-aus">David Klein;Vertrieb;Berlin;2018</span>
+<span class="t-zeile t-aus">Eva Gross;Personal;Hamburg;2022</span>
+<span class="t-zeile t-aus">Felix Meier;IT;Berlin;2023</span>
+<span class="t-zeile t-aus">Greta Bauer;Personal;Muenchen;2019</span>
+<span class="t-zeile t-aus">Hans Meier;Vertrieb;Hamburg;2020</span></code></pre></div>
+<p>Jede Zeile beschreibt eine Person. Die Teile einer Zeile heißen <strong>Felder</strong> (fields). Zwischen ihnen steht ein <strong>Trennzeichen</strong> (delimiter), hier das Semikolon. Die erste Zeile ist eine Kopfzeile mit den Spaltennamen. So eine Datei heißt CSV-Datei (comma-separated values), auch wenn das Trennzeichen kein Komma ist.</p>
+<p>Bekommt <code>cat</code> mehrere Dateien, gibt es sie hintereinander aus. Daher der Name: <em>concatenate</em>, „aneinanderhängen“. Im zweiten Aufruf setzt <code>-n</code> vor jede Zeile ihre Nummer; die nächsten Kästen zeigen damit, welcher Text ankommt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat namen.txt abt.txt</span></span>
+<span class="t-zeile t-aus">Anna</span>
+<span class="t-zeile t-aus">Bernd</span>
+<span class="t-zeile t-aus">Clara</span>
+<span class="t-zeile t-aus">IT</span>
+<span class="t-zeile t-aus">Vertrieb</span>
+<span class="t-zeile t-aus">IT</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat -n namen.txt</span></span>
+<span class="t-zeile t-aus">     1  Anna</span>
+<span class="t-zeile t-aus">     2  Bernd</span>
+<span class="t-zeile t-aus">     3  Clara</span></code></pre></div>
+<p>Ohne Dateinamen liest <code>cat</code> von der Standardeingabe: Es gibt jede getippte Zeile nach Enter wieder aus. Strg+D am Anfang einer Zeile beendet die Eingabe, Strg+C bricht ab.</p>
+<h3 id="pipe">Filter verbinden: Pipe und Umleitung</h3>
+<p>Vier Zeichen der Shell verbinden Befehle und Dateien; ausführlich in <a href="a103_lt_04-streams-pipes-und-umleitungen.html#pipe">103.4 › Pipes</a>. Der senkrechte Strich <code>|</code> heißt <strong>Pipe</strong> (Rohr). Die Ausgabe des ersten Befehls fließt als Standardeingabe in den zweiten:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat namen.txt | cat -n</span></span>
+<span class="t-zeile t-aus">     1  Anna</span>
+<span class="t-zeile t-aus">     2  Bernd</span>
+<span class="t-zeile t-aus">     3  Clara</span></code></pre></div>
+<p>Das zweite <code>cat</code> bekommt die Namen über die Pipe und nummeriert sie.</p>
+<p>Statt auf den Bildschirm kann die Ausgabe auch in eine Datei gehen. <code>echo -e</code> deutet <code>\n</code> als Zeilenumbruch (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#echo">103.1 › echo</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'eins\nzwei' &gt; zahlen.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat zahlen.txt</span></span>
+<span class="t-zeile t-aus">eins</span>
+<span class="t-zeile t-aus">zwei</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo drei &gt;&gt; zahlen.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat zahlen.txt</span></span>
+<span class="t-zeile t-aus">eins</span>
+<span class="t-zeile t-aus">zwei</span>
+<span class="t-zeile t-aus">drei</span></code></pre></div>
+<p><code>&gt;</code> schreibt in <code>zahlen.txt</code>, deshalb erscheint nichts. <code>&gt;&gt;</code> hängt eine Zeile an; danach hat die Datei drei Zeilen. Umgekehrt macht <code>&lt;</code> eine Datei zur Standardeingabe:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat -n &lt; zahlen.txt</span></span>
+<span class="t-zeile t-aus">     1  eins</span>
+<span class="t-zeile t-aus">     2  zwei</span>
+<span class="t-zeile t-aus">     3  drei</span></code></pre></div>
+<p><code>cat -n</code> bekommt den Inhalt, ohne den Dateinamen zu kennen.</p>
+<div class="legende"><div class="legende-kopf"><span>Zeichen</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>befehl1 | befehl2</code></div><div class="legende-text">die Ausgabe von <code>befehl1</code> wird die Eingabe von <code>befehl2</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>befehl &gt; datei</code></div><div class="legende-text">Ausgabe in die Datei schreiben; der alte Inhalt ist weg</div></div><div class="legende-zeile"><div class="legende-ding"><code>befehl &gt;&gt; datei</code></div><div class="legende-text">Ausgabe an die Datei anhängen</div></div><div class="legende-zeile"><div class="legende-ding"><code>befehl &lt; datei</code></div><div class="legende-text">die Datei als Standardeingabe lesen</div></div></div>
+<p><strong>Drei Wege, ein Text.</strong> Einem Filter Text geben geht auf drei Wegen:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>befehl datei</code></div><div class="legende-text">der Normalfall: Der Filter öffnet die Datei selbst</div></div><div class="legende-zeile"><div class="legende-ding"><code>befehl &lt; datei</code></div><div class="legende-text">bei <code>tr</code>, das keinen Dateinamen annimmt (<a href="#tr">tr</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>cat datei | befehl</code></div><div class="legende-text">wenn der Text ohnehin aus einem anderen Befehl kommt</div></div></div>
+<p>Alle drei geben dem Filter denselben Text. Nur beim ersten Weg kennt er den Dateinamen.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>&gt;</code> überschreibt ohne Rückfrage. Wer anhängen will, nimmt <code>&gt;&gt;</code>.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Ein Filter liest eine Datei oder die Standardeingabe und schreibt auf die Standardausgabe; die Datei bleibt, wie sie ist. <code>|</code> verbindet zwei Befehle, <code>&gt;</code> schreibt in eine Datei, <code>&gt;&gt;</code> hängt an, <code>&lt;</code> liest aus einer Datei.</p>
+</blockquote>
+
+<h2 id="ansehen" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Dateien ansehen: <code>less</code> und komprimierte Dateien</span></h2>
+<h3 id="less">Seitenweise: <code>less</code></h3>
+<p>Bei einer langen Datei rauscht die Ausgabe von <code>cat</code> vorbei. <strong><code>less</code></strong> ist ein <strong>Pager</strong> (pager): Es zeigt Text bildschirmweise an und lässt dich darin blättern und suchen. <code>less nummern.txt</code> zeigt in einem kleinen Fenster:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">Zeile 1
+Zeile 2
+Zeile 3
+Zeile 4
+Zeile 5
+Zeile 6
+Zeile 7
+nummern.txt
+</pre></div>
+<p>Die unterste Zeile gehört nicht zur Datei: Dort nennt <code>less</code> den Dateinamen und wartet auf eine Taste. Dieselben Tasten, auch die Suche mit <code>/</code>, <code>?</code>, <code>n</code>, <code>N</code>, gelten in den Handbuchseiten, denn <code>man</code> zeigt sie mit <code>less</code> an (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#man">103.1 › man</a>).</p>
+<div class="legende"><div class="legende-kopf"><span>Taste</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding">↑ / ↓ (Pfeiltasten)</div><div class="legende-text">eine Zeile zurück / vor</div></div><div class="legende-zeile"><div class="legende-ding"><code>q</code></div><div class="legende-text">beenden (<em>quit</em>)</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>/wort</code> Enter</div><div class="legende-text">vorwärts nach <code>wort</code> suchen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>?wort</code> Enter</div><div class="legende-text">rückwärts suchen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>n</code> / <code>N</code></div><div class="legende-text">nächster Treffer / Treffer in der Gegenrichtung <span class="merker-plus">Plus</span></div></div></div>
+<h3 id="zcat">Komprimiert lesen: <code>zcat</code>, <code>bzcat</code>, <code>xzcat</code></h3>
+<p><strong>Kurz vorweg.</strong> Alte Protokolle liegen oft <strong>komprimiert</strong> vor: Ein Packprogramm hat sie platzsparend verkleinert (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#komprimieren">103.3 › Komprimieren</a>). Zu jeder Endung gehört ein Lesebefehl, der den Inhalt ausgibt, ohne die Datei zu entpacken. Du tippst nur diesen Lesebefehl.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>liest Dateien von</th>
+<th>Endung</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zcat</code></td>
+<td><code>gzip</code></td>
+<td><code>.gz</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>bzcat</code></td>
+<td><code>bzip2</code></td>
+<td><code>.bz2</code></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>xzcat</code></td>
+<td><code>xz</code></td>
+<td><code>.xz</code></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dieselbe kleine Datei liegt dreimal gepackt vor:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">zcat text.txt.gz</span></span>
+<span class="t-zeile t-aus">Zeile eins</span>
+<span class="t-zeile t-aus">Zeile zwei</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bzcat text.txt.bz2</span></span>
+<span class="t-zeile t-aus">Zeile eins</span>
+<span class="t-zeile t-aus">Zeile zwei</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">xzcat text.txt.xz</span></span>
+<span class="t-zeile t-aus">Zeile eins</span>
+<span class="t-zeile t-aus">Zeile zwei</span></code></pre></div>
+<p>Alle drei geben denselben Text aus; die gepackten Dateien bleiben unverändert. Ist der Inhalt lang, hängst du <code>less</code> an: <code>zcat datei.gz | less</code>. Labor-Gang: <a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Übung 103.2.09</a>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>cat datei.gz</code> gibt die komprimierten Bytes aus — Zeichensalat, der das Terminal durcheinanderbringen kann. Für <code>.gz</code> gehört <code>zcat</code>, für <code>.bz2</code> <code>bzcat</code>, für <code>.xz</code> <code>xzcat</code>.</p>
+</blockquote>
+<h2 id="head-tail-nl" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Anfang, Ende, Nummern: <code>head</code>, <code>tail</code>, <code>nl</code></span></h2>
+<h3 id="head-tail"><code>head</code> und <code>tail</code></h3>
+<p><strong><code>head</code></strong> zeigt den Anfang einer Datei, <strong><code>tail</code></strong> das Ende, ohne Option je zehn Zeilen. Die Datei <code>nummern.txt</code> hat 15 Zeilen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">head nummern.txt</span></span>
+<span class="t-zeile t-aus">Zeile 1</span>
+<span class="t-zeile t-aus">Zeile 2</span>
+<span class="t-zeile t-aus">Zeile 3</span>
+<span class="t-zeile t-aus">Zeile 4</span>
+<span class="t-zeile t-aus">Zeile 5</span>
+<span class="t-zeile t-aus">Zeile 6</span>
+<span class="t-zeile t-aus">Zeile 7</span>
+<span class="t-zeile t-aus">Zeile 8</span>
+<span class="t-zeile t-aus">Zeile 9</span>
+<span class="t-zeile t-aus">Zeile 10</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tail nummern.txt</span></span>
+<span class="t-zeile t-aus">Zeile 6</span>
+<span class="t-zeile t-aus">Zeile 7</span>
+<span class="t-zeile t-aus">Zeile 8</span>
+<span class="t-zeile t-aus">Zeile 9</span>
+<span class="t-zeile t-aus">Zeile 10</span>
+<span class="t-zeile t-aus">Zeile 11</span>
+<span class="t-zeile t-aus">Zeile 12</span>
+<span class="t-zeile t-aus">Zeile 13</span>
+<span class="t-zeile t-aus">Zeile 14</span>
+<span class="t-zeile t-aus">Zeile 15</span></code></pre></div>
+<p><code>head</code> zeigt Zeile 1 bis 10, <code>tail</code> Zeile 6 bis 15. Wie viele Zeilen es sein sollen, sagt die Option <code>-n</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">head -n 3 mitarbeiter.csv</span></span>
+<span class="t-zeile t-aus">Name;Abteilung;Ort;Jahr</span>
+<span class="t-zeile t-aus">Anna Meier;IT;Berlin;2019</span>
+<span class="t-zeile t-aus">Bernd Schulz;Vertrieb;Hamburg;2021</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tail -n 2 mitarbeiter.csv</span></span>
+<span class="t-zeile t-aus">Greta Bauer;Personal;Muenchen;2019</span>
+<span class="t-zeile t-aus">Hans Meier;Vertrieb;Hamburg;2020</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tail -n +2 mitarbeiter.csv</span></span>
+<span class="t-zeile t-aus">Anna Meier;IT;Berlin;2019</span>
+<span class="t-zeile t-aus">Bernd Schulz;Vertrieb;Hamburg;2021</span>
+<span class="t-zeile t-aus">Clara Weber;IT;Muenchen;2020</span>
+<span class="t-zeile t-aus">David Klein;Vertrieb;Berlin;2018</span>
+<span class="t-zeile t-aus">Eva Gross;Personal;Hamburg;2022</span>
+<span class="t-zeile t-aus">Felix Meier;IT;Berlin;2023</span>
+<span class="t-zeile t-aus">Greta Bauer;Personal;Muenchen;2019</span>
+<span class="t-zeile t-aus">Hans Meier;Vertrieb;Hamburg;2020</span></code></pre></div>
+<p>Die ersten drei und die letzten zwei Zeilen.</p>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Im dritten Aufruf zählt <code>tail</code> wegen des Pluszeichens vom Anfang; <code>-n +2</code> heißt „ab Zeile 2“ und lässt so die Kopfzeile weg.</p>
+<p><strong><code>tail -f</code></strong> (<em>follow</em>) bleibt nach den letzten Zeilen offen. Jede Zeile, die ein Programm an die Datei anhängt, erscheint sofort; so beobachtest du ein Protokoll, während es wächst. Strg+C beendet <code>tail</code>. So sieht <code>tail -f protokoll.txt</code> aus, nachdem ein Dienst die dritte Zeile angehängt hat; <code>^C</code> ist das Strg+C:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">08:00 Dienst gestartet
+08:05 Anmeldung anna
+08:10 Anmeldung bernd
+^C
+</pre></div>
+<p>Labor-Gang: <a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Übung 103.2.10</a>.</p>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>head datei</code>, <code>tail datei</code></div><div class="legende-text">die ersten / letzten zehn Zeilen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>head -n 5</code>, <code>tail -n 5</code></div><div class="legende-text">die ersten / letzten fünf Zeilen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>tail -f datei</code></div><div class="legende-text">offen bleiben und neue Zeilen zeigen <span class="merker-plus">Plus</span></div></div></div>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Die alte Kurzform <code>head -1</code> heißt dasselbe wie <code>head -n 1</code>; du musst sie nur wiedererkennen.</p>
+<h3 id="nl"><code>nl</code>: Zeilen nummerieren</h3>
+<p><strong><code>nl</code></strong> (<em>number lines</em>) nummeriert Zeilen, in der Vorgabe aber nur die, in denen etwas steht. Die Datei <code>luecken.txt</code> hat zwei leere Zeilen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nl luecken.txt</span></span>
+<span class="t-zeile t-aus">     1  erste Zeile</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">     2  dritte Zeile</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">     3  fuenfte Zeile</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nl -b a luecken.txt</span></span>
+<span class="t-zeile t-aus">     1  erste Zeile</span>
+<span class="t-zeile t-aus">     2  </span>
+<span class="t-zeile t-aus">     3  dritte Zeile</span>
+<span class="t-zeile t-aus">     4  </span>
+<span class="t-zeile t-aus">     5  fuenfte Zeile</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat -n luecken.txt</span></span>
+<span class="t-zeile t-aus">     1  erste Zeile</span>
+<span class="t-zeile t-aus">     2  </span>
+<span class="t-zeile t-aus">     3  dritte Zeile</span>
+<span class="t-zeile t-aus">     4  </span>
+<span class="t-zeile t-aus">     5  fuenfte Zeile</span></code></pre></div>
+<p><code>nl</code> lässt die leeren Zeilen ohne Nummer; die fünfte Zeile der Datei bekommt deshalb die 3. <code>nl</code> zählt also keine Zeilen. Das tut <code>wc -l</code> (<a href="#wc">wc</a>).</p>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Die beiden weiteren Aufrufe im Kasten nummerieren alle Zeilen, auch die leeren.</p>
+<h2 id="wc-sort-uniq" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Zählen, sortieren, entdoppeln: <code>wc</code>, <code>sort</code>, <code>uniq</code></span></h2>
+<h3 id="wc"><code>wc</code>: zählen</h3>
+<p><strong><code>wc</code></strong> (<em>word count</em>) zählt. Ohne Option gibt es drei Zahlen aus: Zeilen, Wörter und Bytes.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">wc mitarbeiter.csv</span></span>
+<span class="t-zeile t-aus">  9  17 274 mitarbeiter.csv</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">wc -l mitarbeiter.csv</span></span>
+<span class="t-zeile t-aus">9 mitarbeiter.csv</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat mitarbeiter.csv | wc -l</span></span>
+<span class="t-zeile t-aus">9</span></code></pre></div>
+<ol>
+<li>9 Zeilen, 17 Wörter, 274 Bytes. Ein <strong>Wort</strong> ist für <code>wc</code> alles zwischen Leerraum; „Anna Meier;IT;Berlin;2019“ sind also zwei Wörter. Ein <strong>Byte</strong> ist die kleinste Speichereinheit; ein einfacher Buchstabe belegt ein Byte.</li>
+<li><code>-l</code> zählt nur die Zeilen.</li>
+<li>Aus einer Pipe kennt <code>wc</code> keinen Dateinamen und gibt nur die Zahl aus.</li>
+</ol>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>zählt</span></div><div class="legende-zeile"><div class="legende-ding">(keine)</div><div class="legende-text">Zeilen, Wörter, Bytes</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-l</code></div><div class="legende-text">nur Zeilen (<em>lines</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-c</code></div><div class="legende-text">nur Bytes <span class="merker-plus">Plus</span></div></div></div>
+<h3 id="sort"><code>sort</code>: sortieren</h3>
+<p><strong><code>sort</code></strong> sortiert Zeilen. In der Vorgabe vergleicht es Zeichen für Zeichen von links:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'Kirsche\nApfel\nBirne' | sort</span></span>
+<span class="t-zeile t-aus">Apfel</span>
+<span class="t-zeile t-aus">Birne</span>
+<span class="t-zeile t-aus">Kirsche</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e '10\n2\n1' | sort</span></span>
+<span class="t-zeile t-aus">1</span>
+<span class="t-zeile t-aus">10</span>
+<span class="t-zeile t-aus">2</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e '10\n2\n1' | sort -n</span></span>
+<span class="t-zeile t-aus">1</span>
+<span class="t-zeile t-aus">2</span>
+<span class="t-zeile t-aus">10</span></code></pre></div>
+<p>Die Wörter stehen danach alphabetisch. Bei Zahlen geht das schief: Zeichenweise kommt <code>10</code> vor <code>2</code>, weil <code>1</code> vor <code>2</code> kommt. Erst <code>-n</code> sortiert nach dem Zahlenwert.</p>
+<p><code>-u</code> (<em>unique</em>) gibt jede Zeile nur einmal aus. <code>sort -u datei</code> liefert dasselbe wie <code>sort datei | uniq</code> (<a href="#uniq">uniq</a>).</p>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding">(keine)</div><div class="legende-text">Zeichen für Zeichen sortieren</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-n</code></div><div class="legende-text">nach Zahlenwert <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-u</code></div><div class="legende-text">jede Zeile nur einmal ausgeben <span class="merker-plus">Plus</span></div></div></div>
+<h3 id="uniq"><code>uniq</code>: Wiederholungen zusammenfassen</h3>
+<p><strong>Kurz vorweg.</strong> <strong><code>uniq</code></strong> fasst gleiche Zeilen, die <strong>direkt untereinander</strong> stehen, zu einer zusammen. Es vergleicht jede Zeile nur mit der davor. Deshalb stellt <code>sort</code> gleiche Zeilen vorher nebeneinander. Du tippst <code>sort datei | uniq</code> oder kurz <code>sort -u datei</code>, zum Zählen <code>sort datei | uniq -c</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uniq abt.txt</span></span>
+<span class="t-zeile t-aus">IT</span>
+<span class="t-zeile t-aus">Vertrieb</span>
+<span class="t-zeile t-aus">IT</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sort abt.txt | uniq</span></span>
+<span class="t-zeile t-aus">IT</span>
+<span class="t-zeile t-aus">Vertrieb</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sort abt.txt | uniq -c</span></span>
+<span class="t-zeile t-aus">      2 IT</span>
+<span class="t-zeile t-aus">      1 Vertrieb</span></code></pre></div>
+<ol>
+<li>In <code>abt.txt</code> steht „IT, Vertrieb, IT“. Die beiden „IT“ stehen nicht nebeneinander — <code>uniq</code> ändert nichts.</li>
+<li>Nach <code>sort</code> stehen sie nebeneinander und werden zu einer Zeile.</li>
+<li><code>-c</code> (<em>count</em>) setzt vor jede Zeile, wie oft sie vorkam.</li>
+</ol>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>gibt aus</span></div><div class="legende-zeile"><div class="legende-ding">(keine)</div><div class="legende-text">jede Zeile einmal; zusammengefasst werden nur direkt aufeinanderfolgende</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-c</code></div><div class="legende-text">mit vorangestellter Anzahl <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>wc -l</code> zählt Zeilen. <code>sort -n</code> sortiert Zahlen richtig. <code>uniq</code> sieht nur Nachbarn — erst <code>sort</code>, dann <code>uniq</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="sort-ergaenzung">Zufall und Spracheinstellung bei <code>sort</code> <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>sort -R</code></div><div class="legende-text">zufällig anordnen; gleiche Zeilen bleiben beisammen <span class="merker-erg">Ergänzung</span></div></div></div>
+<p>Die Sortierreihenfolge hängt von der Spracheinstellung ab (Locale, <a href="a107_lt_03-lokalisierung-und-internationalisierung.html#kategorien">107.3 › Kategorien</a>). <code>LC_ALL=C</code> vor dem Befehl stellt sie nur für diesen Aufruf auf <code>C</code> (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#umgebung">103.1 › Umgebungsvariablen</a>). Dann vergleicht <code>sort</code> die Bytewerte, und alle Großbuchstaben stehen vor den Kleinbuchstaben:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'birne\nApfel\napfel\nBirne' | LC_ALL=C sort</span></span>
+<span class="t-zeile t-aus">Apfel</span>
+<span class="t-zeile t-aus">Birne</span>
+<span class="t-zeile t-aus">apfel</span>
+<span class="t-zeile t-aus">birne</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'birne\nApfel\napfel\nBirne' | LC_ALL=en_US.UTF-8 sort</span></span>
+<span class="t-zeile t-aus">apfel</span>
+<span class="t-zeile t-aus">Apfel</span>
+<span class="t-zeile t-aus">birne</span>
+<span class="t-zeile t-aus">Birne</span></code></pre></div>
+<p>Mit <code>en_US.UTF-8</code> wird sortiert wie im Wörterbuch.</p>
+</section><h2 id="cut-paste-tr" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Spalten und Zeichen: <code>cut</code>, <code>paste</code>, <code>tr</code></span></h2>
+<h3 id="cut"><code>cut</code>: Felder herausschneiden</h3>
+<p><strong><code>cut</code></strong> schneidet Felder oder Zeichen aus jeder Zeile heraus. <code>-d</code> nennt das Trennzeichen (<em>delimiter</em>), <code>-f</code> die Felder (<em>fields</em>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cut -d ';' -f 1 mitarbeiter.csv</span></span>
+<span class="t-zeile t-aus">Name</span>
+<span class="t-zeile t-aus">Anna Meier</span>
+<span class="t-zeile t-aus">Bernd Schulz</span>
+<span class="t-zeile t-aus">Clara Weber</span>
+<span class="t-zeile t-aus">David Klein</span>
+<span class="t-zeile t-aus">Eva Gross</span>
+<span class="t-zeile t-aus">Felix Meier</span>
+<span class="t-zeile t-aus">Greta Bauer</span>
+<span class="t-zeile t-aus">Hans Meier</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cut -d ';' -f 1,3 mitarbeiter.csv</span></span>
+<span class="t-zeile t-aus">Name;Ort</span>
+<span class="t-zeile t-aus">Anna Meier;Berlin</span>
+<span class="t-zeile t-aus">Bernd Schulz;Hamburg</span>
+<span class="t-zeile t-aus">Clara Weber;Muenchen</span>
+<span class="t-zeile t-aus">David Klein;Berlin</span>
+<span class="t-zeile t-aus">Eva Gross;Hamburg</span>
+<span class="t-zeile t-aus">Felix Meier;Berlin</span>
+<span class="t-zeile t-aus">Greta Bauer;Muenchen</span>
+<span class="t-zeile t-aus">Hans Meier;Hamburg</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cut -d ';' -f 2-4 mitarbeiter.csv</span></span>
+<span class="t-zeile t-aus">Abteilung;Ort;Jahr</span>
+<span class="t-zeile t-aus">IT;Berlin;2019</span>
+<span class="t-zeile t-aus">Vertrieb;Hamburg;2021</span>
+<span class="t-zeile t-aus">IT;Muenchen;2020</span>
+<span class="t-zeile t-aus">Vertrieb;Berlin;2018</span>
+<span class="t-zeile t-aus">Personal;Hamburg;2022</span>
+<span class="t-zeile t-aus">IT;Berlin;2023</span>
+<span class="t-zeile t-aus">Personal;Muenchen;2019</span>
+<span class="t-zeile t-aus">Vertrieb;Hamburg;2020</span></code></pre></div>
+<ol>
+<li>Feld 1 jeder Zeile, also die Namen.</li>
+<li>Felder 1 und 3. Das Trennzeichen bleibt zwischen ihnen stehen.</li>
+<li><code>2-4</code> ist ein Bereich: die Felder 2 bis 4.</li>
+</ol>
+<p>Das Semikolon steht in Anführungszeichen, sonst läse die Shell es als Befehlstrenner (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#befehlsfolgen">103.1 › Befehlsfolgen</a>). <code>-c</code> (<em>characters</em>) schneidet nach Zeichenposition statt nach Feldern:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cut -c 1-3 namen.txt</span></span>
+<span class="t-zeile t-aus">Ann</span>
+<span class="t-zeile t-aus">Ber</span>
+<span class="t-zeile t-aus">Cla</span></code></pre></div>
+<p>Von jedem Namen bleiben die ersten drei Zeichen.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Ohne <code>-d</code> nimmt <code>cut</code> den <strong>Tabulator</strong> als Trennzeichen. In einer Semikolon-Datei findet es keinen und gibt jede Zeile ganz aus — es sieht aus, als hätte <code>cut</code> nichts getan.</p>
+</blockquote>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cut -f 1 mitarbeiter.csv | head -n 2</span></span>
+<span class="t-zeile t-aus">Name;Abteilung;Ort;Jahr</span>
+<span class="t-zeile t-aus">Anna Meier;IT;Berlin;2019</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Option</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding">(ohne <code>-d</code>)</div><div class="legende-text">Vorgabe-Trenner Tabulator</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-d Z</code></div><div class="legende-text">Trennzeichen <code>Z</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-f N</code></div><div class="legende-text">Feld <code>N</code>; Listen <code>1,3</code> und Bereiche <code>2-4</code> sind erlaubt <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-c N</code></div><div class="legende-text">Zeichenposition <code>N</code>; ebenso Listen und Bereiche <span class="merker-plus">Plus</span></div></div></div>
+<p>Welcher Ort kommt wie oft vor? Vier Filter hintereinander beantworten das:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cut -d ';' -f 3 mitarbeiter.csv | tail -n +2 | sort | uniq -c</span></span>
+<span class="t-zeile t-aus">      3 Berlin</span>
+<span class="t-zeile t-aus">      3 Hamburg</span>
+<span class="t-zeile t-aus">      2 Muenchen</span></code></pre></div>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Glied</th>
+<th>tut</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cut -d ';' -f 3 mitarbeiter.csv</code></td>
+<td>nur Feld 3, den Ort</td>
+<td>„Ort“, dann acht Orte</td>
+</tr>
+<tr>
+<td><code>tail -n +2</code></td>
+<td>gibt alles ab Zeile 2 aus, lässt also die Kopfzeile weg</td>
+<td>acht Orte</td>
+</tr>
+<tr>
+<td><code>sort</code></td>
+<td>gleiche Orte nebeneinanderstellen</td>
+<td>Berlin, Berlin, Berlin, Hamburg …</td>
+</tr>
+<tr>
+<td><code>uniq -c</code></td>
+<td>gleiche Nachbarn zählen</td>
+<td><code>3 Berlin</code> …</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="paste"><code>paste</code>: Dateien nebeneinander</h3>
+<p><strong><code>paste</code></strong> ist das Gegenstück zu <code>cut</code>: Es setzt Dateien Zeile für Zeile nebeneinander. Dazwischen steht ein Tabulator, mit <code>-d</code> ein anderes Zeichen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">paste namen.txt abt.txt</span></span>
+<span class="t-zeile t-aus">Anna    IT</span>
+<span class="t-zeile t-aus">Bernd   Vertrieb</span>
+<span class="t-zeile t-aus">Clara   IT</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">paste -d ';' namen.txt abt.txt</span></span>
+<span class="t-zeile t-aus">Anna;IT</span>
+<span class="t-zeile t-aus">Bernd;Vertrieb</span>
+<span class="t-zeile t-aus">Clara;IT</span></code></pre></div>
+<p>Zeile 1 von <code>namen.txt</code> steht neben Zeile 1 von <code>abt.txt</code>, und so weiter.</p>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>paste datei1 datei2</code></div><div class="legende-text">zeilenweise nebeneinander, Tabulator dazwischen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>paste -d Z</code></div><div class="legende-text">Trennzeichen <code>Z</code> statt Tabulator <span class="merker-plus">Plus</span></div></div></div>
+<h3 id="tr"><code>tr</code>: Zeichen ersetzen</h3>
+<p><strong><code>tr</code></strong> (<em>translate</em>) arbeitet nicht mit Zeilen oder Feldern, sondern mit <strong>einzelnen Zeichen</strong>. Es bekommt zwei Zeichenlisten, die <strong>Mengen</strong> (<em>sets</em>). Jedes Zeichen der ersten Menge ersetzt es durch das Zeichen an derselben Stelle der zweiten: <code>tr 'lo' 'LO'</code> macht jedes <code>l</code> zu <code>L</code> und jedes <code>o</code> zu <code>O</code>. In einer Menge stehen <code>\n</code> für den Zeilenumbruch und <code>\t</code> für den Tabulator. Zwei Optionen gehören dazu:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Tel. 0170-123.45' | tr -d '.-'</span></span>
+<span class="t-zeile t-aus">Tel 017012345</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'viel     Platz' | tr -s ' '</span></span>
+<span class="t-zeile t-aus">viel Platz</span></code></pre></div>
+<p><code>-d</code> (<em>delete</em>) löscht alle Zeichen der Menge, hier Punkte und Bindestriche. <code>-s</code> (<em>squeeze</em>) fasst mehrere gleiche Zeichen hintereinander zu einem zusammen.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>tr</code> nimmt <strong>keinen Dateinamen</strong>; es liest nur von der Standardeingabe. Die Datei kommt über <code>&lt;</code> oder eine Pipe.</p>
+</blockquote>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tr 'a' 'A' namen.txt</span></span>
+<span class="t-zeile t-aus">tr: extra operand ‘namen.txt’</span>
+<span class="t-zeile t-aus">Try 'tr --help' for more information.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tr 'a' 'A' &lt; namen.txt</span></span>
+<span class="t-zeile t-aus">AnnA</span>
+<span class="t-zeile t-aus">Bernd</span>
+<span class="t-zeile t-aus">ClArA</span></code></pre></div>
+<p>Mit Dateinamen meldet <code>tr</code> einen überzähligen Operanden (<em>extra operand</em>). Über <code>&lt;</code> wird jedes <code>a</code> zu <code>A</code>.</p>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>tr MENGE1 MENGE2</code></div><div class="legende-text">jedes Zeichen aus <code>MENGE1</code> durch das an gleicher Stelle in <code>MENGE2</code> ersetzen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>\n</code>, <code>\t</code></div><div class="legende-text">Zeilenumbruch und Tabulator als Zeichen, etwa <code>tr ';' '\n'</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>tr -d MENGE</code></div><div class="legende-text">diese Zeichen löschen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>tr -s MENGE</code></div><div class="legende-text">Wiederholungen zu einem Zeichen zusammenfassen <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>cut</code> holt Felder heraus (Trennzeichen mit <code>-d</code>), <code>paste</code> stellt Dateien nebeneinander, <code>tr</code> ersetzt einzelne Zeichen und liest nur von der Standardeingabe.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="cut-reihenfolge">Reihenfolge der Felder bei <code>cut</code> <span class="merker-erg">Ergänzung</span></h3>
+<p><code>cut</code> gibt Felder immer in der Reihenfolge der Zeile aus: <code>-f 3,1</code> liefert dasselbe wie <code>-f 1,3</code>. Der zweite Aufruf im Kasten setzt mit <code>paste -s</code> alle Zeilen einer Datei in eine einzige, getrennt durch das Zeichen nach <code>-d</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cut -d ';' -f 3,1 mitarbeiter.csv | head -n 2</span></span>
+<span class="t-zeile t-aus">Name;Ort</span>
+<span class="t-zeile t-aus">Anna Meier;Berlin</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">paste -s -d ',' namen.txt</span></span>
+<span class="t-zeile t-aus">Anna,Bernd,Clara</span></code></pre></div>
+</section><h2 id="sed" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text"><code>sed</code>: Text im Strom ersetzen</span></h2>
+<p><strong>Kurz vorweg.</strong> <strong><code>sed</code></strong> (<em>stream editor</em>) liest seine Eingabe Zeile für Zeile und gibt jede Zeile am Ende von selbst wieder aus. In einfachen Anführungszeichen steht, was mit welchen Zeilen geschieht: vorn eine <strong>Adresse</strong>, dahinter ein <strong>sed-Befehl</strong>. Du tippst etwa <code>sed 's/alt/neu/' datei</code> (ohne Adresse, also für jede Zeile) oder <code>sed '/Vertrieb/d' mitarbeiter.csv</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sed</code></td>
+<td><strong>Befehl</strong> der Shell</td>
+<td>liest jede Zeile und gibt sie am Ende von selbst wieder aus</td>
+<td>nein — du rufst ihn auf</td>
+</tr>
+<tr>
+<td>Adresse, etwa <code>/Vertrieb/</code>, <code>1</code>, <code>$</code></td>
+<td><strong>Auswahl</strong>, vorn in <code>'…'</code></td>
+<td>sagt, für welche Zeilen der sed-Befehl gilt; ohne Adresse für alle</td>
+<td>ja, oder du lässt sie weg</td>
+</tr>
+<tr>
+<td>sed-Befehl <code>s</code>, <code>d</code>, <code>p</code></td>
+<td><strong>Buchstabe</strong> in <code>'…'</code></td>
+<td>ersetzt, löscht oder gibt die ausgewählten Zeilen aus</td>
+<td>ja — je nach Aufgabe</td>
+</tr>
+<tr>
+<td><code>-n</code>, <code>-i</code></td>
+<td><strong>Optionen</strong> von <code>sed</code>, vor <code>'…'</code></td>
+<td><code>-n</code> schaltet die automatische Ausgabe ab, <code>-i</code> schreibt in die Datei</td>
+<td>nur, wenn du sie brauchst</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>sed-Befehl</strong> heißt hier nur der Buchstabe in den Anführungszeichen, nie ein Befehl der Shell. Das Schema zeigt einen Durchgang; <code>sed</code> wiederholt ihn für jede Zeile:</p>
+<figure class="schema">
+<svg viewBox="0 0 680 390" role="img" aria-label="sed liest seine Eingabe, eine Datei oder die Standardeingabe, und macht für jede Zeile denselben Durchgang. Erst liest es die nächste Zeile. Dann prüft es, ob die Adresse passt, etwa /Vertrieb/, 1 oder $; ohne Adresse passt jede Zeile. Passt sie, führt es den sed-Befehl aus: s ersetzt, d löscht, p gibt aus. p schreibt die Zeile sofort auf die Ausgabe, d lässt sie wegfallen. Passt die Adresse nicht, geht die Zeile unverändert weiter. Am Ende kommt die automatische Ausgabe, die man mit -n abschaltet. Sie schreibt auf die Standardausgabe, mit -i in die Datei. Danach beginnt der Durchgang mit der nächsten Zeile." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil1032sed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<rect x="110" y="8" width="200" height="42" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="210" y="26" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#E8EDF5">Eingabe</text>
+<text x="210" y="42" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#C4CAD9">Datei oder Standardeingabe</text>
+<rect x="12" y="62" width="458" height="318" rx="10" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="460" y="82" text-anchor="end" font-family="monospace" font-size="12" fill="#E8EDF5">sed '…' datei</text>
+<text x="460" y="98" text-anchor="end" font-family="sans-serif" font-size="10" fill="#C4CAD9">-n und -i stehen vor '…'</text>
+<g font-family="sans-serif" text-anchor="middle" fill="#E8EDF5">
+<rect x="110" y="88" width="200" height="36" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="210" y="111" font-size="12">nächste Zeile lesen</text>
+<rect x="110" y="148" width="200" height="46" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="210" y="167" font-size="12">passt die Adresse?</text>
+<text x="210" y="184" font-size="10" font-family="monospace" fill="#C4CAD9">/Vertrieb/ · 1 · $</text>
+<rect x="110" y="218" width="200" height="46" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/>
+<text x="210" y="237" font-size="12">sed-Befehl ausführen</text>
+<text x="210" y="254" font-size="10" fill="#C4CAD9">s ersetzt · d löscht · p gibt aus</text>
+<rect x="110" y="288" width="200" height="46" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="210" y="307" font-size="12">automatische Ausgabe</text>
+<text x="210" y="324" font-size="10" fill="#C4CAD9">mit -n abgeschaltet</text>
+<rect x="492" y="288" width="176" height="46" rx="6" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="580" y="307" font-size="12">Standardausgabe</text>
+<text x="580" y="324" font-size="10" fill="#C4CAD9">mit -i: in die Datei</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1032sed)">
+<line x1="210" y1="50" x2="210" y2="86"/>
+<line x1="210" y1="124" x2="210" y2="146"/>
+<line x1="210" y1="194" x2="210" y2="216"/>
+<line x1="210" y1="264" x2="210" y2="286"/>
+<polyline points="110,171 70,171 70,311 108,311"/>
+<polyline points="210,334 210,354 26,354 26,106 108,106"/>
+<polyline points="310,232 580,232 580,286"/>
+<line x1="310" y1="250" x2="350" y2="250" stroke-dasharray="4 3"/>
+<line x1="310" y1="311" x2="490" y2="311"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="218" y="210">ja</text>
+<text x="90" y="164" text-anchor="middle">nein</text>
+<text x="356" y="254">d: Zeile fällt weg</text>
+<text x="527" y="226" text-anchor="middle">p: gleich ausgeben</text>
+<text x="118" y="370" text-anchor="middle">dann die nächste Zeile</text>
+</g>
+</svg>
+<figcaption>Grün: was du in die Anführungszeichen schreibst, Adresse und sed-Befehl. Rot: der Befehl, den du aufrufst; seine Optionen <code>-n</code> und <code>-i</code> stehen davor. Grau: wird gelesen oder erzeugt. Ohne Adresse passt jede Zeile. <code>p</code> gibt eine Zeile sofort aus, die automatische Ausgabe danach noch einmal.</figcaption>
+</figure>
+
+<p>Der wichtigste sed-Befehl ist <code>s</code> (<em>substitute</em>), ersetzen. In <code>s/alt/neu/</code> steht zwischen den ersten beiden Schrägstrichen, was gesucht wird, dahinter der Ersatz:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed 's/IT/Informatik/' mitarbeiter.csv | head -n 4</span></span>
+<span class="t-zeile t-aus">Name;Abteilung;Ort;Jahr</span>
+<span class="t-zeile t-aus">Anna Meier;Informatik;Berlin;2019</span>
+<span class="t-zeile t-aus">Bernd Schulz;Vertrieb;Hamburg;2021</span>
+<span class="t-zeile t-aus">Clara Weber;Informatik;Muenchen;2020</span></code></pre></div>
+<p>In jeder Zeile wird „IT“ durch „Informatik“ ersetzt. Die Datei selbst bleibt unverändert; nur die Ausgabe ist anders. Die einfachen Anführungszeichen schützen den sed-Befehl vor der Shell. Ein <code>g</code> (<em>global</em>) am Ende ersetzt alle Treffer einer Zeile:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'rot rot rot' | sed 's/rot/blau/'</span></span>
+<span class="t-zeile t-aus">blau rot rot</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'rot rot rot' | sed 's/rot/blau/g'</span></span>
+<span class="t-zeile t-aus">blau blau blau</span></code></pre></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>s/alt/neu/</code> ersetzt nur den ersten Treffer <strong>je Zeile</strong> — nicht jeden. Für alle Treffer braucht es <code>s/alt/neu/g</code>.</p>
+</blockquote>
+<h3 id="adressen">Zeilen auswählen: Adressen</h3>
+<p>Eine <strong>Adresse</strong> vor dem sed-Befehl wählt aus, für welche Zeilen er gilt. Der sed-Befehl <code>d</code> (<em>delete</em>) löscht die ausgewählten Zeilen aus der Ausgabe:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed '/Vertrieb/d' mitarbeiter.csv</span></span>
+<span class="t-zeile t-aus">Name;Abteilung;Ort;Jahr</span>
+<span class="t-zeile t-aus">Anna Meier;IT;Berlin;2019</span>
+<span class="t-zeile t-aus">Clara Weber;IT;Muenchen;2020</span>
+<span class="t-zeile t-aus">Eva Gross;Personal;Hamburg;2022</span>
+<span class="t-zeile t-aus">Felix Meier;IT;Berlin;2023</span>
+<span class="t-zeile t-aus">Greta Bauer;Personal;Muenchen;2019</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed '1d' mitarbeiter.csv | head -n 2</span></span>
+<span class="t-zeile t-aus">Anna Meier;IT;Berlin;2019</span>
+<span class="t-zeile t-aus">Bernd Schulz;Vertrieb;Hamburg;2021</span></code></pre></div>
+<ol>
+<li><code>/Vertrieb/</code> wählt alle Zeilen mit „Vertrieb“; <code>d</code> löscht sie.</li>
+<li><code>1</code> wählt Zeile 1, die Kopfzeile.</li>
+</ol>
+<p>Der sed-Befehl <code>p</code> (<em>print</em>) gibt die ausgewählten Zeilen aus. Allein bringt er wenig:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed '/Berlin/p' mitarbeiter.csv | head -n 4</span></span>
+<span class="t-zeile t-aus">Name;Abteilung;Ort;Jahr</span>
+<span class="t-zeile t-aus">Anna Meier;IT;Berlin;2019</span>
+<span class="t-zeile t-aus">Anna Meier;IT;Berlin;2019</span>
+<span class="t-zeile t-aus">Bernd Schulz;Vertrieb;Hamburg;2021</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed -n '/Berlin/p' mitarbeiter.csv</span></span>
+<span class="t-zeile t-aus">Anna Meier;IT;Berlin;2019</span>
+<span class="t-zeile t-aus">David Klein;Vertrieb;Berlin;2018</span>
+<span class="t-zeile t-aus">Felix Meier;IT;Berlin;2023</span></code></pre></div>
+<ol>
+<li><code>sed</code> gibt ohnehin jede Zeile aus. Die Zeilen mit „Berlin“ erscheinen deshalb doppelt: einmal durch <code>p</code>, einmal automatisch.</li>
+<li><code>-n</code> schaltet die automatische Ausgabe ab. Übrig bleiben nur die Zeilen, die <code>p</code> ausgibt — <code>sed</code> arbeitet wie ein Sieb.</li>
+</ol>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Adresse</th>
+<th>wählt aus</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/muster/</code></td>
+<td>Zeilen, die <code>muster</code> enthalten</td>
+<td><code>/Vertrieb/d</code></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>N</code></td>
+<td>Zeile Nummer <code>N</code></td>
+<td><code>1d</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>N,M</code></td>
+<td>Zeilen <code>N</code> bis <code>M</code></td>
+<td><code>2,4d</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$</code></td>
+<td>die letzte Zeile</td>
+<td><code>$d</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Als Adresse heißt <code>$</code> „letzte Zeile“; in einem regulären Ausdruck hieße es „Zeilenende“. <code>$</code> ist auch für die Shell ein Sonderzeichen: Ohne einfache Anführungszeichen ersetzt sie <code>$d</code> durch eine leere Variable (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#quoting">103.1 › Quoting</a>). Zwischen den Schrägstrichen darf statt eines festen Worts ein <strong>regulärer Ausdruck</strong> stehen, ein Suchmuster (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#sed">103.7 › sed</a>).</p>
+<h3 id="sed-i">Optionen und Schreiben in die Datei</h3>
+<p><code>-i</code> (<em>in place</em>) schreibt das Ergebnis in die Datei, statt es auszugeben. Steht direkt dahinter eine Endung, etwa <code>-i.bak</code>, sichert <code>sed</code> die alte Fassung vorher als <code>datei.bak</code>. Eine Datei mit <code>sed</code> ändern geht in drei Handgriffen:</p>
+<ol>
+<li><code>sed 's/alt/neu/' datei</code> ohne <code>-i</code> tippen und die Ausgabe prüfen.</li>
+<li>Stimmt sie, denselben Aufruf mit <code>-i.bak</code> wiederholen.</li>
+<li>Die Datei ansehen. Die Sicherung <code>datei.bak</code> bleibt liegen, bis du sie löschst.</li>
+</ol>
+<p>Die erste Zeile im Kasten legt eine Kopie an, damit <code>mitarbeiter.csv</code> für die weiteren Beispiele gleich bleibt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat mitarbeiter.csv &gt; kopie.csv</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sed -i.bak 's/Muenchen/München/' kopie.csv</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tail -n 2 kopie.csv</span></span>
+<span class="t-zeile t-aus">Greta Bauer;Personal;München;2019</span>
+<span class="t-zeile t-aus">Hans Meier;Vertrieb;Hamburg;2020</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tail -n 2 kopie.csv.bak</span></span>
+<span class="t-zeile t-aus">Greta Bauer;Personal;Muenchen;2019</span>
+<span class="t-zeile t-aus">Hans Meier;Vertrieb;Hamburg;2020</span></code></pre></div>
+<p><code>sed -i.bak</code> gibt nichts aus: Es hat <code>kopie.csv</code> geändert und die alte Fassung als <code>kopie.csv.bak</code> gesichert. Labor-Gang: <a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Übung 103.2.06</a>.</p>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>s/alt/neu/</code></div><div class="legende-text">ersten Treffer je Zeile ersetzen</div></div><div class="legende-zeile"><div class="legende-ding"><code>s/alt/neu/g</code></div><div class="legende-text">alle Treffer je Zeile ersetzen</div></div><div class="legende-zeile"><div class="legende-ding"><code>/muster/d</code></div><div class="legende-text">passende Zeilen löschen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-n</code> mit <code>p</code></div><div class="legende-text">nur die ausgewählten Zeilen ausgeben <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-e befehl</code></div><div class="legende-text">mehrere sed-Befehle in einem Aufruf: <code>sed -e '…' -e '…'</code>; ausgegeben wird in der Reihenfolge der Datei <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-i</code></div><div class="legende-text">direkt in die Datei schreiben <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-i.bak</code></div><div class="legende-text">wie <code>-i</code>, vorher Sicherung <code>datei.bak</code> <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>sed -i</code> ist in diesem Lernziel die einzige Stelle, an der ein Filter die Originaldatei <strong>überschreibt</strong>. Erst ohne <code>-i</code> ausprobieren, dann <code>-i.bak</code> setzen.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>s/alt/neu/</code> ersetzt den ersten Treffer je Zeile, <code>/g</code> alle. Eine Adresse davor wählt Zeilen aus, <code>d</code> löscht sie. <code>-i</code> schreibt in die Datei.</p>
+</blockquote>
+
+<h2 id="split-od" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Zerlegen und hineinschauen: <code>split</code> und <code>od</code></span></h2>
+<h3 id="split"><code>split</code>: eine Datei in Teile zerlegen</h3>
+<p><strong>Kurz vorweg.</strong> <strong><code>split</code></strong> zerlegt eine Datei in kleinere Dateien, etwa um sie stückweise zu verarbeiten; das Original bleibt. Der Name jedes Teils besteht aus einem <strong>Präfix</strong> (Anfang) und einer Endung aus zwei Buchstaben: <code>aa</code>, <code>ab</code>, <code>ac</code> … Ohne Angabe ist das Präfix <code>x</code>, und jeder Teil hat 1000 Zeilen. Du tippst <code>split -l ZEILEN datei PRÄFIX</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original, etwa <code>mitarbeiter.csv</code></td>
+<td><strong>Datei</strong></td>
+<td>wird nur gelesen</td>
+<td>nein</td>
+</tr>
+<tr>
+<td>Präfix, etwa <code>teil_</code></td>
+<td><strong>Argument</strong> am Ende; ohne Angabe <code>x</code></td>
+<td>Anfang jedes Teilnamens</td>
+<td>ja — du wählst es</td>
+</tr>
+<tr>
+<td>Endung <code>aa</code>, <code>ab</code> … oder mit <code>-d</code> <code>00</code>, <code>01</code> …</td>
+<td><strong>Teil des Namens</strong></td>
+<td>zählt die Teile durch</td>
+<td>nein — <code>split</code> vergibt sie</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">split -l 3 mitarbeiter.csv teil_</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">wc -l teil_aa teil_ab teil_ac</span></span>
+<span class="t-zeile t-aus">  3 teil_aa</span>
+<span class="t-zeile t-aus">  3 teil_ab</span>
+<span class="t-zeile t-aus">  3 teil_ac</span>
+<span class="t-zeile t-aus">  9 total</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat teil_aa</span></span>
+<span class="t-zeile t-aus">Name;Abteilung;Ort;Jahr</span>
+<span class="t-zeile t-aus">Anna Meier;IT;Berlin;2019</span>
+<span class="t-zeile t-aus">Bernd Schulz;Vertrieb;Hamburg;2021</span></code></pre></div>
+<p><code>-l 3</code> macht Teile zu je drei Zeilen; das Präfix ist <code>teil_</code>. <code>split</code> gibt nichts aus. <code>wc -l</code> zeigt die drei Teile mit je drei Zeilen und darunter die Summe.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">split -l 4 -d mitarbeiter.csv nr_</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">wc -l nr_*</span></span>
+<span class="t-zeile t-aus">  4 nr_00</span>
+<span class="t-zeile t-aus">  4 nr_01</span>
+<span class="t-zeile t-aus">  1 nr_02</span>
+<span class="t-zeile t-aus">  9 total</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">split -b 100 mitarbeiter.csv byte_</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">wc -c byte_*</span></span>
+<span class="t-zeile t-aus">100 byte_aa</span>
+<span class="t-zeile t-aus">100 byte_ab</span>
+<span class="t-zeile t-aus"> 74 byte_ac</span>
+<span class="t-zeile t-aus">274 total</span></code></pre></div>
+<p><code>-d</code> vergibt Ziffern statt Buchstaben: <code>nr_00</code>, <code>nr_01</code>, <code>nr_02</code>. Bei 9 Zeilen und 4 je Teil bleibt für den letzten Teil eine Zeile. <code>nr_*</code> steht für alle Dateinamen, die mit <code>nr_</code> beginnen (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#quoting">103.1 › Quoting</a>). Labor-Gang: <a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Übung 103.2.07</a>.</p>
+<p class="erg-stoff erg-satz">Ergänzung, über das Lernziel hinaus: Der zweite Aufruf im Kasten teilt mit <code>-b 100</code> nach Bytes statt nach Zeilen, auch mitten in einer Zeile.</p>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding">(Vorgabe)</div><div class="legende-text">1000 Zeilen je Teil, Präfix <code>x</code>, Endungen <code>aa</code>, <code>ab</code>, …</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-l N</code></div><div class="legende-text"><code>N</code> Zeilen je Teil <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-d</code></div><div class="legende-text">Ziffern als Endung: <code>00</code>, <code>01</code>, … <span class="merker-plus">Plus</span></div></div></div>
+<h3 id="od"><code>od</code>: unsichtbare Zeichen sichtbar machen</h3>
+<p><strong><code>od</code></strong> (<em>octal dump</em>) zeigt den Inhalt einer Datei als Zahlen oder Zeichen. So sieht man, was sonst unsichtbar bleibt, etwa Zeilenenden. Unter Linux endet eine Zeile mit dem Zeilenumbruch <code>\n</code>. Unter Windows sind es zwei Zeichen: erst der Wagenrücklauf <code>\r</code> (<em>carriage return</em>), dann <code>\n</code>. Die erste Zeile im Kasten baut eine solche Windows-Zeile nach:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'Zeile\r' &gt; crlf.txt</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">od crlf.txt</span></span>
+<span class="t-zeile t-aus">0000000 062532 066151 006545 000012</span>
+<span class="t-zeile t-aus">0000007</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">od -c crlf.txt</span></span>
+<span class="t-zeile t-aus">0000000   Z   e   i   l   e  \r  \n</span>
+<span class="t-zeile t-aus">0000007</span></code></pre></div>
+<ol>
+<li><code>echo</code> hängt selbst ein <code>\n</code> an; in der Datei stehen also <code>Zeile</code>, <code>\r</code>, <code>\n</code>.</li>
+<li>Ohne Option zeigt <code>od</code> <strong>Oktalzahlen</strong> (Achtersystem), je zwei Bytes in einer Zahl. Lesbar ist das kaum.</li>
+<li><code>-c</code> zeigt jedes Byte als Zeichen; Steuerzeichen erscheinen als <code>\r</code> und <code>\n</code>.</li>
+</ol>
+<p>Die Zahl am Zeilenanfang ist die <strong>Position</strong> des ersten Bytes, gezählt in Bytes und ebenfalls oktal; eine volle Zeile fasst 16 Bytes. Die letzte Zeile nennt die Gesamtgröße: <code>0000007</code> heißt sieben Bytes.</p>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>zeigt</span></div><div class="legende-zeile"><div class="legende-ding">(keine)</div><div class="legende-text">Inhalt als Oktalzahlen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-c</code></div><div class="legende-text">Zeichen; Steuerzeichen als <code>\n</code>, <code>\r</code>, <code>\t</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-x</code></div><div class="legende-text">Hexadezimalzahlen (Sechzehnersystem, Ziffern 0–9 und a–f), je zwei Bytes zusammen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-An</code></div><div class="legende-text">ohne die Position am Zeilenanfang <span class="merker-plus">Plus</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">od -An -c crlf.txt</span></span>
+<span class="t-zeile t-aus">   Z   e   i   l   e  \r  \n</span></code></pre></div>
+<p><code>-An</code> ist die Option <code>-A</code> mit dem Wert <code>n</code> (<em>none</em>): keine Positionsangabe. Labor-Gang: <a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Übung 103.2.05</a>.</p>
+<section class="erg-stoff erg-abschnitt"><h3 id="od-ergaenzung">Byte-Reihenfolge bei <code>od -x</code> <span class="merker-erg">Ergänzung</span></h3>
+<p><code>-x</code> fasst zwei Bytes zu einer Zahl zusammen, in der Byte-Reihenfolge des Rechners. Auf Intel-, AMD- und ARM-Rechnern steht deshalb das zweite Byte vorn. <code>-t x1</code> zeigt jedes Byte einzeln in der Reihenfolge der Datei:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -n 'AB' | od -x</span></span>
+<span class="t-zeile t-aus">0000000 4241</span>
+<span class="t-zeile t-aus">0000002</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -n 'AB' | od -t x1</span></span>
+<span class="t-zeile t-aus">0000000 41 42</span>
+<span class="t-zeile t-aus">0000002</span></code></pre></div>
+<p><code>A</code> ist hexadezimal <code>41</code>, <code>B</code> ist <code>42</code>. <code>-x</code> zeigt <code>4241</code>, <code>-t x1</code> zeigt <code>41 42</code>.</p>
+</section><h2 id="pruefsummen" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Prüfsummen: <code>md5sum</code>, <code>sha256sum</code>, <code>sha512sum</code></span></h2>
+<p><strong>Kurz vorweg.</strong> Mit einer Prüfsumme (checksum) prüfst du, ob eine Datei unverändert angekommen ist. Der Absender rechnet die Prüfsumme aus und legt sie als <strong>Prüfdatei</strong> neben seine Datei. Du als Empfänger lädst beides herunter und tippst nur <code>sha256sum -c PRÜFDATEI</code>; der Befehl rechnet nach und vergleicht.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>die Datei, etwa ein Installationsabbild</td>
+<td><strong>Datei</strong></td>
+<td>wird geprüft</td>
+<td>nein</td>
+</tr>
+<tr>
+<td><code>sha256sum datei</code></td>
+<td><strong>Befehl</strong></td>
+<td>rechnet die Prüfsumme aus; <code>md5sum</code> und <code>sha512sum</code> nach anderen Verfahren</td>
+<td>nein — das tut der Absender</td>
+</tr>
+<tr>
+<td>Prüfdatei, etwa <code>SHA256SUMS</code></td>
+<td><strong>Datei</strong>, je Zeile Prüfsumme, zwei Leerzeichen, Dateiname; Name frei</td>
+<td>hält fest, was beim Nachrechnen herauskommen muss</td>
+<td>nein — der Absender legt sie an</td>
+</tr>
+<tr>
+<td><code>sha256sum -c SHA256SUMS</code></td>
+<td><strong>Befehl</strong> mit <code>-c</code> (<em>check</em>)</td>
+<td>rechnet jede genannte Datei nach und meldet <code>OK</code> oder <code>FAILED</code></td>
+<td>nein — den tippst du</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="schema">
+<svg viewBox="0 0 680 320" role="img" aria-label="Links der Absender, etwa eine Distribution: Aus seiner Datei, etwa einem Installationsabbild, rechnet er mit sha256sum datei > SHA256SUMS die Prüfsumme aus und legt sie in der Prüfdatei SHA256SUMS ab. Beide Dateien lädt der Empfänger herunter. Rechts der Empfänger, also du: Du tippst sha256sum -c SHA256SUMS. Der Befehl liest die Prüfdatei, rechnet die darin genannte Datei nach und meldet OK oder FAILED. Im Labor gibt es keinen Absender, du spielst beide Seiten." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil1032pruef" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<rect x="10" y="10" width="226" height="262" rx="10" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="330" y="10" width="340" height="262" rx="10" fill="none" stroke="#5E6A80" stroke-width="1.5" stroke-dasharray="6 4"/>
+<g font-family="sans-serif" text-anchor="middle" fill="#E8EDF5">
+<text x="123" y="32" font-size="12" font-weight="700">Absender</text>
+<text x="500" y="32" font-size="12" font-weight="700">Empfänger: du</text>
+<rect x="26" y="48" width="194" height="44" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="123" y="67" font-size="12">Datei</text>
+<text x="123" y="83" font-size="10" fill="#C4CAD9">etwa ein Installationsabbild</text>
+<rect x="26" y="122" width="194" height="48" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="123" y="142" font-size="10" font-family="monospace">sha256sum datei &gt; SHA256SUMS</text>
+<text x="123" y="160" font-size="10" fill="#C4CAD9">ruft der Absender auf</text>
+<rect x="26" y="200" width="194" height="48" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="123" y="220" font-size="12" font-family="monospace">SHA256SUMS</text>
+<text x="123" y="238" font-size="10" fill="#C4CAD9">je Zeile: Summe und Dateiname</text>
+<rect x="346" y="48" width="112" height="44" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="402" y="67" font-size="12">Datei</text>
+<text x="402" y="83" font-size="10" fill="#C4CAD9">heruntergeladen</text>
+<rect x="346" y="200" width="112" height="48" rx="6" fill="none" stroke="#5E6A80" stroke-width="1.5"/>
+<text x="402" y="220" font-size="12" font-family="monospace">SHA256SUMS</text>
+<text x="402" y="238" font-size="10" fill="#C4CAD9">heruntergeladen</text>
+<rect x="482" y="118" width="176" height="52" rx="6" fill="none" stroke="#E9AE93" stroke-width="2"/>
+<text x="570" y="139" font-size="11" font-family="monospace">sha256sum -c SHA256SUMS</text>
+<text x="570" y="158" font-size="10" fill="#C4CAD9">tippst du: rechnet nach</text>
+<rect x="482" y="204" width="176" height="44" rx="6" fill="none" stroke="#C9A24B" stroke-width="2"/>
+<text x="570" y="223" font-size="11" font-family="monospace">datei: OK</text>
+<text x="570" y="239" font-size="10" fill="#C4CAD9">oder FAILED</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1032pruef)">
+<line x1="123" y1="92" x2="123" y2="120"/>
+<line x1="123" y1="170" x2="123" y2="198"/>
+<line x1="220" y1="70" x2="344" y2="70"/>
+<line x1="220" y1="224" x2="344" y2="224"/>
+<line x1="458" y1="78" x2="522" y2="116"/>
+<line x1="458" y1="214" x2="512" y2="172"/>
+<line x1="610" y1="170" x2="610" y2="202"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9" text-anchor="middle">
+<text x="283" y="62">herunterladen</text>
+<text x="283" y="216">herunterladen</text>
+<text x="340" y="300" font-size="12" font-style="italic">Im Labor gibt es keinen Absender: Du spielst beide Seiten.</text>
+</g>
+</svg>
+<figcaption>Rot: ein Befehl, den jemand aufruft; links der Absender, rechts du. Grau: Dateien, die gelesen oder erzeugt werden. Gold: das Ergebnis. Grün fehlt, denn an keiner Stelle änderst du etwas von Hand.</figcaption>
+</figure>
+
+<p>Steht bei deiner Datei <code>OK</code>, ist sie unverändert. Bei <code>FAILED</code> benutzt du sie nicht und lädst sie neu herunter.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>Prüfsumme</strong> (checksum) ist eine Zeichenfolge fester Länge, die aus dem gesamten Inhalt einer Datei berechnet wird. Gleicher Inhalt ergibt immer dieselbe Prüfsumme. Ändert sich auch nur ein Byte, sieht sie völlig anders aus.</p>
+</blockquote>
+<p>Zuerst die Seite des Absenders. Drei Befehle rechnen eine Prüfsumme aus:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">md5sum namen.txt</span></span>
+<span class="t-zeile t-aus">c8a8d3dfb90f8e2024a4d4159bc0bc80  namen.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sha256sum namen.txt</span></span>
+<span class="t-zeile t-aus">c54c66ec13b13fe30b06966b4933ceadc0f70044f8cf53bc68ffb93a44da20e0  namen.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sha512sum namen.txt</span></span>
+<span class="t-zeile t-aus">e2263f8e2107e9c7fc71b2df7ca380acdd5249862296657b5656f38fc80c1ad766280cb040c83dfd9e93f194b25ad20f748a285baa6541050db45b1d73dd5bbd  namen.txt</span></code></pre></div>
+<p>Jede Zeile enthält die Prüfsumme in Hexadezimalziffern (0–9, a–f), zwei Leerzeichen und den Dateinamen. Die drei Verfahren erkennt man an der Länge:</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>Länge der Prüfsumme</span></div><div class="legende-zeile"><div class="legende-ding"><code>md5sum</code></div><div class="legende-text">32 Hexadezimalziffern</div></div><div class="legende-zeile"><div class="legende-ding"><code>sha256sum</code></div><div class="legende-text">64 Hexadezimalziffern</div></div><div class="legende-zeile"><div class="legende-ding"><code>sha512sum</code></div><div class="legende-text">128 Hexadezimalziffern</div></div></div>
+<h3 id="pruefen-mit-c">Prüfen mit <code>-c</code></h3>
+<p>Jetzt die Seite des Empfängers. Mit <code>-c</code> liest jeder der drei Befehle eine Prüfdatei und rechnet jede darin genannte Datei nach. Die Prüfdatei ist einfach die Ausgabe von eben, in eine Datei umgeleitet. Das Beispiel spielt beide Seiten an einer Kopie:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat mitarbeiter.csv &gt; liste.csv</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sha256sum liste.csv &gt; summe.sha256</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sha256sum -c summe.sha256</span></span>
+<span class="t-zeile t-aus">liste.csv: OK</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Ida Neu;IT;Berlin;2024' &gt;&gt; liste.csv</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sha256sum -c summe.sha256</span></span>
+<span class="t-zeile t-aus">liste.csv: FAILED</span>
+<span class="t-zeile t-aus">sha256sum: WARNING: 1 computed checksum did NOT match</span></code></pre></div>
+<ol>
+<li>Die Kopie <code>liste.csv</code> sorgt dafür, dass <code>mitarbeiter.csv</code> unverändert bleibt.</li>
+<li>Absender: Die Prüfsumme landet in der Prüfdatei <code>summe.sha256</code>.</li>
+<li>Empfänger: <code>-c</code> rechnet nach und meldet <code>OK</code>.</li>
+<li>Eine angehängte Zeile verändert die Datei, wie ein Fehler bei der Übertragung.</li>
+<li>Die Prüfsumme passt nicht mehr: <code>FAILED</code>, dazu eine Warnung.</li>
+</ol>
+<p>Labor-Gang: <a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Übung 103.2.08</a>.</p>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding"><code>sha256sum datei</code></div><div class="legende-text">Prüfsumme berechnen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>sha256sum datei &gt; datei.sha256</code></div><div class="legende-text">Prüfdatei anlegen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>sha256sum -c datei.sha256</code></div><div class="legende-text">gegen die Prüfdatei prüfen: <code>OK</code> oder <code>FAILED</code> <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Gleicher Inhalt, gleiche Prüfsumme. <code>md5sum</code> 32 Zeichen, <code>sha256sum</code> 64, <code>sha512sum</code> 128. <code>-c</code> prüft gegen eine Prüfdatei.</p>
+</blockquote>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>cut -f</code> ohne <code>-d</code>.</strong> — <code>cut</code> sucht den Tabulator, findet keinen und gibt die ganze Zeile aus.</li>
+<li><strong>Semikolon als Trennzeichen ohne Anführungszeichen.</strong> — <code>cut -d ; -f 1</code> liest die Shell als zwei Befehle.</li>
+<li><strong><code>uniq</code> ohne <code>sort</code> davor.</strong> — Nur direkt benachbarte Wiederholungen werden erkannt.</li>
+<li><strong><code>sort</code> statt <code>sort -n</code> bei Zahlen.</strong> — <code>10</code> landet vor <code>2</code>.</li>
+<li><strong><code>nl</code> zum Zählen nehmen.</strong> — <code>nl</code> nummeriert nur nicht leere Zeilen; zählen kann <code>wc -l</code>.</li>
+<li><strong><code>tr</code> mit Dateinamen aufrufen.</strong> — <code>tr</code> liest nur von der Standardeingabe: <code>tr 'a' 'b' &lt; datei</code>.</li>
+<li><strong><code>sed 's/…/…/'</code> ohne <code>g</code>.</strong> — Nur der erste Treffer je Zeile wird ersetzt.</li>
+<li><strong><code>sed -i</code> ungetestet.</strong> — Die Datei ist überschrieben, bevor man das Ergebnis gesehen hat.</li>
+<li><strong><code>&gt;</code> statt <code>&gt;&gt;</code>.</strong> — Der alte Inhalt der Datei ist weg.</li>
+<li><strong><code>cat</code> auf eine komprimierte Datei.</strong> — Zeichensalat; richtig sind <code>zcat</code>, <code>bzcat</code>, <code>xzcat</code>.</li>
+<li><strong>Bei <code>less</code> nach einem Ausweg suchen.</strong> — <code>q</code> beendet.</li>
+<li class="erg-stoff erg-punkt"><strong>Sortierreihenfolge für fest halten.</strong> — Sie hängt von der Spracheinstellung ab; gleichbleibend mit <code>LC_ALL=C</code>. <span class="merker-erg">Ergänzung</span></li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, die Fallen auch unter <a href="#typische-fehler">Typische Fehler</a>. Dazu zwei Sätze:</p>
+<ul>
+<li><strong>Welcher Filter wofür:</strong> zählen <code>wc</code>, ordnen <code>sort</code>, Wiederholungen <code>uniq</code>, Spalten <code>cut</code>, nebeneinander <code>paste</code>, Zeichen <code>tr</code>, ersetzen <code>sed</code>, teilen <code>split</code>, Bytes zeigen <code>od</code>.</li>
+<li><strong>Gleicher Buchstabe, andere Bedeutung:</strong> <code>-c</code>, <code>-d</code>, <code>-n</code> und <code>-f</code> heißen je Befehl etwas anderes; die Übersicht steht unter „Zahlen und Regeln“ in der Spur.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a103_lt_01-auf-der-kommandozeile-arbeiten.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Auf der Kommandozeile arbeiten</div></a><a class="blatt blatt--weiter" href="a103_lt_03-grundlegende-dateiverwaltung.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Grundlegende Dateiverwaltung</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#filter">Was ein Filter ist</a><a href="#cat-dateien-ausgeben" class="stufe3">cat: Dateien ausgeben</a><a href="#pipe" class="stufe3">Filter verbinden: Pipe und Umleitung</a><a href="#ansehen">Dateien ansehen: less und komprimierte Dateien</a><a href="#less" class="stufe3">Seitenweise: less</a><a href="#zcat" class="stufe3">Komprimiert lesen: zcat, bzcat, xzcat</a><a href="#head-tail-nl">Anfang, Ende, Nummern: head, tail, nl</a><a href="#head-tail" class="stufe3">head und tail</a><a href="#nl" class="stufe3">nl: Zeilen nummerieren</a><a href="#wc-sort-uniq">Zählen, sortieren, entdoppeln: wc, sort, uniq</a><a href="#wc" class="stufe3">wc: zählen</a><a href="#sort" class="stufe3">sort: sortieren</a><a href="#uniq" class="stufe3">uniq: Wiederholungen zusammenfassen</a><a href="#cut-paste-tr">Spalten und Zeichen: cut, paste, tr</a><a href="#cut" class="stufe3">cut: Felder herausschneiden</a><a href="#paste" class="stufe3">paste: Dateien nebeneinander</a><a href="#tr" class="stufe3">tr: Zeichen ersetzen</a><a href="#sed">sed: Text im Strom ersetzen</a><a href="#adressen" class="stufe3">Zeilen auswählen: Adressen</a><a href="#sed-i" class="stufe3">Optionen und Schreiben in die Datei</a><a href="#split-od">Zerlegen und hineinschauen: split und od</a><a href="#split" class="stufe3">split: eine Datei in Teile zerlegen</a><a href="#od" class="stufe3">od: unsichtbare Zeichen sichtbar machen</a><a href="#pruefsummen">Prüfsummen: md5sum, sha256sum, sha512sum</a><a href="#pruefen-mit-c" class="stufe3">Prüfen mit -c</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Filter verändern den Strom</b><span>Jeder liest eine Datei oder die Standardeingabe und schreibt auf die Standardausgabe; die Quelle bleibt unangetastet. Einzige Ausnahme hier: <code>sed -i</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Ansehen</b><span><code>cat</code> alles, <code>less</code> bildschirmweise, <code>head</code> und <code>tail</code> die Ränder, <code>zcat</code> und Verwandte auch komprimiert.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Zählen und ordnen</b><span><code>wc</code> zählt, <code>sort</code> ordnet, <code>uniq</code> fasst Nachbarn zusammen — deshalb erst <code>sort</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Spalten und Zeichen</b><span><code>cut</code> und <code>paste</code> arbeiten mit Feldern, <code>tr</code> mit einzelnen Zeichen.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b><code>sed</code> ersetzt</b><span><code>s/alt/neu/</code>, mit Adresse davor und <code>g</code> dahinter.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Teilen, hineinschauen, prüfen</b><span><code>split</code> zerlegt in <code>xaa</code>, <code>xab</code> …, <code>od</code> zeigt Bytes, Prüfsummen belegen Unversehrtheit.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Filter</div><div class="legende-text">„liest stdin, schreibt stdout, ändert die Datei nicht“</div></div><div class="legende-zeile"><div class="legende-ding"><code>less</code></div><div class="legende-text">„pager“, „paginate“</div></div><div class="legende-zeile"><div class="legende-ding"><code>zcat</code> · <code>bzcat</code> · <code>xzcat</code></div><div class="legende-text">„view compressed files“: gzip · bzip2 · xz</div></div><div class="legende-zeile"><div class="legende-ding"><code>tail -f</code></div><div class="legende-text">„folgt einer wachsenden Datei“</div></div><div class="legende-zeile"><div class="legende-ding"><code>nl</code></div><div class="legende-text">„nummeriert nur nicht leere Zeilen“</div></div><div class="legende-zeile"><div class="legende-ding"><code>wc -l</code></div><div class="legende-text">„Anzahl der Zeilen“</div></div><div class="legende-zeile"><div class="legende-ding"><code>sort -n</code></div><div class="legende-text">„numerisch statt zeichenweise“</div></div><div class="legende-zeile"><div class="legende-ding"><code>uniq -c</code></div><div class="legende-text">„zählt aufeinanderfolgende gleiche Zeilen“</div></div><div class="legende-zeile"><div class="legende-ding"><code>cut -d -f</code></div><div class="legende-text">„Feld aus einer Zeile mit Trennzeichen“</div></div><div class="legende-zeile"><div class="legende-ding"><code>tr -d</code> · <code>tr -s</code></div><div class="legende-text">„löscht“ · „fasst Wiederholungen zusammen“</div></div><div class="legende-zeile"><div class="legende-ding"><code>sed 's/alt/neu/g'</code></div><div class="legende-text">„ersetzt alle Treffer je Zeile“</div></div><div class="legende-zeile"><div class="legende-ding"><code>split</code></div><div class="legende-text">„Teile <code>xaa</code>, <code>xab</code> …, je 1000 Zeilen“</div></div><div class="legende-zeile"><div class="legende-ding"><code>od -c</code></div><div class="legende-text">„zeigt Steuerzeichen als <code>\n</code>, <code>\r</code>“</div></div><div class="legende-zeile"><div class="legende-ding"><code>sha256sum -c</code></div><div class="legende-text">„prüft Dateien gegen eine Prüfdatei“</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

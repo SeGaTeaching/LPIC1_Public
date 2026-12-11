@@ -1,0 +1,2228 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-4)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grundlagen der Internetprotokolle · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_109.html">Bereich 109</a><span>›</span>Grundlagen der Internetprotokolle</nav><p class="auftakt-etikett">Lerntext · Bereich 109</p><h1 class="auftakt-titel">Grundlagen der Internetprotokolle</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>109.1 Grundlagen der Internetprotokolle (Netzmasken und CIDR · private und öffentliche IPv4-Adressen · TCP- und UDP-Ports 20 21 22 23 25 53 80 110 123 139 143 161 162 389 443 465 514 636 993 995 · TCP, UDP, ICMP · IPv4 und IPv6 · /etc/services · Subnetting)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>4</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>16 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 109: Netzwerk-Grundlagen</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 109</div><a href="../Bereich_109.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a109_lt_01-grundlagen-der-internetprotokolle.html" class="hier">Grundlagen der Internetprotokolle</a><a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html">Dauerhafte Netzwerkkonfiguration</a><a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html">Grundlegende Netzwerk-Fehlersuche</a><a href="a109_lt_04-clientseitiges-dns-konfigurieren.html">Client-seitiges DNS konfigurieren</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a109_ka_01-grundlagen-der-internetprotokolle.html">Grundlagen der Internetprotokolle</a><a href="a109_ka_02-dauerhafte-netzwerkkonfiguration.html">Dauerhafte Netzwerkkonfiguration</a><a href="a109_ka_03-grundlegende-netzwerk-fehlersuche.html">Grundlegende Netzwerk-Fehlersuche</a><a href="a109_ka_04-clientseitiges-dns-konfigurieren.html">Client-seitiges DNS konfigurieren</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a109_mu_01-grundlagen-der-internetprotokolle-level1.html">Grundlagen der Internetprotokolle – Level 1</a><a href="a109_mu_01-grundlagen-der-internetprotokolle-level2.html">Grundlagen der Internetprotokolle – Level 2</a><a href="a109_mu_02-dauerhafte-netzwerkkonfiguration-level1.html">Dauerhafte Netzwerkkonfiguration – Level 1</a><a href="a109_mu_02-dauerhafte-netzwerkkonfiguration-level2.html">Dauerhafte Netzwerkkonfiguration – Level 2</a><a href="a109_mu_03-grundlegende-netzwerk-fehlersuche-level1.html">Grundlegende Netzwerk-Fehlersuche – Level 1</a><a href="a109_mu_03-grundlegende-netzwerk-fehlersuche-level2.html">Grundlegende Netzwerk-Fehlersuche – Level 2</a><a href="a109_mu_04-clientseitiges-dns-konfigurieren-level1.html">Client-seitiges DNS konfigurieren – Level 1</a><a href="a109_mu_04-clientseitiges-dns-konfigurieren-level2.html">Client-seitiges DNS konfigurieren – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#gesamtbild">Das Gesamtbild: wie ein Paket ans Ziel kommt</a></li><li><a href="#ipv4">IPv4-Adressen</a></li><li><a href="#netzmaske">Netzmaske und CIDR</a></li><li><a href="#netzadresse">Netzadresse, Broadcast und Rechner im Netz</a></li><li><a href="#subnetting">Teilnetze bilden</a></li><li><a href="#default-route">Der Weg aus dem Netz: die Default-Route</a></li><li><a href="#privat">Private und öffentliche Adressen</a></li><li><a href="#ports">Ports und Dienste</a></li><li><a href="#transport">TCP, UDP und ICMP</a></li><li><a href="#ipv6">IPv6</a></li><li><a href="#nicht-verwechseln">Nicht verwechseln</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Du tippst <code>www.example.org</code> in den Browser, und eine Zehntelsekunde später steht die Seite da. Dazwischen hat dein Rechner ausgerechnet, ob der Webserver im eigenen Netz steht, das Paket an den Router gegeben, der Router hat es weitergereicht, und am Ziel hat das richtige Programm es angenommen.</p>
+<p>Dieser Lerntext erklärt die Regeln, nach denen das geschieht: <strong>Adressen</strong>, <strong>Netzmasken</strong>, <strong>Ports</strong> und die drei Protokolle <strong>TCP</strong>, <strong>UDP</strong> und <strong>ICMP</strong> — für die alte Adressform <strong>IPv4</strong> und die neue <strong>IPv6</strong>.</p>
+<p>Ein <strong>Protokoll</strong> (protocol) ist dabei nichts anderes als eine feste Abmachung, wie zwei Rechner miteinander reden. Die Daten reisen in Stücken, den <strong>Paketen</strong> (packets): vorn ein <strong>Kopf</strong> (header) mit Absender, Ziel und ein paar Verwaltungsfeldern, dahinter die Nutzdaten — wie Umschlag und Brief.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>eine IPv4-Adresse lesen und ein Oktett zwischen binär und dezimal umrechnen — <a href="#ipv4">IPv4-Adressen</a></li>
+<li>aus Adresse und Netzmaske Netzadresse, Broadcastadresse und Zahl der Rechner bestimmen, auch in CIDR-Schreibweise — <a href="#netzmaske">Netzmaske</a>, <a href="#netzadresse">Netzadresse</a></li>
+<li>ein Netz in Teilnetze zerlegen — <a href="#subnetting">Teilnetze</a></li>
+<li>private und öffentliche Adressen unterscheiden und sagen, wozu der Router NAT braucht — <a href="#privat">Privat und öffentlich</a></li>
+<li>die Ports aus dem Lernziel ihren Diensten zuordnen und in <code>/etc/services</code> nachschlagen — <a href="#ports">Ports</a></li>
+<li>den Weg eines Pakets zu einem Server im Internet in Schritten erklären, samt Default-Route und Loopback — <a href="#gesamtbild">Gesamtbild</a>, <a href="#default-route">Default-Route</a>, <a href="#loopback">Loopback</a></li>
+<li>TCP, UDP und ICMP auseinanderhalten — <a href="#transport">TCP, UDP, ICMP</a></li>
+<li>IPv6-Adressen lesen, kürzen und die wichtigsten Unterschiede zu IPv4 nennen — <a href="#ipv6">IPv6</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p>Die Beispiele spielen im <strong>Lehrbuch-Netz</strong>: der Rechner <code>pc1</code> mit der Adresse <code>192.168.1.20</code> in einem Heimnetz, daneben der Netzwerkspeicher <code>nas</code> (<code>192.168.1.30</code>), ein Router (innen <code>192.168.1.1</code>, zum Internet hin <code>198.51.100.2</code>), dahinter der Webserver <code>www.example.org</code> mit <code>203.0.113.10</code>. <code>pc1</code> ist ein Debian-Rechner wie in <a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#gesamtbild">109.2</a>, das Konto darauf heißt <code>anna</code>.</p>
+<p>Die Adressen <code>198.51.100.0/24</code> und <code>203.0.113.0/24</code> stehen für „irgendwo im Internet“; sie sind für Beispiele reserviert (<a href="#dokumentationsadressen">Ergänzung</a>). Für IPv6 hat <code>pc1</code> die Adresse <code>2001:db8:0:1:5054:ff:fe12:3456/64</code> im Netz <code>2001:db8:0:1::/64</code> (wie man sie liest, zeigt <a href="#ipv6">IPv6</a>); andere IPv6-Adressen im Text sind Schreibbeispiele. Der Kasten mit IPv6 zeigt die <strong>erwartete Ausgabe</strong>.</p>
+<p>Versionen, Namen, Zeiten und Zahlen weichen bei dir ab; Aufbau und Bedeutung sind gleich.</p>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Das Gesamtbild: wie ein Paket ans Ziel kommt</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab den Weg eines Pakets von <code>pc1</code> zum Webserver und zurück; jedes Kapitel sagt, welche der Schritte ①–⑥ aus der Grafik unten es zeigt.</p>
+<p>Der Vergleich durch alle Lerntexte zum Netz ist die <strong>Briefpost</strong>, hier mit fünf Rollen. Die IP-Adresse ist die <strong>Anschrift</strong> eines Hauses. Ihr vorderer Teil nennt die <strong>Straße</strong>, das Netz; der hintere die Hausnummer. Der Router ist das <strong>Postamt</strong>. Der Port ist die <strong>Wohnungstür</strong> im Haus, hinter der der Empfänger wohnt.</p>
+<p>Die fünfte Rolle ist die <strong>Versandart</strong>: Einschreiben mit Rückschein (TCP) oder Postkarte (UDP). Der Vergleich endet bei einigen Techniken von IPv6 in <a href="#ipv4-ipv6">Was IPv6 anders macht</a>: Für sie hat die Briefpost kein Gegenstück.</p>
+<figure class="schema">
+<svg viewBox="0 0 760 330" role="img" aria-label="Weg eines Pakets hin und zurück. Oben der Hinweg von links nach rechts: Schritt 1, das Programm auf pc1 (192.168.1.20, Port 50312) übersetzt www.example.org in 203.0.113.10. Schritt 2, pc1 prüft mit der Netzmaske: Das Ziel liegt nicht im eigenen Netz 192.168.1.0/24. Schritt 3, pc1 schickt das Paket an das Gateway 192.168.1.1, Absender 192.168.1.20:50312, Empfänger 203.0.113.10:443. Schritt 4, der Router steht auf der Grenze zwischen Heimnetz und Internet; er setzt seine öffentliche Adresse 198.51.100.2 als Absender ein, trägt in seine NAT-Tabelle ein: Port 50312 gehört zu 192.168.1.20, und schickt das Paket über weitere Router weiter; jeder Router senkt die TTL um 1. Schritt 5, der Webserver 203.0.113.10 nimmt das Paket an Port 443 an. Unten der Rückweg von rechts nach links: Die Antwort geht an die öffentliche Adresse 198.51.100.2, Port 50312, also zum Router, nicht direkt zu pc1. Schritt 6, der Router findet Port 50312 in seiner NAT-Tabelle, setzt 192.168.1.20 als Empfänger ein und reicht die Antwort an pc1 weiter.">
+<defs><marker id="pf1091" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9"><text x="20" y="20">Heimnetz 192.168.1.0/24 (privat)</text><text x="420" y="20">Internet (öffentliche Adressen)</text></g>
+<line x1="400" y1="8" x2="400" y2="48" stroke="#5E6A80" stroke-dasharray="1 4"/>
+<g font-family="monospace" font-size="11" fill="#E8EDF5" text-anchor="middle">
+<rect x="20" y="50" width="150" height="80" rx="6" fill="#1B2330" stroke="#C4CAD9" stroke-width="2"/>
+<text x="95" y="72" font-family="sans-serif" font-weight="700" font-size="13">pc1 (Haus)</text><text x="95" y="92">192.168.1.20/24</text><text x="95" y="110" fill="#C4CAD9">Browser, Port 50312</text>
+<rect x="330" y="50" width="140" height="80" rx="6" fill="#1B2330" stroke="#C4CAD9" stroke-width="2"/>
+<text x="400" y="72" font-family="sans-serif" font-weight="700" font-size="13">Router (Postamt)</text><text x="400" y="92">innen 192.168.1.1</text><text x="400" y="110">außen 198.51.100.2</text>
+<rect x="330" y="152" width="140" height="44" rx="4" fill="#1B2330" stroke="#C9A24B" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="400" y="169" font-family="sans-serif" font-size="10.5" fill="#C9A24B">NAT-Tabelle des Routers</text><text x="400" y="186" font-size="10.5">50312 → 192.168.1.20</text>
+<rect x="615" y="50" width="130" height="80" rx="6" fill="#1B2330" stroke="#C4CAD9" stroke-width="2"/>
+<text x="680" y="72" font-family="sans-serif" font-weight="700" font-size="12">www.example.org</text><text x="680" y="92">203.0.113.10</text><text x="680" y="110" fill="#7FC8A9">Port 443 (TCP)</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.6" fill="none" marker-end="url(#pf1091)">
+<line x1="170" y1="90" x2="328" y2="90"/>
+<line x1="470" y1="90" x2="613" y2="90"/>
+<path d="M680 132 V250 H440 V198" stroke-dasharray="5 4"/>
+<path d="M360 198 V250 H160 V132" stroke-dasharray="5 4"/>
+</g>
+<line x1="400" y1="130" x2="400" y2="152" stroke="#C9A24B" stroke-width="1.2"/>
+<g font-family="monospace" font-size="9.5" fill="#C4CAD9" text-anchor="middle">
+<text x="250" y="70">von 192.168.1.20:50312</text><text x="250" y="82">an  203.0.113.10:443</text>
+<text x="542" y="70">von 198.51.100.2:50312</text><text x="542" y="82">an  203.0.113.10:443</text>
+<text x="542" y="106" font-family="sans-serif" font-size="10">über weitere Router</text><text x="542" y="119" font-family="sans-serif" font-size="10">(jeder: TTL − 1)</text>
+<text x="560" y="268">von 203.0.113.10:443</text><text x="560" y="280">an  198.51.100.2:50312</text>
+<text x="260" y="268">von 203.0.113.10:443</text><text x="260" y="280">an  192.168.1.20:50312</text>
+</g>
+<g font-family="sans-serif" font-size="12" font-weight="700" fill="#E8EDF5">
+<text x="34" y="154" font-size="18" font-weight="400" text-anchor="middle" fill="#E9AE93">①</text>
+<text x="34" y="182" font-size="18" font-weight="400" text-anchor="middle" fill="#C9A24B">②</text>
+<text x="250" y="114" font-size="18" font-weight="400" text-anchor="middle" fill="#C9A24B">③</text>
+<text x="400" y="44" font-size="18" font-weight="400" text-anchor="middle" fill="#C9A24B">④</text>
+<text x="680" y="44" font-size="18" font-weight="400" text-anchor="middle" fill="#7FC8A9">⑤</text>
+<text x="400" y="232" font-size="18" font-weight="400" text-anchor="middle" fill="#C9A24B">⑥</text>
+</g>
+<g font-family="sans-serif" font-size="10.5" fill="#C4CAD9">
+<text x="52" y="152">Name → Adresse</text>
+<text x="52" y="180">Ziel im eigenen</text>
+<text x="52" y="194">Netz? nein</text>
+<text x="452" y="222">Router schlägt nach,</text><text x="452" y="235">reicht weiter an pc1</text>
+</g>
+<g font-family="sans-serif" font-size="10.5" fill="#C4CAD9"><line x1="20" y1="296" x2="50" y2="296" stroke="#C4CAD9" stroke-width="1.6"/><text x="56" y="300">Hinweg</text><line x1="110" y1="296" x2="140" y2="296" stroke="#C4CAD9" stroke-width="1.6" stroke-dasharray="5 4"/><text x="146" y="300">Rückweg: immer über den Router</text></g>
+<g font-family="sans-serif" font-size="10.5"><text x="20" y="322" fill="#C4CAD9"><tspan fill="#C4CAD9">grau: Rechner und Programme</tspan> · <tspan fill="#7FC8A9">grün: Dienst am Port</tspan> · <tspan fill="#C9A24B">gelb: was eingestellt oder umgeschrieben wird</tspan> · <tspan fill="#E9AE93">orange: wo Namen nachgeschlagen werden</tspan></text></g>
+</svg>
+<figcaption>Der Weg eines Pakets von <code>pc1</code> zum Webserver und zurück. Die Antwort ist an die öffentliche Adresse des Routers gerichtet; erst er reicht sie an <code>pc1</code> weiter. Die Kapitel danach verwenden diese Zeichen ①–⑥. Farben: grau Rechner und Programme, grün der Dienst am Port, gelb was eingestellt oder umgeschrieben wird (Maske, Route, NAT), orange wo Namen nachgeschlagen werden.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Nummer</strong>, andere eine <strong>Einstellung</strong>, ein <strong>Gerät</strong>, ein <strong>Protokoll</strong> oder eine <strong>Technik</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">IP-Adresse (IP address)<span class="steckbrief-art">Nummer</span></p><p class="steckbrief-text">Kennzeichnet eine Netzwerkschnittstelle (den Anschluss ans Netz) eines Rechners</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>Anschrift eines Hauses</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Netzmaske (netmask), Präfixlänge (prefix length)<span class="steckbrief-art">Einstellung</span></p><p class="steckbrief-text">Welcher Teil der Adresse das Netz nennt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>welcher Teil der Anschrift die Straße ist</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Netz, Teilnetz (network, subnet)<span class="steckbrief-art">Adressbereich</span></p><p class="steckbrief-text">Alle Adressen mit demselben Netzteil</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>eine Straße</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Netzadresse · Broadcastadresse (network address · broadcast address)<span class="steckbrief-art">Nummern</span></p><p class="steckbrief-text">Erste und letzte Adresse eines Netzes; benennt das Netz · erreicht alle darin</p></section><section class="steckbrief"><p class="steckbrief-titel">Router, Gateway<span class="steckbrief-art">Gerät</span></p><p class="steckbrief-text">Verbindet Netze und reicht Pakete weiter; Gateway heißt der Router aus Sicht des eigenen Netzes</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>Postamt</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Default-Route (default route)<span class="steckbrief-art">Einstellung</span></p><p class="steckbrief-text">Wohin alles geht, was nicht im eigenen Netz liegt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>„alles andere zum Postamt“</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">private · öffentliche Adresse (private · public address)<span class="steckbrief-art">Nummernbereiche</span></p><p class="steckbrief-text">Nur im eigenen Netz gültig · im Internet weitergeleitet</p></section><section class="steckbrief"><p class="steckbrief-titel">NAT (Network Address Translation)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Der Router ersetzt private Absender durch seine öffentliche Adresse</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>das Postamt schreibt seine eigene Anschrift als Absender</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Port<span class="steckbrief-art">Nummer</span></p><p class="steckbrief-text">Kennzeichnet einen Dienst auf einem Rechner</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>Wohnungstür im Haus</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/services</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Liste Dienstname ↔ Port</p></section><section class="steckbrief"><p class="steckbrief-titel">TCP (Transmission Control Protocol)<span class="steckbrief-art">Protokoll</span></p><p class="steckbrief-text">Verbindung mit Bestätigung</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>Versandart Einschreiben mit Rückschein</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">UDP (User Datagram Protocol)<span class="steckbrief-art">Protokoll</span></p><p class="steckbrief-text">Einzelne Pakete ohne Bestätigung</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>Versandart Postkarte</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">ICMP (Internet Control Message Protocol)<span class="steckbrief-art">Protokoll</span></p><p class="steckbrief-text">Meldungen über das Netz selbst</p></section><section class="steckbrief"><p class="steckbrief-titel">TTL (Time To Live), Hop Limit</p><p class="steckbrief-text"><strong>Feld</strong> im Paket: Zähler, den jeder Router um 1 senkt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>Zahl der Postämter, die der Brief höchstens durchläuft</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">IPv4 · IPv6<span class="steckbrief-art">Protokollversionen</span></p><p class="steckbrief-text">32-Bit- · 128-Bit-Adressen (ein Bit ist eine Stelle, 0 oder 1)</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>alte · neue, längere Anschriften</dd></div></dl></section></div>
+<p>Zwei Paare setzt man leicht gleich: <strong>Router</strong> und <strong>Gateway</strong> sind dasselbe Gerät — „Gateway“ sagt man, wenn man vom eigenen Netz aus auf ihn zeigt. Und die <strong>Adresse</strong> gehört zum Rechner, der <strong>Port</strong> zum Programm darauf.</p>
+<h3 id="ablauf">Der Ablauf: ein Paket zum Webserver</h3>
+<p>Die Übersicht ordnet die sechs Schritte aus der Grafik. Schritte sind die Stationen des Pakets (①–⑥ wie in der Grafik), Kapitel sind die Abschnitte dieses Textes.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">①</span><div class="staffel-inhalt"><p class="staffel-wer">Programm auf <code>pc1</code></p><p class="staffel-text">Übersetzt den Namen in eine Adresse</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>www.example.org</code> → <code>203.0.113.10</code></dd></div><div><dt>Mehr in</dt><dd><a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#gesamtbild">109.4</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">②</span><div class="staffel-inhalt"><p class="staffel-wer"><code>pc1</code></p><p class="staffel-text">Prüft mit der Netzmaske, ob das Ziel im eigenen Netz liegt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>203.0.113.10</code> liegt nicht in <code>192.168.1.0/24</code></dd></div><div><dt>Mehr in</dt><dd><a href="#netzadresse">Netzadresse</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">③</span><div class="staffel-inhalt"><p class="staffel-wer"><code>pc1</code></p><p class="staffel-text">Schickt das Paket an das Gateway; als Absender-Port hat das Betriebssystem dem Browser eine gerade freie Nummer gegeben, <code>50312</code> (<a href="#ports">Ports</a>)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>an <code>192.168.1.1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#default-route">Default-Route</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">④</span><div class="staffel-inhalt"><p class="staffel-wer">Router</p><p class="staffel-text">Ersetzt den privaten Absender durch seine öffentliche Adresse (NAT), merkt sich in seiner NAT-Tabelle „Port 50312 gehört zu <code>192.168.1.20</code>“ und reicht weiter; jeder Router senkt die TTL um 1</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Absender <code>198.51.100.2:50312</code></dd></div><div><dt>Mehr in</dt><dd><a href="#nat">NAT</a>, <a href="#icmp">ICMP</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑤</span><div class="staffel-inhalt"><p class="staffel-wer">Webserver</p><p class="staffel-text">Nimmt das Paket an Port 443 an; die ersten Pakete bauen die TCP-Verbindung auf</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>203.0.113.10:443</code></dd></div><div><dt>Mehr in</dt><dd><a href="#ports">Ports</a>, <a href="#transport">TCP</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑥</span><div class="staffel-inhalt"><p class="staffel-wer">Router</p><p class="staffel-text">Bekommt die Antwort — sie ist an seine öffentliche Adresse <code>198.51.100.2:50312</code> gerichtet, nicht an <code>pc1</code> —, findet den Port in der NAT-Tabelle, setzt <code>192.168.1.20</code> als Empfänger ein und reicht sie an <code>pc1</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>an <code>192.168.1.20:50312</code></dd></div><div><dt>Mehr in</dt><dd><a href="#nat">NAT</a></dd></div></dl></div></li></ol>
+<p>Geht unterwegs etwas schief — Ziel unbekannt, TTL abgelaufen —, meldet ein Router das mit <strong>ICMP</strong> an den Absender.</p>
+<p>Schritt ① kannst du schon ansehen: <code>getent</code> aus <a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#getent">107.1</a> schlägt auch Rechnernamen nach (ausführlich in <a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#getent">109.4</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent hosts www.example.org</span></span>
+<span class="t-zeile t-aus">203.0.113.10    www.example.org</span></code></pre></div>
+<p>Die Kapitel folgen den Schritten. Vorweg kommt die IPv4-Adresse selbst mit dem Rechnen in Bits, das alle Schritte brauchen. Dann folgen ② Netzmaske, Netzadresse und Teilnetze, ③ die Default-Route, ④ und ⑥ private Adressen mit NAT und ⑤ die Ports. ① erklärt <a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#gesamtbild">109.4</a>.</p>
+<p>TCP, UDP und ICMP stehen nach den Ports, weil sie die Ports schon brauchen; sie gehören zu ④ und ⑤. IPv6 kommt zuletzt, weil es alle Schritte betrifft.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Name → Adresse → Maske: eigenes Netz? → sonst Gateway → NAT und TTL − 1 je Router → Port am Ziel → Antwort zurück.</p>
+</blockquote>
+<h2 id="ipv4" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">IPv4-Adressen</span></h2>
+<p><strong>Wo wir stehen.</strong> Grundlage aller Schritte im <a href="#gesamtbild">Gesamtbild</a>: Wie sieht eine Anschrift im Netz aus?</p>
+<p>Ein Brief kommt nur an, wenn die Anschrift stimmt. Im Netz ist das die IP-Adresse, und <code>192.168.1.20</code> ist nur ihre Schreibweise für Menschen: Der Rechner sieht 32 Nullen und Einsen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 285" role="img" aria-label="Eine IPv4-Adresse. Oben pc1 mit der Schnittstelle enp0s3 und der Adresse 192.168.1.20/24, wie ip address show sie zeigt. Darunter die vier Oktette 192, 168, 1 und 20, jedes 8 Bit lang, darunter binär: 11000000, 10101000, 00000001, 00010100. Unten die Stellenwerte eines Oktetts, 128, 64, 32, 16, 8, 4, 2, 1; für 168 = 10101000 zählen 128, 32 und 8 mit.">
+<defs><marker id="pf1091a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">Eine Anschrift im Netz: 32 Bit in vier Oktetten</text>
+<rect x="170" y="32" width="340" height="46" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="340" y="52" font-weight="700">pc1 · Schnittstelle enp0s3</text>
+<text x="340" y="70" font-family="monospace" font-size="11" fill="#C9A24B">inet 192.168.1.20/24</text>
+<rect x="40" y="100" width="135" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="107" y="122" font-family="monospace" font-weight="700">192</text>
+<text x="107" y="142" font-family="monospace" font-size="11">11000000</text>
+<text x="107" y="156" font-size="9.5" fill="#C4CAD9">1. Oktett · 8 Bit</text>
+<rect x="195" y="100" width="135" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="262" y="122" font-family="monospace" font-weight="700">168</text>
+<text x="262" y="142" font-family="monospace" font-size="11">10101000</text>
+<text x="262" y="156" font-size="9.5" fill="#C4CAD9">2. Oktett · 8 Bit</text>
+<rect x="350" y="100" width="135" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="417" y="122" font-family="monospace" font-weight="700">1</text>
+<text x="417" y="142" font-family="monospace" font-size="11">00000001</text>
+<text x="417" y="156" font-size="9.5" fill="#C4CAD9">3. Oktett · 8 Bit</text>
+<rect x="505" y="100" width="135" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="572" y="122" font-family="monospace" font-weight="700">20</text>
+<text x="572" y="142" font-family="monospace" font-size="11">00010100</text>
+<text x="572" y="156" font-size="9.5" fill="#C4CAD9">4. Oktett · 8 Bit</text>
+<text x="340" y="190" font-size="11" fill="#C4CAD9">Stellenwerte eines Oktetts · eine 1 heißt „zählt mit“</text>
+<rect x="60" y="200" width="60" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="90" y="218" font-size="11">128</text>
+<text x="90" y="236" font-family="monospace" font-size="11" fill="#E8EDF5">1</text>
+<rect x="132" y="200" width="60" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="162" y="218" font-size="11">64</text>
+<text x="162" y="236" font-family="monospace" font-size="11" fill="#C4CAD9">0</text>
+<rect x="204" y="200" width="60" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="234" y="218" font-size="11">32</text>
+<text x="234" y="236" font-family="monospace" font-size="11" fill="#E8EDF5">1</text>
+<rect x="276" y="200" width="60" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="306" y="218" font-size="11">16</text>
+<text x="306" y="236" font-family="monospace" font-size="11" fill="#C4CAD9">0</text>
+<rect x="348" y="200" width="60" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="378" y="218" font-size="11">8</text>
+<text x="378" y="236" font-family="monospace" font-size="11" fill="#E8EDF5">1</text>
+<rect x="420" y="200" width="60" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="450" y="218" font-size="11">4</text>
+<text x="450" y="236" font-family="monospace" font-size="11" fill="#C4CAD9">0</text>
+<rect x="492" y="200" width="60" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="522" y="218" font-size="11">2</text>
+<text x="522" y="236" font-family="monospace" font-size="11" fill="#C4CAD9">0</text>
+<rect x="564" y="200" width="60" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="594" y="218" font-size="11">1</text>
+<text x="594" y="236" font-family="monospace" font-size="11" fill="#C4CAD9">0</text>
+<text x="340" y="268" font-size="10.5" fill="#C4CAD9">10101000 = 128 + 32 + 8 = 168</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="340" y1="78" x2="340" y2="96" stroke="#C4CAD9" marker-end="url(#pf1091a)"/>
+</g>
+</svg>
+<figcaption>Eine IPv4-Adresse: oben die Adresse an der Schnittstelle von <code>pc1</code>, darunter die vier Oktette dezimal und binär, unten die Stellenwerte. Gelb wie im Gesamtbild ist nur die Adresse, die eingestellt ist.</figcaption>
+</figure>
+
+<p>Jede <strong>Netzwerkschnittstelle</strong> (network interface) — der Anschluss eines Rechners ans Netz, meist eine Netzwerkkarte oder WLAN, mit Namen wie <code>enp0s3</code> — bekommt mindestens eine <strong>IP-Adresse</strong> (IP address). Sie ist seine Anschrift im Netz.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie sieht eine IPv4-Adresse aus? — <a href="#ipv4-aufbau">IPv4-Adressen</a></li>
+<li>Wie rechnet man zwischen binär und dezimal? — <a href="#binaer">Binär und dezimal umrechnen</a></li>
+</ul>
+<h3 id="ipv4-aufbau">Wie sieht eine IPv4-Adresse aus?</h3>
+<p>In der Grafik oben ist das der Kasten oben mit der Adresse an der Schnittstelle <code>enp0s3</code> und die Dezimalzahlen der vier Oktette.</p>
+<p>Bei <strong>IPv4</strong> ist eine Adresse 32 <strong>Bit</strong> lang; ein Bit ist eine Stelle, die nur 0 oder 1 sein kann. Man schreibt sie als vier Zahlen mit Punkten dazwischen. Jede Zahl steht für 8 Bit, ein <strong>Oktett</strong>. Mit 8 Bit lassen sich genau 256 Werte schreiben, von 0 bis 255 — wie, zeigt der nächste Abschnitt. Ablesen kannst du die Adresse am Rechner mit <code>ip address show</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IPv4</strong></td>
+<td>Internet Protocol Version 4; eine Adresse ist 32 Bit lang</td>
+<td><code>192.168.1.20</code></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Bit</strong></td>
+<td>eine Stelle, die nur 0 oder 1 sein kann</td>
+<td><code>1</code></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Punktschreibweise</strong> (dotted quad)</td>
+<td>vier Zahlen mit Punkten dazwischen</td>
+<td><code>192.168.1.20</code></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Oktett</strong> (octet)</td>
+<td>8 Bit, also eine der vier Zahlen; 256 Werte, von 0 bis 255</td>
+<td><code>168</code></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>MAC-Adresse</strong></td>
+<td>Hardwareadresse der Netzwerkkarte (Media Access Control)</td>
+<td><code>52:54:00:12:34:56</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="legende"><div class="legende-kopf"><span>Teil</span><span>Wert in 192.168.1.20</span></div><div class="legende-zeile"><div class="legende-ding">1. Oktett</div><div class="legende-text"><code>192</code></div></div><div class="legende-zeile"><div class="legende-ding">2. Oktett</div><div class="legende-text"><code>168</code></div></div><div class="legende-zeile"><div class="legende-ding">3. Oktett</div><div class="legende-text"><code>1</code></div></div><div class="legende-zeile"><div class="legende-ding">4. Oktett</div><div class="legende-text"><code>20</code></div></div></div>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip address show [NAME]</code></span></div><div class="befehl-text">Adressen einer Schnittstelle zeigen; ohne NAME alle (<a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html#ip-address">109.3 › Adressen</a>)</div></div></div>
+<p>So liest du die Adresse am Rechner ab:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip address show enp0s3</span></span>
+<span class="t-zeile t-aus">2: enp0s3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP group default qlen 1000</span>
+<span class="t-zeile t-aus">    link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff</span>
+<span class="t-zeile t-aus">    inet 192.168.1.20/24 brd 192.168.1.255 scope global enp0s3</span>
+<span class="t-zeile t-aus">       valid_lft forever preferred_lft forever</span></code></pre></div>
+<ul>
+<li><strong><code>inet 192.168.1.20/24</code>:</strong> die IPv4-Adresse. Was <code>/24</code> heißt und was hinter <code>brd</code> steht, klären die nächsten Kapitel.</li>
+<li><strong><code>link/ether 52:54:00:12:34:56</code>:</strong> die MAC-Adresse. Die übrigen Angaben erklärt 109.3.</li>
+<li><strong><code>valid_lft forever</code>:</strong> Die Adresse ist fest eingetragen.</li>
+<li><strong><code>dynamic</code> mit einer Ablaufzeit</strong> stünde dort, wenn der Rechner die Adresse automatisch bekommt. Meist teilt sie der Router per DHCP zu, einem Dienst, der Adressen verteilt (<a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#dhcp">109.2</a>); bei IPv6 bildet der Rechner sie auch selbst (Kasten im Kapitel <a href="#ipv4-ipv6">IPv6</a>).</li>
+</ul>
+<h3 id="binaer">Wie rechnet man zwischen binär und dezimal?</h3>
+<p>In der Grafik oben ist das die Binärzahl in jedem Oktett-Kasten und die Reihe der Stellenwerte darunter.</p>
+<p>Ein Rechner speichert auch eine IP-Adresse als Folge von Nullen und Einsen; <code>192.168.1.20</code> ist nur die Übersetzung für Menschen. Die Binärschreibweise brauchst du, weil die Grenze zwischen Netz und Rechner mitten in einer der vier Zahlen liegen kann.</p>
+<p>Das Prinzip kennst du schon aus dem <strong>Dezimalsystem</strong>. In <code>253</code> steht die 2 für 2 Hunderter, die 5 für 5 Zehner, die 3 für 3 Einer. Jede Stelle weiter links ist zehnmal so viel wert, weil es zehn Ziffern gibt.</p>
+<p>Im <strong>Binärsystem</strong> gibt es nur zwei Ziffern, 0 und 1. Darum ist jede Stelle weiter links <strong>doppelt</strong> so viel wert. Eine <strong>1</strong> heißt: Dieser Stellenwert zählt mit. Eine <strong>0</strong> heißt: Er zählt nicht mit. Die 8 Bit eines Oktetts haben diese <strong>Stellenwerte</strong>:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Bit</th>
+<th>1.</th>
+<th>2.</th>
+<th>3.</th>
+<th>4.</th>
+<th>5.</th>
+<th>6.</th>
+<th>7.</th>
+<th>8.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stellenwert</strong></td>
+<td>128</td>
+<td>64</td>
+<td>32</td>
+<td>16</td>
+<td>8</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rezept 1: binär → dezimal</strong></p>
+<p>Addiere die Stellenwerte aller Bits, die 1 sind. Für <code>10101000</code>:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Stellenwert</th>
+<th>128</th>
+<th>64</th>
+<th>32</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bit</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>zählt mit</td>
+<td>128</td>
+<td>–</td>
+<td>32</td>
+<td>–</td>
+<td>8</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><code>10101000</code>:</strong> 128 + 32 + 8 = <strong>168</strong>.</li>
+<li><strong><code>11000000</code>:</strong> 128 + 64 = <strong>192</strong>.</li>
+</ul>
+<p><strong>Rezept 2: dezimal → binär</strong></p>
+<p>Du legst den Betrag aus Stellenwerten zusammen, die großen zuerst:</p>
+<ol>
+<li>Geh die Stellenwerte von links nach rechts durch: 128, 64, 32, 16, 8, 4, 2, 1.</li>
+<li>Passt der Stellenwert in den Rest: Schreib <strong>1</strong> und zieh ihn ab.</li>
+<li>Passt er nicht: Schreib <strong>0</strong>.</li>
+</ol>
+<ul>
+<li><strong>20:</strong> 128, 64, 32 nein · 16 ja (Rest 4) · 8 nein · 4 ja (Rest 0) · 2, 1 nein → <code>00010100</code>.</li>
+<li><strong>200:</strong> 128 ja (Rest 72) · 64 ja (Rest 8) · 32, 16 nein · 8 ja (Rest 0) · 4, 2, 1 nein → <code>11001000</code>. Probe: 128 + 64 + 8 = 200.</li>
+</ul>
+<div class="legende"><div class="legende-kopf"><span>Dezimal</span><span>binär</span></div><div class="legende-zeile"><div class="legende-ding">192</div><div class="legende-text"><code>11000000</code></div></div><div class="legende-zeile"><div class="legende-ding">168</div><div class="legende-text"><code>10101000</code></div></div><div class="legende-zeile"><div class="legende-ding">1</div><div class="legende-text"><code>00000001</code></div></div><div class="legende-zeile"><div class="legende-ding">20</div><div class="legende-text"><code>00010100</code></div></div></div>
+<ul>
+<li><strong><code>192.168.1.20</code></strong> ist also <code>11000000.10101000.00000001.00010100</code>.</li>
+<li><strong>Grenzen eines Oktetts:</strong> Lauter Einsen ergeben 255 (128 + 64 + … + 1), lauter Nullen 0.</li>
+</ul>
+<p><strong>Rezept 3: Wie viele Werte passen in n Bit?</strong></p>
+<p>Das brauchst du gleich, um zu zählen, wie viele Rechner in ein Netz passen.</p>
+<ul>
+<li><strong>Jedes Bit verdoppelt die Möglichkeiten.</strong> 1 Bit: 2 Werte (0, 1). 2 Bit: 4 (00, 01, 10, 11). 3 Bit: 8.</li>
+<li><strong>n Bit ergeben 2ⁿ Werte</strong> (2 hoch n: n-mal 2 malgenommen).</li>
+<li><strong>Gezählt wird ab 0.</strong> Deshalb reicht ein Oktett mit 2⁸ = 256 Werten von 0 bis 255.</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2ⁿ</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+<td>16</td>
+<td>32</td>
+<td>64</td>
+<td>128</td>
+<td>256</td>
+<td>512</td>
+<td>1024</td>
+<td>2048</td>
+<td>4096</td>
+<td>65536</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Fehlt dir eine Zahl,</strong> verdopple die vorige: 2⁹ = 2 × 256 = 512.</li>
+<li><strong><code>2^6</code></strong> ist dasselbe wie 2⁶, nur ohne hochgestellte Zahl geschrieben.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Stellenwerte 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1 — eine 1 heißt „zählt mit“. n Bit ergeben 2ⁿ Werte.</p>
+</blockquote>
+<h2 id="netzmaske" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Netzmaske und CIDR</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ② im <a href="#gesamtbild">Gesamtbild</a>: Woran erkennt <code>pc1</code>, welche Adressen in seinem eigenen Netz liegen?</p>
+<p><code>pc1</code> will den Netzwerkspeicher <code>nas</code> im Nebenzimmer erreichen. Schickt er das Paket direkt hin oder gibt er es dem Router?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 290" role="img" aria-label="Die Netzmaske teilt die Adresse. Oben die Adresse 192.168.1.20 binär, darunter die Maske 255.255.255.0 mit 24 Einsen und 8 Nullen, also /24. Wo die Maske 1 hat, gehört das Bit zum Netzteil, der Straße 192.168.1; wo sie 0 hat, zum Hostteil, der Hausnummer 20. Rechts: Die Grenze kann mitten im Oktett liegen, /26 heißt im vierten Oktett 11000000 = 192, also 255.255.255.192. Unten die alten Adressklassen A /8, B /16, C /24.">
+<defs><marker id="pf1091b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9"><tspan fill="#C9A24B" font-size="14">②</tspan> Die Maske teilt die Anschrift in Straße und Hausnummer</text>
+<text x="70" y="54" font-size="11" fill="#C4CAD9" text-anchor="end">Adresse</text>
+<text x="250" y="54" font-family="monospace" font-size="11">11000000.10101000.00000001.</text>
+<text x="395" y="54" font-family="monospace" font-size="11">00010100</text>
+<text x="70" y="78" font-size="11" fill="#C4CAD9" text-anchor="end">Maske</text>
+<text x="250" y="78" font-family="monospace" font-size="11" fill="#C9A24B">11111111.11111111.11111111.</text>
+<text x="395" y="78" font-family="monospace" font-size="11" fill="#C9A24B">00000000</text>
+<rect x="80" y="90" width="280" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="220" y="110" font-weight="700">Netzteil: die Straße</text>
+<text x="220" y="128" font-family="monospace" font-size="11">192.168.1 · 24 Einsen</text>
+<rect x="366" y="90" width="64" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="398" y="110" font-size="11">Host</text>
+<text x="398" y="128" font-family="monospace" font-size="11">20</text>
+<text x="255" y="162" font-family="monospace" font-size="11" fill="#C9A24B">255.255.255.0 = /24 (Zahl der Einsen)</text>
+<rect x="470" y="36" width="190" height="126" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="565" y="56" font-weight="700">Grenze im Oktett</text>
+<text x="565" y="80" font-family="monospace" font-size="11">/26 = 24 + 2</text>
+<text x="565" y="100" font-family="monospace" font-size="11">4. Oktett 11000000</text>
+<text x="565" y="120" font-family="monospace" font-size="11">= 192</text>
+<text x="565" y="144" font-family="monospace" font-size="11" fill="#C9A24B">255.255.255.192</text>
+<rect x="20" y="190" width="640" height="74" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="340" y="210" font-size="11" fill="#C4CAD9">früher: feste Adressklassen am ersten Oktett</text>
+<text x="120" y="236" font-size="11" font-weight="700">Klasse A</text>
+<text x="120" y="254" font-family="monospace" font-size="11">1–126 · /8</text>
+<text x="340" y="236" font-size="11" font-weight="700">Klasse B</text>
+<text x="340" y="254" font-family="monospace" font-size="11">128–191 · /16</text>
+<text x="560" y="236" font-size="11" font-weight="700">Klasse C</text>
+<text x="560" y="254" font-family="monospace" font-size="11">192–223 · /24</text>
+</g>
+<g stroke-width="2" fill="none">
+</g>
+</svg>
+<figcaption>Die Netzmaske (Schritt ②): Gelb wie im Gesamtbild ist die Maske, also das, was eingestellt wird. Über den Einsen steht die Straße, über den Nullen die Hausnummer.</figcaption>
+</figure>
+
+<p>Die <strong>Netzmaske</strong> (netmask, auch subnet mask) teilt eine IP-Adresse in den <strong>Netzteil</strong> (network part) und den <strong>Hostteil</strong> (host part) — wie eine Anschrift in Straße und Hausnummer. Daran erkennt <code>pc1</code>, ob ein Ziel im eigenen Netz liegt und er es direkt hinschickt, oder ob er es dem Router gibt.</p>
+<p>Bevor <code>pc1</code> ein Paket losschickt, muss er entscheiden: Steht das Ziel in meinem eigenen Netz? Dann schicke ich es direkt hin. Steht es woanders? Dann gebe ich es dem Router.</p>
+<p>An der Adresse allein sieht er das nicht: <code>192.168.1.30</code> und <code>192.168.2.30</code> sehen sich ähnlich. Ob sie im selben Netz liegen, hängt davon ab, wie groß das Netz ist — und genau das sagt die Maske. Ohne sie wüsste <code>pc1</code> nicht, ob er den Netzwerkspeicher <code>nas</code> im Nebenzimmer direkt erreicht.</p>
+<p>Daher der Name <strong>Maske</strong>: Wo sie 1 hat, kommt das Bit der Adresse durch. Wo sie 0 hat, deckt sie es ab: Das Bit wird 0. Was durchkommt, ist der Netzteil. Gerechnet heißt das UND (<a href="#netz-rechnen">Netz- und Broadcastadresse</a>).</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wie teilt die Maske eine Adresse? — <a href="#maske-teilen">Netzmaske und CIDR</a></li>
+<li>Was, wenn die Grenze mitten im Oktett liegt? — <a href="#maske-krumm">die Grenze mitten im Oktett</a></li>
+<li>Was waren Adressklassen? — <a href="#klassen">Adressklassen</a></li>
+</ul>
+<h3 id="maske-teilen">Wie teilt die Maske eine Adresse?</h3>
+<p>In der Grafik oben ist das die linke Hälfte: Adresse und Maske übereinander, darunter Straße und Hausnummer.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Netzteil</strong></td>
+<td>Teil der Adresse, der das Netz nennt (die Straße); gleicher Netzteil = direkt erreichbar</td>
+<td><code>192.168.1</code></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Hostteil</strong></td>
+<td>Teil, der den Rechner im Netz nennt (die Hausnummer)</td>
+<td><code>20</code></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Netzmaske</strong></td>
+<td>32 Bit: <strong>1</strong> = gehört zum Netz, <strong>0</strong> = gehört zum Rechner; die Einsen stehen lückenlos links</td>
+<td><code>255.255.255.0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>255</code> in der Maske</td>
+<td>alle 8 Bit dieses Oktetts gehören zum Netz</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>0</code> in der Maske</td>
+<td>alle 8 Bit dieses Oktetts gehören zum Rechner</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>CIDR-Schreibweise</strong></td>
+<td>Classless Inter-Domain Routing: statt der Maske nur die Zahl der Einsen</td>
+<td><code>/24</code></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Präfixlänge</strong> (prefix length)</td>
+<td>diese Zahl der Einsen</td>
+<td><code>24</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/8</code> · <code>/16</code> · <code>/24</code></td>
+<td><code>255.0.0.0</code> · <code>255.255.0.0</code> · <code>255.255.255.0</code> — in Achterschritten</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>binär</th>
+<th>dezimal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adresse</td>
+<td><code>11000000.10101000.00000001.00010100</code></td>
+<td><code>192.168.1.20</code></td>
+</tr>
+<tr>
+<td>Netzmaske</td>
+<td><code>11111111.11111111.11111111.00000000</code></td>
+<td><code>255.255.255.0</code></td>
+</tr>
+<tr>
+<td>Netzteil (Straße)</td>
+<td>die ersten 24 Bit</td>
+<td><code>192.168.1</code></td>
+</tr>
+<tr>
+<td>Hostteil (Hausnummer)</td>
+<td>die letzten 8 Bit</td>
+<td><code>20</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><code>255.255.255.0</code>:</strong> Die ersten drei Zahlen sind die Straße, die letzte ist die Hausnummer.</li>
+<li><strong>Alle Rechner <code>192.168.1.</code><em>irgendwas</em></strong> wohnen in derselben Straße. <code>192.168.2.30</code> wohnt in einer anderen.</li>
+<li><strong><code>192.168.1.20/24</code></strong> sagt in einem Wort: Adresse und Maske <code>255.255.255.0</code>. Genau so stand es in der Ausgabe von <code>ip address show</code>.</li>
+</ul>
+<h3 id="maske-krumm">Was, wenn die Grenze mitten im Oktett liegt?</h3>
+<p>In der Grafik oben ist das der Kasten rechts: <code>/26</code> setzt im vierten Oktett zwei Einsen.</p>
+<ul>
+<li>Ein <code>/24</code> hat Platz für 254 Rechner (warum nicht 256, zeigt <a href="#netzadresse">Netzadresse</a>).</li>
+<li>Für ein kleines Netz ist das zu viel, für ein großes zu wenig (<a href="#subnetting">Teilnetze bilden</a>).</li>
+<li>Darum darf die Grenze auch mitten in einem Oktett liegen. Genau dann brauchst du die Binärschreibweise.</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Einsen im Oktett</th>
+<th>binär</th>
+<th>dezimal</th>
+<th>im 3. Oktett</th>
+<th>im 4. Oktett</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>10000000</code></td>
+<td>128</td>
+<td><code>/17</code> = <code>255.255.128.0</code></td>
+<td><code>/25</code> = <code>255.255.255.128</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>11000000</code></td>
+<td>192</td>
+<td><code>/18</code> = <code>255.255.192.0</code></td>
+<td><code>/26</code> = <code>255.255.255.192</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>11100000</code></td>
+<td>224</td>
+<td><code>/19</code> = <code>255.255.224.0</code></td>
+<td><code>/27</code> = <code>255.255.255.224</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>11110000</code></td>
+<td>240</td>
+<td><code>/20</code> = <code>255.255.240.0</code></td>
+<td><code>/28</code> = <code>255.255.255.240</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>11111000</code></td>
+<td>248</td>
+<td><code>/21</code> = <code>255.255.248.0</code></td>
+<td><code>/29</code> = <code>255.255.255.248</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>11111100</code></td>
+<td>252</td>
+<td><code>/22</code> = <code>255.255.252.0</code></td>
+<td><code>/30</code> = <code>255.255.255.252</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>11111110</code></td>
+<td>254</td>
+<td><code>/23</code> = <code>255.255.254.0</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>11111111</code></td>
+<td>255</td>
+<td><code>/24</code> = <code>255.255.255.0</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rezept: Präfixlänge ↔ Maske</strong></p>
+<p>Auswendig lernen musst du die Tabelle nicht.</p>
+<ol>
+<li>Zieh von der Präfixlänge die vollen Oktette ab, je 8 Einsen.</li>
+<li>Jedes volle Oktett ist <code>255</code>.</li>
+<li>Die restlichen Einsen ergeben im nächsten Oktett die Summe der Stellenwerte von links: 128, + 64 = 192, + 32 = 224, + 16 = 240, + 8 = 248, + 4 = 252, + 2 = 254, + 1 = 255.</li>
+</ol>
+<ul>
+<li><strong><code>/26</code></strong> = 24 + 2: drei volle Oktette (<code>255.255.255</code>), im vierten 2 Einsen = <code>192</code>. Also <code>255.255.255.192</code>.</li>
+<li><strong>Umgekehrt <code>255.255.240.0</code></strong> = 16 + 4 Einsen (<code>240</code> hat 4) = <code>/20</code>.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Die Maske trennt Straße (Netzteil, Einsen) von Hausnummer (Hostteil, Nullen). <code>/24</code> = 24 Einsen = <code>255.255.255.0</code>. Gleicher Netzteil = direkt erreichbar, sonst über den Router.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei der Maske.</p>
+<ul>
+<li><strong>Die Einsen stehen immer lückenlos links.</strong> Eine Maske wie <code>255.0.255.0</code> gibt es nicht.</li>
+<li><strong><code>/31</code> und <code>/32</code> sind Sonderfälle:</strong> für Verbindungen zwischen zwei Routern bzw. für einen einzelnen Rechner.</li>
+</ul>
+</blockquote>
+
+<h3 id="klassen">Was waren Adressklassen?</h3>
+<p>In der Grafik oben ist das der Kasten unten: die alten Klassen A, B und C.</p>
+<p>Früher hing die Maske fest am ersten Oktett: Die Adressen waren in <strong>Klassen</strong> (address classes) eingeteilt. Heute ist jede Maskenlänge erlaubt — daher „classless“ in CIDR.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Klasse</th>
+<th>erstes Oktett</th>
+<th>Standardmaske</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td>A</td>
+<td>1–126</td>
+<td><code>/8</code> = <code>255.0.0.0</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>B</td>
+<td>128–191</td>
+<td><code>/16</code> = <code>255.255.0.0</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>C</td>
+<td>192–223</td>
+<td><code>/24</code> = <code>255.255.255.0</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Warum abgeschafft?</strong> Feste Klassen verschwendeten Adressen. Eine Firma mit 300 Rechnern bekam ein ganzes Klasse-B-Netz mit 65 534 Adressen. Heute bekommt sie ein <code>/23</code> mit 510.</li>
+<li><strong>Die Wörter leben weiter:</strong> „ein Klasse-C-Netz“ heißt ein <code>/24</code>.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>0</code> und <code>127</code> fehlen in der Tabelle. <code>0</code> ist reserviert, <code>127</code> gehört zu <a href="#loopback">Loopback</a>.</p>
+</blockquote>
+<h2 id="netzadresse" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Netzadresse, Broadcast und Rechner im Netz</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ② im <a href="#gesamtbild">Gesamtbild</a>: Aus Adresse und Maske rechnet <code>pc1</code> aus, welches Netz er hat — und ob das Ziel dazugehört.</p>
+<p>Reicht ein Netz für alle Rechner einer Firma? Und liegt das Ziel eines Pakets im eigenen Netz? Beides rechnest du aus Adresse und Maske aus.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 280" role="img" aria-label="Die Adressen eines Netzes am Beispiel 192.168.1.64/26. Die erste Adresse 192.168.1.64 ist die Netzadresse, Hostteil lauter Nullen, Adresse UND Maske. Die letzte 192.168.1.127 ist die Broadcastadresse, Hostteil lauter Einsen. Dazwischen 62 Rechneradressen von .65 bis .126, 2 hoch 6 minus 2. Unten die Entscheidung von pc1 mit 192.168.1.20/24 in Schritt 2: Ziel UND eigene Maske ergibt die eigene Netzadresse 192.168.1.0? Ja, direkt hinschicken. Nein, an das Gateway.">
+<defs><marker id="pf1091c" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9"><tspan fill="#C9A24B" font-size="14">②</tspan> Die Adressen einer Straße: 192.168.1.64/26 (Blockgröße 64)</text>
+<rect x="20" y="36" width="150" height="66" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="95" y="58" font-weight="700">Netzadresse</text>
+<text x="95" y="76" font-family="monospace" font-size="11">192.168.1.64</text>
+<text x="95" y="94" font-size="10" fill="#C4CAD9">Hostbits alle 0</text>
+<rect x="185" y="36" width="310" height="66" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="340" y="58" font-weight="700">Rechneradressen</text>
+<text x="340" y="76" font-family="monospace" font-size="11">192.168.1.65 … 192.168.1.126</text>
+<text x="340" y="94" font-size="10" fill="#C4CAD9">2⁶ − 2 = 62 Rechner</text>
+<rect x="510" y="36" width="150" height="66" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="585" y="58" font-weight="700">Broadcast</text>
+<text x="585" y="76" font-family="monospace" font-size="11">192.168.1.127</text>
+<text x="585" y="94" font-size="10" fill="#C4CAD9">Hostbits alle 1</text>
+<text x="95" y="124" font-size="10.5" fill="#C4CAD9">Adresse UND Maske</text>
+<text x="585" y="124" font-size="10.5" fill="#C4CAD9">nächster Block − 1</text>
+<text x="340" y="124" font-size="10.5" fill="#C4CAD9">für Rechner, Router, Drucker</text>
+<rect x="20" y="150" width="220" height="70" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="130" y="168" font-size="11.5" font-weight="700">pc1 · 192.168.1.20/24</text>
+<text x="130" y="190" font-size="11">Ziel UND eigene Maske</text>
+<text x="130" y="208" font-size="11">= 192.168.1.0?</text>
+<rect x="300" y="146" width="360" height="34" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="480" y="168" font-size="11">ja: direkt hinschicken · 192.168.1.30</text>
+<rect x="300" y="192" width="360" height="34" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="480" y="214" font-size="11">nein: an das Gateway · 203.0.113.10</text>
+<text x="340" y="252" font-size="10.5" fill="#C4CAD9">Rezept: Blockgröße = 256 − Maskenwert · Rechner = 2^Hostbits − 2</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="240" y1="176" x2="296" y2="164" stroke="#C4CAD9" marker-end="url(#pf1091c)"/>
+<line x1="240" y1="196" x2="296" y2="208" stroke="#C4CAD9" marker-end="url(#pf1091c)"/>
+</g>
+</svg>
+<figcaption>Netzadresse, Broadcast und Rechner (Schritt ②): Gelb wie im Gesamtbild sind die beiden Adressen, die Maske und Netz festlegen; dazwischen liegen die Rechneradressen. Unten die Frage, die <code>pc1</code> mit seinem eigenen Netz <code>/24</code> vor jedem Paket stellt.</figcaption>
+</figure>
+
+<p>Aus Adresse und Maske rechnest du drei Dinge aus: die <strong>Netzadresse</strong>, die <strong>Broadcastadresse</strong> und die <strong>Zahl der Rechner</strong> im Netz. Damit weiß <code>pc1</code>, ob er direkt zustellen kann — und du weißt, ob ein Netz für eine Firma reicht.</p>
+<p>Jedes Netz hat einen Adressbereich, wie eine Straße ihre Hausnummern. Die <strong>erste</strong> Adresse benennt das Netz selbst. Ein Paket an die <strong>letzte</strong> kommt zu jedem Rechner im Netz. So spricht ein Programm alle Rechner auf einmal an, wenn es nicht weiß, wen es fragen soll. Dazwischen liegen die Hausnummern, die Rechner bekommen können.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Welche Adressen hat ein Netz? — <a href="#netz-teile">Netzadresse, Broadcast und Rechner im Netz</a></li>
+<li>Wie rechne ich Netz- und Broadcastadresse aus? — <a href="#netz-rechnen">das Rezept für jede Aufgabe</a></li>
+<li>Wie entscheidet pc1, ob das Ziel im eigenen Netz liegt? — <a href="#netz-entscheiden">So entscheidet pc1</a></li>
+</ul>
+<h3 id="netz-teile">Welche Adressen hat ein Netz?</h3>
+<p>In der Grafik oben ist das die obere Reihe: Netzadresse, Rechneradressen und Broadcast.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>bekommt ein Rechner sie?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Netzadresse (network address)</td>
+<td><strong>Nummer:</strong> Hostteil lauter Nullen</td>
+<td>Name des Netzes</td>
+<td>nein</td>
+</tr>
+<tr>
+<td>Broadcastadresse (broadcast address)</td>
+<td><strong>Nummer:</strong> Hostteil lauter Einsen</td>
+<td>ein Paket an diese Adresse erreicht alle Rechner im Netz</td>
+<td>nein</td>
+</tr>
+<tr>
+<td>Rechneradressen (host addresses)</td>
+<td><strong>Nummern:</strong> alles dazwischen</td>
+<td>für Rechner, Router, Drucker</td>
+<td>ja</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="netz-rechnen">Wie rechne ich Netz- und Broadcastadresse aus?</h3>
+<p>In der Grafik oben ist das die Beschriftung unter der oberen Reihe: Adresse UND Maske, nächster Block − 1.</p>
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><strong>UND</strong> (AND)</div><div class="legende-text">Bit für Bit verknüpfen: Ergebnis 1 nur dort, wo beide Bits 1 sind. Kurzweg: ein Oktett UND 255 bleibt unverändert, ein Oktett UND 0 wird 0</div></div><div class="legende-zeile"><div class="legende-ding"><strong>Hostbits</strong></div><div class="legende-text">die Stellen, an denen die Maske 0 hat</div></div><div class="legende-zeile"><div class="legende-ding"><strong>Blockgröße</strong></div><div class="legende-text">Abstand der Netze im „krummen“ Oktett: 256 − Maskenwert</div></div><div class="legende-zeile"><div class="legende-ding"><strong>2^Hostbits − 2</strong></div><div class="legende-text">Zahl der Rechner im Netz</div></div></div>
+<p><strong>Praxis 1: der einfache Fall <code>/24</code></strong></p>
+<ul>
+<li><strong><code>192.168.1.20/24</code>:</strong> Die Straße ist <code>192.168.1</code>, die Hausnummer die letzte Zahl.</li>
+<li><strong>Netzadresse:</strong> Hausnummer 0 → <code>192.168.1.0</code>.</li>
+<li><strong>Broadcastadresse:</strong> Hausnummer 255 → <code>192.168.1.255</code>. Das ist das <code>brd</code> aus der Ausgabe von <code>ip address show</code>.</li>
+<li><strong>Rechner:</strong> 1 bis 254, also <strong>254</strong>.</li>
+<li><strong>Kein Rechnen nötig:</strong> Die Grenze liegt genau an einem Punkt.</li>
+</ul>
+<p><strong>Praxis 2: der krumme Fall <code>/26</code></strong></p>
+<p>Liegt die Grenze mitten in einem Oktett, siehst du sie in der Dezimalzahl nicht. Dann legst du die Maske Bit für Bit auf die Adresse: Das ist die UND-Rechnung.</p>
+<ul>
+<li><strong>Beispiel:</strong> <code>192.168.1.100/26</code>, Maske <code>255.255.255.192</code>. Das sind 26 Bit Netz und 6 Bit Rechner.</li>
+<li><strong>Die ersten drei Oktette:</strong> Dort ist die Maske 255. Sie bleiben, wie sie sind.</li>
+<li><strong>Rechnen musst du nur im vierten:</strong></li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>binär (4. Oktett)</th>
+<th>dezimal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adresse</td>
+<td><code>01100100</code></td>
+<td>100</td>
+</tr>
+<tr>
+<td>Maske</td>
+<td><code>11000000</code></td>
+<td>192</td>
+</tr>
+<tr>
+<td>1. Netzadresse = Adresse UND Maske</td>
+<td><code>01000000</code></td>
+<td><strong>64</strong></td>
+</tr>
+<tr>
+<td>2. Broadcast = Netzadresse, Hostbits auf 1</td>
+<td><code>01111111</code></td>
+<td><strong>127</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>Netzadresse:</strong> Adresse und Maske Bit für Bit mit UND verknüpfen. Die zwei linken Bits (<code>01</code>) scheinen durch, die sechs rechten werden 0. Ergebnis <code>192.168.1.64</code>.</li>
+<li><strong>Broadcastadresse:</strong> In der Netzadresse alle Hostbits — hier die rechten 6 — auf 1 setzen. Ergebnis <code>192.168.1.127</code>.</li>
+<li><strong>Rechner im Netz:</strong> 6 Hostbits ergeben 2⁶ = 64 Adressen. Zwei davon sind vergeben, Netz- und Broadcastadresse. Es bleiben <strong>62</strong>, von <code>192.168.1.65</code> bis <code>192.168.1.126</code>.</li>
+</ol>
+<ul>
+<li><strong>Die Formel 2^Hostbits − 2:</strong> <code>/24</code> → 2⁸ − 2 = 254. <code>/27</code> → 2⁵ − 2 = 30. <code>/30</code> → nur 2.</li>
+</ul>
+<p><strong>Der Kurzweg ohne Binärrechnung:</strong></p>
+<ul>
+<li>Mit 6 Hostbits hat jede Straße 2⁶ = 64 Hausnummern.</li>
+<li>Die Straßen folgen also in <strong>Blöcken zu 64</strong>: Sie beginnen bei 0, 64, 128 und 192.</li>
+<li>Die Blockgröße bekommst du auch als <strong>256 − Maskenwert</strong>: 256 − 192 = 64. Ein Oktett hat 256 Hausnummern; der Maskenwert ist der Teil, den die Straße belegt; der Rest ist die Länge einer Straße.</li>
+<li>100 liegt im Block ab 64. Der nächste Block beginnt bei 128. Also ist 127 die Broadcastadresse.</li>
+</ul>
+<p><strong>Praxis 3: die Grenze im dritten Oktett</strong></p>
+<p>Beispiel <code>172.16.40.130/20</code>, Maske <code>255.255.240.0</code>:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>3. Oktett binär</th>
+<th>4. Oktett</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adresse</td>
+<td><code>00101000</code> (40)</td>
+<td>130</td>
+<td></td>
+</tr>
+<tr>
+<td>Maske</td>
+<td><code>11110000</code> (240)</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Netzadresse</td>
+<td><code>00100000</code> (32)</td>
+<td>130 UND 0 = 0</td>
+<td><code>172.16.32.0</code></td>
+</tr>
+<tr>
+<td>Broadcast</td>
+<td><code>00101111</code> (47)</td>
+<td>alle Bits 1 = 255</td>
+<td><code>172.16.47.255</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Rechner:</strong> 4 Hostbits im dritten und 8 im vierten Oktett, zusammen 12. 2¹² − 2 = 4096 − 2 = 4094, von <code>172.16.32.1</code> bis <code>172.16.47.254</code>.</li>
+<li><strong>Kurzweg:</strong> 256 − 240 = 16. Die Blöcke im dritten Oktett beginnen bei 0, 16, 32, 48. 40 liegt im Block ab 32.</li>
+<li><strong>Das vierte Oktett</strong> gehört ganz zum Rechner. In der Netzadresse ist es 0, in der Broadcastadresse 255.</li>
+</ul>
+<p><strong>Das Rezept für jede Aufgabe:</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Handgriff</th>
+<th>was du tust</th>
+<th><code>192.168.1.100/26</code></th>
+<th><code>172.16.40.130/20</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Welches Oktett ist „krumm“? Präfix durch 8: volle Oktette, Rest = Einsen im krummen. Geht es glatt auf (<code>/8</code>, <code>/16</code>, <code>/24</code>), gibt es kein krummes Oktett: Oktette, über denen in der Maske 255 steht, abschreiben, alle anderen sind in der Netzadresse 0, im Broadcast 255</td>
+<td>26 = 3 × 8 + 2 → 4. Oktett</td>
+<td>20 = 2 × 8 + 4 → 3. Oktett</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Blockgröße = 2^(8 − Einsen) oder 256 − Maskenwert</td>
+<td>2⁶ = 64</td>
+<td>2⁴ = 16</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Netzadresse: Nimm die Zahl der Adresse <strong>im krummen Oktett</strong> und zähle in Blockschritten ab 0. Der letzte Schritt, der nicht größer ist als diese Zahl, ist der Anfang der Straße. Oktette links davon abschreiben, rechts davon 0</td>
+<td>100 → 0, 64, (128 zu groß) → <code>192.168.1.64</code></td>
+<td>40 → 0, 16, 32, (48 zu groß) → <code>172.16.32.0</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Broadcast: nächster Blockanfang − 1; dahinter 255</td>
+<td>128 − 1 → <code>192.168.1.127</code></td>
+<td>48 − 1 → <code>172.16.47.255</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Rechner: 2^(32 − Präfix) − 2</td>
+<td>2⁶ − 2 = 62</td>
+<td>2¹² − 2 = 4094</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Erste und letzte Rechneradresse: Netzadresse + 1, Broadcast − 1</td>
+<td><code>192.168.1.65</code> – <code>192.168.1.126</code></td>
+<td><code>172.16.32.1</code> – <code>172.16.47.254</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="netz-entscheiden">Wie entscheidet pc1, ob das Ziel im eigenen Netz liegt?</h3>
+<p>In der Grafik oben ist das die untere Hälfte: <code>pc1</code> rechnet für das Ziel die Netzadresse mit seiner eigenen Maske.</p>
+<ul>
+<li><strong>Er rechnet die Netzadresse für sich und für das Ziel</strong> — beide mit <strong>seiner</strong> Maske. Die Maske des Ziels kennt er nicht. Er fragt nur: Liegt das Ziel in meiner Straße?</li>
+<li><strong><code>192.168.1.30</code> UND <code>255.255.255.0</code> = <code>192.168.1.0</code>:</strong> wie bei <code>pc1</code>. Also direkt.</li>
+<li><strong><code>203.0.113.10</code> UND <code>255.255.255.0</code> = <code>203.0.113.0</code>:</strong> anders. Das Paket geht ans Gateway.</li>
+<li><strong>Ein knapper Fall:</strong> Hätte <code>pc1</code> die Adresse <code>192.168.1.100/26</code>, läge er im Block <code>192.168.1.64</code>. Der Rechner <code>192.168.1.130</code> sieht aus wie ein Nachbar, liegt aber im Block ab 128 — eine andere Straße. <code>pc1</code> schickt das Paket deshalb an den Router.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Netzadresse = Adresse UND Maske. Broadcast = Hostbits auf 1. Rechner = 2^Hostbits − 2. Kurzweg: Blockgröße = 256 − Maskenwert.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei Netz- und Broadcastadresse.</p>
+<ul>
+<li><strong>Netz- und Broadcastadresse sind keine Rechneradressen.</strong> Die eine benennt das Netz, an die andere gehen Pakete an alle. Deshalb bekommt in einem <code>/24</code> kein Rechner <code>192.168.1.0</code> oder <code>192.168.1.255</code>.</li>
+<li><strong>Prüfung:</strong> Netzadresse, Broadcastadresse und Zahl der Rechner kommen als Rechenaufgabe vor.</li>
+</ul>
+</blockquote>
+
+<h2 id="subnetting" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Teilnetze bilden</span></h2>
+<p><strong>Wo wir stehen.</strong> Kein eigener Schritt im <a href="#gesamtbild">Gesamtbild</a>: Ein Netz in kleinere zerlegen ändert, was <code>pc1</code> in Schritt ② rechnet.</p>
+<p>Eine Firma hat ein Netz, will aber Büro, Lager, Gäste und Server voneinander trennen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Teilnetze aus 192.168.1.0/24. Oben ein /24 mit 254 Rechnern. Darunter zwei /25 zu je 126 Rechnern, .0 bis .127 und .128 bis .255. Darunter vier /26 zu je 62 Rechnern, beginnend bei .0, .64, .128 und .192. Jedes Bit mehr in der Maske halbiert die Netze und verdoppelt ihre Zahl. Zwischen den Teilnetzen steht ein Router. Für vier Teilnetze braucht man 2 Bit mehr, 2 hoch 2 = 4.">
+<defs><marker id="pf1091d" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">Ein Netz teilen: die Maske verlängern</text>
+<text x="36" y="58" font-family="monospace" fill="#C9A24B" font-weight="700">/24</text>
+<rect x="70.0" y="32" width="474.0" height="42" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="307.0" y="58" font-family="monospace" font-size="11">.0 – .255</text>
+<text x="600" y="58" font-size="11" fill="#C4CAD9">254</text>
+<text x="36" y="118" font-family="monospace" fill="#C9A24B" font-weight="700">/25</text>
+<rect x="70.0" y="92" width="234.0" height="42" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="187.0" y="118" font-family="monospace" font-size="11">.0 – .127</text>
+<rect x="310.0" y="92" width="234.0" height="42" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="427.0" y="118" font-family="monospace" font-size="11">.128 – .255</text>
+<text x="600" y="118" font-size="11" fill="#C4CAD9">je 126</text>
+<text x="36" y="178" font-family="monospace" fill="#C9A24B" font-weight="700">/26</text>
+<rect x="70.0" y="152" width="114.0" height="42" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="127.0" y="178" font-family="monospace" font-size="11">.0 – .63</text>
+<rect x="190.0" y="152" width="114.0" height="42" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="247.0" y="178" font-family="monospace" font-size="11">.64 – .127</text>
+<rect x="310.0" y="152" width="114.0" height="42" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="367.0" y="178" font-family="monospace" font-size="11">.128 – .191</text>
+<rect x="430.0" y="152" width="114.0" height="42" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="487.0" y="178" font-family="monospace" font-size="11">.192 – .255</text>
+<text x="600" y="178" font-size="11" fill="#C4CAD9">je 62</text>
+<text x="320" y="84" font-size="10" fill="#C4CAD9">+1 Bit: halbe Größe, doppelte Zahl</text>
+<text x="340" y="218" font-size="10.5" fill="#C4CAD9">n Teilnetze: 2^Bit ≥ n · 4 Teilnetze = 2 Bit mehr = /26 · dazwischen steht ein Router</text>
+<text x="340" y="238" font-size="10.5" fill="#C4CAD9">Jedes Teilnetz hat eigene Netz- und Broadcastadresse</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="200" y1="76" x2="200" y2="88" stroke="#C4CAD9" marker-end="url(#pf1091d)"/>
+<line x1="200" y1="136" x2="200" y2="148" stroke="#C4CAD9" marker-end="url(#pf1091d)"/>
+</g>
+</svg>
+<figcaption>Teilnetze aus <code>192.168.1.0/24</code>: Gelb wie im Gesamtbild ist die Maske, also das, was eingestellt wird. Jede Zeile nimmt der Hausnummer ein Bit und gibt es der Straße.</figcaption>
+</figure>
+
+<p><strong>Subnetting</strong> heißt: ein Netz in kleinere <strong>Teilnetze</strong> zerlegen, indem man die Maske verlängert. Jedes zusätzliche Bit <strong>halbiert die Größe</strong> jedes Netzes und <strong>verdoppelt ihre Zahl</strong>.</p>
+<p>Ein Beispiel: Eine Firma hat <code>192.168.1.0/24</code> und will Büro, Lager, Gäste und Server trennen. Erstens aus Sicherheit: Gäste sollen nicht direkt an die Server kommen. Zwischen zwei Teilnetzen steht immer ein Router, und der kann filtern, was durchdarf.</p>
+<p>Zweitens aus Ordnung: Ein Rundruf an alle erreicht nur das eigene Teilnetz und stört die anderen nicht. Im Vergleich wird eine lange Straße in kurze Straßen geteilt, und dazwischen steht ein Postamt. Jedes Teilnetz hat seine eigene Netz- und Broadcastadresse. Dafür nimmt die Firma Bits von der Hausnummer und gibt sie der Straße.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Was ändert sich, wenn die Maske länger wird? — <a href="#teilnetze-maske">Teilnetze bilden</a></li>
+<li>Wie viele Bit brauche ich? — <a href="#teilnetze-rechnen">Teilnetze rechnen</a></li>
+</ul>
+<h3 id="teilnetze-maske">Was ändert sich, wenn die Maske länger wird?</h3>
+<p>In der Grafik oben ist das die Folge der drei Zeilen: ein <code>/24</code>, zwei <code>/25</code>, vier <code>/26</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Maske</th>
+<th>Teilnetze aus <code>192.168.1.0/24</code></th>
+<th>je Teilnetz Rechner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/24</code> (<code>.0</code>)</td>
+<td><code>192.168.1.0</code>–<code>.255</code></td>
+<td>254</td>
+</tr>
+<tr>
+<td><code>/25</code> (<code>.128</code>)</td>
+<td><code>.0</code>–<code>.127</code> · <code>.128</code>–<code>.255</code></td>
+<td>126</td>
+</tr>
+<tr>
+<td><code>/26</code> (<code>.192</code>)</td>
+<td><code>.0</code>–<code>.63</code> · <code>.64</code>–<code>.127</code> · <code>.128</code>–<code>.191</code> · <code>.192</code>–<code>.255</code></td>
+<td>62</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Jedes Teilnetz hat seine eigene Netz- und Broadcastadresse.</strong> Teilen kostet deshalb Adressen: Vier <code>/26</code> haben zusammen 4 × 62 = 248 Rechneradressen statt 254.</li>
+<li><strong>Die Teilnetze beginnen im Abstand der Blockgröße:</strong> bei <code>/26</code> 64, darum bei 0, 64, 128, 192.</li>
+</ul>
+<h3 id="teilnetze-rechnen">Wie viele Bit brauche ich?</h3>
+<p>In der Grafik oben ist das die Zeile darunter: Für vier Teilnetze braucht die Maske 2 Bit mehr.</p>
+<p><strong>Rezept 1: Wie viele zusätzliche Bit für n Teilnetze?</strong></p>
+<ol>
+<li>Suche die Zweierpotenz, die n Teilnetze ergibt. Ihr Exponent ist die Zahl der zusätzlichen Bit.</li>
+<li>Steht die Zahl der Teilnetze nicht in der unteren Zeile der 2ⁿ-Tabelle, nimm dort die nächstgrößere.</li>
+<li>Alte Präfixlänge + zusätzliche Bit = neue Präfixlänge.</li>
+</ol>
+<ul>
+<li><strong>4 Teilnetze:</strong> 2² = 4, also 2 Bit. <code>/24</code> + 2 = <code>/26</code>, je 62 Rechner.</li>
+<li><strong>3 Teilnetze:</strong> 2 Bit (ergibt 4, eins bleibt frei).</li>
+<li><strong>5 Teilnetze:</strong> 3 Bit (ergibt 8).</li>
+</ul>
+<p><strong>Rezept 2: Wie groß muss ein Teilnetz für m Rechner sein?</strong></p>
+<ol>
+<li>Suche die kleinste Zahl von Hostbits, bei der 2^Hostbits − 2 mindestens m ergibt.</li>
+<li>Präfixlänge = 32 − Hostbits.</li>
+</ol>
+<ul>
+<li><strong>50 Rechner:</strong> 5 Bit reichen nicht (30), 6 Bit reichen (62). Also 32 − 6 = 26: <code>/26</code>.</li>
+</ul>
+<p><strong>Praxis: ein größerer Fall</strong></p>
+<p><code>172.16.0.0/16</code> soll in 16 Teilnetze.</p>
+<ul>
+<li><strong>16 = 2⁴:</strong> 4 Bit mehr → <code>/20</code>, Maske <code>255.255.240.0</code>.</li>
+<li><strong>Krumm ist das dritte Oktett.</strong> Die Blockgröße ist 256 − 240 = 16.</li>
+<li><strong>Die Teilnetze beginnen</strong> bei <code>172.16.0.0</code>, <code>172.16.16.0</code>, <code>172.16.32.0</code> und so weiter bis <code>172.16.240.0</code>.</li>
+<li><strong>Jedes hat Platz</strong> für 2¹² − 2 = 4094 Rechner.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Teilen = Maske verlängern. Jedes Bit mehr halbiert die Netze und verdoppelt ihre Zahl; jedes Teilnetz verliert 2 Adressen.</p>
+</blockquote>
+<h2 id="default-route" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Der Weg aus dem Netz: die Default-Route</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ③ im <a href="#gesamtbild">Gesamtbild</a>: Das Ziel liegt nicht im eigenen Netz — wohin mit dem Paket?</p>
+<p>Der Webserver steht nicht in der Straße von <code>pc1</code>. Wem gibt <code>pc1</code> das Paket?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 255" role="img" aria-label="Die Default-Route, Schritt 3. Die Routingtabelle von pc1 hat zwei Zeilen: 192.168.1.0/24 direkt, default via 192.168.1.1. Ein Paket an nas 192.168.1.30 geht direkt. Ein Paket an 203.0.113.10 geht an das Gateway, den Router 192.168.1.1; der reicht es ins Internet weiter. Die Zieladresse bleibt 203.0.113.10.">
+<defs><marker id="pf1091e" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9"><tspan fill="#C9A24B" font-size="14">③</tspan> Nicht im eigenen Netz: das Paket geht an das Gateway</text>
+<rect x="20" y="36" width="260" height="92" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="150" y="58" font-weight="700">pc1 · Routingtabelle</text>
+<rect x="34" y="68" width="232" height="24" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="150" y="85" font-family="monospace" font-size="11">192.168.1.0/24  direkt</text>
+<rect x="34" y="98" width="232" height="24" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="150" y="115" font-family="monospace" font-size="11">default via 192.168.1.1</text>
+<rect x="360" y="36" width="140" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="430" y="58" font-weight="700">nas</text>
+<text x="430" y="76" font-family="monospace" font-size="11">192.168.1.30</text>
+<rect x="360" y="140" width="140" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="430" y="162" font-weight="700">Router</text>
+<text x="430" y="180" font-size="11" fill="#C4CAD9">Gateway</text>
+<text x="430" y="194" font-family="monospace" font-size="10.5">192.168.1.1</text>
+<rect x="540" y="140" width="120" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="600" y="162" font-weight="700">Webserver</text>
+<text x="600" y="184" font-family="monospace" font-size="10.5">203.0.113.10</text>
+<text x="318" y="58" font-size="10" fill="#C4CAD9">direkt</text>
+<text x="300" y="190" font-size="10" fill="#C4CAD9">alles andere</text>
+<text x="340" y="232" font-size="10.5" fill="#C4CAD9">Die Zieladresse bleibt 203.0.113.10 · das Gateway liegt im eigenen Netz</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="266" y1="80" x2="356" y2="62" stroke="#C4CAD9" marker-end="url(#pf1091e)"/>
+<path d="M266 110 L320 110 L320 170 L356 170" stroke="#C4CAD9" marker-end="url(#pf1091e)"/>
+<line x1="500" y1="170" x2="536" y2="170" stroke="#C4CAD9" marker-end="url(#pf1091e)"/>
+</g>
+</svg>
+<figcaption>Die Default-Route (Schritt ③): Gelb wie im Gesamtbild sind die Einträge in der Routingtabelle; grau die Rechner und der Weg des Pakets.</figcaption>
+</figure>
+
+<p>Für Ziele außerhalb des eigenen Netzes braucht ein Rechner einen <strong>Router</strong>; aus Sicht des eigenen Netzes heißt er <strong>Gateway</strong> („Tor“). Die Regel „alles, was nicht hier ist, geht an das Gateway“ heißt <strong>Default-Route</strong> (default route, auch Standardroute).</p>
+<p>Rechner im selben Netz erreichen sich direkt. Für alles andere braucht ein Rechner ein Gerät mit Adressen in mehreren Netzen, das Pakete von einem ins andere weiterreicht. Im Vergleich: Briefe an Nachbarn in derselben Straße trägst du selbst hin; alles andere wirfst du beim Postamt ein. Die Regel dafür steht in der Routingtabelle jedes Rechners.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Was ist ein Gateway? — <a href="#gateway">Router und Gateway</a></li>
+<li>Wohin schickt pc1 ein Paket? — <a href="#default-wohin">Wohin schickt pc1?</a></li>
+</ul>
+<h3 id="gateway">Was ist ein Gateway?</h3>
+<p>In der Grafik oben ist das der Kasten Router: aus Sicht von <code>pc1</code> das Gateway <code>192.168.1.1</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Router</strong> (router)</td>
+<td>Gerät mit Adressen in mehreren Netzen; reicht Pakete von einem ins andere weiter</td>
+<td>der Heimrouter</td>
+</tr>
+<tr>
+<td><strong>Gateway</strong></td>
+<td>der Router, aus Sicht des eigenen Netzes</td>
+<td><code>192.168.1.1</code></td>
+</tr>
+<tr>
+<td><strong>Default-Route</strong></td>
+<td>Regel für alle Ziele außerhalb des eigenen Netzes</td>
+<td><code>default via 192.168.1.1</code></td>
+</tr>
+<tr>
+<td><strong>Routingtabelle</strong> (routing table)</td>
+<td>Liste, in der ein Rechner für jedes Paket nachsieht, wohin es geht</td>
+<td><code>ip route</code> (<a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html#routen">109.3 › Routen</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="default-wohin">Wohin schickt pc1 ein Paket?</h3>
+<p>In der Grafik oben ist das die Routingtabelle links mit ihren zwei Zeilen und den beiden Wegen.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Ziel von <code>pc1</code></th>
+<th>eigenes Netz?</th>
+<th>wohin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>192.168.1.30</code> (nas)</td>
+<td>ja, <code>192.168.1.0/24</code></td>
+<td>direkt</td>
+</tr>
+<tr>
+<td><code>203.0.113.10</code> (Webserver)</td>
+<td>nein</td>
+<td>an das Gateway <code>192.168.1.1</code></td>
+</tr>
+<tr>
+<td>jede andere Adresse im Internet</td>
+<td>nein</td>
+<td>an das Gateway <code>192.168.1.1</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Die Routingtabelle von <code>pc1</code> hat zwei Zeilen:</strong> „Netz <code>192.168.1.0/24</code>: selbst hinbringen“ und „alles andere: zum Gateway <code>192.168.1.1</code>“.</li>
+<li><strong>Die Zieladresse bleibt <code>203.0.113.10</code>.</strong> <code>pc1</code> übergibt den Brief nur dem Router — über dessen MAC-Adresse (die Hardwareadresse der Karte, <a href="#ipv4-aufbau">IPv4</a>), die er mit <a href="#ipv4-ipv6">ARP</a> findet, einer Rückfrage ins eigene Netz.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei der Default-Route.</p>
+<ul>
+<li><strong>Ohne Default-Route</strong> erreicht <code>pc1</code> nur sein eigenes Netz.</li>
+<li><strong>Das Gateway muss im eigenen Netz liegen.</strong> Sonst kommt <code>pc1</code> nicht einmal bis dorthin.</li>
+</ul>
+</blockquote>
+<h2 id="privat" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Private und öffentliche Adressen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ④ und ⑥ im <a href="#gesamtbild">Gesamtbild</a>: Warum darf <code>pc1</code> die Adresse <code>192.168.1.20</code> haben, die Millionen andere Rechner auch haben?</p>
+<p>In fast jedem Heimnetz gibt es einen Rechner <code>192.168.1.20</code>. Trotzdem kommt die Antwort des Webservers genau bei deinem an.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="Private und öffentliche Adressen, Schritte 4 und 6. Links das Heimnetz mit privaten Adressen: pc1 192.168.1.20 und nas 192.168.1.30. Private Bereiche sind 10/8, 172.16/12 bis 172.31 und 192.168/16. Der Router setzt beim Hinausgehen seine öffentliche Adresse 198.51.100.2 als Absender ein und merkt sich in der NAT-Tabelle Port 50312 gehört zu 192.168.1.20; die Antwort reicht er an pc1 zurück. An pc1 eine Schleife: Loopback 127.0.0.1, der Rechner selbst.">
+<defs><marker id="pf1091f" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="175" y="20" font-size="11" fill="#C4CAD9">Heimnetz: private Adressen</text>
+<text x="560" y="20" font-size="11" fill="#C4CAD9">Internet: öffentliche Adressen</text>
+<rect x="20" y="32" width="310" height="210" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="40" y="50" width="140" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="110" y="72" font-weight="700">pc1</text>
+<text x="110" y="92" font-family="monospace" font-size="11" fill="#C9A24B">192.168.1.20</text>
+<text x="110" y="142" font-family="monospace" font-size="9.5">Loopback 127.0.0.1 · ::1</text>
+<text x="110" y="156" font-size="9.5" fill="#C4CAD9">der Rechner selbst</text>
+<rect x="40" y="176" width="140" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="110" y="198" font-weight="700">nas</text>
+<text x="110" y="216" font-family="monospace" font-size="11">192.168.1.30</text>
+<rect x="200" y="130" width="115" height="96" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="257" y="148" font-size="11" fill="#C4CAD9">privat:</text>
+<text x="257" y="168" font-family="monospace" font-size="10.5">10/8</text>
+<text x="257" y="184" font-family="monospace" font-size="10.5">172.16/12</text>
+<text x="257" y="200" font-family="monospace" font-size="10.5">(bis 172.31)</text>
+<text x="257" y="216" font-family="monospace" font-size="10.5">192.168/16</text>
+<rect x="360" y="46" width="160" height="66" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="440" y="68" font-weight="700">Router</text>
+<text x="440" y="86" font-family="monospace" font-size="10">innen 192.168.1.1</text>
+<text x="440" y="102" font-family="monospace" font-size="10">außen 198.51.100.2</text>
+<rect x="360" y="140" width="160" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="440" y="160" font-size="11" fill="#C9A24B">NAT-Tabelle</text>
+<text x="440" y="178" font-family="monospace" font-size="10">50312 → 192.168.1.20</text>
+<rect x="560" y="46" width="100" height="66" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="610" y="68" font-size="11" font-weight="700">Webserver</text>
+<text x="610" y="90" font-family="monospace" font-size="9.5">203.0.113.10</text>
+<text x="262" y="58" font-size="9.5" fill="#C4CAD9"><tspan fill="#C9A24B" font-size="12.5">③</tspan> von 192.168.1.20</text>
+<text x="262" y="116" font-size="9.5" fill="#C4CAD9"><tspan fill="#C9A24B" font-size="12.5">⑥</tspan> Antwort an pc1</text>
+<text x="610" y="130" font-size="9.5" fill="#C4CAD9"><tspan fill="#C9A24B" font-size="12.5">④</tspan> kommt an von</text>
+<text x="610" y="144" font-family="monospace" font-size="9.5" fill="#C9A24B">198.51.100.2</text>
+<text x="500" y="222" font-size="10.5" fill="#C4CAD9">Im Heimnetz hat nur der Router eine öffentliche Adresse.</text>
+<text x="500" y="240" font-size="10.5" fill="#C4CAD9">Gelb ist, was er beim Weiterreichen umschreibt.</text>
+<text x="340" y="280" font-size="10.5" fill="#C4CAD9">Privat: nur im eigenen Netz gültig, im Internet nicht weitergeleitet</text>
+</g>
+<g stroke-width="2" fill="none">
+<path d="M70 106 L70 124 L150 124 L150 112" stroke="#C4CAD9" marker-end="url(#pf1091f)"/>
+<line x1="180" y1="66" x2="356" y2="66" stroke="#C4CAD9" marker-end="url(#pf1091f)"/>
+<line x1="360" y1="98" x2="184" y2="98" stroke="#C4CAD9" stroke-dasharray="5 4" marker-end="url(#pf1091f)"/>
+<line x1="520" y1="66" x2="556" y2="66" stroke="#C4CAD9" marker-end="url(#pf1091f)"/>
+<line x1="440" y1="112" x2="440" y2="136" stroke="#C9A24B" marker-end="url(#pf1091f)"/>
+</g>
+</svg>
+<figcaption>Private und öffentliche Adressen (Schritte ④ und ⑥): links die privaten Bereiche, in der Mitte der Router, der per NAT den Absender umschreibt; an <code>pc1</code> die Schleife zu sich selbst. Gelb wie im Gesamtbild: was eingestellt oder umgeschrieben wird.</figcaption>
+</figure>
+
+<p>Drei Bereiche sind als <strong>private Adressen</strong> (private addresses) reserviert: Jedes Heim- und Firmennetz darf sie für sich verwenden, im Internet leitet kein Router sie weiter. Alle übrigen Adressen sind <strong>öffentlich</strong> (public) und weltweit eindeutig — außer Sonderbereichen wie <a href="#loopback">Loopback</a> und <a href="#dokumentationsadressen">Multicast</a>.</p>
+<p>32 Bit reichen für gut vier Milliarden Adressen — zu wenige für alle Geräte der Welt. Darum dürfen sich alle Heim- und Firmennetze drei Bereiche teilen. Im Vergleich gibt es die Anschrift <code>192.168.1.20</code> in vielen Heimnetzen. Die Post draußen kennt nur die Anschrift des Postamts davor — das ist der Router.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Welche Adressen sind privat? — <a href="#privat-bereiche">Private und öffentliche Adressen</a></li>
+<li>Wie kommt die Antwort zurück? — <a href="#nat">NAT</a></li>
+<li>Was ist Loopback? — <a href="#loopback">Loopback</a></li>
+</ul>
+<h3 id="privat-bereiche">Welche Adressen sind privat?</h3>
+<p>In der Grafik oben ist das der Kasten „privat“ im Heimnetz.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Privater Bereich</th>
+<th>CIDR</th>
+<th>reicht von … bis</th>
+<th>im Bereich der alten Klasse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10.0.0.0</code></td>
+<td><code>/8</code></td>
+<td><code>10.0.0.0</code>–<code>10.255.255.255</code></td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>172.16.0.0</code></td>
+<td><code>/12</code></td>
+<td><code>172.16.0.0</code>–<code>172.31.255.255</code></td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>192.168.0.0</code></td>
+<td><code>/16</code></td>
+<td><code>192.168.0.0</code>–<code>192.168.255.255</code></td>
+<td>C</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Kurzschreibweise:</strong> <code>10/8</code>, <code>172.16/12</code> und <code>192.168/16</code>.<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Der mittlere Bereich ist <code>172.16</code> <strong>bis</strong> <code>172.31</code>, nicht nur <code>172.16</code>. <code>172.20.5.1</code> ist privat, <code>172.32.0.1</code> öffentlich.</p>
+</blockquote>
+</li>
+</ul>
+<h3 id="nat">Wie kommt die Antwort zurück? (NAT)</h3>
+<p>In der Grafik oben ist das der Router mit seiner NAT-Tabelle, Schritte ④ und ⑥.</p>
+<p><strong>NAT</strong> (Network Address Translation) heißt: Der Router ersetzt beim Hinausgehen den privaten Absender durch seine eigene <strong>öffentliche</strong> Adresse. Ein Paket mit dem Absender <code>192.168.1.20</code> könnte im Internet sonst niemand beantworten.</p>
+<p><strong>So läuft es ab:</strong></p>
+<ol>
+<li><code>pc1</code> schickt ein Paket mit dem Absender <code>192.168.1.20</code>.</li>
+<li>Der Router setzt seine öffentliche Adresse <code>198.51.100.2</code> als Absender ein.</li>
+<li>Adresse und Absender-Port der Anfrage (die Nummer, unter der der Browser auf <code>pc1</code> die Antwort erwartet, <a href="#port-nummer">Ports</a>) merkt er sich in seiner <strong>NAT-Tabelle</strong>. Ist der Port dort schon vergeben, nimmt er einen anderen.</li>
+<li>Kommt die Antwort zurück, erkennt er sie am Port und setzt wieder <code>192.168.1.20</code> ein.</li>
+</ol>
+<ul>
+<li><strong>Darum</strong> kommen auch die Antworten an zwei gleichzeitig surfende Rechner richtig an.</li>
+<li><strong>Im Vergleich</strong> schreibt das Postamt seine eigene Anschrift als Absender auf den Brief. Die Antwort leitet es an das richtige Haus weiter.</li>
+</ul>
+<h3 id="loopback">Was ist Loopback?</h3>
+<p>In der Grafik oben ist das die Schleife an <code>pc1</code>.</p>
+<p>Die <strong>Loopback-Adressen</strong> <strong><code>127.0.0.0/8</code></strong> zeigen immer auf den Rechner selbst. Pakete dorthin verlassen den Rechner nie — wie ein Brief, der das Haus nie verlässt.</p>
+<p>So können Programme auf demselben Rechner über das Netz miteinander reden, auch wenn kein Kabel steckt. Eine Datenbank lauscht zum Beispiel oft nur an <code>127.0.0.1</code>: Programme auf demselben Rechner erreichen sie, von außen kommt niemand heran. Bei IPv6 heißt die Loopback-Adresse <code>::1</code>.</p>
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>127.0.0.1</code></div><div class="legende-text">die übliche Loopback-Adresse bei IPv4</div></div><div class="legende-zeile"><div class="legende-ding"><code>localhost</code></div><div class="legende-text">ihr Name</div></div><div class="legende-zeile"><div class="legende-ding"><code>::1</code></div><div class="legende-text">Loopback bei IPv6, gekürzt aus <code>0:0:0:0:0:0:0:1</code> (<a href="#ipv6-schreibweise">Schreibweise</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>lo</code></div><div class="legende-text">die Schnittstelle dazu; jedes System hat sie (<a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#schnittstellen">109.2 › Schnittstellen</a>)</div></div></div>
+<p>Ausprobieren kannst du es mit <code>ping</code>, das ein kurzes „Bist du da?“ schickt (<a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html#ping">109.3 › ping</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ping -c 1 127.0.0.1</span></span>
+<span class="t-zeile t-aus">PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.</span>
+<span class="t-zeile t-aus">64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.018 ms</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">--- 127.0.0.1 ping statistics ---</span>
+<span class="t-zeile t-aus">1 packets transmitted, 1 received, 0% packet loss, time 0ms</span>
+<span class="t-zeile t-aus">rtt min/avg/max/mdev = 0.018/0.018/0.018/0.000 ms</span></code></pre></div>
+<ul>
+<li><strong><code>64 bytes from 127.0.0.1</code>:</strong> Die Antwort kommt vom eigenen Rechner.</li>
+<li><strong><code>ttl=64</code>:</strong> der Zähler aus dem Kapitel <a href="#icmp">ICMP</a>.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Privat: <code>10/8</code>, <code>172.16/12</code> (bis <code>172.31</code>), <code>192.168/16</code>. Der Router übersetzt per NAT auf seine öffentliche Adresse. Loopback: IPv4 <code>127.0.0.1</code>, IPv6 <code>::1</code> — der Rechner selbst.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="dokumentationsadressen">Multicast und reservierte Bereiche <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Bereich</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>224.0.0.0/4</code></div><div class="legende-text"><strong>Multicast</strong>: ein Paket an eine Gruppe; ab <code>224</code> bekommen Rechner keine Adressen</div></div><div class="legende-zeile"><div class="legende-ding"><code>224.0.0.1</code></div><div class="legende-text">alle Rechner im Netz</div></div><div class="legende-zeile"><div class="legende-ding">darüber</div><div class="legende-text">reserviert</div></div><div class="legende-zeile"><div class="legende-ding"><code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code>, IPv6 <code>2001:db8::/32</code></div><div class="legende-text">für Lehrbücher und Dokumentation reserviert; deshalb nutzt dieser Text sie für „irgendwo im Internet“</div></div></div>
+</section><h2 id="ports" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Ports und Dienste</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ⑤ im <a href="#gesamtbild">Gesamtbild</a>: Das Paket ist am Webserver angekommen — aber welches Programm dort bekommt es?</p>
+<p>Auf einem Server laufen Webserver, Mailserver und SSH zugleich, alle unter derselben Adresse.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 270" role="img" aria-label="Ports, Schritt 5. Das Paket an 203.0.113.10:443 kommt am Webserver an. Dort lauschen Dienste an ihren Ports: 22 ssh, 80 http, 443 https; das Paket geht an den Dienst an Port 443. Unter 1024 darf nur root lauschen. Auch pc1 hat einen Absender-Port, 50312, an den die Antwort geht. Rechts die Datei /etc/services: ssh 22/tcp, domain 53/udp, https 443/tcp; getent services fragt sie ab.">
+<defs><marker id="pf1091g" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9"><tspan fill="#7FC8A9" font-size="14">⑤</tspan> Die Adresse findet den Rechner, der Port den Dienst</text>
+<rect x="20" y="60" width="130" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="85" y="82" font-weight="700">pc1</text>
+<text x="85" y="102" font-family="monospace" font-size="11" fill="#C4CAD9">Port 50312</text>
+<rect x="200" y="36" width="230" height="170" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="315" y="56" font-size="11.5" font-weight="700">Webserver 203.0.113.10</text>
+<rect x="250" y="70" width="160" height="30" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="330" y="90" font-family="monospace" font-size="11">22 · ssh</text>
+<rect x="250" y="110" width="160" height="30" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="330" y="130" font-family="monospace" font-size="11">80 · http</text>
+<rect x="250" y="150" width="160" height="30" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="330" y="170" font-family="monospace" font-size="11">443 · https</text>
+<text x="225" y="194" font-size="9.5" fill="#C4CAD9" text-anchor="start">unter 1024: nur root lauscht</text>
+<text x="170" y="145" font-family="monospace" font-size="10" fill="#C4CAD9">:443</text>
+<rect x="470" y="56" width="190" height="100" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="565" y="78" font-family="monospace" font-weight="700">/etc/services</text>
+<text x="565" y="100" font-family="monospace" font-size="10.5">ssh      22/tcp</text>
+<text x="565" y="118" font-family="monospace" font-size="10.5">domain   53/udp</text>
+<text x="565" y="136" font-family="monospace" font-size="10.5">https   443/tcp</text>
+<rect x="470" y="176" width="190" height="34" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="565" y="198" font-family="monospace" font-size="10.5">getent services ssh</text>
+<text x="612" y="170" font-size="10" fill="#C4CAD9">fragt</text>
+<text x="340" y="238" font-size="10.5" fill="#C4CAD9">Die Datei ist nur eine Liste: Sie öffnet keinen Port · 514/tcp und 514/udp sind zwei Türen</text>
+<text x="340" y="256" font-size="10.5" fill="#C4CAD9">Die Antwort geht an den Absender-Port 50312 von pc1 zurück</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="150" y1="90" x2="246" y2="165" stroke="#C4CAD9" marker-end="url(#pf1091g)"/>
+<line x1="565" y1="176" x2="565" y2="160" stroke="#C4CAD9" marker-end="url(#pf1091g)"/>
+</g>
+</svg>
+<figcaption>Ports und Dienste (Schritt ⑤): Grün wie im Gesamtbild ist der Dienst, der am Port 443 lauscht; orange die Datei, in der Programme Dienstnamen und Ports nachschlagen.</figcaption>
+</figure>
+
+<p>Die Adresse bringt ein Paket nur bis zum Rechner; welches Programm es dort bekommt, entscheidet eine zweite Nummer, der <strong>Port</strong>. Ein Dienst <strong>lauscht</strong> (listens) auf seinem Port — er wartet dort auf Pakete.</p>
+<p>Auf einem Server laufen viele Dienste zugleich: Webserver, Mailserver, SSH. Im Vergleich ist die Adresse die Anschrift des Hauses und der Port die Wohnungstür darin. Auch der Absender hat eine Wohnungstür: Das anfragende Programm bekommt einen hohen, gerade freien Port, an den die Antwort zurückgeht. Die Nummern der bekannten Dienste sind weltweit festgelegt — darum findet jeder Browser den Webserver, ohne zu fragen.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Was ist ein Port? — <a href="#port-nummer">Ports und Dienste</a></li>
+<li>Wo schlage ich Ports nach? — <a href="#services">/etc/services</a></li>
+<li>Welche Ports muss ich kennen? — <a href="#portliste">Die Ports aus dem Lernziel</a></li>
+</ul>
+<h3 id="port-nummer">Was ist ein Port?</h3>
+<p>In der Grafik oben ist das der Webserver mit seinen Ports 22, 80 und 443, dazu der Absender-Port <code>50312</code> an <code>pc1</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Port</strong></td>
+<td>16 Bit lang: 2¹⁶ = 65536 Werte, gezählt ab 0, also 0 bis 65535</td>
+<td><code>443</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ADRESSE:PORT</code></td>
+<td>Adresse und Port zusammen, mit Doppelpunkt</td>
+<td><code>203.0.113.10:443</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Absender-Port</td>
+<td>hoher, gerade freier Port des anfragenden Programms; dorthin geht die Antwort</td>
+<td><code>50312</code></td>
+<td></td>
+</tr>
+<tr>
+<td>IANA</td>
+<td>Internet Assigned Numbers Authority: legt die Nummern der bekannten Dienste weltweit fest</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="legende"><div class="legende-kopf"><span>Portbereich</span><span>wer benutzt ihn</span></div><div class="legende-zeile"><div class="legende-ding">unter 1024, <strong>privilegiert</strong> (privileged ports)</div><div class="legende-text">die bekannten Dienste; lauschen darf hier nur root</div></div><div class="legende-zeile"><div class="legende-ding">ab 1024</div><div class="legende-text">andere Dienste und die Absender-Ports der Programme</div></div></div>
+<p>Warum findet der Browser den Webserver, ohne zu fragen?</p>
+<ul>
+<li><strong>Die Nummern sind weltweit festgelegt.</strong> <code>https://</code> heißt Port 443, <code>http://</code> Port 80.</li>
+<li><strong>Ein anderer Port</strong> stünde in der Adresse, etwa <code>http://www.example.org:8080</code>.</li>
+<li><strong>Welche Dienste auf deinem Rechner lauschen,</strong> zeigt <code>ss</code> (<a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html#ss">109.3 › ss</a>).</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><strong>Unter 1024 darf nur root lauschen.</strong> Dort erwarten alle die echten Dienste. Dürfte jeder Benutzer dort lauschen, könnte er sich als SSH-Server ausgeben und Passwörter abfangen.</p>
+</blockquote>
+<h3 id="services">Wo schlage ich Ports nach? <code>/etc/services</code></h3>
+<p>In der Grafik oben ist das die orange Datei rechts und <code>getent</code>, das sie fragt.</p>
+<p>Die Datei <strong><code>/etc/services</code></strong> ist die Liste der bekannten Ports: Dienstname, dann <code>Port/Protokoll</code>, dann Aliasnamen. Programme lesen darin Namen zu Nummern nach.</p>
+<p>Die Datei ist nur ein Nachschlagewerk: Sie öffnet keinen Port und startet keinen Dienst. Programme lesen darin, welche Nummer zu einem Namen gehört und umgekehrt. Am bequemsten fragst du sie mit <code>getent</code> ab, mit dem Namen oder mit <code>Nummer/Protokoll</code>. Ein Port gilt dabei je Protokoll: <code>514/tcp</code> und <code>514/udp</code> sind zwei verschiedene Türen.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>getent services NAME</code></span></div><div class="befehl-text">Port zu einem Dienstnamen nachschlagen (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#getent">107.1 › getent</a>)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>getent services PORT/PROTOKOLL</code></span></div><div class="befehl-text">Dienstname zu einem Port nachschlagen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>grep '^NAME' /etc/services</code></span></div><div class="befehl-text">die Zeile selbst ansehen (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>)</div></div></div>
+<p><strong>Praxis 1: mit <code>getent</code> nachschlagen</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent services ssh</span></span>
+<span class="t-zeile t-aus">ssh                   22/tcp</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent services 53/udp</span></span>
+<span class="t-zeile t-aus">domain                53/udp</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent services 514/tcp</span></span>
+<span class="t-zeile t-aus">shell                 514/tcp cmd syslog</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">getent services 514/udp</span></span>
+<span class="t-zeile t-aus">syslog                514/udp</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>ssh 22/tcp</code></div><div class="legende-text">Dienst <code>ssh</code> lauscht auf Port 22, Protokoll TCP</div></div><div class="legende-zeile"><div class="legende-ding"><code>domain 53/udp</code></div><div class="legende-text">DNS heißt in der Datei <code>domain</code>; Port 53 über UDP</div></div><div class="legende-zeile"><div class="legende-ding"><code>shell 514/tcp cmd syslog</code></div><div class="legende-text">Port 514 über TCP ist <code>shell</code>: rsh (remote shell), der unverschlüsselte Vorläufer von SSH; <code>cmd</code> und <code>syslog</code> sind historische Aliasnamen</div></div><div class="legende-zeile"><div class="legende-ding"><code>syslog 514/udp</code></div><div class="legende-text">Port 514 über UDP ist Syslog, die Weitergabe von Protokollmeldungen</div></div></div>
+<ul>
+<li><strong>Zwei Antworten für 514:</strong> Ein Port gilt je Protokoll. <code>514/tcp</code> und <code>514/udp</code> sind zwei verschiedene Türen.</li>
+</ul>
+<p><strong>Praxis 2: die Zeile mit <code>grep</code></strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep '^ssh' /etc/services</span></span>
+<span class="t-zeile t-aus">ssh     22/tcp              # SSH Remote Login Protocol</span></code></pre></div>
+<ul>
+<li><strong><code>^</code></strong> steht für den Zeilenanfang. Deshalb kommt nur die Zeile, die mit <code>ssh</code> beginnt.</li>
+<li><strong>Die Spalten</strong> sind durch Leerraum getrennt.</li>
+<li><strong>Hinter <code>#</code></strong> steht ein Kommentar.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei <code>/etc/services</code>.</p>
+<ul>
+<li><strong>Viele Dienste stehen doppelt</strong> (tcp und udp), weil ihnen die Nummer für beide Protokolle reserviert ist. DNS benutzt tatsächlich beide: UDP für kurze Anfragen, TCP für große Antworten.</li>
+<li><strong>Prüfung:</strong> <code>514/tcp</code> = rsh, <code>514/udp</code> = Syslog.</li>
+</ul>
+</blockquote>
+<h3 id="portliste">Welche Ports muss ich kennen?</h3>
+<p>In der Grafik oben ist das die Nummer an der Tür des Webservers; hier stehen alle Nummern aus dem Lernziel.</p>
+<p>Sortiert nach Aufgabe merkt man die Ports leichter. Die ausführliche Liste mit Protokoll steht in der <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<div class="legende"><div class="legende-kopf"><span>Aufgabe</span><span>Ports</span></div><div class="legende-zeile"><div class="legende-ding">Dateien übertragen</div><div class="legende-text">20 FTP-Daten, 21 FTP-Steuerung</div></div><div class="legende-zeile"><div class="legende-ding">am Rechner anmelden</div><div class="legende-text">22 SSH (verschlüsselt), 23 Telnet (unverschlüsselt), 514/tcp rsh</div></div><div class="legende-zeile"><div class="legende-ding">Mail versenden</div><div class="legende-text">25 SMTP, 465 SMTPS</div></div><div class="legende-zeile"><div class="legende-ding">Mail abholen</div><div class="legende-text">110 POP3, 995 POP3S · 143 IMAP, 993 IMAPS</div></div><div class="legende-zeile"><div class="legende-ding">Web</div><div class="legende-text">80 HTTP, 443 HTTPS</div></div><div class="legende-zeile"><div class="legende-ding">Namen und Zeit</div><div class="legende-text">53 DNS (UDP und TCP), 123 NTP (UDP)</div></div><div class="legende-zeile"><div class="legende-ding">Netzgeräte überwachen</div><div class="legende-text">161 SNMP, 162 SNMP-Trap (UDP)</div></div><div class="legende-zeile"><div class="legende-ding">Verzeichnisdienst</div><div class="legende-text">389 LDAP, 636 LDAPS</div></div><div class="legende-zeile"><div class="legende-ding">Windows-Freigaben</div><div class="legende-text">139 NetBIOS-Sitzungsdienst</div></div><div class="legende-zeile"><div class="legende-ding">Protokollmeldungen</div><div class="legende-text">514/udp Syslog</div></div></div>
+<p>Die Abkürzungen ausgeschrieben:</p>
+<div class="legende"><div class="legende-kopf"><span>Abkürzung</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding">FTP</div><div class="legende-text">File Transfer Protocol</div></div><div class="legende-zeile"><div class="legende-ding">SSH</div><div class="legende-text">Secure Shell</div></div><div class="legende-zeile"><div class="legende-ding">SMTP</div><div class="legende-text">Simple Mail Transfer Protocol</div></div><div class="legende-zeile"><div class="legende-ding">POP3</div><div class="legende-text">Post Office Protocol 3 — holt Mail auf ein Gerät; danach wird sie auf dem Server meist gelöscht</div></div><div class="legende-zeile"><div class="legende-ding">IMAP</div><div class="legende-text">Internet Message Access Protocol — Mail bleibt auf dem Server, mehrere Geräte lesen mit</div></div><div class="legende-zeile"><div class="legende-ding">HTTP</div><div class="legende-text">Hypertext Transfer Protocol</div></div><div class="legende-zeile"><div class="legende-ding">DNS</div><div class="legende-text">Domain Name System</div></div><div class="legende-zeile"><div class="legende-ding">NTP</div><div class="legende-text">Network Time Protocol</div></div><div class="legende-zeile"><div class="legende-ding">SNMP</div><div class="legende-text">Simple Network Management Protocol; ein <strong>Trap</strong> ist eine Meldung, die das Gerät von sich aus schickt</div></div><div class="legende-zeile"><div class="legende-ding">LDAP</div><div class="legende-text">Lightweight Directory Access Protocol — Verzeichnisdienst, etwa die zentrale Benutzerliste einer Firma</div></div><div class="legende-zeile"><div class="legende-ding">NetBIOS</div><div class="legende-text">alte Windows-Netzschnittstelle; Port 139 dient Datei- und Druckerfreigaben</div></div><div class="legende-zeile"><div class="legende-ding">S am Ende</div><div class="legende-text">über TLS verschlüsselt (HTTPS, SMTPS, IMAPS, POP3S, LDAPS)</div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Andere Namen in <code>/etc/services</code>: 465 heißt dort heute <code>submissions</code> (Alias <code>smtps</code>), 143 heißt <code>imap2</code> (Alias <code>imap</code>). Es sind dieselben Ports.</p>
+</blockquote>
+<h2 id="transport" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">TCP, UDP und ICMP</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ④ und ⑤ im <a href="#gesamtbild">Gesamtbild</a>: Wie ein Paket zugestellt wird, regelt das Protokoll.</p>
+<p>Eine Webseite darf unterwegs kein Stück verlieren. Bei einer kurzen DNS-Anfrage fragt man notfalls einfach noch einmal. Und wer meldet, wenn ein Paket unterwegs hängen bleibt?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 280" role="img" aria-label="Schichten und Protokolle, Schritte 4 und 5. Außen Ethernet oder WLAN mit MAC-Adressen, darin IP mit der Anschrift 203.0.113.10, darin TCP oder UDP mit dem Port 443, darin die Daten des Programms, etwa HTTP. TCP: Verbindung, Bestätigung, Reihenfolge, wie ein Einschreiben mit Rückschein. UDP: einzelne Datagramme ohne Bestätigung, wie eine Postkarte. Rechts ICMP auf der IP-Schicht, ohne Ports: Meldungen wie Echo, Ziel nicht erreichbar, Zeit abgelaufen. Unten die TTL: 64, jeder Router zieht 1 ab, bei 0 wird das Paket verworfen.">
+<defs><marker id="pf1091h" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">Jede Schicht liest nur ihren eigenen Umschlag</text>
+<rect x="20" y="32" width="420" height="170" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="230" y="50" font-size="11" fill="#C4CAD9">Netzzugang: Ethernet, WLAN · MAC-Adressen</text>
+<rect x="40" y="60" width="380" height="130" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="230" y="78" font-size="11">IP · Anschrift 203.0.113.10 · TTL</text>
+<rect x="60" y="88" width="340" height="92" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="230" y="106" font-size="11" font-weight="700">TCP oder UDP · Port 443</text>
+<rect x="80" y="116" width="140" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="150" y="138" font-weight="700">TCP</text>
+<text x="150" y="156" font-size="10" fill="#C4CAD9">Einschreiben</text>
+<rect x="240" y="116" width="140" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="310" y="138" font-weight="700">UDP</text>
+<text x="310" y="156" font-size="10" fill="#C4CAD9">Postkarte</text>
+<rect x="470" y="60" width="190" height="130" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="565" y="80" font-weight="700">ICMP</text>
+<text x="565" y="98" font-size="10.5" fill="#C4CAD9">IP-Schicht, keine Ports</text>
+<text x="565" y="124" font-size="11">Echo: ping</text>
+<text x="565" y="144" font-size="11">Ziel nicht erreichbar</text>
+<text x="565" y="164" font-size="11">Zeit abgelaufen</text>
+<rect x="60" y="220" width="120" height="34" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="120" y="242" font-family="monospace" font-size="10.5">TTL 64</text>
+<rect x="220" y="220" width="120" height="34" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="280" y="242" font-family="monospace" font-size="10.5">Router: 63</text>
+<rect x="380" y="220" width="120" height="34" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="440" y="242" font-family="monospace" font-size="10.5">Router: 62</text>
+<rect x="540" y="220" width="120" height="34" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="600" y="242" font-family="monospace" font-size="10.5">… 0: verworfen</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="440" y1="120" x2="466" y2="120" stroke="#C4CAD9"/>
+<line x1="180" y1="237" x2="216" y2="237" stroke="#C4CAD9" marker-end="url(#pf1091h)"/>
+<line x1="340" y1="237" x2="376" y2="237" stroke="#C4CAD9" marker-end="url(#pf1091h)"/>
+<line x1="500" y1="237" x2="536" y2="237" stroke="#C4CAD9" marker-end="url(#pf1091h)"/>
+</g>
+</svg>
+<figcaption>Schichten, TCP, UDP und ICMP (Schritte ④ und ⑤): Grün wie im Gesamtbild ist die Schicht, die zum Dienst am Port bringt; gelb unten die TTL, die jeder Router herabsetzt.</figcaption>
+</figure>
+
+<p>Die Protokolle des Internets arbeiten in <strong>Schichten</strong>; die Familie heißt <strong>TCP/IP-Stapel</strong> (TCP/IP stack). Jede Schicht hat eine Aufgabe und liest nur ihren eigenen „Umschlag“.</p>
+<p>Im Vergleich steckt der Brief des Programms in einem Umschlag, auf dem Wohnungstür und Versandart stehen: TCP oder UDP mit dem Port. Dieser steckt in einem Umschlag mit der Hausanschrift: IP. Das letzte Stück innerhalb der Straße übernehmen Ethernet oder WLAN. Jede Schicht liest nur ihren eigenen Umschlag. Darum kann man eine austauschen — WLAN statt Kabel —, ohne die anderen zu ändern.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wie arbeiten die Schichten zusammen? — <a href="#schichten">TCP, UDP und ICMP</a></li>
+<li>Wie unterscheiden sich TCP und UDP? — <a href="#tcp-udp">TCP und UDP</a></li>
+<li>Was meldet ICMP? — <a href="#icmp">ICMP</a></li>
+</ul>
+<h3 id="schichten">Wie arbeiten die Schichten zusammen?</h3>
+<p>In der Grafik oben ist das die Folge der ineinander steckenden Kästen links.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Schicht</th>
+<th>Aufgabe</th>
+<th>Beispiele</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programme</td>
+<td>ihre eigenen Protokolle</td>
+<td>HTTP, SSH</td>
+</tr>
+<tr>
+<td><strong>Transportschicht</strong> (transport layer)</td>
+<td>bringt Daten zum Port</td>
+<td><strong>TCP</strong>, <strong>UDP</strong></td>
+</tr>
+<tr>
+<td><strong>Vermittlungsschicht</strong> (network layer)</td>
+<td>adressiert Rechner und findet den Weg; meldet, was im Netz passiert</td>
+<td><strong>IP</strong>, <strong>ICMP</strong></td>
+</tr>
+<tr>
+<td>Netzzugang</td>
+<td>trägt das Paket im eigenen Netz</td>
+<td>Ethernet, WLAN, MAC-Adressen</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Schicht</th>
+<th>Ports?</th>
+<th>im Vergleich</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP</td>
+<td>Vermittlung</td>
+<td>nein, Adressen</td>
+<td>Anschrift und Postweg</td>
+</tr>
+<tr>
+<td>TCP</td>
+<td>Transport</td>
+<td>ja</td>
+<td>Einschreiben mit Rückschein</td>
+</tr>
+<tr>
+<td>UDP</td>
+<td>Transport</td>
+<td>ja</td>
+<td>Postkarte</td>
+</tr>
+<tr>
+<td>ICMP</td>
+<td>Vermittlung</td>
+<td>nein</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tcp-udp">Wie unterscheiden sich TCP und UDP?</h3>
+<p>In der Grafik oben ist das der grüne Rahmen mit den beiden Kästen: TCP wie ein Einschreiben mit Rückschein, UDP wie eine Postkarte.</p>
+<p><strong>TCP</strong> (Transmission Control Protocol) ist <strong>verbindungsorientiert</strong> (connection-oriented) und zuverlässig. <strong>UDP</strong> (User Datagram Protocol) ist <strong>verbindungslos</strong> (connectionless), schlank und schnell.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verbindung</td>
+<td>wird aufgebaut</td>
+<td>keine</td>
+</tr>
+<tr>
+<td>Ankunft bestätigt, Verlorenes neu gesendet</td>
+<td>ja</td>
+<td>nein</td>
+</tr>
+<tr>
+<td>Reihenfolge</td>
+<td>gesichert</td>
+<td>nicht gesichert</td>
+</tr>
+<tr>
+<td>Aufwand</td>
+<td>höher</td>
+<td>gering</td>
+</tr>
+<tr>
+<td>Beispiele</td>
+<td>HTTP(S), SMTP, SSH, FTP</td>
+<td>DNS, NTP, SNMP, Syslog</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>So arbeitet TCP:</strong></p>
+<ol>
+<li>Bevor Daten fließen, bauen beide Seiten eine Verbindung auf.</li>
+<li>Der Empfänger bestätigt, was ankommt.</li>
+<li>Was fehlt, schickt der Absender neu.</li>
+<li>TCP setzt die Stücke in der richtigen Reihenfolge zusammen.</li>
+</ol>
+<ul>
+<li><strong>Ergebnis:</strong> Das Programm bekommt einen lückenlosen Datenstrom und muss sich um nichts kümmern. Das kostet etwas Zeit.</li>
+<li><strong>Wer nutzt TCP?</strong> Web, Mail, SSH und FTP.</li>
+</ul>
+<p><strong>So arbeitet UDP:</strong></p>
+<ul>
+<li>Es schickt einzelne Pakete, <strong>Datagramme</strong> (datagrams) — ohne Verbindung, ohne Bestätigung, ohne Neusenden.</li>
+<li>Geht eins verloren, merkt UDP es nicht. Braucht das Programm Sicherheit, sorgt es selbst dafür.</li>
+<li><strong>Wer nutzt UDP?</strong> DNS-Anfragen, NTP und SNMP: kurze Frage, kurze Antwort, notfalls einfach noch einmal fragen.</li>
+</ul>
+<h3 id="icmp">Was meldet ICMP?</h3>
+<p>In der Grafik oben ist das der Kasten rechts und unten die TTL, die jeder Router um 1 senkt.</p>
+<p><strong>ICMP</strong> (Internet Control Message Protocol) trägt keine Daten für Programme, sondern <strong>Meldungen über das Netz</strong>. Es hat <strong>keine Ports</strong>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Meldung</th>
+<th>wann</th>
+<th>wer benutzt sie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Echo-Anfrage und Echo-Antwort (echo request, echo reply)</td>
+<td>„Bist du da?“ — „Ja.“</td>
+<td><code>ping</code> (<a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html#ping">109.3 › ping</a>)</td>
+</tr>
+<tr>
+<td>Ziel nicht erreichbar (destination unreachable)</td>
+<td>ein Router oder Rechner kann das Paket nicht zustellen</td>
+<td>Fehlersuche</td>
+</tr>
+<tr>
+<td>Zeit abgelaufen (time exceeded)</td>
+<td>die TTL eines Pakets ist auf 0 gefallen</td>
+<td><code>traceroute</code> (<a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html#traceroute">109.3 › traceroute</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die TTL — der Zähler, der „Zeit abgelaufen“ auslöst:</strong></p>
+<ul>
+<li><strong>TTL</strong> (Time To Live) ist ein Zähler im Kopf jedes IPv4-Pakets.</li>
+<li>Der Absender setzt einen Startwert, oft 64.</li>
+<li>Jeder Router, den das Paket passiert — jeder <strong>Hop</strong> —, zieht 1 ab.</li>
+<li>Erreicht der Zähler 0, wirft der Router das Paket weg und schickt „Zeit abgelaufen“ zurück.</li>
+<li><strong>Wozu?</strong> So kreist kein Paket ewig, wenn sich Router im Kreis weiterreichen.</li>
+<li><strong>Im Vergleich:</strong> Auf dem Brief steht, durch wie viele Postämter er höchstens darf. Jedes streicht eins weg.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>TCP: Verbindung, Bestätigung, Reihenfolge. UDP: einzelne Datagramme, nichts davon, schnell. ICMP: Meldungen ohne Ports — Echo, unerreichbar, TTL abgelaufen.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><strong>Der Name TTL ist alt.</strong> Gezählt werden heute keine Sekunden, sondern Router.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-icmp-meldungen-ergaenzung">Weitere ICMP-Meldungen <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Meldung</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding">Umleitung (redirect)</div><div class="legende-text">ICMP schickt einen Rechner zu einem besseren Router</div></div><div class="legende-zeile"><div class="legende-ding">Bremsen (früher)</div><div class="legende-text">wurde benutzt, um einen zu schnellen Absender zu bremsen</div></div></div>
+</section><h2 id="ipv6" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">IPv6</span></h2>
+<p><strong>Wo wir stehen.</strong> Die Schritte im <a href="#gesamtbild">Gesamtbild</a> gelten auch mit IPv6 — mit längeren Anschriften und ein paar neuen Regeln.</p>
+<p>In <code>ip address show</code> steht irgendwann eine Adresse wie <code>fe80::5054:ff:fe12:3456</code>. Was ist das, und warum hat sie so viele Doppelpunkte?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="IPv6. Oben die lange Form 2001:0db8:0000:0001:0000:0000:0000:0020, acht Gruppen zu 16 Bit. Regel 1, führende Nullen weg: 2001:db8:0:1:0:0:0:20. Regel 2, eine Nullfolge durch zwei Doppelpunkte ersetzen, nur einmal: 2001:db8:0:1::20. Die linken 64 Bit sind der Netzteil, die rechten 64 die Schnittstellenkennung. In der Mitte die drei Adressarten: Unicast an genau eine Schnittstelle, Multicast an alle einer Gruppe, Anycast an die nächste aus einer Gruppe. Unten, was IPv6 anders macht: kein Broadcast, sondern ff02::1; jede Schnittstelle hat eine link-lokale Adresse aus fe80::/10; SLAAC; NDP statt ARP; Hop Limit statt TTL; Port in eckigen Klammern.">
+<defs><marker id="pf1091i" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">IPv6: 128 Bit in acht Gruppen, kürzen mit zwei Regeln</text>
+<rect x="20" y="32" width="640" height="82" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="340" y="52" font-family="monospace" font-size="11.5">2001:0db8:0000:0001:0000:0000:0000:0020</text>
+<text x="340" y="76" font-family="monospace" font-size="11">1. führende Nullen weg: 2001:db8:0:1:0:0:0:20</text>
+<text x="340" y="100" font-family="monospace" font-size="11" font-weight="700">2. eine Nullfolge → ::  (nur einmal): 2001:db8:0:1::20</text>
+<text x="180" y="130" font-size="10.5" fill="#C4CAD9">linke 64 Bit: Netzteil</text>
+<text x="500" y="130" font-size="10.5" fill="#C4CAD9">rechte 64 Bit: Schnittstellenkennung</text>
+<rect x="20" y="146" width="200" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="120" y="166" font-weight="700">Unicast</text>
+<text x="120" y="184" font-size="10.5" fill="#C4CAD9">genau eine</text>
+<rect x="240" y="146" width="200" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="340" y="166" font-weight="700">Multicast</text>
+<text x="340" y="184" font-size="10.5" fill="#C4CAD9">alle einer Gruppe</text>
+<rect x="460" y="146" width="200" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="560" y="166" font-weight="700">Anycast</text>
+<text x="560" y="184" font-size="10.5" fill="#C4CAD9">die nächste der Gruppe</text>
+<rect x="20" y="214" width="640" height="70" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="340" y="232" font-size="10.5" fill="#C4CAD9">anders als bei IPv4</text>
+<text x="340" y="252" font-family="monospace" font-size="10.5">kein Broadcast → ff02::1 · jede Schnittstelle: fe80::/10 · SLAAC</text>
+<text x="340" y="272" font-family="monospace" font-size="10.5">NDP statt ARP · Hop Limit statt TTL · [2001:db8::10]:443</text>
+</g>
+<g stroke-width="2" fill="none">
+</g>
+</svg>
+<figcaption>IPv6: oben die Schreibweise und ihre Kürzung, in der Mitte die drei Adressarten, unten die wichtigsten Unterschiede zu IPv4. Gelb wie im Gesamtbild: die Adresse, die eingestellt wird.</figcaption>
+</figure>
+
+<p><strong>IPv6</strong> (Internet Protocol Version 6) hat <strong>128 Bit</strong> lange Adressen. Das reicht, damit jedes Gerät eine eigene, öffentliche Adresse bekommen kann.</p>
+<p>Vier Milliarden IPv4-Adressen sind längst verteilt; NAT ist eine Notlösung. Heute laufen beide Versionen meist nebeneinander auf demselben Rechner. Die Schritte im Gesamtbild bleiben dieselben. In Schritt ④ entfällt meist das NAT, und die TTL heißt hier <strong>Hop Limit</strong> — sie sinkt ebenso je Router.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wie schreibt und kürzt man eine IPv6-Adresse? — <a href="#ipv6-schreibweise">Schreibweise und Abkürzung</a></li>
+<li>Welche Adressarten gibt es? — <a href="#ipv6-arten">Adressarten</a></li>
+<li>Was macht IPv6 anders? — <a href="#ipv4-ipv6">Was IPv6 anders macht</a></li>
+</ul>
+<h3 id="ipv6-schreibweise">Wie schreibt und kürzt man eine IPv6-Adresse?</h3>
+<p>In der Grafik oben ist das der gelbe Kasten: die lange Form und die zwei Regeln.</p>
+<p>Eine IPv6-Adresse besteht aus <strong>acht Gruppen zu 16 Bit</strong>, jede als vier <strong>Hexadezimalziffern</strong> geschrieben, getrennt durch <strong>Doppelpunkte</strong>. Zwei Regeln kürzen sie.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hexadezimalziffer</strong></td>
+<td>0–9, dann a = 10 bis f = 15; steht für 4 Bit, denn 2⁴ = 16 Werte</td>
+<td><code>f</code></td>
+</tr>
+<tr>
+<td>zwei Hexziffern</td>
+<td>die linke zählt 16-fach, die rechte einfach</td>
+<td><code>20</code> = 2 × 16 + 0 = 32</td>
+</tr>
+<tr>
+<td>Gruppe</td>
+<td>vier Hexziffern = 16 Bit</td>
+<td><code>0db8</code></td>
+</tr>
+<tr>
+<td>Netzteil</td>
+<td>die linken <strong>64 Bit</strong></td>
+<td><code>2001:db8:0:1</code></td>
+</tr>
+<tr>
+<td>Schnittstellenkennung (interface identifier)</td>
+<td>die rechten <strong>64 Bit</strong></td>
+<td><code>0:0:0:20</code></td>
+</tr>
+<tr>
+<td>Präfixlänge</td>
+<td>wie bei IPv4</td>
+<td><code>2001:db8:0:1::/64</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis: eine Adresse kürzen</strong></p>
+<p>Die lange Form:</p>
+<pre><code>2001:0db8:0000:0001:0000:0000:0000:0020
+</code></pre>
+<div class="legende"><div class="legende-kopf"><span>Regel</span><span>Ergebnis</span></div><div class="legende-zeile"><div class="legende-ding">1. Führende Nullen jeder Gruppe weglassen</div><div class="legende-text"><code>2001:db8:0:1:0:0:0:20</code></div></div><div class="legende-zeile"><div class="legende-ding">2. Eine Folge von Nullgruppen durch <code>::</code> ersetzen — <strong>nur einmal</strong> je Adresse</div><div class="legende-text"><code>2001:db8:0:1::20</code></div></div></div>
+<p><strong>Rezept: zurück zur langen Form</strong></p>
+<ol>
+<li>Zähle die Gruppen, die dastehen: <code>2001:db8:0:1::20</code> hat 5.</li>
+<li>Bis 8 fehlen 3. So viele Nullgruppen stehen für <code>::</code>.</li>
+<li>Ergebnis: <code>2001:db8:0:1:0:0:0:20</code>.</li>
+</ol>
+<ul>
+<li><strong><code>0:0:0:0:0:0:0:1</code></strong> wird gekürzt zu <code>::1</code>, der Loopback-Adresse.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei der Schreibweise.</p>
+<ul>
+<li><strong><code>::</code> nur einmal je Adresse.</strong> Aus <code>2001:db8::1::1</code> ließe sich nicht ablesen, wie viele Nullgruppen an welcher Stelle fehlen.</li>
+<li><strong>Welche Nullfolge du kürzt, ist eine Konvention:</strong> üblich die längste, bei Gleichstand die erste. <code>2001:db8:0:0:1:0:0:1</code> wird so <code>2001:db8::1:0:0:1</code>. Gültig ist auch <code>2001:db8:0:0:1::1</code>.</li>
+<li><strong>Hex <code>20</code> ist 32.</strong> Mit <code>.20</code> bei IPv4 hat es nichts zu tun.</li>
+</ul>
+</blockquote>
+<h3 id="ipv6-arten">Welche Adressarten gibt es?</h3>
+<p>In der Grafik oben ist das die Reihe der drei Kästen in der Mitte.</p>
+<p>IPv6 kennt drei Adressarten: <strong>Unicast</strong>, <strong>Multicast</strong> und <strong>Anycast</strong>. Einen <strong>Broadcast</strong> gibt es nicht.</p>
+<p>Im Vergleich ist Unicast ein Brief an ein Haus. Multicast geht an alle Häuser einer Gruppe, wo immer sie stehen. Anycast geht an eines von vielen Häusern, die ausnahmsweise dieselbe Anschrift haben: Das nächste bekommt ihn. So arbeiten etwa große DNS-Server.</p>
+<div class="legende"><div class="legende-kopf"><span>Art</span><span>ein Paket an diese Adresse erreicht …</span></div><div class="legende-zeile"><div class="legende-ding"><strong>Unicast</strong></div><div class="legende-text">genau eine Schnittstelle</div></div><div class="legende-zeile"><div class="legende-ding"><strong>Multicast</strong></div><div class="legende-text">alle Schnittstellen einer Gruppe</div></div><div class="legende-zeile"><div class="legende-ding"><strong>Anycast</strong></div><div class="legende-text">eine Schnittstelle aus einer Gruppe — die nächste</div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><strong>IPv6 hat keinen Broadcast.</strong> Wer alle Rechner im lokalen Netz erreichen will, schickt an die Multicast-Adresse <strong><code>ff02::1</code></strong>, die Gruppe „alle Knoten“ (all nodes).</p>
+</blockquote>
+<h3 id="ipv4-ipv6">Was macht IPv6 anders?</h3>
+<p>In der Grafik oben ist das der gestrichelte Kasten unten.</p>
+<p>Ports, TCP und UDP bleiben gleich. Anders sind vor allem die Adressen, wie ein Rechner sie bekommt und wie er seine Nachbarn findet.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>IPv4</th>
+<th>IPv6</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adresslänge</td>
+<td>32 Bit, vier Dezimalzahlen mit Punkt</td>
+<td>128 Bit, acht Hexgruppen mit Doppelpunkt</td>
+<td></td>
+</tr>
+<tr>
+<td>an alle im Netz</td>
+<td>Broadcast</td>
+<td>kein Broadcast; Multicast <code>ff02::1</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Adresse nur fürs lokale Netz</td>
+<td>nicht automatisch auf jeder Schnittstelle</td>
+<td>jede Schnittstelle hat eine <strong>link-lokale Adresse</strong> aus <code>fe80::/10</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Adresse automatisch beziehen</td>
+<td>von einem <strong>DHCP</strong>-Server (Dynamic Host Configuration Protocol; meist teilt sie der Router zu, <a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html#dhcp">109.2</a>)</td>
+<td>auch ohne Server: <strong>SLAAC</strong> (Stateless Address Autoconfiguration) — der Rechner bildet seine Adresse selbst aus dem Netzpräfix, das der Router ankündigt</td>
+<td></td>
+</tr>
+<tr>
+<td>Nachbarn im Netz finden</td>
+<td><strong>ARP</strong> (Address Resolution Protocol): fragt nach der MAC-Adresse zu einer IP-Adresse</td>
+<td><strong>NDP</strong> (Neighbor Discovery Protocol): dasselbe und mehr, über ICMPv6, die IPv6-Fassung von ICMP</td>
+<td>ARP Plus</td>
+</tr>
+<tr>
+<td>Lebensdauer im Paketkopf</td>
+<td>TTL</td>
+<td><strong>Hop Limit</strong> — gleiche Aufgabe, neuer Name</td>
+<td></td>
+</tr>
+<tr>
+<td>Port an Adresse hängen</td>
+<td><code>203.0.113.10:443</code></td>
+<td>Adresse in eckigen Klammern: <code>[2001:db8::10]:443</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Eine Schnittstelle mit beiden Versionen (erwartete Ausgabe):</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip address show enp0s3</span></span>
+<span class="t-zeile t-aus">2: enp0s3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP group default qlen 1000</span>
+<span class="t-zeile t-aus">    link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff</span>
+<span class="t-zeile t-aus">    inet 192.168.1.20/24 brd 192.168.1.255 scope global enp0s3</span>
+<span class="t-zeile t-aus">       valid_lft forever preferred_lft forever</span>
+<span class="t-zeile t-aus">    inet6 2001:db8:0:1:5054:ff:fe12:3456/64 scope global dynamic</span>
+<span class="t-zeile t-aus">       valid_lft 86137sec preferred_lft 14137sec</span>
+<span class="t-zeile t-aus">    inet6 fe80::5054:ff:fe12:3456/64 scope link</span>
+<span class="t-zeile t-aus">       valid_lft forever preferred_lft forever</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>inet 192.168.1.20/24 brd 192.168.1.255</code></div><div class="legende-text">IPv4-Adresse mit Präfixlänge und Broadcastadresse</div></div><div class="legende-zeile"><div class="legende-ding"><code>inet6 2001:db8:0:1:…/64 scope global dynamic</code></div><div class="legende-text">weltweit gültige IPv6-Adresse; Netz <code>2001:db8:0:1::/64</code>; <code>dynamic</code> mit Ablaufzeit, weil der Rechner sie selbst gebildet hat (SLAAC, unten)</div></div><div class="legende-zeile"><div class="legende-ding"><code>inet6 fe80::…/64 scope link</code></div><div class="legende-text">link-lokale Adresse: gilt nur im direkt angeschlossenen Netz</div></div></div>
+<ul>
+<li><strong><code>fe80::/10</code></strong> ist der reservierte Bereich, an dem man link-lokale Adressen erkennt. Jede Schnittstelle nimmt daraus ein Netz <code>/64</code>. Deshalb zeigt die Ausgabe <code>/64</code>.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>IPv6 = 128 Bit, acht Hexgruppen, <code>::</code> nur einmal. Unicast, Multicast, Anycast — kein Broadcast (<code>ff02::1</code>). Jede Schnittstelle: <code>fe80::</code>. SLAAC, NDP statt ARP, Hop Limit statt TTL, <code>[Adresse]:Port</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><strong>Port an eine IPv6-Adresse nur mit eckigen Klammern:</strong> <code>[2001:db8::10]:443</code>. Die Adresse enthält selbst Doppelpunkte. Ohne Klammern wäre <code>:443</code> nicht vom Rest zu trennen.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="was-ndp-sonst-findet-ergaenzung">Was NDP sonst findet <span class="merker-erg">Ergänzung</span></h3>
+<p>NDP erkennt auch doppelt vergebene Adressen. Außerdem findet es Router und DNS-Server im lokalen Netz.</p>
+</section><h2 id="nicht-verwechseln" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Nicht verwechseln</span></h2>
+<p>Diese Paare aus den Kapiteln verwechselt man leicht. Die zwei wichtigsten — Router und Gateway, Adresse und Port — stehen schon im <a href="#wer-ist-wer">Gesamtbild</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Netzadresse und Broadcastadresse</td>
+<td>erste Adresse, Hostteil lauter Nullen; benennt das Netz</td>
+<td>letzte Adresse, Hostteil lauter Einsen; erreicht alle</td>
+</tr>
+<tr>
+<td>Netzmaske und CIDR</td>
+<td><code>255.255.255.0</code> (dezimal)</td>
+<td><code>/24</code> (Zahl der Einsen) — dieselbe Maske</td>
+</tr>
+<tr>
+<td>private und öffentliche Adresse</td>
+<td><code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>; nur im eigenen Netz</td>
+<td>alles andere (ohne Sonderbereiche); im Internet gültig</td>
+</tr>
+<tr>
+<td>TCP und UDP</td>
+<td>Verbindung, Bestätigung, Reihenfolge, Neusenden</td>
+<td>einzelne Pakete, nichts davon</td>
+</tr>
+<tr>
+<td>Broadcast (IPv4) und <code>ff02::1</code> (IPv6)</td>
+<td>an alle im Netz</td>
+<td>Multicast an alle Knoten; IPv6 hat keinen Broadcast</td>
+</tr>
+<tr>
+<td>Multicast und Anycast (IPv6)</td>
+<td>eine Gruppe, <strong>alle</strong> bekommen das Paket</td>
+<td>eine Gruppe, <strong>einer</strong> bekommt es</td>
+</tr>
+<tr>
+<td>TTL und Hop Limit</td>
+<td>Feld bei IPv4</td>
+<td>dasselbe Feld bei IPv6</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du eine Zahl, eine Adresse oder einen Port tippst. Kern verlangt das Lernziel, Plus gehört zum Alltag und wird ebenso gelernt; Plus-Zeilen sind farbig hinterlegt. Jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a109_ka_01-grundlagen-der-internetprotokolle.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Ports · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Bereich</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/services</code></td>
+<td>Dienstname, Port und Protokoll, etwa <code>ssh 22/tcp</code>; reine Nachschlagetabelle</td>
+<td><a href="#services">/etc/services</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>10.0.0.0/8</code> · <code>172.16.0.0/12</code> · <code>192.168.0.0/16</code></td>
+<td>private IPv4-Bereiche</td>
+<td><a href="#privat">Privat und öffentlich</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>127.0.0.0/8</code> · <code>::1</code></td>
+<td>Loopback: der Rechner selbst, <code>127.0.0.1</code> = <code>localhost</code></td>
+<td><a href="#loopback">Loopback</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>fe80::/10</code></td>
+<td>link-lokale IPv6-Adressen, auf jeder Schnittstelle</td>
+<td><a href="#ipv4-ipv6">Unterschiede</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ff02::1</code></td>
+<td>IPv6-Multicast an alle Knoten im lokalen Netz (Ersatz für Broadcast)</td>
+<td><a href="#ipv6-arten">Adressarten</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ports</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Dienst</th>
+<th>Protokoll</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 · 21</td>
+<td>FTP Daten · FTP Steuerung</td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>SSH (Secure Shell)</td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>Telnet (unverschlüsselt)</td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>SMTP (Mail versenden)</td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td>53</td>
+<td>DNS (Namen auflösen)</td>
+<td>UDP und TCP</td>
+<td></td>
+</tr>
+<tr>
+<td>80</td>
+<td>HTTP</td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td>110</td>
+<td>POP3 (Mail abholen)</td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td>123</td>
+<td>NTP (Zeit)</td>
+<td>UDP</td>
+<td></td>
+</tr>
+<tr>
+<td>139</td>
+<td>NetBIOS-Sitzungen (Windows-Freigaben)</td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td>143</td>
+<td>IMAP (Mail auf dem Server lesen)</td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td>161 · 162</td>
+<td>SNMP (Geräte überwachen) · SNMP-Trap (Meldungen der Geräte)</td>
+<td>UDP</td>
+<td></td>
+</tr>
+<tr>
+<td>389</td>
+<td>LDAP (Verzeichnisdienst)</td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td>443</td>
+<td>HTTPS</td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td>465</td>
+<td>SMTPS (SMTP verschlüsselt)</td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td>514</td>
+<td>Shell (rsh) · Syslog</td>
+<td>TCP · UDP</td>
+<td></td>
+</tr>
+<tr>
+<td>636</td>
+<td>LDAPS</td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td>993 · 995</td>
+<td>IMAPS · POP3S</td>
+<td>TCP</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Spalte „Protokoll“ nennt, was der Dienst üblich nutzt; <code>/etc/services</code> führt viele Nummern für TCP <strong>und</strong> UDP. Merkhilfe: die verschlüsselten Mail- und Verzeichnisports <strong>465, 636, 993, 995</strong> sind die „S-Fassungen“ von 25, 389, 143, 110. Zum Merken sortiert: <a href="#portliste">Ports</a>.</p>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IPv4: 32 Bit, vier Oktette zu 8 Bit, je 0–255, Punktschreibweise (dotted quad)</td>
+<td><code>192.168.1.20</code></td>
+<td><a href="#ipv4">IPv4</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Stellenwerte eines Oktetts: 128 64 32 16 8 4 2 1</td>
+<td><code>11000000</code> = 192</td>
+<td><a href="#binaer">Binär</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Netzmaske: Einsen = Netzteil, Nullen = Hostteil, Einsen lückenlos links</td>
+<td><code>255.255.255.0</code></td>
+<td><a href="#netzmaske">Netzmaske</a></td>
+<td></td>
+</tr>
+<tr>
+<td>CIDR <code>/n</code> = Zahl der Einsen</td>
+<td><code>/24</code> = <code>255.255.255.0</code>, <code>/26</code> = <code>255.255.255.192</code></td>
+<td><a href="#netzmaske">Netzmaske</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Netzadresse = Adresse UND Maske; Broadcast = Hostteil lauter Einsen</td>
+<td><code>192.168.1.100/26</code> → Netz <code>.64</code>, Broadcast <code>.127</code></td>
+<td><a href="#netzadresse">Netzadresse</a></td>
+<td></td>
+</tr>
+<tr>
+<td>nutzbare Adressen = 2^Hostbits − 2</td>
+<td><code>/24</code> → 254, <code>/26</code> → 62, <code>/27</code> → 30</td>
+<td><a href="#netzadresse">Netzadresse</a></td>
+<td></td>
+</tr>
+<tr>
+<td>erste Rechneradresse = Netzadresse + 1, letzte = Broadcast − 1</td>
+<td><code>/26</code> ab <code>.64</code>: <code>.65</code> bis <code>.126</code></td>
+<td><a href="#netzadresse">Netzadresse</a></td>
+<td></td>
+</tr>
+<tr>
+<td>ein Bit mehr Maske = Netz halbiert; n Bit mehr = 2ⁿ Teilnetze</td>
+<td><code>/24</code> → zwei <code>/25</code> → vier <code>/26</code></td>
+<td><a href="#subnetting">Teilnetze</a></td>
+<td></td>
+</tr>
+<tr>
+<td>private Absender ersetzt der Router durch seine öffentliche Adresse: NAT</td>
+<td><code>192.168.1.20</code> → <code>198.51.100.2</code></td>
+<td><a href="#nat">NAT</a></td>
+<td></td>
+</tr>
+<tr>
+<td>IP = Vermittlungsschicht (network layer), TCP und UDP = Transportschicht (transport layer), ICMP gehört zur IP-Schicht</td>
+<td>—</td>
+<td><a href="#transport">TCP, UDP, ICMP</a></td>
+<td></td>
+</tr>
+<tr>
+<td>ICMP-Meldungen: Echo-Anfrage/-Antwort (echo request/reply), Ziel nicht erreichbar (destination unreachable), Zeit abgelaufen (time exceeded)</td>
+<td><code>ping</code>, <code>traceroute</code></td>
+<td><a href="#icmp">ICMP</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>Klassen: A 1–126 <code>/8</code>, B 128–191 <code>/16</code>, C 192–223 <code>/24</code> (alt)</td>
+<td><code>10.x</code> ist Klasse A</td>
+<td><a href="#klassen">Klassen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Ziel im eigenen Netz: direkt; sonst an das Gateway (Default-Route)</td>
+<td><code>default via 192.168.1.1</code></td>
+<td><a href="#default-route">Default-Route</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Port: 16 Bit, bis 65535; unter 1024 privilegiert (nur root darf dort lauschen)</td>
+<td><code>203.0.113.10:443</code></td>
+<td><a href="#ports">Ports</a></td>
+<td></td>
+</tr>
+<tr>
+<td>TCP verbindungsorientiert, UDP verbindungslos, ICMP ohne Ports</td>
+<td><code>ping</code> = ICMP</td>
+<td><a href="#transport">TCP, UDP, ICMP</a></td>
+<td></td>
+</tr>
+<tr>
+<td>TTL: jeder Router zieht 1 ab, bei 0 wird das Paket verworfen; IPv6: Hop Limit</td>
+<td>Start oft bei 64</td>
+<td><a href="#icmp">ICMP</a></td>
+<td></td>
+</tr>
+<tr>
+<td>IPv6: 128 Bit, acht Gruppen zu 16 Bit hexadezimal, 64 Bit Netz + 64 Bit Schnittstelle</td>
+<td><code>2001:db8:0:1::20</code></td>
+<td><a href="#ipv6">IPv6</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Kürzen: führende Nullen weg; <code>::</code> für Nullgruppen, nur einmal</td>
+<td><code>2001:0db8:0000:0000:…</code> → <code>2001:db8::…</code></td>
+<td><a href="#ipv6-schreibweise">Schreibweise</a></td>
+<td></td>
+</tr>
+<tr>
+<td>IPv6: Unicast = eine Schnittstelle, Multicast = alle einer Gruppe, Anycast = eine aus einer Gruppe; kein Broadcast</td>
+<td><code>ff02::1</code> statt Broadcast</td>
+<td><a href="#ipv6-arten">Adressarten</a></td>
+<td></td>
+</tr>
+<tr>
+<td>IPv6: SLAAC (Selbstkonfiguration), NDP statt ARP, Port in eckigen Klammern</td>
+<td><code>[2001:db8::10]:443</code></td>
+<td><a href="#ipv4-ipv6">Unterschiede</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>ARP findet zur IPv4-Adresse die MAC-Adresse</td>
+<td>—</td>
+<td><a href="#ipv4-ipv6">Unterschiede</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong>Netzadresse oder Broadcastadresse einem Rechner geben</strong> — beide sind belegt; deshalb −2.</li>
+<li><strong><code>172.32.0.1</code> für privat halten</strong> — der private Bereich endet bei <code>172.31.255.255</code>.</li>
+<li><strong>CIDR und Maske für zwei Dinge halten</strong> — <code>/24</code> und <code>255.255.255.0</code> sind dieselbe Maske.</li>
+<li><strong>ICMP einen Port geben</strong> — ICMP hat keine Ports.</li>
+<li><strong><code>::</code> zweimal in einer IPv6-Adresse</strong> — nicht eindeutig, also verboten.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ports unter 1024 heißen privilegiert, weil sie root-Zugriff auf das System haben</td>
+<td>nur root darf an ihnen <strong>lauschen</strong>; der Port selbst gibt keinen Zugriff</td>
+<td><a href="#ports">Ports</a></td>
+</tr>
+<tr>
+<td>UDP baut eine Verbindung zwischen Client und Dienst auf</td>
+<td>UDP ist verbindungslos: kein Aufbau, keine Bestätigung</td>
+<td><a href="#transport">TCP, UDP, ICMP</a></td>
+</tr>
+<tr>
+<td>Port 514 ist RSH</td>
+<td><code>514/tcp</code> ist <code>shell</code> (rsh), <code>514/udp</code> ist <code>syslog</code></td>
+<td><a href="#portliste">Ports</a></td>
+</tr>
+<tr>
+<td>SSH heißt „Secure Socket Shell“</td>
+<td>Secure Shell</td>
+<td><a href="#portliste">Ports</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">14</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Netz- oder Broadcastadresse als Rechneradresse.</strong> — Beide sind belegt; nutzbar sind 2^Hostbits − 2.</li>
+<li><strong>Maske mit Lücke</strong> (<code>255.0.255.0</code>). — Einsen stehen lückenlos links; so eine Maske gibt es nicht.</li>
+<li><strong><code>172.32.x.x</code> für privat halten.</strong> — Der Bereich <code>172.16.0.0/12</code> endet bei <code>172.31.255.255</code>.</li>
+<li><strong>Ohne Default-Route ins Internet wollen.</strong> — Nur das eigene Netz ist erreichbar.</li>
+<li><strong>Port und Adresse verwechseln.</strong> — Die Adresse findet den Rechner, der Port den Dienst.</li>
+<li><strong><code>/etc/services</code> bearbeiten, um einen Dienst zu öffnen.</strong> — Die Datei ist nur eine Liste; sie öffnet nichts.</li>
+<li><strong>UDP für zuverlässig halten.</strong> — Kein Aufbau, keine Bestätigung, kein Neusenden.</li>
+<li><strong>ICMP einen Port geben.</strong> — ICMP hat keine Ports.</li>
+<li><strong><code>::</code> zweimal kürzen.</strong> — Nur eine Nullfolge je Adresse darf <code>::</code> werden.</li>
+<li><strong>Broadcast bei IPv6 suchen.</strong> — Es gibt ihn nicht; <code>ff02::1</code> ist Multicast an alle Knoten.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">15</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen samt Fallen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, Irrtümer aus dem Alltag unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Merkpunkte:</p>
+<ul>
+<li><strong>Rechnen:</strong> Maske binär hinschreiben, UND mit der Adresse → Netzadresse; Hostbits auf 1 → Broadcast; 2^Hostbits − 2 Rechner.</li>
+<li><strong>Ports:</strong> die Liste aus der Prüfungsspur auswendig, samt TCP oder UDP; 514 doppelt.</li>
+<li><strong>IPv6:</strong> 128 Bit, <code>::</code> einmal, kein Broadcast, <code>fe80::/10</code>, SLAAC, NDP, Hop Limit.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="../Bereich_109.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Bereich 109: Netzwerk-Grundlagen</div></a><a class="blatt blatt--weiter" href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Dauerhafte Netzwerkkonfiguration</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#gesamtbild">Das Gesamtbild: wie ein Paket ans Ziel kommt</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: ein Paket zum Webserver</a><a href="#ipv4">IPv4-Adressen</a><a href="#ipv4-aufbau" class="stufe3">Wie sieht eine IPv4-Adresse aus?</a><a href="#binaer" class="stufe3">Wie rechnet man zwischen binär und dezimal?</a><a href="#netzmaske">Netzmaske und CIDR</a><a href="#maske-teilen" class="stufe3">Wie teilt die Maske eine Adresse?</a><a href="#maske-krumm" class="stufe3">Was, wenn die Grenze mitten im Oktett liegt?</a><a href="#klassen" class="stufe3">Was waren Adressklassen?</a><a href="#netzadresse">Netzadresse, Broadcast und Rechner im Netz</a><a href="#netz-teile" class="stufe3">Welche Adressen hat ein Netz?</a><a href="#netz-rechnen" class="stufe3">Wie rechne ich Netz- und Broadcastadresse aus?</a><a href="#netz-entscheiden" class="stufe3">Wie entscheidet pc1, ob das Ziel im eigenen Netz liegt?</a><a href="#subnetting">Teilnetze bilden</a><a href="#teilnetze-maske" class="stufe3">Was ändert sich, wenn die Maske länger wird?</a><a href="#teilnetze-rechnen" class="stufe3">Wie viele Bit brauche ich?</a><a href="#default-route">Der Weg aus dem Netz: die Default-Route</a><a href="#gateway" class="stufe3">Was ist ein Gateway?</a><a href="#default-wohin" class="stufe3">Wohin schickt pc1 ein Paket?</a><a href="#privat">Private und öffentliche Adressen</a><a href="#privat-bereiche" class="stufe3">Welche Adressen sind privat?</a><a href="#nat" class="stufe3">Wie kommt die Antwort zurück? (NAT)</a><a href="#loopback" class="stufe3">Was ist Loopback?</a><a href="#ports">Ports und Dienste</a><a href="#port-nummer" class="stufe3">Was ist ein Port?</a><a href="#services" class="stufe3">Wo schlage ich Ports nach? /etc/services</a><a href="#portliste" class="stufe3">Welche Ports muss ich kennen?</a><a href="#transport">TCP, UDP und ICMP</a><a href="#schichten" class="stufe3">Wie arbeiten die Schichten zusammen?</a><a href="#tcp-udp" class="stufe3">Wie unterscheiden sich TCP und UDP?</a><a href="#icmp" class="stufe3">Was meldet ICMP?</a><a href="#ipv6">IPv6</a><a href="#ipv6-schreibweise" class="stufe3">Wie schreibt und kürzt man eine IPv6-Adresse?</a><a href="#ipv6-arten" class="stufe3">Welche Adressarten gibt es?</a><a href="#ipv4-ipv6" class="stufe3">Was macht IPv6 anders?</a><a href="#nicht-verwechseln">Nicht verwechseln</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>IPv4 und Maske</b><span>32 Bit, vier Oktette, 0–255; Maske: Einsen = Netz, lückenlos links; CIDR <code>/n</code> = Zahl der Einsen.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Netz</b><span>Netzadresse = Adresse UND Maske, Broadcast = Hostbits 1, 2^Hostbits − 2 Rechner; ein Bit mehr = Netz halbiert.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Privat und Weg hinaus</b><span><code>10/8</code>, <code>172.16/12</code>, <code>192.168/16</code>; NAT im Router; <code>127/8</code> und <code>::1</code> Loopback; fremde Netze über die Default-Route.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Ports und Protokolle</b><span>Ports 16 Bit, unter 1024 privilegiert, Liste in <code>/etc/services</code>; TCP mit Verbindung, UDP ohne, ICMP für Meldungen und ohne Ports; TTL.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>IPv6</b><span>128 Bit, Kürzen mit <code>::</code>, Unicast/Multicast/Anycast, <code>fe80::/10</code>, SLAAC, NDP, Hop Limit.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Masken</div><div class="legende-text">„255.255.255.0“, „/24“, „CIDR“, „subnet“, „network address“, „broadcast“</div></div><div class="legende-zeile"><div class="legende-ding">private Adressen</div><div class="legende-text">„10.0.0.0/8“, „172.16.0.0/12“, „192.168.0.0/16“</div></div><div class="legende-zeile"><div class="legende-ding">Ports</div><div class="legende-text">Nummer und Dienstname, „/etc/services“</div></div><div class="legende-zeile"><div class="legende-ding">Protokolle</div><div class="legende-text">„TCP“, „UDP“, „ICMP“, „TTL“</div></div><div class="legende-zeile"><div class="legende-ding">IPv6</div><div class="legende-text">„128 bit“, „::“, „link-local fe80::/10“, „multicast“, „anycast“, „SLAAC“, „NDP“, „hop limit“</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

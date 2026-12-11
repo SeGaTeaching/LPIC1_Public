@@ -1,0 +1,1544 @@
+/* ===========================================================================
+   Lernportal – Grundgerüst
+   ---------------------------------------------------------------------------
+   Struktur, kein Aussehen. Diese Datei enthält **keine einzige Farbe, keinen
+   Schriftnamen und keinen Abstand oder Gerüstmaß als Zahl** — sie liest
+   ausschließlich Tokens, die der Generator aus theme.json nach
+   HTML/assets/theme.css schreibt.
+
+   Wer etwas am Aussehen ändern will, ändert theme.json. Wer hier eine Farbe
+   hartkodiert, hat das Theme umgangen: sie fehlt dann im dunklen Modus, in
+   der kompakten Dichte und in jedem Kurs, der eine eigene Palette setzt.
+
+   Zwei ausdrückliche Ausnahmen, damit die Regel prüfbar bleibt:
+     1. Der Druckblock am Ende (Abschnitt 11) hat feste Farben — Papier ist
+        immer weiß und kennt keine Tokens.
+     2. Satzbreiten einzelner Textblöcke in `ch` (`max-width: 30ch` an einer
+        Überschrift, `62ch` an einem Anriss). Das ist eine typografische
+        Eigenschaft genau dieses Blocks, kein Gerüstmaß, und hat im Theme
+        nichts zu suchen. Die Lesebreite der Inhaltsspalte dagegen ist ein
+        Gerüstmaß und steht als --mass in theme.json.
+
+   Token-Vertrag (definiert in theme.json, siehe dort die Hinweistexte):
+     Abstände      --s1 … --s8
+     Rundungen     --rund-s/m/l · Raster --raster
+     Schriften     --schrift · --schrift-titel · --schrift-fest
+                   --grundgroesse · --zeilenhoehe · --titel-sperrung
+                   --etikett-sperrung
+     Maße          --mass · --kopf-hoehe · --nav-breite · --toc-breite
+                   --spalten-abstand · --rahmen-max · --karte-min
+                   --schlicht-breite · --rand
+     Abgeleitet    --toc-abstand-min (Abschnitt 5) · --bild-breite (4c),
+                   hier berechnet, nicht im Theme
+     Untergründe   --grund · --flaeche · --flaeche-2
+     Schrift       --text · --text-2 · --text-3
+     Linien        --linie · --linie-2
+     Bedeutung     --ok · --fehler · --warn · --erg (je mit -weich)
+     Code          --code-grund · --code-text · --block-grund · --block-text
+                   --leiste-grund · --leiste-text
+     Blaupause     --blaupause · --blaupause-linie · --blaupause-text
+                   --blaupause-titel · --blaupause-flaeche
+     Gold          --gold · --gold-text · --gold-weich · --gold-linie
+     Akzent        --akzent · --akzent-weich · --auf-akzent
+     Abschnitt     --pal-1 … --pal-N (die Palette)
+                   --auf-palette (Schrift auf gefüllter Palettenfläche)
+                   --c  (Farbe des aktuellen Abschnitts, am <html> gesetzt;
+                        immer als var(--c, var(--akzent)) lesen, damit
+                        Seiten ohne Abschnitt nicht farblos werden)
+     Sonstiges     --schatten-1/2/3 · --schleier (Überlagerung der Schublade)
+
+   Aufbau dieser Datei:
+     3  Grundelemente
+     4  Kopfzeile und Lesefortschritt (4b Auftakt, 4c Bild im Auftakt)
+     5  Seitengerüst (Leiste am linken Rand · Text in der Mitte · Inhalt am rechten Rand)
+     6  Seitenleiste links
+     7  Inhaltsspalte: Typografie und Fließtext-Bausteine
+     8  Rechte Spalte "Auf dieser Seite"
+     9  Blättern, Fußzeile
+    10  Schmale Fenster
+    11  Druck
+   (1 Grundwerte und 2 Farben sind nach theme.json umgezogen — Template 2.1.0.)
+   =========================================================================== */
+
+/* ----------------------------------------------------------- 3 Grundelemente */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--text);
+  font-family: var(--schrift);
+  font-size: var(--grundgroesse);
+  line-height: var(--zeilenhoehe);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--akzent); }
+
+/* Gold als Auswahlfarbe ist die auffälligste Signatur des Themes und dabei
+   funktional: Schriftfarbe wird mitgesetzt, sonst steht heller Text im
+   dunklen Modus auf hellem Gold und ist während der Auswahl unlesbar. */
+::selection { background: var(--gold); color: var(--blaupause); }
+
+:focus-visible {
+  outline: 2px solid var(--akzent);
+  outline-offset: 2px;
+  border-radius: var(--rund-s);
+}
+
+/* Sprungmarke: erstes fokussierbares Element der Seite, überspringt die
+   Navigation. Für Tastatur- und Screenreader-Nutzung. */
+.sprungmarke {
+  position: absolute;
+  left: var(--s4);
+  top: -60px;
+  z-index: 60;
+  background: var(--akzent);
+  color: var(--auf-akzent);
+  padding: var(--s2) var(--s4);
+  border-radius: var(--rund-s);
+  text-decoration: none;
+  font-weight: 600;
+  transition: top .15s;
+}
+.sprungmarke:focus { top: var(--s2); }
+
+/* Knöpfe – eine Grundform für das ganze Portal */
+.knopf {
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  padding: var(--s2) var(--s4);
+  border-radius: var(--rund-m);
+  border: 1px solid var(--linie-2);
+  background: var(--flaeche);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  transition: background .12s, border-color .12s;
+}
+.knopf:hover { background: var(--flaeche-2); border-color: var(--text-3); }
+.knopf--stark {
+  background: var(--akzent);
+  border-color: var(--akzent);
+  color: var(--auf-akzent);
+}
+.knopf--stark:hover { filter: brightness(1.08); background: var(--akzent); }
+.knopf--klein { font-size: .82rem; padding: var(--s1) var(--s3); }
+
+/* --------------------------------------------------- 4 Kopfzeile, Fortschritt */
+/* Die Kopfzeile trägt den Blaupausen-Grund mit feinem Rasterbild — dieselbe
+   Fläche wie Schemata und Fußzeile. Das ist die Signatur des Themes: Papier
+   für Text, Blaupause für Rahmen und Technik. Sie bleibt in beiden Ansichten
+   dunkel; im dunklen Modus ist --blaupause tiefer als --grund, damit die Leiste
+   nicht mit der Seite verschmilzt. Die Goldkante unten ersetzt die Haarlinie:
+   auf dunklem Grund verschwindet eine Linie in --linie. */
+.kopf {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--kopf-hoehe);
+  color: var(--blaupause-text);
+  border-bottom: 2px solid var(--gold);
+  background:
+    linear-gradient(var(--blaupause-linie) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blaupause-linie) 1px, transparent 1px),
+    var(--blaupause);
+  background-size: var(--raster) var(--raster), var(--raster) var(--raster), auto;
+}
+/* Die Leiste läuft bis an die Fensterränder wie bei jeder Anwendung: Marke
+   über der Navigation links, Schalter über dem Inhaltsverzeichnis rechts.
+   --rand ist derselbe Abstand, den die beiden Seitenspalten zum Rand halten. */
+.kopf-innen {
+  max-width: var(--rahmen-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--rand);
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+}
+
+/* Die Marke oben links ist der Heimatlink – die stärkste Konvention im Web.
+   Vorher stand hier ein totes <b> an der prominentesten Stelle der Seite. */
+.marke {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  text-decoration: none;
+  color: var(--blaupause-titel);
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  font-size: .97rem;
+  letter-spacing: var(--titel-sperrung);
+  white-space: nowrap;
+}
+.marke:hover .marke-name { color: var(--gold); }
+/* Das Kurskürzel trägt Gold, nicht die Akzentfarbe: es ist die eine Stelle,
+   an der jeder Kurs gleich aussehen soll — die Marke des Portals selbst. */
+.marke-zeichen {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--blaupause);
+  display: grid;
+  place-items: center;
+  font-family: var(--schrift-fest);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.marke-zusatz {
+  color: var(--blaupause-text);
+  font-family: var(--schrift);
+  font-weight: 400;
+  font-size: .88rem;
+  letter-spacing: 0;
+  border-left: 1px solid var(--blaupause-linie);
+  padding-left: var(--s3);
+  margin-left: var(--s1);
+}
+.kopf-rechts { margin-left: auto; display: flex; align-items: center; gap: var(--s2); }
+
+/* Knöpfe in der Kopfzeile stehen auf Blaupause, nicht auf Papier. Ohne diese
+   Umstellung wären es weiße Kacheln auf dunklem Grund — der Grundzustand von
+   .knopf gilt für den Inhaltsbereich. */
+.kopf .knopf {
+  background: var(--blaupause-flaeche);
+  border-color: var(--blaupause-linie);
+  color: var(--blaupause-text);
+}
+.kopf .knopf:hover {
+  background: var(--gold-weich);
+  border-color: var(--gold-linie);
+  color: var(--gold);
+}
+.kopf :focus-visible { outline-color: var(--gold); }
+
+.themaschalter {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  justify-content: center;
+  border-radius: var(--rund-m);
+}
+/* Der Schalter zeigt, wohin er führt: bei heller Ansicht den Mond, bei dunkler
+   die Sonne. Die drei Zustände in derselben Reihenfolge wie bei den Farben —
+   Grundfassung, Systemvorgabe, ausdrückliche Wahl. */
+.themaschalter .sonne { display: none; }
+.themaschalter .mond  { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-thema="hell"]) .themaschalter .sonne { display: block; }
+  :root:not([data-thema="hell"]) .themaschalter .mond  { display: none; }
+}
+:root[data-thema="dunkel"] .themaschalter .sonne { display: block; }
+:root[data-thema="dunkel"] .themaschalter .mond  { display: none; }
+:root[data-thema="hell"] .themaschalter .sonne { display: none; }
+:root[data-thema="hell"] .themaschalter .mond  { display: block; }
+
+/* Zwei Schubladen-Knöpfe, beide erst sichtbar, wenn ihre Spalte eingeklappt
+   ist (Abschnitt 10): links das Menü, rechts „Auf dieser Seite". */
+.menuknopf, .tocknopf { display: none; width: 34px; height: 34px; padding: 0; justify-content: center; }
+.menuknopf[aria-expanded="true"], .tocknopf[aria-expanded="true"] {
+  background: var(--gold-weich);
+  border-color: var(--gold-linie);
+  color: var(--gold);
+}
+
+/* Lesefortschritt: 3 px unter der Kopfzeile. Beantwortet "wie viel kommt noch". */
+.fortschritt {
+  position: fixed;
+  top: var(--kopf-hoehe);
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: var(--akzent);
+  z-index: 41;
+  transition: width .1s linear;
+}
+
+/* ------------------------------------------------------------- 4b Auftakt */
+/* Der Seiten-Auftakt. Er ist nicht dasselbe wie die Bedienleiste darüber und
+   soll auch nicht so aussehen: die Leiste klebt und bedient, der Auftakt
+   scrollt weg und empfängt. Deshalb steht er außerhalb des Spaltengerüsts und
+   läuft über die volle Fensterbreite.
+
+   Die zwei radialen Farbschleier über dem Raster sind der Grund, warum die
+   Fläche warm und nicht wie ein Kasten wirkt — ein flacher dunkler Block sieht
+   billig aus, weil ihm die Tiefe fehlt. Sie sind absichtlich so schwach, dass
+   man sie einzeln nicht benennen kann. In der Bedienleiste stehen sie NICHT:
+   auf 56 px Höhe wird aus einem Verlauf ein Farbfleck. */
+.auftakt {
+  color: var(--blaupause-text);
+  border-bottom: 1px solid var(--blaupause-linie);
+  background:
+    radial-gradient(circle at 12% 22%, var(--schleier-warm), transparent 46%),
+    radial-gradient(circle at 88% 78%, var(--schleier-kalt), transparent 46%),
+    linear-gradient(var(--blaupause-linie) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blaupause-linie) 1px, transparent 1px),
+    var(--blaupause);
+  background-size: auto, auto, 34px 34px, 34px 34px, auto;
+}
+/* Der Auftakt ist ein Banner über die ganze Seite: sein Inhalt beginnt an
+   derselben Kante wie Marke und Navigation (--rand), nicht über der
+   Textspalte. Pfad, Titel, Logo und Menüpunkte stehen damit auf einer
+   Linie, und links bleibt auf breiten Bildschirmen keine leere Fläche über
+   der Navigation stehen (so war es bis 28.11.: Titel über der Textspalte).
+   Zwei Spalten: der Textblock (.auftakt-text, fest 64rem, damit das Bild
+   auf jeder Seite an derselben Stelle steht und nicht mit der Titellänge
+   springt) und daneben das Bild (4c). Beide zusammen (--banner-breite)
+   stehen mittig im Band: auf dem Laptop füllen sie es bis --rand, auf
+   großen Bildschirmen bekommen Text und Bild gleich breite Ränder.
+   Verlauf: 27.11. Text über der Textspalte (links leer) → 28.11. Text an der
+   Logo-Kante, Bild am Fensterrand (Mitte leer) → Text und Bild direkt
+   nebeneinander, links ausgerichtet (zu stark links, rechts leer) → jetzt
+   die Gruppe mittig. */
+.auftakt-innen {
+  position: relative;
+  max-width: var(--rahmen-max);
+  margin: 0 auto;
+  padding: var(--s7) var(--rand);
+  display: grid;
+  grid-template-columns: minmax(0, var(--banner-breite));
+  column-gap: var(--banner-abstand);
+  justify-content: center;
+}
+.auftakt-innen > * { min-width: 0; }
+
+/* Der Pfad steht im Auftakt, nicht über dem Inhalt. Dort war er eine dritte
+   Zeile Verwaltung zwischen Überschrift und erstem Satz — und er hat dem
+   Auftakt gefehlt, der auf Materialseiten ohne ihn aus Etikett und Titel
+   bestand und leer aussah. */
+.auftakt-krume {
+  margin-bottom: var(--s4);
+  font-family: var(--schrift-fest);
+  font-size: .74rem;
+  color: var(--leiste-text);
+}
+.auftakt-krume a { color: var(--blaupause-text); text-decoration: none; }
+.auftakt-krume a:hover { color: var(--gold); text-decoration: underline; }
+.auftakt-krume span { margin: 0 var(--s2); opacity: .55; }
+
+/* Das Etikett sagt in Kapitälchen, was für eine Seite das ist. Die Pille ist
+   dieselbe Form wie die Filter-Chips im Glossar — eine Form, eine Bedeutung:
+   „das ist eine Einordnung, kein Titel". */
+.auftakt-etikett {
+  display: inline-flex;
+  justify-self: start;   /* sonst zieht die Gitterzelle die Pille auf volle Breite */
+  align-items: center;
+  gap: var(--s2);
+  margin: 0 0 var(--s5);
+  padding: var(--s1) var(--s4);
+  border: 1px solid var(--gold-linie);
+  border-radius: 100px;
+  background: var(--gold-weich);
+  color: var(--gold);
+  font-family: var(--schrift-fest);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.auftakt-titel {
+  margin: 0 0 var(--s4);
+  max-width: 30ch;
+  font-size: clamp(1.9rem, 4.6vw, 2.75rem);
+  line-height: 1.14;
+  font-weight: 700;
+  color: var(--blaupause-titel);
+  text-wrap: balance;
+}
+/* Der zweite Teil des Titels in Gold — der Generator setzt das <em> nach dem
+   Gedankenstrich oder Doppelpunkt. Kursiv wäre hier falsch, gemeint ist
+   Hervorhebung, nicht Betonung. */
+.auftakt-titel em { font-style: normal; color: var(--gold); }
+.auftakt-titel .merker-erg { vertical-align: middle; }
+
+.auftakt-anriss {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1.06rem;
+  line-height: 1.6;
+  color: var(--blaupause-text);
+}
+
+/* Die Fakten: worauf sich diese Seite stützt. Sie kommen aus der Meta-Zeile
+   der Markdown (Abschnitt, Syllabus-Bullet, Quelle) plus dem gezählten Umfang.
+   Vorher stand die Meta-Zeile als grauer Zitatkasten zwischen Überschrift und
+   erstem Satz — an genau der Stelle, an der man zu lesen anfangen will, stand
+   Verwaltung. Hier ist sie Einordnung und füllt zugleich den Auftakt.
+   Etikett in Festschrift darüber, Wert darunter: so bleibt eine lange
+   Syllabus-Zeile lesbar, ohne die Spalte zu sprengen. */
+.auftakt-fakten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4) var(--s7);
+  margin: var(--s6) 0 0;
+  padding-top: var(--s5);
+  border-top: 1px solid var(--blaupause-linie);
+}
+/* 40ch statt 46ch: so passen Syllabus, Gewicht, Quelle und Umfang ab etwa
+   1440 px in eine Zeile, und der Textblock füllt seine Breite. */
+.auftakt-fakt { min-width: 0; max-width: 40ch; }
+.auftakt-fakt dt {
+  font-family: var(--schrift-fest);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: var(--etikett-sperrung);
+  text-transform: uppercase;
+  color: var(--leiste-text);
+  margin-bottom: 2px;
+}
+.auftakt-fakt dd {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: var(--blaupause-text);
+}
+.auftakt-fakt dd a { color: var(--gold); }
+.auftakt-fakt dd code {
+  background: var(--blaupause-flaeche);
+  color: var(--blaupause-titel);
+}
+
+/* Abschnittskarten: gestrichelte Trennung darüber, weil sie eine andere
+   Gattung sind als der Text über ihnen — sie navigieren, sie erzählen nicht. */
+.auftakt-karten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--s2);
+  margin-top: var(--s6);
+  padding-top: var(--s5);
+  border-top: 1px dashed var(--blaupause-linie);
+}
+.auftakt-karte {
+  display: block;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--blaupause-linie);
+  border-left: 3px solid var(--c, var(--gold));
+  border-radius: var(--rund-s);
+  background: var(--blaupause-flaeche);
+  text-decoration: none;
+  transition: background .12s, border-color .12s;
+}
+.auftakt-karte:hover { background: var(--gold-weich); }
+.auftakt-karte.hier { background: var(--gold-weich); border-color: var(--gold-linie); }
+.auftakt-karte.hier { border-left-color: var(--gold); }
+.auftakt-karte b {
+  display: block;
+  font-family: var(--schrift-titel);
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--blaupause-titel);
+  line-height: 1.35;
+}
+.auftakt-karte span {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--schrift-fest);
+  font-size: .72rem;
+  color: var(--blaupause-text);
+  line-height: 1.4;
+}
+
+/* ------------------------------------------------- 4c Bild im Auftakt */
+/* Zweite Spalte des Banners, direkt neben dem Textblock, so hoch wie der
+   Text (size containment: das Bild bestimmt die Höhe des Auftakts nicht
+   mit, es passt sich ihr an). Zwei Arten (build.py: auftakt_bild,
+   kurs_konfig.json):
+     - eine Bilddatei des Kurses (bei LPIC der Original-Tux), direkt auf
+       dem Grund, mit Lichtschein und Passkreuzen;
+     - ohne Datei die eigene Zeichnung „Terminal als Blaupause" mit dem
+       Befehl des Lernziels.
+   --bild-breite wächst mit dem Fenster. Unter 980 px fällt das Bild weg,
+   ebenso im Druck. */
+:root {
+  --bild-breite: clamp(13rem, 20vw, 28rem);
+  --banner-abstand: calc(var(--s8) + var(--s6));
+  --banner-breite: calc(64rem + var(--banner-abstand) + var(--bild-breite));
+}
+.auftakt { position: relative; overflow: hidden; }
+.auftakt-innen:has(> .auftakt-bild) {
+  grid-template-columns: minmax(0, 64rem) var(--bild-breite);
+}
+.auftakt-bild {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  width: var(--bild-breite);
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.auftakt-bild svg { width: 100%; height: 100%; overflow: visible; }
+
+/* Bilddatei direkt auf dem Grund des Auftakts – ohne Plakette (Sebastian
+   28.11.: der helle Kreis war zu laut). Damit ein dunkles Motiv wie der
+   schwarze Tux nicht im Graphit versinkt, bekommt es zwei leise Hilfen:
+   einen weichen Lichtschein in --gold-weich dahinter und eine feine helle
+   Kontur (drop-shadow). Die Passkreuze in den Ecken bleiben als Zitat der
+   Blaupause. */
+.auftakt-bild--datei .ab-plakette {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(92cqw, 92cqh);   /* Quadrat: kleinere Seite der Bildfläche */
+  display: grid;
+  place-items: center;
+  background: radial-gradient(closest-side, var(--gold-weich), transparent);
+}
+.auftakt-bild--datei .ab-plakette img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 1px color-mix(in srgb, var(--blaupause-titel) 55%, transparent))
+    drop-shadow(0 0 18px color-mix(in srgb, var(--gold) 18%, transparent));
+}
+.auftakt-bild--datei .ab-plakette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--blaupause-titel), var(--blaupause-titel)) left top / 12px 1px no-repeat,
+    linear-gradient(var(--blaupause-titel), var(--blaupause-titel)) left top / 1px 12px no-repeat,
+    linear-gradient(var(--blaupause-titel), var(--blaupause-titel)) right top / 12px 1px no-repeat,
+    linear-gradient(var(--blaupause-titel), var(--blaupause-titel)) right top / 1px 12px no-repeat,
+    linear-gradient(var(--blaupause-titel), var(--blaupause-titel)) left bottom / 12px 1px no-repeat,
+    linear-gradient(var(--blaupause-titel), var(--blaupause-titel)) left bottom / 1px 12px no-repeat,
+    linear-gradient(var(--blaupause-titel), var(--blaupause-titel)) right bottom / 12px 1px no-repeat,
+    linear-gradient(var(--blaupause-titel), var(--blaupause-titel)) right bottom / 1px 12px no-repeat;
+  opacity: .3;
+}
+
+/* Die Terminal-Zeichnung trägt Schrift: unter 1600 px wäre der Befehl nicht
+   mehr lesbar. Ein Bild ohne Schrift bleibt bis 980 px. */
+@media (max-width: 1599px) {
+  .auftakt-bild--terminal { display: none; }
+  .auftakt-innen:has(> .auftakt-bild--terminal) { grid-template-columns: minmax(0, var(--banner-breite)); }
+}
+@media (max-width: 980px) {
+  .auftakt-bild { display: none; }
+  .auftakt-innen:has(> .auftakt-bild) { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------------------------------------------------------- 5 Seitengerüst */
+/* Aufbau wie in jeder Anwendung: die Navigation sitzt am linken Fensterrand,
+   „Auf dieser Seite" am rechten, der Text steht in der Mitte des freien
+   Raums dazwischen. Bis 2.x war das Gerüst ein 1440 px breiter Block in der
+   Fenstermitte — auf großen Bildschirmen standen drei Spalten eng gedrängt
+   zwischen zwei leeren Rändern.
+
+   Die Seitenspalten haben feste Breiten, die Mitte nimmt den Rest; der Text
+   selbst bleibt auf Lesebreite (--mass) und zentriert sich in der Mitte.
+   Wird das Fenster schmaler, klappt zuerst die Navigation ein (sie braucht
+   man zum Seitenwechsel, also selten), erst danach „Auf dieser Seite" (das
+   braucht man beim Lesen) — Abschnitt 10.
+
+   --rahmen-max steht in der Vorgabe auf none. Ein Wert wie 1600px hält das
+   ganze Gerüst auf sehr breiten Bildschirmen wieder zusammen — Kopfleiste,
+   Auftakt und Abschlussband ziehen mit. */
+/* Stand 28.11.: „Auf dieser Seite" hat keine eigene Fläche, steht also auf
+   dem Grund des Texts. Am Fensterrand hätte es auf breiten Bildschirmen
+   fast 500 px vom Text entfernt gestanden; fest daneben (ein Abstand) wirkte
+   es angeklebt. Jetzt wächst der Abstand mit: der freie Raum verteilt sich
+   1 : 0,6 : 1 auf links vom Text, zwischen Text und Inhalt, rechts davon –
+   mit Mindestwerten, damit auf dem Laptop nichts aneinanderstößt.
+   Spalten:  Navigation | Rand | Text | Zwischenraum | Inhalt | Rand */
+:root { --toc-abstand-min: calc(var(--spalten-abstand) * 1.5); }
+.schale {
+  max-width: var(--rahmen-max);
+  margin: 0 auto;
+  display: grid;
+  align-items: start;
+}
+.schale:not(.schale--schlicht) {
+  grid-template-columns:
+    var(--nav-breite)
+    minmax(var(--spalten-abstand), 1fr)
+    minmax(0, var(--mass))
+    minmax(var(--toc-abstand-min), .6fr)
+    var(--toc-breite)
+    minmax(var(--spalten-abstand), 1fr);
+}
+.schale:not(.schale--schlicht) > .navseite { grid-column: 1; }
+.schale:not(.schale--schlicht) > .inhalt   { grid-column: 3; }
+.schale:not(.schale--schlicht) > .toc      { grid-column: 5; }
+
+/* Seiten ohne Navigation (Startseite): eine Spalte, etwas breiter als ein
+   Lerntext, weil dort Karten nebeneinander stehen. */
+.schale.schale--schlicht {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 var(--rand);
+}
+.schale--schlicht > .inhalt { grid-column: 1; }
+:root:has(.schale--schlicht) { --mass: var(--schlicht-breite); }
+
+/* ------------------------------------------------------- 6 Seitenleiste links */
+/* Volle Fensterhöhe statt Inhaltshöhe: die Trennlinie rechts läuft immer bis
+   unten durch, auch wenn die Leiste kurz ist. Sonst endet sie mitten auf der
+   Seite und sieht abgebrochen aus.
+   Beide Seitenspalten stehen auf --flaeche, der Text auf --grund: so liest
+   sich die Seite als Anwendung mit zwei Bedienfeldern und einer Lesefläche
+   dazwischen. Ohne die Flächen schwebten die Spalten auf breiten Bildschirmen
+   lose am Rand, und der freie Raum sah nach fehlendem Inhalt aus statt nach
+   Lesefläche. Weiß auf Papier passt zur übrigen Ordnung: Fläche = Bedienteil
+   oder Objekt, Grund = Untergrund. */
+.navseite {
+  position: sticky;
+  top: var(--kopf-hoehe);
+  height: calc(100vh - var(--kopf-hoehe));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s5) var(--s4) var(--s7) var(--rand);
+  background: var(--flaeche);
+  border-right: 1px solid var(--linie-2);
+  font-size: .9rem;
+}
+.navseite::-webkit-scrollbar { width: 8px; }
+.navseite::-webkit-scrollbar-thumb { background: var(--linie-2); border-radius: 4px; }
+
+.navseite a {
+  display: block;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--rund-s);
+  border-left: 3px solid transparent;
+  color: var(--text-2);
+  text-decoration: none;
+  line-height: 1.45;
+}
+.navseite a:hover { background: var(--flaeche-2); color: var(--text); }
+.navseite a.hier {
+  background: var(--akzent-weich);
+  border-left-color: var(--akzent);
+  color: var(--akzent);
+  font-weight: 650;
+}
+
+/* Heimatlink ganz oben – nicht unten hinter allen anderen Abschnitten. */
+.nav-heim {
+  font-weight: 650;
+  color: var(--text) !important;
+  display: flex !important;
+  align-items: center;
+  gap: var(--s2);
+}
+
+/* Abschnittswechsler: klappt ohne JavaScript, weil <details>. */
+.nav-wechsler { margin-top: var(--s2); }
+.nav-wechsler > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--linie-2);
+  border-radius: var(--rund-m);
+  background: var(--flaeche);
+  color: var(--text);
+  font-weight: 600;
+  font-size: .87rem;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.nav-wechsler > summary::-webkit-details-marker { display: none; }
+.nav-wechsler > summary:after {
+  content: "";
+  margin-left: auto;
+  width: 7px; height: 7px;
+  border-right: 2px solid var(--text-3);
+  border-bottom: 2px solid var(--text-3);
+  transform: rotate(45deg) translateY(-2px);
+}
+.nav-wechsler[open] > summary:after { transform: rotate(-135deg) translateY(-2px); }
+.nav-wechsler > summary:hover { border-color: var(--akzent); }
+.nav-wechsler-liste { padding: var(--s2) 0 0; }
+.nav-wechsler-liste a { font-size: .86rem; }
+
+/* Gruppen: die Trennung macht die Haarlinie, nicht der Weißraum allein. */
+.nav-gruppe { margin-top: var(--s5); padding-top: var(--s5); border-top: 1px solid var(--linie); }
+.nav-gruppe-titel {
+  font-size: .69rem;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-weight: 700;
+  color: var(--text-3);
+  padding: 0 var(--s3);
+  margin-bottom: var(--s2);
+}
+
+/* Einklappbare Gruppe. Die Zahl rechts sagt, was in einer zugeklappten Gruppe
+   steckt – ohne sie ist Zuklappen ein Informationsverlust. */
+details.nav-gruppe > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) var(--s3);
+  margin: 0 calc(var(--s3) * -1) var(--s1);
+  border-radius: var(--rund-s);
+}
+details.nav-gruppe > summary::-webkit-details-marker { display: none; }
+details.nav-gruppe > summary:hover { background: var(--flaeche-2); }
+details.nav-gruppe > summary:hover .nav-gruppe-titel { color: var(--text-2); }
+details.nav-gruppe > summary .nav-gruppe-titel { padding: 0; margin: 0; }
+.nav-gruppe-anzahl {
+  margin-left: auto;
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--text-3);
+  background: var(--flaeche-2);
+  border-radius: 20px;
+  padding: 0 6px;
+  line-height: 1.55;
+}
+details.nav-gruppe > summary:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-right: 1.6px solid var(--text-3);
+  border-bottom: 1.6px solid var(--text-3);
+  transform: rotate(-45deg);
+  transition: transform .15s;
+}
+details.nav-gruppe[open] > summary:after { transform: rotate(45deg); }
+/* Enthält die Gruppe die aktuelle Seite, wird ihr Titel kräftiger – man sieht
+   im zugeklappten Zustand, wo man steckt. */
+details.nav-gruppe:has(a.hier) > summary .nav-gruppe-titel { color: var(--akzent); }
+
+.nav-schluss {
+  margin-top: var(--s5);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--linie);
+  font-size: .78rem;
+  color: var(--text-3);
+  padding-left: var(--s3);
+}
+
+.navschatten { display: none; }
+
+/* --------------------------------------------- 7 Inhaltsspalte und Fließtext */
+/* Die Lesebreite hängt an der Spalte, NICHT an den einzelnen Bausteinen.
+   Der Grund ist eine Falle: --mass ist in `ch` angegeben, und `ch` wird pro
+   Element in DESSEN eigener Schrift aufgelöst. Stand die Regel auf
+   `.inhalt > *`, bekam ein Codeblock (Festschrift, 0.85rem) eine viel
+   schmalere Kappung als ein Absatz (Textschrift, 1.0625rem) — sichtbar als
+   Kästen, Tabellen und Codeblöcke mit drei verschiedenen rechten Kanten.
+   Hier steht sie einmal auf .inhalt, wo die Textschrift gilt; die Bausteine
+   füllen die Spalte.
+   margin-inline: auto zentriert den Text in der Mittelspalte, sobald die
+   Spalte breiter ist als die Lesebreite. */
+.inhalt {
+  min-width: 0;
+  width: 100%;
+  margin-inline: auto;
+  max-width: var(--mass);
+  padding: var(--s6) 0 var(--s8);
+}
+.inhalt > * { max-width: 100%; }
+
+/* (Der Pfad stand hier bis 2.2.0 als .krume. Er ist in den Auftakt gezogen —
+   siehe Abschnitt 4b, .auftakt-krume.) */
+
+/* Überschriften tragen die Titelschrift, Fließtext die Textschrift. Der
+   Unterschied ist der halbe Grund, warum das Theme wie ein Buch und nicht wie
+   ein Formular aussieht — deshalb steht die Familie hier gesammelt und nicht
+   in jeder Regel einzeln. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--schrift-titel);
+  letter-spacing: var(--titel-sperrung);
+  color: var(--text);
+}
+h1 {
+  font-size: clamp(1.7rem, 4.2vw, 2.05rem);
+  line-height: 1.18;
+  letter-spacing: -.021em;
+  margin: 0 0 var(--s5);
+  font-weight: 700;
+}
+h2 {
+  font-size: 1.4rem;
+  line-height: 1.3;
+  margin: var(--s7) 0 var(--s4);
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--linie);
+  font-weight: 700;
+}
+/* Kapitelnummer vor der h2 — das Quadrat aus der Vorlage. Die Farbe kommt aus
+   --c, der Abschnittsfarbe: so tragen alle Kapitel eines Abschnitts dieselbe
+   Farbe und man erkennt beim Blättern, wo man ist. Die Nummer zählt der
+   Generator; sie steht nicht in der Markdown, damit ein eingeschobenes Kapitel
+   nicht die Nummerierung aller folgenden ungültig macht.
+   aria-hidden am Quadrat: für ein Vorleseprogramm ist „null eins" vor jeder
+   Überschrift Lärm, die Reihenfolge kennt es ohnehin. */
+h2.kapitel {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+h2.kapitel .tag {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--c, var(--akzent));
+  color: var(--auf-palette);
+  font-family: var(--schrift-fest);
+  font-size: .82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+h2.kapitel .kapitel-text { min-width: 0; }
+@media (max-width: 640px) {
+  h2.kapitel { gap: var(--s3); }
+  h2.kapitel .tag { flex-basis: 30px; width: 30px; height: 30px; font-size: .74rem; }
+}
+
+h3 { font-size: 1.13rem; margin: var(--s6) 0 var(--s3); font-weight: 600; }
+h4 { font-size: 1rem; margin: var(--s5) 0 var(--s2); font-weight: 600; color: var(--text-2); }
+
+/* Unterkapitel im Fließtext.
+   Das eigentliche Problem war nicht die fehlende Trennlinie, sondern die
+   Konkurrenz: fette Satzanfänge wie "Stolperstelle:" waren genauso laut wie
+   die Überschrift. Deshalb zwei Maßnahmen zusammen — die Überschrift wird
+   größer und schwerer, das Fließtext-Fett etwas leiser (siehe strong).
+   Der Akzentbalken links ist bewusst ein anderes Mittel als die durchgehende
+   Haarlinie der h2: er trennt nicht, er markiert. Und er spricht dieselbe
+   Sprache wie der aktive Punkt in Seitenleiste und rechter Spalte.
+   Gilt nur für direkte Kinder von .inhalt – Karteikarten und Übungen bringen
+   eigene h3 mit, die davon unberührt bleiben. */
+.inhalt > h3 {
+  position: relative;
+  font-size: 1.26rem;
+  font-weight: 600;
+  margin: var(--s7) 0 var(--s3);
+  padding-left: 15px;
+}
+/* Der Balken trägt die Farbe des Abschnitts, nicht die Kursfarbe: über einen
+   Bereich hinweg gelesen entsteht daraus ein Wiedererkennungszeichen. Ohne
+   Abschnitt (Startseite, übergreifendes Glossar) fällt er auf den Akzent
+   zurück — deshalb die zweistellige var()-Angabe. */
+.inhalt > h3:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .16em;
+  bottom: .16em;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--c, var(--akzent));
+}
+
+p { margin: 0 0 var(--s4); }
+ul, ol { margin: 0 0 var(--s4); padding-left: var(--s5); }
+li { margin: var(--s1) 0; }
+li > ul, li > ol { margin: var(--s1) 0; }
+
+hr { border: 0; border-top: 1px solid var(--linie); margin: var(--s7) 0; }
+
+/* Bewusst leichter als früher (680): Fett im Fließtext soll betonen, nicht mit
+   den Unterkapitel-Überschriften konkurrieren. */
+strong { font-weight: 620; }
+
+/* Überschriften bekommen beim Überfahren eine Ankermarke. */
+.inhalt h2, .inhalt h3 { scroll-margin-top: calc(var(--kopf-hoehe) + var(--s4)); }
+
+/* Tabellen laufen in einer eigenen Scroll-Hülle, damit die Seite nie
+   waagerecht scrollt. */
+.tabellenhuelle {
+  overflow-x: auto;
+  margin: var(--s5) 0;
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-m);
+  background: var(--flaeche);
+}
+.tabellenhuelle table { margin: 0; border: 0; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { padding: var(--s3) var(--s4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--linie); }
+/* Spaltenköpfe als Etikett in Festschrift statt als graue Fläche: die
+   Doppelunterstreichung trennt Kopf und Daten deutlicher als ein Farbfeld und
+   hält die Tabelle im Papierton. */
+th {
+  background: transparent;
+  font-family: var(--schrift-fest);
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--etikett-sperrung);
+  color: var(--text-2);
+  border-bottom: 2px solid var(--linie-2);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+tbody tr:hover { background: var(--flaeche-2); }
+tr:last-child td { border-bottom: 0; }
+
+code {
+  background: var(--code-grund);
+  color: var(--code-text);
+  padding: .12em .38em;
+  border-radius: var(--rund-s);
+  font-family: var(--schrift-fest);
+  font-size: .88em;
+}
+/* Codeblöcke sind im Theme immer dunkel – auch in der hellen Ansicht. Das ist
+   kein Versehen: ein Codeblock ist ein Fenster in die Maschine, und Entwickler
+   lesen Code so. Deshalb erbt <pre> seine Farben nicht von der Ansicht. */
+pre {
+  background: var(--block-grund);
+  color: var(--block-text);
+  padding: var(--s4) var(--s5);
+  border: 1px solid var(--leiste-grund);
+  border-radius: var(--rund-m);
+  overflow-x: auto;
+  margin: var(--s5) 0;
+  font-size: .85rem;
+  line-height: 1.6;
+  tab-size: 4;
+}
+pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: 1em;
+}
+
+/* Codeblock als Konsolen- oder Editorfenster. Der Generator hüllt jeden
+   Codeblock MIT Sprachangabe hierein und beschriftet die Leiste mit dem
+   Dateinamen oder dem Sprachnamen (bash → „Terminal"). Ein Block ohne
+   Sprachangabe bleibt roh — dort steht meist ein Verzeichnisbaum, und ein
+   Dateikopf wäre dort eine Behauptung.
+
+   Warum der Fensterrahmen didaktisch etwas tut: Ein Anfänger muss erkennen,
+   WO er etwas eintippt. „Terminal" über dem Block sagt das in einem Wort;
+   ohne Rahmen sieht ein Shell-Befehl aus wie ein Stück Python.
+
+   Die drei Punkte sind Zier und stehen für „das ist ein Fenster" — ohne
+   Funktion, deshalb aria-hidden. */
+.codewrap {
+  margin: var(--s5) 0;
+  border: 1px solid var(--leiste-grund);
+  border-radius: var(--rund-m);
+  overflow: hidden;
+}
+.codewrap pre { margin: 0; border: 0; border-radius: 0; }
+.filebar {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s4);
+  background: var(--leiste-grund);
+  color: var(--leiste-text);
+  border-bottom: 1px solid var(--blaupause-linie);
+  font-family: var(--schrift-fest);
+  font-size: .72rem;
+}
+.filebar .filename { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filebar .dots { display: flex; gap: 5px; margin-right: var(--s1); flex: 0 0 auto; }
+.filebar .dots span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--leiste-text);
+  opacity: .45;
+}
+
+/* Terminal-Sitzung (```terminal, Grundregeln A10d): Prompt, Befehl, darunter
+   seine Ausgabe – wie im echten Terminal. Getippt und geantwortet bleiben
+   unterscheidbar: Der Befehl ist hell und fett, die Ausgabe gedämpft, der
+   Prompt farbig und nicht markierbar (wer markiert und kopiert, bekommt
+   kein „$ " mit). Der Knopf „Befehle kopieren" kopiert nur die Befehlszeilen;
+   portal.js blendet ihn ein. */
+pre.terminal { margin: 0; border: 0; border-radius: 0; }
+pre.terminal .t-prompt {
+  color: var(--terminal-prompt);
+  user-select: none;
+  -webkit-user-select: none;
+}
+pre.terminal .t-befehl { color: var(--terminal-befehl); font-weight: 600; }
+pre.terminal .t-aus { color: var(--terminal-ausgabe); }
+.t-kopieren {
+  margin-left: auto;
+  flex: 0 0 auto;
+  background: none;
+  border: 1px solid var(--blaupause-linie);
+  border-radius: var(--rund-s);
+  color: var(--leiste-text);
+  font: inherit;
+  font-size: .68rem;
+  padding: 1px var(--s2);
+  cursor: pointer;
+}
+.t-kopieren:hover { color: var(--terminal-befehl); }
+
+/* Der Ausgabe-Kasten hängt am Codeblock: negativer oberer Abstand, damit er
+   sichtbar zu ihm gehört und nicht wie ein zweites Beispiel daneben steht.
+   Er ist HELL, während der Befehl dunkel ist — der Teilnehmer muss auf einen
+   Blick sehen, was er tippt und was der Rechner antwortet. Stehen beide auf
+   derselben Fläche, verschwimmt genau diese Grenze, und sie ist der halbe
+   Lernstoff eines Kommandozeilen-Kurses. */
+.outwrap {
+  margin: calc(var(--s5) * -1 + var(--s2)) 0 var(--s5);
+  border: 1px solid var(--linie-2);
+  border-radius: var(--rund-m);
+  overflow: hidden;
+  background: var(--flaeche);
+}
+.codewrap + .outwrap { border-top-left-radius: 0; border-top-right-radius: 0; }
+.outbar {
+  padding: var(--s2) var(--s4);
+  background: var(--flaeche-2);
+  color: var(--text-2);
+  border-bottom: 1px solid var(--linie);
+  font-family: var(--schrift-fest);
+  font-size: .7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--etikett-sperrung);
+}
+pre.out {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--flaeche);
+  color: var(--text);
+  font-size: .82rem;
+  line-height: 1.55;
+  padding: var(--s3) var(--s4);
+}
+
+/* Enge Tabelle. In der Vorlage gibt es dafür eine Klasse `.compact`, die man
+   je Tabelle setzt — bei uns geht das NICHT aus der Markdown heraus:
+   python-markdown ignoriert `attr_list` an Tabellen, ein `{: .compact }`
+   verschwindet stillschweigend. Wer es versucht, bekommt keine Fehlermeldung
+   und keine enge Tabelle.
+   Der Weg bei uns ist die Dichte: Nachschlage-Gattungen laufen als
+   `data-dichte="kompakt"` und setzen Tabellen dort ohnehin enger
+   (komponenten.css, Abschnitt 10). Diese Regel greift nur, wenn jemand die
+   Klasse in einem HTML-Block von Hand setzt. */
+table.compact th, table.compact td { padding: var(--s1) var(--s3); font-size: .86rem; }
+
+blockquote {
+  margin: var(--s5) 0;
+  padding: var(--s3) var(--s5);
+  border-left: 3px solid var(--linie-2);
+  color: var(--text-2);
+  background: var(--flaeche-2);
+  border-radius: 0 var(--rund-m) var(--rund-m) 0;
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+/* Umsetzungsbox: die zweite Ebene des Konzept/Produkt-Aufbaus (Regel A5).
+   Bewusst abgesetzt, damit sie für einen herstellerfreien Kurs mit einem
+   Handgriff entfernbar bleibt. */
+/* Bewusst NICHT in der Akzentfarbe: die trägt der Prüfungshinweis-Kasten
+   (.box--exam), und „das kommt in der Prüfung" und „so nennt der Hersteller
+   das" sind zwei sehr verschiedene Aussagen. Standen beide in Blau, waren sie
+   im Lerntext nicht auseinanderzuhalten. Die Umsetzungsbox ist deshalb
+   sachlich grau mit kräftiger Kante — sie ist ein Beleg, keine Warnung und
+   kein Merksatz. Zweiter Grund: so bleibt sie für einen herstellerfreien
+   Folgekurs mit einem Handgriff entfernbar, ohne dass eine Farbe fehlt. */
+blockquote.umsetzung {
+  border-left: 4px solid var(--linie-2);
+  background: var(--flaeche-2);
+  color: var(--text);
+}
+blockquote.umsetzung:before {
+  content: attr(data-marke);
+  display: block;
+  font-family: var(--schrift-fest);
+  font-size: .68rem;
+  letter-spacing: var(--etikett-sperrung);
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: var(--s2);
+}
+
+.hinweis {
+  background: var(--akzent-weich);
+  border: 1px solid var(--akzent);
+  border-radius: var(--rund-m);
+  padding: var(--s3) var(--s5);
+  margin: var(--s5) 0;
+}
+.hinweis p:last-child { margin-bottom: 0; }
+
+.ergnote {
+  background: var(--erg-weich);
+  border-left: 3px solid var(--erg);
+  border-radius: 0 var(--rund-m) var(--rund-m) 0;
+  padding: var(--s3) var(--s5);
+  margin: var(--s5) 0;
+  font-size: .95rem;
+}
+
+.merker-erg {
+  display: inline-block;
+  background: var(--erg-weich);
+  color: var(--erg);
+  border: 1px solid var(--erg);
+  border-radius: 20px;
+  padding: 0 var(--s2);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  vertical-align: middle;
+  margin-left: var(--s2);
+  line-height: 1.6;
+}
+/* In der Navigation schrumpft der Ergänzungs-Merker zum Punkt. Als Pille
+   erzwingt er bei langen Titeln einen zusätzlichen Zeilenumbruch und kostet
+   damit mehr Platz als der Titel selbst. Der Text bleibt für Vorleseprogramme
+   erhalten, sichtbar ist er auf der Seite selbst. */
+.navseite .merker-erg {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  margin-left: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--erg);
+  overflow: hidden;
+  text-indent: -999px;
+  vertical-align: middle;
+}
+
+.quellenbox {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-l);
+  padding: var(--s5);
+  margin: var(--s6) 0;
+}
+.quellenbox h2 { border: 0; margin: 0 0 var(--s3); font-size: 1.1rem; padding: 0; }
+.quellenbox table { font-size: .88rem; }
+
+/* Klappbox im Fließtext (nicht die der Karteikarten – die sind eigenständig) */
+.inhalt > details {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-left: 3px solid var(--linie-2);
+  border-radius: var(--rund-m);
+  margin: var(--s3) 0;
+  padding: var(--s3) var(--s5);
+}
+.inhalt > details > summary { cursor: pointer; font-weight: 640; list-style: none; }
+.inhalt > details > summary::-webkit-details-marker { display: none; }
+.inhalt > details > summary:before { content: "▸ "; color: var(--text-3); }
+.inhalt > details[open] > summary:before { content: "▾ "; }
+
+img { max-width: 100%; height: auto; border-radius: var(--rund-m); margin: var(--s4) 0; }
+
+li.aufgabe { list-style: none; margin-left: calc(var(--s5) * -1); }
+li.aufgabe input { margin-right: var(--s2); transform: scale(1.15); }
+
+/* ---------------------------------------------- 8 Rechte Spalte "Auf dieser Seite" */
+/* Steht auf dem Grund des Texts, ohne eigene Fläche (Sebastian: sieht ruhiger
+   aus) – die Navigation ist ein Bedienteil, dieses Verzeichnis gehört zum
+   Text. Deshalb sitzt es auch direkt neben ihm (Abschnitt 5). */
+.toc {
+  position: sticky;
+  top: var(--kopf-hoehe);
+  max-height: calc(100vh - var(--kopf-hoehe));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s6) 0 var(--s7);
+  font-size: .83rem;
+}
+.toc-titel {
+  font-size: .69rem;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-weight: 700;
+  color: var(--text-3);
+  margin-bottom: var(--s3);
+  padding-left: var(--s3);
+}
+.toc a {
+  display: block;
+  padding: var(--s1) var(--s2) var(--s1) var(--s3);
+  border-left: 2px solid var(--linie);
+  color: var(--text-2);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.toc a:hover { color: var(--text); border-left-color: var(--linie-2); }
+.toc a.hier { color: var(--akzent); border-left-color: var(--akzent); font-weight: 640; }
+.toc a.stufe3 { padding-left: var(--s5); font-size: .95em; }
+
+/* ------------------------------------------- 8b Inhaltskasten (oben im Text) */
+/* Der Überblick beim Ankommen — nicht zu verwechseln mit der rechten Spalte,
+   die beim Lesen mitläuft. Zwei Verzeichnisse sind hier keine Doppelung,
+   sondern zwei Fragen: „was steht in diesem Text" und „wo stecke ich gerade".
+   Der Generator setzt ihn erst ab vier Abschnitten; darunter zählt er nur auf,
+   was zwei Zentimeter tiefer sowieso steht.
+   Zwei Spalten, weil eine einspaltige Liste aus neun Punkten den ersten Satz
+   des Textes unter den Bildschirmrand schiebt.
+
+   Der negative obere Abstand schiebt den Kasten in die Unterkante des Auftakts
+   hinein — wie in der Vorlage. Das ist nicht Zierde: die Überlappung bindet
+   die beiden Zonen zusammen, sonst stehen zwei Flächen stumpf aufeinander und
+   der Kasten sieht aus, als wäre er heruntergefallen. `position: relative`
+   ist dafür nötig, sonst liegt er hinter der Blaupausenfläche.
+   Der Schatten trägt die Kante, weil auf dunklem Grund eine Haarlinie
+   verschwindet. */
+.toc-kasten {
+  position: relative;
+  z-index: 1;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-m);
+  box-shadow: var(--schatten-2);
+  padding: var(--s5);
+  margin: 0 0 var(--s6);
+}
+/* (Bis 28.11. ragte der Kasten von unten in den Auftakt. Seit der Auftakt
+   als Banner an der Logo-Kante beginnt, stünden dort zwei Kanten
+   nebeneinander – der Kasten steht jetzt normal am Anfang des Texts.) */
+.toc-kasten-titel {
+  margin: 0 0 var(--s3);
+  font-family: var(--schrift-fest);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: var(--etikett-sperrung);
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.toc-kasten ol {
+  columns: 2;
+  column-gap: var(--s6);
+  margin: 0;
+  padding-left: var(--s5);
+  font-size: .95rem;
+}
+@media (max-width: 700px) { .toc-kasten ol { columns: 1; } }
+.toc-kasten li { margin: 0 0 var(--s2); break-inside: avoid; }
+.toc-kasten a { color: var(--text); text-decoration: none; }
+.toc-kasten a:hover { color: var(--akzent); text-decoration: underline; }
+
+/* ------------------------------------------------- 9 Blättern und Fußzeile */
+.weiterblaettern {
+  display: flex;
+  gap: var(--s4);
+  margin-top: var(--s8);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--linie);
+}
+.blatt {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-m);
+  background: var(--flaeche);
+  text-decoration: none;
+  color: var(--text);
+}
+/* Der Weiter-Knopf trägt links eine Goldkante – dieselbe Sprache wie der
+   Merksatz: "hier geht es weiter" ist eine Merkinformation, keine Navigation
+   im engeren Sinn. */
+.blatt--weiter { text-align: right; border-left: 3px solid var(--gold-kante); }
+.blatt:hover { border-color: var(--c, var(--akzent)); box-shadow: var(--schatten-1); }
+.blatt-marke {
+  font-family: var(--schrift-fest);
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: var(--etikett-sperrung);
+  color: var(--text-3);
+}
+.blatt-titel { font-family: var(--schrift-titel); font-weight: 600; line-height: 1.35; }
+
+/* ---------------------------------------------------------- 9b Abschlussband */
+/* Das dunkle Band am Seitenende. Es trägt dieselbe Blaupausenfläche wie
+   Bedienleiste und Auftakt und schließt die Seite dort, wo sie geöffnet wurde
+   — ohne Farbschleier, weil ein Abschluss ruhiger sein darf als ein Auftakt.
+   Es läuft über die volle Breite, außerhalb des Spaltengerüsts.
+
+   Was drin steht, in dieser Reihenfolge: die Zusammenfassung (ausgehoben aus
+   dem Fließtext), das Kleingedruckte, dann Fußzeile und Rechtehinweis. Auf
+   Seiten ohne Zusammenfassung bleibt nur der schmale Fuß — das Band
+   verschwindet nie ganz, weil der Rechtehinweis auf jede Seite gehört. */
+.abschluss {
+  margin-top: var(--s8);
+  color: var(--blaupause-text);
+  border-top: 1px solid var(--blaupause-linie);
+  background:
+    linear-gradient(var(--blaupause-linie) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blaupause-linie) 1px, transparent 1px),
+    var(--blaupause);
+  background-size: var(--raster) var(--raster), var(--raster) var(--raster), auto;
+}
+/* Dieselbe Spalte wie der Auftakt (--banner-breite, mittig): die linke
+   Kante der Zusammenfassung trifft die des Titels oben. */
+.abschluss-innen {
+  max-width: var(--rahmen-max);
+  margin: 0 auto;
+  padding: var(--s7) var(--rand) var(--s8);
+  display: grid;
+  grid-template-columns: minmax(0, var(--banner-breite));
+  justify-content: center;
+}
+.abschluss-innen > * { min-width: 0; }
+.abschluss a { color: var(--gold); }
+
+.abschluss-etikett {
+  margin: 0 0 var(--s2);
+  font-family: var(--schrift-fest);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--leiste-text);
+}
+.abschluss-titel {
+  margin: 0 0 var(--s5);
+  padding: 0;
+  border: 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--blaupause-titel);
+}
+
+/* Die Karten der Zusammenfassung. Zweispaltig, weil sie kurz sind und
+   nebeneinander als Übersicht lesbar bleiben; die farbige Kante links
+   unterscheidet sie voneinander, ohne dass eine laut wird. */
+.abschluss-karten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--s4);
+  margin-bottom: var(--s6);
+}
+.abschluss-karte {
+  padding: var(--s4) var(--s5);
+  border-radius: var(--rund-s);
+  border-left: 3px solid var(--c, var(--gold));
+  background: var(--blaupause-flaeche);
+}
+.abschluss-karte b {
+  display: block;
+  margin-bottom: var(--s2);
+  font-family: var(--schrift-titel);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--blaupause-titel);
+}
+.abschluss-karte span { display: block; font-size: .93rem; line-height: 1.55; }
+
+/* Alles, was im Zusammenfassungs-Abschnitt keine Karte wurde (Tabelle,
+   Fließtext), steht darunter weiter — auf dunklem Grund. */
+.abschluss-innen > p,
+.abschluss-innen > ul,
+.abschluss-innen > ol { max-width: var(--mass); }
+.abschluss-innen table { font-size: .9rem; }
+.abschluss-innen th {
+  color: var(--leiste-text);
+  border-bottom-color: var(--blaupause-linie);
+}
+.abschluss-innen td { border-bottom-color: var(--blaupause-linie); }
+.abschluss-innen tbody tr:hover { background: var(--blaupause-flaeche); }
+.abschluss-innen .tabellenhuelle {
+  background: var(--blaupause-flaeche);
+  border-color: var(--blaupause-linie);
+}
+.abschluss-innen code { background: var(--blaupause-flaeche); color: var(--gold); }
+
+/* Das Kleingedruckte: fachlicher Vorbehalt, Prüfungsstand, curriculare
+   Grundlage. Leise, aber nicht unlesbar — es ist eine Aussage, kein Alibi. */
+.abschluss-klein {
+  margin: var(--s6) 0 0;
+  max-width: 90ch;
+  font-size: .84rem;
+  line-height: 1.6;
+  color: var(--leiste-text);
+}
+
+.abschluss-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  align-items: baseline;
+  margin: var(--s6) 0 0;
+  padding-top: var(--s4);
+  border-top: 1px solid var(--blaupause-linie);
+  font-family: var(--schrift-fest);
+  font-size: .76rem;
+  color: var(--leiste-text);
+}
+.abschluss-cc { margin-left: auto; }
+@media (max-width: 640px) { .abschluss-cc { margin-left: 0; } }
+
+/* -------------------------------------------------------- 10 Schmale Fenster */
+/* Drei Stufen, in dieser Reihenfolge:
+     über 1320 px   Navigation | Text | Auf dieser Seite
+     980–1320 px    Navigation als Schublade links (Menüknopf), Rest bleibt
+     unter 980 px   auch „Auf dieser Seite" als Schublade rechts (Listenknopf)
+   Die Grenzen sind so gewählt, dass die Textspalte nie schmaler als rund
+   620 px wird, solange noch eine Seitenspalte neben ihr steht. Sie stehen
+   als Zahl hier, weil Media Queries keine CSS-Variablen lesen können; wer
+   nav_breite oder toc_breite im Theme deutlich ändert, prüft sie nach.
+
+   Beide Schubladen teilen sich den Schleier (.navschatten) und das Verhalten
+   in portal.js (Baustein 4): eine öffnet, die andere schließt. Geschlossen
+   sind sie zusätzlich visibility: hidden — sonst landet die Tabulatortaste
+   in Links, die außerhalb des Bildschirms liegen. */
+.navschatten {
+  position: fixed;
+  inset: var(--kopf-hoehe) 0 0 0;
+  background: var(--schleier);
+  z-index: 44;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+
+@media (max-width: 1320px) {
+  .schale:not(.schale--schlicht) {
+    grid-template-columns:
+      minmax(var(--spalten-abstand), 1fr)
+      minmax(0, var(--mass))
+      minmax(var(--toc-abstand-min), .6fr)
+      var(--toc-breite)
+      minmax(var(--spalten-abstand), 1fr);
+  }
+  .schale:not(.schale--schlicht) > .inhalt { grid-column: 2; }
+  .schale:not(.schale--schlicht) > .toc    { grid-column: 4; }
+  .menuknopf { display: inline-flex; }
+  .navseite {
+    position: fixed;
+    top: var(--kopf-hoehe);
+    left: 0;
+    bottom: 0;
+    width: min(320px, 86vw);
+    height: auto;
+    z-index: 45;
+    background: var(--flaeche);
+    border-right: 1px solid var(--linie);
+    padding: var(--s5) var(--s4) var(--s8) var(--rand);
+    transform: translateX(-101%);
+    visibility: hidden;
+    transition: transform .2s ease, visibility 0s linear .2s;
+    box-shadow: var(--schatten-3);
+  }
+  .navseite.offen { transform: none; visibility: visible; transition: transform .2s ease; }
+  .navschatten { display: block; }
+  .navschatten.sichtbar { opacity: 1; pointer-events: auto; }
+}
+
+@media (max-width: 980px) {
+  .schale:not(.schale--schlicht) { grid-template-columns: minmax(0, 1fr); padding: 0 var(--rand); }
+  .schale:not(.schale--schlicht) > .inhalt { grid-column: 1; }
+  .tocknopf { display: inline-flex; }
+  .toc {
+    position: fixed;
+    top: var(--kopf-hoehe);
+    right: 0;
+    bottom: 0;
+    width: min(320px, 86vw);
+    height: auto;
+    z-index: 45;
+    background: var(--flaeche);
+    border-left: 1px solid var(--linie);
+    padding: var(--s5) var(--rand) var(--s8) var(--s4);
+    font-size: .9rem;
+    transform: translateX(101%);
+    visibility: hidden;
+    transition: transform .2s ease, visibility 0s linear .2s;
+    box-shadow: var(--schatten-3);
+  }
+  .toc.offen { transform: none; visibility: visible; transition: transform .2s ease; }
+  .marke-zusatz { display: none; }
+}
+
+@media (max-width: 640px) {
+  /* Kleiner wird der Token, nicht die Regel: font-size direkt auf body zu
+     setzen würde die kompakte Dichte überschreiben und die Nachschlage-Seiten
+     auf dem Telefon größer machen als auf dem Bildschirm. Dasselbe gilt für
+     den Randabstand: --rand zieht Kopfleiste, Gerüst, Auftakt und
+     Abschlussband gemeinsam nach. */
+  :root { --grundgroesse: 1rem; --rand: var(--s4); }
+  h2 { font-size: 1.22rem; margin-top: var(--s6); }
+  .weiterblaettern { flex-direction: column; }
+}
+
+/* ------------------------------------------------------------------ 11 Druck */
+/* Der einzige Abschnitt mit festen Farben: Papier ist weiß, Druckertinte ist
+   schwarz, und kein Teilnehmer will einen Blaupausen-Balken in Volltonfarbe
+   ausgedruckt bekommen. Maße in pt, weil der Browser beim Drucken in
+   physischen Einheiten rechnet. */
+@media print {
+  .kopf, .navseite, .toc, .fortschritt, .weiterblaettern, .navschatten,
+  .menuknopf, .tocknopf, .themaschalter, .sprungmarke, .auftakt-karten,
+  .auftakt-bild { display: none !important; }
+  .schale { display: block; max-width: none; padding: 0; }
+  .inhalt { padding: 0; max-width: none; }
+  .inhalt > * { max-width: none; }
+  /* Auftakt und Abschlussband drucken hell: eine Volltonfläche über zwei
+     Drittel der ersten Seite kostet mehr Toner als der ganze Text. */
+  .auftakt, .abschluss {
+    background: #fff;
+    color: #000;
+    border-bottom: 1.5pt solid #000;
+    border-top: 0.5pt solid #999;
+  }
+  .auftakt-innen, .abschluss-innen { display: block; max-width: none; padding: 0 0 8pt; }
+  .abschluss-innen { padding: 6pt 0 0; }
+  .auftakt-titel, .abschluss-titel { color: #000; }
+  .auftakt-titel em { color: #000; }
+  .auftakt-etikett, .abschluss-etikett, .abschluss-klein, .abschluss-fuss {
+    color: #444;
+    background: none;
+    border: 0;
+  }
+  .auftakt-anriss { color: #333; }
+  .abschluss-karten { grid-template-columns: 1fr 1fr; gap: 6pt; }
+  .abschluss-karte {
+    background: none;
+    border-left: 2pt solid #000;
+    break-inside: avoid;
+  }
+  .abschluss-karte b, .abschluss-karte span { color: #000; }
+  .abschluss-innen code { background: #eee; color: #000; }
+  .toc-kasten { border: 0.5pt solid #999; break-inside: avoid; }
+  body { background: #fff; color: #000; font-size: 10.5pt; line-height: 1.4; }
+  a { color: #000; }
+  h1, h2, h3 { page-break-after: avoid; }
+  /* Codeblöcke dunkel zu drucken kostet eine Tonerpatrone je Kapitel. */
+  pre { background: #f4f4f4; color: #000; border: 0.5pt solid #999; font-size: 8.5pt; }
+  code { background: #eee; color: #000; }
+  .filebar { background: #fff; color: #444; border-bottom: 0.5pt solid #999; }
+  .filebar .dots { display: none; }
+  /* Terminal im Druck: Befehl fett schwarz, Ausgabe grau, Knopf weg. */
+  pre.terminal .t-prompt, pre.terminal .t-befehl { color: #000; }
+  pre.terminal .t-aus { color: #555; }
+  .t-kopieren { display: none; }
+  .fusszeile {
+    background: #fff;
+    color: #444;
+    border-top: 0.5pt solid #999;
+    border-radius: 0;
+    padding: 6pt 0 0;
+  }
+  details { display: block; }
+  details > div, details > p { display: block !important; }
+  pre, .karte, .tabellenhuelle { break-inside: avoid; }
+  @page { margin: 16mm; }
+}

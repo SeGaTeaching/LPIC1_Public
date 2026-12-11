@@ -1,0 +1,1481 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-5)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auf der Kommandozeile arbeiten · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_103.html">Bereich 103</a><span>›</span>Auf der Kommandozeile arbeiten</nav><p class="auftakt-etikett">Lerntext · Bereich 103</p><h1 class="auftakt-titel">Auf der Kommandozeile arbeiten</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>103.1 Auf der Kommandozeile arbeiten (bash · echo · env · export · pwd · set · unset · type · which · man · uname · history · .bash_history · Quoting)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>4</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>15 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 103: GNU- und Unix-Befehle</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 103</div><a href="../Bereich_103.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html" class="hier">Auf der Kommandozeile arbeiten</a><a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_lt_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_lt_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_lt_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_lt_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ka_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ka_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ka_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ka_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ka_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ka_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ka_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ka_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ue_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ue_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ue_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ue_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ue_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">16</span></summary><div class="nav-gruppe-inhalt"><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level1.html">Auf der Kommandozeile arbeiten – Level 1</a><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level2.html">Auf der Kommandozeile arbeiten – Level 2</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level1.html">Textströme mit Filtern verarbeiten – Level 1</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level2.html">Textströme mit Filtern verarbeiten – Level 2</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level1.html">Grundlegende Dateiverwaltung – Level 1</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level2.html">Grundlegende Dateiverwaltung – Level 2</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level1.html">Streams, Pipes und Umleitungen – Level 1</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level2.html">Streams, Pipes und Umleitungen – Level 2</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level1.html">Prozesse erzeugen, überwachen und beenden – Level 1</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level2.html">Prozesse erzeugen, überwachen und beenden – Level 2</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level1.html">Prozess-Prioritäten ändern – Level 1</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level2.html">Prozess-Prioritäten ändern – Level 2</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level1.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 1</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level2.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 2</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level1.html">Grundlegende Dateibearbeitung – Level 1</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level2.html">Grundlegende Dateibearbeitung – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: was die Shell mit einer Zeile macht</a></li><li><a href="#shell">Shell, Terminal und Prompt</a></li><li><a href="#aufbau">Aufbau eines Befehls</a></li><li><a href="#variablen">Variablen</a></li><li><a href="#befehlsfolgen">Befehlsfolgen: mehrere Befehle in einer Zeile</a></li><li><a href="#quoting">Quoting: welche Zeichen die Shell deutet</a></li><li><a href="#umgebung">Umgebungsvariablen: export, env, set, unset</a></li><li><a href="#path">Wie die Shell einen Befehl findet: PATH, type, which</a></li><li><a href="#history">Der Befehlsverlauf: history und .bash_history</a></li><li><a href="#man">Hilfe im System: man</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Ein Linux-Server hat meist keinen Bildschirm und keine Maus. Du tippst eine Zeile, der Rechner antwortet mit Text. Das Programm, das deine Zeile liest, heißt <strong>Shell</strong>: Zwischen dem, was du tippst, und dem, was ein Programm bekommt, steht immer sie. Alle weiteren Themen dieses Kurses setzen voraus, dass du mit ihr umgehen kannst.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>erklären, was die Shell mit einer Zeile macht, bevor ein Befehl startet — <a href="#gesamtbild">Gesamtbild</a>, <a href="#shell">Shell und Prompt</a></li>
+<li>Befehle mit Optionen und Argumenten aufrufen: <code>echo</code>, <code>pwd</code>, <code>uname</code> — <a href="#aufbau">Aufbau eines Befehls</a></li>
+<li>mehrere Befehle in einer Zeile verbinden und den Rückgabewert lesen: <code>;</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>$?</code> — <a href="#befehlsfolgen">Befehlsfolgen</a></li>
+<li>Leerzeichen, <code>$</code> und <code>*</code> vor der Shell schützen: <code>'…'</code>, <code>"…"</code>, <code>\</code> — <a href="#quoting">Quoting</a></li>
+<li>Variablen anlegen, exportieren, anzeigen und löschen: <code>export</code>, <code>env</code>, <code>set</code>, <code>unset</code> — <a href="#variablen">Variablen</a>, <a href="#umgebung">Umgebungsvariablen</a></li>
+<li>Befehle im und außerhalb des PATH aufrufen und mit <code>type</code> und <code>which</code> nachsehen — <a href="#path">PATH</a>, <a href="#type">type und which</a></li>
+<li>frühere Befehle wiederholen und Hilfe finden: <code>history</code>, <code>!!</code>, <code>man</code>, <code>apropos</code> — <a href="#history">Verlauf</a>, <a href="#man">man</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong>, wie ihn die Prüfung kennt: ein gewöhnliches Konto <code>BENUTZER</code> mit Bash und dem Home-Verzeichnis <code>/home/BENUTZER</code>. Die Terminal-Kästen zeigen echte Ausgaben einer kleinen <strong>Laborumgebung</strong>; dort heißt einiges anders.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<p>Gemeint ist immer dasselbe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>eine beliebige Distribution mit Bash</td>
+<td>Ubuntu 22.04 mit Bash 5.1, eine Ableitung von Debian; Kernel <code>6.8.0-149-generic</code></td>
+</tr>
+<tr>
+<td>Rechnername</td>
+<td><code>RECHNER</code></td>
+<td><code>lpic-deb</code>, etwa bei <code>uname -a</code>. Die Kästen liefen in einer kleinen Ubuntu-Umgebung, die nur so heißt; die Übungen laufen auf der echten Debian-Maschine <code>lpic-deb</code></td>
+</tr>
+<tr>
+<td>Konto, Home-Verzeichnis</td>
+<td><code>BENUTZER</code>, <code>/home/BENUTZER</code></td>
+<td><code>anna</code>, <code>/home/anna</code></td>
+</tr>
+<tr>
+<td>Architektur (<code>uname -m</code>)</td>
+<td>meist <code>x86_64</code> (Intel, AMD)</td>
+<td><code>aarch64</code>, 64-Bit-ARM (Mac mit Apple-Prozessor)</td>
+</tr>
+<tr>
+<td>Arbeitsverzeichnis</td>
+<td>beliebig</td>
+<td><code>~/lerntext101</code>; die Nummer gehört zu 103.1, nicht zu Bereich 101</td>
+</tr>
+<tr>
+<td>Beispieldateien</td>
+<td>eigene Dateien</td>
+<td><code>bericht.txt</code>, <code>liste.txt</code> und das Skript <code>hallo</code>, angelegt von <code>labor-setup.sh 103.1</code> oder vom Einrichtungsblock am Anfang der Übungen</td>
+</tr>
+<tr>
+<td>Kindprozess in den Beispielen</td>
+<td>ein Programm, das eine Einstellung liest, etwa ein Editor über <code>EDITOR</code> (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#andere-editoren">103.8 › Der Standardeditor</a>)</td>
+<td>eine zweite Bash mit <code>bash -c '…'</code>: Sie gibt den geerbten Wert sichtbar aus</td>
+</tr>
+<tr>
+<td>Umgebung (<code>env</code>)</td>
+<td>viele Zeilen, <code>TERM</code> etwa <code>xterm-256color</code></td>
+<td>wenige Zeilen, <code>TERM=dumb</code>: Die Beispiel-Shell lief ohne Terminalfenster</td>
+</tr>
+<tr>
+<td>Verlauf (<code>history</code>)</td>
+<td>beginnt weit oben, weil die Bash die alte <code>~/.bash_history</code> einliest</td>
+<td>beginnt bei 1: Das Konto ist neu, die Datei leer</td>
+</tr>
+<tr>
+<td>eigene Skripte im PATH</td>
+<td>ein festes Verzeichnis wie <code>~/bin</code>, dauerhaft eingetragen</td>
+<td>das Übungsverzeichnis, nur für eine Sitzung angehängt</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Die Labor-Gänge</strong> stehen in den <a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Übungen</a>: Standort und Kernel in einer Zeile, was ein Kindprozess sieht, eine Variable nur für einen Aufruf, ein Skript außerhalb des PATH, Builtin oder Datei, Dateinamen mit Leerzeichen, Quoting auf drei Wegen, den Verlauf benutzen, nur bei Erfolg oder Fehler.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, eine Option, eine Taste oder einen Pfad tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a103_ka_01-auf-der-kommandozeile-arbeiten.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Tasten und Eingaben · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei, Variable oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/.bash_history</code></td>
+<td>der Verlauf auf der Platte: versteckte Datei im Home-Verzeichnis, geschrieben, wenn die Shell endet, gelesen beim Start</td>
+<td><a href="#bash-history">.bash_history</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>PATH</code></td>
+<td>Verzeichnisse, in denen die Shell Befehle sucht, durch <code>:</code> getrennt</td>
+<td><a href="#path">PATH</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>$?</code></td>
+<td>Rückgabewert des zuletzt ausgeführten Befehls</td>
+<td><a href="#rueckgabewert">Rückgabewert</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Umgebung (environment)</td>
+<td>die exportierten Variablen; jedes gestartete Programm bekommt eine Kopie</td>
+<td><a href="#umgebung">Umgebungsvariablen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Manpage: <code>NAME</code> · <code>SYNOPSIS</code> · <code>DESCRIPTION</code></td>
+<td>Name mit einer Zeile Beschreibung · Aufrufform · was der Befehl tut, mit den Optionen</td>
+<td><a href="#man">man</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>HOME</code> · <code>USER</code> · <code>SHELL</code></td>
+<td>Home-Verzeichnis · Benutzername · Shell beim Anmelden</td>
+<td><a href="#variablen">Variablen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>HISTFILE</code> · <code>HISTSIZE</code> · <code>HISTFILESIZE</code></td>
+<td>Pfad der Verlaufsdatei · Einträge im Arbeitsspeicher · Zeilen in der Datei</td>
+<td><a href="#bash-history">.bash_history</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Manpage: <code>SEE ALSO</code></td>
+<td>verwandte Seiten</td>
+<td><a href="#man">man</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>man-Sektionen 1 bis 8</td>
+<td>wichtig: 1 Befehle für alle · 5 Dateiformate und Konfigurationsdateien · 8 Systemverwaltung</td>
+<td><a href="#sektionen">Sektionen</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>echo text</code> · <code>echo $name</code></td>
+<td>Argumente ausgeben · den Wert einer Variablen sichtbar machen</td>
+<td><a href="#aufbau">echo</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>echo -n</code> · <code>echo -e</code></td>
+<td>ohne Zeilenumbruch am Ende · <code>\n</code> und <code>\t</code> deuten</td>
+<td><a href="#echo">echo -e</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>pwd</code></td>
+<td>Arbeitsverzeichnis als absoluter Pfad</td>
+<td><a href="#aufbau">pwd</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>uname</code></td>
+<td>Name des Kernels, <code>Linux</code>; nennt <strong>nicht</strong> die Distribution</td>
+<td><a href="#optionen">uname</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>uname -r</code> · <code>-m</code> · <code>-n</code> · <code>-s</code> · <code>-o</code> · <code>-a</code></td>
+<td>Kernel-Version · Architektur · Rechnername · Kernelname · Betriebssystem · alles</td>
+<td><a href="#optionen">uname</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>name=wert</code></td>
+<td>Shell-Variable anlegen, ohne Leerzeichen um <code>=</code></td>
+<td><a href="#variablen">Variablen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>export name</code> · <code>export name=wert</code></td>
+<td>zur Umgebungsvariablen machen · anlegen und exportieren in einem Befehl</td>
+<td><a href="#umgebung">Umgebungsvariablen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td>nur die Umgebungsvariablen anzeigen</td>
+<td><a href="#env-set">env und set</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>alle Variablen der Shell und die Funktionen anzeigen</td>
+<td><a href="#env-set">env und set</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>unset name</code></td>
+<td>Variable ganz entfernen; Name ohne <code>$</code></td>
+<td><a href="#unset">unset</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>export -p</code></td>
+<td>alle exportierten Variablen auflisten</td>
+<td><a href="#weitere-aufrufe">Weitere Aufrufe</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>env NAME=wert befehl</code> · <code>NAME=wert befehl</code></td>
+<td>Befehl mit zusätzlicher Variable starten, nur für diesen Aufruf</td>
+<td><a href="#weitere-aufrufe">Weitere Aufrufe</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>env -i befehl</code> · <code>printenv NAME</code></td>
+<td>mit leerer Umgebung starten · Wert einer Umgebungsvariablen</td>
+<td><a href="#weitere-aufrufe">Weitere Aufrufe</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>unset -v name</code> · <code>unset -f name</code></td>
+<td>ausdrücklich eine Variable · eine Funktion entfernen</td>
+<td><a href="#weitere-aufrufe">Weitere Aufrufe</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>befehl1 ; befehl2</code></td>
+<td>nacheinander, der zweite immer</td>
+<td><a href="#befehlsfolgen">Befehlsfolgen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>befehl1 &amp;&amp; befehl2</code> · <code>befehl1 || befehl2</code></td>
+<td>der zweite nur nach Erfolg · nur nach Fehler</td>
+<td><a href="#und-oder">Befehlsfolgen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>./skript</code> · <code>/pfad/befehl</code></td>
+<td>Befehl außerhalb des PATH aufrufen</td>
+<td><a href="#ausserhalb">Außerhalb des PATH</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>PATH=$PATH:/neu</code> · <code>PATH=/neu:$PATH</code></td>
+<td>PATH hinten · vorn erweitern; gilt, bis die Shell endet</td>
+<td><a href="#path-erweitern">PATH erweitern</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>type name</code></td>
+<td>Builtin oder Datei, mit Pfad</td>
+<td><a href="#type">type</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>which name</code></td>
+<td>Pfad der ersten passenden Datei im PATH; kennt keine Builtins</td>
+<td><a href="#type">type</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>type -t</code> · <code>type -a</code> · <code>which -a</code></td>
+<td>nur die Art: <code>builtin</code>, <code>file</code> · alle Treffer · alle Dateien</td>
+<td><a href="#type">type</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>history</code></td>
+<td>Verlauf nummeriert anzeigen</td>
+<td><a href="#history">Verlauf</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>history n</code></td>
+<td>nur die letzten n Einträge</td>
+<td><a href="#history">Verlauf</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>man name</code></td>
+<td>Handbuchseite anzeigen</td>
+<td><a href="#man">man</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>man 5 name</code></td>
+<td>Seite aus Sektion 5, etwa <code>man 5 passwd</code></td>
+<td><a href="#sektionen">Sektionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>apropos stichwort</code></td>
+<td>Manpages zu einem Stichwort finden</td>
+<td><a href="#sektionen">Sektionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>befehl --help</code></td>
+<td>Kurzhilfe ohne Pager</td>
+<td><a href="#man">man</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tasten und Eingaben</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Taste oder Eingabe</th>
+<th>wirkt</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>↑ · ↓</td>
+<td>voriger · nächster Befehl aus dem Verlauf; vor Enter änderbar</td>
+<td><a href="#history">Verlauf</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>!!</code> · <code>!n</code></td>
+<td>den letzten Befehl · Befehl Nummer n wiederholen</td>
+<td><a href="#history">Verlauf</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Strg+R</td>
+<td>rückwärts im Verlauf suchen</td>
+<td><a href="#history">Verlauf</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>↑ · ↓ · <code>q</code> in der Manpage</td>
+<td>eine Zeile zurück · vor · den Pager beenden</td>
+<td><a href="#man">man</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/wort</code>, dann <code>n</code></td>
+<td>in der Manpage suchen · nächster Treffer</td>
+<td><a href="#man">man</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt: <code>$</code> normaler Benutzer, <code>#</code> root</td>
+<td><code>BENUTZER@RECHNER:~$</code></td>
+<td><a href="#shell">Shell</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Befehl, Optionen, Argumente; Kurzoption <code>-r</code>, Langoption <code>--kernel-release</code>; Kurzoptionen zusammenschreiben</td>
+<td><code>uname -sr</code> = <code>uname -s -r</code></td>
+<td><a href="#optionen">Optionen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Variablennamen: Groß- und Kleinschreibung zählt</td>
+<td><code>kurs</code> ≠ <code>KURS</code></td>
+<td><a href="#variablen">Variablen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Rückgabewert <code>0</code> = Erfolg, alles andere = Fehler</td>
+<td><code>uname -x; echo $?</code> → <code>1</code></td>
+<td><a href="#rueckgabewert">Rückgabewert</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>$?</code> gilt nur für den direkt vorigen Befehl</td>
+<td>ein <code>echo</code> dazwischen überschreibt ihn</td>
+<td><a href="#rueckgabewert">Rückgabewert</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>'…'</code> nimmt alles wörtlich</td>
+<td><code>'$preis'</code> → <code>$preis</code></td>
+<td><a href="#quoting">Quoting</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>"…"</code> schützt Leerzeichen und <code>*</code>, lässt <code>$</code>, <code>`</code> und <code>\</code> wirken</td>
+<td><code>"$preis"</code> → <code>5</code></td>
+<td><a href="#quoting">Quoting</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>\</code> schützt genau das nächste Zeichen</td>
+<td><code>\$preis</code>, <code>Meine\ Notizen.txt</code></td>
+<td><a href="#quoting">Quoting</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>\</code> am Zeilenende: die Zeile geht weiter, Prompt <code>&gt;</code></td>
+<td>—</td>
+<td><a href="#quoting">Quoting</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Vererbung nur nach unten, als Kopie beim Start</td>
+<td>was das Kind setzt, sieht die Eltern-Shell nie</td>
+<td><a href="#umgebung">Umgebungsvariablen</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>PATH von links durchsucht, erster Treffer gewinnt; das aktuelle Verzeichnis gehört nicht dazu</td>
+<td><code>hallo</code> → <code>command not found</code>, <code>./hallo</code> läuft</td>
+<td><a href="#path">PATH</a></td>
+<td>Kern</td>
+</tr>
+<tr>
+<td>Name mit <code>/</code> → keine Suche; Builtin vor Datei</td>
+<td><code>./hallo</code>; <code>echo is a shell builtin</code></td>
+<td><a href="#path">PATH</a></td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td>„hashed“: Die Bash hat sich den Pfad gemerkt; die Hash-Tabelle gehört zur laufenden Shell</td>
+<td><code>hallo is hashed (…)</code></td>
+<td><a href="#type">type</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>~/.bash_history</code> wird beim Ende der Shell geschrieben, nicht nach jeder Zeile</td>
+<td>Absturz: die Zeilen der Sitzung fehlen</td>
+<td><a href="#bash-history">.bash_history</a></td>
+<td>Kern</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>kurs = LPIC1</code></strong> — mit Leerzeichen sucht die Shell einen Befehl <code>kurs</code>.</li>
+<li><strong><code>unset $kurs</code></strong> — übergibt den Wert, nicht den Namen; richtig ist <code>unset kurs</code>.</li>
+<li><strong><code>'…'</code> um eine Variable</strong> — <code>$preis</code> bleibt wörtlich stehen.</li>
+<li><strong><code>env</code> für vollständig halten</strong> — nicht exportierte Variablen zeigt nur <code>set</code>.</li>
+<li><strong><code>which cd</code></strong> — findet nichts, weil <code>cd</code> ein Builtin ist; <code>type cd</code> weiß es.</li>
+<li><strong>Skript ohne <code>./</code></strong> — <code>command not found</code>, obwohl die Datei im Verzeichnis liegt.</li>
+<li><strong><code>PATH=/neu</code></strong> ohne <code>$PATH</code> — danach findet die Shell kaum noch einen Befehl.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uname</code> zeigt die Distribution und ihre Version.</td>
+<td><code>uname</code> meldet nur Kernel und Hardware. Die Distribution steht in <code>/etc/os-release</code>.</td>
+<td><a href="#optionen">uname</a></td>
+</tr>
+<tr>
+<td>Die Kernel-Version zeigt <code>uname -v</code>, die Architektur <code>uname -i</code>.</td>
+<td>Die Version zeigt <code>-r</code>, die Architektur <code>-m</code>. <code>-v</code> liefert den Bau-Text, <code>-i</code> ist nicht portabel und meldet oft <code>unknown</code>.</td>
+<td><a href="#optionen">uname</a></td>
+</tr>
+<tr>
+<td><code>apropos kernel</code> findet den Befehl <code>uname</code>.</td>
+<td>Getroffen wird <code>uname (2)</code>, der Systemaufruf. Der Befehl steht in Sektion 1.</td>
+<td><a href="#sektionen">Sektionen</a></td>
+</tr>
+<tr>
+<td><code>name=wert</code> legt eine Umgebungsvariable an.</td>
+<td>Die Zuweisung legt eine Shell-Variable an; zur Umgebungsvariablen wird sie erst mit <code>export</code>.</td>
+<td><a href="#variablen">Variablen</a></td>
+</tr>
+<tr>
+<td><code>set</code> ist das Gegenstück zu <code>unset</code>.</td>
+<td>Variablen setzt die Zuweisung <code>name=wert</code>. <code>set</code> ohne Argumente listet Variablen und Funktionen, mit Optionen schaltet es Shell-Optionen.</td>
+<td><a href="#env-set">env und set</a></td>
+</tr>
+<tr>
+<td>Der Eintrag „hashed“ verschwindet erst nach einem Neustart.</td>
+<td>Die Hash-Tabelle gehört zur laufenden Shell; jede neue Shell beginnt leer.</td>
+<td><a href="#type">type</a></td>
+</tr>
+<tr>
+<td><code>hash -d</code> leert die Hash-Tabelle.</td>
+<td><code>hash -d name</code> entfernt nur diesen Eintrag; die ganze Tabelle leert <code>hash -r</code>.</td>
+<td><a href="#die-ganze-suchreihenfolge-ergaenzung">Suchreihenfolge (Ergänzung)</a></td>
+</tr>
+<tr>
+<td>Ohne <code>PATH</code> scheitert jeder Aufruf ohne absoluten Pfad.</td>
+<td>Die Bash 5.1 sucht bei gelöschtem <code>PATH</code> im aktuellen Verzeichnis; ein Skript dort läuft dann über seinen Namen.</td>
+<td><a href="#path">PATH</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: was die Shell mit einer Zeile macht</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, was mit einer Zeile vom Tippen bis zur Ausgabe geschieht; jedes Kapitel danach nennt seinen Schritt. Das Bild: die Schritte 3 bis 7 an der Zeile <code>echo Kurs $kurs, Thema 103.1</code>, in der die Variable <code>kurs</code> den Wert <code>LPIC1</code> hat.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 320" role="img" aria-label="Die Zeile echo Kurs $kurs, Thema 103.1 auf ihrem Weg durch die Shell. Schritt 3: Die Bash zerlegt sie in fünf Wörter: echo, Kurs, $kurs mit Komma, Thema und 103.1. Schritt 4: Für $kurs setzt sie den Wert LPIC1 ein. Schritt 5 und 6: echo ist ein Builtin; die Bash sucht nicht im PATH und führt es selbst aus. Schritt 7: Die Ausgabe lautet Kurs LPIC1, Thema 103.1, danach kommt wieder der Prompt. echo bekommt vier fertige Argumente und sieht $kurs nie.">
+<defs><marker id="pfeil1031" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<text x="340" y="24" font-family="monospace" font-size="13" text-anchor="middle" fill="#E8EDF5">echo Kurs $kurs, Thema 103.1</text>
+<g font-family="sans-serif" font-size="12" fill="#E8EDF5">
+<text x="20" y="73">③ zerlegen</text>
+<text x="20" y="143">④ ersetzen</text>
+<text x="20" y="203">⑤ suchen</text>
+<text x="20" y="221">⑥ starten</text>
+<text x="20" y="279">⑦ Ausgabe</text>
+</g>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="160" y="52" width="64" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="192" y="73">echo</text>
+<rect x="232" y="52" width="64" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="264" y="73">Kurs</text>
+<rect x="304" y="52" width="84" height="32" rx="4" fill="none" stroke="#C4CAD9" stroke-width="2.5"/><text x="346" y="73">$kurs,</text>
+<rect x="396" y="52" width="72" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="432" y="73">Thema</text>
+<rect x="476" y="52" width="72" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="512" y="73">103.1</text>
+<rect x="160" y="122" width="64" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="192" y="143">echo</text>
+<rect x="232" y="122" width="64" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="264" y="143">Kurs</text>
+<rect x="304" y="122" width="84" height="32" rx="4" fill="none" stroke="#C4CAD9" stroke-width="2.5"/><text x="346" y="143">LPIC1,</text>
+<rect x="396" y="122" width="72" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="432" y="143">Thema</text>
+<rect x="476" y="122" width="72" height="32" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="512" y="143">103.1</text>
+<rect x="160" y="190" width="64" height="36" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="192" y="213">echo</text>
+<rect x="160" y="258" width="388" height="32" rx="4" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="354" y="279">Kurs LPIC1, Thema 103.1</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="562" y="73">fünf Wörter</text>
+<text x="562" y="143">Wert eingesetzt</text>
+<text x="246" y="203">ein Builtin: keine Suche im PATH</text>
+<text x="246" y="221">die Bash führt es selbst aus</text>
+<text x="562" y="279">wieder Prompt</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1031)">
+<line x1="346" y1="86" x2="346" y2="118"/>
+<line x1="192" y1="156" x2="192" y2="186"/>
+<line x1="192" y1="228" x2="192" y2="254"/>
+</g>
+<text x="340" y="312" font-family="sans-serif" font-size="11" font-style="italic" text-anchor="middle" fill="#C4CAD9">echo bekommt vier fertige Argumente — $kurs sieht es nie.</text>
+</svg>
+<figcaption>Der Weg einer Zeile: Die Bash zerlegt sie in fünf Wörter (3) und setzt für $kurs den Wert LPIC1 ein (4). echo ist ein Builtin, die Bash führt es selbst aus (5 und 6). echo gibt seine vier Argumente aus (7). Hell umrandet: das Wort, das die Bash ersetzt. Rot: der Befehl, der läuft. Gold: das Ergebnis.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Gattung</strong>, andere ein <strong>bestimmtes Programm</strong>, eine <strong>Datei</strong>, einen <strong>Ort</strong> im Arbeitsspeicher, einen <strong>Befehl</strong>, eine <strong>Technik</strong> oder eine <strong>Zahl</strong>. Die Übersicht ordnet sie. Das Bild: ein Telefongespräch.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Terminal (terminal emulator)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Das Fenster; nimmt Tasten an, zeigt Text an, versteht selbst keinen Befehl</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>ein Terminalfenster, eine SSH-Verbindung</dd></div><div><dt>Im Bild</dt><dd>der Hörer</dd></div><div><dt>Mehr in</dt><dd><a href="#shell">Shell</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Shell (shell)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Das Programm, das deine Zeile liest, auswertet und ausführt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>bash</code>, <code>zsh</code>, <code>dash</code></dd></div><div><dt>Im Bild</dt><dd>die Person am anderen Ende</dd></div><div><dt>Mehr in</dt><dd><a href="#shell">Shell</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Bash (Bourne Again Shell)<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Die Standard-Shell unter Linux</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/bin/bash</code></dd></div><div><dt>Mehr in</dt><dd><a href="#shell">Shell</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Prompt (prompt)<span class="steckbrief-art">Anzeige</span></p><p class="steckbrief-text">Die Eingabeaufforderung; <code>$</code> für Benutzer, <code>#</code> für root</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>BENUTZER@RECHNER:~$</code></dd></div><div><dt>Mehr in</dt><dd><a href="#shell">Shell</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Befehl, Option, Argument (command, option, argument)<span class="steckbrief-art">Teile einer Zeile</span></p><p class="steckbrief-text">Vorn der Befehl, dahinter Optionen mit <code>-</code> und Argumente</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>uname -r</code>, <code>echo Hallo Welt</code></dd></div><div><dt>Im Bild</dt><dd>der Auftrag</dd></div><div><dt>Mehr in</dt><dd><a href="#aufbau">Aufbau</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Kernel (kernel)<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Der Kern des Betriebssystems; steuert die Hardware, gehört nicht zur Shell</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>uname</code> → <code>Linux</code></dd></div><div><dt>Mehr in</dt><dd><a href="#optionen">uname</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Shell-Variable (shell variable)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Ein Name, unter dem die Shell einen Text speichert; gilt nur in dieser Shell</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>kurs=LPIC1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#variablen">Variablen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Umgebungsvariable (environment variable)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Eine exportierte Variable; jedes gestartete Programm bekommt eine Kopie</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>PATH</code>, <code>HOME</code>, <code>EDITOR</code></dd></div><div><dt>Mehr in</dt><dd><a href="#umgebung">Umgebungsvariablen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Kindprozess (child process)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Jedes Programm, das die Shell startet; die Shell ist sein Elternprozess</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sort</code>, ein Skript, eine zweite <code>bash</code></dd></div><div><dt>Mehr in</dt><dd><a href="#umgebung">Umgebungsvariablen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Quoting (quoting)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Schützt Zeichen davor, dass die Shell sie deutet</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>'…'</code>, <code>"…"</code>, <code>\</code></dd></div><div><dt>Mehr in</dt><dd><a href="#quoting">Quoting</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Platzhalter <code>*</code> (globbing)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Die Shell ersetzt ein Wort mit <code>*</code> durch die passenden Dateinamen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>echo *.txt</code></dd></div><div><dt>Mehr in</dt><dd><a href="#quoting">Quoting</a>, <a href="a103_lt_03-grundlegende-dateiverwaltung.html#globbing">103.3 › Globbing</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Builtin (shell builtin)<span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Die Shell führt ihn selbst aus; keine Datei, keine Suche im PATH</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>echo</code>, <code>cd</code>, <code>type</code></dd></div><div><dt>Mehr in</dt><dd><a href="#type">type und which</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Programmdatei, Skript (executable, script)<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Ein Programm auf der Platte; die Shell startet es als Kindprozess</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/usr/bin/sort</code>, <code>./hallo</code></dd></div><div><dt>Mehr in</dt><dd><a href="#path">PATH</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>PATH</code><span class="steckbrief-art">Einstellung</span></p><p class="steckbrief-text">Umgebungsvariable mit den Verzeichnissen, in denen die Shell Befehle sucht</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/usr/local/bin:/usr/bin:/bin</code></dd></div><div><dt>Mehr in</dt><dd><a href="#path">PATH</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Rückgabewert (exit status)<span class="steckbrief-art">Zahl</span></p><p class="steckbrief-text"><code>0</code> meldet Erfolg, jede andere Zahl einen Fehler; steht in <code>$?</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>uname; echo $?</code> → <code>0</code></dd></div><div><dt>Mehr in</dt><dd><a href="#rueckgabewert">Rückgabewert</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Verlauf (history)<span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Die Liste deiner Befehle im Arbeitsspeicher der Shell</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>history</code></dd></div><div><dt>Mehr in</dt><dd><a href="#history">Verlauf</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>~/.bash_history</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Der Verlauf auf der Platte; die Bash schreibt sie, wenn die Shell endet</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/home/BENUTZER/.bash_history</code></dd></div><div><dt>Mehr in</dt><dd><a href="#bash-history">.bash_history</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Manpage (manual page)<span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Die Handbuchseite eines Befehls oder einer Datei</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>man uname</code></dd></div><div><dt>Mehr in</dt><dd><a href="#man">man</a></dd></div></dl></section></div>
+<p>Zwei Paare hält man leicht für dasselbe. <strong>Shell und Bash:</strong> „Shell“ ist die Gattung wie „Browser“, Bash eine bestimmte Shell; in diesem Text meinen beide Wörter dasselbe Programm. <strong>Terminal und Shell:</strong> Das Terminal zeigt nur an, auswerten und ausführen tut die Shell.</p>
+<h3 id="ablauf">Der Ablauf einer Befehlszeile</h3>
+<p>Die Schritte 1 bis 7 laufen für jede Zeile; danach beginnt die nächste Zeile bei Schritt 1. Schritt 8 kommt nur einmal, wenn die Shell endet:</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">1</span><div class="staffel-inhalt"><p class="staffel-wer">Terminal → Bash</p><p class="staffel-text">Das Terminal reicht deine Tasten weiter; die Bash zeigt den Prompt und wartet auf Enter.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>BENUTZER@RECHNER:~$</code></dd></div><div><dt>Mehr in</dt><dd><a href="#shell">Shell</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">2</span><div class="staffel-inhalt"><p class="staffel-wer">Bash</p><p class="staffel-text">Liest die Zeile, setzt für <code>!!</code> oder <code>!n</code> den Befehl aus dem Verlauf ein und nimmt die Zeile in den Verlauf auf</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>!2</code> → <code>pwd</code></dd></div><div><dt>Mehr in</dt><dd><a href="#history">Verlauf</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer">Bash</p><p class="staffel-text">Zerlegt die Zeile: an <code>;</code>, <code>&amp;&amp;</code> und <code>||</code> in Befehle, an Leerzeichen in Wörter. Was in Anführungszeichen steht, bleibt ein Wort.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>kurs = LPIC2</code> → drei Wörter</dd></div><div><dt>Mehr in</dt><dd><a href="#aufbau">Aufbau</a>, <a href="#befehlsfolgen">Befehlsfolgen</a>, <a href="#quoting">Quoting</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">4</span><div class="staffel-inhalt"><p class="staffel-wer">Bash</p><p class="staffel-text">Ersetzt <code>$name</code> durch den Wert, ein Wort mit <code>*</code> durch Dateinamen, <code>$(…)</code> durch die Ausgabe eines Befehls; entfernt zuletzt die Anführungszeichen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>echo $kurs</code> → <code>echo LPIC1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#variablen">Variablen</a>, <a href="#quoting">Quoting</a>, <a href="a103_lt_04-streams-pipes-und-umleitungen.html#befehlssubstitution">103.4 › Befehlssubstitution</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">5</span><div class="staffel-inhalt"><p class="staffel-wer">Bash</p><p class="staffel-text">Sucht den Befehl zum ersten Wort: mit <code>/</code> genau diese Datei, sonst ein Builtin, sonst den PATH von links; sonst <code>command not found</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>./hallo</code>, <code>echo</code>, <code>/usr/bin/sort</code></dd></div><div><dt>Mehr in</dt><dd><a href="#path">PATH</a>, <a href="#type">type und which</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">6</span><div class="staffel-inhalt"><p class="staffel-wer">Bash → Befehl</p><p class="staffel-text">Führt ein Builtin selbst aus; startet ein Programm als Kindprozess mit einer Kopie der Umgebung</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>sort</code> bekommt <code>PATH</code>, <code>HOME</code> …</dd></div><div><dt>Mehr in</dt><dd><a href="#umgebung">Umgebungsvariablen</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">7</span><div class="staffel-inhalt"><p class="staffel-wer">Befehl → Bash</p><p class="staffel-text">Der Befehl schreibt seine Ausgabe und meldet seinen Rückgabewert. Nach <code>;</code> läuft der nächste immer, nach <code>&amp;&amp;</code> nur bei <code>0</code>, nach <code>||</code> nur bei einem Fehler.</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>uname -x &amp;&amp; echo ok</code> → nur die Fehlermeldung</dd></div><div><dt>Mehr in</dt><dd><a href="#befehlsfolgen">Befehlsfolgen</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">8</span><div class="staffel-inhalt"><p class="staffel-wer">Bash</p><p class="staffel-text">Erst wenn die Shell endet: schreibt den Verlauf in die Verlaufsdatei</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>exit</code> → <code>~/.bash_history</code></dd></div><div><dt>Mehr in</dt><dd><a href="#bash-history">.bash_history</a></dd></div></dl></div></li></ol>
+<p><strong>Das Wichtigste.</strong> In den Schritten 2 bis 5 arbeitet nur die Bash; der Befehl läuft noch nicht. Er sieht weder <code>$kurs</code> noch <code>*</code> noch die Anführungszeichen, sondern nur fertige Wörter. Daraus erklärt sich fast jede Überraschung an der Kommandozeile.</p>
+<p>In einer Befehlsfolge laufen die Schritte 4 bis 7 für jeden Befehl einzeln, wenn er an der Reihe ist. Pipes und Umleitungen richtet die Bash kurz vor dem Start ein. <a href="a103_lt_04-streams-pipes-und-umleitungen.html#gesamtbild">103.4 › Das Gesamtbild</a> zählt denselben Ablauf mit Buchstaben, damit sich die Zählungen nicht mischen: B = hier 3 und 4, C und D = Pipe und Umleitung, E = Start.</p>
+<h3 id="werkzeug-schritt">Welches Zeichen wirkt in welchem Schritt?</h3>
+<p>Wer den Schritt kennt, sagt die Wirkung eines Zeichens voraus:</p>
+<div class="legende"><div class="legende-kopf"><span>Zeichen oder Befehl</span><span>wirkt in Schritt</span></div><div class="legende-zeile"><div class="legende-ding"><code>!!</code>, <code>!n</code>; <code>history</code>, ↑, Strg+R zeigen und holen</div><div class="legende-text">2</div></div><div class="legende-zeile"><div class="legende-ding"><code>;</code>, <code>&amp;&amp;</code>, <code>||</code></div><div class="legende-text">3 trennt die Befehle, 7 entscheidet nach dem Rückgabewert</div></div><div class="legende-zeile"><div class="legende-ding">Leerzeichen, <code>'…'</code>, <code>"…"</code>, <code>\</code></div><div class="legende-text">3 trennt bzw. hält zusammen, 4 verhindert das Ersetzen</div></div><div class="legende-zeile"><div class="legende-ding"><code>$name</code>, <code>*</code>; <code>name=wert</code> und <code>unset</code> legen fest, was eingesetzt wird</div><div class="legende-text">4</div></div><div class="legende-zeile"><div class="legende-ding"><code>PATH</code>, <code>./name</code>; <code>type</code> und <code>which</code> zeigen das Ergebnis</div><div class="legende-text">5</div></div><div class="legende-zeile"><div class="legende-ding"><code>export</code>, <code>env NAME=wert befehl</code></div><div class="legende-text">6</div></div><div class="legende-zeile"><div class="legende-ding"><code>echo -e</code></div><div class="legende-text">7: <code>echo</code> selbst deutet <code>\n</code> und <code>\t</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>HISTFILE</code></div><div class="legende-text">8</div></div><div class="legende-zeile"><div class="legende-ding"><code>set</code> und <code>env</code> ohne Argumente, <code>man</code></div><div class="legende-text">kein Schritt: Sie zeigen an bzw. helfen daneben</div></div></div>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Builtin und Programmdatei</td>
+<td>erledigt die Shell selbst, ohne Suche: <code>echo</code>, <code>cd</code></td>
+<td>Datei im PATH, läuft als Kindprozess: <code>/usr/bin/sort</code></td>
+</tr>
+<tr>
+<td><code>type</code> und <code>which</code></td>
+<td>fragt die Shell; kennt Builtins und Dateien</td>
+<td>sucht nur Dateien im PATH; findet <code>/usr/bin/echo</code>, obwohl die Shell das Builtin nimmt</td>
+</tr>
+<tr>
+<td>Shell-Variable und Umgebungsvariable</td>
+<td>gilt nur in dieser Shell; nur <code>set</code> zeigt sie</td>
+<td>exportiert; Kindprozesse bekommen in Schritt 6 eine Kopie; <code>env</code> zeigt sie, <code>set</code> auch</td>
+</tr>
+<tr>
+<td><code>'…'</code> und <code>"…"</code></td>
+<td>alles bleibt wörtlich: <code>$preis</code></td>
+<td><code>$preis</code> wird in Schritt 4 ersetzt: <code>5</code></td>
+</tr>
+<tr>
+<td>Verlauf und <code>~/.bash_history</code></td>
+<td>im Arbeitsspeicher, nach jeder Zeile aktuell (Schritt 2)</td>
+<td>Datei auf der Platte, geschrieben erst beim Ende der Shell (Schritt 8)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Terminal → Bash liest (Verlauf) → zerlegt → ersetzt → sucht (Builtin, sonst PATH) → startet (Kind mit Kopie der Umgebung) → Ausgabe und <code>$?</code> → Prompt. Erst beim Ende der Shell: <code>~/.bash_history</code>.</p>
+</blockquote>
+<h2 id="shell" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Shell, Terminal und Prompt</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 1 im <a href="#gesamtbild">Gesamtbild</a>: Das Terminal reicht deine Tasten weiter, die Shell zeigt den Prompt und wartet.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Die <strong>Shell</strong> ist das Programm, das eine eingetippte Zeile liest, auswertet und den passenden Befehl ausführt. Die Standard-Shell unter Linux heißt <strong>Bash</strong> (<em>Bourne Again Shell</em>).</p>
+</blockquote>
+<p>Das <strong>Terminal (terminal emulator)</strong> ist das Fenster dazu: Es reicht deine Tasten an die Shell weiter und zeigt an, was zurückkommt. Andere Shells sind etwa <code>zsh</code> und <code>dash</code>; die Prüfung arbeitet mit Bash.</p>
+<p>Ist die Shell bereit, zeigt sie den <strong>Prompt (prompt)</strong>, die Eingabeaufforderung, etwa <code>BENUTZER@RECHNER:~$</code>. Du tippst dahinter:</p>
+<div class="legende"><div class="legende-kopf"><span>Teil</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>BENUTZER</code></div><div class="legende-text">der angemeldete Benutzer</div></div><div class="legende-zeile"><div class="legende-ding"><code>RECHNER</code></div><div class="legende-text">der Name des Rechners</div></div><div class="legende-zeile"><div class="legende-ding"><code>~</code></div><div class="legende-text">das Verzeichnis, in dem du gerade bist; <code>~</code> steht für dein <strong>Home-Verzeichnis (home directory)</strong>, den persönlichen Ordner <code>/home/BENUTZER</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>$</code></div><div class="legende-text">du arbeitest als normaler Benutzer</div></div><div class="legende-zeile"><div class="legende-ding"><code>#</code> statt <code>$</code></div><div class="legende-text">du arbeitest als <strong>root</strong>, der Verwalter mit allen Rechten; jeder Fehler wirkt aufs ganze System</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo Hallo Welt</span></span>
+<span class="t-zeile t-aus">Hallo Welt</span></code></pre></div>
+<p><strong>So liest du die Kästen:</strong> Eine Zeile mit <code>$</code> am Anfang tippst du ein, ohne das <code>$</code>. Darunter steht die Antwort des Rechners. Folgt direkt die nächste <code>$</code>-Zeile, hat der Befehl nichts ausgegeben. Hier gibt <code>echo</code> aus, was hinter ihm steht.</p>
+<h2 id="aufbau" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Aufbau eines Befehls</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 3 im <a href="#gesamtbild">Gesamtbild</a>: Die Shell zerlegt deine Zeile in Wörter; das erste ist der Befehl, die übrigen bekommt er als Optionen und Argumente. Labor-Gang: <a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Übung 103.1.01</a>.</p>
+<h3 id="befehl-und-argumente">Befehl und Argumente</h3>
+<p>Vorn steht der <strong>Befehl (command)</strong>. Dahinter stehen, durch Leerzeichen getrennt, seine <strong>Argumente (arguments)</strong>: das, womit der Befehl arbeiten soll.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo Hallo Welt</span></span>
+<span class="t-zeile t-aus">Hallo Welt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo Hallo        Welt</span></span>
+<span class="t-zeile t-aus">Hallo Welt</span></code></pre></div>
+<p>Beide Zeilen geben <code>Hallo Welt</code> aus. Die Shell zerlegt die Zeile an den Leerzeichen in die Wörter <code>echo</code>, <code>Hallo</code> und <code>Welt</code>; wie viele Leerzeichen dazwischen stehen, spielt keine Rolle. <code>echo</code> bekommt zwei Argumente und trennt sie in der Ausgabe durch genau ein Leerzeichen. Wie man Leerzeichen erhält, zeigt <a href="#quoting">Quoting</a>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>echo</code></strong> gibt seine Argumente aus, getrennt durch je ein Leerzeichen, und schließt die Ausgabe mit einem Zeilenumbruch ab.</p>
+</blockquote>
+<p><strong><code>pwd</code></strong> (<em>print working directory</em>) braucht kein Argument. Es gibt das <strong>Arbeitsverzeichnis (working directory)</strong> aus, das Verzeichnis, in dem du gerade arbeitest:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">pwd</span></span>
+<span class="t-zeile t-aus">/home/anna/lerntext101</span></code></pre></div>
+<p>Die Ausgabe ist ein <strong>absoluter Pfad (absolute path)</strong>: Er beginnt bei <code>/</code>, der Wurzel aller Verzeichnisse (root directory), und nennt jedes Verzeichnis auf dem Weg, getrennt durch <code>/</code>. Mit dem Benutzer root hat die Wurzel nur den englischen Namen gemein.</p>
+<h3 id="optionen">Optionen: <code>uname</code></h3>
+<p><strong><code>uname</code></strong> (<em>unix name</em>) gibt Auskunft über den laufenden <strong>Kernel (kernel)</strong>, das zentrale Programm des Betriebssystems, das die Hardware steuert. Ohne Option nennt es nur den Namen des Kernels:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname</span></span>
+<span class="t-zeile t-aus">Linux</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname -r</span></span>
+<span class="t-zeile t-aus">6.8.0-149-generic</span></code></pre></div>
+<p><code>-r</code> ist eine <strong>Option</strong>: Statt des Namens liefert <code>uname</code> jetzt die Version des Kernels (<em>release</em>).</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>Option (option)</strong> verändert das Verhalten eines Befehls. Sie beginnt mit einem Bindestrich und steht meist vor den Argumenten: <code>befehl -option argument</code>.</p>
+</blockquote>
+<p>Optionen gibt es kurz und lang; mehrere Kurzoptionen darf man hinter einen Bindestrich <strong>zusammenschreiben</strong>. Alle Schreibweisen derselben Optionen meinen denselben Aufruf; du tippst meist die kurze:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>Beispiel</span></div><div class="legende-zeile"><div class="legende-ding">Kurzoption: ein Bindestrich, ein Buchstabe</div><div class="legende-text"><code>uname -r</code></div></div><div class="legende-zeile"><div class="legende-ding">Langoption: zwei Bindestriche, ein Wort</div><div class="legende-text"><code>uname --kernel-release</code></div></div><div class="legende-zeile"><div class="legende-ding">Kurzoptionen zusammengeschrieben</div><div class="legende-text"><code>uname -sr</code> statt <code>uname -s -r</code></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname --kernel-release</span></span>
+<span class="t-zeile t-aus">6.8.0-149-generic</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname -s -r</span></span>
+<span class="t-zeile t-aus">Linux 6.8.0-149-generic</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname -sr</span></span>
+<span class="t-zeile t-aus">Linux 6.8.0-149-generic</span></code></pre></div>
+<p>Die erste Zeile ist die Langform von <code>-r</code>. Die zweite und die dritte verlangen Namen (<code>-s</code>) und Version (<code>-r</code>), einmal getrennt, einmal zusammengeschrieben, und liefern dasselbe. Langoptionen lassen sich nicht zusammenschreiben.</p>
+<p>Die Optionen <code>-a</code>, <code>-r</code>, <code>-m</code>, <code>-n</code>, <code>-s</code>, <code>-o</code> von <code>uname</code>:</p>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>liefert</span></div><div class="legende-zeile"><div class="legende-ding"><code>uname</code></div><div class="legende-text">Name des Kernels</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-s</code></div><div class="legende-text">Name des Kernels (<em>kernel name</em>), wie ohne Option <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-r</code></div><div class="legende-text">Version des Kernels (<em>kernel release</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-m</code></div><div class="legende-text">Architektur des Rechners (<em>machine</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-n</code></div><div class="legende-text">Rechnername (<em>node name</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-o</code></div><div class="legende-text">Betriebssystem (<em>operating system</em>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-a</code></div><div class="legende-text">alles in einer Zeile (<em>all</em>) <span class="merker-plus">Plus</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname -m</span></span>
+<span class="t-zeile t-aus">aarch64</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname -a</span></span>
+<span class="t-zeile t-aus">Linux lpic-deb 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 21:13:09 UTC  aarch64 aarch64 aarch64 GNU/Linux</span></code></pre></div>
+<p><code>-m</code> meldet hier <code>aarch64</code>, 64-Bit-ARM; Intel- und AMD-Rechner melden <code>x86_64</code>. <code>uname -a</code> reiht Kernelname, Rechnername, Version, den Bau-Text des Kernels (Baunummer und Bauzeitpunkt), Architektur und Betriebssystem aneinander. Die Architektur steht dreimal da, weil <code>-a</code> auch die seltenen Optionen <code>-p</code> und <code>-i</code> einschließt (<a href="#weitere-optionen-und-die-distribution-ergaenzung">Ergänzung</a>). ⚠️ vor Einsatz verifizieren: Ausgabe von <code>uname -a</code> auf <code>lpic-deb</code> (Stand 22.11.2026).</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>uname</code> kennt nur den Kernel, nicht die Distribution. Steht im Bau-Text ein Name wie <code>Ubuntu</code>, hat ihn der Hersteller beim Bauen in den Kernel geschrieben. <code>uname -r</code> meldet nie „Debian 12“ oder „Rocky Linux 9“.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-optionen-und-die-distribution-ergaenzung">Weitere Optionen und die Distribution <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>uname -v</code></div><div class="legende-text">Bau-Text des Kernels: Baunummer und Bauzeitpunkt, nicht die Versionsnummer <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>uname -p</code>, <code>uname -i</code></div><div class="legende-text">Prozessor und Hardware-Plattform; laut Handbuch nicht portabel, oft <code>unknown</code>, dann lässt <code>-a</code> sie weg. Die Architektur liefert <code>-m</code> <span class="merker-erg">Ergänzung</span></div></div></div>
+<p>Die Distribution steht in der Datei <code>/etc/os-release</code>; <code>cat /etc/os-release</code> zeigt sie an (<code>cat</code> gibt eine Datei aus, <a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#filter">103.2 › cat</a>).</p>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> In <code>/etc/os-release</code> meldet Debian <code>ID=debian</code>, Rocky Linux <code>ID="rocky"</code> und openSUSE <code>ID="opensuse-leap"</code>.</p>
+</blockquote>
+</section><h2 id="variablen" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Variablen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 im <a href="#gesamtbild">Gesamtbild</a>: Nach dem Zerlegen setzt die Shell die Werte der Variablen ein, bevor der Befehl startet.</p>
+<p>Eine <strong>Variable (variable)</strong> ist ein Name, unter dem die Shell einen Text speichert. <code>name=wert</code> legt sie an. Mit einem Dollarzeichen davor, <code>$name</code>, setzt die Shell ihren Wert ein:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">kurs=LPIC1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $kurs</span></span>
+<span class="t-zeile t-aus">LPIC1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo Kurs $kurs, Thema 103.1</span></span>
+<span class="t-zeile t-aus">Kurs LPIC1, Thema 103.1</span></code></pre></div>
+<p>Die erste Zeile gibt nichts aus. In der zweiten ersetzt die Shell <code>$kurs</code> durch <code>LPIC1</code>; <code>echo</code> sieht nur noch den Wert. Die dritte zeigt: Die Variable darf mitten im Text stehen.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>Variable</strong> speichert einen Text unter einem Namen. <code>name=wert</code> legt sie an, <code>$name</code> setzt ihren Wert ein.</p>
+</blockquote>
+<p>Zwei Schreibfehler passieren am Anfang ständig:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">kurs = LPIC2</span></span>
+<span class="t-zeile t-aus">bash: kurs: command not found</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">$kurs=LPIC2</span></span>
+<span class="t-zeile t-aus">bash: LPIC1=LPIC2: command not found</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $kurs</span></span>
+<span class="t-zeile t-aus">LPIC1</span></code></pre></div>
+<ol>
+<li>Mit Leerzeichen entstehen drei Wörter: <code>kurs</code>, <code>=</code> und <code>LPIC2</code>. Das erste hält die Shell für einen Befehl, den es nicht gibt.</li>
+<li>Mit <code>$</code> davor setzt die Shell zuerst den Wert ein. Übrig bleibt <code>LPIC1=LPIC2</code>, und auch das hält sie für einen Befehl.</li>
+<li>Die Variable hat in beiden Fällen ihren alten Wert behalten.</li>
+</ol>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Um das Gleichheitszeichen gehören <strong>keine</strong> Leerzeichen, und beim Anlegen steht <strong>kein</strong> <code>$</code>: <code>kurs=LPIC1</code>.</p>
+</blockquote>
+<p>So angelegt, ist <code>kurs</code> eine <strong>Shell-Variable (shell variable)</strong>: Sie gilt nur in dieser Shell. An gestartete Programme gibt sie erst <code>export</code> weiter (<a href="#umgebung">Umgebungsvariablen</a>).</p>
+<p>Groß- und Kleinschreibung zählt: <code>kurs</code> und <code>KURS</code> sind zwei Variablen. Einige Variablen setzt das System schon beim Anmelden, die <strong>vordefinierten Variablen</strong>. Sie sind großgeschrieben; eigene schreibt man klein:</p>
+<div class="legende"><div class="legende-kopf"><span>Variable</span><span>enthält</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>HOME</code></div><div class="legende-text">dein Home-Verzeichnis <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>USER</code></div><div class="legende-text">deinen Benutzernamen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>SHELL</code></div><div class="legende-text">die Shell, die beim Anmelden für dich startet <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>PATH</code></div><div class="legende-text">die Verzeichnisse, in denen die Shell Befehle sucht (<a href="#path">PATH</a>) <span class="merker-plus">Plus</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $USER $HOME</span></span>
+<span class="t-zeile t-aus">anna /home/anna</span></code></pre></div>
+<section class="erg-stoff erg-abschnitt"><h3 id="welche-shell-laeuft-ergaenzung">Welche Shell läuft? <span class="merker-erg">Ergänzung</span></h3>
+<p><code>$SHELL</code> nennt die Shell beim Anmelden, nicht unbedingt die laufende. Die laufende nennt <code>$0</code>, die Version der Bash steht in <code>$BASH_VERSION</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $0</span></span>
+<span class="t-zeile t-aus">bash</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $BASH_VERSION</span></span>
+<span class="t-zeile t-aus">5.1.16(1)-release</span></code></pre></div>
+</section><h2 id="befehlsfolgen" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Befehlsfolgen: mehrere Befehle in einer Zeile</span></h2>
+<p><strong>Wo wir stehen.</strong> In Schritt 3 im <a href="#gesamtbild">Gesamtbild</a> trennen <code>;</code>, <code>&amp;&amp;</code> und <code>||</code> die Zeile in einzelne Befehle; in Schritt 7 entscheidet der Rückgabewert, ob der nächste läuft. Labor-Gang: <a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Übung 103.1.09</a>.</p>
+<p>Eine <strong>Befehlsfolge (command sequence)</strong> sind mehrere Befehle in einer Zeile. Drei Zeichen verbinden sie.</p>
+<h3 id="nacheinander-das-semikolon">Nacheinander: das Semikolon</h3>
+<p>Das Semikolon <code>;</code> trennt zwei Befehle. Die Shell führt sie nacheinander aus, als hättest du sie einzeln getippt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo eins; echo zwei</span></span>
+<span class="t-zeile t-aus">eins</span>
+<span class="t-zeile t-aus">zwei</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname -r; pwd</span></span>
+<span class="t-zeile t-aus">6.8.0-149-generic</span>
+<span class="t-zeile t-aus">/home/anna/lerntext101</span></code></pre></div>
+<h3 id="rueckgabewert">Erfolg oder Fehler: der Rückgabewert</h3>
+<p>Jeder Befehl meldet beim Beenden eine Zahl an die Shell, seinen <strong>Rückgabewert (exit status)</strong>: <code>0</code> heißt Erfolg, jede andere Zahl Fehler. Sichtbar wird er mit <code>$?</code>, einer Variablen, die die Shell nach jedem Befehl neu setzt. Im Kasten steht <code>echo $?</code> deshalb mit <code>;</code> in derselben Zeile wie der Befehl:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname; echo $?</span></span>
+<span class="t-zeile t-aus">Linux</span>
+<span class="t-zeile t-aus">0</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname -x; echo $?</span></span>
+<span class="t-zeile t-aus">uname: invalid option -- 'x'</span>
+<span class="t-zeile t-aus">Try 'uname --help' for more information.</span>
+<span class="t-zeile t-aus">1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname -x; echo $?; echo $?</span></span>
+<span class="t-zeile t-aus">uname: invalid option -- 'x'</span>
+<span class="t-zeile t-aus">Try 'uname --help' for more information.</span>
+<span class="t-zeile t-aus">1</span>
+<span class="t-zeile t-aus">0</span></code></pre></div>
+<ol>
+<li><code>uname</code> klappt: Rückgabewert <code>0</code>.</li>
+<li><code>-x</code> kennt <code>uname</code> nicht. Es meldet einen Fehler, den Rückgabewert <code>1</code>, und schlägt <code>uname --help</code> vor; <code>--help</code> gibt bei den meisten Befehlen eine Kurzhilfe aus (<a href="#man">Hilfe</a>).</li>
+<li>Das zweite <code>echo $?</code> zeigt <code>0</code>: den Rückgabewert des ersten <code>echo</code>, und das hat geklappt.</li>
+</ol>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Der <strong>Rückgabewert (exit status)</strong> ist die Zahl, die ein Befehl beim Beenden meldet: <code>0</code> = Erfolg, alles andere = Fehler. <code>$?</code> enthält den Rückgabewert des zuletzt ausgeführten Befehls.</p>
+</blockquote>
+<h3 id="und-oder">Nur bei Erfolg, nur bei Fehler: <code>&amp;&amp;</code> und <code>||</code></h3>
+<p>Mit <code>&amp;&amp;</code> und <code>||</code> hängt der zweite Befehl vom Rückgabewert des ersten ab:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>der zweite Befehl läuft …</span></div><div class="legende-zeile"><div class="legende-ding"><code>befehl1 ; befehl2</code></div><div class="legende-text">immer</div></div><div class="legende-zeile"><div class="legende-ding"><code>befehl1 &amp;&amp; befehl2</code></div><div class="legende-text">nur, wenn <code>befehl1</code> Erfolg hatte (Rückgabewert 0)</div></div><div class="legende-zeile"><div class="legende-ding"><code>befehl1 || befehl2</code></div><div class="legende-text">nur, wenn <code>befehl1</code> gescheitert ist</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname -r &amp;&amp; echo geklappt</span></span>
+<span class="t-zeile t-aus">6.8.0-149-generic</span>
+<span class="t-zeile t-aus">geklappt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname -x &amp;&amp; echo geklappt</span></span>
+<span class="t-zeile t-aus">uname: invalid option -- 'x'</span>
+<span class="t-zeile t-aus">Try 'uname --help' for more information.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname -x || echo Fehler</span></span>
+<span class="t-zeile t-aus">uname: invalid option -- 'x'</span>
+<span class="t-zeile t-aus">Try 'uname --help' for more information.</span>
+<span class="t-zeile t-aus">Fehler</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname -r || echo Fehler</span></span>
+<span class="t-zeile t-aus">6.8.0-149-generic</span></code></pre></div>
+<ol>
+<li><code>uname -r</code> klappt, also läuft auch <code>echo geklappt</code>.</li>
+<li><code>uname -x</code> scheitert; hinter <code>&amp;&amp;</code> läuft nichts mehr.</li>
+<li>Wieder scheitert <code>uname -x</code>; hinter <code>||</code> läuft <code>echo</code> gerade deshalb.</li>
+<li><code>uname -r</code> klappt; hinter <code>||</code> läuft nichts.</li>
+</ol>
+<p>Als Eselsbrücke: <code>&amp;&amp;</code> liest sich „und dann“, <code>||</code> „oder sonst“.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>;</code> = immer, <code>&amp;&amp;</code> = nur nach Erfolg, <code>||</code> = nur nach Fehler. Erfolg heißt Rückgabewert 0; <code>$?</code> zeigt ihn.</p>
+</blockquote>
+<h2 id="quoting" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Quoting: welche Zeichen die Shell deutet</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte 3 und 4 im <a href="#gesamtbild">Gesamtbild</a>: Quoting hält Wörter zusammen und verhindert das Ersetzen; am Ende von Schritt 4 entfernt die Shell die Anführungszeichen. Labor-Gang: <a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Übungen 103.1.06 und 103.1.07</a>.</p>
+<p>Bevor ein Befehl startet, deutet die Shell bestimmte Zeichen: Leerzeichen trennen Wörter, <code>$</code> leitet eine Variable ein, <code>;</code> trennt Befehle, <code>*</code> steht für Dateinamen. Soll so ein Zeichen unverändert beim Befehl ankommen, muss man es schützen.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>Quoting</strong> heißt, Zeichen vor der Deutung durch die Shell zu schützen. Werkzeuge dafür sind einfache Anführungszeichen <code>'…'</code>, doppelte Anführungszeichen <code>"…"</code> und der Backslash <code>\</code>.</p>
+</blockquote>
+<h3 id="leerzeichen-schuetzen">Leerzeichen schützen</h3>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo Hallo        Welt</span></span>
+<span class="t-zeile t-aus">Hallo Welt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Hallo        Welt'</span></span>
+<span class="t-zeile t-aus">Hallo        Welt</span></code></pre></div>
+<p>In Anführungszeichen bleibt <code>Hallo        Welt</code> ein einziges Argument, mit allen Leerzeichen. Die Anführungszeichen selbst entfernt die Shell, bevor <code>echo</code> startet.</p>
+<p>Der häufigste Fall ist ein Dateiname mit Leerzeichen. Das Beispiel braucht zwei Befehle aus Lernziel 103.3: <code>touch</code> legt eine leere Datei an (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#anlegen">103.3 › touch</a>), <code>rm</code> löscht eine (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#loeschen">103.3 › rm</a>).</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">touch 'Meine Notizen.txt'</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm Meine Notizen.txt</span></span>
+<span class="t-zeile t-aus">rm: cannot remove 'Meine': No such file or directory</span>
+<span class="t-zeile t-aus">rm: cannot remove 'Notizen.txt': No such file or directory</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm 'Meine Notizen.txt'</span></span></code></pre></div>
+<p>Das erste <code>rm</code> bekommt zwei Argumente, <code>Meine</code> und <code>Notizen.txt</code>, und findet keine der beiden Dateien. Mit Anführungszeichen bekommt <code>rm</code> den Namen als ein Argument und löscht die Datei ohne Meldung.</p>
+<h3 id="variablen-und-platzhalter">Variablen und Platzhalter</h3>
+<p>Ein <code>*</code> in einem Wort steht für „beliebige Zeichen“. Die Shell ersetzt das Wort durch alle passenden Dateinamen im Arbeitsverzeichnis; das heißt <strong>Globbing</strong> (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#globbing">103.3 › Globbing</a>).</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo *.txt</span></span>
+<span class="t-zeile t-aus">bericht.txt liste.txt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo '*.txt'</span></span>
+<span class="t-zeile t-aus">*.txt</span></code></pre></div>
+<p>Ohne Anführungszeichen hat die Shell <code>*.txt</code> durch die beiden passenden Dateinamen ersetzt; <code>echo</code> hat das Sternchen nie gesehen. In Anführungszeichen kommt <code>*.txt</code> unverändert an.</p>
+<h3 id="einfache-und-doppelte-anfuehrungszeichen">Einfache und doppelte Anführungszeichen</h3>
+<p>Beide schützen Leerzeichen und <code>*</code> gleich gut. Sie unterscheiden sich beim <code>$</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">preis=5</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Der Preis ist $preis Euro'</span></span>
+<span class="t-zeile t-aus">Der Preis ist $preis Euro</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;Der Preis ist $preis Euro&quot;</span></span>
+<span class="t-zeile t-aus">Der Preis ist 5 Euro</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo Der Preis ist \$preis Euro</span></span>
+<span class="t-zeile t-aus">Der Preis ist $preis Euro</span></code></pre></div>
+<ol>
+<li>In <strong>einfachen</strong> Anführungszeichen bleibt <code>$preis</code> wörtlich stehen; die Shell deutet darin gar nichts.</li>
+<li>In <strong>doppelten</strong> ersetzt sie <code>$preis</code> durch <code>5</code>. Leerzeichen und <code>*</code> bleiben geschützt.</li>
+<li>Der <strong>Backslash</strong> <code>\</code> schützt genau das eine Zeichen dahinter: <code>\$</code> ist ein gewöhnliches Dollarzeichen.</li>
+</ol>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Schreibweise</th>
+<th>Leerzeichen und <code>*</code></th>
+<th><code>$name</code></th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'…'</code> einfache Anführungszeichen</td>
+<td>geschützt</td>
+<td>bleibt wörtlich stehen</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>"…"</code> doppelte Anführungszeichen</td>
+<td>geschützt</td>
+<td>wird ersetzt</td>
+<td>Kern</td>
+</tr>
+<tr>
+<td><code>\</code> Backslash</td>
+<td>schützt genau das nächste Zeichen</td>
+<td><code>\$name</code> bleibt wörtlich stehen</td>
+<td>Kern</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>\</code> am Zeilenende</td>
+<td>die Befehlszeile geht in der nächsten Zeile weiter; die Shell zeigt dort <code>&gt;</code></td>
+<td>—</td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p>In doppelten Anführungszeichen wirken außer <code>$</code> noch der Backslash <code>\</code> und der Backtick <code>`</code>, mit dem man die Ausgabe eines Befehls einsetzt (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#befehlssubstitution">103.4 › Befehlssubstitution</a>).</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Wer eine Variable in einem Text ausgeben will, nimmt doppelte Anführungszeichen. In einfachen erscheint <code>$preis</code> statt <code>5</code>.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>'…'</code> nimmt alles wörtlich, <code>"…"</code> lässt <code>$</code> wirken, <code>\</code> schützt genau ein Zeichen.</p>
+</blockquote>
+
+<h3 id="echo">Escape-Folgen mit <code>echo -e</code> und <code>echo -n</code></h3>
+<p>Ein Backslash vor einem Buchstaben kann auch für ein Steuerzeichen stehen: <code>\n</code> für einen Zeilenumbruch, <code>\t</code> für einen Tabulator. So eine Folge heißt <strong>Escape-Folge (escape sequence)</strong>. Sie deutet nicht die Bash, sondern <code>echo</code> selbst, in Schritt 7. Damit der Backslash bis dahin übrig bleibt, steht er in Anführungszeichen; erst die Option <code>-e</code> lässt <code>echo</code> ihn deuten:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'Name:\tAnna\nOrt:\tBerlin'</span></span>
+<span class="t-zeile t-aus">Name:\tAnna\nOrt:\tBerlin</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -e 'Name:\tAnna\nOrt:\tBerlin'</span></span>
+<span class="t-zeile t-aus">Name:   Anna</span>
+<span class="t-zeile t-aus">Ort:    Berlin</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo -n 'Ohne Umbruch'</span></span>
+<span class="t-zeile t-aus">Ohne Umbruch</span></code></pre></div>
+<p>Ohne <code>-e</code> stehen <code>\t</code> und <code>\n</code> wörtlich da. Mit <code>-e</code> springt der Text an <code>\t</code> zur nächsten Tabulatorposition, <code>\n</code> beginnt eine neue Zeile. <code>-n</code> lässt den Zeilenumbruch am Ende weg; im Terminal stünde der nächste Prompt direkt hinter „Ohne Umbruch“.</p>
+<div class="legende"><div class="legende-kopf"><span>Option</span><span>Wirkung</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-e</code></div><div class="legende-text">Escape-Folgen deuten: <code>\n</code> Zeilenumbruch, <code>\t</code> Tabulator <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>-n</code></div><div class="legende-text">keinen Zeilenumbruch ans Ende setzen <span class="merker-plus">Plus</span></div></div></div>
+<section class="erg-stoff erg-abschnitt"><h3 id="quoting-feinheiten-ergaenzung">Quoting: Feinheiten <span class="merker-erg">Ergänzung</span></h3>
+<p>Das Ausrufezeichen ruft in einer interaktiven Shell den <a href="#history">Verlauf</a> auf, auch in doppelten Anführungszeichen: <code>echo "Text!abc"</code> meldet <code>bash: !abc: event not found</code>. In einfachen Anführungszeichen ist <code>!</code> ein gewöhnliches Zeichen.</p>
+</section><h2 id="umgebung" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Umgebungsvariablen: <code>export</code>, <code>env</code>, <code>set</code>, <code>unset</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 6 im <a href="#gesamtbild">Gesamtbild</a>: Die Shell startet ein Programm; dieser Abschnitt legt fest, welche Variablen es mitbekommt. Labor-Gang: <a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Übungen 103.1.02 und 103.1.03</a>.</p>
+<p>Ein laufendes Programm heißt <strong>Prozess (process)</strong>. Jedes Programm, das die Shell startet, ist ihr <strong>Kindprozess (child process)</strong>; die Shell ist sein <strong>Elternprozess (parent process)</strong>.</p>
+<p><strong>Kurz vorweg.</strong> Jede Variable beginnt als Shell-Variable. Erst <code>export</code> stellt sie in die <strong>Umgebung (environment)</strong>, die Liste der Variablen, von der jeder Kindprozess beim Start eine Kopie bekommt: nur nach unten, nie zurück. Du tippst <code>export NAME=wert</code>; <code>env</code> und <code>set</code> zeigen nur an, <code>unset</code> löscht.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name=wert</code></td>
+<td><strong>Zuweisung</strong></td>
+<td>legt eine Shell-Variable an, nur für diese Shell</td>
+<td>ja, du tippst sie</td>
+</tr>
+<tr>
+<td><code>export</code></td>
+<td><strong>Befehl</strong>, ein Builtin</td>
+<td>stellt eine Variable in die Umgebung</td>
+<td>ja, du rufst ihn auf</td>
+</tr>
+<tr>
+<td>Umgebung</td>
+<td><strong>Liste</strong> der exportierten Variablen</td>
+<td>wird beim Start in jeden Kindprozess kopiert</td>
+<td>nur über <code>export</code> und <code>unset</code></td>
+</tr>
+<tr>
+<td><code>env</code>, <code>set</code></td>
+<td><strong>Befehle</strong>, die anzeigen</td>
+<td><code>env</code> die Umgebung, <code>set</code> alle Variablen der Shell</td>
+<td>nein, sie lesen nur</td>
+</tr>
+<tr>
+<td><code>unset</code></td>
+<td><strong>Befehl</strong>, ein Builtin</td>
+<td>löscht eine Variable aus Shell und Umgebung</td>
+<td>ja, du rufst ihn auf</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="schema">
+<svg viewBox="0 0 680 292" role="img" aria-label="Links die Eltern-Shell. Oben die Shell-Variable kurs=LPIC1, die du anlegst; sie gilt nur in dieser Shell. Der Befehl export kurs macht daraus eine Umgebungsvariable. Beim Start eines Kindprozesses in Schritt 6 bekommt dieser rechts eine Kopie der Umgebung, also kurs=LPIC1. Was das Kind ändert, geht nie zurück zur Eltern-Shell. set zeigt jede Variable, env nur die exportierten.">
+<defs><marker id="pfeil1031umgebung" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g fill="none" stroke="#5E6A80" stroke-width="1.5">
+<rect x="20" y="30" width="330" height="196" rx="8"/>
+<rect x="430" y="30" width="230" height="196" rx="8"/>
+</g>
+<g font-family="sans-serif" font-size="13" font-weight="700" fill="#E8EDF5">
+<text x="36" y="54">Eltern-Shell</text>
+<text x="446" y="54">Kindprozess</text>
+</g>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="40" y="72" width="130" height="30" rx="4" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="105" y="92">kurs=LPIC1</text>
+<rect x="122" y="114" width="100" height="26" rx="4" fill="none" stroke="#E9AE93" stroke-width="2"/><text x="172" y="131">export kurs</text>
+<rect x="40" y="154" width="130" height="30" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="105" y="174">kurs=LPIC1</text>
+<rect x="446" y="154" width="130" height="30" rx="4" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="511" y="174">kurs=LPIC1</text>
+</g>
+<g font-family="sans-serif" font-size="11">
+<text x="184" y="84" fill="#E8EDF5">vorher: Shell-Variable</text>
+<text x="184" y="98" fill="#C4CAD9">gilt nur in dieser Shell</text>
+<text x="184" y="161" fill="#C4CAD9">beim Start (Schritt 6)</text>
+<text x="40" y="202" fill="#E8EDF5">nachher: Umgebungsvariable</text>
+<text x="40" y="216" fill="#C4CAD9">steht in der Umgebung, wird vererbt</text>
+<text x="446" y="84" fill="#C4CAD9">bekommt beim Start eine Kopie</text>
+<text x="446" y="98" fill="#C4CAD9">der Umgebung, sonst nichts</text>
+<text x="446" y="146" fill="#C4CAD9">Kopie</text>
+<text x="446" y="210" fill="#C4CAD9">Änderungen bleiben im Kind.</text>
+<text x="391" y="222" text-anchor="middle" fill="#C4CAD9">nie zurück</text>
+<text x="20" y="252" fill="#C4CAD9"><tspan font-family="monospace" fill="#E9AE93">set</tspan> zeigt jede Variable der Shell, <tspan font-family="monospace" fill="#E9AE93">env</tspan> nur die exportierten.</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1031umgebung)">
+<line x1="105" y1="104" x2="105" y2="150"/>
+<line x1="172" y1="169" x2="443" y2="169"/>
+<line x1="428" y1="196" x2="355" y2="196" stroke-dasharray="4 3"/>
+</g>
+<g stroke="#E9AE93" stroke-width="2">
+<line x1="384" y1="189" x2="398" y2="203"/>
+<line x1="384" y1="203" x2="398" y2="189"/>
+</g>
+<text x="340" y="280" font-family="sans-serif" font-size="11" font-style="italic" text-anchor="middle" fill="#C4CAD9">Vererbt wird nur nach unten, als Kopie beim Start.</text>
+</svg>
+<figcaption>Grün: was du anlegst. Rot: die Befehle, die du aufrufst. Grau: was daraus entsteht. Vererbt wird nur nach unten, als Kopie beim Start (Schritt 6 im Gesamtbild).</figcaption>
+</figure>
+
+<p><strong>Handgriffe</strong>, wenn ein Programm eine Einstellung mitbekommen soll:</p>
+<ol>
+<li><code>export NAME=wert</code> tippen, etwa <code>export EDITOR=nano</code>.</li>
+<li>Das Programm aus dieser Shell starten; die Kopie bekommt es von selbst.</li>
+<li>Der Wert gilt, bis die Shell endet. Dauerhaft gehört die Zeile in eine Startdatei der Shell wie <code>~/.bashrc</code> (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#variablen">105.1 › Variablen dauerhaft</a>).</li>
+</ol>
+<h3 id="shell-variable-und-umgebungsvariable">Shell-Variable und Umgebungsvariable</h3>
+<p>In den Beispielen steht für das Kind eine zweite Bash: <code>bash -c 'befehl'</code> startet eine neue Bash, die nur diesen Befehl ausführt und dann endet. Die einfachen Anführungszeichen sorgen dafür, dass erst die neue Bash <code>$kurs</code> ersetzt.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">kurs=LPIC1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -c 'echo Kind sieht: $kurs'</span></span>
+<span class="t-zeile t-aus">Kind sieht:</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">export kurs</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -c 'echo Kind sieht: $kurs'</span></span>
+<span class="t-zeile t-aus">Kind sieht: LPIC1</span></code></pre></div>
+<p>Beim ersten Mal sieht das Kind nichts: <code>kurs</code> ist eine Shell-Variable. <code>export kurs</code> macht daraus eine <strong>Umgebungsvariable</strong>; ab jetzt bekommt jeder Kindprozess beim Start eine Kopie.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>Umgebungsvariable (environment variable)</strong> wird beim Start eines Programms in dessen Umgebung kopiert. <strong><code>export name</code></strong> macht eine Shell-Variable zur Umgebungsvariablen; <code>export name=wert</code> legt sie an und exportiert sie in einem Befehl.</p>
+</blockquote>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">export ort=Berlin</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -c 'echo $ort'</span></span>
+<span class="t-zeile t-aus">Berlin</span></code></pre></div>
+<p>Vererbt wird nur <strong>nach unten</strong>. Was ein Kind anlegt, sieht die Eltern-Shell nie:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -c 'stadt=Hamburg; echo Kind: $stadt'</span></span>
+<span class="t-zeile t-aus">Kind: Hamburg</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo Eltern: $stadt</span></span>
+<span class="t-zeile t-aus">Eltern:</span></code></pre></div>
+<p>Das Kind legt <code>stadt</code> an, gibt sie aus und endet; mit ihm verschwindet die Variable.</p>
+<h3 id="env-set">Anzeigen: <code>env</code> und <code>set</code></h3>
+<p><strong><code>env</code></strong> ohne Argumente gibt die Umgebung aus, eine Variable je Zeile in der Form <code>NAME=wert</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">env</span></span>
+<span class="t-zeile t-aus">SHELL=/bin/bash</span>
+<span class="t-zeile t-aus">PWD=/home/anna/lerntext101</span>
+<span class="t-zeile t-aus">HOME=/home/anna</span>
+<span class="t-zeile t-aus">LANG=C.UTF-8</span>
+<span class="t-zeile t-aus">kurs=LPIC1</span>
+<span class="t-zeile t-aus">TERM=dumb</span>
+<span class="t-zeile t-aus">USER=anna</span>
+<span class="t-zeile t-aus">SHLVL=1</span>
+<span class="t-zeile t-aus">ort=Berlin</span>
+<span class="t-zeile t-aus">LC_ALL=C.UTF-8</span>
+<span class="t-zeile t-aus">PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games</span>
+<span class="t-zeile t-aus">_=/usr/bin/env</span></code></pre></div>
+<p><code>kurs</code> und <code>ort</code> stehen darin, weil beide exportiert sind; <code>preis</code> aus dem Abschnitt Quoting fehlt. Von den übrigen legen <code>LANG</code> und <code>LC_ALL</code> die Sprache der Meldungen fest, <code>TERM</code> die Art des Terminals, <code>PWD</code> das Arbeitsverzeichnis. <code>SHELL</code>, <code>HOME</code>, <code>USER</code> und <code>PATH</code> kennst du schon; <code>SHLVL</code> und <code>_</code> setzt die Shell selbst.</p>
+<p><strong><code>set</code></strong> ohne Argumente zeigt mehr: alle Variablen der Shell, auch die nicht exportierten, alphabetisch sortiert, danach die Funktionen der Shell, selbst definierte Befehle (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#funktionen">105.1 › Funktionen</a>). Hier das Ende der Variablen:</p>
+<!--kurz -3-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">set</span></span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-aus">kurs=LPIC1</span>
+<span class="t-zeile t-aus">ort=Berlin</span>
+<span class="t-zeile t-aus">preis=5</span></code></pre></div>
+<p>Jetzt steht auch <code>preis=5</code> da. Die großgeschriebenen Variablen des Systems stehen weiter oben, an der Stelle von <code>…</code>.</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl ohne Argumente</span><span>zeigt</span></div><div class="legende-zeile"><div class="legende-ding"><code>env</code></div><div class="legende-text">nur die Umgebungsvariablen, also die exportierten</div></div><div class="legende-zeile"><div class="legende-ding"><code>set</code></div><div class="legende-text">alle Variablen der Shell, auch die nicht exportierten, und die Funktionen</div></div></div>
+<p>Trotz des Namens ist <code>set</code> nicht das Gegenstück zu <code>unset</code>: Variablen legt die Zuweisung <code>name=wert</code> an. Mit Optionen schaltet <code>set</code> Einstellungen der Shell (<a href="#weitere-formen-ergaenzung">Ergänzung</a>).</p>
+<h3 id="unset">Löschen: <code>unset</code></h3>
+<p><strong><code>unset</code></strong> entfernt eine Variable ganz, aus der Shell und aus der Umgebung. Der Name steht <strong>ohne</strong> <code>$</code>, denn <code>unset</code> soll den Namen bekommen, nicht den Wert:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">unset kurs</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo Wert: $kurs</span></span>
+<span class="t-zeile t-aus">Wert:</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -c 'echo Kind: $kurs'</span></span>
+<span class="t-zeile t-aus">Kind:</span></code></pre></div>
+<p>Weder die Shell noch ein Kind kennen <code>kurs</code> jetzt. Eine Variable, die es nicht gibt, ersetzt die Shell durch nichts.</p>
+<h3 id="weitere-aufrufe">Weitere Aufrufe</h3>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>export -p</code></div><div class="legende-text">alle exportierten Variablen auflisten <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>env NAME=wert befehl</code></div><div class="legende-text"><code>befehl</code> mit einer zusätzlichen Variablen starten, nur für diesen einen Aufruf <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>NAME=wert befehl</code></div><div class="legende-text">dasselbe ohne <code>env</code>, direkt in der Shell <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>env -i befehl</code></div><div class="legende-text"><code>befehl</code> mit leerer Umgebung starten <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>printenv NAME</code></div><div class="legende-text">den Wert einer Umgebungsvariablen ausgeben; der Name steht ohne <code>$</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>unset -v name</code>, <code>unset -f name</code></div><div class="legende-text">ausdrücklich eine Variable bzw. eine Funktion entfernen <span class="merker-plus">Plus</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">env ziel=Hamburg bash -c 'echo $ziel'</span></span>
+<span class="t-zeile t-aus">Hamburg</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo Danach: $ziel</span></span>
+<span class="t-zeile t-aus">Danach:</span></code></pre></div>
+<p><code>env</code> startet die neue Bash mit der zusätzlichen Variablen <code>ziel</code>. In der eigenen Shell existiert <code>ziel</code> nicht; sie galt nur für diesen einen Aufruf.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>export</code> gibt eine Variable an Kindprozesse weiter, und zwar nur nach unten. <code>env</code> zeigt die Umgebung, <code>set</code> alle Variablen und Funktionen, <code>unset name</code> löscht.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-formen-ergaenzung">Weitere Formen <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Form</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>export -n name</code></div><div class="legende-text">den Export zurücknehmen; die Variable bleibt als Shell-Variable bestehen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>set -o name</code>, <code>set +o name</code></div><div class="legende-text">eine Shell-Option ein- bzw. ausschalten, etwa <code>noclobber</code> (Lernziel 103.4) <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>set -e</code></div><div class="legende-text">ein Skript beim ersten Fehler abbrechen (<a href="a105_lt_02-einfache-skripte-schreiben.html#schleifen-ergaenzung">105.2 › Ergänzung</a>) <span class="merker-erg">Ergänzung</span></div></div></div>
+</section><h2 id="path" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Wie die Shell einen Befehl findet: <code>PATH</code>, <code>type</code>, <code>which</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 5 im <a href="#gesamtbild">Gesamtbild</a>: Die Zeile ist zerlegt, die Variablen sind ersetzt; jetzt sucht die Shell den Befehl zum ersten Wort. Labor-Gang: <a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Übungen 103.1.04 und 103.1.05</a>.</p>
+<p><strong>Kurz vorweg.</strong> Die Shell stellt zu jedem Namen Fragen, immer in derselben Reihenfolge. Enthält er einen <code>/</code>, nimmt sie genau diese Datei. Sonst gewinnt ein Builtin, danach ein Pfad, den sie sich schon gemerkt hat, zuletzt der erste Treffer im PATH. Mit <code>type name</code> siehst du, was sie nimmt; <code>which</code> kennt nur den PATH.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name mit <code>/</code>, etwa <code>./hallo</code></td>
+<td><strong>Pfad</strong> zu einer Datei</td>
+<td>die Shell nimmt genau diese Datei, ohne Suche</td>
+<td>ja, du tippst ihn so</td>
+</tr>
+<tr>
+<td>Builtin, etwa <code>echo</code>, <code>cd</code></td>
+<td><strong>Befehl</strong> in der Shell selbst</td>
+<td>gewinnt vor jeder Datei gleichen Namens</td>
+<td>nein</td>
+</tr>
+<tr>
+<td>Hash-Tabelle</td>
+<td><strong>Liste</strong> im Arbeitsspeicher der Bash</td>
+<td>merkt sich, wo ein Programm lag</td>
+<td>nein, sie füllt sich von selbst</td>
+</tr>
+<tr>
+<td><code>PATH</code></td>
+<td><strong>Einstellung</strong>, eine Umgebungsvariable</td>
+<td>Verzeichnisse, von links nach rechts durchsucht</td>
+<td>ja: <code>PATH=$PATH:…</code></td>
+</tr>
+<tr>
+<td><code>type</code>, <code>which</code></td>
+<td><strong>Befehle</strong></td>
+<td>fragen die Shell bzw. nur den PATH</td>
+<td>nein, du rufst sie auf</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="schema">
+<svg viewBox="0 0 680 342" role="img" aria-label="Die Shell stellt zu einem Namen der Reihe nach vier Fragen. Erstens: Enthält er einen Schrägstrich? Dann nimmt sie genau diese Datei, etwa ./hallo. Zweitens: Ist er ein Builtin? Dann führt die Bash ihn selbst aus, etwa echo. Drittens: Hat sie sich den Pfad schon gemerkt? Dann nimmt sie diese Datei, etwa hallo is hashed. Viertens: Liegt er in einem PATH-Verzeichnis, von links gesucht? Dann startet der erste Treffer als Kindprozess, etwa /usr/bin/sort. Trifft keine Frage zu, meldet sie command not found. type fragt die ganze Kette ab, which nur die PATH-Suche.">
+<defs><marker id="pfeil1031path" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g fill="none" stroke-width="1.5">
+<rect x="150" y="30" width="180" height="36" rx="4" stroke="#5E6A80"/>
+<rect x="150" y="90" width="180" height="36" rx="4" stroke="#5E6A80"/>
+<rect x="150" y="150" width="180" height="36" rx="4" stroke="#5E6A80"/>
+<rect x="150" y="210" width="180" height="36" rx="4" stroke="#7FC8A9" stroke-width="2"/>
+<rect x="410" y="24" width="240" height="48" rx="4" stroke="#5E6A80"/>
+<rect x="410" y="84" width="240" height="48" rx="4" stroke="#5E6A80"/>
+<rect x="410" y="144" width="240" height="48" rx="4" stroke="#5E6A80"/>
+<rect x="410" y="204" width="240" height="48" rx="4" stroke="#5E6A80"/>
+<rect x="150" y="270" width="240" height="30" rx="4" stroke="#5E6A80"/>
+<rect x="20" y="125" width="76" height="26" rx="4" stroke="#E9AE93" stroke-width="2"/>
+<rect x="430" y="276" width="76" height="26" rx="4" stroke="#E9AE93" stroke-width="2"/>
+</g>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="240" y="52">Name mit / ?</text>
+<text x="240" y="112">ein Builtin?</text>
+<text x="240" y="172">schon gemerkt?</text>
+<text x="240" y="232">im PATH, von links?</text>
+<text x="530" y="43">genau diese Datei</text>
+<text x="530" y="103">die Bash führt es selbst aus</text>
+<text x="530" y="163">diese Datei, ohne neue Suche</text>
+<text x="530" y="223">erster Treffer, startet als Kind</text>
+</g>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#C4CAD9">
+<text x="530" y="62">./hallo</text>
+<text x="530" y="122">echo is a shell builtin</text>
+<text x="530" y="182">hallo is hashed (…)</text>
+<text x="530" y="242">/usr/bin/sort</text>
+<text x="270" y="290" fill="#E8EDF5">bash: hallo: command not found</text>
+</g>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="58" y="142">type</text>
+<text x="468" y="293">which</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="355" y="42">ja</text>
+<text x="355" y="102">ja</text>
+<text x="355" y="162">ja</text>
+<text x="355" y="222">ja</text>
+<text x="248" y="82">nein</text>
+<text x="248" y="142">nein</text>
+<text x="248" y="202">nein</text>
+<text x="248" y="262">nein</text>
+<text x="20" y="168">fragt die</text>
+<text x="20" y="182">ganze Kette</text>
+<text x="514" y="293">nur diese Frage</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none">
+<path d="M146,32 H124 V244 H146"/>
+<line x1="96" y1="138" x2="124" y2="138"/>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1031path)">
+<line x1="330" y1="48" x2="407" y2="48"/>
+<line x1="330" y1="108" x2="407" y2="108"/>
+<line x1="330" y1="168" x2="407" y2="168"/>
+<line x1="330" y1="228" x2="407" y2="228"/>
+<line x1="240" y1="66" x2="240" y2="87"/>
+<line x1="240" y1="126" x2="240" y2="147"/>
+<line x1="240" y1="186" x2="240" y2="207"/>
+<line x1="240" y1="246" x2="240" y2="267"/>
+<line x1="440" y1="276" x2="334" y2="242"/>
+</g>
+<text x="340" y="330" font-family="sans-serif" font-size="11" font-style="italic" text-anchor="middle" fill="#C4CAD9">type kennt die ganze Kette, which nur die letzte Frage.</text>
+</svg>
+<figcaption>Die Suche in Schritt 5 als Kette von Fragen; die Beispiele stammen aus den Kästen dieses Abschnitts. Grün: PATH, die Einstellung, die du änderst. Rot: die Befehle, mit denen du nachfragst. Grau: was die Shell prüft und findet.</figcaption>
+</figure>
+
+<p><strong>Handgriffe:</strong></p>
+<ol>
+<li>Den Befehl ohne Pfad tippen, etwa <code>uname</code>; die Suche läuft von selbst.</li>
+<li>Meldet die Shell <code>command not found</code> oder läuft etwas anderes als erwartet: <code>type name</code> fragen.</li>
+<li>Ein eigenes Skript im aktuellen Verzeichnis mit <code>./name</code> starten. Soll es ohne Pfad laufen, gehört sein Verzeichnis in den PATH.</li>
+</ol>
+<p>Welche Verzeichnisse die Shell durchsucht, steht in der Variablen <strong>PATH</strong>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $PATH</span></span>
+<span class="t-zeile t-aus">/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games</span></code></pre></div>
+<p>Die Verzeichnisse sind durch <strong>Doppelpunkte</strong> getrennt. Die Shell durchsucht sie von links nach rechts und startet das erste Programm, dessen Name passt; <code>uname</code> findet sie in <code>/usr/bin</code>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong>PATH</strong> ist eine Umgebungsvariable mit einer Liste von Verzeichnissen, getrennt durch Doppelpunkte. Steht ein Befehl ohne Pfad da, sucht die Shell ihn in diesen Verzeichnissen, von links nach rechts. Der erste Treffer gewinnt.</p>
+</blockquote>
+<h3 id="ausserhalb">Befehle außerhalb des PATH aufrufen</h3>
+<p>Ein <strong>Skript (script)</strong> ist eine Textdatei mit Befehlen, die man wie ein Programm starten kann (<a href="a105_lt_02-einfache-skripte-schreiben.html#starten">105.2 › Starten</a>). Das Skript <code>hallo</code> liegt im Arbeitsverzeichnis, das nicht im PATH steht:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">hallo</span></span>
+<span class="t-zeile t-aus">bash: hallo: command not found</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./hallo</span></span>
+<span class="t-zeile t-aus">Hallo, ich bin das Skript hallo.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">$HOME/lerntext101/hallo</span></span>
+<span class="t-zeile t-aus">Hallo, ich bin das Skript hallo.</span></code></pre></div>
+<ol>
+<li>Ohne Pfad sucht die Shell <code>hallo</code> nur in den PATH-Verzeichnissen; dass die Datei im Arbeitsverzeichnis liegt, spielt keine Rolle.</li>
+<li><code>./hallo</code> ist ein Pfad: <code>.</code> steht für das aktuelle Verzeichnis. Enthält ein Befehl einen Schrägstrich <code>/</code>, nimmt die Shell genau diese Datei.</li>
+<li>Der absolute Pfad funktioniert von jedem Verzeichnis aus.</li>
+</ol>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>command not found</code> heißt: In keinem PATH-Verzeichnis gibt es ein Programm dieses Namens. Das Programm kann trotzdem existieren. Ein Skript im aktuellen Verzeichnis startet man mit <code>./skript</code>.</p>
+</blockquote>
+<h3 id="path-erweitern">PATH erweitern</h3>
+<p>Soll die Shell auch in einem weiteren Verzeichnis suchen, hängt man es an PATH an. Den alten Wert nimmt man dabei mit, sonst fehlen alle anderen Verzeichnisse:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">PATH=$PATH:$HOME/lerntext101</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $PATH</span></span>
+<span class="t-zeile t-aus">/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/anna/lerntext101</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">hallo</span></span>
+<span class="t-zeile t-aus">Hallo, ich bin das Skript hallo.</span></code></pre></div>
+<p>Rechts vom <code>=</code> setzt die Shell für <code>$PATH</code> den alten Wert ein und für <code>$HOME</code> das Home-Verzeichnis. Neu ist nur der letzte Eintrag; jetzt findet die Shell <code>hallo</code> ohne Pfad. <code>PATH</code> ist schon exportiert, Kindprozesse bekommen den neuen Wert also mit. Er gilt, bis die Shell endet. Vorn angehängt (<code>PATH=$HOME/bin:$PATH</code>), wird das Verzeichnis zuerst durchsucht.</p>
+<h3 id="type">Builtin oder Datei: <code>type</code> und <code>which</code></h3>
+<p>Manche Befehle sind in die Shell eingebaut, etwa <code>echo</code>, <code>pwd</code>, <code>export</code> und <code>cd</code>, das in ein anderes Verzeichnis wechselt.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>Builtin (shell builtin)</strong> ist ein Befehl, den die Shell selbst ausführt. Es gibt dafür keine Programmdatei; die Shell sucht ihn deshalb nicht im PATH.</p>
+</blockquote>
+<p><strong><code>type</code></strong> fragt die Shell, was hinter einem Namen steckt. <strong><code>which</code></strong> sucht nur in den PATH-Verzeichnissen nach einer Datei dieses Namens:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">type sort</span></span>
+<span class="t-zeile t-aus">sort is /usr/bin/sort</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">which sort</span></span>
+<span class="t-zeile t-aus">/usr/bin/sort</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">type echo</span></span>
+<span class="t-zeile t-aus">echo is a shell builtin</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">which echo</span></span>
+<span class="t-zeile t-aus">/usr/bin/echo</span></code></pre></div>
+<ol>
+<li><code>sort</code> sortiert Textzeilen (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#wc-sort-uniq">103.2 › sort</a>). Es ist eine Programmdatei; <code>type</code> und <code>which</code> nennen ihren Pfad.</li>
+<li><code>echo</code> ist ein Builtin; genau das nimmt die Shell, wenn du <code>echo</code> tippst.</li>
+<li><code>which</code> findet trotzdem <code>/usr/bin/echo</code>. Diese Datei gibt es, aber die Shell benutzt sie nicht; <code>which</code> weiß nichts von Builtins.</li>
+</ol>
+<p>Bei einem Befehl, den es nur als Builtin gibt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">type cd</span></span>
+<span class="t-zeile t-aus">cd is a shell builtin</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">which cd || echo nicht gefunden</span></span>
+<span class="t-zeile t-aus">nicht gefunden</span></code></pre></div>
+<p><code>which cd</code> findet nichts und meldet den Rückgabewert 1, deshalb läuft das <code>echo</code> hinter <code>||</code>.</p>
+<p>Die Bash merkt sich in einer <strong>Hash-Tabelle (hash table)</strong>, wo sie ein Programm gefunden hat, und sucht beim nächsten Aufruf nicht neu. <code>type</code> meldet so einen Eintrag als „hashed“:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">type hallo</span></span>
+<span class="t-zeile t-aus">hallo is hashed (/home/anna/lerntext101/hallo)</span></code></pre></div>
+<p>Die Hash-Tabelle gehört zur laufenden Shell; jede neue Shell beginnt mit einer leeren.</p>
+<p>Dazu kommen <code>type -t</code>, <code>type -a</code>, <code>which -a</code>: <code>-t</code> kürzt die Antwort auf ein Wort, <code>-a</code> zeigt alle Treffer statt nur des ersten:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">type -t echo</span></span>
+<span class="t-zeile t-aus">builtin</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">type -t sort</span></span>
+<span class="t-zeile t-aus">file</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">type -a sort</span></span>
+<span class="t-zeile t-aus">sort is /usr/bin/sort</span>
+<span class="t-zeile t-aus">sort is /bin/sort</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">which -a sort</span></span>
+<span class="t-zeile t-aus">/usr/bin/sort</span>
+<span class="t-zeile t-aus">/bin/sort</span></code></pre></div>
+<p><code>type -t</code> meldet <code>builtin</code> oder <code>file</code>. Bei <code>-a</code> steht <code>sort</code> scheinbar zweimal da, in <code>/usr/bin</code> und in <code>/bin</code>. Auf heutigen Systemen ist <code>/bin</code> aber nur ein Verweis auf <code>/usr/bin</code>, ein symbolischer Link (<a href="a104_lt_06-harte-und-symbolische-links.html#systemverwaltung">104.6 › Systemverwaltung</a>). Weil beide im PATH stehen, findet die Suche dieselbe Datei zweimal.</p>
+<div class="legende"><div class="legende-kopf"><span>Befehl</span><span>beantwortet</span></div><div class="legende-zeile"><div class="legende-ding"><code>type name</code></div><div class="legende-text">Was ist das? Builtin oder Datei, mit Pfad</div></div><div class="legende-zeile"><div class="legende-ding"><code>which name</code></div><div class="legende-text">Welche Datei im PATH hat diesen Namen? Kennt keine Builtins</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>… is hashed (pfad)</code></div><div class="legende-text">Die Bash hat sich den Pfad gemerkt <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>type -t name</code></div><div class="legende-text">nur die Art als ein Wort: <code>builtin</code>, <code>file</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>type -a name</code></div><div class="legende-text">alle Treffer, nicht nur den ersten <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>which -a name</code></div><div class="legende-text">alle passenden Dateien im PATH, nicht nur die erste <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>which</code> ist kein Ersatz für <code>type</code>. Es findet nur Dateien im PATH. Ob die Shell wirklich diese Datei nimmt, sagt nur <code>type</code>.</p>
+</blockquote>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Builtins führt die Shell selbst aus, alles andere sucht sie im PATH, von links nach rechts. <code>./name</code> oder ein Pfad umgeht den PATH. <code>type</code> fragt die Shell, <code>which</code> nur den PATH.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="die-ganze-suchreihenfolge-ergaenzung">Die ganze Suchreihenfolge <span class="merker-erg">Ergänzung</span></h3>
+<p>Vor dem Builtin fragt die Bash noch: Alias? Schlüsselwort? Funktion? Ein <strong>Alias</strong> ist ein Kurzname für einen längeren Befehl (<a href="a105_lt_01-die-shell-umgebung-anpassen.html#alias">105.1 › Aliase</a>), ein <strong>Schlüsselwort (keyword)</strong> ein Teil der Shell-Sprache wie <code>if</code>. Die Nummern im Schema sind diese Fragen, nicht die Schritte des Gesamtbilds; Pfad mit <code>/</code> und gemerkter Pfad fehlen darin.</p>
+<figure class="schema">
+<svg viewBox="0 0 660 250" role="img" aria-label="Die Shell stellt zu einem Befehlsnamen fünf Fragen: Alias, Schlüsselwort, Funktion, Builtin, zuletzt die Suche in den PATH-Verzeichnissen; trifft keine zu, meldet sie command not found." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pf1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#9fc4ff"/></marker></defs>
+<text x="330" y="26" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#e8eefc">Eingabe: sort</text>
+<rect x="24" y="52" width="104" height="48" rx="8" fill="none" stroke="#9fc4ff" stroke-width="1.6"/>
+<text x="76" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#e8eefc">1 Alias</text>
+<text x="76" y="91" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#9fc4ff">nein</text>
+<rect x="152" y="52" width="104" height="48" rx="8" fill="none" stroke="#9fc4ff" stroke-width="1.6"/>
+<text x="204" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#e8eefc">2 Keyword</text>
+<text x="204" y="91" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#9fc4ff">nein</text>
+<rect x="280" y="52" width="104" height="48" rx="8" fill="none" stroke="#9fc4ff" stroke-width="1.6"/>
+<text x="332" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#e8eefc">3 Funktion</text>
+<text x="332" y="91" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#9fc4ff">nein</text>
+<rect x="408" y="52" width="104" height="48" rx="8" fill="none" stroke="#9fc4ff" stroke-width="1.6"/>
+<text x="460" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#e8eefc">4 Builtin</text>
+<text x="460" y="91" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#9fc4ff">nein</text>
+<rect x="536" y="52" width="104" height="48" rx="8" fill="none" stroke="#ffd98a" stroke-width="2.2"/>
+<text x="588" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ffe9b8">5 PATH</text>
+<text x="588" y="91" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#ffd98a">Treffer</text>
+<path d="M128 76 L150 76 M256 76 L278 76 M384 76 L406 76 M512 76 L534 76" stroke="#9fc4ff" stroke-width="1.8" marker-end="url(#pf1)"/>
+<text x="330" y="140" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#e8eefc">PATH wird von links nach rechts durchsucht:</text>
+<text x="330" y="164" text-anchor="middle" font-family="monospace" font-size="12" fill="#9fc4ff">/usr/local/bin : /usr/bin : /bin : /usr/local/games : /usr/games</text>
+<text x="330" y="192" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#e8eefc">Der erste Treffer gewinnt: <tspan font-family="monospace">/usr/bin/sort</tspan></text>
+<text x="330" y="222" text-anchor="middle" font-family="sans-serif" font-size="12" font-style="italic" fill="#9fc4ff">Keine Frage trifft zu: command not found</text>
+</svg>
+<figcaption>Fünf Fragen, und erst die letzte schaut auf die Festplatte.</figcaption>
+</figure>
+
+<p><code>type -t</code> meldet diese Arten als <code>alias</code>, <code>keyword</code> und <code>function</code>. Die Hash-Tabelle leert <code>hash -r</code>; <code>hash -d name</code> entfernt nur einen Eintrag.</p>
+</section><h2 id="history" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Der Befehlsverlauf: <code>history</code> und <code>.bash_history</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte 2 und 8 im <a href="#gesamtbild">Gesamtbild</a>: Nach Enter nimmt die Bash jede Zeile in den Verlauf auf; wenn die Shell endet, schreibt sie ihn in eine Datei. Labor-Gang: <a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Übung 103.1.08</a>.</p>
+<p><strong>Kurz vorweg.</strong> Der <strong>Verlauf (history)</strong> liegt an zwei Orten: als Liste im Arbeitsspeicher und als Datei <code>~/.bash_history</code> auf der Platte. Beim Start liest die Bash die Datei ein, beim Ende schreibt sie die Liste zurück, beides von selbst. Du tippst nur <code>history</code>, ↑, <code>!!</code> oder Strg+R; speichern musst du nichts.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verlauf</td>
+<td><strong>Liste</strong> im Arbeitsspeicher der Bash</td>
+<td>nimmt nach Enter jede Zeile auf (Schritt 2)</td>
+<td>nein, das passiert von selbst</td>
+</tr>
+<tr>
+<td><code>~/.bash_history</code></td>
+<td><strong>Datei</strong> im Home-Verzeichnis</td>
+<td>hält den Verlauf über das Ende der Shell hinaus (Schritt 8)</td>
+<td>nein, das passiert von selbst</td>
+</tr>
+<tr>
+<td><code>HISTFILE</code>, <code>HISTSIZE</code>, <code>HISTFILESIZE</code></td>
+<td><strong>Einstellungen</strong>, Variablen der Bash</td>
+<td>Pfad der Datei; wie viel Liste und Datei behalten</td>
+<td>selten; die Vorgaben passen meist</td>
+</tr>
+<tr>
+<td><code>history</code>, ↑, ↓, <code>!!</code>, <code>!n</code>, Strg+R</td>
+<td><strong>Befehle und Tasten</strong></td>
+<td>zeigen und holen Einträge aus der Liste</td>
+<td>nein, du benutzt sie</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="schema">
+<svg viewBox="0 0 680 262" role="img" aria-label="Der Verlauf liegt an zwei Orten. Links die Liste im Arbeitsspeicher: Jede Zeile kommt nach Enter hinein, Schritt 2. Rechts die Datei ~/.bash_history auf der Platte. Beim Ende der Shell, Schritt 8, schreibt die Bash die Liste in die Datei; beim Start liest sie die Datei ein. Beides passiert von selbst. history, die Pfeiltasten, !!, !n und Strg+R zeigen und holen Einträge aus der Liste. Bei einem Absturz fällt das Schreiben aus; die Zeilen dieser Sitzung fehlen dann in der Datei.">
+<defs><marker id="pfeil1031verlauf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g fill="none" stroke-width="1.5">
+<rect x="30" y="60" width="210" height="60" rx="6" stroke="#5E6A80"/>
+<rect x="440" y="60" width="210" height="60" rx="6" stroke="#5E6A80"/>
+<rect x="30" y="170" width="210" height="34" rx="4" stroke="#E9AE93" stroke-width="2"/>
+</g>
+<g text-anchor="middle" fill="#E8EDF5">
+<text x="135" y="85" font-family="sans-serif" font-size="13" font-weight="700">Verlauf</text>
+<text x="545" y="85" font-family="monospace" font-size="13">~/.bash_history</text>
+<text x="135" y="192" font-family="monospace" font-size="12">history ↑ ↓ !! !n Strg+R</text>
+</g>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#C4CAD9">
+<text x="135" y="105">Liste im Arbeitsspeicher</text>
+<text x="545" y="105">Datei auf der Platte</text>
+<text x="135" y="24">jede Zeile nach Enter (Schritt 2)</text>
+<text x="340" y="66">Ende (Schritt 8): schreiben</text>
+<text x="340" y="124">Start der Bash: einlesen</text>
+<text x="340" y="150">beides von selbst</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9">
+<text x="143" y="150">zeigen, holen</text>
+<text x="440" y="150">Absturz: Das Schreiben fällt aus,</text>
+<text x="440" y="164">die Zeilen dieser Sitzung fehlen.</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1031verlauf)">
+<line x1="135" y1="30" x2="135" y2="57"/>
+<line x1="242" y1="74" x2="437" y2="74"/>
+<line x1="438" y1="106" x2="243" y2="106"/>
+<line x1="135" y1="122" x2="135" y2="167"/>
+</g>
+<text x="340" y="240" font-family="sans-serif" font-size="11" font-style="italic" text-anchor="middle" fill="#C4CAD9">Speichern musst du nichts. Nur ein ordentliches Ende schreibt die Datei.</text>
+</svg>
+<figcaption>Zwei Orte, zwei Pfeile, die die Bash von selbst bedient. Rot: was du tippst, um den Verlauf zu benutzen. Grau: die Liste und die Datei.</figcaption>
+</figure>
+
+<p><code>~/.bash_history</code>, <code>/home/BENUTZER/.bash_history</code> und der Wert von <code>$HISTFILE</code> meinen dieselbe Datei; du tippst <code>~/.bash_history</code>.</p>
+<p>Mit der Pfeiltaste ↑ holst du den vorigen Befehl zurück, mit ↓ geht es wieder vorwärts. Vor Enter kannst du ihn ändern: mit ← und → an die Stelle gehen, Zeichen löschen, neue tippen.</p>
+<p><strong><code>history</code></strong> zeigt den Verlauf nummeriert an. Der Verlauf gehört zur interaktiven Shell, in die du tippst; die Sitzung steht deshalb als Abschrift des Bildschirms da, begonnen in einem frisch geöffneten Terminal:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">$ uname -r
+6.8.0-149-generic
+$ pwd
+/home/anna
+$ history
+    1  uname -r
+    2  pwd
+    3  history
+</pre></div>
+<p>Über die Nummer lässt sich ein Befehl erneut ausführen. Die Bash zeigt den Befehl, den sie aus dem Verlauf holt, und führt ihn dann aus:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">$ !2
+pwd
+/home/anna
+$ !!
+pwd
+/home/anna
+</pre></div>
+<p><code>!2</code> holt Eintrag Nummer 2, also <code>pwd</code>. <code>!!</code> wiederholt den letzten Befehl, und der war gerade wieder <code>pwd</code>.</p>
+<p><strong>Strg+R</strong> sucht rückwärts im Verlauf: Du tippst ein Stück des Befehls, die Bash zeigt den letzten passenden. Nach Strg+R und <code>un</code> steht da:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">(reverse-i-search)`un': uname -r
+</pre></div>
+<p>Enter führt den Befehl aus, ein weiteres Strg+R springt zum nächstälteren Treffer.</p>
+<div class="legende"><div class="legende-kopf"><span>Eingabe</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding">↑ / ↓</div><div class="legende-text">voriger / nächster Befehl aus dem Verlauf; vor Enter änderbar</div></div><div class="legende-zeile"><div class="legende-ding"><code>history</code></div><div class="legende-text">den Verlauf nummeriert anzeigen</div></div><div class="legende-zeile"><div class="legende-ding"><code>!!</code></div><div class="legende-text">den letzten Befehl wiederholen</div></div><div class="legende-zeile"><div class="legende-ding"><code>!n</code></div><div class="legende-text">Befehl Nummer <code>n</code> wiederholen</div></div><div class="legende-zeile"><div class="legende-ding">Strg+R</div><div class="legende-text">rückwärts im Verlauf suchen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>history n</code></div><div class="legende-text">nur die letzten <code>n</code> Einträge anzeigen <span class="merker-plus">Plus</span></div></div></div>
+<h3 id="bash-history">Die Verlaufsdatei <code>.bash_history</code></h3>
+<p>In die Datei <strong><code>~/.bash_history</code></strong> schreibt die Bash den Verlauf erst, wenn die Shell <strong>endet</strong>, ob mit dem Befehl <code>exit</code> oder durch Schließen des Fensters. Beim nächsten Start liest sie die Datei wieder ein. Der Punkt am Anfang des Namens macht die Datei <strong>versteckt</strong>: Eine einfache Dateiliste zeigt sie nicht (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › ls</a>).</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>~/.bash_history</code></strong> ist die Verlaufsdatei der Bash im Home-Verzeichnis. Die Bash schreibt sie, wenn die Shell endet, und liest sie beim Start.</p>
+</blockquote>
+<p>Drei Variablen steuern den Verlauf; hier ihre Werte, wie Debian sie vorgibt:</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">$ echo $HISTFILE $HISTSIZE $HISTFILESIZE
+/home/anna/.bash_history 1000 2000
+</pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Variable</span><span>Bedeutung</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>HISTFILE</code></div><div class="legende-text">Pfad der Verlaufsdatei <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>HISTSIZE</code></div><div class="legende-text">wie viele Befehle im <strong>Arbeitsspeicher</strong> bleiben <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>HISTFILESIZE</code></div><div class="legende-text">wie viele Zeilen die <strong>Datei</strong> behält <span class="merker-plus">Plus</span></div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Endet die Shell nicht ordentlich, etwa durch einen Absturz oder Stromausfall, fehlen die Befehle dieser Sitzung in <code>~/.bash_history</code>. Ein geschlossenes Fenster oder eine abgerissene Verbindung zählt nicht dazu: Dann speichert die Bash noch.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="verlauf-steuern-ergaenzung">Verlauf steuern <span class="merker-erg">Ergänzung</span></h3>
+<p><code>HISTCONTROL</code> legt fest, was nicht in den Verlauf kommt: <code>ignorespace</code> lässt Befehle mit Leerzeichen am Anfang weg, <code>ignoredups</code> direkte Wiederholungen, <code>ignoreboth</code> beides.</p>
+</section><h2 id="man" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Hilfe im System: <code>man</code></span></h2>
+<p><strong>Wo wir stehen.</strong> <code>man</code> gehört zu keinem Schritt im <a href="#gesamtbild">Gesamtbild</a>: Es ist die Hilfe daneben.</p>
+<p><strong>Kurz vorweg.</strong> Die Handbuchseiten liegen als Dateien auf der Platte, sortiert in nummerierte Sektionen. <code>man</code> holt eine Seite und zeigt sie im Pager <code>less</code>; kennst du den Namen nicht, findet ihn <code>apropos</code>. Du tippst <code>man name</code>, bei doppeltem Namen <code>man 5 name</code>, und <code>q</code> zum Beenden.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manpage</td>
+<td><strong>Datei</strong> auf der Platte, eine Seite je Befehl oder Datei</td>
+<td>kommt mit dem Programm ins System</td>
+</tr>
+<tr>
+<td>Sektion</td>
+<td><strong>Nummer</strong> von 1 bis 8</td>
+<td>trennt gleiche Namen: den Befehl <code>passwd</code> (1) und die Datei <code>/etc/passwd</code> (5)</td>
+</tr>
+<tr>
+<td><code>man</code></td>
+<td><strong>Befehl</strong></td>
+<td>sucht die Seite und startet den Pager</td>
+</tr>
+<tr>
+<td><code>less</code></td>
+<td><strong>bestimmtes Programm</strong>, ein Pager</td>
+<td>zeigt die Seite bildschirmweise</td>
+</tr>
+<tr>
+<td><code>apropos</code></td>
+<td><strong>Befehl</strong></td>
+<td>sucht ein Stichwort in den NAME-Zeilen aller Seiten</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>man</code></strong> zeigt die Handbuchseite (<em>manual page</em>, kurz <strong>Manpage</strong>) eines Befehls, etwa <code>man uname</code>. Sie wird mit dem Programm installiert und passt deshalb genau zur Version auf diesem Rechner. Jede Manpage ist gleich aufgebaut:</p>
+<div class="legende"><div class="legende-kopf"><span>Abschnitt</span><span>Inhalt</span></div><div class="legende-zeile"><div class="legende-ding">NAME</div><div class="legende-text">Name und eine Zeile Beschreibung</div></div><div class="legende-zeile"><div class="legende-ding">SYNOPSIS</div><div class="legende-text">wie der Aufruf aussieht</div></div><div class="legende-zeile"><div class="legende-ding">DESCRIPTION</div><div class="legende-text">was der Befehl tut, meist mit allen Optionen</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">SEE ALSO</div><div class="legende-text">verwandte Seiten <span class="merker-plus">Plus</span></div></div></div>
+<p>Der Anfang der Seite zum Paketwerkzeug <code>apt</code> (<a href="a102_lt_04-debian-paketverwaltung-verwenden.html#apt">102.4 › apt</a>):</p>
+<div class="outwrap"><div class="outbar">Ausgabe</div><pre class="out">APT(8)                               APT                              APT(8)
+
+NAME
+       apt - command-line interface
+
+SYNOPSIS
+       apt [-h] [-o=config_string] [-c=config_file] [-t=target_release]
+           [-a=architecture] {list | search | show | update |
+           install pkg [{=pkg_version_number | /target_release}]...  |
+…
+</pre></div>
+<p>In der SYNOPSIS heißt <code>[ ]</code> „darf fehlen“, <code>…</code> „darf sich wiederholen“ und <code>{a | b}</code> „eines davon“. <code>apt</code> erwartet also einen der Befehle <code>list</code>, <code>search</code>, <code>install</code> und so weiter; davor dürfen Optionen stehen.</p>
+<p><code>man</code> zeigt die Seite in einem <strong>Pager (pager)</strong>, einem Programm, das langen Text bildschirmweise anzeigt; meist ist das <code>less</code> (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#ansehen">103.2 › less</a>):</p>
+<div class="legende"><div class="legende-kopf"><span>Taste</span><span>Wirkung</span></div><div class="legende-zeile"><div class="legende-ding">↑ / ↓</div><div class="legende-text">eine Zeile zurück / vor</div></div><div class="legende-zeile"><div class="legende-ding"><code>q</code></div><div class="legende-text">den Pager beenden (<em>quit</em>)</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>/wort</code> Enter</div><div class="legende-text">vorwärts nach <code>wort</code> suchen; <code>n</code> springt zum nächsten Treffer <span class="merker-plus">Plus</span></div></div></div>
+<p>Kürzer und ohne Pager hilft <strong><code>befehl --help</code></strong>: Die meisten Programme geben damit eine Kurzhilfe aus.</p>
+<h3 id="sektionen">Sektionen</h3>
+<p>Die <code>8</code> in <code>APT(8)</code> ist die <strong>Sektion (section)</strong>. Das Handbuch ist in nummerierte Teile geteilt, weil derselbe Name mehrfach vorkommen kann: Es gibt den Befehl <code>passwd</code>, mit dem man sein Passwort ändert, und die Datei <code>/etc/passwd</code>, in der die Benutzer stehen. Nicht verwechseln: Ein Abschnitt wie NAME ist ein Teil einer Seite, eine Sektion ein Teil des ganzen Handbuchs.</p>
+<div class="legende"><div class="legende-kopf"><span>Sektion</span><span>Inhalt</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding">1</div><div class="legende-text">Befehle für alle Benutzer <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">2</div><div class="legende-text">Systemaufrufe: Funktionen, die der Kernel Programmen anbietet <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">3</div><div class="legende-text">Funktionen aus Programmbibliotheken <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">4</div><div class="legende-text">Gerätedateien unter <code>/dev</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">5</div><div class="legende-text">Dateiformate und Konfigurationsdateien <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">6</div><div class="legende-text">Spiele <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">7</div><div class="legende-text">Verschiedenes: Überblicke und Konventionen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">8</div><div class="legende-text">Befehle zur Systemverwaltung, meist für root <span class="merker-plus">Plus</span></div></div></div>
+<p><code>man passwd</code> zeigt den Befehl aus Sektion 1; die Seite zur Datei holt <code>man 5 passwd</code>. Die Sektion begegnet dir in drei Schreibweisen:</p>
+<div class="legende"><div class="legende-kopf"><span>Schreibweise</span><span>wann du sie brauchst</span></div><div class="legende-zeile"><div class="legende-ding"><code>APT(8)</code>, <code>passwd(5)</code></div><div class="legende-text">im Kopf einer Seite, unter SEE ALSO und in Texten</div></div><div class="legende-zeile"><div class="legende-ding"><code>uname (1)</code></div><div class="legende-text">mit Leerzeichen: so listet <code>apropos</code> seine Treffer</div></div><div class="legende-zeile"><div class="legende-ding"><code>man 8 apt</code>, <code>man 5 passwd</code></div><div class="legende-text">zum Tippen: erst die Nummer, dann der Name, ohne Klammern</div></div></div>
+<p>Alle meinen eine Seite in einer bestimmten Sektion. Du tippst <code>man 5 passwd</code>, nie <code>man passwd(5)</code>.</p>
+<p>Den Namen eines Befehls findet <strong><code>apropos</code></strong>: Es durchsucht die NAME-Zeilen aller Manpages nach einem Stichwort.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">apropos 'system information'</span></span>
+<span class="t-zeile t-aus">dumpe2fs (8)         - dump ext2/ext3/ext4 file system information</span>
+<span class="t-zeile t-aus">sysinfo (2)          - return system information</span>
+<span class="t-zeile t-aus">uname (1)            - print system information</span></code></pre></div>
+<p>Jeder Treffer nennt Name, Sektion und Beschreibung. Ein Stichwort trifft oft Seiten mehrerer Sektionen; gesucht war ein Befehl, also Sektion 1: <code>uname</code>.</p>
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-hilfen-ergaenzung">Weitere Hilfen <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Aufruf</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>help name</code></div><div class="legende-text">Hilfe zu einem Builtin; Builtins haben oft keine eigene Manpage <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>man -k stichwort</code></div><div class="legende-text">dasselbe wie <code>apropos stichwort</code> <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>whatis name</code> (= <code>man -f name</code>)</div><div class="legende-text">die NAME-Zeilen aller Seiten dieses Namens, mit Sektion <span class="merker-erg">Ergänzung</span></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">whatis passwd</span></span>
+<span class="t-zeile t-aus">passwd (5)           - the password file</span>
+<span class="t-zeile t-aus">passwd (1ssl)        - OpenSSL application commands</span>
+<span class="t-zeile t-aus">passwd (1)           - change user password</span></code></pre></div>
+<p><code>whatis</code> zeigt die Datei in Sektion 5 und zwei Befehle in Sektion 1; <code>1ssl</code> ist eine Unterabteilung für die Befehle von OpenSSL.</p>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Leerzeichen um das Gleichheitszeichen.</strong> — <code>kurs = LPIC1</code> scheitert; die Shell hält <code>kurs</code> für einen Befehl.</li>
+<li><strong><code>$</code> beim Anlegen oder bei <code>unset</code>.</strong> — <code>unset $kurs</code> übergibt den Wert, nicht den Namen.</li>
+<li><strong>Variable ohne <code>$</code> ausgeben.</strong> — <code>echo kurs</code> gibt das Wort aus, nicht den Wert.</li>
+<li><strong><code>export</code> vergessen.</strong> — Ein gestartetes Programm kennt die Variable nicht.</li>
+<li><strong><code>env</code> für vollständig halten.</strong> — Nicht exportierte Variablen zeigt nur <code>set</code>.</li>
+<li><strong>Einfache statt doppelte Anführungszeichen.</strong> — In <code>'…'</code> bleibt <code>$preis</code> wörtlich stehen.</li>
+<li><strong>Dateiname mit Leerzeichen ohne Quoting.</strong> — Die Shell macht zwei Argumente daraus.</li>
+<li><strong><code>&amp;&amp;</code> und <code>||</code> verwechseln.</strong> — <code>&amp;&amp;</code> läuft nach Erfolg, <code>||</code> nach einem Fehler.</li>
+<li><strong><code>$?</code> zu spät abfragen.</strong> — Schon ein <code>echo</code> dazwischen überschreibt ihn.</li>
+<li><strong>Skript im aktuellen Verzeichnis ohne <code>./</code> aufrufen.</strong> — Die Shell sucht nur im PATH und meldet <code>command not found</code>.</li>
+<li><strong>PATH ohne den alten Wert setzen.</strong> — Nach <code>PATH=$HOME/bin</code> findet die Shell kaum noch ein Programm.</li>
+<li><strong><code>which</code> für Builtins benutzen.</strong> — <code>which cd</code> findet nichts; richtig ist <code>type cd</code>.</li>
+<li><strong><code>uname</code> nach der Distribution fragen.</strong> — <code>uname</code> kennt nur den Kernel.</li>
+<li><strong>Im Pager festsitzen.</strong> — <code>q</code> beendet <code>man</code> und <code>less</code>.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">14</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a> am Anfang, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu zwei Sätze:</p>
+<ul>
+<li><strong><code>set</code> gegen <code>env</code>:</strong> <code>set</code> zeigt alle Variablen und Funktionen der Shell, <code>env</code> nur die exportierte Umgebung.</li>
+<li><strong><code>type</code> gegen <code>which</code>:</strong> <code>type</code> kennt Builtins und Dateien, <code>which</code> nur Dateien im PATH.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="../Bereich_103.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Bereich 103: GNU- und Unix-Befehle</div></a><a class="blatt blatt--weiter" href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Textströme mit Filtern verarbeiten</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: was die Shell mit einer Zeile macht</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf einer Befehlszeile</a><a href="#werkzeug-schritt" class="stufe3">Welches Zeichen wirkt in welchem Schritt?</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#shell">Shell, Terminal und Prompt</a><a href="#aufbau">Aufbau eines Befehls</a><a href="#befehl-und-argumente" class="stufe3">Befehl und Argumente</a><a href="#optionen" class="stufe3">Optionen: uname</a><a href="#variablen">Variablen</a><a href="#befehlsfolgen">Befehlsfolgen: mehrere Befehle in einer Zeile</a><a href="#nacheinander-das-semikolon" class="stufe3">Nacheinander: das Semikolon</a><a href="#rueckgabewert" class="stufe3">Erfolg oder Fehler: der Rückgabewert</a><a href="#und-oder" class="stufe3">Nur bei Erfolg, nur bei Fehler: &amp;&amp; und ||</a><a href="#quoting">Quoting: welche Zeichen die Shell deutet</a><a href="#leerzeichen-schuetzen" class="stufe3">Leerzeichen schützen</a><a href="#variablen-und-platzhalter" class="stufe3">Variablen und Platzhalter</a><a href="#einfache-und-doppelte-anfuehrungszeichen" class="stufe3">Einfache und doppelte Anführungszeichen</a><a href="#echo" class="stufe3">Escape-Folgen mit echo -e und echo -n</a><a href="#umgebung">Umgebungsvariablen: export, env, set, unset</a><a href="#shell-variable-und-umgebungsvariable" class="stufe3">Shell-Variable und Umgebungsvariable</a><a href="#env-set" class="stufe3">Anzeigen: env und set</a><a href="#unset" class="stufe3">Löschen: unset</a><a href="#weitere-aufrufe" class="stufe3">Weitere Aufrufe</a><a href="#path">Wie die Shell einen Befehl findet: PATH, type, which</a><a href="#ausserhalb" class="stufe3">Befehle außerhalb des PATH aufrufen</a><a href="#path-erweitern" class="stufe3">PATH erweitern</a><a href="#type" class="stufe3">Builtin oder Datei: type und which</a><a href="#history">Der Befehlsverlauf: history und .bash_history</a><a href="#bash-history" class="stufe3">Die Verlaufsdatei .bash_history</a><a href="#man">Hilfe im System: man</a><a href="#sektionen" class="stufe3">Sektionen</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Die Shell steht dazwischen</b><span>Sie zerlegt die Zeile, ersetzt Variablen und Platzhalter und gibt erst das Ergebnis an das Programm weiter.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Befehle verbinden</b><span><code>;</code> reiht Befehle aneinander; <code>&amp;&amp;</code> und <code>||</code> entscheiden nach dem Rückgabewert.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Quoting entscheidet</b><span><code>'…'</code> nimmt alles wörtlich, <code>"…"</code> lässt <code>$</code> wirken, <code>\</code> schützt ein einzelnes Zeichen.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Zwei Arten von Variablen</b><span>Shell-Variablen bleiben in der Shell, Umgebungsvariablen bekommt jeder Kindprozess als Kopie, nur nach unten. <code>export</code> macht aus der einen die andere; <code>env</code> zeigt die Umgebung, <code>set</code> alle Variablen.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>PATH entscheidet, was gefunden wird</b><span>Builtins kennt die Shell selbst, Dateien sucht sie im PATH; <code>type</code> zeigt, was gilt.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Verlauf und Hilfe</b><span><code>history</code> und <code>~/.bash_history</code> merken sich Befehle, <code>man</code> erklärt sie.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Shell-Variable</div><div class="legende-text">„nur in der aktuellen Shell sichtbar, wird nicht vererbt"</div></div><div class="legende-zeile"><div class="legende-ding">Umgebungsvariable</div><div class="legende-text">„an Kindprozesse vererbt, erscheint in <code>env</code>"</div></div><div class="legende-zeile"><div class="legende-ding"><code>export</code></div><div class="legende-text">„macht eine Shell-Variable zur Umgebungsvariablen"</div></div><div class="legende-zeile"><div class="legende-ding"><code>set</code></div><div class="legende-text">„zeigt alle Shell-Variablen und Funktionen"</div></div><div class="legende-zeile"><div class="legende-ding"><code>unset</code></div><div class="legende-text">„entfernt eine Variable vollständig"</div></div><div class="legende-zeile"><div class="legende-ding">Rückgabewert</div><div class="legende-text">„0 bei Erfolg, steht in <code>$?</code>"</div></div><div class="legende-zeile"><div class="legende-ding"><code>&amp;&amp;</code> / <code>||</code></div><div class="legende-text">„nur nach Erfolg / nur nach Fehler"</div></div><div class="legende-zeile"><div class="legende-ding"><code>PATH</code></div><div class="legende-text">„durch Doppelpunkte getrennte Suchliste; erster Treffer gewinnt"</div></div><div class="legende-zeile"><div class="legende-ding"><code>type</code></div><div class="legende-text">„Builtin oder Datei"</div></div><div class="legende-zeile"><div class="legende-ding"><code>which</code></div><div class="legende-text">„Pfad einer ausführbaren Datei im PATH"</div></div><div class="legende-zeile"><div class="legende-ding">Quoting</div><div class="legende-text">„einfach wörtlich · doppelt mit Variablen · Backslash ein Zeichen"</div></div><div class="legende-zeile"><div class="legende-ding"><code>uname -r</code></div><div class="legende-text">„Kernel-Version (Release)"</div></div><div class="legende-zeile"><div class="legende-ding"><code>.bash_history</code></div><div class="legende-text">„Verlaufsdatei, geschrieben beim Beenden der Shell"</div></div><div class="legende-zeile"><div class="legende-ding">man-Sektion 5</div><div class="legende-text">„Dateiformate und Konfigurationsdateien"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

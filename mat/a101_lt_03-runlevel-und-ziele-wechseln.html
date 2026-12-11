@@ -1,0 +1,1498 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-3)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Runlevel und Boot-Targets wechseln, herunterfahren und neu starten · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_101.html">Bereich 101</a><span>›</span>Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</nav><p class="auftakt-etikett">Lerntext · Bereich 101</p><h1 class="auftakt-titel">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>101.3 Runlevel/Boot-Targets wechseln, herunterfahren und neu starten (/etc/inittab · init · telinit · /etc/init.d/ · systemctl · /etc/systemd/ · /usr/lib/systemd/ · shutdown · wall · acpid (Kenntnis))</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>3</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>15 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 101: Systemarchitektur</summary><div class="nav-wechsler-liste"><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 101</div><a href="../Bereich_101.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="a101_lt_02-das-system-starten.html">Das System starten</a><a href="a101_lt_03-runlevel-und-ziele-wechseln.html" class="hier">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a101_ka_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="a101_ka_02-das-system-starten.html">Das System starten</a><a href="a101_ka_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">3</span></summary><div class="nav-gruppe-inhalt"><a href="a101_ue_01-hardware-ermitteln-und-konfigurieren.html">Hardware-Einstellungen ermitteln und konfigurieren</a><a href="a101_ue_02-das-system-starten.html">Das System starten</a><a href="a101_ue_03-runlevel-und-ziele-wechseln.html">Runlevel und Boot-Targets wechseln, herunterfahren und neu starten</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="a101_mu_01-hardware-ermitteln-und-konfigurieren-level1.html">Hardware-Einstellungen ermitteln und konfigurieren – Level 1</a><a href="a101_mu_01-hardware-ermitteln-und-konfigurieren-level2.html">Hardware-Einstellungen ermitteln und konfigurieren – Level 2</a><a href="a101_mu_02-das-system-starten-level1.html">Das System starten – Level 1</a><a href="a101_mu_02-das-system-starten-level2.html">Das System starten – Level 2</a><a href="a101_mu_03-runlevel-und-ziele-wechseln-level1.html">Runlevel und Ziele wechseln, herunterfahren – Level 1</a><a href="a101_mu_03-runlevel-und-ziele-wechseln-level2.html">Runlevel und Ziele wechseln, herunterfahren – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#gesamtbild">Das Gesamtbild: eine Betriebsart erreichen, wechseln, verlassen</a></li><li><a href="#runlevel">Runlevel bei SysVinit</a></li><li><a href="#ziele">Ziele bei systemd</a></li><li><a href="#dienste">Dienste steuern mit systemctl</a></li><li><a href="#rescue">Der Einzelbenutzermodus</a></li><li><a href="#shutdown">Herunterfahren, neu starten, warnen: shutdown und wall</a></li><li><a href="#beenden">Prozesse richtig beenden</a></li><li><a href="#acpid">acpid: Netzschalter und Deckel</a></li><li><a href="#nicht-verwechseln">Nicht verwechseln</a></li><li><a href="#fehlersuche">Wenn Betriebsart oder Dienst nicht stimmen</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Ein Linux-System läuft nicht einfach „an“ oder „aus“. Es kennt Betriebsarten: voll mit grafischer Oberfläche, nur mit Text-Anmeldung, im Wartungsmodus für einen einzigen Administrator. Wer ein System verwaltet, legt fest, in welcher Betriebsart es startet, wechselt sie im Betrieb und fährt es geordnet herunter, ohne dass angemeldete Benutzer Daten verlieren.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>erklären, wie das System eine Betriebsart erreicht, wechselt und verlässt — <a href="#gesamtbild">Gesamtbild</a></li>
+<li>Runlevel von SysVinit lesen und wechseln: <code>/etc/inittab</code>, <code>telinit</code>, <code>/etc/init.d</code> — <a href="#runlevel">Runlevel</a></li>
+<li>Ziele (targets) von systemd anzeigen, als Standard setzen und wechseln — <a href="#ziele">Ziele</a></li>
+<li>Dienste mit <code>systemctl</code> starten, stoppen und für den Start einschalten — <a href="#dienste">Dienste</a></li>
+<li>in den Einzelbenutzermodus wechseln, im Betrieb und beim Start — <a href="#rescue">Einzelbenutzermodus</a></li>
+<li>herunterfahren und neu starten, Benutzer vorher warnen — <a href="#shutdown">shutdown und wall</a></li>
+<li>erklären, wie Prozesse richtig beendet werden und was acpid tut — <a href="#beenden">Prozesse beenden</a>, <a href="#acpid">acpid</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Der Lehrbuch-Rechner.</strong> Erklärt wird an zwei Lehrbuch-Systemen: dem <strong>Lehrbuch-PC</strong> aus 101.2 mit Debian und <strong>systemd</strong>, grafischer Oberfläche und dem Standardziel <code>graphical.target</code>, und einem älteren <strong>Lehrbuch-Server</strong> mit <strong>SysVinit</strong>. Der Beispieldienst ist <code>cron</code>, ein Dienst, der Aufgaben zu festen Zeiten startet. Du arbeitest mit einem normalen Benutzerkonto; was root-Rechte braucht, steht in den Terminal-Kästen mit <code>sudo</code>.</p>
+<p>Die Terminal-Kästen zeigen einen zweiten Rechner: dieselbe virtuelle Maschine (VM) wie in 101.1 und 101.2, mit Debian 13 und systemd auf einem arm64-Prozessor. SysVinit hat sie nicht; was nur der Lehrbuch-Server zeigt, steht als <strong>Theorie</strong> im Text. Wo die VM anders antwortet als der Lehrbuch-PC, steht es unter dem Kasten.</p>
+<p>Das Standardziel ändern, das Ziel im Betrieb wechseln, im Rettungsmodus starten und eine geplante Abschaltung ankündigen und abbrechen übst du in den <a href="a101_ue_03-runlevel-und-ziele-wechseln.html">Übungen</a>. Versionen, Namen, Zeiten und Zahlen weichen bei dir ab; Aufbau und Bedeutung sind gleich.</p>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Das Gesamtbild: eine Betriebsart erreichen, wechseln, verlassen</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Dieser Text hängt an Schritt ⑦ des Starts aus <a href="a101_lt_02-das-system-starten.html#gesamtbild">101.2 › Gesamtbild</a>: init bringt das System in seine Betriebsart. Was danach kommt, ordnen die Schritte A bis E; die Buchstaben unterscheiden sie von den Startschritten ①–⑦, und A ist Schritt ⑦.</p>
+<p>B ist ein Seitenweg, den man jederzeit nehmen kann; C bis E folgen aufeinander, wenn das System aus- oder neu starten soll. Jedes Kapitel sagt, welche der Schritte A–E aus der Grafik unten es zeigt.</p>
+<p>Der Vergleich durch den ganzen Text ist das <strong>Haus</strong> aus <a href="a101_lt_02-das-system-starten.html#gesamtbild">101.2</a>; dasselbe Haus tragen 101.1 und 101.2. Der <strong>Hausmeister</strong> (init, heute systemd) macht es morgens betriebsbereit und abends wieder dicht. Er bestimmt, welche Betriebsart das Haus gerade anbietet: alles mit Empfang (grafische Anmeldung), Betrieb ohne Empfang (nur Text), Notbetrieb für die Wartung, Feierabend (aus).</p>
+<p>Zum Schluss schaltet der <strong>Hausverwalter</strong> (der Kernel) Licht und Strom ab oder lässt das Haus neu aufschließen. Der <strong>Pförtner</strong> (die Firmware) meldet, wenn jemand am Netzschalter drückt; nach einem Neustart beginnt seine Runde von vorn. Der Vergleich endet bei Dateien, Befehlen und Signalen; dort zählen die genauen Fachwörter.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 320" role="img" aria-label="Unten die Hauptlinie: A Start bis zum Standardziel, das ist Schritt 7 aus 101.2; dann zum Abschalten C Benutzer warnen, D Dienste und Prozesse beenden, erst SIGTERM, dann SIGKILL, E anhalten, ausschalten oder neu starten. Oben ein Seitenweg von A: B im Betrieb in ein anderes Ziel wechseln, etwa in den Einzelbenutzermodus, und zurück. Unter jedem Schritt die Befehle: A set-default bzw. initdefault; B isolate, rescue, telinit; C wall, shutdown mit Zeit und Meldung; D systemctl stop, beim Herunterfahren von selbst; E shutdown, poweroff, reboot. Ein gestrichelter Pfeil von E zurück zu A: nach reboot beginnt der Start neu.">
+<defs><marker id="pfeil1013" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="90" y="14" width="150" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/><text x="165" y="34" font-size="14">B</text><text x="165" y="52">im Betrieb wechseln</text><text x="165" y="68" fill="#C4CAD9" font-size="10">Seitenweg, auch Wartung</text>
+<rect x="14" y="110" width="140" height="80" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="84" y="130" font-size="14">A</text><text x="84" y="150">Start bis zum</text><text x="84" y="166">Standardziel</text><text x="84" y="182" fill="#C4CAD9" font-size="10">= 101.2 Schritt ⑦</text>
+<rect x="196" y="110" width="140" height="80" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="266" y="130" font-size="14">C</text><text x="266" y="150">Benutzer</text><text x="266" y="166">warnen</text>
+<rect x="364" y="110" width="140" height="80" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="434" y="130" font-size="14">D</text><text x="434" y="150">Dienste und</text><text x="434" y="166">Prozesse beenden</text><text x="434" y="182" fill="#C4CAD9" font-size="10">SIGTERM, dann SIGKILL</text>
+<rect x="532" y="110" width="134" height="80" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="599" y="130" font-size="14">E</text><text x="599" y="150">anhalten, aus,</text><text x="599" y="166">neu starten</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1013)">
+<line x1="154" y1="150" x2="194" y2="150"/><line x1="336" y1="150" x2="362" y2="150"/><line x1="504" y1="150" x2="530" y2="150"/>
+<line x1="70" y1="108" x2="110" y2="78"/><line x1="140" y1="78" x2="100" y2="108" stroke-dasharray="4 3"/>
+<path d="M599 190 L599 208 L84 208 L84 192" stroke-dasharray="4 3"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9" text-anchor="middle"><text x="340" y="222">nach reboot: Start von vorn</text><text x="266" y="102">zum Abschalten</text></g>
+<g font-family="monospace" font-size="10.5" text-anchor="middle">
+<text x="350" y="40" fill="#E9AE93">isolate · rescue · telinit</text>
+<text x="84" y="250" fill="#7FC8A9">set-default</text><text x="84" y="266" fill="#7FC8A9">initdefault</text>
+<text x="266" y="250" fill="#E9AE93">wall</text><text x="266" y="266" fill="#E9AE93">shutdown +15 "…"</text>
+<text x="434" y="250" fill="#E9AE93">systemctl stop</text><text x="434" y="266" fill="#C4CAD9">(beim Abschalten von selbst)</text>
+<text x="599" y="250" fill="#E9AE93">shutdown -h/-r</text><text x="599" y="266" fill="#E9AE93">poweroff, reboot</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9"><text x="14" y="296">grün: einstellen für den nächsten Start · orange: Befehle, die jetzt wirken · grau: läuft von selbst</text><text x="14" y="314">Der Netzschalter (acpid bzw. systemd-logind) löst C bis E ebenfalls aus.</text></g>
+</svg>
+<figcaption>A bis E: die Betriebsart erreichen (A), im Betrieb wechseln (B, Seitenweg) und zum Abschalten warnen, beenden, ausschalten (C–E). Darunter die Befehle zu jedem Schritt. Die Farben gelten für alle Grafiken dieses Textes.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Gattung</strong>, andere ein <strong>bestimmtes Programm</strong>, einen <strong>Zustand</strong>, eine <strong>Datei</strong>, einen <strong>Ort</strong>, einen <strong>Befehl</strong>, ein <strong>Konto</strong>, ein <strong>Signal</strong> oder eine <strong>Technik</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">init<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Das Programm mit der Prozessnummer 1, das alle anderen startet; heute systemd, früher SysVinit (<a href="a101_lt_02-das-system-starten.html#init">101.2 › init</a>)</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Stelle des Hausmeisters</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">SysVinit</p><p class="steckbrief-text"><strong>bestimmtes Programm</strong> (init), das Runlevel kennt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Hausmeister älterer Häuser</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Runlevel (runlevel)</p><p class="steckbrief-text"><strong>Zustand</strong> bei SysVinit, eine Nummer 0 bis 6</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Betriebsart als Nummer</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/inittab</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Konfiguration von SysVinit, mit dem Standard-Runlevel</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>sein Dienstbuch</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/init.d/</code>, <code>/etc/rcN.d/</code><span class="steckbrief-art">Orte</span></p><p class="steckbrief-text">Startskripte (init scripts) der Dienste und je Runlevel die Liste, welche starten oder stoppen</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>Arbeitsanleitungen und Dienstpläne</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>telinit</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Runlevel wechseln</p></section><section class="steckbrief"><p class="steckbrief-titel">systemd</p><p class="steckbrief-text"><strong>bestimmtes Programm</strong> (init), das Ziele kennt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Hausmeister</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Unit<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Alles, was systemd verwaltet, mit einer Datei je Unit; die Endung nennt die Art</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>ein Auftrag an den Hausmeister</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Ziel (target)</p><p class="steckbrief-text"><strong>Unit,</strong> die andere zu einer Betriebsart bündelt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>eine Betriebsart des Hauses</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Standardziel (default target)</p><p class="steckbrief-text"><strong>Ziel,</strong> mit dem das System startet</p></section><section class="steckbrief"><p class="steckbrief-titel">Dienst (service, daemon)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Programm, das im Hintergrund läuft und auf Aufgaben wartet</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>systemctl</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Steuert systemd</p></section><section class="steckbrief"><p class="steckbrief-titel">root<span class="steckbrief-art">Konto</span></p><p class="steckbrief-text">Der Administrator mit allen Rechten; <code>sudo</code> führt einen Befehl mit seinen Rechten aus (<a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html#ressourcen">101.1 › Ressourcen</a>)</p></section><section class="steckbrief"><p class="steckbrief-titel">Einzelbenutzermodus (single user mode)<span class="steckbrief-art">Zustand</span></p><p class="steckbrief-text">Wartung, nur root, ohne Netz</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Notbetrieb</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>shutdown</code>, <code>wall</code><span class="steckbrief-art">Befehle</span></p><p class="steckbrief-text">Geordnet herunterfahren · Nachricht an alle Terminals</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Aushang für alle im Haus</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">SIGTERM, SIGKILL<span class="steckbrief-art">Signale</span></p><p class="steckbrief-text">„bitte beenden“ · „sofort beenden“</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Hausmeister bittet · er lässt den Hausverwalter durchgreifen</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Kernel<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Das zentrale Programm von Linux (<a href="a101_lt_02-das-system-starten.html#wer-ist-wer">101.2</a>); hält am Ende an, schaltet aus oder startet neu</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Hausverwalter</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">ACPI (Advanced Configuration and Power Interface)</p><p class="steckbrief-text"><strong>Technik</strong> der Firmware: meldet Netzschalter, Deckel, Akku</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Meldung des Pförtners</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">acpid, systemd-logind<span class="steckbrief-art">bestimmte Programme</span></p><p class="steckbrief-text">Reagieren auf Netzschalter, Deckel, Akku</p></section></div>
+<p>Zwei Paare setzt man leicht gleich. <strong>Runlevel und Ziel:</strong> dasselbe Konzept, Runlevel ist die alte Nummer von SysVinit, Ziel der Name bei systemd. <strong>Unit und Ziel:</strong> jedes Ziel ist eine Unit, aber nicht jede Unit ist ein Ziel; <code>cron.service</code> ist ein Dienst.</p>
+<h3 id="ablauf">Der Ablauf: eine Betriebsart erreichen, wechseln, verlassen</h3>
+<p>Die Übersicht ordnet die fünf Schritte aus der Grafik. Schritte sind die Stationen einer Betriebsart (A–E wie in der Grafik), Kapitel sind die Abschnitte dieses Textes; die Beispiele tragen die Namen des Lehrbuch-PCs.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">A</span><div class="staffel-inhalt"><p class="staffel-wer">init</p><p class="staffel-text">Bringt das System beim Start in die Standard-Betriebsart; das ist Schritt ⑦ in <a href="a101_lt_02-das-system-starten.html#ablauf">101.2</a></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>graphical.target</code>, Runlevel 5</dd></div><div><dt>Mehr in</dt><dd><a href="#runlevel">Runlevel</a>, <a href="#standardziel">Standardziel</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">B</span><div class="staffel-inhalt"><p class="staffel-wer">der Administrator, jederzeit</p><p class="staffel-text">Wechselt im Betrieb in eine andere Betriebsart — ein Seitenweg, kein Schritt vor dem Abschalten; Sonderfall Wartung</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>systemctl isolate multi-user.target</code>, <code>telinit 3</code></dd></div><div><dt>Mehr in</dt><dd><a href="#isolate">Ziele</a>, <a href="#rescue">Einzelbenutzermodus</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">C</span><div class="staffel-inhalt"><p class="staffel-wer">der Administrator mit <code>shutdown</code>, <code>wall</code></p><p class="staffel-text">Warnen alle Angemeldeten; kurz vorher sind keine neuen Anmeldungen mehr möglich</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>shutdown -h +15 "Wartung"</code></dd></div><div><dt>Mehr in</dt><dd><a href="#shutdown">shutdown und wall</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">D</span><div class="staffel-inhalt"><p class="staffel-wer">init</p><p class="staffel-text">Beendet die Dienste: erst SIGTERM, nach einer Frist SIGKILL</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>cron</code> wird gestoppt</dd></div><div><dt>Mehr in</dt><dd><a href="#beenden">Prozesse beenden</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">E</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Hält an, schaltet aus oder startet neu</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>poweroff</code></dd></div><div><dt>Mehr in</dt><dd><a href="#shutdown">shutdown und wall</a></dd></div></dl></div></li></ol>
+<p>Von selbst laufen A beim Start sowie D und E, sobald das Herunterfahren beginnt. Du tippst den Wechsel (B) und den Befehl zum Herunterfahren mit seiner Warnung (C); auch der Netzschalter kann C bis E auslösen (<a href="#acpid">acpid</a>). Stimmt etwas nicht, hilft nach den Kapiteln die Übersicht <a href="#fehlersuche">Wenn Betriebsart oder Dienst nicht stimmen</a>.</p>
+<p>Die Kapitel folgen den Schritten: A und B erst bei SysVinit, dann bei systemd. Danach kommen die Dienste, die ein Ziel startet (A) und die beim Abschalten enden (D), und der Einzelbenutzermodus als Sonderfall von B. Dann folgen C bis E mit <code>shutdown</code> und <code>wall</code>.</p>
+<p>Zwei Kapitel schauen zuletzt genauer hin: <a href="#beenden">Prozesse beenden</a> vertieft D, <a href="#acpid">acpid</a> zeigt den Netzschalter als zweiten Auslöser für C bis E.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Standardziel erreichen (A); im Betrieb wechseln (B); zum Abschalten: warnen (C) → Dienste beenden (D) → aus oder neu (E).</p>
+</blockquote>
+<h2 id="runlevel" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Runlevel bei SysVinit</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte A und B im <a href="#gesamtbild">Gesamtbild</a>, so wie ältere Systeme mit SysVinit sie lösen. Vorher hat der Kernel init gestartet (<a href="a101_lt_02-das-system-starten.html#init">101.2 › init</a>). Die VM der Kästen läuft mit systemd; SysVinit steht hier deshalb als Theorie, <code>/etc/inittab</code> als Muster.</p>
+<p>Ein älterer Server soll mit Text-Anmeldung starten statt mit grafischer Oberfläche, und zur Wartung soll er im Betrieb in eine andere Betriebsart wechseln.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="Schritte A und B bei SysVinit. Links die Datei /etc/inittab mit der Zeile id:3:initdefault:, sie legt beim Start den Runlevel fest (A). Oben der Befehl telinit 3, er wechselt im Betrieb (B). Beide wirken auf init, hier SysVinit. init wechselt in Runlevel N und arbeitet die Links in /etc/rcN.d ab, etwa S01cron; die Links zeigen auf die Skripte in /etc/init.d. Der Befehl runlevel zeigt vorher und jetzt, nach diesem Start N 3. Unten die Runlevel: 0 aus, 1 Wartung, 2 bis 4 Text, 5 grafisch, 6 neu starten.">
+<defs><marker id="pf1013a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="70" width="150" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="95" y="94" font-family="monospace" font-weight="700">/etc/inittab</text>
+<text x="95" y="114" font-family="monospace" font-size="10.5" fill="#C4CAD9">id:3:initdefault:</text>
+<text x="95" y="60" font-size="11" fill="#C4CAD9">A: beim Start</text>
+<text x="270" y="24" font-family="monospace" font-size="12" fill="#E9AE93">telinit 3</text>
+<text x="270" y="40" font-size="11" fill="#C4CAD9">B: im Betrieb</text>
+<rect x="200" y="70" width="140" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="270" y="94" font-weight="700">init (SysVinit)</text>
+<text x="270" y="114" font-size="11" fill="#C4CAD9">der Hausmeister</text>
+<rect x="370" y="70" width="130" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="435" y="94" font-family="monospace" font-weight="700">/etc/rcN.d/</text>
+<text x="435" y="114" font-family="monospace" font-size="10.5" fill="#C4CAD9">S01cron · K01…</text>
+<rect x="530" y="70" width="130" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="595" y="94" font-family="monospace" font-weight="700">/etc/init.d/</text>
+<text x="595" y="114" font-size="10.5" fill="#C4CAD9">Skripte: start, stop</text>
+<text x="435" y="150" font-size="10.5" fill="#C4CAD9">welche Dienste</text>
+<text x="595" y="150" font-size="10.5" fill="#C4CAD9">wie starten, stoppen</text>
+<text x="270" y="160" font-family="monospace" font-size="11" fill="#E9AE93">runlevel  →  N 3</text>
+<text x="340" y="196" font-size="11" fill="#C4CAD9">Die Runlevel</text>
+<rect x="20" y="210" width="80" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="60.0" y="232" font-weight="700">0</text>
+<text x="60.0" y="252" font-size="10.5" fill="#C4CAD9">aus</text>
+<rect x="110" y="210" width="100" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="160.0" y="232" font-weight="700">1 · S · s</text>
+<text x="160.0" y="252" font-size="10.5" fill="#C4CAD9">Wartung</text>
+<rect x="220" y="210" width="150" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="295.0" y="232" font-weight="700">2 · 3 · 4</text>
+<text x="295.0" y="252" font-size="10.5" fill="#C4CAD9">Text, Mehrbenutzer</text>
+<rect x="380" y="210" width="140" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="450.0" y="232" font-weight="700">5</text>
+<text x="450.0" y="252" font-size="10.5" fill="#C4CAD9">grafisch</text>
+<rect x="530" y="210" width="130" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="595.0" y="232" font-weight="700">6</text>
+<text x="595.0" y="252" font-size="10.5" fill="#C4CAD9">neu starten</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="170" y1="100" x2="196" y2="100" stroke="#7FC8A9" marker-end="url(#pf1013a)"/>
+<line x1="270" y1="46" x2="270" y2="66" stroke="#E9AE93" marker-end="url(#pf1013a)"/>
+<line x1="340" y1="100" x2="366" y2="100" stroke="#C4CAD9" marker-end="url(#pf1013a)"/>
+<line x1="500" y1="100" x2="526" y2="100" stroke="#C4CAD9" marker-end="url(#pf1013a)"/>
+</g>
+</svg>
+<figcaption>Runlevel bei SysVinit (Schritte A und B): grün wie im Gesamtbild die Datei für den nächsten Start, orange die Befehle, die jetzt wirken, grau was init von selbst liest.</figcaption>
+</figure>
+
+<p>Ein <strong>Runlevel</strong> ist eine Betriebsart von SysVinit, benannt mit einer Ziffer von 0 bis 6. Je Runlevel ist festgelegt, welche Dienste laufen.</p>
+<p>Bei SysVinit spielen drei Dinge zusammen, dazu kommt ein Befehl. Im Vergleich ist SysVinit der Hausmeister älterer Häuser: Beim Start schlägt er in seinem Dienstbuch <code>/etc/inittab</code> nach, welcher Runlevel gilt. Dann arbeitet er den Dienstplan dieses Runlevels ab, den Ordner <code>/etc/rcN.d/</code>; jeder Eintrag verweist auf eine Arbeitsanleitung, ein Skript in <code>/etc/init.d/</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>was ist das?</th>
+<th>änderst du es?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/inittab</code></td>
+<td><strong>Datei:</strong> welcher Runlevel beim Start gilt</td>
+<td>ja, den Standard-Runlevel</td>
+</tr>
+<tr>
+<td><code>/etc/rcN.d/</code></td>
+<td><strong>Ort</strong> je Runlevel: Links, welche Skripte starten (<code>S</code>) oder stoppen (<code>K</code>)</td>
+<td>selten; Werkzeuge legen die Links an (Ergänzung am Kapitelende)</td>
+</tr>
+<tr>
+<td><code>/etc/init.d/</code></td>
+<td><strong>Ort:</strong> ein Skript je Dienst</td>
+<td>nein, jeder Dienst bringt seins mit</td>
+</tr>
+<tr>
+<td><code>telinit</code></td>
+<td><strong>Befehl:</strong> wechselt im Betrieb</td>
+<td>du tippst ihn</td>
+</tr>
+</tbody>
+</table></div>
+<p>Im Alltag änderst du höchstens den Standard-Runlevel in <code>/etc/inittab</code> und tippst <code>telinit</code>; den Rest erledigt init von selbst.</p>
+<p>Das Kapitel beantwortet fünf Fragen:</p>
+<ul>
+<li>Welche Runlevel gibt es? — <a href="#runlevel-liste">Runlevel 0–6</a></li>
+<li>Wie wechsle ich den Runlevel? — <a href="#telinit">telinit</a></li>
+<li>Welcher Runlevel ist gerade aktiv? — <a href="#runlevel-anzeigen">runlevel</a></li>
+<li>Was steht in <code>/etc/inittab</code>? — <a href="#inittab">inittab</a></li>
+<li>Welche Dienste starten in welchem Runlevel? — <a href="#init-d">Startskripte</a></li>
+</ul>
+<h3 id="runlevel-liste">Welche Runlevel gibt es?</h3>
+<p>In der Grafik oben ist das die Reihe unten.</p>
+<div class="legende"><div class="legende-kopf"><span>Runlevel</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding">0</div><div class="legende-text">anhalten (halt), meist auch ausschalten</div></div><div class="legende-zeile"><div class="legende-ding">1</div><div class="legende-text">Einzelbenutzermodus: Wartung, nur root, ohne Netz; auch <code>S</code> oder <code>s</code> (genau genommen ein Unterzustand, für die Prüfung dasselbe)</div></div><div class="legende-zeile"><div class="legende-ding">2, 3, 4</div><div class="legende-text">Mehrbenutzer ohne grafische Oberfläche; üblich ist 3, 2 und 4 werden selten genutzt</div></div><div class="legende-zeile"><div class="legende-ding">5</div><div class="legende-text">wie 3, dazu die grafische Anmeldung</div></div><div class="legende-zeile"><div class="legende-ding">6</div><div class="legende-text">neu starten (reboot)</div></div></div>
+<p>Nur 0, 1 und 6 sind überall gleich; was 2 bis 5 bedeuten, legt die Distribution fest. Die Tabelle zeigt die übliche Belegung mit 3 für Text und 5 für die grafische Anmeldung, wie bei Red Hat.</p>
+<h3 id="telinit">Wie wechsle ich den Runlevel?</h3>
+<p>In der Grafik oben ist das der Befehl <code>telinit</code> über init.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>telinit 3</code></span></div><div class="befehl-text">in Runlevel 3 wechseln; <code>init 3</code> tut dasselbe</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>telinit 1</code></span></div><div class="befehl-text">in den Einzelbenutzermodus wechseln (<a href="#rescue">Einzelbenutzermodus</a>)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>telinit 6</code></span></div><div class="befehl-text">neu starten</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>telinit 0</code></span></div><div class="befehl-text">ausschalten; zum Nachschlagen</div></div></div>
+<p>Auf dem Lehrbuch-Server mit SysVinit, je ein Befehl für sich (nicht nacheinander tippen):</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Runlevel wechseln — Lehrbuch-Server mit SysVinit</span></div><pre><code class="language-bash">sudo telinit 3   # in Runlevel 3 wechseln
+sudo telinit 1   # in den Einzelbenutzermodus
+sudo telinit 6   # neu starten
+</code></pre></div>
+<p>Beim Start gilt der Runlevel aus der Zeile <code>initdefault</code> in <code>/etc/inittab</code> (<a href="#inittab">inittab</a>). Bekommt der Kernel aber einen Runlevel als Parameter mit, etwa <code>single</code>, <code>1</code> oder <code>S</code> (<a href="a101_lt_02-das-system-starten.html#parameter">101.2 › Kernelparameter</a>), gilt der: Das System startet dann im Einzelbenutzermodus, auch wenn in <code>/etc/inittab</code> <code>id:3:initdefault:</code> steht.</p>
+<p><strong>Theorie</strong> (in der VM nicht vorführbar): SysVinit, die VM läuft mit systemd; die Befehle nach <code>man 8 init</code> (sysvinit) (27.11.2026). Unter systemd gibt es <code>telinit</code> weiter; es wechselt dann in das passende Ziel (<a href="#shutdown-sofort">sofort herunterfahren</a> zeigt, warum).</p>
+<h3 id="runlevel-anzeigen">Welcher Runlevel ist gerade aktiv?</h3>
+<p>In der Grafik oben ist das der Befehl <code>runlevel</code> unter init.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>runlevel</code></span></div><div class="befehl-text">vorigen und aktuellen Runlevel zeigen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>/sbin/runlevel</code></span></div><div class="befehl-text">dasselbe mit vollem Pfad, wenn <code>runlevel</code> nicht gefunden wird</div></div></div>
+<p><code>runlevel</code> zeigt den vorigen und den aktuellen Runlevel, auf einem System, das in Runlevel 5 gestartet ist, etwa <code>N 5</code>: <code>N</code> heißt „es gab keinen vorigen“, das System ist direkt in 5 gestartet. Nach <code>telinit 3</code> zeigt es <code>5 3</code>. Unter systemd gibt es den Befehl weiter.</p>
+<p>Ein bloßes <code>runlevel</code> meldet auf Debian zuerst <code>command not found</code>: Der Befehl liegt in <code>/sbin</code>, und das steht unter Debian nicht im Suchpfad eines normalen Benutzers (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#path">103.1 › PATH</a>). Mit vollem Pfad geht es:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">/sbin/runlevel</span></span>
+<span class="t-zeile t-aus">unknown</span></code></pre></div>
+<ul>
+<li><strong><code>unknown</code>:</strong> <code>runlevel</code> liest aus der Protokolldatei der Anmeldungen (utmp), die Debian 13 nicht mehr führt; auf der VM kommt deshalb <code>unknown</code> statt etwa <code>N 5</code>.</li>
+</ul>
+<p>⚠️ vor Einsatz verifizieren: Ursache <code>unknown</code> = keine Datei <code>/run/utmp</code> (27.11.2026).</p>
+<h3 id="inittab">Was steht in <code>/etc/inittab</code>?</h3>
+<p>In der Grafik oben ist das die grüne Datei links.</p>
+<p>SysVinit liest beim Start <code>/etc/inittab</code>. Jede Zeile hat vier Felder, durch Doppelpunkte getrennt: <code>id:runlevels:aktion:prozess</code>. Die wichtigste Zeile legt den Standard-Runlevel fest.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/inittab</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>id:3:initdefault:</code></span></div><div class="befehl-text">Standard-Runlevel 3; nie 0 oder 6</div></div></div>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>telinit q</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text"><code>/etc/inittab</code> nach einer Änderung neu lesen; sonst merkt init sie erst beim nächsten Start. Zum Nachschlagen</div></div></div>
+<p>Die vier Felder im Einzelnen; das dritte, die Aktion, sagt, wann die Zeile wirkt:</p>
+<div class="legende"><div class="legende-kopf"><span>Feld</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>id</code></div><div class="legende-text">eine Kennung von 1 bis 4 Zeichen</div></div><div class="legende-zeile"><div class="legende-ding"><code>runlevels</code></div><div class="legende-text">in welchen Runleveln die Zeile gilt, etwa <code>2345</code>; bei <code>sysinit</code> wird das Feld nicht beachtet</div></div><div class="legende-zeile"><div class="legende-ding"><code>aktion</code></div><div class="legende-text">wann und wie: <code>initdefault</code>, <code>sysinit</code>, <code>wait</code>, <code>respawn</code>, <code>ctrlaltdel</code> …</div></div><div class="legende-zeile"><div class="legende-ding"><code>prozess</code></div><div class="legende-text">welches Programm läuft</div></div></div>
+<div class="legende"><div class="legende-kopf"><span>Aktion</span><span>wirkt</span></div><div class="legende-zeile"><div class="legende-ding"><code>initdefault</code></div><div class="legende-text">setzt den Standard-Runlevel; ohne Programm</div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>sysinit</code></div><div class="legende-text">läuft einmal beim Start, vor allen anderen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>wait</code></div><div class="legende-text">läuft einmal beim Wechsel in den Runlevel; init wartet, bis es fertig ist <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>respawn</code></div><div class="legende-text">wird neu gestartet, sobald es endet — typisch für getty, das Programm, das die Text-Anmeldung anbietet <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>ctrlaltdel</code></div><div class="legende-text">läuft, wenn jemand Strg+Alt+Entf drückt <span class="merker-plus">Plus</span></div></div></div>
+<p>Auf dem Lehrbuch-Server mit SysVinit liest man <code>/etc/inittab</code> direkt. Die VM hat die Datei nicht, weil Debian 13 systemd benutzt.</p>
+<p>Debian liefert eine Muster-inittab im Paket <code>sysvinit-core</code>. Mit den Werkzeugen der Paketverwaltung (<a href="a102_lt_04-debian-paketverwaltung-verwenden.html#install">102.4 › Installieren</a>) wird das Paket nur heruntergeladen (<code>apt download</code>) und in den Ordner <code>sysv</code> ausgepackt (<code>dpkg-deb -x</code>), nicht installiert. Die <code>WARNING</code> von <code>apt</code> sagt nur, dass sich seine Ausgabe künftig ändern kann; für Skripte gibt es <code>apt-get</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">apt download sysvinit-core</span></span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">WARNING: apt does not have a stable CLI interface. Use with caution in scripts.</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">Get:1 http://deb.debian.org/debian trixie/main arm64 sysvinit-core arm64 3.14-4 [202 kB]</span>
+<span class="t-zeile t-aus">Fetched 202 kB in 0s (1212 kB/s)</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">dpkg-deb -x sysvinit-core_*.deb sysv</span></span></code></pre></div>
+<p><code>grep -v '^#'</code> zeigt alle Zeilen, die nicht mit <code>#</code> beginnen, lässt also die Kommentare weg (<a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>); die Leerzeilen standen zwischen den Kommentaren:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep -v '^#' sysv/usr/share/sysvinit/inittab</span></span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">id:2:initdefault:</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">si::sysinit:/etc/init.d/rcS</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">~~:S:wait:/sbin/sulogin --force</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">l0:0:wait:/etc/init.d/rc 0</span>
+<span class="t-zeile t-aus">l1:1:wait:/etc/init.d/rc 1</span>
+<span class="t-zeile t-aus">l2:2:wait:/etc/init.d/rc 2</span>
+<span class="t-zeile t-aus">l3:3:wait:/etc/init.d/rc 3</span>
+<span class="t-zeile t-aus">l4:4:wait:/etc/init.d/rc 4</span>
+<span class="t-zeile t-aus">l5:5:wait:/etc/init.d/rc 5</span>
+<span class="t-zeile t-aus">l6:6:wait:/etc/init.d/rc 6</span>
+<span class="t-zeile t-aus">z6:6:respawn:/sbin/sulogin --force</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">ca:12345:ctrlaltdel:/sbin/shutdown -t1 -a -r now</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">pf::powerwait:/etc/init.d/powerfail start</span>
+<span class="t-zeile t-aus">pn::powerfailnow:/etc/init.d/powerfail now</span>
+<span class="t-zeile t-aus">po::powerokwait:/etc/init.d/powerfail stop</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">1:2345:respawn:/sbin/getty --noclear 38400 tty1</span>
+<span class="t-zeile t-aus">2:23:respawn:/sbin/getty 38400 tty2</span>
+<span class="t-zeile t-aus">3:23:respawn:/sbin/getty 38400 tty3</span>
+<span class="t-zeile t-aus">4:23:respawn:/sbin/getty 38400 tty4</span>
+<span class="t-zeile t-aus">5:23:respawn:/sbin/getty 38400 tty5</span>
+<span class="t-zeile t-aus">6:23:respawn:/sbin/getty 38400 tty6</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>id:2:initdefault:</code></div><div class="legende-text"><strong>Standard-Runlevel</strong>, hier 2; Red Hat schrieb <code>id:5:initdefault:</code></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>si::sysinit:/etc/init.d/rcS</code></div><div class="legende-text">beim Start zuerst, vor allem anderen: Grundeinrichtung <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>~~:S:wait:/sbin/sulogin …</code></div><div class="legende-text">im Einzelbenutzermodus nach dem root-Passwort fragen <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>l0:0:wait:/etc/init.d/rc 0</code> … <code>l6:6:…</code></div><div class="legende-text">beim Wechsel in Runlevel N das Skript <code>rc</code> laufen lassen, das die Links in <code>/etc/rcN.d</code> abarbeitet, und warten, bis es fertig ist <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>ca:…:ctrlaltdel:/sbin/shutdown …</code></div><div class="legende-text">was Strg+Alt+Entf auslöst: neu starten <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>1:2345:respawn:/sbin/getty … tty1</code></div><div class="legende-text">in den Runleveln 2 bis 5 auf der Konsole <code>tty1</code> das Programm getty, das die Text-Anmeldung anbietet; endet es, wird es neu gestartet <span class="merker-plus">Plus</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>z6:6:respawn:/sbin/sulogin …</code></div><div class="legende-text">Notfall: hängt der Neustart in Runlevel 6, darf root sich anmelden <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>pf</code>, <code>pn</code>, <code>po</code></div><div class="legende-text">bei Stromausfall und Rückkehr des Stroms, gemeldet von einer USV <span class="merker-erg">Ergänzung</span></div></div></div>
+<p><strong>In welcher Reihenfolge?</strong> Beim Start arbeitet init die Zeilen nach ihrer Aktion ab, nicht nach ihrer Lage in der Datei: zuerst <code>sysinit</code>, dann <code>boot</code> und <code>bootwait</code> (falls vorhanden), dann die Zeilen des Standard-Runlevels mit <code>wait</code>, zuletzt die Zeilen mit <code>respawn</code>, also die Anmeldung auf den Konsolen.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><code>initdefault</code> darf nie 0 oder 6 sein. Mit 0 schaltet das System sich beim Start sofort wieder ab, mit 6 startet es endlos neu.</p>
+</blockquote>
+<h3 id="init-d">Welche Dienste starten in welchem Runlevel?</h3>
+<p>In der Grafik oben sind das die beiden Ordner rechts.</p>
+<p>Jeder Dienst bringt unter SysVinit ein Skript in <code>/etc/init.d/</code> mit; es versteht <code>start</code>, <code>stop</code>, <code>restart</code> und <code>status</code>. Welche Skripte in welchem Runlevel laufen, legt je Runlevel ein Ordner <code>/etc/rcN.d/</code> fest: Er enthält symbolische Links auf die Skripte (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6</a>).</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls -l /etc/rc2.d</code></span></div><div class="befehl-text">die Links für Runlevel 2 zeigen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>/etc/init.d/cron restart</code></span></div><div class="befehl-text">ein Startskript von Hand aufrufen; ebenso mit <code>start</code>, <code>stop</code>, <code>status</code>. Zum Nachschlagen</div></div></div>
+<p>Debian legt diese Ordner auch unter systemd noch an, für Pakete, die Skripte mitbringen:</p>
+<!--kurz 6-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /etc/rc2.d</span></span>
+<span class="t-zeile t-aus">total 0</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 27 Nov 16 17:25 K01speech-dispatcher -&gt; ../init.d/speech-dispatcher</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 17 Nov 16 17:24 S01anacron -&gt; ../init.d/anacron</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 26 Nov 16 17:21 S01console-setup.sh -&gt; ../init.d/console-setup.sh</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 14 Nov 16 17:21 S01cron -&gt; ../init.d/cron</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 14 Nov 16 17:25 S01cups -&gt; ../init.d/cups</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Teil des Namens</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>S</code> am Anfang</div><div class="legende-text">beim Wechsel in diesen Runlevel <strong>starten</strong> (start)</div></div><div class="legende-zeile"><div class="legende-ding"><code>K</code> am Anfang</div><div class="legende-text">beim Wechsel in diesen Runlevel <strong>stoppen</strong> (kill)</div></div><div class="legende-zeile"><div class="legende-ding">Zahl danach, etwa <code>01</code></div><div class="legende-text">Reihenfolge: kleinere zuerst</div></div><div class="legende-zeile"><div class="legende-ding"><code>-&gt; ../init.d/cron</code></div><div class="legende-text">der Link zeigt auf das Skript in <code>/etc/init.d</code></div></div></div>
+<p>Debian vergibt heute fast überall <code>01</code> und regelt die Reihenfolge über Angaben in den Skripten; ältere Systeme zeigen Namen wie <code>S10network</code>, <code>S55sshd</code> und <code>K20nfs</code>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>/etc/inittab</code> sagt, welcher Runlevel; <code>/etc/rcN.d</code> sagt, welche Dienste darin starten (<code>S</code>) oder stoppen (<code>K</code>); <code>/etc/init.d</code> enthält die Skripte.</p>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian legt die Skripte in <code>/etc/init.d/</code> und die Links in <code>/etc/rc0.d/</code> bis <code>/etc/rc6.d/</code>. Ältere Red-Hat-Systeme mit SysVinit benutzen <code>/etc/rc.d/init.d/</code> und <code>/etc/rc.d/rc0.d/</code> bis <code>rc6.d/</code>; <code>/etc/init.d</code> ist dort ein Link auf <code>/etc/rc.d/init.d</code>.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="runlevel-ergaenzung">Runlevel <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>Weitere Aktionen in <code>/etc/inittab</code>: <code>boot</code> und <code>bootwait</code> (beim Start, nach <code>sysinit</code>), <code>once</code> (einmal beim Wechsel), <code>ondemand</code>, <code>powerfail</code>, <code>powerwait</code>, <code>powerfailnow</code> und <code>powerokwait</code> (bei Stromausfall und Rückkehr des Stroms, mit USV).</li>
+<li>Debian und Devuan haben zusätzlich <code>/etc/rcS.d/</code>: Links auf Skripte, die einmal beim Start laufen, vor jedem Runlevel; aufgerufen über die Zeile <code>si::sysinit:/etc/init.d/rcS</code>.</li>
+<li>Werkzeuge für Startskripte: <code>service cron restart</code> ruft das Skript auf; <code>update-rc.d</code> (Debian) und <code>chkconfig</code> (älteres Red Hat) legen die Links in <code>/etc/rcN.d</code> an.</li>
+<li><strong>Upstart</strong>, das frühere init von Ubuntu, kannte Runlevel nur nachgebildet. Seine Jobs lagen in <code>/etc/init/*.conf</code>; <code>initctl list</code> zeigte sie, <code>start</code>, <code>stop</code> und <code>status</code> mit dem Jobnamen steuerten sie.</li>
+<li><code>who -r</code> zeigt den Runlevel ebenfalls, aus derselben Anmeldeliste wie <code>runlevel</code>; auf der VM bleibt die Ausgabe deshalb leer.</li>
+</ul>
+</section><h2 id="ziele" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Ziele bei systemd</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte A und B im <a href="#gesamtbild">Gesamtbild</a>, so wie systemd sie löst, auf praktisch allen heutigen Systemen. Das Kapitel davor zeigte dieselben Schritte bei SysVinit; jeder Runlevel dort hat hier ein passendes Ziel.</p>
+<p>Auf einem heutigen PC soll man sehen und festlegen, mit welcher Betriebsart er startet, und sie im Betrieb wechseln, ohne neu zu starten.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 290" role="img" aria-label="Schritte A und B bei systemd. Oben links der Befehl systemctl set-default, er legt den Link /etc/systemd/system/default.target an; der zeigt beim Start auf das Standardziel, hier graphical.target (A). systemctl get-default zeigt es. Oben rechts systemctl isolate ZIEL, es wechselt jetzt (B). Das Ziel graphical.target bündelt andere Units, etwa multi-user.target, cron.service und ssh.service. Unten die zweiten Namen: runlevel0.target bis runlevel6.target sind Links auf poweroff.target, rescue.target, multi-user.target, graphical.target und reboot.target.">
+<defs><marker id="pf1013b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="130" y="24" font-family="monospace" font-size="11" fill="#7FC8A9">systemctl set-default ZIEL</text>
+<text x="130" y="40" font-family="monospace" font-size="11" fill="#E9AE93">systemctl get-default</text>
+<rect x="20" y="56" width="220" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="130" y="80" font-family="monospace" font-weight="700">default.target</text>
+<text x="130" y="100" font-family="monospace" font-size="8.5" fill="#C4CAD9">Link; eigener in /etc/systemd/system/</text>
+<text x="130" y="136" font-size="11" fill="#C4CAD9">A: beim Start</text>
+<text x="540" y="24" font-family="monospace" font-size="11" fill="#E9AE93">systemctl isolate ZIEL</text>
+<text x="540" y="40" font-size="11" fill="#C4CAD9">B: jetzt</text>
+<rect x="290" y="56" width="160" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="370" y="80" font-family="monospace" font-weight="700">graphical.target</text>
+<text x="370" y="100" font-size="11" fill="#C4CAD9">ein Ziel</text>
+<rect x="480" y="80" width="180" height="74" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="570" y="100" font-size="11" fill="#C4CAD9">bündelt Units:</text>
+<text x="570" y="118" font-family="monospace" font-size="10.5">multi-user.target</text>
+<text x="570" y="134" font-family="monospace" font-size="10.5">cron.service</text>
+<text x="570" y="148" font-family="monospace" font-size="10.5">ssh.service …</text>
+<text x="370" y="136" font-size="10.5" fill="#C4CAD9">der Hausmeister arbeitet die Aufträge ab</text>
+<text x="340" y="186" font-size="11" fill="#C4CAD9">Zweite Namen für die Runlevel</text>
+<rect x="20" y="200" width="110" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="75.0" y="222" font-family="monospace" font-size="10.5">runlevel0</text>
+<text x="75.0" y="244" font-family="monospace" font-size="10.5" fill="#C4CAD9">→ poweroff</text>
+<rect x="140" y="200" width="110" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="195.0" y="222" font-family="monospace" font-size="10.5">runlevel1</text>
+<text x="195.0" y="244" font-family="monospace" font-size="10.5" fill="#C4CAD9">→ rescue</text>
+<rect x="260" y="200" width="150" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="335.0" y="222" font-family="monospace" font-size="10.5">runlevel2 · 3 · 4</text>
+<text x="335.0" y="244" font-family="monospace" font-size="10.5" fill="#C4CAD9">→ multi-user</text>
+<rect x="420" y="200" width="120" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="480.0" y="222" font-family="monospace" font-size="10.5">runlevel5</text>
+<text x="480.0" y="244" font-family="monospace" font-size="10.5" fill="#C4CAD9">→ graphical</text>
+<rect x="550" y="200" width="110" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="605.0" y="222" font-family="monospace" font-size="10.5">runlevel6</text>
+<text x="605.0" y="244" font-family="monospace" font-size="10.5" fill="#C4CAD9">→ reboot</text>
+<text x="340" y="280" font-size="10.5" fill="#C4CAD9">alle mit der Endung .target</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="240" y1="86" x2="286" y2="86" stroke="#7FC8A9" marker-end="url(#pf1013b)"/>
+<path d="M540 46 L540 70 L454 70" stroke="#E9AE93" marker-end="url(#pf1013b)"/>
+<line x1="450" y1="100" x2="476" y2="110" stroke="#C4CAD9" marker-end="url(#pf1013b)"/>
+</g>
+</svg>
+<figcaption>Ziele bei systemd (Schritte A und B): grün wie im Gesamtbild der Link und der Befehl für den nächsten Start, orange die Befehle, die jetzt wirken, grau was systemd von selbst liest und startet.</figcaption>
+</figure>
+
+<p>Eine <strong>Unit</strong> ist alles, was systemd verwaltet, beschrieben in einer Datei; die Endung nennt die Art. Ein <strong>Ziel (target)</strong> ist eine Unit, die andere Units zu einer Betriebsart bündelt.</p>
+<p>Zu jedem Runlevel gibt es ein Ziel, dazu einen zweiten Namen <code>runlevelN.target</code>. Mit welchem Ziel das System startet, bestimmt der Link <code>default.target</code>. Du tippst im Alltag drei Befehle: <code>systemctl get-default</code>, <code>set-default</code> und <code>isolate</code>.</p>
+<p>Im Vergleich ist systemd der Hausmeister heutiger Häuser: Jede Unit ist ein Auftrag an ihn, und ein Ziel ist eine Betriebsart des Hauses, eine Mappe mit allen Aufträgen, die sie braucht. Welche Units ein Ziel mitbringt, startet systemd von selbst.</p>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Welche Units und Ziele gibt es? — <a href="#unit-arten">Units und Ziele</a></li>
+<li>Welche Ziele sind gerade aktiv? — <a href="#ziele-aktiv">aktive Ziele</a></li>
+<li>Mit welchem Ziel startet das System? — <a href="#standardziel">Standardziel</a></li>
+<li>Wie wechsle ich im Betrieb das Ziel? — <a href="#isolate">isolate</a></li>
+</ul>
+<h3 id="unit-arten">Welche Units und Ziele gibt es?</h3>
+<p>In der Grafik oben sind das die Units rechts und die zweiten Namen unten.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Endung</th>
+<th>beschreibt</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.service</code></td>
+<td>einen Dienst: ein Programm, das systemd startet und überwacht</td>
+<td><code>cron.service</code></td>
+</tr>
+<tr>
+<td><code>.socket</code></td>
+<td>einen Anschlusspunkt (Socket), an dem Verbindungen ankommen; kommt eine an, startet systemd den passenden Dienst</td>
+<td><code>avahi-daemon.socket</code></td>
+</tr>
+<tr>
+<td><code>.device</code></td>
+<td>ein Gerät, wie der Kernel es meldet; andere Units können darauf warten</td>
+<td><code>dev-sda.device</code></td>
+</tr>
+<tr>
+<td><code>.mount</code></td>
+<td>einen Einhängepunkt (<a href="a104_lt_03-dateisysteme-ein-und-aushaengen.html#mount-units">104.3 › Mount-Units</a>)</td>
+<td><code>boot-efi.mount</code> für <code>/boot/efi</code></td>
+</tr>
+<tr>
+<td><code>.automount</code></td>
+<td>einen Einhängepunkt, der erst beim ersten Zugriff eingehängt wird</td>
+<td><code>proc-sys-fs-binfmt_misc.automount</code></td>
+</tr>
+<tr>
+<td><code>.target</code></td>
+<td>ein Ziel: bündelt andere Units zu einer Betriebsart</td>
+<td><code>graphical.target</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Weitere Arten stehen in der Ergänzung unten.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls -l /usr/lib/systemd/system/runlevel*.target</code></span></div><div class="befehl-text">die zweiten Namen der Ziele zeigen</div></div></div>
+<p>Die zweiten Namen <code>runlevelN.target</code> sind Links auf die passenden Ziele. Das <code>*</code> im Befehl steht für beliebig viele Zeichen (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#globbing">103.3 › Globbing</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /usr/lib/systemd/system/runlevel*.target</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 15 Apr 13  2026 /usr/lib/systemd/system/runlevel0.target -&gt; poweroff.target</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 13 Apr 13  2026 /usr/lib/systemd/system/runlevel1.target -&gt; rescue.target</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 17 Apr 13  2026 /usr/lib/systemd/system/runlevel2.target -&gt; multi-user.target</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 17 Apr 13  2026 /usr/lib/systemd/system/runlevel3.target -&gt; multi-user.target</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 17 Apr 13  2026 /usr/lib/systemd/system/runlevel4.target -&gt; multi-user.target</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 16 Apr 13  2026 /usr/lib/systemd/system/runlevel5.target -&gt; graphical.target</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 13 Apr 13  2026 /usr/lib/systemd/system/runlevel6.target -&gt; reboot.target</span></code></pre></div>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Runlevel</th>
+<th>Link</th>
+<th>Ziel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>runlevel0.target</code></td>
+<td><code>poweroff.target</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>runlevel1.target</code></td>
+<td><code>rescue.target</code></td>
+</tr>
+<tr>
+<td>2, 3, 4</td>
+<td><code>runlevel2.target</code> … <code>runlevel4.target</code></td>
+<td><code>multi-user.target</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>runlevel5.target</code></td>
+<td><code>graphical.target</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>runlevel6.target</code></td>
+<td><code>reboot.target</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Runlevel 0 ist <code>poweroff.target</code>. Das ähnlich klingende <code>shutdown.target</code> ist nur ein Hilfsziel, das systemd beim Herunterfahren erreicht.</p>
+<h3 id="ziele-aktiv">Welche Ziele sind gerade aktiv?</h3>
+<p>In der Grafik oben ist das <code>graphical.target</code> mit den Units, die es bündelt.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl list-units --type=target</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">die geladenen Ziele zeigen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl list-unit-files</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">alle Unit-Dateien samt Zustand (<code>enabled</code>, <code>disabled</code>, <code>static</code>); auch hier beschränkt <code>--type=target</code> auf eine Art. Zum Nachschlagen</div></div></div>
+<p>Welche Ziele gerade aktiv sind, zeigt <code>list-units</code> mit <code>--type=target</code>:</p>
+<!--kurz 8-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl list-units --type=target</span></span>
+<span class="t-zeile t-aus">  UNIT                   LOAD   ACTIVE SUB    DESCRIPTION</span>
+<span class="t-zeile t-aus">  basic.target           loaded active active Basic System</span>
+<span class="t-zeile t-aus">  getty.target           loaded active active Login Prompts</span>
+<span class="t-zeile t-aus">  graphical.target       loaded active active Graphical Interface</span>
+<span class="t-zeile t-aus">  local-fs-pre.target    loaded active active Preparation for Local File Systems</span>
+<span class="t-zeile t-aus">  local-fs.target        loaded active active Local File Systems</span>
+<span class="t-zeile t-aus">  multi-user.target      loaded active active Multi-User System</span>
+<span class="t-zeile t-aus">  network-online.target  loaded active active Network is Online</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Spalte</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>UNIT</code></div><div class="legende-text">Name des Ziels</div></div><div class="legende-zeile"><div class="legende-ding"><code>LOAD</code></div><div class="legende-text"><code>loaded</code>: die Datei wurde gelesen</div></div><div class="legende-zeile"><div class="legende-ding"><code>ACTIVE</code>, <code>SUB</code></div><div class="legende-text"><code>active</code>: das Ziel ist erreicht</div></div><div class="legende-zeile"><div class="legende-ding"><code>DESCRIPTION</code></div><div class="legende-text">Beschreibung</div></div></div>
+<p>Neben <code>graphical.target</code> und <code>multi-user.target</code> sind viele kleine Ziele aktiv, Zwischenstationen des Starts.</p>
+<h3 id="standardziel">Mit welchem Ziel startet das System?</h3>
+<p>In der Grafik oben ist das der grüne Link <code>default.target</code> links.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl get-default</code></span></div><div class="befehl-text">das Standardziel zeigen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl set-default ZIEL</code></span></div><div class="befehl-text">das Standardziel für den nächsten Start setzen, etwa <code>sudo systemctl set-default multi-user.target</code></div></div></div>
+<p>Mit welchem Ziel das System startet, zeigt <code>get-default</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl get-default</span></span>
+<span class="t-zeile t-aus">graphical.target</span></code></pre></div>
+<p>Dahinter steckt ein Link namens <code>default.target</code>. Die Distribution legt ihn in <code>/usr/lib/systemd/system/</code> an, bei Debian auf <code>graphical.target</code>. <code>set-default</code> ändert das Standardziel, indem es einen eigenen Link <code>default.target</code> in <code>/etc/systemd/system/</code> anlegt; der gewinnt (<a href="#verzeichnisse">Verzeichnisse</a>). <code>sudo</code> führt einen Befehl mit den Rechten von root aus (<a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html#ressourcen">101.1 › Ressourcen</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl set-default multi-user.target</span></span>
+<span class="t-zeile t-aus">Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/multi-user.target'.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /etc/systemd/system/default.target</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 41 Nov 27 22:06 /etc/systemd/system/default.target -&gt; /usr/lib/systemd/system/multi-user.target</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl set-default graphical.target</span></span>
+<span class="t-zeile t-aus">Removed '/etc/systemd/system/default.target'.</span>
+<span class="t-zeile t-aus">Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/graphical.target'.</span></code></pre></div>
+<p>Die erste Zeile setzt den Standard auf Mehrbenutzer ohne Oberfläche, <code>ls -l</code> zeigt den neuen Link, die letzte stellt wieder <code>graphical.target</code> ein (der Link in <code>/etc</code> bleibt dann bestehen und zeigt auf <code>graphical.target</code>). Die Änderung wirkt erst beim nächsten Start; das laufende System bleibt, wie es ist. Für einen einzigen Start geht es auch mit dem Kernelparameter <code>systemd.unit=multi-user.target</code> (<a href="a101_lt_02-das-system-starten.html#parameter">101.2 › Kernelparameter</a>).</p>
+<h3 id="isolate">Wie wechsle ich im Betrieb das Ziel?</h3>
+<p>In der Grafik oben ist das der Befehl <code>systemctl isolate</code> rechts oben.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl isolate ZIEL</code></span></div><div class="befehl-text">jetzt in ein Ziel wechseln: systemd startet, was das Ziel braucht, und stoppt alles andere</div></div></div>
+<p>Auf dem Lehrbuch-PC:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Ziel im Betrieb wechseln — Lehrbuch-PC</span></div><pre><code class="language-bash">sudo systemctl isolate multi-user.target   # Oberfläche aus, Text-Anmeldung bleibt
+sudo systemctl isolate graphical.target    # Oberfläche wieder an
+</code></pre></div>
+<p>Nach dem ersten Befehl beendet systemd die grafische Oberfläche samt allen Programmen darin; anmelden kann man sich dann nur noch an einer Text-Konsole. Selbst ausprobieren kannst du den Wechsel in den <a href="a101_ue_03-runlevel-und-ziele-wechseln.html">Übungen</a>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>get-default</code> zeigt, <code>set-default</code> setzt den Standard (Link <code>default.target</code>), <code>isolate</code> wechselt jetzt. Runlevel 3 = <code>multi-user.target</code>, 5 = <code>graphical.target</code>.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="ziele-ergaenzung">Ziele <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>Snapshot-Units, die ältere Unterlagen nennen, gibt es seit 2015 nicht mehr.</li>
+<li><code>emergency.target</code> ist noch knapper als <code>rescue.target</code>: nur <code>/</code>, nur lesend, keine Dienste; <code>systemctl emergency</code> wechselt dorthin. <code>systemctl default</code> wechselt zurück ins Standardziel.</li>
+<li><code>isolate</code> geht nur bei Zielen, die es erlauben (<code>AllowIsolate=yes</code> in der Unit-Datei). <code>systemctl list-dependencies graphical.target</code> zeigt, welche Units ein Ziel mitbringt.</li>
+<li>Insgesamt kennt systemd elf Arten von Units: neben den sechs oben auch <code>.swap</code>, <code>.path</code>, <code>.timer</code> (Zeitpläne), <code>.slice</code> und <code>.scope</code>.</li>
+</ul>
+</section><h2 id="dienste" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Dienste steuern mit systemctl</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte A und D im <a href="#gesamtbild">Gesamtbild</a>: Ein Ziel startet Dienste; für einen einzelnen Dienst legt der Administrator fest, ob er läuft und ob er beim Start mitläuft. Welche Units ein Ziel bündelt, zeigte das Kapitel davor (<a href="#ziele">Ziele</a>).</p>
+<p>Ein einzelner Dienst soll jetzt laufen oder nicht, und er soll nach dem nächsten Neustart wieder da sein oder eben nicht.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 270" role="img" aria-label="Schritte A und D für einen Dienst, am Beispiel cron. Links die Frage: läuft er jetzt? systemctl start, stop und restart wirken sofort auf den laufenden Dienst cron; is-active zeigt active oder inactive. Rechts die Frage: startet er beim nächsten Start mit? systemctl enable legt einen Link in /etc/systemd/system/multi-user.target.wants/ an, disable entfernt ihn; is-enabled zeigt enabled oder disabled. Beim Start (A) startet systemd alle eingeschalteten Dienste, beim Abschalten (D) beendet es alle. systemctl status zeigt beides.">
+<defs><marker id="pf1013c" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="170" y="24" font-weight="700">Läuft er jetzt?</text>
+<text x="510" y="24" font-weight="700">Startet er beim nächsten Start mit?</text>
+<text x="170" y="50" font-family="monospace" font-size="11" fill="#E9AE93">systemctl start · stop · restart</text>
+<rect x="70" y="70" width="200" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="170" y="94" font-weight="700">cron läuft</text>
+<text x="170" y="114" font-size="10.5" fill="#C4CAD9">Prozess im Speicher</text>
+<text x="170" y="152" font-family="monospace" font-size="10.5" fill="#E9AE93">is-active → active / inactive</text>
+<text x="510" y="50" font-family="monospace" font-size="11" fill="#7FC8A9">systemctl enable · disable</text>
+<rect x="390" y="70" width="240" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="510" y="92" font-family="monospace" font-size="11" font-weight="700">Link cron.service</text>
+<text x="510" y="112" font-family="monospace" font-size="10" fill="#C4CAD9">in …/multi-user.target.wants/</text>
+<text x="510" y="152" font-family="monospace" font-size="10.5" fill="#E9AE93">is-enabled → enabled / disabled</text>
+<rect x="70" y="184" width="560" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="350" y="206" font-weight="700">systemd, der Hausmeister</text>
+<text x="350" y="224" font-size="10.5" fill="#C4CAD9">A: startet beim Start, was eingeschaltet ist · D: beendet beim Abschalten alles</text>
+<text x="350" y="258" font-family="monospace" font-size="11" fill="#E9AE93">systemctl status cron zeigt beides</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="170" y1="56" x2="170" y2="66" stroke="#E9AE93" marker-end="url(#pf1013c)"/>
+<line x1="510" y1="56" x2="510" y2="66" stroke="#7FC8A9" marker-end="url(#pf1013c)"/>
+<path d="M510 130 L510 180" stroke="#C4CAD9" marker-end="url(#pf1013c)"/>
+</g>
+</svg>
+<figcaption>Zwei getrennte Fragen für einen Dienst (Schritte A und D): grün wie im Gesamtbild, was für den nächsten Start einstellt, orange die Befehle, die jetzt wirken, grau was systemd von selbst tut.</figcaption>
+</figure>
+
+<p>Für einen <strong>Dienst</strong> stellt <code>systemctl</code> zwei getrennte Fragen: Läuft er jetzt, und startet er beim nächsten Start mit?</p>
+<p><strong>Läuft der Dienst jetzt?</strong> Das steuern <code>start</code> und <code>stop</code>. <strong>Startet er beim nächsten Start mit?</strong> Das steuern <code>enable</code> und <code>disable</code>. Das Beispiel ist <code>cron</code>, ein Dienst, der Aufgaben zu festen Zeiten startet (ausführlich in <a href="a107_lt_02-systemaufgaben-per-zeitplanung-automatisieren.html#crontab">107.2 › Eigene Aufträge</a>).</p>
+<p>Im Vergleich gibt der Hausmeister einen Auftrag sofort aus oder trägt ihn in seinen Plan für jeden Morgen ein; das eine ändert das andere nicht. <code>enable</code> legt dafür nur einen Link an, den systemd beim nächsten Start liest. Du tippst <code>systemctl</code> mit dem passenden Wort; Starten beim Hochfahren und Beenden beim Abschalten erledigt systemd von selbst.</p>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Wie sehe ich den Zustand eines Dienstes? — <a href="#dienst-status">status</a></li>
+<li>Wie starte und stoppe ich ihn jetzt? — <a href="#dienst-jetzt">jetzt</a></li>
+<li>Wie schalte ich ihn für den Start ein oder aus? — <a href="#dienst-start">beim Start</a></li>
+<li>Wo liegen die Unit-Dateien? — <a href="#verzeichnisse">Verzeichnisse</a></li>
+</ul>
+<h3 id="dienst-status">Wie sehe ich den Zustand eines Dienstes?</h3>
+<p>In der Grafik oben ist das der Befehl ganz unten, <code>systemctl status</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl status DIENST</code></span></div><div class="befehl-text">Zustand, Prozessnummer, letzte Meldungen</div></div></div>
+<p><code>status</code> zeigt, ob <code>cron</code> jetzt läuft und ob er beim Start mitstartet; die Endung <code>.service</code> darf man weglassen, <code>cron</code> meint <code>cron.service</code>:</p>
+<!--kurz 6-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl status cron</span></span>
+<span class="t-zeile t-aus">● cron.service - Regular background program processing daemon</span>
+<span class="t-zeile t-aus">     Loaded: loaded (/usr/lib/systemd/system/cron.service; enabled; preset: enabled)</span>
+<span class="t-zeile t-aus">     Active: active (running) since Fri 2026-11-27 22:05:14 CET; 1min 4s ago</span>
+<span class="t-zeile t-aus"> Invocation: 9bd2275aa61a45799c63b93c4223f487</span>
+<span class="t-zeile t-aus">       Docs: man:cron(8)</span>
+<span class="t-zeile t-aus">   Main PID: 7747 (cron)</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Loaded: loaded (/usr/lib/…/cron.service; enabled; preset: enabled)</code></div><div class="legende-text">Unit-Datei gelesen, wo sie liegt; <code>enabled</code>: startet beim Start mit; <code>preset</code>: Vorgabe der Distribution</div></div><div class="legende-zeile"><div class="legende-ding"><code>Active: active (running)</code></div><div class="legende-text">läuft jetzt, seit wann</div></div><div class="legende-zeile"><div class="legende-ding"><code>Invocation</code>, <code>Docs</code></div><div class="legende-text">Kennung dieses Laufs · Hinweis auf die Manpage</div></div><div class="legende-zeile"><div class="legende-ding"><code>Main PID</code></div><div class="legende-text">Prozessnummer des Dienstes</div></div></div>
+<h3 id="dienst-jetzt">Wie starte und stoppe ich ihn jetzt?</h3>
+<p>In der Grafik oben ist das die linke Seite.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl start DIENST</code></span></div><div class="befehl-text">Dienst jetzt starten</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl stop DIENST</code></span></div><div class="befehl-text">Dienst jetzt beenden</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl restart DIENST</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">beenden und neu starten; zum Nachschlagen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl is-active DIENST</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">läuft er? Kurze Antwort, auch als Rückgabewert</div></div></div>
+<p>Der Kasten hält <code>cron</code> an, fragt nach und startet ihn wieder:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl stop cron</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl is-active cron</span></span>
+<span class="t-zeile t-aus">inactive</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl start cron</span></span></code></pre></div>
+<p><code>stop</code> beendet den Dienst, <code>is-active</code> meldet danach <code>inactive</code>, <code>start</code> startet ihn wieder. Der Zustand beim nächsten Start bleibt davon unberührt.</p>
+<h3 id="dienst-start">Wie schalte ich ihn für den Start ein oder aus?</h3>
+<p>In der Grafik oben ist das die rechte Seite mit dem grünen Link.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl enable DIENST</code></span></div><div class="befehl-text">beim Start mitstarten; startet nicht sofort</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl disable DIENST</code></span></div><div class="befehl-text">beim Start nicht mehr mitstarten; stoppt nicht sofort</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl is-enabled DIENST</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">startet er mit? Kurze Antwort, auch als Rückgabewert</div></div></div>
+<p>Der Kasten schaltet <code>cron</code> für den Start aus, fragt nach und schaltet ihn wieder ein:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl disable cron</span></span>
+<span class="t-zeile t-aus">Synchronizing state of cron.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.</span>
+<span class="t-zeile t-aus">Executing: /usr/lib/systemd/systemd-sysv-install disable cron</span>
+<span class="t-zeile t-aus">Removed '/etc/systemd/system/multi-user.target.wants/cron.service'.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl is-enabled cron</span></span>
+<span class="t-zeile t-aus">disabled</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl enable cron</span></span>
+<span class="t-zeile t-aus">Synchronizing state of cron.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.</span>
+<span class="t-zeile t-aus">Executing: /usr/lib/systemd/systemd-sysv-install enable cron</span>
+<span class="t-zeile t-aus">Created symlink '/etc/systemd/system/multi-user.target.wants/cron.service' → '/usr/lib/systemd/system/cron.service'.</span></code></pre></div>
+<p><code>disable</code> entfernt einen Link, <code>enable</code> legt ihn wieder an — die letzte Meldung nennt ihn. Der Link liegt in <code>/etc/systemd/system/</code>, er zeigt auf die Unit-Datei in <code>/usr/lib/systemd/system/</code>. Die beiden Zeilen davor erscheinen nur, weil <code>cron</code> zusätzlich ein altes Startskript in <code>/etc/init.d</code> hat (<a href="#init-d">Startskripte</a>): systemd stellt dessen Links in <code>/etc/rcN.d</code> passend mit um.</p>
+<p>Nach einem Neustart zeigt <code>systemctl status cron</code> bei einem abgeschalteten Dienst in der Zeile <code>Active:</code> den Zustand <code>inactive (dead)</code>: Er ist beim Start nicht mitgestartet worden.</p>
+<h3 id="verzeichnisse">Wo liegen die Unit-Dateien?</h3>
+<p>In der Grafik oben ist das der grüne Link: Er liegt in <code>/etc/systemd/system/</code>. Die Grafik unten zeigt beide Orte.</p>
+<p>Unit-Dateien liegen an zwei Orten. Die Pakete legen ihre nach <code>/usr/lib/systemd/system/</code>; dort ändert man nichts, ein Update überschreibt es. Auf heutigen Systemen ist <code>/lib</code> ein Link auf <code>/usr/lib</code>; ältere Unterlagen und Prüfungsfragen schreiben deshalb oft <code>/lib/systemd/system/</code> — gemeint ist derselbe Ordner. Was der Administrator ändert, kommt nach <code>/etc/systemd/system/</code> — auch die Links, die <code>set-default</code> und <code>enable</code> anlegen. Eine Datei in <code>/etc</code> gewinnt gegen eine gleichnamige in <code>/usr/lib</code>.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 200" role="img" aria-label="Links /usr/lib/systemd/system mit den Unit-Dateien der Pakete, etwa cron.service und graphical.target, nicht ändern. Rechts /etc/systemd/system mit den Dingen des Administrators: Link default.target, Links aus enable, eigene Units; hier ändert man, das gewinnt. In der Mitte systemd, das beide liest, /etc zuerst.">
+<defs><marker id="pfeilunit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="10" y="20" width="230" height="120" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="125" y="44">/usr/lib/systemd/system/</text><text x="125" y="70" font-size="10" fill="#C4CAD9">cron.service</text><text x="125" y="86" font-size="10" fill="#C4CAD9">graphical.target …</text><text x="125" y="120" font-size="10" fill="#C4CAD9">von Paketen · nicht ändern</text>
+<rect x="440" y="20" width="230" height="120" rx="6" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="555" y="44">/etc/systemd/system/</text><text x="555" y="70" font-size="10" fill="#C4CAD9">default.target → …</text><text x="555" y="86" font-size="10" fill="#C4CAD9">Links aus enable, eigene Units</text><text x="555" y="120" font-size="10" fill="#C4CAD9">vom Admin · gewinnt</text>
+<rect x="280" y="50" width="120" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/><text x="340" y="76">systemd</text><text x="340" y="94" font-size="10" fill="#C4CAD9">liest /etc zuerst</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" marker-end="url(#pfeilunit)"><line x1="240" y1="80" x2="278" y2="80"/><line x1="440" y1="80" x2="402" y2="80"/></g>
+<g font-family="sans-serif" font-size="11" fill="#C4CAD9"><text x="10" y="176">grün: hier änderst du (set-default, enable legen Links an) · grau: wird gelesen</text></g>
+</svg>
+<figcaption>Zwei Orte für Units: die der Pakete und die des Administrators. Was in /etc steht, gilt. Grün wie im Gesamtbild: hier stellst du ein; grau: wird gelesen.</figcaption>
+</figure>
+
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>start</code>/<code>stop</code> = jetzt; <code>enable</code>/<code>disable</code> = beim nächsten Start. Eigene Änderungen nach <code>/etc/systemd/system</code>, nie nach <code>/usr/lib/systemd/system</code>.</p>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Die Befehle sind gleich, die Namen der Dienste nicht immer. Der SSH-Server heißt bei Debian <code>ssh.service</code>, bei Red Hat <code>sshd.service</code>; der Zeitplaner bei Red Hat <code>crond.service</code>.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="dienste-ergaenzung">Dienste <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><code>systemctl enable --now cron</code> schaltet ein und startet sofort; <code>disable --now</code> entsprechend.</li>
+<li><code>systemctl</code>, ein Leerzeichen und zweimal Tab listet alle Unterbefehle; hinter einem Unterbefehl ergänzt Tab auch die Namen der Units.</li>
+<li>Bringt ein Dienst noch ein altes Startskript mit, wie <code>cron</code>, gleicht <code>enable</code> zusätzlich die Links in <code>/etc/rcN.d</code> ab; die Meldungen dazu nennen <code>systemd-sysv-install</code>.</li>
+<li>Die Links, die <code>enable</code> anlegt, liegen in <code>/etc/systemd/system/ZIEL.wants/</code>; das Ziel steht in der Unit-Datei unter <code>[Install]</code> in <code>WantedBy=</code>. <code>systemctl cat cron</code> zeigt die Datei.</li>
+<li><code>systemctl mask</code> verhindert jeden Start eines Dienstes, auch von Hand; <code>unmask</code> hebt das auf.</li>
+<li>Zur Laufzeit erzeugte Units liegen in <code>/run/systemd/system/</code>; Rangfolge: <code>/etc</code> vor <code>/run</code> vor <code>/usr/lib</code>. <code>/run</code> wird bei jedem Start geleert (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#temporaer">104.7 › Temporäre Dateien</a>); was dort liegt, ist nach dem Neustart weg.</li>
+</ul>
+</section><h2 id="rescue" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Der Einzelbenutzermodus</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt B im <a href="#gesamtbild">Gesamtbild</a>, der Sonderfall Wartung: Das System läuft nur mit dem Nötigsten, damit der Administrator ungestört reparieren kann. Wechseln kannst du schon mit <code>telinit</code> (<a href="#telinit">Runlevel</a>) und <code>isolate</code> (<a href="#isolate">Ziele</a>).</p>
+<p>Etwas am System muss repariert werden, und dabei sollen weder angemeldete Benutzer noch laufende Dienste dazwischenkommen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Schritt B, der Sonderfall Wartung. Zwei Wege in den Einzelbenutzermodus. Oben im Betrieb: systemctl rescue bei systemd, telinit 1 bei SysVinit; vorher warnt man die Angemeldeten mit wall. Unten beim Start: im GRUB-Menü mit der Taste e einen Kernelparameter anhängen, single, 1, S oder systemd.unit=rescue.target. Beide Wege führen zu rescue.target, bei SysVinit Runlevel 1 oder S: nur root, kein Netz, keine weiteren Dienste; vor der Shell fragt das System nach dem root-Passwort.">
+<defs><marker id="pf1013d" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="150" y="30" font-weight="700">im Betrieb</text>
+<rect x="20" y="44" width="260" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="150" y="66" font-family="monospace" fill="#E9AE93">systemctl rescue</text>
+<text x="150" y="86" font-family="monospace" font-size="11" fill="#E9AE93">telinit 1</text>
+<text x="150" y="120" font-family="monospace" font-size="10.5" fill="#E9AE93">vorher warnen: wall</text>
+<text x="150" y="150" font-weight="700">beim Start</text>
+<rect x="20" y="164" width="260" height="66" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="150" y="186" font-size="11" fill="#C4CAD9">GRUB-Menü, Taste e</text>
+<text x="150" y="204" font-family="monospace" font-size="11" fill="#E9AE93">single · 1 · S</text>
+<text x="150" y="220" font-family="monospace" font-size="10.5" fill="#E9AE93">systemd.unit=rescue.target</text>
+<rect x="390" y="84" width="270" height="110" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="525" y="108" font-family="monospace" font-weight="700">rescue.target</text>
+<text x="525" y="126" font-size="11" fill="#C4CAD9">Runlevel 1 · S</text>
+<text x="525" y="148" font-size="10.5" fill="#C4CAD9">nur root, kein Netz, keine weiteren Dienste</text>
+<text x="525" y="166" font-size="10.5" fill="#C4CAD9">fragt nach dem root-Passwort</text>
+<text x="525" y="184" font-size="10.5" fill="#C4CAD9">der Notbetrieb</text>
+</g>
+<g stroke-width="2" fill="none">
+<path d="M280 72 L340 72 L340 120 L386 120" stroke="#E9AE93" marker-end="url(#pf1013d)"/>
+<path d="M280 197 L340 197 L340 160 L386 160" stroke="#E9AE93" marker-end="url(#pf1013d)"/>
+</g>
+</svg>
+<figcaption>Zwei Wege in den Einzelbenutzermodus (Schritt B): orange wie im Gesamtbild, was du tippst; grau, was das System dann von selbst tut.</figcaption>
+</figure>
+
+<p>Der <strong>Einzelbenutzermodus (single user mode)</strong>, bei systemd auch Rettungsmodus (rescue mode), ist eine Betriebsart für die Wartung: Nur root kann sich anmelden, kein Netz, keine weiteren Dienste.</p>
+<p>Bei SysVinit ist das Runlevel 1 bzw. S, bei systemd <code>rescue.target</code>. Vor der Shell fragt das System nach dem root-Passwort. Im Vergleich ist das der Notbetrieb des Hauses: Der Hausmeister schließt alles bis auf das Nötigste, damit in Ruhe repariert werden kann. Hinein kommst du auf zwei Wegen:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Weg</th>
+<th>SysVinit</th>
+<th>systemd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>im Betrieb</td>
+<td><code>telinit 1</code></td>
+<td><code>systemctl rescue</code> (fast wie <code>systemctl isolate rescue.target</code>; schickt zusätzlich eine Meldung an alle)</td>
+</tr>
+<tr>
+<td>beim Start, Kernelparameter</td>
+<td><code>single</code>, <code>1</code> oder <code>S</code></td>
+<td><code>systemd.unit=rescue.target</code>; <code>single</code>, <code>1</code>, <code>S</code> gehen auch</td>
+</tr>
+</tbody>
+</table></div>
+<p>Runlevel 1, <code>S</code>, <code>s</code>, <code>single</code>, <code>rescue.target</code>: Alle meinen denselben Zustand. Auf einem Server mit systemd tippst du im Betrieb <code>systemctl rescue</code>; beim Start hängst du einen der Kernelparameter an.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie wechsle ich im Betrieb hinein? — <a href="#rescue-betrieb">im Betrieb</a></li>
+<li>Wie starte ich gleich im Einzelbenutzermodus? — <a href="#rescue-start">beim Start</a></li>
+</ul>
+<h3 id="rescue-betrieb">Wie wechsle ich im Betrieb hinein?</h3>
+<p>In der Grafik oben ist das der Weg oben.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl rescue</code></span></div><div class="befehl-text">jetzt in den Einzelbenutzermodus wechseln (systemd); zum Nachschlagen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>telinit 1</code></span></div><div class="befehl-text">dasselbe bei SysVinit (<a href="#telinit">telinit</a>)</div></div></div>
+<p>Vorher sollte man die angemeldeten Benutzer warnen (<a href="#wall">wall</a>): Der Wechsel beendet ihre Programme.</p>
+<h3 id="rescue-start">Wie starte ich gleich im Einzelbenutzermodus?</h3>
+<p>In der Grafik oben ist das der Weg unten.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in der Kernel-Befehlszeile</div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>single</code>, <code>1</code> oder <code>S</code></span></div><div class="befehl-text">Einzelbenutzermodus, bei SysVinit und bei systemd</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>systemd.unit=rescue.target</code></span></div><div class="befehl-text">dasselbe, nur bei systemd</div></div></div>
+<p>Den Kernelparameter hängt man im GRUB-Menü mit der Taste <code>e</code> an (<a href="a101_lt_02-das-system-starten.html#taste-e">101.2 › Taste e</a>).</p>
+<p>⚠️ vor Einsatz verifizieren: Ist das Konto root gesperrt, wie nach einer Debian-Installation mit <code>sudo</code>, kann der Rettungsmodus keine Shell öffnen (27.11.2026).</p>
+<h2 id="shutdown" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Herunterfahren, neu starten, warnen: shutdown und wall</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte C bis E im <a href="#gesamtbild">Gesamtbild</a>: Das System soll aus oder neu starten, und die Angemeldeten sollen es vorher wissen. Die Dienste, die dabei enden, kennst du aus <a href="#dienste">Dienste</a>.</p>
+<p>Ein Server soll um 22 Uhr für eine Wartung neu starten, aber an ihm arbeiten noch Benutzer, die vorher speichern müssen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 290" role="img" aria-label="Schritte C bis E auf einer Zeitachse. Der Administrator tippt shutdown -h +15 mit einer Meldung. Sofort bekommen alle Angemeldeten die Meldung (C). Fünf Minuten vor dem Zeitpunkt sind keine neuen Anmeldungen mehr möglich. Bis zum Zeitpunkt bricht shutdown -c ab. Zum Zeitpunkt beendet systemd die Dienste (D), dann wird ausgeschaltet, mit -r neu gestartet (E). Darunter: halt, poweroff und reboot gehen sofort zu D und E, ohne Vorlauf und ohne eigenen Text. wall schickt nur eine Meldung, wie C, und schaltet nichts ab.">
+<defs><marker id="pf1013e" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="80" y="30" font-family="monospace" font-size="11" fill="#E9AE93">shutdown -h +15 "…"</text>
+<rect x="110" y="50" width="150" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="185" y="70" font-size="11">C: Meldung an alle</text>
+<text x="185" y="86" font-size="10" fill="#C4CAD9">sofort</text>
+<rect x="280" y="50" width="140" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="350" y="70" font-size="11">keine neuen</text>
+<text x="350" y="86" font-size="10" fill="#C4CAD9">Anmeldungen, −5 min</text>
+<rect x="440" y="50" width="100" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="490" y="70" font-size="11">D: Dienste</text>
+<text x="490" y="86" font-size="10" fill="#C4CAD9">beenden</text>
+<rect x="560" y="50" width="100" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="610" y="70" font-size="11">E: aus</text>
+<text x="610" y="86" font-family="monospace" font-size="10" fill="#C4CAD9">-r: neu</text>
+<text x="80" y="130" font-size="10.5" fill="#C4CAD9">jetzt</text>
+<text x="440" y="130" font-size="10.5" fill="#C4CAD9">Zeitpunkt (+15)</text>
+<text x="300" y="150" font-family="monospace" font-size="11" fill="#E9AE93">bis dahin: shutdown -c bricht ab</text>
+<rect x="20" y="180" width="640" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="200" y="207" font-family="monospace" fill="#E9AE93">halt · poweroff · reboot</text>
+<text x="480" y="207" font-size="11" fill="#C4CAD9">sofort D und E, ohne Vorlauf</text>
+<rect x="20" y="234" width="640" height="44" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="200" y="261" font-family="monospace" fill="#E9AE93">wall "…"</text>
+<text x="480" y="261" font-size="11" fill="#C4CAD9">nur eine Meldung wie C, schaltet nichts ab</text>
+</g>
+<g stroke-width="2" fill="none">
+<path d="M20 110 L660 110" stroke="#C4CAD9" marker-end="url(#pf1013e)"/>
+<line x1="80" y1="38" x2="80" y2="104" stroke="#E9AE93" marker-end="url(#pf1013e)"/>
+</g>
+</svg>
+<figcaption>Herunterfahren mit Vorlauf und sofort (Schritte C bis E): orange wie im Gesamtbild die Befehle, grau was danach von selbst geschieht.</figcaption>
+</figure>
+
+<p><strong><code>shutdown</code></strong> ist der geplante Weg: Es warnt alle Angemeldeten mit einer Meldung, lässt kurz vorher keine neuen Anmeldungen zu, beendet die Dienste und schaltet zur gewählten Zeit aus oder startet neu; bis dahin lässt es sich abbrechen.</p>
+<p><code>halt</code>, <code>poweroff</code> und <code>reboot</code> fahren sofort herunter, ohne Vorlauf und ohne eigenen Text; systemd schickt nur eine kurze Standardmeldung. <code>wall</code> schickt eine Nachricht, ohne etwas abzuschalten.</p>
+<p>Im Vergleich ist <code>shutdown</code> ein Aushang für alle im Haus: „Um 22 Uhr wird geschlossen.“ Zur angegebenen Zeit beendet der Hausmeister alle Dienste, dann schaltet der Hausverwalter, der Kernel, aus oder startet neu. Du tippst nur den Befehl mit Zeit und Meldung; den Rest erledigt das System von selbst.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wie plane ich das Herunterfahren und breche es ab? — <a href="#shutdown-planen">planen</a></li>
+<li>Wie fahre ich sofort herunter? — <a href="#shutdown-sofort">sofort</a></li>
+<li>Wie warne ich alle, ohne abzuschalten? — <a href="#wall">wall</a></li>
+</ul>
+<h3 id="shutdown-planen">Wie plane ich das Herunterfahren und breche es ab?</h3>
+<p>In der Grafik oben ist das die Zeitachse.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>shutdown</code></strong> fährt das System zu einer Zeit herunter: <code>shutdown [OPTION] ZEIT [MELDUNG]</code>. Die Zeit ist <code>now</code> (gleichbedeutend mit <code>+0</code>), <code>+MINUTEN</code> oder <code>hh:mm</code>; die Meldung bekommen alle Angemeldeten.</p>
+</blockquote>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>shutdown -h now</code></span></div><div class="befehl-text">jetzt herunterfahren (h = halt); unter systemd wird ausgeschaltet</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>shutdown -r now</code></span></div><div class="befehl-text">jetzt neu starten (r = reboot)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>shutdown -h +15 "Wartung"</code></span></div><div class="befehl-text">in 15 Minuten, mit Meldung</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>shutdown -r 22:00</code></span></div><div class="befehl-text">um 22 Uhr neu starten</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>shutdown -c</code></span></div><div class="befehl-text">geplantes Herunterfahren abbrechen (c = cancel)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>shutdown ZEIT</code> ohne <code>-h</code>/<code>-r</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">SysVinit: Wechsel in Runlevel 1; systemd: ausschalten</div></div></div>
+<p>Die VM plant ein Herunterfahren in 15 Minuten und bricht es gleich wieder ab:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo shutdown -h +15 &quot;Wartung: bitte Arbeit speichern&quot;</span></span>
+<span class="t-zeile t-aus">Shutdown scheduled for Fri 2026-11-27 22:21:20 CET, use 'shutdown -c' to cancel.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo shutdown -c</span></span></code></pre></div>
+<ul>
+<li><strong><code>Shutdown scheduled for …</code>:</strong> <code>shutdown</code> nennt den Zeitpunkt und wie man abbricht.</li>
+<li><strong>Bei den Angemeldeten:</strong> Die Meldung erscheint auf allen Terminals, an denen jemand angemeldet ist. Fünf Minuten vor dem Zeitpunkt sind keine neuen Anmeldungen mehr möglich.</li>
+<li><strong><code>shutdown -c</code>:</strong> bricht ab; die Angemeldeten bekommen auch darüber eine Nachricht. Abbrechen geht nur, solange das Herunterfahren noch geplant ist, also nach einer Zeitangabe wie <code>+15</code>; nach <code>now</code> bleibt keine Zeit dafür.</li>
+<li><strong>Wie die Meldung bei anderen ankommt,</strong> sieht man mit einem zweiten Terminal; das zeigen die <a href="a101_ue_03-runlevel-und-ziele-wechseln.html">Übungen</a>.</li>
+</ul>
+<h3 id="shutdown-sofort">Wie fahre ich sofort herunter?</h3>
+<p>In der Grafik oben ist das der Kasten <code>halt · poweroff · reboot</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>halt</code></span></div><div class="befehl-text">herunterfahren und anhalten; der Rechner bleibt eingeschaltet</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>poweroff</code></span></div><div class="befehl-text">herunterfahren und ausschalten</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>reboot</code></span></div><div class="befehl-text">herunterfahren und neu starten</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl halt</code> · <code>poweroff</code> · <code>reboot</code></span></div><div class="befehl-text">dasselbe über systemd</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl suspend</code> · <code>hibernate</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Bereitschaft (Arbeitsspeicher bleibt versorgt) · Ruhezustand (Inhalt auf die Platte, dann aus)</div></div></div>
+<p>Die Karte ist zum Nachschlagen; einen Kasten dazu gibt es nicht, weil jeder dieser Befehle den Rechner sofort, ohne Vorlauf, herunterfahren oder schlafen legen würde.</p>
+<p>Unter systemd sind die alten Befehle nur zweite Namen von <code>systemctl</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /sbin/halt /sbin/poweroff /sbin/reboot /sbin/shutdown /sbin/telinit /sbin/runlevel</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 16 Apr 13  2026 /sbin/halt -&gt; ../bin/systemctl</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 16 Apr 13  2026 /sbin/poweroff -&gt; ../bin/systemctl</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 16 Apr 13  2026 /sbin/reboot -&gt; ../bin/systemctl</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 16 Apr 13  2026 /sbin/runlevel -&gt; ../bin/systemctl</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 16 Apr 13  2026 /sbin/shutdown -&gt; ../bin/systemctl</span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 16 Apr 13  2026 /sbin/telinit -&gt; ../bin/systemctl</span></code></pre></div>
+<p>Jeder Link zeigt auf <code>systemctl</code>. Es erkennt am Namen, mit dem es gestartet wurde, was es tun soll. So funktionieren <code>telinit 3</code>, <code>runlevel</code> und <code>shutdown -r now</code> auch auf einem System mit systemd. <code>/sbin/init</code> selbst ist ebenfalls ein Link, und zwar auf das Programm systemd (<a href="a101_lt_02-das-system-starten.html#init">101.2 › init</a>).</p>
+<h3 id="wall">Wie warne ich alle, ohne abzuschalten?</h3>
+<p>In der Grafik oben ist das der Kasten <code>wall</code> unten.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>wall "TEXT"</code></span></div><div class="befehl-text">Nachricht an alle angemeldeten Terminals; schaltet nichts ab</div></div></div>
+<p><code>wall</code> (write all) schreibt eine Nachricht auf alle Terminals, an denen jemand angemeldet ist:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">wall &quot;Neustart um 18 Uhr - bitte bis dahin speichern&quot;</span></span></code></pre></div>
+<p>Bei den Empfängern erscheint die Nachricht mit der Kopfzeile <code>Broadcast message from …</code>. Auf der VM ist meist nur eine grafische Sitzung angemeldet; die Nachricht bei einem anderen Terminal zeigen die <a href="a101_ue_03-runlevel-und-ziele-wechseln.html">Übungen</a>. <code>wall</code> schaltet nichts ab; es ist der Weg, vor einem Wechsel des Ziels oder einer Wartung zu warnen.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>shutdown</code> = warnen und geordnet herunterfahren; <code>-h</code> aus, <code>-r</code> neu, <code>-c</code> abbrechen, Zeit <code>now</code>, <code>+M</code>, <code>hh:mm</code>. <code>wall</code> = nur warnen.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="shutdown-und-wall-ergaenzung">shutdown und wall <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><code>shutdown -P</code> schaltet aus wie <code>-h</code> (P = power off), <code>shutdown -H</code> hält nur an, <code>-k</code> schickt nur die Warnung, ohne herunterzufahren. <code>systemctl poweroff</code> schickt ebenfalls eine kurze Meldung an alle Terminals; <code>--no-wall</code> unterdrückt sie. Unter systemd darf die Zeit fehlen, dann gilt <code>+1</code>. <code>shutdown --show</code> zeigt ein geplantes Herunterfahren.</li>
+<li>Die Sperre für neue Anmeldungen ist die Datei <code>/run/nologin</code>.</li>
+<li>Unter systemd schaltet ein lokal angemeldeter Benutzer meist auch ohne root aus; das regelt polkit. Über SSH braucht man root.</li>
+<li><code>wall</code> liest die Nachricht auch von der Standardeingabe: <code>echo "Text" | wall</code>. Eine Datei als Argument liest es nur für root.</li>
+<li>Alte SysVinit-Systeme kannten <code>/etc/shutdown.allow</code>: Mit <code>shutdown -a</code> (etwa in der Zeile <code>ctrlaltdel</code>) durften nur die dort genannten Benutzer per Strg+Alt+Entf neu starten. Unter systemd löst Strg+Alt+Entf <code>ctrl-alt-del.target</code> aus, einen Link auf <code>reboot.target</code>.</li>
+</ul>
+</section><h2 id="beenden" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Prozesse richtig beenden</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt D im <a href="#gesamtbild">Gesamtbild</a>: Bevor der Rechner aus ist, müssen alle Programme enden, ohne Daten zu verlieren. Wann das geschieht, zeigte das Kapitel davor; hier geht es darum, wie.</p>
+<p>Bricht ein Programm mitten im Schreiben ab, bleibt eine halb geschriebene Datei zurück.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 240" role="img" aria-label="Schritt D in zwei Stufen. systemctl stop oder das Herunterfahren lassen systemd, den Hausmeister, zuerst SIGTERM schicken, Signal 15, bitte beenden: das Programm räumt auf, schreibt Dateien, schließt Verbindungen und endet. Läuft es nach einer Frist noch, kommt SIGKILL, Signal 9: der Kernel, der Hausverwalter, beendet es sofort, ohne zu fragen. Gleich kill -9 zu schicken überspringt die erste Stufe; halb geschriebene Dateien sind möglich.">
+<defs><marker id="pf1013f" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="100" y="30" font-family="monospace" font-size="11" fill="#E9AE93">systemctl stop DIENST</text>
+<text x="100" y="46" font-size="10.5" fill="#C4CAD9">oder Herunterfahren</text>
+<rect x="20" y="60" width="160" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="100" y="84" font-weight="700">systemd</text>
+<text x="100" y="104" font-size="10.5" fill="#C4CAD9">der Hausmeister</text>
+<rect x="240" y="60" width="190" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="335" y="84" font-weight="700">Stufe 1: SIGTERM (15)</text>
+<text x="335" y="104" font-size="10.5" fill="#C4CAD9">bitte beenden, aufräumen</text>
+<rect x="490" y="60" width="170" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="575" y="84" font-weight="700">Programm endet</text>
+<text x="575" y="104" font-size="10.5" fill="#C4CAD9">Dateien geschrieben</text>
+<rect x="240" y="150" width="190" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="335" y="174" font-weight="700">Stufe 2: SIGKILL (9)</text>
+<text x="335" y="194" font-size="10.5" fill="#C4CAD9">sofort, ohne zu fragen</text>
+<text x="395" y="138" font-size="10" fill="#C4CAD9">nach einer Frist</text>
+<text x="575" y="174" font-size="11" fill="#C4CAD9">der Kernel beendet es</text>
+<text x="575" y="192" font-size="10.5" fill="#C4CAD9">der Hausverwalter</text>
+<text x="100" y="180" font-family="monospace" font-size="11" fill="#E9AE93">kill -9 gleich:</text>
+<text x="100" y="198" font-size="10.5" fill="#C4CAD9">überspringt Stufe 1</text>
+<text x="100" y="222" font-size="10" fill="#C4CAD9">halb geschriebene Dateien möglich</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="180" y1="90" x2="236" y2="90" stroke="#C4CAD9" marker-end="url(#pf1013f)"/>
+<line x1="430" y1="90" x2="486" y2="90" stroke="#C4CAD9" marker-end="url(#pf1013f)"/>
+<path d="M335 120 L335 146" stroke="#C4CAD9" stroke-dasharray="5 4" marker-end="url(#pf1013f)"/>
+<line x1="430" y1="180" x2="486" y2="180" stroke="#C4CAD9" marker-end="url(#pf1013f)"/>
+</g>
+</svg>
+<figcaption>Prozesse in zwei Stufen beenden (Schritt D): orange wie im Gesamtbild die Befehle, grau was dann von selbst geschieht.</figcaption>
+</figure>
+
+<p>Ein Programm soll Gelegenheit bekommen, aufzuräumen: offene Dateien schreiben, Verbindungen schließen. Deshalb beendet man es in zwei Stufen, mit <strong>Signalen</strong>, kurzen Nachrichten, die ein Prozess vom System bekommt (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#signale">103.5 › Signale</a>).</p>
+<p>Im Vergleich bittet der Hausmeister erst alle, das Haus zu verlassen; wer nach einer Frist noch drin ist, für den ruft er den Hausverwalter, den Kernel; der holt ihn ohne zu fragen heraus. Die beiden Stufen:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Signal</th>
+<th>wirkt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SIGTERM (15)</td>
+<td>„bitte beenden“: das Programm räumt auf und endet</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SIGKILL (9), nach einer Frist</td>
+<td>„sofort beenden“: der Kernel beendet es, ohne zu fragen</td>
+</tr>
+</tbody>
+</table></div>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Was passiert beim Herunterfahren? — <a href="#beenden-ablauf">zwei Stufen</a></li>
+<li>Wie beende ich einen einzelnen Dienst richtig? — <a href="#beenden-dienst">systemctl stop</a></li>
+</ul>
+<h3 id="beenden-ablauf">Was passiert beim Herunterfahren?</h3>
+<p>In der Grafik oben sind das die beiden Stufen.</p>
+<p><code>shutdown</code> tut das für alle Dienste, der Wechsel in ein anderes Ziel für alle, die das neue Ziel nicht braucht: erst SIGTERM, dann nach einer Frist SIGKILL für alles, was noch läuft.</p>
+<h3 id="beenden-dienst">Wie beende ich einen einzelnen Dienst richtig?</h3>
+<p>In der Grafik oben ist das der Befehl links oben, <code>systemctl stop</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl stop DIENST</code></span></div><div class="befehl-text">alle Prozesse des Dienstes beenden, in zwei Stufen; Beispiel unter <a href="#dienst-jetzt">Dienste</a></div></div></div>
+<p>Einen einzelnen Dienst beendet man mit <code>systemctl stop</code> statt mit <code>kill</code>, wie oben bei <code>cron</code> (<a href="#dienste">Dienste</a>); systemd kennt alle Prozesse des Dienstes und geht genauso in zwei Stufen vor.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Gleich SIGKILL zu schicken, etwa mit <code>kill -9</code> (<code>kill</code> schickt einem Prozess ein Signal), nimmt dem Programm die Gelegenheit aufzuräumen. Halb geschriebene Dateien können die Folge sein.</p>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="prozesse-beenden-ergaenzung">Prozesse beenden <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>Die Frist zwischen SIGTERM und SIGKILL ist bei systemd <code>TimeoutStopSec=</code>, in der Vorgabe 90 Sekunden; welches Signal zuerst kommt, legt <code>KillSignal=</code> fest.</li>
+<li><code>systemctl kill DIENST</code> schickt allen Prozessen eines Dienstes ein Signal.</li>
+</ul>
+</section><h2 id="acpid" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">acpid: Netzschalter und Deckel</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte C bis E im <a href="#gesamtbild">Gesamtbild</a>, ausgelöst nicht durch einen Befehl, sondern durch die Hardware: Jemand drückt den Netzschalter oder klappt den Laptop zu.</p>
+<p>Am Laptop klappt jemand den Deckel zu, am Server drückt jemand kurz den Netzschalter; das System soll darauf geordnet reagieren.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Schritte C bis E, ausgelöst durch die Hardware. Netzschalter, Deckel oder Akku lösen ein Ereignis aus. Die Firmware, der Pförtner, meldet es über ACPI dem Kernel, dem Hausverwalter. Darauf reagiert ein Dienst: heute meist systemd-logind, eingestellt in /etc/systemd/logind.conf, früher acpid. Er verbindet das Ereignis mit einer Aktion, etwa Netzschalter: ausschalten. Dann folgen C bis E wie bei shutdown. systemctl status acpid zeigt, ob acpid läuft.">
+<defs><marker id="pf1013g" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="50" width="130" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="85" y="74" font-weight="700">Netzschalter</text>
+<text x="85" y="94" font-size="10.5" fill="#C4CAD9">Deckel · Akku</text>
+<rect x="180" y="50" width="140" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="250" y="74" font-weight="700">Firmware: ACPI</text>
+<text x="250" y="94" font-size="10.5" fill="#C4CAD9">der Pförtner meldet</text>
+<rect x="350" y="50" width="120" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="410" y="74" font-weight="700">Kernel</text>
+<text x="410" y="94" font-size="10.5" fill="#C4CAD9">der Hausverwalter</text>
+<rect x="500" y="20" width="160" height="60" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="580" y="42" font-weight="700">systemd-logind</text>
+<text x="580" y="62" font-family="monospace" font-size="9.5" fill="#C4CAD9">/etc/systemd/logind.conf</text>
+<rect x="500" y="96" width="160" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="580" y="118" font-weight="700">acpid</text>
+<text x="580" y="136" font-size="10.5" fill="#C4CAD9">früher, nur Kenntnis</text>
+<rect x="180" y="170" width="480" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="420" y="192" font-size="11">Aktion, etwa Netzschalter → ausschalten</text>
+<text x="420" y="210" font-size="10.5" fill="#C4CAD9">dann C bis E wie bei shutdown</text>
+<text x="85" y="196" font-family="monospace" font-size="10.5" fill="#E9AE93">systemctl status acpid</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="150" y1="80" x2="176" y2="80" stroke="#C4CAD9" marker-end="url(#pf1013g)"/>
+<line x1="320" y1="80" x2="346" y2="80" stroke="#C4CAD9" marker-end="url(#pf1013g)"/>
+<path d="M470 70 L485 70 L485 50 L496 50" stroke="#C4CAD9" marker-end="url(#pf1013g)"/>
+<path d="M470 90 L485 90 L485 121 L496 121" stroke="#C4CAD9" stroke-dasharray="5 4" marker-end="url(#pf1013g)"/>
+<path d="M580 146 L580 166" stroke="#C4CAD9" marker-end="url(#pf1013g)"/>
+<path d="M660 50 L672 50 L672 195 L664 195" stroke="#C4CAD9" marker-end="url(#pf1013g)"/>
+</g>
+</svg>
+<figcaption>Der Netzschalter als Auslöser (Schritte C bis E): grün wie im Gesamtbild die Einstellung, orange der Befehl zum Nachsehen, grau was von selbst läuft.</figcaption>
+</figure>
+
+<p><strong>ACPI</strong> (Advanced Configuration and Power Interface) meldet dem Kernel Ereignisse der Hardware: Netzschalter gedrückt, Deckel zu, Akku schwach. <strong>acpid</strong> ist ein Dienst, der solche Ereignisse mit Aktionen verbindet, etwa „Netzschalter → <code>shutdown -h now</code>“.</p>
+<p>Im Vergleich meldet der Pförtner, die Firmware, über ACPI dem Hausverwalter, dem Kernel, dass jemand den Netzschalter gedrückt hat. Ein Dienst entscheidet dann, was geschieht; beim Ausschalten folgen C bis E wie bei <code>shutdown</code>.</p>
+<p>Das Kapitel beantwortet eine Frage:</p>
+<ul>
+<li>Wer reagiert heute auf den Netzschalter? — <a href="#acpid-heute">systemd-logind</a></li>
+</ul>
+<h3 id="acpid-heute">Wer reagiert heute auf den Netzschalter?</h3>
+<p>In der Grafik oben sind das die beiden Kästen rechts.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl status acpid</code></span></div><div class="befehl-text">zeigen, ob acpid läuft</div></div></div>
+<p>Auf heutigen Systemen mit systemd übernimmt das meist <strong>systemd-logind</strong>, eingestellt in <code>/etc/systemd/logind.conf</code>. acpid braucht man dann nicht; auf der VM ist es nicht installiert:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">systemctl status acpid</span></span>
+<span class="t-zeile t-aus">Unit acpid.service could not be found.</span></code></pre></div>
+<p><code>could not be found</code> heißt: Es gibt keine Unit <code>acpid.service</code>, also läuft acpid hier nicht. Für die Prüfung genügt: acpid verknüpft Ereignisse von Netzschalter, Deckel und Akku mit Aktionen.</p>
+<section class="erg-stoff erg-abschnitt"><h3 id="acpid-ergaenzung">acpid <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li>acpid liest seine Regeln aus <code>/etc/acpi/events/</code>; <code>acpi_listen</code> zeigt die Ereignisse, während man den Netzschalter drückt.</li>
+<li>In <code>/etc/systemd/logind.conf</code> legen <code>HandlePowerKey=</code> (Vorgabe <code>poweroff</code>) und <code>HandleLidSwitch=</code> (Vorgabe <code>suspend</code>) fest, was Netzschalter und Deckel tun. Bereitschaft und Ruhezustand selbst stellt <code>/etc/systemd/sleep.conf</code> ein.</li>
+</ul>
+</section><h2 id="nicht-verwechseln" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Nicht verwechseln</span></h2>
+<p>Diese Paare aus den Kapiteln verwechselt man leicht. Die zwei wichtigsten — Runlevel und Ziel, Unit und Ziel — stehen schon im <a href="#wer-ist-wer">Gesamtbild</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set-default</code> und <code>isolate</code></td>
+<td>Betriebsart für den <strong>nächsten</strong> Start</td>
+<td>Betriebsart <strong>jetzt</strong></td>
+</tr>
+<tr>
+<td><code>enable</code> und <code>start</code></td>
+<td>Dienst startet beim <strong>nächsten</strong> Start mit</td>
+<td>Dienst läuft <strong>jetzt</strong></td>
+</tr>
+<tr>
+<td><code>/usr/lib/systemd/system</code> und <code>/etc/systemd/system</code></td>
+<td>Units der Pakete, nicht ändern</td>
+<td>eigene Units und Links, gewinnen</td>
+</tr>
+<tr>
+<td><code>halt</code> und <code>poweroff</code></td>
+<td>System anhalten, der Strom bleibt an</td>
+<td>System anhalten und ausschalten</td>
+</tr>
+<tr>
+<td><code>shutdown</code> und <code>poweroff</code></td>
+<td>mit Zeit und eigenem Text; bis dahin mit <code>-c</code> abbrechen</td>
+<td>fährt sofort geordnet herunter, ohne Vorlauf und ohne eigenen Text</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fehlersuche" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Wenn Betriebsart oder Dienst nicht stimmen</span></h2>
+<p>Die Übersicht ist nach Symptomen sortiert; jede Zeile verweist auf ihr Kapitel.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>so sieht es aus</th>
+<th>was du tippst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dienst fehlt nach dem Neustart</td>
+<td><code>systemctl is-enabled cron</code> zeigt <code>disabled</code></td>
+<td><code>sudo systemctl enable cron</code> (<a href="#dienst-start">beim Start</a>)</td>
+</tr>
+<tr>
+<td>Dienst läuft jetzt nicht</td>
+<td><code>systemctl is-active cron</code> zeigt <code>inactive</code></td>
+<td><code>sudo systemctl start cron</code> (<a href="#dienst-jetzt">jetzt</a>)</td>
+</tr>
+<tr>
+<td>System startet ohne grafische Oberfläche</td>
+<td><code>systemctl get-default</code> zeigt <code>multi-user.target</code></td>
+<td><code>sudo systemctl set-default graphical.target</code> (<a href="#standardziel">Standardziel</a>)</td>
+</tr>
+<tr>
+<td>eigene Änderung an einer Unit-Datei ist nach einem Update weg</td>
+<td>die Datei lag in <code>/usr/lib/systemd/system/</code></td>
+<td>Änderungen nach <code>/etc/systemd/system/</code> (<a href="#verzeichnisse">Verzeichnisse</a>)</td>
+</tr>
+<tr>
+<td>SysVinit: Änderung an <code>/etc/inittab</code> wirkt nicht</td>
+<td>init läuft noch mit der alten Fassung</td>
+<td><code>sudo telinit q</code> (<a href="#inittab">inittab</a>)</td>
+</tr>
+<tr>
+<td>SysVinit: Rechner schaltet sich beim Start sofort ab oder startet immer neu</td>
+<td><code>initdefault</code> steht auf 0 bzw. 6</td>
+<td><code>/etc/inittab</code> prüfen (<a href="#inittab">inittab</a>); ein Runlevel als Kernelparameter, etwa <code>single</code>, gilt vor <code>initdefault</code> (<a href="#telinit">telinit</a>)</td>
+</tr>
+<tr>
+<td><code>runlevel: command not found</code></td>
+<td>der Befehl liegt in <code>/sbin</code>, das nicht im Suchpfad des Benutzers steht</td>
+<td><code>/sbin/runlevel</code> (<a href="#runlevel-anzeigen">runlevel</a>)</td>
+</tr>
+<tr>
+<td>geplantes Herunterfahren soll ausfallen</td>
+<td><code>shutdown</code> hat einen Zeitpunkt gemeldet</td>
+<td><code>sudo shutdown -c</code> (<a href="#shutdown-planen">planen</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, Pfad oder Eintrag tippst. Kern verlangt das Lernziel, Plus gehört zum Alltag und wird ebenso gelernt; Plus-Zeilen sind farbig hinterlegt. Jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a101_ka_03-runlevel-und-ziele-wechseln.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Zeilen in /etc/inittab · Befehle (SysVinit, systemd, Herunterfahren) · Runlevel und Ziele · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/inittab</code></td>
+<td>Konfiguration von SysVinit; Zeilen <code>id:runlevels:aktion:prozess</code>; Standard-Runlevel in <code>id:3:initdefault:</code></td>
+<td><a href="#inittab">inittab</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/init.d/</code></td>
+<td>Startskripte (init scripts) der Dienste, mit <code>start</code>, <code>stop</code>, <code>restart</code>, <code>status</code> (Red Hat: <code>/etc/rc.d/init.d/</code>)</td>
+<td><a href="#init-d">Startskripte</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/rcN.d/</code></td>
+<td>je Runlevel Links auf die Skripte: <code>S…</code> starten, <code>K…</code> stoppen (Red Hat: <code>/etc/rc.d/rcN.d/</code>)</td>
+<td><a href="#init-d">Startskripte</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/usr/lib/systemd/system/</code></td>
+<td>Unit-Dateien der Pakete — nicht ändern; oft geschrieben als <code>/lib/systemd/system/</code></td>
+<td><a href="#verzeichnisse">Verzeichnisse</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/systemd/system/</code></td>
+<td>Units und Links des Administrators; gewinnen bei gleichem Namen</td>
+<td><a href="#verzeichnisse">Verzeichnisse</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/systemd/system/default.target</code></td>
+<td>Link auf das Standardziel</td>
+<td><a href="#standardziel">Standardziel</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/systemd/logind.conf</code></td>
+<td>was Netzschalter, Deckel, Bereitschaft auslösen</td>
+<td><a href="#acpid-heute">acpid</a></td>
+<td></td>
+</tr>
+<tr>
+<td>acpid</td>
+<td>Dienst, der ACPI-Ereignisse (Netzschalter, Deckel, Akku) mit Aktionen verbindet; nur Kenntnis</td>
+<td><a href="#acpid">acpid</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zeilen in <code>/etc/inittab</code></strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Aktion</th>
+<th>wann</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>initdefault</code></td>
+<td>legt den Standard-Runlevel fest, nie 0 oder 6</td>
+<td><a href="#inittab">inittab</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sysinit</code></td>
+<td>einmal beim Start, vor allem anderen</td>
+<td><a href="#inittab">inittab</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>wait</code></td>
+<td>einmal beim Wechsel in den Runlevel; init wartet</td>
+<td><a href="#inittab">inittab</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>respawn</code></td>
+<td>neu starten, sobald es endet (getty)</td>
+<td><a href="#inittab">inittab</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>ctrlaltdel</code></td>
+<td>wenn Strg+Alt+Entf gedrückt wird</td>
+<td><a href="#inittab">inittab</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Befehle bei SysVinit</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>telinit 3</code> (ebenso <code>init 3</code>)</td>
+<td>in Runlevel 3 wechseln</td>
+<td><a href="#telinit">telinit</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>telinit 1</code> (ebenso <code>S</code> oder <code>s</code>)</td>
+<td>in den Einzelbenutzermodus wechseln</td>
+<td><a href="#rescue-betrieb">Einzelbenutzermodus</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>telinit 0</code></td>
+<td>ausschalten</td>
+<td><a href="#telinit">telinit</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>telinit 6</code></td>
+<td>neu starten</td>
+<td><a href="#telinit">telinit</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>telinit q</code></td>
+<td><code>/etc/inittab</code> neu lesen</td>
+<td><a href="#inittab">inittab</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>runlevel</code></td>
+<td>vorigen und aktuellen Runlevel zeigen, etwa <code>N 5</code></td>
+<td><a href="#runlevel-anzeigen">runlevel</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Befehle bei systemd: Ziele</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>systemctl get-default</code></td>
+<td>Standardziel zeigen</td>
+<td><a href="#standardziel">Standardziel</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>systemctl set-default ZIEL</code></td>
+<td>Standardziel für den nächsten Start setzen</td>
+<td><a href="#standardziel">Standardziel</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>systemctl isolate ZIEL</code></td>
+<td>jetzt in ein Ziel wechseln</td>
+<td><a href="#isolate">isolate</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>systemctl rescue</code></td>
+<td>jetzt in den Einzelbenutzermodus wechseln</td>
+<td><a href="#rescue-betrieb">Einzelbenutzermodus</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl list-units --type=target</code></td>
+<td>die geladenen Ziele</td>
+<td><a href="#ziele-aktiv">aktive Ziele</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl list-unit-files</code></td>
+<td>alle Unit-Dateien mit Zustand</td>
+<td><a href="#ziele-aktiv">aktive Ziele</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Befehle bei systemd: Dienste</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>systemctl start DIENST</code></td>
+<td>Dienst jetzt starten</td>
+<td><a href="#dienst-jetzt">jetzt</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>systemctl stop DIENST</code></td>
+<td>Dienst jetzt beenden</td>
+<td><a href="#dienst-jetzt">jetzt</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>systemctl status DIENST</code></td>
+<td>Zustand zeigen</td>
+<td><a href="#dienst-status">status</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>systemctl enable DIENST</code></td>
+<td>Dienst beim Start mitstarten</td>
+<td><a href="#dienst-start">beim Start</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>systemctl disable DIENST</code></td>
+<td>Dienst beim Start nicht mehr mitstarten</td>
+<td><a href="#dienst-start">beim Start</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl restart DIENST</code></td>
+<td>beenden und neu starten</td>
+<td><a href="#dienst-jetzt">jetzt</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl is-active DIENST</code></td>
+<td>läuft er?</td>
+<td><a href="#dienst-jetzt">jetzt</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl is-enabled DIENST</code></td>
+<td>startet er mit?</td>
+<td><a href="#dienst-start">beim Start</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Befehle zum Herunterfahren und Warnen</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shutdown -h now</code></td>
+<td>jetzt herunterfahren; unter systemd wird ausgeschaltet</td>
+<td><a href="#shutdown-planen">planen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shutdown -r now</code></td>
+<td>jetzt neu starten</td>
+<td><a href="#shutdown-planen">planen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shutdown -h +15 "Text"</code></td>
+<td>in 15 Minuten, mit Meldung an alle</td>
+<td><a href="#shutdown-planen">planen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shutdown -r 22:00</code></td>
+<td>um 22 Uhr neu starten</td>
+<td><a href="#shutdown-planen">planen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shutdown -c</code></td>
+<td>geplantes Herunterfahren abbrechen</td>
+<td><a href="#shutdown-planen">planen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>halt</code></td>
+<td>sofort herunterfahren und anhalten; der Strom bleibt an</td>
+<td><a href="#shutdown-sofort">sofort</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>poweroff</code></td>
+<td>sofort herunterfahren und ausschalten</td>
+<td><a href="#shutdown-sofort">sofort</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reboot</code></td>
+<td>sofort herunterfahren und neu starten</td>
+<td><a href="#shutdown-sofort">sofort</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>systemctl halt</code>, <code>systemctl poweroff</code>, <code>systemctl reboot</code></td>
+<td>dasselbe über systemd</td>
+<td><a href="#shutdown-sofort">sofort</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl suspend</code></td>
+<td>Bereitschaft</td>
+<td><a href="#shutdown-sofort">sofort</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl hibernate</code></td>
+<td>Ruhezustand</td>
+<td><a href="#shutdown-sofort">sofort</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>wall "Text"</code></td>
+<td>Nachricht an alle angemeldeten Terminals</td>
+<td><a href="#wall">shutdown und wall</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Runlevel und Ziele</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Runlevel</th>
+<th>bedeutet</th>
+<th>systemd-Ziel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>anhalten, ausschalten</td>
+<td><code>poweroff.target</code></td>
+<td><a href="#unit-arten">Units und Ziele</a></td>
+<td></td>
+</tr>
+<tr>
+<td>1, S, s</td>
+<td>Einzelbenutzermodus, Wartung</td>
+<td><code>rescue.target</code></td>
+<td><a href="#rescue">Einzelbenutzermodus</a></td>
+<td></td>
+</tr>
+<tr>
+<td>2, 3, 4</td>
+<td>Mehrbenutzer ohne grafische Oberfläche (3 ist üblich)</td>
+<td><code>multi-user.target</code></td>
+<td><a href="#unit-arten">Units und Ziele</a></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Mehrbenutzer mit grafischer Oberfläche</td>
+<td><code>graphical.target</code></td>
+<td><a href="#unit-arten">Units und Ziele</a></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>neu starten</td>
+<td><code>reboot.target</code></td>
+<td><a href="#unit-arten">Units und Ziele</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Einzelbenutzermodus beim Start: ein Kernelparameter; <code>single</code> ist nur Kernelparameter, kein Runlevel-Name für <code>telinit</code></td>
+<td><code>single</code>, <code>1</code>, <code>S</code>, <code>systemd.unit=rescue.target</code></td>
+<td><a href="#rescue-start">Einzelbenutzermodus</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Ein Runlevel als Kernelparameter gilt vor <code>initdefault</code></td>
+<td><code>id:3:initdefault:</code>, gestartet mit <code>single</code> → Runlevel 1</td>
+<td><a href="#telinit">telinit</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Jeder Runlevel hat einen zweiten Namen</td>
+<td><code>runlevel0.target</code> … <code>runlevel6.target</code> sind Links auf die Ziele</td>
+<td><a href="#unit-arten">Units und Ziele</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>runlevel</code> zeigt vorher und jetzt</td>
+<td><code>N 5</code> nach dem Start, <code>5 3</code> nach <code>telinit 3</code></td>
+<td><a href="#runlevel-anzeigen">runlevel</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Zeitangabe von <code>shutdown</code></td>
+<td><code>now</code> = <code>+0</code>; <code>+15</code> = in 15 Minuten; <code>22:00</code> = um 22 Uhr</td>
+<td><a href="#shutdown-planen">planen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shutdown -c</code> bricht nur ein geplantes Herunterfahren ab</td>
+<td>nach <code>shutdown -h +15</code>, nicht nach <code>now</code></td>
+<td><a href="#shutdown-planen">planen</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Prozesse beenden: erst SIGTERM (15, „bitte beenden“), nach einer Frist SIGKILL (9, „sofort“)</td>
+<td><code>systemctl stop</code>, Herunterfahren</td>
+<td><a href="#beenden">Prozesse beenden</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>initdefault</code> nie 0 oder 6</strong> — sonst schaltet das System sich beim Start sofort wieder ab bzw. startet endlos neu (<a href="#inittab">inittab</a>).</li>
+<li><strong>Runlevel 1, S und s</strong> — für die Prüfung alle drei der Einzelbenutzermodus (<a href="#rescue">Einzelbenutzermodus</a>).</li>
+<li><strong><code>shutdown -h</code></strong> — unter systemd schaltet es aus, hält also nicht nur an (<a href="#shutdown-planen">planen</a>).</li>
+<li><strong><code>poweroff</code> gegen <code>shutdown</code></strong> — beide fahren geordnet herunter; <code>poweroff</code> sofort, ohne Vorlauf und ohne eigenen Text. Nur mit <code>shutdown</code> gibst du eine Zeit und einen eigenen Text an und kannst mit <code>-c</code> abbrechen (<a href="#shutdown-sofort">sofort</a>).</li>
+<li><strong><code>enable</code> startet nicht</strong>, <code>start</code> schaltet nicht für den Neustart ein (<a href="#dienst-start">beim Start</a>).</li>
+<li><strong><code>isolate</code> wechselt jetzt, <code>set-default</code> beim nächsten Start</strong> — nicht umgekehrt (<a href="#isolate">isolate</a>, <a href="#standardziel">Standardziel</a>).</li>
+<li><strong><code>shutdown</code> ohne <code>-h</code>/<code>-r</code>:</strong> unter SysVinit Runlevel 1, unter systemd ausschalten; ohne Zeit unter systemd <code>+1</code> (<a href="#shutdown-planen">planen</a>).</li>
+</ul>
+<p><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runlevelO.target</code> (Buchstabe O)</td>
+<td><code>runlevel0.target</code>, mit der Ziffer 0</td>
+<td><a href="#unit-arten">Units und Ziele</a></td>
+</tr>
+<tr>
+<td>Runlevel 0 entspricht <code>shutdown.target</code>.</td>
+<td>Runlevel 0 ist <code>poweroff.target</code>; <code>shutdown.target</code> ist ein Hilfsziel beim Herunterfahren.</td>
+<td><a href="#unit-arten">Units und Ziele</a></td>
+</tr>
+<tr>
+<td>systemd kennt sieben Unit-Typen, darunter Snapshots.</td>
+<td>Es sind elf; Snapshots gibt es seit 2015 nicht mehr.</td>
+<td><a href="#ziele-ergaenzung">Ziele (Ergänzung)</a></td>
+</tr>
+<tr>
+<td><code>sysinit</code> läuft nach der Grundeinrichtung.</td>
+<td><code>sysinit</code> läuft beim Start zuerst, vor allem anderen.</td>
+<td><a href="#inittab">inittab</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>initdefault</code> auf 0 oder 6 setzen.</strong> — Das System schaltet sich sofort ab bzw. startet endlos neu.</li>
+<li><strong><code>/etc/inittab</code> ändern und <code>telinit q</code> vergessen.</strong> — init merkt die Änderung erst beim nächsten Start.</li>
+<li><strong><code>set-default</code> für einen Wechsel jetzt halten.</strong> — Jetzt wechselt <code>isolate</code>; <code>set-default</code> wirkt beim nächsten Start.</li>
+<li><strong><code>enable</code> und <code>start</code> verwechseln.</strong> — <code>enable</code> startet nicht, <code>start</code> überlebt keinen Neustart.</li>
+<li><strong>Unit-Dateien in <code>/usr/lib/systemd/system</code> ändern.</strong> — Ein Update überschreibt sie; eigene Änderungen nach <code>/etc/systemd/system</code>.</li>
+<li><strong><code>poweroff</code> statt <code>shutdown</code>, während Benutzer arbeiten.</strong> — Keine Zeit zum Speichern, kein eigener Grund; erst <code>wall</code> oder <code>shutdown</code> mit Zeit und Meldung.</li>
+<li><strong>Glauben, <code>shutdown</code> ohne Option schalte immer aus.</strong> — Unter SysVinit geht es in Runlevel 1.</li>
+<li><strong><code>-h</code> für „nur anhalten“ halten.</strong> — Unter systemd schaltet <code>shutdown -h</code> aus; nur anhalten: <code>halt</code>.</li>
+<li><strong>Skripte bei Red Hat in <code>/etc/rcN.d</code> suchen.</strong> — Dort <code>/etc/rc.d/init.d</code> und <code>/etc/rc.d/rcN.d</code>.</li>
+<li><strong>Gleich <code>kill -9</code>.</strong> — Erst SIGTERM, dann SIGKILL.</li>
+<li><strong>Runlevel 0 für <code>shutdown.target</code> halten.</strong> — Runlevel 0 ist <code>poweroff.target</code>.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">14</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen samt Fallen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, Irrtümer aus dem Alltag unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Merkpunkte:</p>
+<ul>
+<li><strong>Runlevel ↔ Ziel:</strong> 0 <code>poweroff</code>, 1 <code>rescue</code>, 3 <code>multi-user</code>, 5 <code>graphical</code>, 6 <code>reboot</code>.</li>
+<li><strong>Standard:</strong> SysVinit <code>id:N:initdefault:</code> in <code>/etc/inittab</code>; systemd <code>systemctl set-default</code>, Link <code>/etc/systemd/system/default.target</code>.</li>
+<li><strong>Abschalten:</strong> <code>shutdown -h|-r ZEIT "Meldung"</code>, <code>-c</code> bricht ab; <code>wall</code> warnt nur.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a101_lt_02-das-system-starten.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Das System starten</div></a><a class="blatt blatt--weiter" href="a101_ka_01-hardware-ermitteln-und-konfigurieren.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Hardware-Einstellungen ermitteln und konfigurieren</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#gesamtbild">Das Gesamtbild: eine Betriebsart erreichen, wechseln, verlassen</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: eine Betriebsart erreichen, wechseln, verlassen</a><a href="#runlevel">Runlevel bei SysVinit</a><a href="#runlevel-liste" class="stufe3">Welche Runlevel gibt es?</a><a href="#telinit" class="stufe3">Wie wechsle ich den Runlevel?</a><a href="#runlevel-anzeigen" class="stufe3">Welcher Runlevel ist gerade aktiv?</a><a href="#inittab" class="stufe3">Was steht in /etc/inittab?</a><a href="#init-d" class="stufe3">Welche Dienste starten in welchem Runlevel?</a><a href="#ziele">Ziele bei systemd</a><a href="#unit-arten" class="stufe3">Welche Units und Ziele gibt es?</a><a href="#ziele-aktiv" class="stufe3">Welche Ziele sind gerade aktiv?</a><a href="#standardziel" class="stufe3">Mit welchem Ziel startet das System?</a><a href="#isolate" class="stufe3">Wie wechsle ich im Betrieb das Ziel?</a><a href="#dienste">Dienste steuern mit systemctl</a><a href="#dienst-status" class="stufe3">Wie sehe ich den Zustand eines Dienstes?</a><a href="#dienst-jetzt" class="stufe3">Wie starte und stoppe ich ihn jetzt?</a><a href="#dienst-start" class="stufe3">Wie schalte ich ihn für den Start ein oder aus?</a><a href="#verzeichnisse" class="stufe3">Wo liegen die Unit-Dateien?</a><a href="#rescue">Der Einzelbenutzermodus</a><a href="#rescue-betrieb" class="stufe3">Wie wechsle ich im Betrieb hinein?</a><a href="#rescue-start" class="stufe3">Wie starte ich gleich im Einzelbenutzermodus?</a><a href="#shutdown">Herunterfahren, neu starten, warnen: shutdown und wall</a><a href="#shutdown-planen" class="stufe3">Wie plane ich das Herunterfahren und breche es ab?</a><a href="#shutdown-sofort" class="stufe3">Wie fahre ich sofort herunter?</a><a href="#wall" class="stufe3">Wie warne ich alle, ohne abzuschalten?</a><a href="#beenden">Prozesse richtig beenden</a><a href="#beenden-ablauf" class="stufe3">Was passiert beim Herunterfahren?</a><a href="#beenden-dienst" class="stufe3">Wie beende ich einen einzelnen Dienst richtig?</a><a href="#acpid">acpid: Netzschalter und Deckel</a><a href="#acpid-heute" class="stufe3">Wer reagiert heute auf den Netzschalter?</a><a href="#nicht-verwechseln">Nicht verwechseln</a><a href="#fehlersuche">Wenn Betriebsart oder Dienst nicht stimmen</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Schritte A–E</b><span>Standardziel erreichen, wechseln, warnen, Dienste beenden, aus oder neu.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>SysVinit</b><span>Runlevel 0–6, <code>/etc/inittab</code> mit <code>initdefault</code>, Skripte in <code>/etc/init.d</code>, Links <code>S</code>/<code>K</code> in <code>/etc/rcN.d</code>, Wechsel mit <code>telinit</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>systemd</b><span>Ziele statt Runlevel; <code>get-default</code>, <code>set-default</code>, <code>isolate</code>, <code>rescue</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Dienste</b><span><code>start</code>/<code>stop</code> jetzt, <code>enable</code>/<code>disable</code> beim Start; eigene Units nach <code>/etc/systemd/system</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Herunterfahren</b><span><code>shutdown</code> warnt und fährt geordnet herunter; <code>halt</code>, <code>poweroff</code>, <code>reboot</code> sofort; <code>wall</code> warnt nur.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Prozesse beenden</b><span>erst SIGTERM (bitten), nach einer Frist SIGKILL (sofort); einzelne Dienste mit <code>systemctl stop</code>, nicht mit <code>kill -9</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-7)"><b>acpid</b><span>verbindet Netzschalter, Deckel, Akku mit Aktionen; heute meist systemd-logind.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Schreibweise in der Prüfung</span></div><div class="legende-zeile"><div class="legende-ding">Betriebsart</div><div class="legende-text">„runlevel“, „boot target“, „target“</div></div><div class="legende-zeile"><div class="legende-ding">Standard-Runlevel</div><div class="legende-text">„default runlevel“, „initdefault“</div></div><div class="legende-zeile"><div class="legende-ding">Einzelbenutzermodus</div><div class="legende-text">„single user mode“, „rescue mode“, „rescue.target“</div></div><div class="legende-zeile"><div class="legende-ding">Startskripte</div><div class="legende-text">„init scripts“, „/etc/init.d“</div></div><div class="legende-zeile"><div class="legende-ding">herunterfahren</div><div class="legende-text">„shutdown“, „halt“, „poweroff“, „reboot“</div></div><div class="legende-zeile"><div class="legende-ding">Benutzer warnen</div><div class="legende-text">„wall“, „alert users“</div></div><div class="legende-zeile"><div class="legende-ding">Signale beim Beenden</div><div class="legende-text">„SIGTERM“, „SIGKILL“, „terminate processes“</div></div><div class="legende-zeile"><div class="legende-ding">Energieereignisse</div><div class="legende-text">„ACPI“, „acpid“</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

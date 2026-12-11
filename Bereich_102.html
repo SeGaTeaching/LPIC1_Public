@@ -1,0 +1,771 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-4)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bereich 102 – Installation und Paketverwaltung · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="index.html">Start</a><span>›</span>Bereich 102</nav><p class="auftakt-etikett">Bereich 102 · 12/60 (101) der Prüfung</p><h1 class="auftakt-titel">Bereich 102 – <em>Installation und Paketverwaltung</em></h1><p class="auftakt-anriss">Plattenlayout, GRUB, Bibliotheken, dpkg/apt, rpm/dnf/zypper, Virtualisierung</p><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Prüfungsgewicht</dt><dd>12 von 60 Punkten der Prüfung 101-500</dd></div><div class="auftakt-fakt"><dt>Syllabus-Domäne</dt><dd>Linux Installation and Package Management</dd></div><div class="auftakt-fakt"><dt>Material</dt><dd>30 Seiten</dd></div></dl><nav class="auftakt-karten" aria-label="Bereiche"><a class="auftakt-karte" href="Bereich_101.html" style="--c:var(--pal-3)"><b>Bereich 101 · Systemarchitektur</b><span>Hardware, Bootvorgang, Runlevel und Targets</span></a><a class="auftakt-karte hier" href="Bereich_102.html" style="--c:var(--pal-4)"><b>Bereich 102 · Installation und Paketverwaltung</b><span>Plattenlayout, GRUB, Bibliotheken, dpkg/apt, rpm/dnf/zypper, Virtualisierung</span></a><a class="auftakt-karte" href="Bereich_103.html" style="--c:var(--pal-5)"><b>Bereich 103 · GNU- und Unix-Befehle</b><span>Kommandozeile, Filter, Dateien, Pipes, Prozesse, Regex, vi</span></a><a class="auftakt-karte" href="Bereich_104.html" style="--c:var(--pal-6)"><b>Bereich 104 · Geraete, Dateisysteme, FHS</b><span>Partitionen, Dateisysteme, mount, Rechte, Links, FHS</span></a><a class="auftakt-karte" href="Bereich_105.html" style="--c:var(--pal-7)"><b>Bereich 105 · Shells und Shell-Skripte</b><span>Shell-Umgebung, Skripte</span></a><a class="auftakt-karte" href="Bereich_107.html" style="--c:var(--pal-2)"><b>Bereich 107 · Administrative Aufgaben</b><span>Benutzer, Zeitplanung, Lokalisierung</span></a><a class="auftakt-karte" href="Bereich_108.html" style="--c:var(--pal-3)"><b>Bereich 108 · Grundlegende Systemdienste</b><span>Systemzeit, Logging, MTA, Drucken</span></a><a class="auftakt-karte" href="Bereich_109.html" style="--c:var(--pal-4)"><b>Bereich 109 · Netzwerk-Grundlagen</b><span>Protokolle, Konfiguration, Fehlersuche, DNS</span></a></nav></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 102: Installation und Paketverwaltung</summary><div class="nav-wechsler-liste"><a href="Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 102</div><a href="Bereich_102.html" class="hier">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a102_lt_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="mat/a102_lt_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="mat/a102_lt_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="mat/a102_lt_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="mat/a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="mat/a102_lt_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a102_ka_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a href="mat/a102_ka_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="mat/a102_ka_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="mat/a102_ka_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="mat/a102_ka_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="mat/a102_ka_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">6</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a102_ue_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen<span class="merker-erg" title="Ergänzung">Ergänzung</span></a><a href="mat/a102_ue_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a href="mat/a102_ue_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a href="mat/a102_ue_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a href="mat/a102_ue_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a href="mat/a102_ue_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">12</span></summary><div class="nav-gruppe-inhalt"><a href="mat/a102_mu_01-festplattenaufteilung-planen-level1.html">Festplattenaufteilung planen – Level 1</a><a href="mat/a102_mu_01-festplattenaufteilung-planen-level2.html">Festplattenaufteilung planen – Level 2</a><a href="mat/a102_mu_02-einen-bootmanager-installieren-level1.html">Einen Bootmanager installieren – Level 1</a><a href="mat/a102_mu_02-einen-bootmanager-installieren-level2.html">Einen Bootmanager installieren – Level 2</a><a href="mat/a102_mu_03-shared-libraries-verwalten-level1.html">Shared Libraries verwalten – Level 1</a><a href="mat/a102_mu_03-shared-libraries-verwalten-level2.html">Shared Libraries verwalten – Level 2</a><a href="mat/a102_mu_04-debian-paketverwaltung-verwenden-level1.html">Debian-Paketverwaltung verwenden – Level 1</a><a href="mat/a102_mu_04-debian-paketverwaltung-verwenden-level2.html">Debian-Paketverwaltung verwenden – Level 2</a><a href="mat/a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level1.html">RPM- und YUM-Paketverwaltung verwenden – Level 1</a><a href="mat/a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level2.html">RPM- und YUM-Paketverwaltung verwenden – Level 2</a><a href="mat/a102_mu_06-linux-als-virtualisierungsgast-level1.html">Linux als Virtualisierungsgast – Level 1</a><a href="mat/a102_mu_06-linux-als-virtualisierungsgast-level2.html">Linux als Virtualisierungsgast – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="mat/glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="mat/glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="mat/glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="mat/glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#warum-du-das-lernst">Warum du das lernst</a></li><li><a href="#lernziele">Lernziele</a></li><li><a href="#themen-in-diesem-bereich">Themen in diesem Bereich</a></li><li><a href="#empfohlener-lernweg">Empfohlener Lernweg</a></li><li><a href="#selbstcheck">Selbstcheck</a></li><li><a href="#materialien">Materialien</a></li><li><a href="#abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</a></li></ol></nav><h2 id="warum-du-das-lernst">Warum du das lernst</h2>
+<p>Bevor ein Linux-System läuft, sind Entscheidungen gefallen, die man später nur mühsam ändert. Wie wird die Platte aufgeteilt? Wie findet der Rechner nach dem Einschalten den Kernel? Und wenn das System läuft: Wie kommt neue Software hinein, wie bleibt sie aktuell?</p>
+<p>Stell dir den Bau eines Hauses vor. Zuerst entsteht der Grundriss: welche Zimmer, wie groß, wofür (102.1). Dann braucht das Haus einen Eingang, durch den beim Einzug alles hereinkommt — beim Rechner ist das der Bootloader, der den Kernel holt (102.2). Danach wird eingerichtet: Programme kommen als Pakete ins Haus, bei Debian anders als bei Red Hat (102.4, 102.5), und Programme teilen sich gemeinsame Bauteile, die Bibliotheken (102.3). Zuletzt die Frage, wie sich ein Linux verhält, das selbst nur Gast in einer virtuellen Maschine oder einem Container ist (102.6).</p>
+<p>Wer diesen Bereich kann, plant eine Installation, statt sie nur durchzuklicken — und bekommt einen Rechner wieder zum Laufen, der nach einem Update nicht mehr startet.</p>
+<h3 id="die-woerter-die-du-hier-zum-ersten-mal-triffst">Die Wörter, die du hier zum ersten Mal triffst</h3>
+<p>Eine Platte wird in <strong>Partitionen</strong> aufgeteilt; jede erscheint an einem <strong>Einhängepunkt</strong> im Verzeichnisbaum. Manche Verzeichnisse bekommen einen eigenen Raum: <strong><code>/home</code></strong>, <strong><code>/var</code></strong>, <strong><code>/boot</code></strong>. Dazu kommen <strong>Swap</strong>, der Auslagerungsspeicher, und bei UEFI-Rechnern die <strong>EFI-Systempartition</strong>. Mit <strong>LVM</strong> lassen sich die Wände später versetzen. Beim Start führt die <strong>Firmware</strong> — <strong>BIOS</strong> oder <strong>UEFI</strong> — zum <strong>Bootloader</strong>, unter Linux meist <strong>GRUB</strong>, in den Generationen <strong>GRUB Legacy</strong> und <strong>GRUB 2</strong>. Seine Konfiguration heißt <strong><code>grub.cfg</code></strong>; erzeugt wird sie mit <strong><code>grub-mkconfig</code></strong>, installiert wird GRUB mit <strong><code>grub-install</code></strong>.</p>
+<p>Danach kommen Programme als <strong>Pakete</strong> ins Haus: Dateien, die ein Paketwerkzeug auspackt und einrichtet — bei Debian <strong><code>dpkg</code></strong> mit <strong>APT</strong> darüber, bei Red Hat <strong><code>rpm</code></strong> mit <strong><code>yum</code></strong> bzw. <strong><code>dnf</code></strong>. APT holt die Pakete aus <strong>Paketquellen (repositories)</strong>; was ein Paket zusätzlich braucht, sind seine <strong>Abhängigkeiten</strong>, oft <strong>Bibliotheken</strong>, die sich viele Programme teilen. Läuft das System selbst in einer virtuellen Maschine, ist es <strong>Gast</strong> eines <strong>Hypervisors</strong>.</p>
+<h2 id="lernziele">Lernziele</h2>
+<p>Nach diesem Bereich kannst du:</p>
+<ul>
+<li>eine Plattenaufteilung für Arbeitsplatz, Server und kleine Systeme planen und begründen, welche Verzeichnisse eine eigene Partition bekommen</li>
+<li>Swap nach Arbeitsspeicher und Ruhezustand bemessen</li>
+<li>sagen, was BIOS und UEFI für den Start auf der Platte brauchen: BIOS-Boot-Partition oder EFI-Systempartition</li>
+<li>die Begriffe von LVM erklären — PV, VG, LV, Extents — und die Größe eines LV berechnen</li>
+<li>den Startablauf mit BIOS und mit UEFI beschreiben</li>
+<li>GRUB 2 über <code>/etc/default/grub</code> und <code>/etc/grub.d/40_custom</code> einstellen und die Konfiguration mit <code>grub-mkconfig</code> bzw. <code>update-grub</code> neu schreiben</li>
+<li>beim Start im GRUB-Menü einen Eintrag einmalig ändern, die GRUB-Kommandozeile benutzen und aus <code>grub rescue&gt;</code> zurückfinden</li>
+<li>GRUB mit <code>grub-install</code> installieren und Ausweichwege für einen Start nennen</li>
+<li>eine <code>menu.lst</code> von GRUB Legacy lesen und korrigieren</li>
+<li>Shared Libraries mit <code>ldd</code> erkennen und mit <code>LD_LIBRARY_PATH</code> oder <code>/etc/ld.so.conf.d</code> und <code>ldconfig</code> auffindbar machen</li>
+<li>Pakete unter Debian mit <code>apt-get</code>, <code>apt-cache</code>, <code>apt-file</code> und <code>dpkg</code> installieren, abfragen, prüfen und entfernen</li>
+<li>Pakete unter Red Hat und openSUSE mit <code>yum</code>/<code>dnf</code>, <code>zypper</code>, <code>rpm</code> und <code>rpm2cpio</code> verwalten</li>
+<li>virtuelle Maschinen und Container unterscheiden und einen Klon mit neuer Machine-ID und neuen SSH-Host-Keys eigenständig machen</li>
+</ul>
+<h2 id="themen-in-diesem-bereich">Themen in diesem Bereich</h2>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>K</th>
+<th>Thema</th>
+<th>Typ</th>
+<th>Gewicht</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>102.1 Festplattenaufteilung planen</td>
+<td>Kernstoff</td>
+<td>2</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>2</td>
+<td>102.2 Einen Bootmanager installieren</td>
+<td>Kernstoff</td>
+<td>2</td>
+<td>nutzbar</td>
+</tr>
+<tr>
+<td>3</td>
+<td>102.3 Shared Libraries verwalten</td>
+<td>Kernstoff</td>
+<td>1</td>
+<td>nutzbar (Ausgaben noch von Debian 12, Lauf auf Debian 13 folgt)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>102.4 Debian-Paketverwaltung verwenden</td>
+<td>Kernstoff</td>
+<td>3</td>
+<td>nutzbar (Ausgaben noch von Debian 12, Lauf auf Debian 13 folgt)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>102.5 RPM- und YUM-Paketverwaltung verwenden</td>
+<td>Kernstoff</td>
+<td>3</td>
+<td>nutzbar (zweiter Labor-Lauf folgt)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>102.6 Linux als Virtualisierungsgast</td>
+<td>Kernstoff</td>
+<td>1</td>
+<td>nutzbar (Ausgaben noch von Debian 12, Lauf auf Debian 13 folgt)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="empfohlener-lernweg">Empfohlener Lernweg</h2>
+<ol>
+<li>Überblick (diese Seite) → 2. Verstehen (Lerntexte) → 3. Vertiefen (Karteikarten) → 4. Anwenden (Übungen) → 5. Testen (Multiple Choice, Ziel ≥ 80 %)</li>
+</ol>
+<p>Die Beispiele zu 102.1 und 102.2 stammen aus einer virtuellen Maschine mit UEFI. Was nur mit BIOS geht — der Start über den MBR, GRUB Legacy —, ist als Theorie gekennzeichnet. Wer selbst nachmacht, legt vorher einen Snapshot an und arbeitet nur auf den Übungsplatten. Die Beispiele zu 102.3 bis 102.6 stammen aus kleinen Linux-Maschinen ohne eigenen Kernel und Bootloader (Container), je eine für Debian, Rocky Linux und openSUSE; 102.6 zeigt zusätzlich die virtuelle Maschine von oben.</p>
+<h2 id="selbstcheck">Selbstcheck</h2>
+<ul>
+<li>[ ] Ich begründe, warum ein Mailserver ein eigenes <code>/var</code> und ein Schulrechner ein großes <code>/home</code> bekommt.</li>
+<li>[ ] Ich weiß, welche Verzeichnisse in <code>/</code> bleiben müssen.</li>
+<li>[ ] Ich nenne Typ, Dateisystem und Einhängepunkt der EFI-Systempartition.</li>
+<li>[ ] Ich rechne die Größe eines LV aus der Zahl seiner Extents aus.</li>
+<li>[ ] Ich erkläre den Unterschied zwischen GRUBs <code>root</code> und dem Kernelparameter <code>root=</code>.</li>
+<li>[ ] Ich ändere die Wartezeit im GRUB-Menü dauerhaft — und weiß, welcher zweite Schritt dazugehört.</li>
+<li>[ ] Ich weiß, wie <code>(hd0,1)</code> bei GRUB 2 und bei GRUB Legacy gezählt wird.</li>
+<li>[ ] Ich nenne zwei Wege, eine Bibliothek in einem eigenen Ordner auffindbar zu machen — und welcher nur für die laufende Sitzung gilt.</li>
+<li>[ ] Ich nenne den Befehl, der eine <code>.deb</code>-Datei installiert, und den, der danach fehlende Abhängigkeiten nachholt.</li>
+<li>[ ] Ich finde heraus, welches Paket eine Datei liefert — für ein installiertes und für ein nicht installiertes Paket, unter Debian und unter Red Hat.</li>
+<li>[ ] Ich erkläre, warum <code>apt-get upgrade</code> ein Paket „kept back“ lässt und was es trotzdem erneuert.</li>
+<li>[ ] Ich weiß, was ein geklonter Gast neu braucht, damit er nicht mit dem Original verwechselt wird.</li>
+<li>[ ] Selbsttest mit ≥ 80 % bestanden</li>
+</ul>
+<blockquote>
+<p><strong>Merksatz:</strong> Erst der Grundriss, dann der Eingang, dann die Einrichtung: Partitionen nach dem, was wächst; GRUB nach dem, was die Firmware verlangt; Pakete erst nach dem Katalog — <code>update</code>, dann <code>install</code>.</p>
+</blockquote><h2 id="materialien">Materialien</h2><div class="gattung"><div class="gattung-titel">Lerntext – lesen und verstehen</div><div class="materialliste"><a class="material" href="mat/a102_lt_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a class="material" href="mat/a102_lt_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a class="material" href="mat/a102_lt_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a class="material" href="mat/a102_lt_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a class="material" href="mat/a102_lt_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a class="material" href="mat/a102_lt_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></div><div class="gattung"><div class="gattung-titel">Karteikarten – aktiv abfragen</div><div class="materialliste"><a class="material" href="mat/a102_ka_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen</a><a class="material" href="mat/a102_ka_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a class="material" href="mat/a102_ka_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a class="material" href="mat/a102_ka_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a class="material" href="mat/a102_ka_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a class="material" href="mat/a102_ka_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></div><div class="gattung"><div class="gattung-titel">Übungen – anwenden</div><div class="materialliste"><a class="material" href="mat/a102_ue_01-festplattenaufteilung-planen.html">Festplattenaufteilung planen<span class="merker-erg" title="Ergänzung">Ergänzung</span></a><a class="material" href="mat/a102_ue_02-einen-bootmanager-installieren.html">Einen Bootmanager installieren</a><a class="material" href="mat/a102_ue_03-shared-libraries-verwalten.html">Shared Libraries verwalten</a><a class="material" href="mat/a102_ue_04-debian-paketverwaltung-verwenden.html">Debian-Paketverwaltung verwenden</a><a class="material" href="mat/a102_ue_05-rpm-und-yum-paketverwaltung-verwenden.html">RPM- und YUM-Paketverwaltung verwenden</a><a class="material" href="mat/a102_ue_06-linux-als-virtualisierungsgast.html">Linux als Virtualisierungsgast</a></div></div><div class="gattung"><div class="gattung-titel">Selbsttest – Multiple Choice, Ziel 80 %</div><div class="materialliste"><a class="material" href="mat/a102_mu_01-festplattenaufteilung-planen-level1.html">Festplattenaufteilung planen – Level 1</a><a class="material" href="mat/a102_mu_01-festplattenaufteilung-planen-level2.html">Festplattenaufteilung planen – Level 2</a><a class="material" href="mat/a102_mu_02-einen-bootmanager-installieren-level1.html">Einen Bootmanager installieren – Level 1</a><a class="material" href="mat/a102_mu_02-einen-bootmanager-installieren-level2.html">Einen Bootmanager installieren – Level 2</a><a class="material" href="mat/a102_mu_03-shared-libraries-verwalten-level1.html">Shared Libraries verwalten – Level 1</a><a class="material" href="mat/a102_mu_03-shared-libraries-verwalten-level2.html">Shared Libraries verwalten – Level 2</a><a class="material" href="mat/a102_mu_04-debian-paketverwaltung-verwenden-level1.html">Debian-Paketverwaltung verwenden – Level 1</a><a class="material" href="mat/a102_mu_04-debian-paketverwaltung-verwenden-level2.html">Debian-Paketverwaltung verwenden – Level 2</a><a class="material" href="mat/a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level1.html">RPM- und YUM-Paketverwaltung verwenden – Level 1</a><a class="material" href="mat/a102_mu_05-rpm-und-yum-paketverwaltung-verwenden-level2.html">RPM- und YUM-Paketverwaltung verwenden – Level 2</a><a class="material" href="mat/a102_mu_06-linux-als-virtualisierungsgast-level1.html">Linux als Virtualisierungsgast – Level 1</a><a class="material" href="mat/a102_mu_06-linux-als-virtualisierungsgast-level2.html">Linux als Virtualisierungsgast – Level 2</a></div></div><div class="gattung"><div class="gattung-titel">Übergreifend – Nachschlagen und Prüfen</div><div class="materialliste"><a class="material" href="mat/glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a class="material" href="mat/glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a class="material" href="mat/glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a class="material" href="mat/glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></div><div class="quellenbox"><h2>Offizielle Quellen</h2><blockquote>
+<p>Kuratierte Linkliste der offiziellen Quellen (LPI LPIC-1 Exam Objectives Version 5.0 (101-500, 102-500), lpi.org) für diesen Bereich. Speist die Quellenbox auf der Bereichsseite im HTML. <strong>Nur offizielle Quellen</strong> — keine Drittanbieter, keine Dumps (Regel 5, CLAUDE.md).</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Thema</th>
+<th>Quelle</th>
+<th>URL</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bereich 102 gesamt</td>
+<td>LPI, LPIC-1 Exam 101 Objectives, Version 5.0</td>
+<td>https://www.lpi.org/our-certifications/exam-101-objectives/</td>
+<td>25.11.2026</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>LPI-Lernmaterial 102.1, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/102/102.1/</td>
+<td>25.11.2026</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>LVM2: <code>man 8 lvm</code>, <code>man 8 pvcreate</code>, <code>man 8 vgcreate</code> (Extent-Größe <code>-s</code>), <code>man 8 lvcreate</code>, <code>man 8 lvextend</code> (<code>-r</code>)</td>
+<td>https://man7.org/linux/man-pages/man8/lvm.8.html</td>
+<td>25.11.2026</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>UEFI Specification, Abschnitt „GUID Partition Table (GPT) Disk Layout" und „EFI System Partition"</td>
+<td>https://uefi.org/specifications</td>
+<td>25.11.2026</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>Red Hat Enterprise Linux 9, „Managing storage devices" (Swap-Größen) und „Recommended partitioning scheme" (<code>/boot</code>)</td>
+<td>https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_storage_devices/getting-started-with-swap_managing-storage-devices</td>
+<td>25.11.2026</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td><code>man 8 swapon</code>, <code>man 8 mkswap</code> (Signatur statt Partitionstyp)</td>
+<td>https://man7.org/linux/man-pages/man8/swapon.8.html</td>
+<td>25.11.2026</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>LPI-Lernmaterial 102.2, Lektion 1 — nur Umfangsabgleich (Stufe Plus), keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/102/102.2/</td>
+<td>25.11.2026</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>GNU GRUB Manual (GRUB 2): Installation, <code>grub-install</code>, <code>grub-mkconfig</code>, „Simple configuration" (<code>/etc/default/grub</code>), Menü und Kommandozeile, <code>root</code>, Rescue-Shell</td>
+<td>https://www.gnu.org/software/grub/manual/grub/grub.html</td>
+<td>25.11.2026</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>GNU GRUB Legacy Manual (0.97): <code>menu.lst</code>, <code>grub-install --root-directory</code>, <code>setup</code>, <code>chainloader</code>, <code>fallback</code></td>
+<td>https://www.gnu.org/software/grub/manual/legacy/grub.html</td>
+<td>25.11.2026</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Red Hat Enterprise Linux 9, „Managing, monitoring, and updating the kernel" — GRUB 2 (<code>grub2-mkconfig</code>, BLS, <code>grubby</code>, GRUB neu installieren)</td>
+<td>https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_monitoring_and_updating_the_kernel/</td>
+<td>25.11.2026</td>
+</tr>
+<tr>
+<td>102.3</td>
+<td>LPI-Lernmaterial 102.3, Lektion 1 — nur Umfangsabgleich, keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/102/102.3/</td>
+<td>28.11.2026</td>
+</tr>
+<tr>
+<td>102.3</td>
+<td><code>man 8 ld.so</code> (Suchreihenfolge, <code>LD_LIBRARY_PATH</code>), <code>man 8 ldconfig</code>, <code>man 1 ldd</code></td>
+<td>https://man7.org/linux/man-pages/man8/ld.so.8.html</td>
+<td>28.11.2026</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>LPI-Lernmaterial 102.4, Lektion 1 — nur Umfangsabgleich, keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/102/102.4/</td>
+<td>28.11.2026</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td><code>apt-get(8)</code> (apt 3.0.4, trixie): <code>upgrade</code>/<code>dist-upgrade</code> mit Paketname installieren es vorher, <code>install</code> als Weg für ein einzelnes Paket, <code>-s</code>, <code>-y</code>, <code>clean</code>, <code>autoremove</code></td>
+<td>https://manpages.debian.org/trixie/apt/apt-get.8.en.html</td>
+<td>29.11.2026</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td><code>apt(8)</code> (trixie): <code>apt upgrade</code> installiert bei Bedarf neue Pakete, entfernt keine; Ausgabe für Skripte nicht stabil</td>
+<td>https://manpages.debian.org/trixie/apt/apt.8.en.html</td>
+<td>29.11.2026</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td><code>dpkg(1)</code> (1.22, trixie): <code>--verify</code> prüft derzeit nur die md5-Prüfsumme, „keine Sicherheitsprüfung“; <code>--get-selections</code>, <code>--set-selections</code></td>
+<td>https://manpages.debian.org/trixie/dpkg/dpkg.1.en.html</td>
+<td>29.11.2026</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td><code>sources.list(5)</code> (trixie): Zeilenformat und deb822</td>
+<td>https://manpages.debian.org/trixie/apt/sources.list.5.en.html</td>
+<td>29.11.2026</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>weitere Manpages: <code>dpkg-query(1)</code>, <code>dpkg-reconfigure(8)</code>, <code>apt-cache(8)</code>, <code>apt-file(1)</code></td>
+<td>https://manpages.debian.org/trixie/dpkg/dpkg-query.1.en.html</td>
+<td>28.11.2026</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Release Notes Debian 13: APT-Quellen im deb822-Format, eine Datei <code>debian.sources</code> empfohlen (Abschnitt zum Upgrade, APT-Quellen)</td>
+<td>https://www.debian.org/releases/trixie/release-notes.en.pdf</td>
+<td>29.11.2026</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Release Notes Debian 12: neue Komponente <code>non-free-firmware</code></td>
+<td>https://www.debian.org/releases/bookworm/</td>
+<td>28.11.2026</td>
+</tr>
+<tr>
+<td>102.5</td>
+<td>LPI-Lernmaterial 102.5, Lektion 1 — nur Umfangsabgleich, keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/102/102.5/</td>
+<td>28.11.2026</td>
+</tr>
+<tr>
+<td>102.5</td>
+<td><code>rpm(8)</code> aus rpm 4.16 (Stand von Rocky 9): <code>--reinstall</code> als Operation, <code>--force</code> = <code>--replacepkgs --replacefiles --oldpackage</code>, Ausgabe von <code>--verify</code> (<code>S M 5 D L U G T P</code>, <code>?</code>, Kennungen <code>c d g l r</code>)</td>
+<td>https://manpages.debian.org/bullseye/rpm/rpm.8.en.html</td>
+<td>29.11.2026</td>
+</tr>
+<tr>
+<td>102.5</td>
+<td><code>dnf(8)</code>, <code>dnf.conf(5)</code> (<code>clean_requirements_on_remove</code>, <code>best</code>, <code>skip_if_unavailable</code>, <code>metadata_expire</code>, <code>countme</code>), <code>dnf-config-manager(8)</code></td>
+<td>https://dnf.readthedocs.io/</td>
+<td>28.11.2026</td>
+</tr>
+<tr>
+<td>102.5</td>
+<td><code>zypper(8)</code>: automatische Auffrischung je Quelle (Abschnitt „Repository Management“), <code>what-provides</code> = <code>search --provides --match-exact</code>, <code>-f</code> je Unterbefehl</td>
+<td>https://manpages.opensuse.org/Tumbleweed/zypper/zypper.8.en.html</td>
+<td>29.11.2026</td>
+</tr>
+<tr>
+<td>102.5</td>
+<td>Red Hat Enterprise Linux 7, System Administrator's Guide, Kapitel 9 „Yum“ (Altfassung: <code>[y/d/N]</code>, <code>d</code> = nur laden)</td>
+<td>https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum</td>
+<td>29.11.2026</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td>LPI-Lernmaterial 102.6, Lektion 1 — nur Umfangsabgleich, keine Textquelle (CC BY-NC-ND)</td>
+<td>https://learning.lpi.org/en/learning-materials/101-500/102/102.6/</td>
+<td>28.11.2026</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td><code>machine-id(5)</code>, <code>systemd-machine-id-setup(1)</code>, <code>dbus-uuidgen(1)</code>, <code>ssh-keygen(1)</code> (<code>-A</code>), <code>sshd(8)</code> (Host-Keys)</td>
+<td>https://man7.org/linux/man-pages/man5/machine-id.5.html</td>
+<td>28.11.2026</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td>cloud-init-Dokumentation (cloud-config, Module)</td>
+<td>https://cloudinit.readthedocs.io/</td>
+<td>28.11.2026</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Prüfbarkeit 102.1–102.2 (Block 5):</strong> Ausgaben aus der VMware-VM <code>lpic-vm</code> (Debian 13, arm64, UEFI, <code>/</code> und <code>/home</code> auf LVM, <code>/boot</code> und ESP als eigene Partitionen) über <code>00_Kursorganisation/lernsprint/labor-setup/lpic_vm_fuellen.sh</code> — folgt. BIOS/MBR-Start und GRUB Legacy sind dort nicht vorführbar (im Text als <strong>Theorie</strong> gekennzeichnet).</p>
+<p><strong>Prüfbarkeit 102.3–102.6 (Block 7):</strong> 102.3, 102.4 und 102.6 in <code>lpic-deb-x86</code> (amd64), 102.5 in <code>lpic-rocky-x86</code> (rpm, dnf) und <code>lpic-suse-x86</code> (zypper), 102.6 außerdem lesend in <code>lpic-vm</code> (VMware-Gast). <strong>Stand der Kästen:</strong> Der erste Lauf (28.11.) lief auf <code>lpic-deb-x86</code> noch mit Debian 12 (bookworm); die Debian-Kästen von 102.3, 102.4 und 102.6 zeigen bis zum zweiten Lauf auf Debian 13 Debian-12-Ausgaben (Lernplan „Offen“). Vorab in der Sandbox (Ubuntu 22.04, arm64, ohne root) belegt: Namenskette <code>libz.so</code> → <code>libz.so.1</code> → <code>libz.so.1.2.11</code>, <code>libc.so.6</code> als Datei, <code>ldd</code> ohne Pfad, <code>apt-get -s upgrade PAKET</code>, <code>dpkg --force</code>, Paket <code>apt</code> mit <code>apt</code>/<code>apt-get</code>/<code>apt-cache</code>, <code>/var/lib/dbus/machine-id</code> → <code>/etc/machine-id</code>.</p>
+</blockquote>
+<h2 id="abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</h2>
+<blockquote>
+<p>Gefunden beim Umfangsabgleich nach Grundregeln A7 (Block 5, 25.11.2026; 102.3–102.6 Block 7, 28.11.2026 — einige Hinweiskästen der Lektionen kamen beim Abruf leer an, siehe Konzeptinventar). Die Stufe eines Befehls richtet sich nach dem LPI-Material, die <strong>Richtigkeit</strong> nach Manpage, Handbuch und Labortest (Q1). Belegt an den genannten Handbüchern; was ⚠️ trägt, wird in <code>lpic-vm</code> nachgeprüft.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Lernziel</th>
+<th>Stelle im LPI-Material</th>
+<th>Aussage dort (sinngemäß)</th>
+<th>Richtig ist</th>
+<th>Im Lerntext</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>102.1</td>
+<td>Lektion 1, <code>/boot</code> und CHS (ebenso 102.2 L1)</td>
+<td>1024 Zylinder × 256 Köpfe × 63 Sektoren ergeben 528 MB, „504 MB unter MS-DOS"</td>
+<td>1024 × 256 × 63 × 512 Byte ≈ 8,4 GB (Grenze der BIOS-Schnittstelle INT 13h). 528 MB entstehen erst mit 16 Köpfen (1024 × 16 × 63 × 512 Byte, Grenze BIOS + IDE); 504 ist dieselbe Zahl in MiB. Mit LBA spielt die Grenze keine Rolle mehr</td>
+<td>Ergänzung „CHS genau"</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>Lektion 1, <code>/boot</code> (ebenso 102.2 L1)</td>
+<td><code>/boot</code> braucht rund 300 MB</td>
+<td>Zu knapp für heutige Kernel und Startabbilder. Red Hat (RHEL 9) empfiehlt 1 GiB; der Debian-13-Installer legte im Labor 977 MiB an (<code>lsblk</code>)</td>
+<td>Plus „Größe /boot"</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>Lektion 1, <code>/boot</code></td>
+<td>Die GRUB-Dateien liegen in <code>/boot/grub</code></td>
+<td>Gilt für Debian; Red Hat, Rocky und openSUSE nutzen <code>/boot/grub2</code></td>
+<td>Box „So machen es Debian und Red Hat"</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>Lektion 1, Einleitung</td>
+<td>Jede Platte muss partitioniert werden; in jeder Partition liegt ein Dateisystem</td>
+<td>Ein Dateisystem oder ein LVM-PV kann direkt auf der ganzen Platte liegen (<code>man 8 pvcreate</code>); Partitionen ohne Dateisystem gibt es auch (Swap, LVM-PV, erweiterte Partition, BIOS-Boot-Partition) ⚠️ <code>pvcreate</code> auf ganzer Übungsplatte in <code>lpic-vm</code></td>
+<td>Ergänzung „Platte ohne Partition"</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>Lektion 1, ESP</td>
+<td>Die GUID <code>C12A7328-…</code> ist ein „globally unique identifier" der ESP; Platte „mit MBR formatiert"</td>
+<td>Das ist die <strong>Typ</strong>-GUID, gleich für jede ESP; jede Partition hat zusätzlich eine eigene eindeutige GUID (UEFI-Spezifikation, GPT Partition Entry). „Formatiert" heißt Dateisystem anlegen — gemeint ist „partitioniert"</td>
+<td>Abschnitt ESP</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>Lektion 1, ESP</td>
+<td>Die ESP enthält Bootloader und Kernel-Images</td>
+<td>Mit GRUB liegen die Kernel in <code>/boot</code>, in der ESP nur die EFI-Programme (<code>EFI/debian/…</code>); Kernel in der ESP nur bei systemd-boot/UKI ⚠️ Inhalt der ESP in <code>lpic-vm</code></td>
+<td>Abschnitt ESP</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>Lektion 1, Swap</td>
+<td>Eine Swap-Partition muss einen bestimmten Typ haben</td>
+<td><code>swapon</code> prüft nur die Signatur, die <code>mkswap</code> schreibt, nicht den Partitionstyp (<code>man 8 swapon</code>); der Typ <code>82</code>/<code>8200</code> ist Konvention für Installer und Werkzeuge</td>
+<td>Abschnitt Swap</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>Lektion 1, Zusammenfassung</td>
+<td>Swap lagert Kernel-Speicherseiten aus</td>
+<td>Linux lagert Seiten von Prozessen (und tmpfs) aus, nicht den Speicher des Kernels</td>
+<td>—</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>Lektion 1, <code>/var</code></td>
+<td>Ein volles <code>/var</code> auf <code>/</code> führt zu Kernel Panic und beschädigtem Dateisystem</td>
+<td>Überzogen: Ein volles Dateisystem liefert Schreibfehler (<code>No space left on device</code>); Dienste fallen aus, Anwendungsdaten können leiden. ext4 hält 5 % für root zurück (Link 104.2)</td>
+<td>Abschnitt <code>/var</code></td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>Lektion 1, <code>/var</code></td>
+<td><code>/var</code> auf einer eigenen Platte schützt vor Hardwareausfall</td>
+<td>Fragwürdig: Das System braucht dann beide Platten. Gegen Plattenausfall hilft Spiegelung (RAID)</td>
+<td>Abschnitt Gründe für eigene Partitionen</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>Lektion 1, LVM</td>
+<td>Ein LV liegt unter <code>/dev/VGNAME/LVNAME</code></td>
+<td>Unvollständig: Das ist ein symbolischer Link auf <code>/dev/dm-N</code>; daneben gibt es <code>/dev/mapper/VG-LV</code> mit verdoppelten Bindestrichen (<code>man 8 lvm</code>) ⚠️ <code>ls -l</code> in <code>lpic-vm</code></td>
+<td>Abschnitt LVM</td>
+</tr>
+<tr>
+<td>102.1</td>
+<td>Lektion 1, LVM</td>
+<td>Ein LV verkleinert man, indem man Extents entfernt</td>
+<td>Erst das Dateisystem verkleinern (<code>resize2fs</code>, oder <code>lvreduce -r</code>), sonst gehen Daten verloren; XFS lässt sich gar nicht verkleinern (<code>man 8 xfs_growfs</code>). Beim Vergrößern muss das Dateisystem mitwachsen (<code>lvextend -r</code>)</td>
+<td>Abschnitt LVM, Ergänzung</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, GRUB Legacy, Chainloading</td>
+<td><code>chainload +1</code></td>
+<td>Der Befehl heißt <code>chainloader +1</code> (GRUB-Legacy-Handbuch, Kapitel Befehle; ebenso in GRUB 2)</td>
+<td>Plus „chainloader"</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, GRUB Legacy</td>
+<td>Legacy ist modular, Module <code>.mod</code> in <code>/boot/grub/i386-pc</code>, laden mit <code>module</code></td>
+<td><code>.mod</code>-Dateien, <code>i386-pc/</code> und <code>insmod</code> gehören zu <strong>GRUB 2</strong>. <code>module</code> lädt in GRUB Legacy ein Multiboot-Modul für einen Kernel (Hurd, Xen), kein GRUB-Modul</td>
+<td>Abschnitt GRUB Legacy</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, GRUB Legacy, Installation</td>
+<td><code>grub-install --boot-directory=…</code></td>
+<td><code>--boot-directory</code> gibt es erst in GRUB 2; GRUB Legacy hat <code>--root-directory=DIR</code> (installiert nach <code>DIR/boot/grub</code>)</td>
+<td>Ergänzung GRUB Legacy</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, GRUB-2-Shell</td>
+<td><code>list (hd0,msdos1)/boot/</code></td>
+<td>Einen Befehl <code>list</code> gibt es nicht; richtig ist <code>ls (hd0,msdos1)/boot/</code></td>
+<td>Abschnitt GRUB-Shell</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, Menüeintrag</td>
+<td><code>set root</code> nennt die Partition mit dem Wurzeldateisystem des Betriebssystems</td>
+<td>GRUBs <code>root</code> ist das Gerät, von dem GRUB Dateien ohne Geräteangabe liest — bei eigener <code>/boot</code>-Partition diese. Das Wurzeldateisystem für Linux legt der Kernelparameter <code>root=</code> fest (GRUB-Handbuch, Variable <code>root</code>)</td>
+<td>Abschnitt Gerätenamen</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, <code>/boot</code></td>
+<td>Der Kernel heißt üblicherweise <code>vmlinux-VERSION</code></td>
+<td>In <code>/boot</code> liegt der komprimierte Kernel <code>vmlinuz-VERSION</code>; <code>vmlinux</code> ist das unkomprimierte Abbild und liegt dort normalerweise nicht ⚠️ <code>ls /boot</code> in <code>lpic-vm</code></td>
+<td>Abschnitt <code>/boot</code></td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, MBR</td>
+<td>Zwischen MBR und erster Partition liegen rund 32 KB für GRUBs zweiten Teil</td>
+<td>Historischer Wert (31 KiB). Heutige Werkzeuge beginnen die erste Partition bei Sektor 2048 und lassen so knapp 1 MiB frei (GRUB-Handbuch, BIOS-Installation; Labor 104.1: erste Partition ab Sektor 2048)</td>
+<td>Abschnitt Start mit BIOS</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, <code>update-grub</code></td>
+<td><code>update-grub</code> findet Kernel und andere Betriebssysteme</td>
+<td>Seit GRUB 2.06 ist os-prober in der Vorgabe abgeschaltet; andere Systeme erscheinen erst mit <code>GRUB_DISABLE_OS_PROBER=false</code> und installiertem os-prober (GRUB-Handbuch, Simple configuration) ⚠️ <code>/etc/default/grub</code> in <code>lpic-vm</code></td>
+<td>Plus <code>GRUB_DISABLE_OS_PROBER</code></td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1 und Lösung Offene Übung 2</td>
+<td>Der Stern in <code>fdisk -l</code> kennzeichnet die Boot-Partition</td>
+<td>Der Stern ist das Aktiv-Kennzeichen (bootable flag) des MBR (<code>man 8 fdisk</code>). GRUB wertet es nicht aus; wo <code>/boot</code> liegt, zeigen <code>lsblk</code>, <code>findmnt /boot</code> oder <code>/etc/fstab</code>; bei GPT gibt es die Spalte nicht</td>
+<td>Plus „Aktiv-Kennzeichen"</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, GRUB 2 vom Rettungsmedium installieren</td>
+<td>Ohne eigene <code>/boot</code>-Partition: <code>grub-install --boot-directory=/boot /dev/sda</code></td>
+<td>Im Rettungssystem ist <code>/boot</code> das des Rettungssystems. Richtig: das Wurzeldateisystem des Zielsystems einhängen und <code>--boot-directory=EINHÄNGEPUNKT/boot</code> angeben — oder per <code>chroot</code> arbeiten; auf UEFI zusätzlich die ESP einhängen (<code>--efi-directory</code>)</td>
+<td>Abschnitt Ausweichen, Ergänzung chroot</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, <code>GRUB_DEFAULT</code></td>
+<td>Wert kann der Name eines Eintrags sein (Beispiel „debian")</td>
+<td>Zulässig sind Nummer, Titel oder ID (<code>--id</code>) des Eintrags; Einträge in Untermenüs mit <code>&gt;</code> (<code>1&gt;2</code>). Den Titel empfiehlt das Handbuch nicht mehr</td>
+<td>Abschnitt <code>/etc/default/grub</code></td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, Menü</td>
+<td>Bei verstecktem Menü Shift drücken</td>
+<td>Laut Handbuch Esc oder F4 drücken oder Shift gedrückt halten (<code>GRUB_TIMEOUT_STYLE</code>); unter UEFI reagiert Shift nicht immer ⚠️ in <code>lpic-vm</code> prüfen</td>
+<td>Plus <code>GRUB_TIMEOUT_STYLE</code></td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, UEFI</td>
+<td>Die Firmware lädt <code>grubx64.efi</code> von der ESP</td>
+<td>Unvollständig: Mit Secure Boot startet die Firmware zuerst den signierten Zwischenlader <code>shimx64.efi</code>, der <code>grubx64.efi</code> lädt; welches Programm, steht im Booteintrag im NVRAM ⚠️ <code>efibootmgr -v</code> in <code>lpic-vm</code></td>
+<td>Abschnitt Start mit UEFI, Ergänzung</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, Rescue-Shell</td>
+<td><code>set prefix</code>, <code>insmod normal</code>, <code>insmod linux</code>, dann von Hand starten</td>
+<td>Der übliche Weg nach <code>insmod normal</code> ist der Befehl <code>normal</code> — er lädt <code>grub.cfg</code> und bringt Menü und volle Shell zurück (GRUB-Handbuch, „GRUB only offers a rescue shell") ⚠️ in <code>lpic-vm</code> prüfen</td>
+<td>Abschnitt <code>grub rescue</code></td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lösung Offene Übung 3</td>
+<td>UUID einer Partition mit <code>ls -la /dev/disk/by-uuid/</code></td>
+<td><code>by-uuid</code> zeigt die UUID des <strong>Dateisystems</strong>; die UUID der Partition steht unter <code>/dev/disk/by-partuuid/</code> (<code>PARTUUID</code>)</td>
+<td>Plus <code>/dev/disk/by-uuid</code></td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lösung Offene Übung 6</td>
+<td>Legacy-Installation „auf die erste Partition der zweiten Platte" mit <code>setup (hd1)</code></td>
+<td><code>setup (hd1)</code> schreibt in den MBR der zweiten Platte; in den Bootsektor der Partition schriebe <code>setup (hd1,0)</code>. Frage und Lösung passen nicht zusammen</td>
+<td>— (Übung nicht übernommen)</td>
+</tr>
+<tr>
+<td>102.2</td>
+<td>Lektion 1, GRUB-2-Shell</td>
+<td>Eingabeaufforderung <code>grub &gt;</code></td>
+<td><code>grub&gt;</code> (ohne Leerzeichen) ⚠️ Bildschirm in <code>lpic-vm</code></td>
+<td>Abschnitt GRUB-Shell</td>
+</tr>
+<tr>
+<td>102.3</td>
+<td>Lektion 1, Namenskonventionen</td>
+<td>Der Name einer Bibliothek heißt soname; Schema Name + <code>so</code> + Version</td>
+<td>Der soname ist der Name, den die Bibliothek in ihrem Kopf trägt (<code>SONAME</code>) und den Programme verlangen (<code>libz.so.1</code>); er ist meist ein Link auf die Datei mit voller Versionsnummer (<code>libz.so.1.2.11</code>). Belegt mit <code>objdump -p</code> und <code>ls -l</code> (Sandbox Ubuntu 22.04, 28.11.2026)</td>
+<td>Abschnitt soname</td>
+</tr>
+<tr>
+<td>102.3</td>
+<td>Lektion 1, Beispiel <code>libc.so.6 -&gt; libc-2.24.so</code></td>
+<td><code>libc.so.6</code> ist ein Link auf eine Datei mit Versionsnummer</td>
+<td>Galt bis glibc 2.33. Seit glibc 2.34 ist <code>libc.so.6</code> selbst die Datei (Sandbox glibc 2.35: reguläre Datei); das Beispiel taugt nur noch für andere Bibliotheken (<code>libz</code>) ⚠️ <code>ls -l</code> in <code>lpic-deb</code></td>
+<td>Abschnitt soname</td>
+</tr>
+<tr>
+<td>102.3</td>
+<td>Lektion 1, <code>ldd</code></td>
+<td><code>ldd</code> braucht den absoluten Pfad des Programms</td>
+<td>Es braucht einen Pfad, auch einen relativen. Ein Name ohne <code>/</code> wird im aktuellen Verzeichnis gesucht, nicht im <code>PATH</code> (Sandbox: <code>ldd ls</code> → <code>./ls: No such file or directory</code>)</td>
+<td>Abschnitt <code>ldd</code></td>
+</tr>
+<tr>
+<td>102.3</td>
+<td>Lektion 1, <code>LD_LIBRARY_PATH</code></td>
+<td>dauerhaft in <code>~/.bashrc</code> oder <code>/etc/bash.bashrc</code> setzen</td>
+<td>Wirkt nur für Programme, die aus einer Bash starten (nicht für Dienste); auf Red Hat heißt die Datei <code>/etc/bashrc</code>. Systemweit dauerhaft ist <code>/etc/ld.so.conf.d/</code> mit <code>ldconfig</code> der vorgesehene Weg</td>
+<td>Plus „<code>LD_LIBRARY_PATH</code> dauerhaft"</td>
+</tr>
+<tr>
+<td>102.3</td>
+<td>Lektion 1, gesamt</td>
+<td>(keine Aussage zur Suchreihenfolge)</td>
+<td><code>LD_LIBRARY_PATH</code> wird vor <code>/etc/ld.so.cache</code> durchsucht, die Standardverzeichnisse zuletzt (<code>man 8 ld.so</code>) — Lücke, kein Fehler</td>
+<td>Abschnitt Suchreihenfolge</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Lektion 1, Suchen</td>
+<td><code>apt-cache search</code> findet Pakete auch über die Dateien, die sie mitbringen</td>
+<td>Durchsucht Paketnamen und Beschreibungen (<code>apt-cache(8)</code>, <code>search</code>); Dateien findet <code>apt-file search</code></td>
+<td>Abschnitt <code>apt-cache</code></td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Lektion 1, Paketquellen</td>
+<td><code>security</code> und <code>backports</code> sind Komponenten wie <code>main</code></td>
+<td>Es sind eigene Suiten (<code>trixie-security</code>, <code>trixie-backports</code>); Komponenten sind <code>main</code>, <code>contrib</code>, <code>non-free</code> und seit Debian 12 <code>non-free-firmware</code> (<code>sources.list(5)</code>, Release Notes Debian 12)</td>
+<td>Abschnitt <code>sources.list</code></td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Lektion 1, Paketquellen</td>
+<td>Quellen stehen in <code>sources.list</code> bzw. <code>.list</code>-Dateien im Zeilenformat</td>
+<td>Unvollständig: APT kennt auch das deb822-Format (<code>.sources</code>, <code>sources.list(5)</code>); die Release Notes zu Debian 13 empfehlen eine Datei <code>/etc/apt/sources.list.d/debian.sources</code>, <code>apt modernize-sources</code> stellt um. Ob ein frisch installiertes System sie schon hat, belegen sie nicht ⚠️ Lauf 2 auf <code>lpic-deb-x86</code></td>
+<td>Plus „deb822"</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Lektion 1, Abhängigkeiten</td>
+<td><code>dpkg -i</code> installiert ein Paket mit fehlender Abhängigkeit nicht</td>
+<td>Das Paket wird ausgepackt, aber nicht eingerichtet („leaving unconfigured" — die eigene Beispielausgabe der Lektion zeigt es); <code>apt-get install -f</code> holt die Abhängigkeit und richtet es ein ⚠️ Status in <code>dpkg -l</code> in <code>lpic-deb</code></td>
+<td>Abschnitt <code>dpkg -i</code></td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Lektion 1, <code>dpkg-reconfigure</code></td>
+<td>sichert die alten Konfigurationsdateien und packt neue aus</td>
+<td>Stellt die debconf-Fragen erneut und ruft das Einrichtungsskript des Pakets auf; es packt nichts aus (<code>dpkg-reconfigure(8)</code>)</td>
+<td>Abschnitt <code>dpkg-reconfigure</code></td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Lektion 1, Aktualisieren</td>
+<td><code>apt-get upgrade PAKET</code> aktualisiert nur dieses Paket</td>
+<td><code>upgrade</code> aktualisiert immer alle aktualisierbaren Pakete; ein genanntes, nicht installiertes Paket wird zusätzlich installiert (Sandbox apt 2.4, <code>apt-get -s upgrade cowsay</code>: „36 upgraded, 1 newly installed"). Ein einzelnes Paket: <code>apt-get install PAKET</code>. Für apt 3.0 (Debian 13) belegt <code>apt-get(8)</code>: „When a package is supplied as an argument, the package will be installed prior to the upgrade action.“</td>
+<td>Abschnitt <code>upgrade</code></td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Lösung Offene Übung 5</td>
+<td>Abhängigkeitsprüfung beim Entfernen mit <code>--force</code> umgehen</td>
+<td><code>dpkg</code> kennt nur <code>--force-DING</code> (etwa <code>--force-depends</code>) und <code>--ignore-depends=PAKET</code>; <code>--force</code> allein ist kein gültiger Schalter (<code>dpkg(1)</code>; Sandbox: „unknown force/refuse option")</td>
+<td>Ergänzung K102.4-55</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Lektion 1, <code>apt</code></td>
+<td><code>apt</code> ist vielleicht nicht installiert, deshalb <code>apt-get</code> lernen</td>
+<td><code>apt</code>, <code>apt-get</code> und <code>apt-cache</code> stecken im selben Paket <code>apt</code> (Sandbox: <code>dpkg -S /usr/bin/apt /usr/bin/apt-get</code>); wer das eine hat, hat das andere</td>
+<td>Abschnitt <code>apt</code></td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Lektion 1, Zusammenfassung</td>
+<td><code>apt-cache show</code> entspricht <code>dpkg -I</code></td>
+<td>Nur teilweise: <code>apt-cache show</code> liest die Paketliste, <code>dpkg -I</code> eine <code>.deb</code>-Datei; für ein installiertes Paket ist <code>dpkg -s</code> das Gegenstück</td>
+<td>„Nicht verwechseln"</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Lektion 1, Paketquellen</td>
+<td>Backports bieten neuere Versionen von Paketen aus <code>main</code></td>
+<td>Vereinfacht: Backports sind Pakete aus <code>testing</code>, für die stabile Version neu gebaut, in einer eigenen Suite</td>
+<td>—</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Lektion 1, Installieren</td>
+<td><code>apt-get install</code> kann eine schon heruntergeladene <code>.deb</code>-Datei installieren</td>
+<td>Stimmt, aber nur mit Pfad (<code>./paket.deb</code>); APT holt die Abhängigkeiten dabei aus den Quellen. Ohne Pfad sucht APT einen Paketnamen („Unable to locate package“). <code>apt-get(8)</code> nennt die Form nicht (Sandbox apt 2.4.15, <code>apt-get -s install ./demo_1.0-1_all.deb</code>) ⚠️ echter Lauf auf <code>lpic-deb-x86</code> (Übung 102.4.06)</td>
+<td>Plus, Abschnitt <code>dpkg</code> (seit Review 29.11.)</td>
+</tr>
+<tr>
+<td>102.4</td>
+<td>Lektion 1, Datei → Paket</td>
+<td>nimmt <code>dpkg-query -S</code> als Werkzeug</td>
+<td>Stimmt; <code>dpkg -S</code> ist dieselbe Abfrage (dpkg reicht <code>-l</code>, <code>-s</code>, <code>-L</code>, <code>-S</code> an <code>dpkg-query</code> weiter, <code>dpkg(1)</code>)</td>
+<td>beide Kern (seit Review 29.11.), Abschnitt „Dateien und Herkunft“</td>
+</tr>
+<tr>
+<td>102.5</td>
+<td>Lektion 1, Einleitung</td>
+<td>zypper ist ein Werkzeug auf Red-Hat-kompatiblen Distributionen</td>
+<td>zypper gehört zu openSUSE und SUSE Linux Enterprise (<code>zypper(8)</code>); beide nutzen das RPM-Format, sind aber keine Red-Hat-Ableger</td>
+<td>Box „So machen es Debian und Red Hat"</td>
+</tr>
+<tr>
+<td>102.5</td>
+<td>Lektion 1, dnf</td>
+<td>dnf ist das Werkzeug von Fedora, ein Ableger von yum</td>
+<td>Seit RHEL 8 (auch Rocky, Alma) ist dnf der Standard; <code>yum</code> ist dort ein Link auf <code>dnf</code> (im Labor bestätigt 28.11.: <code>/usr/bin/yum -&gt; dnf-3</code>)</td>
+<td>Abschnitt dnf</td>
+</tr>
+<tr>
+<td>102.5</td>
+<td>Lektion 1, Paketquellen</td>
+<td>Quellen lassen sich am Ende von <code>/etc/yum.conf</code> eintragen</td>
+<td>Möglich (Abschnitt <code>[id]</code>), vorgesehen ist aber eine <code>.repo</code>-Datei in <code>/etc/yum.repos.d/</code>. Auf RHEL 8 und neuer ist <code>/etc/yum.conf</code> ein Link auf <code>/etc/dnf/dnf.conf</code> (im Labor bestätigt 28.11.)</td>
+<td>Abschnitt <code>/etc/yum.conf</code></td>
+</tr>
+<tr>
+<td>102.5</td>
+<td>Lektion 1 und Offene Übung 3</td>
+<td><code>dnf config-manager --add_repo</code></td>
+<td>Dokumentiert ist <code>--add-repo</code> (<code>dnf-config-manager(8)</code>, Paket <code>dnf-plugins-core</code>); dnf5 (Fedora ab 41) schreibt <code>dnf config-manager addrepo</code>. Ob dnf 4 <code>--add_repo</code> als Schreibweise annimmt, ist ungeprüft und für die Prüfung ohne Folge: beide Schreibweisen kennen</td>
+<td>Plus K102.5-24</td>
+</tr>
+<tr>
+<td>102.5</td>
+<td>Lektion 1, <code>yum whatprovides</code></td>
+<td>Beispiel: die fehlende 64-Bit-Bibliothek liefert ein Paket <code>….i686</code></td>
+<td><code>.i686</code> ist ein 32-Bit-Paket; für eine <code>(64bit)</code>-Abhängigkeit kommt nur das <code>.x86_64</code>-Paket in Frage — Beispiel passt nicht zusammen</td>
+<td>—</td>
+</tr>
+<tr>
+<td>102.5</td>
+<td>Lektion 1, gesamt</td>
+<td>(zeigt <code>rpm2cpio</code>, Neuinstallation, <code>rpm -V</code>, <code>-K</code>, <code>-qR</code> nicht)</td>
+<td>Lernziel verlangt sie (Begriffsliste, KKA „re-install", „dependencies, integrity and signatures") — Lücke, im Lerntext Kern</td>
+<td>Kern K102.5-05, -08 bis -11</td>
+</tr>
+<tr>
+<td>102.5</td>
+<td>Lektion 1, Beispielausgaben von yum</td>
+<td><code>Is this ok [y/d/N]:</code>, <code>yum localinstall</code>, Zwischenspeicher <code>/var/cache/yum</code></td>
+<td>Stimmt für das alte yum (Red Hat/CentOS 7, RHEL-7-Handbuch Kap. 9: <code>d</code> = nur laden). Seit RHEL 8 ist yum = dnf: Rückfrage <code>[y/N]</code>, <code>dnf install ./DATEI.rpm</code>, <code>/var/cache/dnf</code></td>
+<td>Satz als <strong>Theorie</strong> im Abschnitt yum, Fallen-Tabelle (K102.5-33)</td>
+</tr>
+<tr>
+<td>102.5</td>
+<td>Lektion 1, zypper</td>
+<td>zypper frischt auf, wenn auto-refresh je Quelle eingeschaltet ist</td>
+<td>Stimmt (<code>zypper(8)</code>, Repository Management). Der Lerntext sagte bis 29.11. „zypper lädt auf Befehl“ — berichtigt</td>
+<td>Abschnitt zypper</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td>Lektion 1, D-Bus-Machine-ID</td>
+<td>Die ID sorgt dafür, dass Ressourcen des Hypervisors beim richtigen Gast ankommen</td>
+<td>Die ID kennzeichnet die Installation (<code>machine-id(5)</code>): D-Bus, Journal, Netzwerkdienste. Der Hypervisor nutzt sie nicht. Doppelte IDs stören deshalb im Gast, nicht im Hypervisor</td>
+<td>Abschnitt Machine-ID</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td>Lektion 1, D-Bus-Machine-ID</td>
+<td><code>dbus-uuidgen --ensure</code> prüft, ob eine ID da ist</td>
+<td><code>--ensure</code> legt die Datei an, wenn sie fehlt (<code>dbus-uuidgen(1)</code>) — es prüft nicht nur</td>
+<td>Plus K102.6-23</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td>Lektion 1, D-Bus-Machine-ID</td>
+<td>Im laufenden System <code>/etc/machine-id</code> löschen und mit <code>dbus-uuidgen --ensure=/etc/machine-id</code> neu anlegen — kurz zuvor rät sie vom Ändern im Betrieb ab</td>
+<td><code>machine-id(5)</code>: Die ID soll sich im Betrieb nicht ändern. Vorgesehen ist, sie in der Vorlage zu leeren, damit der erste Start eine neue erzeugt, oder <code>systemd-machine-id-setup</code></td>
+<td>Abschnitt Machine-ID, Ergänzung K102.6-53</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td>Lektion 1, gesamt</td>
+<td>(SSH-Host-Keys kommen nicht vor, obwohl Begriff des Lernziels)</td>
+<td>Host-Keys (<code>/etc/ssh/ssh_host_*</code>) weisen den Server aus und sind in jedem Klon gleich; neu erzeugen mit <code>ssh-keygen -A</code> (<code>ssh-keygen(1)</code>) nach dem Löschen der alten, Debian auch <code>dpkg-reconfigure openssh-server</code> ⚠️ in Wegwerf-Maschine prüfen</td>
+<td>Abschnitt SSH-Host-Keys</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td>Lektion 1, Gasttreiber</td>
+<td>VirtualBox nennt sie „Guest Extensions"</td>
+<td>Sie heißen „Guest Additions" (VirtualBox-Handbuch); „Extension Pack" ist ein anderes Paket für den Wirt</td>
+<td>Abschnitt Gasttreiber</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td>Lösung Geführte Übung 2</td>
+<td>Höchste Leistung mit Paravirtualisierung, etwa „Xen als Gastbetriebssystem"</td>
+<td>Xen ist der Hypervisor, nicht das Gastsystem</td>
+<td>—</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td>Lektion 1, Paravirtualisierung</td>
+<td>braucht einen veränderten Kernel</td>
+<td>Galt für das klassische Xen-PV. virtio-Treiber stecken im normalen Linux-Kernel; heute üblich ist Vollvirtualisierung mit paravirtualisierten Treibern (Hybrid)</td>
+<td>Abschnitt Vollvirtualisierung</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td>Lektion 1, Abbilder</td>
+<td>Copy-on-write, Thin Provisioning und Sparse-Datei sind dasselbe</td>
+<td>Drei Dinge: COW ist eine Technik (Schreiben in neue Blöcke), thin provisioning heißt Platz erst bei Bedarf belegen, sparse ist eine Eigenschaft einer Datei im Dateisystem; <code>qcow2</code> wächst mit, ist aber keine Sparse-Datei</td>
+<td>Plus K102.6-21</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td>Lektion 1, Container</td>
+<td>Ein Container läuft während der Migration immer weiter</td>
+<td>Überzogen: Live-Migration von Containern ist möglich (CRIU), üblich ist aber anhalten und anderswo neu starten</td>
+<td>—</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td>Lektion 1, cloud-init</td>
+<td>Schlüssel <code>apt_update</code>, <code>apt_upgrade</code></td>
+<td>Neuere cloud-init-Versionen nennen sie <code>package_update</code>, <code>package_upgrade</code>; die alten Namen gelten weiter ⚠️ gegen cloud-init-Doku prüfen</td>
+<td>Ergänzung K102.6-56</td>
+</tr>
+<tr>
+<td>102.6</td>
+<td>Lektion 1, Hypervisor</td>
+<td>KVM ist Typ 1 und Typ 2 zugleich</td>
+<td>Die Einordnung ist umstritten; KVM macht den Linux-Kernel selbst zum Hypervisor und wird meist als Typ 1 gezählt</td>
+<td>Ergänzung K102.6-57</td>
+</tr>
+</tbody>
+</table></div></div><nav class="weiterblaettern" aria-label="Blättern"><span></span><a class="blatt blatt--weiter" href="mat/a102_lt_01-festplattenaufteilung-planen.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Festplattenaufteilung planen</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#warum-du-das-lernst">Warum du das lernst</a><a href="#die-woerter-die-du-hier-zum-ersten-mal-triffst" class="stufe3">Die Wörter, die du hier zum ersten Mal triffst</a><a href="#lernziele">Lernziele</a><a href="#themen-in-diesem-bereich">Themen in diesem Bereich</a><a href="#empfohlener-lernweg">Empfohlener Lernweg</a><a href="#selbstcheck">Selbstcheck</a><a href="#materialien">Materialien</a><a href="#abweichungen-im-lpi-lernmaterial">Abweichungen im LPI-Lernmaterial</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

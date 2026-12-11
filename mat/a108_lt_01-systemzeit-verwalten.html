@@ -1,0 +1,1273 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-3)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Systemzeit verwalten · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_108.html">Bereich 108</a><span>›</span>Systemzeit verwalten</nav><p class="auftakt-etikett">Lerntext · Bereich 108</p><h1 class="auftakt-titel">Systemzeit verwalten</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>108.1 Systemzeit verwalten (Systemzeit und -datum setzen · Hardware-Uhr in UTC stellen · Zeitzone einstellen · NTP mit ntpd und chrony · pool.ntp.org · Kenntnis von ntpq · /usr/share/zoneinfo/ · /etc/timezone · /etc/localtime · /etc/ntp.conf · /etc/chrony.conf · date · hwclock · timedatectl · ntpd · ntpdate · chronyc)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>3</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>15 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 108: Grundlegende Systemdienste</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 108</div><a href="../Bereich_108.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a108_lt_01-systemzeit-verwalten.html" class="hier">Systemzeit verwalten</a><a href="a108_lt_02-systemprotokollierung.html">Systemprotokollierung</a><a href="a108_lt_03-grundlagen-von-mail-transfer-agents.html">Grundlagen von Mail Transfer Agents</a><a href="a108_lt_04-drucker-und-druckvorgaenge-verwalten.html">Drucker und Druckvorgänge verwalten</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a108_ka_01-systemzeit-verwalten.html">Systemzeit verwalten</a><a href="a108_ka_02-systemprotokollierung.html">Systemprotokollierung</a><a href="a108_ka_03-grundlagen-von-mail-transfer-agents.html">Grundlagen von Mail Transfer Agents</a><a href="a108_ka_04-drucker-und-druckvorgaenge-verwalten.html">Drucker und Druckvorgänge verwalten</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a108_mu_01-systemzeit-verwalten-level1.html">Systemzeit verwalten – Level 1</a><a href="a108_mu_01-systemzeit-verwalten-level2.html">Systemzeit verwalten – Level 2</a><a href="a108_mu_02-systemprotokollierung-level1.html">Systemprotokollierung – Level 1</a><a href="a108_mu_02-systemprotokollierung-level2.html">Systemprotokollierung – Level 2</a><a href="a108_mu_03-grundlagen-von-mail-transfer-agents-level1.html">Grundlagen von Mail Transfer Agents – Level 1</a><a href="a108_mu_03-grundlagen-von-mail-transfer-agents-level2.html">Grundlagen von Mail Transfer Agents – Level 2</a><a href="a108_mu_04-drucker-und-druckvorgaenge-verwalten-level1.html">Drucker und Druckvorgänge verwalten – Level 1</a><a href="a108_mu_04-drucker-und-druckvorgaenge-verwalten-level2.html">Drucker und Druckvorgänge verwalten – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#gesamtbild">Das Gesamtbild: zwei Uhren und ein Zeitserver</a></li><li><a href="#date">Die Uhr ansehen: date</a></li><li><a href="#zwei-uhren">Zwei Uhren: Systemzeit und Hardware-Uhr</a></li><li><a href="#stellen">Die Uhr von Hand stellen</a></li><li><a href="#zeitzone">Die Zeitzone</a></li><li><a href="#ntp">Zeit aus dem Netz: NTP</a></li><li><a href="#ntpd">ntpd, ntpdate und ntpq</a></li><li><a href="#chrony">chrony</a></li><li><a href="#nicht-verwechseln">Nicht verwechseln</a></li><li><a href="#fehlersuche">Wenn die Uhr falsch geht</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Jede Zeile im Systemprotokoll (log), jede Datei und jeder geplante Auftrag trägt eine Uhrzeit. Geht die Uhr falsch, passen die Zeiten in den Protokollen zweier Rechner nicht zusammen, Zertifikate gelten als abgelaufen und Aufträge laufen zur falschen Zeit. Ein Linux-Rechner hat dafür <strong>zwei Uhren</strong> und holt sich die richtige Zeit meist <strong>aus dem Netz</strong>.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>erklären, wie Hardware-Uhr, Systemuhr, Zeitzone und Zeitserver zusammenspielen — <a href="#gesamtbild">Gesamtbild</a></li>
+<li>die Zeit mit <code>date</code> anzeigen und rechnen lassen — <a href="#date">date</a></li>
+<li>beide Uhren ansehen: <code>timedatectl</code>, <code>hwclock</code> — <a href="#zwei-uhren">Zwei Uhren</a></li>
+<li>die Uhr von Hand stellen und die Hardware-Uhr in UTC halten — <a href="#stellen">Von Hand stellen</a></li>
+<li>die Zeitzone setzen — <a href="#zeitzone">Zeitzone</a></li>
+<li>NTP einrichten, mit ntpd oder chrony, und <code>pool.ntp.org</code> nutzen — <a href="#ntp">NTP</a>, <a href="#ntpd">ntpd</a>, <a href="#chrony">chrony</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p>Die Beispiele zeigen einen <strong>Lehrbuch-Rechner</strong> <code>pc1</code> mit Debian, der in Berlin steht; bei ntpd stehen die Namen aus der Prüfung, bei chrony die eines Rocky-Rechners. <code>sudo</code> vor einem Befehl führt ihn als root aus, dem Verwalterkonto; Systemuhr und Hardware-Uhr stellen, die Hardware-Uhr auch lesen, darf nur root. Die Beispiele laufen mit englischen Meldungen; zeigt <code>date</code> bei dir deutsche Namen (Fr statt Fri), liegt das an der Locale (<a href="a107_lt_03-lokalisierung-und-internationalisierung.html#locale">107.3 › Locale</a>).</p>
+<p>Versionen, Namen, Zeiten und Zahlen weichen bei dir ab; Aufbau und Bedeutung sind gleich.</p>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Das Gesamtbild: zwei Uhren und ein Zeitserver</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, wie die Teile zusammengehören; jedes Kapitel sagt, welche der Schritte ①–⑤ aus der Grafik unten es zeigt.</p>
+<p>Der Vergleich durch den ganzen Text hat vier Rollen. Eine <strong>Wanduhr</strong> läuft mit Batterie die ganze Nacht. Eine <strong>Armbanduhr</strong> stellst du morgens nach der Wanduhr und benutzt sie tagsüber. Regelmäßig rufst du die <strong>Zeitansage</strong> an — die Telefonnummer, unter der eine Stimme die genaue Uhrzeit ansagt — und stellst die Armbanduhr nach. Ab und zu stellst du auch die Wanduhr nach der Armbanduhr.</p>
+<p><strong>Du</strong> stehst dabei für Kernel und Zeitdienst, die das für dich tun. Der Vergleich endet bei den Einzelheiten: Für Zeitzonen, Stratum und die einzelnen Zeitdienste hat er kein Gegenstück.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 320" role="img" aria-label="Fünf Schritte der Zeit auf einem Linux-Rechner. 1: Die Hardware-Uhr läuft mit Batterie in UTC, auch wenn der Rechner aus ist. 2: Beim Start übernimmt die Systemuhr des Kernels ihre Zeit. 3: Für die Anzeige rechnet date die Systemzeit mit der Zeitzone aus /etc/localtime in Ortszeit um. 4: Ein Zeitdienst wie chronyd, ntpd oder systemd-timesyncd fragt Zeitserver wie pool.ntp.org über UDP-Port 123 und stellt die Systemuhr nach. 5: Die Systemzeit wird in die Hardware-Uhr zurückgeschrieben, von Hand mit hwclock --systohc.">
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="440" y="16" width="220" height="52" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="550" y="38" font-weight="700">Zeitserver</text>
+<text x="550" y="56" font-size="11" fill="#C4CAD9">pool.ntp.org · UDP 123</text>
+<rect x="440" y="106" width="220" height="52" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="550" y="128" font-weight="700">Zeitdienst</text>
+<text x="550" y="146" font-size="11" fill="#C4CAD9">chronyd · ntpd · systemd-timesyncd</text>
+<line x1="550" y1="68" x2="550" y2="102" stroke="#7FC8A9" stroke-width="2" marker-end="url(#pf108a)"/>
+<text x="608" y="90" font-size="11" fill="#7FC8A9">④ fragt</text>
+<rect x="20" y="206" width="180" height="60" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="110" y="230" font-weight="700">Hardware-Uhr (RTC)</text>
+<text x="110" y="249" font-size="11" fill="#C4CAD9">Batterie · UTC</text>
+<rect x="250" y="206" width="180" height="60" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="340" y="230" font-weight="700">Systemuhr (Kernel)</text>
+<text x="340" y="249" font-size="11" fill="#C4CAD9">UTC · Sekunden seit 1970</text>
+<rect x="480" y="206" width="180" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="570" y="230" font-weight="700">Ortszeit: date</text>
+<text x="570" y="249" font-size="11" fill="#C4CAD9">+ Zone /etc/localtime</text>
+<line x1="200" y1="220" x2="246" y2="220" stroke="#E8EDF5" stroke-width="2" marker-end="url(#pf108a)"/>
+<text x="223" y="200" font-size="11">② Start</text>
+<line x1="250" y1="254" x2="204" y2="254" stroke="#E9AE93" stroke-width="2" marker-end="url(#pf108a)"/>
+<text x="223" y="284" font-size="11" fill="#E9AE93">⑤ --systohc</text>
+<line x1="430" y1="236" x2="476" y2="236" stroke="#E8EDF5" stroke-width="2" marker-end="url(#pf108a)"/>
+<text x="453" y="226" font-size="11">③</text>
+<line x1="500" y1="158" x2="380" y2="202" stroke="#7FC8A9" stroke-width="2" marker-end="url(#pf108a)"/>
+<text x="414" y="168" font-size="11" fill="#7FC8A9">④ stellt nach</text>
+<text x="110" y="300" font-size="11" fill="#C4CAD9">① läuft weiter, wenn der Rechner aus ist</text>
+</g>
+<defs><marker id="pf108a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+</svg>
+<figcaption>Die Zeit auf einem Linux-Rechner in fünf Schritten. Die Systemuhr in der Mitte ist die Uhr, nach der sich alle Programme richten.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Gattung</strong>, andere ein <strong>bestimmtes Programm</strong>, eine <strong>Datei</strong> oder einen <strong>Befehl</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Hardware-Uhr (RTC, real-time clock)<span class="steckbrief-art">Gerät</span></p><p class="steckbrief-text">Uhr auf der Hauptplatine mit eigener Batterie; läuft auch bei ausgeschaltetem Rechner; auch CMOS-Uhr genannt, nach dem Speicherbaustein, in dem sie sitzt; Gerätedatei <code>/dev/rtc0</code></p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Wanduhr</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Systemuhr (system clock)<span class="steckbrief-art">Zähler im Kernel</span></p><p class="steckbrief-text">Sekunden seit 01.01.1970 UTC; läuft nur, solange der Rechner an ist</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Armbanduhr</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">UTC (Coordinated Universal Time)<span class="steckbrief-art">Zeitskala</span></p><p class="steckbrief-text">Die Weltzeit ohne Zeitzone und Sommerzeit</p></section><section class="steckbrief"><p class="steckbrief-titel">Zeitzone (time zone)<span class="steckbrief-art">Einstellung</span></p><p class="steckbrief-text">Abstand zu UTC samt Sommerzeitregeln eines Orts</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>date</code> · <code>hwclock</code> · <code>timedatectl</code><span class="steckbrief-art">Befehle</span></p><p class="steckbrief-text">Systemuhr zeigen/stellen · Hardware-Uhr lesen/stellen · beides und mehr</p></section><section class="steckbrief"><p class="steckbrief-titel">NTP (Network Time Protocol)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Uhrzeit über das Netz abgleichen, über UDP-Port 123</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Zeitansage anrufen</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Zeitserver (NTP server)</p><p class="steckbrief-text"><strong>Rechner</strong>, der anderen die Zeit nennt; in Ebenen (Stratum) unter Atomuhren</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>die Zeitansage</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>pool.ntp.org</code><span class="steckbrief-art">Angebot im Internet</span></p><p class="steckbrief-text">Weltweiter Pool frei nutzbarer Zeitserver</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>eine Nummer, hinter der viele Zeitansagen sitzen</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Zeitdienst (NTP client/daemon)<span class="steckbrief-art">Gattung</span></p><p class="steckbrief-text">Hintergrunddienst, der laufend Zeitserver fragt und die Systemuhr nachstellt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>du, wenn du regelmäßig anrufst und die Armbanduhr stellst</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">ntpd<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Der klassische Zeitdienst; Bedienprogramm <code>ntpq</code></p></section><section class="steckbrief"><p class="steckbrief-titel">chronyd<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Der neuere Zeitdienst; Bedienprogramm <code>chronyc</code></p></section><section class="steckbrief"><p class="steckbrief-titel">systemd-timesyncd<span class="steckbrief-art">bestimmtes Programm</span></p><p class="steckbrief-text">Einfacher Zeitdienst von systemd, nur für den eigenen Rechner</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>ntpdate</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Stellt die Uhr einmal sofort, ohne Dienst</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>einmal anrufen</dd></div></dl></section></div>
+<p>Zwei Paare setzt man leicht gleich. <strong>Systemuhr und Hardware-Uhr</strong> sind zwei getrennte Uhren, die nur an zwei Stellen abgeglichen werden: beim Start (②) und beim Zurückschreiben (⑤). <strong>Zeitdienst und Bedienprogramm</strong> sind zwei Programme: <code>chronyd</code> und <code>ntpd</code> laufen im Hintergrund, <code>chronyc</code> und <code>ntpq</code> fragen sie nur ab.</p>
+<h3 id="ablauf">Der Ablauf: ein Tag im Leben der Uhr</h3>
+<p>Die Übersicht ordnet die fünf Schritte aus der Grafik. Schritte sind die Stationen der Zeit (①–⑤ wie in der Grafik), Kapitel sind die Abschnitte dieses Textes.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">①</span><div class="staffel-inhalt"><p class="staffel-wer">Hardware-Uhr</p><p class="staffel-text">Läuft mit Batterie weiter, während der Rechner aus ist, in UTC</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>06:59:58 UTC</dd></div><div><dt>Mehr in</dt><dd><a href="#zwei-uhren">Zwei Uhren</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">②</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel</p><p class="staffel-text">Übernimmt beim Start die Zeit der Hardware-Uhr in die Systemuhr</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>wie <code>hwclock --hctosys</code> (Hardware-Uhr → Systemuhr, <a href="#date-s">Von Hand stellen</a>)</dd></div><div><dt>Mehr in</dt><dd><a href="#zwei-uhren">Zwei Uhren</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">③</span><div class="staffel-inhalt"><p class="staffel-wer"><code>date</code> und alle Programme</p><p class="staffel-text">Rechnen die Systemzeit mit der Zeitzone in Ortszeit um</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>07:59:58 CET</dd></div><div><dt>Mehr in</dt><dd><a href="#zeitzone">Zeitzone</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">④</span><div class="staffel-inhalt"><p class="staffel-wer">Zeitdienst</p><p class="staffel-text">Fragt Zeitserver und stellt die Systemuhr nach</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>chronyd fragt <code>pool.ntp.org</code></dd></div><div><dt>Mehr in</dt><dd><a href="#ntp">NTP</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑤</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel oder Admin</p><p class="staffel-text">Schreibt die Systemzeit in die Hardware-Uhr zurück</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>hwclock --systohc</code></dd></div><div><dt>Mehr in</dt><dd><a href="#stellen">Von Hand stellen</a></dd></div></dl></div></li></ol>
+<p>Schritt ⑤ passiert meist von selbst: Gilt die Systemuhr als über das Netz gestellt (<code>System clock synchronized: yes</code>), schreibt der Kernel die Zeit regelmäßig in die Hardware-Uhr. Nach <a href="#date-s"><code>date -s</code></a> hast du die Uhr selbst gestellt, nicht das Netz; deshalb schreibt der Kernel nichts zurück, und du brauchst <code>hwclock --systohc</code> von Hand (<a href="#timedatectl">timedatectl</a> zeigt den Zustand).</p>
+<p>Die Kapitel folgen den Schritten nicht ganz: Zuerst kommt <code>date</code> (③), weil es die Zeit zeigt und das Kapitel „Von Hand stellen“ es zum Stellen und Prüfen braucht. Danach folgen die zwei Uhren (① ②), das Stellen von Hand (④ ⑤), die Zeitzone (③) und zuletzt die Zeitdienste (④).</p>
+<p>Geht die Uhr falsch, hilft nach den Kapiteln die <a href="#fehlersuche">Fehlersuche</a>.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Wanduhr (Hardware-Uhr) → beim Start → Armbanduhr (Systemuhr, UTC) → + Zone → Ortszeit. Der Zeitdienst fragt per NTP die Zeitansage (Zeitserver) und stellt die Armbanduhr nach; <code>hwclock --systohc</code> stellt die Wanduhr.</p>
+</blockquote>
+<h2 id="date" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Die Uhr ansehen: <code>date</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ③ im <a href="#gesamtbild">Gesamtbild</a>: Was ein Programm aus der Systemzeit macht. <code>date</code> braucht später vor allem das Kapitel <a href="#stellen">Von Hand stellen</a>.</p>
+<p>Ein Skript soll eine Sicherung mit dem heutigen Datum im Namen ablegen, und ein Kollege in London fragt, wie spät es bei dir in Weltzeit ist. Beides beantwortet <strong><code>date</code></strong>: Es zeigt die Systemzeit an, als Ortszeit, als Weltzeit oder in einem Format, das du selbst bestimmst.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 225" role="img" aria-label="Links die Systemuhr: ein Zähler, 1796378523 Sekunden seit 1970, in UTC. In der Mitte date, das die Zahl liest. Rechts vier Aufrufe mit ihrer Ausgabe: date zeigt Fri Dec 4 11:02:03 CET, also Ortszeit; date -u zeigt dieselbe Zeit in UTC; date +%Y-%m-%d zeigt 2026-12-04; date -d tomorrow zeigt den morgigen Tag an, ohne die Uhr zu stellen.">
+<defs><marker id="pf108d1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="70" width="180" height="70" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="110" y="94" font-weight="700">Systemuhr</text>
+<text x="110" y="114" font-family="monospace" font-size="11">1796378523</text>
+<text x="110" y="130" font-size="11" fill="#C4CAD9">Sekunden seit 1970, UTC</text>
+<rect x="240" y="80" width="100" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="290" y="110" font-family="monospace" font-size="12">date</text>
+<rect x="380" y="15" width="280" height="36" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<rect x="380" y="60" width="280" height="36" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<rect x="380" y="105" width="280" height="36" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<rect x="380" y="150" width="280" height="36" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<g font-family="monospace" font-size="11">
+<text x="392" y="37" text-anchor="start">date</text><text x="650" y="37" text-anchor="end" fill="#C4CAD9">Fri Dec  4 11:02:03 CET</text>
+<text x="392" y="82" text-anchor="start">date -u</text><text x="650" y="82" text-anchor="end" fill="#C4CAD9">Fri Dec  4 10:02:03 UTC</text>
+<text x="392" y="127" text-anchor="start">date +%Y-%m-%d</text><text x="650" y="127" text-anchor="end" fill="#C4CAD9">2026-12-04</text>
+<text x="392" y="172" text-anchor="start">date -d tomorrow</text><text x="650" y="172" text-anchor="end" fill="#C4CAD9">Sat Dec  5 11:02:03</text>
+</g>
+<text x="340" y="215" font-size="11" fill="#C4CAD9">Die Uhr zählt nur Sekunden; date rechnet sie für die Anzeige um — und stellt dabei nichts.</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="200" y1="105" x2="236" y2="105" stroke="#C9A24B" marker-end="url(#pf108d1)"/>
+<line x1="340" y1="105" x2="376" y2="35" stroke="#C4CAD9" marker-end="url(#pf108d1)"/>
+<line x1="340" y1="105" x2="376" y2="78" stroke="#C4CAD9" marker-end="url(#pf108d1)"/>
+<line x1="340" y1="105" x2="376" y2="123" stroke="#C4CAD9" marker-end="url(#pf108d1)"/>
+<line x1="340" y1="105" x2="376" y2="166" stroke="#C4CAD9" marker-end="url(#pf108d1)"/>
+</g>
+</svg>
+<figcaption>Eine Zahl, vier Ansichten: <code>date</code> rechnet die Sekunden der Systemuhr in Ortszeit, Weltzeit oder ein eigenes Format um.</figcaption>
+</figure>
+
+<p>Die Systemuhr, im Vergleich die Armbanduhr, zählt in Wahrheit nur Sekunden. Die <strong>Unix-Zeit</strong> (Unix time, epoch time) zählt die Sekunden seit dem 1. Januar 1970, 00:00 UTC. Genau diese Zahl führt die Systemuhr des Kernels. Alles andere — Datum, Uhrzeit, Zone — rechnen Programme erst für die Anzeige daraus aus. <code>date</code> ist so ein Programm: Es liest die Zahl und schreibt sie so, wie du es willst.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wie zeige ich die Uhrzeit an, als Ortszeit und als Weltzeit? — <a href="#date-anzeigen">Anzeigen</a></li>
+<li>Wie bestimme ich das Format? — <a href="#date-format">Format</a></li>
+<li>Wie zeige ich eine andere Zeit an? — <a href="#date-andere">Andere Zeit</a></li>
+</ul>
+<h3 id="date-anzeigen">Ortszeit und Weltzeit</h3>
+<p>In der Grafik oben sind das die ersten beiden Zeilen rechts.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>date</code></span></div><div class="befehl-text">Datum und Uhrzeit in Ortszeit</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>date -u</code></span></div><div class="befehl-text">dieselbe Zeit als Weltzeit (<em>UTC</em>)</div></div></div>
+<p>Wir lassen uns dieselbe Zeit einmal in Ortszeit und einmal in UTC zeigen.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date</span></span>
+<span class="t-zeile t-aus">Fri Dec  4 11:02:03 CET 2026</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date -u</span></span>
+<span class="t-zeile t-aus">Fri Dec  4 10:02:03 UTC 2026</span></code></pre></div>
+<ul>
+<li><strong><code>CET</code>:</strong> die Winterzeit in Berlin, eine Stunde vor UTC.</li>
+<li><strong><code>UTC</code>:</strong> dieselbe Zeit als Weltzeit. Wie die Zone eingestellt wird, steht im Kapitel <a href="#zeitzone">Zeitzone</a>.</li>
+</ul>
+<h3 id="date-format">Ein eigenes Format</h3>
+<p>In der Grafik oben ist das die dritte Zeile.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>date +FORMAT</code></span></div><div class="befehl-text">eigenes Format aus Platzhaltern mit <code>%</code></div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>date +%Y-%m-%d</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Jahr vierstellig, Monat, Tag (<code>%Y</code>, <code>%m</code>, <code>%d</code>)</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>date +%T</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Uhrzeit <code>HH:MM:SS</code></div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>date +%s</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Sekunden seit dem 01.01.1970, 00:00 UTC</div></div></div>
+<p>Mit einem Pluszeichen bestimmst du, wie die Ausgabe aussieht.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date +%Y-%m-%d</span></span>
+<span class="t-zeile t-aus">2026-12-04</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date +%T</span></span>
+<span class="t-zeile t-aus">11:02:03</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date +%s</span></span>
+<span class="t-zeile t-aus">1796378523</span></code></pre></div>
+<ul>
+<li><strong><code>2026-12-04</code>:</strong> Jahr, Monat, Tag, durch Bindestriche getrennt.</li>
+<li><strong><code>11:02:03</code>:</strong> nur die Uhrzeit.</li>
+<li><strong><code>1796378523</code>:</strong> die Unix-Zeit, also die Zahl, die die Systemuhr führt.</li>
+</ul>
+<h3 id="date-andere">Eine andere Zeit anzeigen</h3>
+<p>In der Grafik oben ist das die letzte, gestrichelte Zeile: Die Uhr selbst bleibt unberührt.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>date -d "ANGABE"</code></span></div><div class="befehl-text">eine Zeit <strong>anzeigen</strong>, ohne die Uhr anzufassen (<em>date</em>, lang <code>--date</code>); versteht auch „gestern“ oder „in zwei Tagen“</div></div></div>
+<p>Jetzt zeigt <code>date</code> Zeiten, die nicht jetzt sind.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date -d &quot;2026-12-24 18:00&quot;</span></span>
+<span class="t-zeile t-aus">Thu Dec 24 18:00:00 CET 2026</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date -d tomorrow</span></span>
+<span class="t-zeile t-aus">Sat Dec  5 11:02:03 CET 2026</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date -d &quot;2 days ago&quot; +%Y-%m-%d</span></span>
+<span class="t-zeile t-aus">2026-12-02</span></code></pre></div>
+<ul>
+<li><strong>Der letzte Befehl kombiniert beides:</strong> erst die Zeit wählen, dann das Format. Das braucht man etwa in Skripten für Dateinamen mit Datum; mit <code>+%s</code> rechnen Skripte Zeitabstände in Sekunden aus.</li>
+<li><strong><code>-d</code> stellt nichts</strong> — das tut <code>-s</code> im Kapitel <a href="#stellen">Von Hand stellen</a>.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Wie zeige ich die Uhrzeit?</div><div class="legende-text"><code>date</code> (Ortszeit), <code>date -u</code> (UTC)</div></div><div class="legende-zeile"><div class="legende-ding">Wie bestimme ich das Format?</div><div class="legende-text"><code>date +%Y-%m-%d</code>, <code>date +%T</code>, <code>date +%s</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie zeige ich eine andere Zeit an?</div><div class="legende-text"><code>date -d "2026-12-24 18:00"</code>, <code>date -d tomorrow</code> — stellt nichts</div></div></div>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="mehr-formate-ergaenzung">Mehr Formate <span class="merker-erg">Ergänzung</span></h3>
+<p><code>date</code> kennt fertige Normformate und rechnet Unix-Zeit zurück:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date -I</span></span>
+<span class="t-zeile t-aus">2026-12-04</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date -R</span></span>
+<span class="t-zeile t-aus">Fri, 04 Dec 2026 11:02:03 +0100</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date --rfc-3339=seconds</span></span>
+<span class="t-zeile t-aus">2026-12-04 11:02:03+01:00</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date -d @1796400000</span></span>
+<span class="t-zeile t-aus">Fri Dec  4 17:00:00 CET 2026</span></code></pre></div>
+<p><code>-I</code> ist ISO 8601, <code>-R</code> das Format von E-Mail-Kopfzeilen. <code>--rfc-3339</code> braucht ein Argument (<code>date</code>, <code>seconds</code> oder <code>ns</code>). <code>@</code> vor einer Zahl heißt: Das ist Unix-Zeit. <code>date --debug -d "…"</code> zeigt zusätzlich, wie <code>date</code> eine Angabe verstanden hat.</p>
+<p><strong>Jahr 2038.</strong> Wird die Unix-Zeit in 32 Bit gespeichert, läuft sie am 19. Januar 2038 über. 64-Bit-Systeme sind nicht betroffen; Debian 13 nutzt außer auf der alten 32-Bit-Architektur i386 überall 64 Bit.</p>
+</section><h2 id="zwei-uhren" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Zwei Uhren: Systemzeit und Hardware-Uhr</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ① und ② im <a href="#gesamtbild">Gesamtbild</a>: Woher die Systemuhr beim Start ihre Zeit hat.</p>
+<p>Der Rechner war über Nacht aus, und morgens stimmt die Uhr trotzdem — woher kennt er die Zeit? Ein Rechner hat dafür zwei Uhren: die <strong>Hardware-Uhr</strong> (hardware clock) auf der Hauptplatine und die <strong>Systemuhr</strong> (system clock) im Kernel.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 240" role="img" aria-label="Links oben die Hardware-Uhr, auch RTC: auf der Hauptplatine, mit Batterie, meist in UTC, läuft auch bei ausgeschaltetem Rechner. Beim Start übernimmt die Systemuhr links unten ihre Zeit: Unix-Zeit in UTC im Kernel, die nur läuft, solange der Rechner an ist. Rechts die Werkzeuge: sudo hwclock liest die Hardware-Uhr, date liest die Systemuhr, timedatectl zeigt beide. /etc/adjtime merkt sich, ob die Hardware-Uhr UTC oder Ortszeit hält. Alle Programme lesen nur die Systemuhr.">
+<defs><marker id="pf108d2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="20" width="220" height="64" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="130" y="42" font-weight="700">Hardware-Uhr (RTC)</text>
+<text x="130" y="60" font-size="11" fill="#C4CAD9">Platine · Batterie · meist UTC</text>
+<text x="130" y="76" font-size="11" fill="#C4CAD9">läuft auch ausgeschaltet</text>
+<rect x="20" y="130" width="220" height="64" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="130" y="152" font-weight="700">Systemuhr (Kernel)</text>
+<text x="130" y="170" font-size="11" fill="#C4CAD9">Unix-Zeit in UTC</text>
+<text x="130" y="186" font-size="11" fill="#C4CAD9">nur, solange der Rechner läuft</text>
+<text x="180" y="112" font-size="11" fill="#C4CAD9">beim Start</text>
+<rect x="300" y="36" width="150" height="36" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="375" y="59" font-family="monospace" font-size="11.5">sudo hwclock</text>
+<rect x="300" y="91" width="150" height="36" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="375" y="114" font-family="monospace" font-size="11.5">timedatectl</text>
+<rect x="300" y="146" width="150" height="36" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="375" y="169" font-family="monospace" font-size="11.5">date</text>
+<rect x="500" y="20" width="160" height="52" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="580" y="42" font-family="monospace" font-size="11.5">/etc/adjtime</text>
+<text x="580" y="60" font-size="11" fill="#C4CAD9">UTC oder LOCAL?</text>
+<text x="340" y="228" font-size="11" fill="#C4CAD9">Alle Programme lesen nur die Systemuhr.</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="130" y1="84" x2="130" y2="126" stroke="#E8EDF5" marker-end="url(#pf108d2)"/>
+<line x1="300" y1="54" x2="244" y2="54" stroke="#C4CAD9" marker-end="url(#pf108d2)"/>
+<line x1="300" y1="164" x2="244" y2="164" stroke="#C4CAD9" marker-end="url(#pf108d2)"/>
+<line x1="300" y1="109" x2="244" y2="72" stroke="#7FC8A9" marker-end="url(#pf108d2)"/>
+<line x1="300" y1="109" x2="244" y2="148" stroke="#7FC8A9" marker-end="url(#pf108d2)"/>
+<line x1="500" y1="46" x2="454" y2="50" stroke="#C4CAD9" stroke-width="1" stroke-dasharray="3 3"/>
+</g>
+</svg>
+<figcaption>Zwei Uhren: Die Hardware-Uhr überbrückt die Zeit, in der der Rechner aus ist; nach ihr richtet sich nur der Start. Die Werkzeuge rechts lesen je eine Uhr oder beide.</figcaption>
+</figure>
+
+<p>Die Hardware-Uhr ist die Wanduhr aus dem Vergleich, auch CMOS-Uhr oder RTC (real-time clock) genannt. Sie läuft mit einer kleinen Batterie weiter, auch wenn der Rechner aus ist. Die Systemuhr ist die Armbanduhr: ein Zähler im Kernel, die Unix-Zeit, gezählt in UTC. Sie entsteht beim Start; der Kernel übernimmt dabei die Zeit der Hardware-Uhr. Danach laufen beide getrennt.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie sehe ich beide Uhren auf einmal? — <a href="#timedatectl">timedatectl</a></li>
+<li>Wie lese ich die Hardware-Uhr, und hält sie UTC? — <a href="#hwclock">hwclock</a></li>
+</ul>
+<h3 id="timedatectl">Beide Uhren auf einen Blick: <code>timedatectl</code></h3>
+<p>In der Grafik oben ist das der grüne Kasten in der Mitte, der auf beide Uhren zeigt.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>timedatectl</code></span></div><div class="befehl-text">beide Uhren, Zone und Zeitdienst auf einen Blick (Befehl von systemd)</div></div></div>
+<p><code>timedatectl</code> ohne Argument zeigt alles zusammen (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">timedatectl</span></span>
+<span class="t-zeile t-aus">               Local time: Fri 2026-12-04 10:30:12 CET</span>
+<span class="t-zeile t-aus">           Universal time: Fri 2026-12-04 09:30:12 UTC</span>
+<span class="t-zeile t-aus">                 RTC time: Fri 2026-12-04 09:30:12</span>
+<span class="t-zeile t-aus">                Time zone: Europe/Berlin (CET, +0100)</span>
+<span class="t-zeile t-aus">System clock synchronized: yes</span>
+<span class="t-zeile t-aus">              NTP service: active</span>
+<span class="t-zeile t-aus">          RTC in local TZ: no</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Local time</code></div><div class="legende-text">Systemzeit in Ortszeit</div></div><div class="legende-zeile"><div class="legende-ding"><code>Universal time</code></div><div class="legende-text">dieselbe Systemzeit in UTC</div></div><div class="legende-zeile"><div class="legende-ding"><code>RTC time</code></div><div class="legende-text">die Hardware-Uhr</div></div><div class="legende-zeile"><div class="legende-ding"><code>Time zone</code></div><div class="legende-text">Zone aus <code>/etc/localtime</code>, mit Kürzel und Abstand zu UTC</div></div><div class="legende-zeile"><div class="legende-ding"><code>System clock synchronized</code></div><div class="legende-text"><code>yes</code>: die Systemuhr ist über das Netz gestellt</div></div><div class="legende-zeile"><div class="legende-ding"><code>NTP service</code></div><div class="legende-text"><code>active</code>: ein Zeitdienst läuft</div></div><div class="legende-zeile"><div class="legende-ding"><code>RTC in local TZ</code></div><div class="legende-text"><code>no</code>: die Hardware-Uhr läuft in UTC</div></div></div>
+<ul>
+<li><strong><code>RTC time</code> steht ohne Zone da</strong> und stimmt mit <code>Universal time</code> überein: Die Hardware-Uhr läuft also in UTC. Die Ortszeit rechnet erst die Anzeige aus.</li>
+<li><strong><code>RTC in local TZ: no</code> ist richtig so,</strong> denn UTC kennt keine Sommerzeit; die Hardware-Uhr muss nie umspringen. Ortszeit braucht man nur, wenn auf demselben Rechner auch Windows startet.</li>
+</ul>
+<h3 id="hwclock">Die Hardware-Uhr lesen: <code>hwclock</code></h3>
+<p>In der Grafik oben ist das der Kasten oben, mit <code>/etc/adjtime</code> daneben.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo hwclock</code></span></div><div class="befehl-text">die Hardware-Uhr lesen; braucht root</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>cat /etc/adjtime</code></span></div><div class="befehl-text">die letzte Zeile sagt, ob die Hardware-Uhr <code>UTC</code> oder <code>LOCAL</code> hält</div></div></div>
+<p><code>hwclock</code> greift direkt auf die Hardware-Uhr zu und braucht deshalb root-Rechte (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo hwclock</span></span>
+<span class="t-zeile t-aus">2026-12-04 10:30:15.482913+01:00</span></code></pre></div>
+<ul>
+<li><strong>Die Ausgabe ist Ortszeit</strong> im Normformat ISO 8601: Datum als JJJJ-MM-TT, Uhrzeit mit Bruchteilen, Abstand zu UTC.</li>
+<li><strong>Hält die Hardware-Uhr UTC,</strong> der Normalfall, rechnet <code>hwclock</code> für die Anzeige in Ortszeit um. Ob sie UTC oder Ortszeit hält, merkt sich <code>hwclock</code> in der letzten Zeile von <code>/etc/adjtime</code>; <code>timedatectl</code> zeigt es als <code>RTC in local TZ</code>.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Wie sehe ich beide Uhren auf einmal?</div><div class="legende-text"><code>timedatectl</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie lese ich die Hardware-Uhr?</div><div class="legende-text"><code>sudo hwclock</code>; ob sie UTC hält, steht in <code>/etc/adjtime</code></div></div><div class="legende-zeile"><div class="legende-ding">Woher hat die Systemuhr ihre Zeit?</div><div class="legende-text">beim Start von der Hardware-Uhr; danach laufen beide getrennt</div></div></div>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Die <strong>Systemuhr</strong> zählt immer UTC. Die Frage „UTC oder Ortszeit?“ betrifft nur die <strong>Hardware-Uhr</strong>.</p>
+</blockquote>
+
+<h2 id="stellen" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Die Uhr von Hand stellen</span></h2>
+<p><strong>Wo wir stehen.</strong> Ohne Zeitserver übernimmst du Schritt ④ im <a href="#gesamtbild">Gesamtbild</a> selbst: Du stellst die Systemuhr von Hand und sicherst sie in die Hardware-Uhr (⑤).</p>
+<p>Ein Rechner in einem abgeschotteten Netz erreicht keinen Zeitserver und geht zehn Minuten falsch. Dann stellst du die Uhr von Hand, auf einem von zwei Wegen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 250" role="img" aria-label="Oben der heutige Weg mit systemd: erst timedatectl set-ntp false, Zeitdienst aus; dann timedatectl set-time, Angabe in Ortszeit; das stellt Systemuhr und Hardware-Uhr. Unten der klassische Weg: sudo date -s stellt nur die Systemuhr; hwclock --systohc, kurz -w, überträgt die Systemzeit in die Hardware-Uhr; hwclock --hctosys, kurz -s, geht in die Gegenrichtung. Läuft ein Zeitdienst, stellt er die Uhr sofort zurück, deshalb zuerst aus.">
+<defs><marker id="pf108d3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="20" y="28" text-anchor="start" font-weight="700">heute: ein Befehl stellt beide Uhren</text>
+<rect x="20" y="40" width="190" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="115" y="60" font-family="monospace" font-size="11">timedatectl set-ntp false</text>
+<text x="115" y="78" font-size="11" fill="#C4CAD9">1. Zeitdienst aus</text>
+<rect x="250" y="40" width="170" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="335" y="60" font-family="monospace" font-size="11">timedatectl set-time</text>
+<text x="335" y="78" font-size="11" fill="#C4CAD9">2. Uhr stellen (Ortszeit)</text>
+<rect x="480" y="40" width="180" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="570" y="60">Systemuhr</text>
+<text x="570" y="78">und Hardware-Uhr</text>
+<text x="20" y="138" text-anchor="start" font-weight="700">klassisch: zwei Befehle</text>
+<rect x="20" y="150" width="170" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="105" y="170" font-family="monospace" font-size="11">sudo date -s "…"</text>
+<text x="105" y="188" font-size="11" fill="#C4CAD9">stellt nur die Systemuhr</text>
+<rect x="250" y="150" width="150" height="50" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="325" y="172">Systemuhr</text>
+<text x="325" y="189" font-size="11" fill="#C4CAD9">im Kernel</text>
+<rect x="500" y="150" width="160" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="580" y="172">Hardware-Uhr</text>
+<text x="580" y="189" font-size="11" fill="#C4CAD9">für den nächsten Start</text>
+<text x="450" y="157" font-family="monospace" font-size="10.5" fill="#C4CAD9">--systohc (-w)</text>
+<text x="450" y="216" font-family="monospace" font-size="10.5" fill="#C4CAD9">--hctosys (-s)</text>
+<text x="340" y="242" font-size="11" fill="#C4CAD9">Läuft ein Zeitdienst, stellt er die Uhr sofort zurück — deshalb kommt er zuerst weg.</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="210" y1="65" x2="246" y2="65" stroke="#7FC8A9" marker-end="url(#pf108d3)"/>
+<line x1="420" y1="65" x2="476" y2="65" stroke="#7FC8A9" marker-end="url(#pf108d3)"/>
+<line x1="190" y1="175" x2="246" y2="175" stroke="#C4CAD9" marker-end="url(#pf108d3)"/>
+<line x1="400" y1="165" x2="496" y2="165" stroke="#E9AE93" marker-end="url(#pf108d3)"/>
+<line x1="500" y1="192" x2="404" y2="192" stroke="#C4CAD9" marker-end="url(#pf108d3)"/>
+</g>
+</svg>
+<figcaption>Zwei Wege, die Uhr von Hand zu stellen. Die Namen der <code>hwclock</code>-Optionen liest man in Pfeilrichtung: <em>sys to hc</em> = Systemuhr → Hardware-Uhr.</figcaption>
+</figure>
+
+<p>Der heutige Weg ist <code>timedatectl set-time</code>: Er stellt Armbanduhr und Wanduhr auf einmal. Der klassische Weg stellt erst die Armbanduhr mit <code>date -s</code> und überträgt die Zeit dann mit <code>hwclock --systohc</code> auf die Wanduhr. Beide Wege brauchen root. Läuft ein Zeitdienst, stellt der die Uhr sofort wieder zurück — deshalb kommt er zuerst weg.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie stelle ich die Uhr heute, mit systemd? — <a href="#set-time">set-time</a></li>
+<li>Wie geht es klassisch, mit <code>date</code> und <code>hwclock</code>? — <a href="#date-s">date -s</a></li>
+</ul>
+<h3 id="set-time">Der heutige Weg: <code>timedatectl set-time</code></h3>
+<p>In der Grafik oben ist das die obere Reihe.</p>
+<p>Die Handgriffe sind: 1. den Zeitdienst ausschalten (<code>sudo timedatectl set-ntp false</code>; läuft ntpd: <code>sudo systemctl stop ntpd</code>), 2. die Uhr stellen (<code>sudo timedatectl set-time "JJJJ-MM-TT HH:MM:SS"</code>), 3. prüfen mit <code>timedatectl</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo timedatectl set-ntp false</code></span></div><div class="befehl-text">Zeitdienst ausschalten; <code>true</code> schaltet ihn wieder ein</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo timedatectl set-time "2026-12-04 10:45:00"</code></span></div><div class="befehl-text">stellt Systemuhr <strong>und</strong> Hardware-Uhr; Angabe in Ortszeit, nur die Uhrzeit lässt das Datum stehen</div></div></div>
+<p><strong>Praxis 1: stellen, solange der Zeitdienst läuft</strong></p>
+<p>Wir versuchen es zuerst, ohne den Zeitdienst auszuschalten (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo timedatectl set-time &quot;2026-12-04 10:45:00&quot;</span></span>
+<span class="t-zeile t-aus">Failed to set time: Automatic time synchronization is enabled</span></code></pre></div>
+<ul>
+<li><strong><code>Automatic time synchronization is enabled</code>:</strong> Die automatische Zeitsynchronisierung ist an; der Zeitdienst würde die Uhr gleich wieder zurückstellen. <code>timedatectl</code> lehnt deshalb ab.</li>
+</ul>
+<p><strong>Praxis 2: Zeitdienst aus, dann stellen</strong></p>
+<p>Jetzt schalten wir den Zeitdienst aus und stellen dann (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo timedatectl set-ntp false</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo timedatectl set-time &quot;2026-12-04 10:45:00&quot;</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">timedatectl</span></span>
+<span class="t-zeile t-aus">               Local time: Fri 2026-12-04 10:45:01 CET</span>
+<span class="t-zeile t-aus">           Universal time: Fri 2026-12-04 09:45:01 UTC</span>
+<span class="t-zeile t-aus">                 RTC time: Fri 2026-12-04 09:45:01</span>
+<span class="t-zeile t-aus">                Time zone: Europe/Berlin (CET, +0100)</span>
+<span class="t-zeile t-aus">System clock synchronized: no</span>
+<span class="t-zeile t-aus">              NTP service: inactive</span>
+<span class="t-zeile t-aus">          RTC in local TZ: no</span></code></pre></div>
+<ul>
+<li><strong><code>NTP service: inactive</code>:</strong> <code>set-ntp false</code> hat den Zeitdienst gestoppt; danach nimmt <code>set-time</code> die Zeit an.</li>
+<li><strong><code>RTC time</code>:</strong> Die Hardware-Uhr ist mitgestellt, in UTC.</li>
+<li><strong>Mit <code>sudo timedatectl set-ntp true</code></strong> läuft der Zeitdienst wieder.</li>
+</ul>
+<h3 id="date-s">Der klassische Weg: <code>date -s</code> und <code>hwclock</code></h3>
+<p>In der Grafik oben ist das die untere Reihe.</p>
+<p>Das Lernziel nennt auch <code>date</code> und <code>hwclock</code>; ohne systemd sind sie der einzige Weg. Die Angabe nach <code>-s</code> liest <code>date</code> genauso wie nach <code>-d</code>: Eine Zahl wie <code>"20261204"</code> ist ein Datum <strong>mit</strong> der Uhrzeit 00:00:00; eine reine Uhrzeit lässt das Datum stehen. Das Lernziel verlangt außerdem, die Hardware-Uhr auf die richtige Zeit <strong>in UTC</strong> zu stellen; das macht <code>hwclock --systohc --utc</code> in einem Befehl.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo date -s "2026-12-04 10:45:00"</code></span></div><div class="befehl-text">stellt nur die Systemuhr (<em>set</em>, lang <code>--set</code>); die Hardware-Uhr bleibt <strong>unverändert</strong></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo hwclock --systohc</code></span></div><div class="befehl-text"><strong>sys</strong>tem <strong>to</strong> <strong>h</strong>ardware <strong>c</strong>lock: Hardware-Uhr nach der Systemuhr stellen; kurz <code>-w</code> (<em>write</em>)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo hwclock --hctosys</code></span></div><div class="befehl-text"><strong>h</strong>ardware <strong>c</strong>lock <strong>to</strong> <strong>sys</strong>tem: Systemuhr nach der Hardware-Uhr stellen; kurz <code>-s</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo hwclock --systohc --utc</code></span></div><div class="befehl-text">die Hardware-Uhr hält UTC; mit <code>--systohc</code> wird UTC hineingeschrieben</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo hwclock --set --date "2026-12-04 10:50:00"</code></span></div><div class="befehl-text">nur die Hardware-Uhr direkt stellen; Angabe in Ortszeit</div></div></div>
+<p><strong>Praxis 1: Systemuhr stellen und in die Hardware-Uhr sichern</strong></p>
+<p>Wir stellen die Systemuhr und übertragen sie in die Hardware-Uhr (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo date -s &quot;2026-12-04 10:45:00&quot;</span></span>
+<span class="t-zeile t-aus">Fri Dec  4 10:45:00 CET 2026</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo hwclock --systohc</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo hwclock</span></span>
+<span class="t-zeile t-aus">2026-12-04 10:45:03.118402+01:00</span></code></pre></div>
+<ul>
+<li><strong><code>date -s</code></strong> stellt die Systemuhr und zeigt die neue Zeit.</li>
+<li><strong><code>hwclock --systohc</code></strong> gibt nichts aus; die Prüfung mit <code>hwclock</code> zeigt, dass die Hardware-Uhr jetzt dieselbe Zeit hat.</li>
+<li><strong>Ohne den zweiten Befehl</strong> käme beim nächsten Start die alte Zeit aus der Hardware-Uhr zurück.</li>
+</ul>
+<p><strong>Praxis 2: eine Angabe vorher prüfen</strong></p>
+<p>Vor dem Stellen prüft man eine Angabe gefahrlos mit <code>-d</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date -d &quot;20261204&quot;</span></span>
+<span class="t-zeile t-aus">Fri Dec  4 00:00:00 CET 2026</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">date -d &quot;13:11:00&quot;</span></span>
+<span class="t-zeile t-aus">Fri Dec  4 13:11:00 CET 2026</span></code></pre></div>
+<ul>
+<li><strong><code>20261204</code></strong> wird zu Mitternacht dieses Tages.</li>
+<li><strong><code>13:11:00</code></strong> behält das heutige Datum.</li>
+<li><strong>Ein <code>+FORMAT</code> vor <code>-s</code>,</strong> etwa <code>date +%Y%m%d -s "20261204"</code>, ändert daran nichts: Es steuert nur die Ausgabe danach.</li>
+</ul>
+<p><strong>Praxis 3: die Hardware-Uhr in UTC stellen</strong></p>
+<p>Die Hardware-Uhr soll die richtige Zeit in UTC halten.</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span></div><pre><code class="language-bash">sudo hwclock --systohc --utc
+</code></pre></div>
+<ul>
+<li><strong><code>hwclock</code> schreibt die Systemzeit als UTC</strong> in die Hardware-Uhr und merkt sich in <code>/etc/adjtime</code>, dass sie UTC hält.</li>
+<li><strong>Ist das ohnehin eingestellt</strong> (<code>RTC in local TZ: no</code>), genügt <code>--systohc</code>.</li>
+</ul>
+<p><strong>Praxis 4: nur die Hardware-Uhr stellen</strong></p>
+<p><code>--set --date</code> stellt die Hardware-Uhr, ohne die Systemuhr anzufassen (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo hwclock --set --date &quot;2026-12-04 10:50:00&quot;</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo hwclock</span></span>
+<span class="t-zeile t-aus">2026-12-04 10:50:01.912247+01:00</span></code></pre></div>
+<ul>
+<li><strong>Die Angabe nach <code>--date</code> ist Ortszeit;</strong> <code>hwclock</code> rechnet sie für die Hardware-Uhr selbst in UTC um.</li>
+<li><strong>Gebraucht wird das selten:</strong> Danach gehen beide Uhren auseinander, bis <code>--hctosys</code> oder <code>--systohc</code> sie wieder angleicht.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Wie stelle ich die Uhr heute?</div><div class="legende-text"><code>sudo timedatectl set-ntp false</code>, dann <code>sudo timedatectl set-time "JJJJ-MM-TT HH:MM:SS"</code> — stellt beide Uhren</div></div><div class="legende-zeile"><div class="legende-ding">Wie geht es klassisch?</div><div class="legende-text"><code>sudo date -s "…"</code>, dann <code>sudo hwclock --systohc</code> (<em>sys to hc</em>: System → Hardware)</div></div><div class="legende-zeile"><div class="legende-ding">Wie halte ich die Hardware-Uhr in UTC?</div><div class="legende-text"><code>sudo hwclock --systohc --utc</code></div></div></div>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle beim Stellen.</p>
+<ul>
+<li><strong><code>date -s</code> allein reicht nicht für einen Neustart.</strong> Erst <code>hwclock --systohc</code> sichert die Zeit in der Hardware-Uhr.</li>
+<li><strong><code>--hctosys</code> braucht man selten von Hand:</strong> Der Kernel tut es beim Start selbst (②).</li>
+</ul>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="stellen-ergaenzung">Von Hand stellen <span class="merker-erg">Ergänzung</span></h3>
+<p><strong><code>hwclock --verbose</code></strong> zeigt, welches Gerät gelesen wird (<code>/dev/rtc0</code>), und Angaben zur Korrektur der Gangabweichung (<em>drift</em>) der Hardware-Uhr.</p>
+</section><h2 id="zeitzone" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Die Zeitzone</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ③ im <a href="#gesamtbild">Gesamtbild</a>: Wie aus der Systemzeit in UTC die Ortszeit wird. Ausführlich mit <code>TZ</code> und <code>tzselect</code> in <a href="a107_lt_03-lokalisierung-und-internationalisierung.html#zeitzone">107.3 › Die Zeitzone des Systems</a>; hier das, was 108.1 verlangt.</p>
+<p>Der Server steht in Berlin, zeigt aber die Uhrzeit von London an. Dann stimmt nicht die Uhr, sondern die <strong>Zeitzone</strong>: Sie sagt, wie aus der Weltzeit die Ortszeit wird.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 225" role="img" aria-label="Oben links die Systemuhr in UTC. Unten links /etc/localtime, ein symbolischer Link; er zeigt auf die Zonendatei /usr/share/zoneinfo/Europe/Berlin mit dem Abstand zu UTC und den Sommerzeitregeln. Aus Systemuhr und Zonendatei entsteht rechts die Ortszeit, etwa 11:02 CET. Darunter: Setzen mit sudo timedatectl set-timezone Europe/Berlin oder mit sudo ln -sf auf /etc/localtime.">
+<defs><marker id="pf108d4" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="30" width="160" height="56" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="100" y="52" font-weight="700">Systemuhr</text>
+<text x="100" y="70" font-size="11" fill="#C4CAD9">zählt in UTC</text>
+<rect x="20" y="130" width="160" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="100" y="152" font-family="monospace" font-size="11.5">/etc/localtime</text>
+<text x="100" y="170" font-size="11" fill="#C4CAD9">symbolischer Link</text>
+<rect x="225" y="130" width="245" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="347" y="152" font-family="monospace" font-size="10.5">/usr/share/zoneinfo/Europe/Berlin</text>
+<text x="347" y="170" font-size="11" fill="#C4CAD9">Abstand zu UTC + Sommerzeit</text>
+<rect x="520" y="75" width="140" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="590" y="97" font-weight="700">Ortszeit</text>
+<text x="590" y="115" font-family="monospace" font-size="11" fill="#C4CAD9">11:02 CET</text>
+<text x="340" y="212" font-size="11" fill="#C4CAD9">setzen: sudo timedatectl set-timezone Europe/Berlin · oder sudo ln -sf … /etc/localtime</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="180" y1="58" x2="516" y2="96" stroke="#C9A24B" marker-end="url(#pf108d4)"/>
+<line x1="180" y1="158" x2="221" y2="158" stroke="#7FC8A9" marker-end="url(#pf108d4)"/>
+<line x1="470" y1="150" x2="516" y2="118" stroke="#7FC8A9" marker-end="url(#pf108d4)"/>
+</g>
+</svg>
+<figcaption>Die Uhr zählt UTC; die Zonendatei, auf die <code>/etc/localtime</code> zeigt, macht daraus die Ortszeit. Wer die Zone wechselt, setzt nur den Link um.</figcaption>
+</figure>
+
+<p>Die Zone des Systems ist <strong><code>/etc/localtime</code></strong>, ein Verweis auf eine Datei in <strong><code>/usr/share/zoneinfo/</code></strong>. Du stellst sie mit <code>sudo timedatectl set-timezone Kontinent/Stadt</code> um.</p>
+<p>In <code>/usr/share/zoneinfo/</code> liegt eine Datei je Zone, aus dem Paket <code>tzdata</code>. Darin stehen der Abstand zu UTC und die Regeln für die Sommerzeit. <code>/etc/localtime</code> zeigt auf eine davon; nach ihr rechnen Programme die Ortszeit aus. Die Uhren selbst ändern sich beim Zonenwechsel nicht: Beide zählen UTC weiter, nur die Anzeige rechnet anders. Deshalb braucht es nach einem Zonenwechsel <strong>kein</strong> <code>hwclock --systohc</code>, solange die Hardware-Uhr UTC hält.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Welche Zone gilt gerade? — <a href="#zone-ansehen">Zone ansehen</a></li>
+<li>Wie setze ich sie? — <a href="#zone-setzen">Zone setzen</a></li>
+</ul>
+<h3 id="zone-ansehen">Welche Zone gilt</h3>
+<p>In der Grafik oben sind das der Link unten links und die Zonendatei, auf die er zeigt.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls -l /etc/localtime</code></span></div><div class="befehl-text">zeigt, auf welche Zonendatei der Link zeigt</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ls /usr/share/zoneinfo/Europe</code></span></div><div class="befehl-text">eine Datei je Zone; nicht ändern</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>cat /etc/timezone</code></span></div><div class="befehl-text">nur der Name als Text (Debian-Familie); Programme lesen sie für die Uhrzeit nicht</div></div></div>
+<p>Wir schauen, worauf <code>/etc/localtime</code> zeigt.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -l /etc/localtime</span></span>
+<span class="t-zeile t-aus">lrwxrwxrwx 1 root root 33 Dec  4 10:46 /etc/localtime -&gt; /usr/share/zoneinfo/Europe/Berlin</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/timezone</span></span>
+<span class="t-zeile t-aus">Europe/Berlin</span></code></pre></div>
+<ul>
+<li><strong><code>/etc/localtime -&gt; …/Europe/Berlin</code>:</strong> ein symbolischer Link (<a href="a104_lt_06-harte-und-symbolische-links.html#symbolisch">104.6 › Symbolische Links</a>) auf die Zonendatei für Berlin.</li>
+<li><strong><code>/etc/timezone</code></strong> nennt nur den Namen. Fehlt sie bei dir (<code>No such file or directory</code>), ist das normal: Eine neue Installation von Debian 13 legt die Datei nicht mehr an, Red Hat kennt sie nicht. ⚠️ vor Einsatz verifizieren: <code>/etc/timezone</code> fehlt auf frisch installiertem Debian 13 (Stand 04.12.2026).</li>
+</ul>
+<h3 id="zone-setzen">Die Zone setzen</h3>
+<p>In der Grafik oben steht das in der untersten Zeile.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>timedatectl list-timezones</code></span></div><div class="befehl-text">alle Zonen auflisten</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo timedatectl set-timezone Europe/Berlin</code></span></div><div class="befehl-text">Zone setzen; setzt den Link <code>/etc/localtime</code> um</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/localtime</code></span></div><div class="befehl-text">Zone ohne <code>timedatectl</code> setzen</div></div></div>
+<p><strong>Praxis 1: die Zone setzen</strong></p>
+<p>Wir suchen den Namen und setzen die Zone (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">timedatectl list-timezones | grep Berlin</span></span>
+<span class="t-zeile t-aus">Europe/Berlin</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo timedatectl set-timezone Europe/Berlin</span></span></code></pre></div>
+<ul>
+<li><strong><code>list-timezones</code></strong> listet alle Zonen, <code>grep</code> sucht darin. Der Name muss genau stimmen, mit Groß- und Kleinschreibung.</li>
+<li><strong><code>set-timezone</code></strong> setzt den Link um und meldet nichts.</li>
+</ul>
+<p><strong>Praxis 2: die Zone ohne <code>timedatectl</code></strong></p>
+<p>Ohne <code>timedatectl</code> setzt root den Link selbst.</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span></div><pre><code class="language-bash">sudo ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/localtime
+</code></pre></div>
+<ul>
+<li><strong><code>-s</code></strong> macht einen symbolischen Link, <strong><code>-f</code></strong> ersetzt den vorhandenen (<a href="a104_lt_06-harte-und-symbolische-links.html#erkennen">104.6 › ln</a>).</li>
+<li><strong>Ohne <code>-f</code></strong> meldet <code>ln</code>, dass <code>/etc/localtime</code> schon existiert.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Welche Zone gilt?</div><div class="legende-text"><code>ls -l /etc/localtime</code> → <code>/usr/share/zoneinfo/Kontinent/Stadt</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie setze ich sie?</div><div class="legende-text"><code>sudo timedatectl set-timezone Europe/Berlin</code> oder <code>sudo ln -sf … /etc/localtime</code></div></div><div class="legende-zeile"><div class="legende-ding">Und <code>/etc/timezone</code>?</div><div class="legende-text">nur der Name als Text; für die Uhrzeit zählt die Datei nicht</div></div></div>
+</blockquote>
+<h2 id="ntp" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Zeit aus dem Netz: NTP</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ④ im <a href="#gesamtbild">Gesamtbild</a>: Ein Zeitdienst hält die Systemuhr genau.</p>
+<p>Jede Uhr geht etwas falsch, ein paar Sekunden am Tag; nach Wochen sind es Minuten. Deshalb fragt ein <strong>Zeitdienst</strong> regelmäßig <strong>Zeitserver</strong> nach der genauen Zeit — über <strong>NTP</strong> (Network Time Protocol).</p>
+<figure class="schema">
+<svg viewBox="0 0 680 225" role="img" aria-label="Von links nach rechts: eine Referenzuhr wie Atomuhr oder GPS; ein Zeitserver mit Stratum 1, der direkt an ihr hängt; Server mit Stratum 2, etwa aus pool.ntp.org; rechts der Zeitdienst auf dem eigenen Rechner, ntpd, chronyd oder systemd-timesyncd, der über UDP-Port 123 fragt. Er stellt die Systemuhr langsam nach. Je weiter rechts, desto größer das Stratum. Es läuft immer nur ein Zeitdienst.">
+<defs><marker id="pf108d5" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="28" font-size="11" fill="#C4CAD9">Je weiter rechts, desto größer das Stratum — der Abstand zur Referenzuhr</text>
+<rect x="20" y="80" width="120" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="80" y="102" font-weight="700">Referenzuhr</text>
+<text x="80" y="120" font-size="11" fill="#C4CAD9">Atomuhr, GPS</text>
+<rect x="170" y="80" width="120" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="230" y="102" font-weight="700">Zeitserver</text>
+<text x="230" y="120" font-size="11" fill="#C4CAD9">Stratum 1</text>
+<rect x="320" y="80" width="140" height="56" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="390" y="102" font-family="monospace" font-size="11.5">pool.ntp.org</text>
+<text x="390" y="120" font-size="11" fill="#C4CAD9">Stratum 2 …</text>
+<rect x="490" y="80" width="170" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="575" y="102" font-weight="700">Zeitdienst</text>
+<text x="575" y="120" font-size="11" fill="#C4CAD9">ntpd · chronyd · timesyncd</text>
+<text x="475" y="70" font-family="monospace" font-size="10.5" fill="#C4CAD9">UDP 123</text>
+<rect x="490" y="170" width="170" height="46" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="575" y="190" font-weight="700">Systemuhr</text>
+<text x="575" y="207" font-size="11" fill="#C4CAD9">langsam nachgestellt</text>
+<text x="20" y="200" text-anchor="start" font-size="11" fill="#C4CAD9">Auf einem Rechner läuft immer nur ein Zeitdienst.</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="140" y1="108" x2="166" y2="108" stroke="#C4CAD9" marker-end="url(#pf108d5)"/>
+<line x1="290" y1="108" x2="316" y2="108" stroke="#C4CAD9" marker-end="url(#pf108d5)"/>
+<line x1="460" y1="108" x2="486" y2="108" stroke="#7FC8A9" marker-end="url(#pf108d5)"/>
+<line x1="575" y1="136" x2="575" y2="166" stroke="#7FC8A9" marker-end="url(#pf108d5)"/>
+</g>
+</svg>
+<figcaption>Die genaue Zeit kommt von einer Referenzuhr und wird über Ebenen von Zeitservern weitergereicht; der Zeitdienst holt sie und stellt die Systemuhr nach.</figcaption>
+</figure>
+
+<p>Jede Uhr geht etwas falsch, ein paar Sekunden am Tag sind normal. Der Zeitdienst ruft deshalb regelmäßig die Zeitansage aus dem Vergleich an. NTP benutzt <strong>UDP-Port 123</strong>: UDP schickt kurze Fragen und Antworten ohne feste Verbindung, die Portnummer sagt, welcher Dienst auf dem Rechner gemeint ist (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#tcp-udp">109.1 › TCP und UDP</a>). Ein <strong>Zeitserver</strong> (NTP server) beantwortet solche Anfragen. Drei Zeitdienste sind verbreitet; es darf immer nur einer laufen.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wie sind Zeitserver geordnet? — <a href="#stratum">Stratum</a></li>
+<li>Welche Server frage ich? — <a href="#pool">pool.ntp.org</a></li>
+<li>Welcher Zeitdienst läuft? — <a href="#timesyncd">Zeitdienste</a></li>
+</ul>
+<h3 id="stratum">Stratum und Abweichung</h3>
+<p>In der Grafik oben ist das die Reihe von links nach rechts.</p>
+<p>Zeitserver sind in <strong>Ebenen</strong> (Stratum) geordnet. Ganz oben stehen Referenzuhren: Atomuhren, GPS-Empfänger, Funkuhren. Ein Server, der direkt an einer hängt, hat <strong>Stratum 1</strong>; wer ihn fragt, hat Stratum 2, und so weiter. Das <strong>Stratum</strong> ist also der Abstand zur Referenzuhr; kleiner heißt näher an der genauen Zeit. Der <strong>Offset</strong> sagt, um wie viel die eigene Uhr von der Zeitquelle abweicht. Beide Wörter (Stufe Plus) tauchen in den Ausgaben von <code>ntpq</code> und <code>chronyc</code> auf.</p>
+<p>Eine kleine Abweichung gleicht der Zeitdienst <strong>langsam</strong> aus: Die Systemuhr läuft eine Weile etwas schneller oder langsamer, bis es passt. So springt die Zeit dabei nicht, und Protokolle bleiben in der richtigen Reihenfolge. Eine große Abweichung behandelt jeder Dienst anders — dazu <a href="#ntpdate">ntpdate</a> und <a href="#chrony">makestep</a>.</p>
+<h3 id="pool"><code>pool.ntp.org</code></h3>
+<p>In der Grafik oben ist das der dritte Kasten.</p>
+<p>Welche Zeitserver soll ein Rechner fragen? Der einfachste Weg ist <strong><code>pool.ntp.org</code></strong>: ein weltweiter Pool von Zeitservern, die Freiwillige betreiben. Hinter dem Namen stehen viele Server; jede Anfrage im DNS, dem Dienst, der Namen in Adressen übersetzt (<a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#gesamtbild">109.4</a>), liefert andere Adressen. So verteilt sich die Last, und der Rechner bekommt mehrere Quellen. Eingetragen werden die Namen mit der Zeile <code>pool</code> (<a href="#ntp-conf">ntpd</a>):</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/ntp.conf</code> oder <code>/etc/chrony.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>pool pool.ntp.org</code></span></div><div class="befehl-text">irgendwelche Server des Pools</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>pool 0.pool.ntp.org</code> … <code>pool 3.pool.ntp.org</code></span></div><div class="befehl-text">vier Namen, die jeweils andere Adressen liefern — so bekommt ein Rechner meist verschiedene Server</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>pool 0.debian.pool.ntp.org</code></span></div><div class="befehl-text">dasselbe mit dem Namen einer Distribution, ebenso <code>0.rhel.pool.ntp.org</code>; damit kann der Pool sehen, wer anfragt</div></div></div>
+<h3 id="timesyncd">Drei Zeitdienste, einer läuft</h3>
+<p>In der Grafik oben ist das der grüne Kasten rechts.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl status ntpd</code></span></div><div class="befehl-text">zeigt, ob <strong>ntpd</strong> läuft: der klassische NTP-Dienst; holt die Zeit und kann sie an andere weitergeben; Konfiguration <code>/etc/ntp.conf</code>, Bedienprogramm <code>ntpq</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl status chronyd</code></span></div><div class="befehl-text">zeigt, ob <strong>chronyd</strong> läuft: der neuere NTP-Dienst; kann ebenfalls holen und weitergeben; Konfiguration <code>/etc/chrony.conf</code>, Bedienprogramm <code>chronyc</code></div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl status systemd-timesyncd</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">zeigt, ob <strong>systemd-timesyncd</strong> läuft: einfacher Zeitdienst von systemd, nur für den eigenen Rechner; Bedienprogramm <code>timedatectl</code></div></div></div>
+<p>Auf vielen Systemen läuft kein ntpd und kein chrony, sondern <strong>systemd-timesyncd</strong>. Er ist nur Empfänger: Er stellt die eigene Uhr, gibt die Zeit aber nicht an andere Rechner weiter. Man nennt so einen einfachen Empfänger <strong>SNTP-Client</strong> (Simple NTP). Ob er läuft, zeigt <code>timedatectl</code> als <code>NTP service: active</code>, ebenso <code>systemctl status systemd-timesyncd</code> (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#dienste">101.3 › Dienste steuern</a>).</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Wie sind Zeitserver geordnet?</div><div class="legende-text">Stratum = Abstand zur Referenzuhr; kleiner = näher an der genauen Zeit</div></div><div class="legende-zeile"><div class="legende-ding">Welche Server frage ich?</div><div class="legende-text"><code>pool.ntp.org</code> (viele Server unter einem Namen) oder eigene Zeitserver</div></div><div class="legende-zeile"><div class="legende-ding">Welcher Zeitdienst läuft?</div><div class="legende-text">genau einer: ntpd, chronyd oder systemd-timesyncd; NTP über UDP 123</div></div></div>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle beim Zeitdienst.</p>
+<ul>
+<li><strong><code>timedatectl set-ntp true</code> und <code>false</code></strong> schalten systemd-timesyncd oder, wenn installiert, chronyd ein und aus. ntpd schaltet es nicht; den steuert man mit <code>systemctl</code>.</li>
+</ul>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian nimmt von Haus aus <strong>systemd-timesyncd</strong>. Wer chrony oder ntpd installiert (<code>sudo apt install chrony</code> oder <code>ntpsec</code>; Pakete installieren: <a href="a102_lt_04-debian-paketverwaltung-verwenden.html">102.4</a>), ersetzt ihn — die Pakete schließen sich gegenseitig aus.</p>
+<p>chrony liest bei Debian <strong><code>/etc/chrony/chrony.conf</code></strong>, der Dienst heißt <code>chrony</code> (<code>systemctl status chronyd</code> geht dort ebenso). ntpd heißt dort <strong>ntpsec</strong> und liest <code>/etc/ntpsec/ntp.conf</code> (<code>systemctl status ntpd</code> geht dort ebenso).</p>
+<p>Red Hat und Rocky nehmen <strong>chronyd</strong> mit <strong><code>/etc/chrony.conf</code></strong> (fehlt es: <code>sudo dnf install chrony</code>); ntpd ist dort seit Red Hat Enterprise Linux (RHEL) 8 nicht mehr im Lieferumfang.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="ntp-im-firmennetz-ergaenzung">NTP im Firmennetz <span class="merker-erg">Ergänzung</span></h3>
+<p>Eine Firma lässt meist nur ein bis zwei eigene Zeitserver draußen fragen. Alle anderen Rechner fragen diese. So muss nur für sie UDP 123 nach außen offen sein, und alle Rechner haben dieselbe Zeit. Der Pool bittet, für Zwecke, bei denen viel an der genauen Zeit hängt, eigene Zeitquellen zu nehmen; wer einen Server mit fester Adresse betreibt, kann ihn selbst dem Pool zur Verfügung stellen.</p>
+</section><h2 id="ntpd" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">ntpd, ntpdate und ntpq</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ④ im <a href="#gesamtbild">Gesamtbild</a>, mit dem klassischen Zeitdienst.</p>
+<p>Ein Server soll seine Zeit vom Zeitserver der Firma holen, mit dem klassischen Dienst <strong>ntpd</strong>. Dazu gehören <strong><code>ntpq</code></strong>, das ihn abfragt, und <strong><code>ntpdate</code></strong>, das die Uhr einmal sofort stellt.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 215" role="img" aria-label="Links die Datei /etc/ntp.conf mit den Zeilen server und pool. ntpd in der Mitte liest sie und gleicht laufend mit dem Zeitserver rechts ab, über UDP 123. Unter ntpd: ntpq -p fragt ntpd ab. Unter dem Zeitserver: ntpdate SERVER stellt die Uhr einmal; dafür muss ntpd aus sein.">
+<defs><marker id="pf108d6" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="30" width="180" height="64" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="110" y="54" font-family="monospace" font-size="11.5">/etc/ntp.conf</text>
+<text x="110" y="76" font-family="monospace" font-size="11" fill="#C4CAD9">server … · pool …</text>
+<rect x="260" y="30" width="160" height="64" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="340" y="56" font-family="monospace" font-size="12">ntpd</text>
+<text x="340" y="76" font-size="11" fill="#C4CAD9">gleicht laufend ab</text>
+<rect x="480" y="30" width="180" height="64" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="570" y="56" font-weight="700">Zeitserver</text>
+<text x="570" y="76" font-size="11" fill="#C4CAD9">UDP 123</text>
+<text x="230" y="50" font-size="11" fill="#C4CAD9">liest</text>
+<rect x="260" y="150" width="160" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="340" y="171" font-family="monospace" font-size="11.5">ntpq -p</text>
+<text x="340" y="189" font-size="11" fill="#C4CAD9">fragt ntpd ab</text>
+<rect x="480" y="150" width="180" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="570" y="171" font-family="monospace" font-size="11.5">ntpdate SERVER</text>
+<text x="570" y="189" font-size="11" fill="#C4CAD9">stellt einmal; ntpd muss aus</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="200" y1="66" x2="256" y2="66" stroke="#C4CAD9" marker-end="url(#pf108d6)"/>
+<line x1="420" y1="55" x2="476" y2="55" stroke="#7FC8A9" marker-end="url(#pf108d6)"/>
+<line x1="480" y1="72" x2="424" y2="72" stroke="#7FC8A9" marker-end="url(#pf108d6)"/>
+<line x1="340" y1="150" x2="340" y2="98" stroke="#7FC8A9" marker-end="url(#pf108d6)"/>
+<line x1="570" y1="150" x2="570" y2="98" stroke="#E9AE93" marker-end="url(#pf108d6)"/>
+</g>
+</svg>
+<figcaption>ntpd liest seine Zeitserver aus <code>/etc/ntp.conf</code> und gleicht laufend ab. <code>ntpq</code> fragt ihn nur ab; <code>ntpdate</code> stellt einmal und braucht dafür denselben Port wie ntpd.</figcaption>
+</figure>
+
+<p>ntpd liest seine Zeitserver aus <strong><code>/etc/ntp.conf</code></strong>. Die Prüfung nennt <code>ntpd</code> und <code>/etc/ntp.conf</code>; so heißen sie mit dem klassischen ntp-Paket. Auf Debian heißt das Paket ntpsec, die Datei <code>/etc/ntpsec/ntp.conf</code> (<a href="#timesyncd">So machen es Debian und Red Hat</a>).</p>
+<p>Die Datei gehört root; du bearbeitest sie mit einem Editor als root, etwa <code>sudo nano /etc/ntp.conf</code> (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#andere-editoren">103.8 › Editoren</a>). Für die Grundeinstellung zählen zwei Arten von Zeilen, <code>server</code> und <code>pool</code>; Zeilen mit <code>#</code> sind Kommentare. Nach einer Änderung startet man den Dienst neu und richtet ihn für jeden Start ein (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#dienste">101.3 › Dienste steuern</a>).</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wie trage ich Zeitserver ein? — <a href="#ntp-conf">ntp.conf</a></li>
+<li>Welche Quellen kennt ntpd? — <a href="#ntpq">ntpq</a></li>
+<li>Wie stelle ich die Uhr einmal sofort? — <a href="#ntpdate">ntpdate</a></li>
+</ul>
+<h3 id="ntp-conf">Die Zeitserver eintragen: <code>/etc/ntp.conf</code></h3>
+<p>In der Grafik oben ist das der Kasten links.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/ntp.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>server ntp1.firma.lan</code></span></div><div class="befehl-text">genau diesen einen Zeitserver fragen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>pool 0.debian.pool.ntp.org</code></span></div><div class="befehl-text">der Name steht für viele Server; der Dienst nimmt mehrere seiner Adressen</div></div><div class="befehl-eintrag erg-stoff erg-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><code>iburst</code></span><span class="merker-erg">Ergänzung</span></div><div class="befehl-text">hinter <code>server</code> oder <code>pool</code>: beim Start mehrere Anfragen schnell hintereinander, damit die Uhr rasch stimmt</div></div></div>
+<p>So sieht der Teil der Datei aus, der die Zeitserver nennt:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/ntp.conf — die Zeilen für die Zeitserver</span></div><pre><code class="language-bash"># eigener Zeitserver der Firma
+server ntp1.firma.lan iburst
+# Server aus dem Pool
+pool 0.debian.pool.ntp.org iburst
+pool 1.debian.pool.ntp.org iburst
+</code></pre></div>
+<ul>
+<li><strong><code>server ntp1.firma.lan</code>:</strong> der eigene Zeitserver der Firma.</li>
+<li><strong><code>pool …</code>:</strong> zwei Namen aus dem Pool, jeder für viele Server.</li>
+</ul>
+<p>Danach liest ntpd die Datei neu ein und startet künftig bei jedem Hochfahren:</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo systemctl restart ntpd</code></span></div><div class="befehl-text">Dienst neu starten</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo systemctl enable ntpd</code></span></div><div class="befehl-text">Dienst bei jedem Start einschalten</div></div></div>
+<h3 id="ntpq">Die Quellen ansehen: <code>ntpq -p</code></h3>
+<p>In der Grafik oben ist das der gestrichelte Kasten unten.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ntpq -p</code></span></div><div class="befehl-text">die Zeitquellen von ntpd zeigen (<em>peers</em>, die Gegenstellen)</div></div></div>
+<p><code>ntpq -p</code> zeigt, welche Zeitserver ntpd kennt und wie gut sie passen. Das Lernziel verlangt nur, den Befehl zu kennen (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ntpq -p</span></span>
+<span class="t-zeile t-aus">     remote           refid      st t when poll reach   delay   offset  jitter</span>
+<span class="t-zeile t-aus">==============================================================================</span>
+<span class="t-zeile t-aus">*ntp1.firma.lan  .GPS.           1 u   34   64  377   11.432   -0.215   0.118</span>
+<span class="t-zeile t-aus">+203.0.113.17    192.0.2.10       2 u   12   64  377   18.007    0.473   0.902</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>remote</code></div><div class="legende-text">der Zeitserver</div></div><div class="legende-zeile"><div class="legende-ding"><code>*</code> davor</div><div class="legende-text">die Quelle, nach der ntpd gerade stellt; <code>+</code> = gute weitere Quelle</div></div><div class="legende-zeile"><div class="legende-ding"><code>st</code></div><div class="legende-text">Stratum des Servers</div></div><div class="legende-zeile"><div class="legende-ding"><code>offset</code></div><div class="legende-text">Abweichung der eigenen Uhr zu diesem Server, in Millisekunden</div></div><div class="legende-zeile"><div class="legende-ding"><code>jitter</code></div><div class="legende-text">wie stark die letzten Messwerte schwanken</div></div></div>
+<ul>
+<li><strong>Die übrigen Spalten</strong> stehen in der <a href="#ntpd-ergaenzung">Ergänzung</a>.</li>
+</ul>
+<h3 id="ntpdate">Einmal sofort stellen: <code>ntpdate</code></h3>
+<p>In der Grafik oben ist das der Kasten unten rechts.</p>
+<p>Liegt die Uhr im laufenden Betrieb sehr weit daneben, etwa nach einem langen Ruhezustand einer virtuellen Maschine, zieht ntpd sie nicht mehr nach, sondern beendet sich (<a href="#ntpd-ergaenzung">Ergänzung</a>). Dann stellt man sie <strong>einmal</strong> mit <code>ntpdate</code>. Weil ntpdate und ntpd denselben Port brauchen, muss ntpd vorher aus.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo ntpdate pool.ntp.org</code></span></div><div class="befehl-text">die Uhr einmal sofort stellen, ohne Dienst; veraltet</div></div></div>
+<p>Die Uhr liegt eine halbe Stunde daneben; wir stoppen ntpd, stellen und starten ihn wieder. ⚠️ vor Einsatz verifizieren: Auf Debian 13 ist <code>ntpdate</code> ein Ersatzskript aus ntpsec; seine Ausgabe kann von der klassischen hier abweichen (Stand 04.12.2026). Erwartete Ausgabe:</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl stop ntpd</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ntpdate pool.ntp.org</span></span>
+<span class="t-zeile t-aus"> 4 Dec 10:52:31 ntpdate[2481]: step time server 203.0.113.17 offset -1874.215843 sec</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo systemctl start ntpd</span></span></code></pre></div>
+<ul>
+<li><strong><code>step</code>:</strong> Die Uhr ist auf einen Schlag um gut 1 874 Sekunden (31 Minuten) zurückgestellt worden.</li>
+<li><strong>Danach übernimmt ntpd wieder.</strong></li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Wie trage ich Zeitserver ein?</div><div class="legende-text"><code>server NAME</code> oder <code>pool NAME</code> in <code>/etc/ntp.conf</code>, dann <code>sudo systemctl restart ntpd</code></div></div><div class="legende-zeile"><div class="legende-ding">Welche Quellen kennt ntpd?</div><div class="legende-text"><code>ntpq -p</code> (<code>*</code> = gewählte Quelle)</div></div><div class="legende-zeile"><div class="legende-ding">Wie stelle ich einmal sofort?</div><div class="legende-text"><code>sudo systemctl stop ntpd</code>, <code>sudo ntpdate SERVER</code>, <code>sudo systemctl start ntpd</code></div></div></div>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei ntpd.</p>
+<ul>
+<li><strong><code>ntpdate</code> verweigert die Arbeit, solange <code>ntpd</code> läuft.</strong> Erst den Dienst stoppen.</li>
+<li><strong><code>ntpdate</code> gilt als veraltet;</strong> das Lernziel nennt es trotzdem. Heute nimmt man dafür <code>chronyc makestep</code> (<a href="#chrony">chrony</a>).</li>
+</ul>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="ntpd-ergaenzung">ntpd <span class="merker-erg">Ergänzung</span></h3>
+<p><strong>Die übrigen Spalten von <code>ntpq -p</code>:</strong></p>
+<div class="legende"><div class="legende-kopf"><span>Spalte</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>refid</code></div><div class="legende-text">woher der Server seine Zeit hat (<code>.GPS.</code> = GPS-Empfänger)</div></div><div class="legende-zeile"><div class="legende-ding"><code>t</code></div><div class="legende-text">Art der Verbindung, <code>u</code> = gewöhnlicher Server über das Netz</div></div><div class="legende-zeile"><div class="legende-ding"><code>when</code> · <code>poll</code></div><div class="legende-text">Sekunden seit der letzten Antwort · Abstand der Anfragen</div></div><div class="legende-zeile"><div class="legende-ding"><code>reach</code></div><div class="legende-text">ob die letzten acht Anfragen beantwortet wurden, als Oktalzahl; <code>377</code> = alle acht</div></div><div class="legende-zeile"><div class="legende-ding"><code>delay</code></div><div class="legende-text">Laufzeit hin und zurück</div></div></div>
+<p><strong>Große Abweichung.</strong> ntpd gleicht bis 128 Millisekunden langsam aus und springt darüber (<em>step</em>). Ab 1 000 Sekunden Abweichung, knapp 17 Minuten, beendet sich ntpd, weil er der Zeit nicht traut. Ausnahme: Er wurde mit <code>-g</code> gestartet, das beim ersten Abgleich jede Abweichung erlaubt. Viele Distributionen starten ntpd mit <code>-g</code>. <code>ntpq -n</code> zeigt Adressen statt Namen; ohne Argument startet <code>ntpq</code> eine eigene Eingabezeile, <code>?</code> listet ihre Befehle.</p>
+</section><h2 id="chrony" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">chrony</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ④ im <a href="#gesamtbild">Gesamtbild</a>, mit dem neueren Zeitdienst.</p>
+<p>Auf Rocky läuft <strong>chrony</strong>, und nach einem langen Ruhezustand liegt die Uhr weit daneben. chrony besteht aus zwei Programmen: <strong>chronyd</strong>, dem Dienst, und <strong>chronyc</strong>, dem Bedienprogramm.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 225" role="img" aria-label="Links die Datei /etc/chrony.conf mit den Zeilen server und pool. chronyd in der Mitte liest sie und gleicht laufend mit dem Zeitserver rechts ab. Darunter chronyc, das Bedienprogramm, mit tracking, sources und makestep: Es fragt chronyd ab und gibt ihm Anweisungen.">
+<defs><marker id="pf108d7" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="30" width="200" height="64" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="120" y="54" font-family="monospace" font-size="11.5">/etc/chrony.conf</text>
+<text x="120" y="76" font-family="monospace" font-size="11" fill="#C4CAD9">server … · pool …</text>
+<rect x="280" y="30" width="160" height="64" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="360" y="56" font-family="monospace" font-size="12">chronyd</text>
+<text x="360" y="76" font-size="11" fill="#C4CAD9">der Dienst</text>
+<rect x="500" y="30" width="160" height="64" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="580" y="56" font-weight="700">Zeitserver</text>
+<text x="580" y="76" font-size="11" fill="#C4CAD9">UDP 123</text>
+<rect x="190" y="150" width="340" height="56" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="360" y="172" font-family="monospace" font-size="11.5">chronyc tracking · sources · makestep</text>
+<text x="360" y="192" font-size="11" fill="#C4CAD9">das Bedienprogramm: fragt ab und gibt Anweisungen</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="220" y1="66" x2="276" y2="66" stroke="#C4CAD9" marker-end="url(#pf108d7)"/>
+<line x1="440" y1="55" x2="496" y2="55" stroke="#7FC8A9" marker-end="url(#pf108d7)"/>
+<line x1="500" y1="72" x2="444" y2="72" stroke="#7FC8A9" marker-end="url(#pf108d7)"/>
+<line x1="360" y1="150" x2="360" y2="98" stroke="#7FC8A9" marker-end="url(#pf108d7)"/>
+</g>
+</svg>
+<figcaption>Wie bei ntpd: Datei, Dienst, Zeitserver. Dazu das Bedienprogramm <code>chronyc</code>, das den laufenden Dienst abfragt und sofort stellen lässt.</figcaption>
+</figure>
+
+<p>chronyd gleicht laufend ab wie ntpd; chronyc fragt ihn ab und gibt ihm Anweisungen. Die Konfiguration steht in <strong><code>/etc/chrony.conf</code></strong> (Debian: <code>/etc/chrony/chrony.conf</code>) mit denselben Zeilen <code>server</code> und <code>pool</code> wie bei ntpd. Der Dienst heißt <code>chronyd</code> (Debian: <code>chrony</code>; <code>systemctl status chronyd</code> geht dort ebenso). Liegt die Uhr weit daneben, stellt chronyc sie auf Anweisung sofort — ohne dass ein Dienst anhalten muss.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wie trage ich Zeitserver ein? — <a href="#chrony-conf">chrony.conf</a></li>
+<li>Wie sehe ich Zustand und Quellen? — <a href="#chronyc">chronyc</a></li>
+<li>Wie stelle ich die Uhr sofort? — <a href="#makestep">makestep</a></li>
+</ul>
+<h3 id="chrony-conf">Die Zeitserver eintragen</h3>
+<p>In der Grafik oben ist das der Kasten links.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/chrony.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>pool 2.rhel.pool.ntp.org iburst</code></span></div><div class="befehl-text">Zeitserver wie bei ntpd, ebenso <code>server NAME</code></div></div></div>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo systemctl restart chronyd</code></span></div><div class="befehl-text">Dienst nach einer Änderung neu starten</div></div></div>
+<p>Die Zeilen für die Zeitserver sehen aus wie bei ntpd.</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/chrony.conf (Red Hat; Debian: /etc/chrony/chrony.conf) — die Zeilen für die Zeitserver</span></div><pre><code class="language-bash">server ntp1.firma.lan iburst
+pool 2.rhel.pool.ntp.org iburst
+</code></pre></div>
+<h3 id="chronyc">Zustand und Quellen ansehen</h3>
+<p>In der Grafik oben ist das der gestrichelte Kasten unten.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>chronyc tracking</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Zustand der eigenen Uhr</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>chronyc sources</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Liste der Quellen</div></div></div>
+<p><strong>Praxis 1: den Zustand der Uhr ansehen</strong></p>
+<p>Den Zustand der eigenen Uhr zeigt <code>chronyc tracking</code> (erwartete Ausgabe, gekürzt).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chronyc tracking</span></span>
+<span class="t-zeile t-aus">Reference ID    : C0000201 (ntp1.firma.lan)</span>
+<span class="t-zeile t-aus">Stratum         : 2</span>
+<span class="t-zeile t-aus">Ref time (UTC)  : Fri Dec 04 09:52:40 2026</span>
+<span class="t-zeile t-aus">System time     : 0.000012841 seconds fast of NTP time</span>
+<span class="t-zeile t-aus">Last offset     : +0.000008117 seconds</span>
+<span class="t-zeile t-aus">…</span>
+<span class="t-zeile t-aus">Leap status     : Normal</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>Reference ID</code></div><div class="legende-text">die Quelle, nach der chronyd gerade stellt <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>Stratum</code></div><div class="legende-text">Stratum der <strong>eigenen</strong> Uhr: eins mehr als die Quelle <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>System time</code></div><div class="legende-text">wie weit die Systemuhr gerade danebenliegt; chronyd gleicht das langsam aus <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>Leap status: Normal</code></div><div class="legende-text">alles in Ordnung; <code>Not synchronised</code> = keine Quelle erreichbar <span class="merker-plus">Plus</span></div></div></div>
+<p><strong>Praxis 2: die Quellen ansehen</strong></p>
+<p>Die Liste der Quellen zeigt <code>chronyc sources</code> (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">chronyc sources</span></span>
+<span class="t-zeile t-aus">MS Name/IP address         Stratum Poll Reach LastRx Last sample</span>
+<span class="t-zeile t-aus">===============================================================================</span>
+<span class="t-zeile t-aus">^* ntp1.firma.lan                1   6   377    23   -215us[ -232us] +/-   11ms</span>
+<span class="t-zeile t-aus">^+ 203.0.113.17                  2   6   377    21   +473us[ +456us] +/-   24ms</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">So liest du die Ausgabe</div><div class="legende-kopf"><span>Teil</span><span>heißt</span></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>^</code></div><div class="legende-text">die Quelle ist ein Zeitserver <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>*</code> · <code>+</code></div><div class="legende-text">gerade gewählt · gute weitere Quelle (wie bei <code>ntpq -p</code>) <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>Stratum</code></div><div class="legende-text">Stratum des Servers <span class="merker-plus">Plus</span></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding"><code>Last sample</code></div><div class="legende-text">Abweichung bei der letzten Messung (<code>us</code> = Mikrosekunden) <span class="merker-plus">Plus</span></div></div></div>
+<h3 id="makestep">Sofort stellen</h3>
+<p>Auch das geht über das Bedienprogramm unten in der Grafik — ohne dass ein Dienst anhalten muss.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>sudo chronyc makestep</code></span></div><div class="befehl-text">Uhr <strong>sofort</strong> auf die richtige Zeit stellen, statt langsam auszugleichen</div></div></div>
+<p>Die Uhr liegt weit daneben; chronyd soll sie sofort stellen (erwartete Ausgabe).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo chronyc makestep</span></span>
+<span class="t-zeile t-aus">200 OK</span></code></pre></div>
+<ul>
+<li><strong><code>200 OK</code>:</strong> chronyd hat die Anweisung angenommen.</li>
+<li><strong>Kein Dienst muss dafür anhalten</strong> — anders als bei <code>ntpdate</code>.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Auf einen Blick</p>
+<div class="legende"><div class="legende-kopf"><span>Frage</span><span>Werkzeug</span></div><div class="legende-zeile"><div class="legende-ding">Wie trage ich Zeitserver ein?</div><div class="legende-text"><code>server</code>/<code>pool</code> in <code>/etc/chrony.conf</code> (Debian: <code>/etc/chrony/chrony.conf</code>), dann <code>sudo systemctl restart chronyd</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie sehe ich Zustand und Quellen?</div><div class="legende-text"><code>chronyc tracking</code>, <code>chronyc sources</code></div></div><div class="legende-zeile"><div class="legende-ding">Wie stelle ich die Uhr sofort?</div><div class="legende-text"><code>sudo chronyc makestep</code></div></div></div>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="chrony-ergaenzung">chrony <span class="merker-erg">Ergänzung</span></h3>
+<ul>
+<li><strong><code>makestep</code> in der Konfiguration:</strong> Die Zeile <code>makestep 1.0 3</code> lässt chronyd in den ersten drei Abgleichen springen, wenn die Uhr mehr als eine Sekunde danebenliegt; danach gleicht er nur noch langsam aus. Kommentare beginnen in <code>chrony.conf</code> mit <code>#</code>, <code>!</code>, <code>;</code> oder <code>%</code>.</li>
+<li><strong><code>chronyc ntpdata</code></strong> zeigt die Rohdaten der letzten NTP-Pakete je Quelle.</li>
+<li><strong>Weitere Zeilen von <code>chronyc tracking</code>:</strong> <code>RMS offset</code> (mittlere Abweichung), <code>Frequency</code> (wie viel die Uhr von sich aus vor- oder nachgeht, in ppm = Millionstel), <code>Root delay</code> (Laufzeit bis zur Referenzuhr).</li>
+<li><strong><code>timedatectl show-timesync --all</code></strong> zeigt die Einstellungen und den Zustand von systemd-timesyncd: welche Server er kennt, welchen er fragt, in welchem Abstand.</li>
+</ul>
+</section><h2 id="nicht-verwechseln" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Nicht verwechseln</span></h2>
+<p>Diese Paare aus den Kapiteln verwechselt man leicht. Die zwei wichtigsten — Systemuhr und Hardware-Uhr, Zeitdienst und Bedienprogramm — stehen schon im <a href="#wer-ist-wer">Gesamtbild</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hwclock --systohc</code> und <code>--hctosys</code></td>
+<td>Systemuhr → Hardware-Uhr (<code>-w</code>)</td>
+<td>Hardware-Uhr → Systemuhr (<code>-s</code>)</td>
+</tr>
+<tr>
+<td><code>date -s</code> und <code>timedatectl set-time</code></td>
+<td>stellt nur die Systemuhr</td>
+<td>stellt Systemuhr und Hardware-Uhr</td>
+</tr>
+<tr>
+<td><code>date -s</code> und <code>hwclock -s</code></td>
+<td>stellt die Systemuhr auf eine Angabe</td>
+<td>stellt die Systemuhr nach der Hardware-Uhr</td>
+</tr>
+<tr>
+<td><code>date -d</code> und <code>date -s</code></td>
+<td>zeigt eine andere Zeit an</td>
+<td>stellt die Uhr</td>
+</tr>
+<tr>
+<td><code>ntpd</code> und <code>ntpdate</code></td>
+<td>Dienst, gleicht laufend ab</td>
+<td>Befehl, stellt einmal</td>
+</tr>
+<tr>
+<td><code>server</code> und <code>pool</code></td>
+<td>genau dieser eine Zeitserver</td>
+<td>ein Name für viele; der Dienst nimmt mehrere davon</td>
+</tr>
+<tr>
+<td><code>/etc/localtime</code> und <code>/etc/timezone</code></td>
+<td>Verweis auf die Zonendatei; gilt</td>
+<td>nur der Name als Text; Debian-Altbestand</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fehlersuche" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Wenn die Uhr falsch geht</span></h2>
+<p>Geht die Uhr falsch, gehst du vom Symptom aus. Die Zeichen ①–⑤ nennen den Schritt im <a href="#gesamtbild">Gesamtbild</a>, an dem es hakt.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>so sieht es aus</th>
+<th>was du tippst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>nach dem Neustart wieder falsch</strong> (② ⑤)</td>
+<td>die mit <code>date -s</code> gestellte Zeit ist nach dem Neustart weg</td>
+<td>nach <code>date -s</code> die Zeit sichern: <code>sudo hwclock --systohc</code> (<a href="#date-s">Der klassische Weg</a>)</td>
+</tr>
+<tr>
+<td><strong>um Stunden daneben, die Minuten stimmen</strong> (③)</td>
+<td>der Server in Berlin zeigt die Uhrzeit von London</td>
+<td>Zone prüfen mit <code>ls -l /etc/localtime</code> oder <code>timedatectl</code>, setzen mit <code>sudo timedatectl set-timezone Europe/Berlin</code> (<a href="#zeitzone">Zeitzone</a>)</td>
+</tr>
+<tr>
+<td><strong>Zone geändert, nichts passiert</strong> (③)</td>
+<td><code>/etc/timezone</code> geändert, die Uhrzeit bleibt</td>
+<td>Zone richtig setzen: <code>sudo timedatectl set-timezone Europe/Berlin</code>; zuständig ist <code>/etc/localtime</code> (<a href="#zone-ansehen">Welche Zone gilt</a>)</td>
+</tr>
+<tr>
+<td><strong>Stellen wird abgelehnt</strong> (④)</td>
+<td><code>Failed to set time: Automatic time synchronization is enabled</code></td>
+<td>erst <code>sudo timedatectl set-ntp false</code>, dann <code>set-time</code> (<a href="#set-time">set-time</a>)</td>
+</tr>
+<tr>
+<td><strong>gestellte Zeit springt zurück</strong> (④)</td>
+<td>ein laufender Zeitdienst stellt die Uhr gleich wieder zurück</td>
+<td>den Zeitdienst zuerst ausschalten: <code>sudo timedatectl set-ntp false</code>, läuft ntpd: <code>sudo systemctl stop ntpd</code> (<a href="#stellen">Von Hand stellen</a>)</td>
+</tr>
+<tr>
+<td><strong>weit daneben nach einem Ruhezustand</strong> (④)</td>
+<td>die Uhr liegt Minuten daneben; ntpd hat sich beendet (<code>systemctl status ntpd</code>), chronyd gleicht nur langsam aus</td>
+<td>mit ntpd: <code>sudo ntpdate SERVER</code> (läuft ntpd noch, vorher <code>sudo systemctl stop ntpd</code>), danach <code>sudo systemctl start ntpd</code>; mit chrony: <code>sudo chronyc makestep</code> (<a href="#ntpdate">ntpdate</a>, <a href="#makestep">makestep</a>)</td>
+</tr>
+<tr>
+<td><strong><code>ntpdate</code> verweigert die Arbeit</strong> (④)</td>
+<td><code>ntpdate</code> bricht ab, weil ntpd noch läuft</td>
+<td>erst <code>sudo systemctl stop ntpd</code> (<a href="#ntpdate">ntpdate</a>)</td>
+</tr>
+<tr>
+<td><strong>Uhr springt hin und her</strong> (④)</td>
+<td>zwei Zeitdienste stellen sich gegenseitig die Uhr</td>
+<td>nur einen laufen lassen; prüfen mit <code>systemctl status chronyd</code>, <code>ntpd</code> oder <code>systemd-timesyncd</code>, die übrigen mit <code>sudo systemctl stop NAME</code> und <code>sudo systemctl disable NAME</code> abschalten (<a href="#timesyncd">Zeitdienste</a>, <a href="a101_lt_03-runlevel-und-ziele-wechseln.html#dienste">101.3 › Dienste</a>)</td>
+</tr>
+<tr>
+<td><strong>keine Zeitquelle erreichbar</strong> (④)</td>
+<td><code>timedatectl</code> zeigt <code>System clock synchronized: no</code>; bei chrony meldet <code>chronyc tracking</code> <code>Leap status: Not synchronised</code></td>
+<td>Zeitserver in der Konfiguration prüfen; die Firewall, also der Filter, der Netzverkehr sperrt, muss UDP-Port 123 durchlassen, nicht TCP (<a href="#chronyc">chronyc</a>, <a href="#ntp">NTP</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, Pfad oder eine Option tippst. Kern verlangt das Lernziel, Plus gehört zum Alltag und wird ebenso gelernt; Plus-Zeilen sind farbig hinterlegt. Jede Zeile verlinkt auf ihr Kapitel; zeigt ein Link auf eine Ergänzung, erklärt sie nur, warum eine andere Darstellung falsch ist. Abfragen: <a href="a108_ka_01-systemzeit-verwalten.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/usr/share/zoneinfo/</code></td>
+<td>eine Datei je Zeitzone, <code>Kontinent/Stadt</code></td>
+<td><a href="#zeitzone">Zeitzone</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/localtime</code></td>
+<td>Zeitzone des Systems: Verweis auf eine Datei in <code>/usr/share/zoneinfo/</code></td>
+<td><a href="#zeitzone">Zeitzone</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/timezone</code></td>
+<td>Name der Zone als Text; nur Debian-Familie, Altbestand</td>
+<td><a href="#zeitzone">Zeitzone</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/ntp.conf</code></td>
+<td>Konfiguration von ntpd: Zeilen <code>server</code> und <code>pool</code></td>
+<td><a href="#ntpd">ntpd</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/ntpsec/ntp.conf</code></td>
+<td>Konfiguration von ntpd bei Debian (Paket ntpsec)</td>
+<td><a href="#ntpd">ntpd</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/chrony.conf</code></td>
+<td>Konfiguration von chrony; bei Debian <code>/etc/chrony/chrony.conf</code></td>
+<td><a href="#chrony">chrony</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>pool.ntp.org</code></td>
+<td>Pool frei nutzbarer Zeitserver; <code>0.</code> bis <code>3.pool.ntp.org</code></td>
+<td><a href="#pool">Pool</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>merken</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>date</code></td>
+<td>Datum und Uhrzeit zeigen (Ortszeit)</td>
+<td>—</td>
+<td><a href="#date">date</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>date -u</code></td>
+<td>in UTC zeigen</td>
+<td>—</td>
+<td><a href="#date">date</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>date +%s</code></td>
+<td>Sekunden seit 1970 (Unix-Zeit)</td>
+<td><code>+FORMAT</code> steuert nur die Ausgabe</td>
+<td><a href="#date">date</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>date -d "…"</code></td>
+<td>eine andere Zeit zeigen, ohne zu stellen</td>
+<td><code>-d</code> zeigt, <code>-s</code> stellt</td>
+<td><a href="#date">date</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>sudo date -s "2026-12-04 10:30"</code></td>
+<td>Systemuhr stellen</td>
+<td>stellt nur die Systemuhr</td>
+<td><a href="#date-s">date -s</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sudo hwclock</code></td>
+<td>Hardware-Uhr lesen</td>
+<td>Ausgabe in Ortszeit</td>
+<td><a href="#hwclock">hwclock</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sudo hwclock --systohc</code></td>
+<td>Hardware-Uhr nach der Systemuhr stellen</td>
+<td><strong>sys to hc</strong>: System → Hardware; kurz <code>-w</code></td>
+<td><a href="#date-s">Von Hand</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sudo hwclock --hctosys</code></td>
+<td>Systemuhr nach der Hardware-Uhr stellen</td>
+<td><strong>hc to sys</strong>: Hardware → System; kurz <code>-s</code></td>
+<td><a href="#date-s">Von Hand</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sudo hwclock --systohc --utc</code></td>
+<td>Hardware-Uhr in UTC schreiben</td>
+<td>so soll sie laufen</td>
+<td><a href="#date-s">Von Hand</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sudo hwclock --set --date "…"</code></td>
+<td>Hardware-Uhr direkt stellen</td>
+<td>Angabe in Ortszeit</td>
+<td><a href="#date-s">Von Hand</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>timedatectl</code></td>
+<td>Zustand beider Uhren, Zone, NTP</td>
+<td>—</td>
+<td><a href="#timedatectl">timedatectl</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sudo timedatectl set-time "2026-12-04 10:30:00"</code></td>
+<td>Systemuhr und Hardware-Uhr stellen</td>
+<td>nur mit <code>set-ntp false</code></td>
+<td><a href="#set-time">set-time</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>timedatectl list-timezones</code></td>
+<td>alle Zonennamen</td>
+<td>mit <code>grep</code> filtern</td>
+<td><a href="#zeitzone">Zeitzone</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sudo timedatectl set-timezone Europe/Berlin</code></td>
+<td>Zeitzone setzen</td>
+<td>Name genau so schreiben</td>
+<td><a href="#zeitzone">Zeitzone</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sudo timedatectl set-ntp false</code> · <code>true</code></td>
+<td>Zeitdienst aus- und einschalten</td>
+<td>vor <code>set-time</code> nötig</td>
+<td><a href="#set-time">set-time</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ntpd</code></td>
+<td>NTP-Dienst: holt die Zeit laufend, kann sie weitergeben</td>
+<td>Dienst</td>
+<td><a href="#ntpd">ntpd</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sudo ntpdate pool.ntp.org</code></td>
+<td>Uhr einmal sofort stellen</td>
+<td>nicht, solange ntpd läuft; veraltet</td>
+<td><a href="#ntpdate">ntpdate</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ntpq -p</code></td>
+<td>Zeitquellen von ntpd anzeigen</td>
+<td>Lernziel sagt <em>Kenntnis</em>: Ausgabe lesen können</td>
+<td><a href="#ntpq">ntpq</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>chronyd</code> · <code>chronyc</code></td>
+<td>NTP-Dienst von chrony · sein Bedienprogramm</td>
+<td><code>d</code> = Dienst, <code>c</code> = Client</td>
+<td><a href="#chrony">chrony</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>chronyc tracking</code></td>
+<td>Zustand der eigenen Uhr</td>
+<td>—</td>
+<td><a href="#chrony">chrony</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>chronyc sources</code></td>
+<td>Liste der Zeitquellen</td>
+<td>—</td>
+<td><a href="#chrony">chrony</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sudo chronyc makestep</code></td>
+<td>Uhr sofort springen lassen</td>
+<td>—</td>
+<td><a href="#chrony">chrony</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemctl status chronyd</code> · <code>ntpd</code> · <code>systemd-timesyncd</code></td>
+<td>Zeitdienst prüfen</td>
+<td>—</td>
+<td><a href="#timesyncd">timesyncd</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>systemd-timesyncd</code></td>
+<td>einfacher Zeitdienst von systemd, nur Empfänger (SNTP)</td>
+<td>Standard bei Debian</td>
+<td><a href="#timesyncd">timesyncd</a></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Die Systemuhr zählt immer UTC; die Ortszeit rechnet erst die Anzeige aus</td>
+<td><code>/etc/localtime</code></td>
+<td><a href="#zwei-uhren">Zwei Uhren</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Die Hardware-Uhr soll in UTC laufen</td>
+<td><code>RTC in local TZ: no</code></td>
+<td><a href="#timedatectl">timedatectl</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>date -s</code> stellt nur die Systemuhr; danach <code>hwclock --systohc</code></td>
+<td>—</td>
+<td><a href="#date-s">date -s</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>timedatectl set-time</code> stellt beide Uhren</td>
+<td>—</td>
+<td><a href="#set-time">set-time</a></td>
+<td></td>
+</tr>
+<tr>
+<td>NTP benutzt UDP-Port 123</td>
+<td>—</td>
+<td><a href="#ntp">NTP</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>server</code> = genau dieser Server, <code>pool</code> = Gruppe, aus der der Dienst mehrere wählt</td>
+<td><code>pool 0.debian.pool.ntp.org</code></td>
+<td><a href="#ntp-conf">ntp.conf</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>Stratum = Abstand zur Referenzuhr; kleiner = näher</td>
+<td>Stratum 1 hängt direkt an einer Atomuhr oder GPS</td>
+<td><a href="#stratum">Stratum</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Offset = Abweichung der eigenen Uhr von der Quelle</td>
+<td>Spalte <code>offset</code> in <code>ntpq -p</code></td>
+<td><a href="#stratum">Stratum</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Es läuft nur ein Zeitdienst</td>
+<td>timesyncd, chronyd oder ntpd</td>
+<td><a href="#timesyncd">timesyncd</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Debian: timesyncd; Red Hat/Rocky: chronyd, ntpd nicht mehr im Lieferumfang</td>
+<td>—</td>
+<td><a href="#timesyncd">timesyncd</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>--systohc</code> und <code>--hctosys</code> vertauschen</strong> — gelesen wird von links nach rechts: <em>sys to hc</em> heißt von der Systemuhr zur Hardware-Uhr.</li>
+<li><strong>Nach <code>date -s</code> ohne <code>hwclock --systohc</code> neu starten</strong> — beim Start kommt die alte Zeit aus der Hardware-Uhr zurück.</li>
+<li><strong><code>date -s</code> und <code>hwclock -s</code></strong> — gleiche Kurzoption, anderer Sinn: <code>date -s</code> stellt die Systemuhr auf eine Angabe, <code>hwclock -s</code> stellt sie nach der Hardware-Uhr. Merkhilfe: <code>hwclock -w</code> = <em>write</em>, in die Hardware-Uhr schreiben.</li>
+<li><strong><code>/etc/timezone</code> ändern</strong> — die Zone des Systems ist <code>/etc/localtime</code>.</li>
+<li><strong><code>ntpd</code> und <code>ntpdate</code> verwechseln</strong> — ntpd ist der Dienst, ntpdate stellt einmal und verweigert, solange ntpd läuft.</li>
+<li><strong><code>chronyd</code> und <code>chronyc</code> verwechseln</strong> — der Dienst hat das <code>d</code>, das Bedienprogramm das <code>c</code>.</li>
+<li><strong><code>timedatectl set-time</code> bei laufendem NTP</strong> — wird abgelehnt; erst <code>set-ntp false</code>.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>die Systemuhr laufe in UTC oder in Ortszeit</td>
+<td>die Systemuhr zählt immer UTC; die Wahl betrifft die Hardware-Uhr</td>
+<td><a href="#zwei-uhren">Zwei Uhren</a></td>
+</tr>
+<tr>
+<td>NTP über TCP-Port 123</td>
+<td>UDP-Port 123</td>
+<td><a href="#ntp">NTP</a></td>
+</tr>
+<tr>
+<td><code>hwclock -systohc</code></td>
+<td><code>hwclock --systohc</code> (zwei Striche) oder kurz <code>-w</code></td>
+<td><a href="#stellen">Von Hand stellen</a></td>
+</tr>
+<tr>
+<td><code>date +%Y%m%d -s "20261204"</code> stelle nur das Datum</td>
+<td><code>+FORMAT</code> steuert nur die Ausgabe; die Zeit wird dabei 00:00:00</td>
+<td><a href="#date-s">date -s</a></td>
+</tr>
+<tr>
+<td><code>hwclock --set --date</code> erwarte UTC</td>
+<td>die Angabe ist Ortszeit</td>
+<td><a href="#stellen">Von Hand stellen</a></td>
+</tr>
+<tr>
+<td><code>ln -s /usr/share/zoneinfo/… /etc/localtime</code> als normaler Benutzer</td>
+<td>root und <code>-f</code> nötig, weil <code>/etc/localtime</code> schon da ist</td>
+<td><a href="#zeitzone">Zeitzone</a></td>
+</tr>
+<tr>
+<td><code>chrony tracking</code>, <code>chrony ntpdata</code></td>
+<td><code>chronyc tracking</code>, <code>chronyc ntpdata</code></td>
+<td><a href="#chrony">chrony</a></td>
+</tr>
+<tr>
+<td>chrony liest immer <code>/etc/chrony.conf</code></td>
+<td>Debian: <code>/etc/chrony/chrony.conf</code></td>
+<td><a href="#chrony">chrony</a></td>
+</tr>
+<tr>
+<td>ntpd ändere ab 17 Minuten Abweichung nichts mehr</td>
+<td>ntpd beendet sich ab 1 000 s Abweichung (knapp 17 Minuten), außer beim Start mit <code>-g</code></td>
+<td><a href="#ntpd-ergaenzung">ntpd</a></td>
+</tr>
+<tr>
+<td><code>NTP enabled</code>, <code>NTP synchronized</code>, <code>DST active</code> in <code>timedatectl</code></td>
+<td>ältere Fassung; heute <code>NTP service</code>, <code>System clock synchronized</code>, <code>RTC in local TZ</code></td>
+<td><a href="#timedatectl">timedatectl</a></td>
+</tr>
+<tr>
+<td><code>hwclock</code> zeigt <code>Fri 12 Apr 2019 6:15:19 AM EST -0.56 seconds</code></td>
+<td>ältere Fassung; heute ISO 8601 in Ortszeit, <code>2026-12-04 10:30:15.48+01:00</code></td>
+<td><a href="#hwclock">hwclock</a></td>
+</tr>
+<tr>
+<td><code>ntpq -p</code> zeige die Historie der letzten Abfragen</td>
+<td>Liste der Zeitquellen mit ihrem Zustand</td>
+<td><a href="#ntpq">ntpq</a></td>
+</tr>
+<tr>
+<td><code>timedatectl</code> sei ein SNTP-Client</td>
+<td><code>timedatectl</code> bedient nur; SNTP macht <code>systemd-timesyncd</code></td>
+<td><a href="#timesyncd">timesyncd</a></td>
+</tr>
+<tr>
+<td><code>server 0.centos.pool.ntp.org iburst</code> als Muster für den Pool</td>
+<td>für Pools passt <code>pool</code>; ntpd liefert Red Hat seit RHEL 8 nicht mehr</td>
+<td><a href="#ntp-conf">ntp.conf</a></td>
+</tr>
+<tr>
+<td><code>chronyc sources</code> beginnt mit <code>210 Number of sources</code></td>
+<td>ältere Fassung; heute beginnt die Ausgabe mit der Kopfzeile <code>MS Name/IP address</code></td>
+<td><a href="#chrony">chrony</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>date -s</code> ohne <code>hwclock --systohc</code>.</strong> — Nach dem Neustart ist die alte Zeit zurück.</li>
+<li><strong><code>--systohc</code> und <code>--hctosys</code> vertauschen.</strong> — Dann wird die richtige Systemzeit mit der falschen Hardware-Zeit überschrieben.</li>
+<li><strong><code>timedatectl set-time</code> bei laufendem Zeitdienst.</strong> — Abgelehnt; erst <code>set-ntp false</code>.</li>
+<li><strong><code>/etc/timezone</code> ändern, um die Zone zu wechseln.</strong> — Wirkt nicht; zuständig ist <code>/etc/localtime</code>.</li>
+<li><strong><code>ln -s</code> ohne <code>-f</code> auf <code>/etc/localtime</code>.</strong> — Der Link existiert schon; <code>ln</code> bricht ab.</li>
+<li><strong><code>ntpdate</code> bei laufendem ntpd.</strong> — Wird verweigert; erst den Dienst stoppen.</li>
+<li><strong>Zwei Zeitdienste gleichzeitig.</strong> — Sie stellen sich gegenseitig die Uhr; es läuft nur einer.</li>
+<li><strong>Auf Debian <code>/etc/chrony.conf</code> suchen.</strong> — Dort heißt sie <code>/etc/chrony/chrony.conf</code>.</li>
+<li><strong>NTP-Port in der Firewall als TCP freigeben.</strong> — NTP ist UDP 123.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">14</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen samt Fallen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, Irrtümer aus dem Alltag unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Merkpunkte:</p>
+<ul>
+<li><strong>Richtung bei <code>hwclock</code>:</strong> von links nach rechts lesen — <code>--systohc</code> schreibt in die Hardware-Uhr.</li>
+<li><strong>Dienst gegen Bedienprogramm:</strong> <code>ntpd</code>/<code>ntpq</code>, <code>chronyd</code>/<code>chronyc</code>.</li>
+<li><strong>Drei Dateien zur Zone:</strong> <code>/usr/share/zoneinfo/</code> (alle Zonen), <code>/etc/localtime</code> (gilt), <code>/etc/timezone</code> (nur der Name).</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="../Bereich_108.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Bereich 108: Grundlegende Systemdienste</div></a><a class="blatt blatt--weiter" href="a108_lt_02-systemprotokollierung.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Systemprotokollierung</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#gesamtbild">Das Gesamtbild: zwei Uhren und ein Zeitserver</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: ein Tag im Leben der Uhr</a><a href="#date">Die Uhr ansehen: date</a><a href="#date-anzeigen" class="stufe3">Ortszeit und Weltzeit</a><a href="#date-format" class="stufe3">Ein eigenes Format</a><a href="#date-andere" class="stufe3">Eine andere Zeit anzeigen</a><a href="#zwei-uhren">Zwei Uhren: Systemzeit und Hardware-Uhr</a><a href="#timedatectl" class="stufe3">Beide Uhren auf einen Blick: timedatectl</a><a href="#hwclock" class="stufe3">Die Hardware-Uhr lesen: hwclock</a><a href="#stellen">Die Uhr von Hand stellen</a><a href="#set-time" class="stufe3">Der heutige Weg: timedatectl set-time</a><a href="#date-s" class="stufe3">Der klassische Weg: date -s und hwclock</a><a href="#zeitzone">Die Zeitzone</a><a href="#zone-ansehen" class="stufe3">Welche Zone gilt</a><a href="#zone-setzen" class="stufe3">Die Zone setzen</a><a href="#ntp">Zeit aus dem Netz: NTP</a><a href="#stratum" class="stufe3">Stratum und Abweichung</a><a href="#pool" class="stufe3">pool.ntp.org</a><a href="#timesyncd" class="stufe3">Drei Zeitdienste, einer läuft</a><a href="#ntpd">ntpd, ntpdate und ntpq</a><a href="#ntp-conf" class="stufe3">Die Zeitserver eintragen: /etc/ntp.conf</a><a href="#ntpq" class="stufe3">Die Quellen ansehen: ntpq -p</a><a href="#ntpdate" class="stufe3">Einmal sofort stellen: ntpdate</a><a href="#chrony">chrony</a><a href="#chrony-conf" class="stufe3">Die Zeitserver eintragen</a><a href="#chronyc" class="stufe3">Zustand und Quellen ansehen</a><a href="#makestep" class="stufe3">Sofort stellen</a><a href="#nicht-verwechseln">Nicht verwechseln</a><a href="#fehlersuche">Wenn die Uhr falsch geht</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Zwei Uhren</b><span>Hardware-Uhr mit Batterie, Systemuhr im Kernel; beim Start Hardware → System.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Immer UTC</b><span>Die Systemuhr zählt UTC; die Ortszeit kommt aus <code>/etc/localtime</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Von Hand</b><span><code>timedatectl set-time</code> stellt beide; klassisch <code>date -s</code> und <code>hwclock --systohc</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>NTP</b><span>Ein Zeitdienst (ntpd, chronyd, timesyncd) fragt Zeitserver über UDP 123, etwa <code>pool.ntp.org</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Abfragen</b><span><code>ntpq -p</code> bei ntpd, <code>chronyc tracking</code> und <code>sources</code> bei chrony.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Einmal stellen</b><span><code>ntpdate</code> (ntpd vorher aus) oder <code>chronyc makestep</code>.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Hardware-Uhr</div><div class="legende-text">„hardware clock", „RTC", „CMOS clock"</div></div><div class="legende-zeile"><div class="legende-ding">Systemuhr</div><div class="legende-text">„system clock", „system time"</div></div><div class="legende-zeile"><div class="legende-ding">Weltzeit</div><div class="legende-text">„UTC", „universal time"</div></div><div class="legende-zeile"><div class="legende-ding">Zeitzone</div><div class="legende-text">„time zone", „/etc/localtime"</div></div><div class="legende-zeile"><div class="legende-ding">Zeitserver, Zeitdienst</div><div class="legende-text">„NTP server", „ntpd", „chronyd"</div></div><div class="legende-zeile"><div class="legende-ding">Abstand zur Referenzuhr</div><div class="legende-text">„stratum"</div></div><div class="legende-zeile"><div class="legende-ding">Abweichung</div><div class="legende-text">„offset"</div></div><div class="legende-zeile"><div class="legende-ding">Pool</div><div class="legende-text">„pool.ntp.org"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

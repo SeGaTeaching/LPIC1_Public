@@ -1,0 +1,1488 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-7)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Die Shell-Umgebung anpassen und verwenden · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_105.html">Bereich 105</a><span>›</span>Die Shell-Umgebung anpassen und verwenden</nav><p class="auftakt-etikett">Lerntext · Bereich 105</p><h1 class="auftakt-titel">Die Shell-Umgebung anpassen und verwenden</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>105.1 Die Shell-Umgebung anpassen und verwenden (. · source · /etc/bash.bashrc · /etc/profile · env · export · set · unset · ~/.bash_profile · ~/.bash_login · ~/.profile · ~/.bashrc · ~/.bash_logout · function · alias · /etc/skel)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>4</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>13 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 105: Shells und Shell-Skripte</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 105</div><a href="../Bereich_105.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">2</span></summary><div class="nav-gruppe-inhalt"><a href="a105_lt_01-die-shell-umgebung-anpassen.html" class="hier">Die Shell-Umgebung anpassen und verwenden</a><a href="a105_lt_02-einfache-skripte-schreiben.html">Einfache Skripte anpassen oder schreiben</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">2</span></summary><div class="nav-gruppe-inhalt"><a href="a105_ka_01-die-shell-umgebung-anpassen.html">Die Shell-Umgebung anpassen und verwenden</a><a href="a105_ka_02-einfache-skripte-schreiben.html">Einfache Skripte anpassen oder schreiben</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a105_mu_01-die-shell-umgebung-anpassen-level1.html">Die Shell-Umgebung anpassen und verwenden – Level 1</a><a href="a105_mu_01-die-shell-umgebung-anpassen-level2.html">Die Shell-Umgebung anpassen und verwenden – Level 2</a><a href="a105_mu_02-einfache-skripte-schreiben-level1.html">Einfache Skripte anpassen oder schreiben – Level 1</a><a href="a105_mu_02-einfache-skripte-schreiben-level2.html">Einfache Skripte anpassen oder schreiben – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#gesamtbild">Das Gesamtbild: was eine Shell beim Start liest</a></li><li><a href="#shell-arten">Welche Shell läuft? Login und interaktiv</a></li><li><a href="#startdateien">Die Startdateien</a></li><li><a href="#source">Startdateien neu einlesen: source und .</a></li><li><a href="#variablen">Variablen dauerhaft setzen</a></li><li><a href="#alias">Abkürzungen: alias</a></li><li><a href="#funktionen">Eigene Befehle: Funktionen</a></li><li><a href="#skel">Vorlage für neue Konten: /etc/skel</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Eine Variable, die du mit <code>export</code> setzt, ist weg, sobald du das Terminal schließt (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#umgebung">103.1 › Umgebungsvariablen</a>). Dasselbe gilt für Abkürzungen, die du dir einrichtest. Soll eine Einstellung bleiben, muss die Shell sie bei <strong>jedem Start</strong> neu setzen. Dafür liest sie beim Start feste Dateien, die <strong>Startdateien</strong>. Dieser Text zeigt, welche Datei wann gelesen wird, was man hineinschreibt und wie neue Konten ihre ersten Startdateien bekommen.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>sagen, welche Startdateien eine Shell beim Start liest — <a href="#gesamtbild">Gesamtbild</a>, <a href="#shell-arten">Shell-Arten</a>, <a href="#startdateien">Startdateien</a></li>
+<li>eine geänderte Startdatei sofort wirksam machen: <code>source</code>, <code>.</code> — <a href="#source">source</a></li>
+<li>Variablen und den Suchpfad dauerhaft setzen: <code>export</code>, <code>PATH</code> — <a href="#variablen">Variablen dauerhaft</a>, <a href="#path">PATH</a></li>
+<li>Abkürzungen mit <code>alias</code> und kleine Befehlsfolgen mit <code>function</code> anlegen — <a href="#alias">Aliase</a>, <a href="#funktionen">Funktionen</a></li>
+<li>neuen Konten Startdateien mitgeben: <code>/etc/skel</code> — <a href="#skel">/etc/skel</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann zuerst die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p><strong>Lehrbuch und Labor.</strong> Der Text erklärt an einem <strong>Lehrbuch-Rechner</strong> mit Debian und Bash, Konto <code>BENUTZER</code>, Home-Verzeichnis <code>/home/BENUTZER</code>. Red Hat weicht bei zwei Dateinamen ab; das steht jeweils in einer Box. Die Terminal-Kästen zeigen echte Ausgaben einer kleinen <strong>Laborumgebung</strong>: Ubuntu auf einem Mac mit ARM-Prozessor, die Kästen laufen dort in einer <strong>Login-Shell</strong> wie auf einer Textkonsole. Auf deinem Rechner weichen Namen, Zahlen und Kernelversionen ab (etwa <code>x86_64</code> statt <code>aarch64</code>); in einem Terminalfenster beginnen Fehlermeldungen mit <code>bash:</code> statt <code>-bash:</code>.</p>
+<details>
+<summary>Lehrbuch-Rechner und Labor: die Namen übersetzt</summary>
+<p>Gemeint ist immer dasselbe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>Lehrbuch-Rechner</th>
+<th>Labor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>Debian mit Bash</td>
+<td>Ubuntu 22.04 mit Bash 5.1, eine Ableitung von Debian; Startdateien wie bei Debian</td>
+</tr>
+<tr>
+<td>Konto, Home-Verzeichnis</td>
+<td><code>BENUTZER</code>, <code>/home/BENUTZER</code></td>
+<td><code>anna</code>, <code>/home/anna</code>; ein frisches Konto, dessen Startdateien aus <code>/etc/skel</code> stammen</td>
+</tr>
+<tr>
+<td>Wie die Shell startet</td>
+<td>du meldest dich an (Konsole, SSH), danach öffnest du weitere Terminalfenster</td>
+<td>eine Login-Shell in einem Pseudo-Terminal; weitere Shells startet <code>bash -c '…'</code> und ähnliche Aufrufe</td>
+</tr>
+<tr>
+<td>Arbeitsverzeichnis</td>
+<td>beliebig</td>
+<td><code>~/lerntext105</code></td>
+</tr>
+<tr>
+<td><code>~/.bashrc</code> aus der Vorlage</td>
+<td>bei Debian nur wenige Aliase, die meisten als Kommentar</td>
+<td>bei Ubuntu mehr fertige Aliase, etwa <code>ll</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Was root braucht — ein Konto anlegen, eine Datei unter <code>/etc</code> ändern —, steht als Befehl ohne Ausgabe da, in einem Block ohne <code>$</code> davor. Aufbau und Bedeutung der Ausgaben sind auf jedem System gleich. <strong>Die Labor-Gänge</strong> stehen in den Übungen.</p>
+</details>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, Pfad oder eine Option tippst. Plus-Zeilen sind farbig hinterlegt; jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a105_ka_01-die-shell-umgebung-anpassen.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht, wer liest es</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/profile</code></td>
+<td>systemweit, für <strong>Login-Shells</strong>; setzt u. a. <code>PATH</code>, liest <code>/etc/profile.d/*.sh</code></td>
+<td><a href="#login">Login-Shell</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>/etc/profile.d/*.sh</code></td>
+<td>Zusatzdateien, die <code>/etc/profile</code> einliest; Ort für eigene systemweite Einstellungen</td>
+<td><a href="#login">Login-Shell</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>~/.bash_profile</code>, <code>~/.bash_login</code>, <code>~/.profile</code></td>
+<td>persönlich, für <strong>Login-Shells</strong>; gelesen wird nur die <strong>erste vorhandene</strong> in dieser Reihenfolge</td>
+<td><a href="#login">Login-Shell</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>~/.bashrc</code></td>
+<td>persönlich, für <strong>interaktive Nicht-Login-Shells</strong>; Ort für Aliase und Funktionen; Debians <code>~/.profile</code> liest sie mit ein</td>
+<td><a href="#nicht-login">Nicht-Login-Shell</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/bash.bashrc</code></td>
+<td>systemweit, für interaktive Shells (Debian); Red Hat: <code>/etc/bashrc</code></td>
+<td><a href="#nicht-login">Nicht-Login-Shell</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>~/.bash_logout</code></td>
+<td>persönlich, beim <strong>Verlassen einer Login-Shell</strong></td>
+<td><a href="#logout">Abmelden</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>~/.bash_aliases</code></td>
+<td>eigene Alias-Datei, die Debians <code>~/.bashrc</code> einliest</td>
+<td><a href="#alias">Aliase</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>/etc/skel/</code></td>
+<td>Vorlage: wird beim Anlegen eines Kontos ins neue Home-Verzeichnis kopiert</td>
+<td><a href="#skel">/etc/skel</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source DATEI</code> = <code>. DATEI</code></td>
+<td>Datei in der <strong>laufenden</strong> Shell ausführen, etwa nach einer Änderung an <code>~/.bashrc</code></td>
+<td><a href="#source">source</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>export NAME=wert</code></td>
+<td>Variable setzen und an Kindprozesse weitergeben; dauerhaft in einer Startdatei</td>
+<td><a href="#variablen">Variablen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>env</code> · <code>set</code> · <code>unset NAME</code></td>
+<td>Umgebung zeigen · alle Variablen und Funktionen zeigen · Variable löschen</td>
+<td><a href="#variablen">Variablen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>PATH="$PATH:$HOME/bin"</code></td>
+<td>Verzeichnis hinten an den Suchpfad hängen; vorn gewinnt es</td>
+<td><a href="#path">PATH</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>alias name='befehl'</code> · <code>alias</code> · <code>unalias name</code></td>
+<td>Alias anlegen · alle zeigen · entfernen</td>
+<td><a href="#alias">Aliase</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>\name</code></td>
+<td>den Befehl ohne Alias aufrufen</td>
+<td><a href="#alias">Aliase</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>function name { …; }</code> = <code>name() { …; }</code></td>
+<td>Funktion anlegen; Argumente als <code>$1</code>, <code>$2</code> …</td>
+<td><a href="#funktionen">Funktionen</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>unset -f name</code></td>
+<td>Funktion löschen</td>
+<td><a href="#funktionen">Funktionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$HOSTNAME</code>, <code>$PWD</code>, <code>$SHLVL</code>, <code>$LANG</code>, <code>$DISPLAY</code>, <code>$MAIL</code>, <code>$HISTSIZE</code>, <code>$HISTFILESIZE</code>, <code>$HISTCONTROL</code></td>
+<td>Variablen, die System und Bash setzen</td>
+<td><a href="#vordefiniert">Vordefinierte Variablen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>tty1</code>–<code>tty6</code> (Strg+Alt+F1–F6) · <code>pts/N</code></td>
+<td>Textkonsole mit Anmeldung = Login-Shell · Terminalfenster = Nicht-Login-Shell, SSH = Login-Shell</td>
+<td><a href="#shell-arten">Shell-Arten</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>echo $0</code></td>
+<td><code>-bash</code> (Strich vorn) = als Login-Shell nach einer Anmeldung gestartet; <code>bash</code> = nicht so gestartet (auch <code>bash -l</code> zeigt <code>bash</code>)</td>
+<td><a href="#shell-arten">Shell-Arten</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>bash -l</code>, <code>su -</code>, <code>sudo -i</code></td>
+<td>eine Login-Shell starten; <code>su</code>, <code>sudo -s</code> ohne Login</td>
+<td><a href="#shell-arten">Shell-Arten</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>su</code> gegen <code>sudo</code></td>
+<td><code>su</code> verlangt das Passwort des Zielkontos (<code>su -</code> = root), <code>sudo</code> dein eigenes und prüft <code>/etc/sudoers</code></td>
+<td><a href="#su-sudo">su und sudo</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>useradd -m NAME</code></td>
+<td>Konto mit Home-Verzeichnis anlegen; kopiert <code>/etc/skel</code> (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#anlegen">107.1 › Anlegen</a>)</td>
+<td><a href="#skel">/etc/skel</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Login-Shell liest: <code>/etc/profile</code>, dann die erste von <code>~/.bash_profile</code> → <code>~/.bash_login</code> → <code>~/.profile</code></td>
+<td><code>~/.bash_profile</code> vorhanden → <code>~/.profile</code> wird übergangen</td>
+<td><a href="#login">Login-Shell</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Interaktive Nicht-Login-Shell liest: <code>/etc/bash.bashrc</code>, dann <code>~/.bashrc</code></td>
+<td>neues Terminalfenster, <code>bash</code></td>
+<td><a href="#nicht-login">Nicht-Login-Shell</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Skript (nicht interaktiv, kein Login) liest keine dieser Dateien</td>
+<td><code>bash skript.sh</code></td>
+<td><a href="#shell-arten">Shell-Arten</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Änderungen an Startdateien wirken erst in der <strong>nächsten</strong> Shell — oder nach <code>source</code></td>
+<td><code>source ~/.bashrc</code></td>
+<td><a href="#source">source</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Ausführen startet eine Kind-Shell, <code>source</code> nicht</td>
+<td>Variablen aus <code>bash datei</code> sind danach weg</td>
+<td><a href="#source">source</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Zuerst stehendes PATH-Verzeichnis gewinnt; <code>.</code> gehört nicht in den PATH</td>
+<td><code>PATH="$HOME/bin:$PATH"</code></td>
+<td><a href="#path">PATH</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>Alias in <code>'…'</code>: Variablen beim <strong>Aufruf</strong> auswerten; in <code>"…"</code> beim <strong>Anlegen</strong></td>
+<td><code>alias wo='echo $PWD'</code></td>
+<td><a href="#alias">Aliase</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>Alias kann keine Argumente in der Mitte einsetzen, eine Funktion schon</td>
+<td>Argumente hängen hinten am Alias</td>
+<td><a href="#funktionen">Funktionen</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>Funktion in einer Zeile: Leerzeichen nach <code>{</code>, <code>;</code> vor <code>}</code>; über mehrere Zeilen zeigt die Shell <code>&gt;</code></td>
+<td><code>gruss() { echo Hallo; }</code></td>
+<td><a href="#funktionen">Funktionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Variablen, die eine Funktion setzt, gelten danach in der ganzen Shell</td>
+<td><code>zaehle() { anzahl=3; }</code></td>
+<td><a href="#funktionen">Funktionen</a></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>PS1</code> legt den Prompt fest, gehört nach <code>~/.bashrc</code></td>
+<td><code>PS1='$ '</code></td>
+<td><a href="#variablen">Variablen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>/etc/skel</code> wirkt nur für <strong>neue</strong> Konten</td>
+<td>bestehende Home-Verzeichnisse bleiben</td>
+<td><a href="#skel">/etc/skel</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>~/.bash_profile</code> angelegt, Einstellungen in <code>~/.profile</code> wirken nicht mehr</strong> — die Login-Shell liest nur die erste vorhandene Datei.</li>
+<li><strong>Alias in <code>~/.profile</code></strong> — gilt nur in der Login-Shell, nicht in weiteren Terminalfenstern; Aliase gehören in <code>~/.bashrc</code>.</li>
+<li><strong><code>bash ~/.bashrc</code> statt <code>source ~/.bashrc</code></strong> — die Einstellungen landen in einer Kind-Shell und sind danach weg.</li>
+<li><strong><code>PATH=$HOME/bin</code></strong> ohne <code>$PATH</code> — danach findet die Shell keinen anderen Befehl mehr.</li>
+<li><strong><code>/etc/skel</code> ändern und Wirkung bei alten Konten erwarten</strong> — kopiert wird nur beim Anlegen.</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/bash.bashrc</code> liest jede Bash</td>
+<td>eine Eigenheit von Debian und Ableitungen; Red Hat nimmt <code>/etc/bashrc</code>, eingelesen aus <code>~/.bashrc</code></td>
+<td><a href="#nicht-login">Nicht-Login-Shell</a></td>
+</tr>
+<tr>
+<td><code>printenv</code> ist dasselbe wie <code>env</code></td>
+<td><code>printenv</code> zeigt nur an; einen Befehl mit geänderter Umgebung starten kann nur <code>env</code></td>
+<td><a href="#variablen">Variablen</a></td>
+</tr>
+<tr>
+<td><code>set</code> zeigt nur Shell-Variablen</td>
+<td><code>set</code> zeigt <strong>alle</strong> Variablen, auch die exportierten, dazu die Funktionen</td>
+<td><a href="#variablen">Variablen</a></td>
+</tr>
+<tr>
+<td>Aliase sind rekursiv</td>
+<td>ein Alias darf einen anderen enthalten; dasselbe Wort ersetzt die Shell aber nicht noch einmal (<code>alias ls='ls -l'</code> läuft nicht im Kreis)</td>
+<td><a href="#alias">Aliase</a></td>
+</tr>
+<tr>
+<td><code>sudo -i befehl</code> öffnet eine interaktive Login-Shell</td>
+<td>Login-Shell ja, aber sie führt nur den Befehl aus und ist nicht interaktiv</td>
+<td><a href="#shell-arten">Shell-Arten</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Das Gesamtbild: was eine Shell beim Start liest</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, wie die Startdateien zusammenspielen; jedes Kapitel danach nennt seinen Teil. Das Bild durch den ganzen Text: der <strong>Arbeitsplatz</strong>, den die Shell bei jedem Start für dich einrichtet — nach Checklisten.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 400" role="img" aria-label="Drei Spuren. Oben die Login-Shell nach der Anmeldung: 1 /etc/profile, das /etc/profile.d/*.sh und bei Debian /etc/bash.bashrc einliest; 2 die erste vorhandene von ~/.bash_profile, ~/.bash_login, ~/.profile; 3 ~/.bashrc, von ~/.profile eingelesen; 4 arbeiten; 5 beim Abmelden ~/.bash_logout. Mitte die interaktive Nicht-Login-Shell, etwa ein neues Terminalfenster: A /etc/bash.bashrc, B ~/.bashrc, dann arbeiten. Unten das Skript, nicht interaktiv: keine Startdatei. Links die Vorlage /etc/skel, aus der die persönlichen Dateien beim Anlegen des Kontos ins Home-Verzeichnis kopiert werden. Die Tilde steht für das Home-Verzeichnis, etwa /home/BENUTZER.">
+<defs><marker id="pfeil1051" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" fill="#E8EDF5">
+<text x="20" y="24" font-weight="700">Login-Shell</text><text x="110" y="24" fill="#C4CAD9">nach der Anmeldung (Textkonsole, SSH), su -, sudo -i, bash -l</text>
+<text x="20" y="252" font-weight="700">Interaktive Nicht-Login-Shell</text><text x="220" y="252" fill="#C4CAD9">neues Terminalfenster, bash</text>
+<text x="20" y="346" font-weight="700">Skript</text><text x="70" y="346" fill="#C4CAD9">nicht interaktiv: liest keine Startdatei</text>
+</g>
+<g font-family="monospace" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="36" width="130" height="104" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="85" y="56" font-size="13">1</text><text x="85" y="76">/etc/profile</text><text x="85" y="98" font-size="9" fill="#C4CAD9">liest dazu ein:</text><text x="85" y="113" font-size="9" fill="#C4CAD9">/etc/profile.d/*.sh</text><text x="85" y="127" font-size="9" fill="#C4CAD9">/etc/bash.bashrc</text>
+<rect x="165" y="36" width="150" height="104" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="240" y="56" font-size="13">2</text><text x="240" y="74" font-size="10" fill="#C4CAD9">die erste, die es gibt:</text><text x="240" y="94">~/.bash_profile</text><text x="240" y="112">~/.bash_login</text><text x="240" y="130">~/.profile</text>
+<rect x="330" y="36" width="110" height="104" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="385" y="56" font-size="13">3</text><text x="385" y="86">~/.bashrc</text><text x="385" y="106" font-size="9" fill="#C4CAD9">eingelesen von</text><text x="385" y="120" font-size="9" fill="#C4CAD9">~/.profile</text>
+<rect x="455" y="36" width="80" height="104" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="495" y="56" font-size="13">4</text><text x="495" y="92">arbeiten</text>
+<rect x="550" y="36" width="120" height="104" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="610" y="56" font-size="13">5</text><text x="610" y="86">~/.bash_logout</text><text x="610" y="106" font-size="9" fill="#C4CAD9">beim Abmelden</text>
+<rect x="20" y="164" width="130" height="48" rx="5" fill="none" stroke="#E9AE93" stroke-width="2" stroke-dasharray="5 4"/><text x="85" y="184">/etc/skel</text><text x="85" y="200" font-size="9" fill="#C4CAD9">Vorlage, beim Anlegen</text>
+<rect x="165" y="264" width="150" height="50" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="240" y="282" font-size="13">A</text><text x="240" y="302">/etc/bash.bashrc</text>
+<rect x="330" y="264" width="110" height="50" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="385" y="282" font-size="13">B</text><text x="385" y="302">~/.bashrc</text>
+<rect x="455" y="264" width="80" height="50" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="495" y="294">arbeiten</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1051)">
+<line x1="150" y1="88" x2="163" y2="88"/><line x1="315" y1="88" x2="328" y2="88"/><line x1="440" y1="88" x2="453" y2="88"/><line x1="535" y1="88" x2="548" y2="88"/>
+<line x1="315" y1="289" x2="328" y2="289"/><line x1="440" y1="289" x2="453" y2="289"/>
+<path d="M150 180 L240 180 L240 143" stroke-dasharray="4 3"/>
+<path d="M150 196 L425 196 L425 261" stroke-dasharray="4 3"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="250" y="174">kopiert ins Home-Verzeichnis</text>
+</g>
+<g font-family="sans-serif" font-size="11" font-style="italic" text-anchor="middle" fill="#C4CAD9">
+<text x="340" y="374">gelb: systemweit in /etc (nur root ändert) · grün: persönlich im Home-Verzeichnis · rot gestrichelt: Vorlage</text>
+<text x="340" y="392">~ = dein Home-Verzeichnis: ~/.profile ist /home/BENUTZER/.profile – jedes Konto hat seine eigene</text>
+</g>
+</svg>
+<figcaption>Welche Shell welche Startdatei liest. Schritt 3 läuft genau genommen mitten in Schritt 2: <code>~/.profile</code> liest <code>~/.bashrc</code> ein. Red Hat erreicht <code>/etc/bashrc</code> über <code>~/.bashrc</code>. Die Nummern 1–5 und die Buchstaben A–B verwenden die Kapitel danach.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen eine <strong>Art von Shell</strong>, andere eine <strong>Datei</strong>, einen <strong>Ort</strong> oder einen <strong>Befehl</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Login-Shell (login shell)</p><p class="steckbrief-text"><strong>Zustand</strong> einer Shell: die erste Shell nach der Anmeldung; liest die großen Startdateien</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Anmeldung an der Konsole oder per SSH</dd></div><div><dt>Im Bild</dt><dd>Dienstbeginn: die lange Morgen-Checkliste</dd></div><div><dt>Mehr in</dt><dd><a href="#shell-arten">Shell-Arten</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Nicht-Login-Shell (non-login shell)<span class="steckbrief-art">Zustand</span></p><p class="steckbrief-text">Jede weitere Shell, die du aus einer laufenden Sitzung startest</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>neues Terminalfenster, <code>bash</code></dd></div><div><dt>Im Bild</dt><dd>ein zweiter Schreibtisch: die kurze Checkliste</dd></div><div><dt>Mehr in</dt><dd><a href="#shell-arten">Shell-Arten</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">interaktiv / nicht interaktiv<span class="steckbrief-art">Eigenschaft</span></p><p class="steckbrief-text">Mit Prompt, du tippst — oder ohne, die Shell arbeitet eine Datei ab</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Terminal / Skript</dd></div><div><dt>Im Bild</dt><dd>du sitzt am Platz / ein Bote erledigt einen Auftrag</dd></div><div><dt>Mehr in</dt><dd><a href="#shell-arten">Shell-Arten</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Startdatei (startup file)</p><p class="steckbrief-text"><strong>Datei</strong> mit Befehlen, die die Bash beim Start selbst ausführt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>~/.bashrc</code></dd></div><div><dt>Im Bild</dt><dd>eine Checkliste</dd></div><div><dt>Mehr in</dt><dd><a href="#startdateien">Startdateien</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/profile</code>, <code>/etc/bash.bashrc</code></p><p class="steckbrief-text"><strong>Dateien,</strong> systemweit, für alle Konten; nur root ändert sie</p><dl class="steckbrief-fakten"><div><dt>Im Bild</dt><dd>die Hausordnung</dd></div><div><dt>Mehr in</dt><dd><a href="#login">Login-Shell</a>, <a href="#nicht-login">Nicht-Login-Shell</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>~/.profile</code>, <code>~/.bashrc</code> und Verwandte</p><p class="steckbrief-text"><strong>Dateien</strong> im Home-Verzeichnis, persönlich</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/home/BENUTZER/.bashrc</code></dd></div><div><dt>Im Bild</dt><dd>der eigene Zettel am Platz</dd></div><div><dt>Mehr in</dt><dd><a href="#startdateien">Startdateien</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>source</code>, <code>.</code></p><p class="steckbrief-text"><strong>Befehl</strong> (Builtin): führt eine Datei in der laufenden Shell aus</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>source ~/.bashrc</code></dd></div><div><dt>Im Bild</dt><dd>die Checkliste jetzt noch einmal abarbeiten</dd></div><div><dt>Mehr in</dt><dd><a href="#source">source</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Alias (alias)<span class="steckbrief-art">Kürzel</span></p><p class="steckbrief-text">Ein Wort, das die Shell durch einen längeren Befehl ersetzt</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>alias ll='ls -l'</code></dd></div><div><dt>Im Bild</dt><dd>eine Kurzwahltaste</dd></div><div><dt>Mehr in</dt><dd><a href="#alias">Aliase</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Funktion (function)</p><p class="steckbrief-text"><strong>Befehl,</strong> den du selbst aus mehreren Befehlen baust, mit Argumenten</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>mkcd() { …; }</code></dd></div><div><dt>Im Bild</dt><dd>ein kleines Rezept</dd></div><div><dt>Mehr in</dt><dd><a href="#funktionen">Funktionen</a></dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/skel</code><span class="steckbrief-art">Ort</span></p><p class="steckbrief-text">Vorlage-Verzeichnis für neue Home-Verzeichnisse (skeleton)</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>/etc/skel/.bashrc</code></dd></div><div><dt>Im Bild</dt><dd>die Willkommensmappe für Neue</dd></div><div><dt>Mehr in</dt><dd><a href="#skel">/etc/skel</a></dd></div></dl></section></div>
+<p>Zwei Paare setzt man leicht gleich: <strong>Login</strong> und <strong>interaktiv</strong> sind zwei verschiedene Fragen — eine Login-Shell ist meist interaktiv, ein neues Terminalfenster auch, ist aber keine Login-Shell. Und <code>~/.profile</code> (Login) ist nicht <code>~/.bashrc</code> (jede interaktive Shell).</p>
+<h3 id="ablauf">Der Ablauf beim Start</h3>
+<p>Die Übersicht ordnet die Schritte der Login-Shell (1–5) und der Nicht-Login-Shell (A–B):</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">1</span><div class="staffel-inhalt"><p class="staffel-wer">Login-Shell</p><p class="staffel-text">Liest <code>/etc/profile</code>; die Datei liest <code>/etc/profile.d/*.sh</code> und bei Debian für interaktive Shells <code>/etc/bash.bashrc</code> ein</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>PATH</code> für alle</dd></div><div><dt>Mehr in</dt><dd><a href="#login">Login-Shell</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">2</span><div class="staffel-inhalt"><p class="staffel-wer">Login-Shell</p><p class="staffel-text">Liest die <strong>erste vorhandene</strong> von <code>~/.bash_profile</code>, <code>~/.bash_login</code>, <code>~/.profile</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>bei Debian <code>~/.profile</code></dd></div><div><dt>Mehr in</dt><dd><a href="#login">Login-Shell</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">3</span><div class="staffel-inhalt"><p class="staffel-wer"><code>~/.profile</code></p><p class="staffel-text">Liest <code>~/.bashrc</code> ein — so gelten Aliase auch in der Login-Shell</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Debian-Vorlage</dd></div><div><dt>Mehr in</dt><dd><a href="#login">Login-Shell</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">4</span><div class="staffel-inhalt"><p class="staffel-wer">du</p><p class="staffel-text">Arbeitest; <code>source</code> liest eine geänderte Datei nach</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>source ~/.bashrc</code></dd></div><div><dt>Mehr in</dt><dd><a href="#source">source</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">5</span><div class="staffel-inhalt"><p class="staffel-wer">Login-Shell</p><p class="staffel-text">Liest beim Verlassen <code>~/.bash_logout</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Bildschirm leeren</dd></div><div><dt>Mehr in</dt><dd><a href="#logout">Abmelden</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">A</span><div class="staffel-inhalt"><p class="staffel-wer">Nicht-Login-Shell</p><p class="staffel-text">Liest <code>/etc/bash.bashrc</code> (Debian)</p><dl class="steckbrief-fakten"><div><dt>Mehr in</dt><dd><a href="#nicht-login">Nicht-Login-Shell</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">B</span><div class="staffel-inhalt"><p class="staffel-wer">Nicht-Login-Shell</p><p class="staffel-text">Liest <code>~/.bashrc</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd>Aliase, Funktionen</dd></div><div><dt>Mehr in</dt><dd><a href="#nicht-login">Nicht-Login-Shell</a></dd></div></dl></div></li></ol>
+<h3 id="nicht-verwechseln">Nicht verwechseln</h3>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/.profile</code> und <code>~/.bashrc</code></td>
+<td>Login-Shell; Variablen wie <code>PATH</code>, die vererbt werden</td>
+<td>jede interaktive Shell; Aliase und Funktionen, die nicht vererbt werden</td>
+</tr>
+<tr>
+<td><code>/etc/profile</code> und <code>~/.profile</code></td>
+<td>für alle Konten, nur root ändert</td>
+<td>nur für dich</td>
+</tr>
+<tr>
+<td><code>source datei</code> und <code>bash datei</code></td>
+<td>läuft in <strong>dieser</strong> Shell, Einstellungen bleiben</td>
+<td>läuft in einer <strong>Kind-Shell</strong>, Einstellungen sind danach weg</td>
+</tr>
+<tr>
+<td>Alias und Funktion</td>
+<td>ersetzt ein Wort, Argumente hängen hinten an</td>
+<td>eigener Befehl mit <code>$1</code>, <code>$2</code> an beliebiger Stelle</td>
+</tr>
+<tr>
+<td><code>/etc/skel</code> und <code>~</code></td>
+<td>Vorlage, nur beim Anlegen eines Kontos kopiert</td>
+<td>das echte Home-Verzeichnis</td>
+</tr>
+<tr>
+<td><code>/etc/bash.bashrc</code> und <code>/etc/bashrc</code></td>
+<td>Debian, Ubuntu, openSUSE</td>
+<td>Red Hat, Rocky, Fedora; kommt über <code>~/.bashrc</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Login: <code>/etc/profile</code> → erste von <code>~/.bash_profile</code>, <code>~/.bash_login</code>, <code>~/.profile</code> (→ <code>~/.bashrc</code>) → … → <code>~/.bash_logout</code>. Neues Fenster: <code>/etc/bash.bashrc</code> → <code>~/.bashrc</code>. Skript: nichts.</p>
+</blockquote>
+<h2 id="shell-arten" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Welche Shell läuft? Login und interaktiv</span></h2>
+<p><strong>Wo wir stehen.</strong> Vor allen Schritten im <a href="#gesamtbild">Gesamtbild</a> entscheidet sich, welche Spur gilt: Login-Shell (1–5), Nicht-Login-Shell (A–B) oder Skript.</p>
+<p>Eine <strong>Login-Shell</strong> ist die Bash, die <em>direkt nach einer Anmeldung in Textform</em> startet und die Sitzung einmal komplett einrichtet. Jede weitere Bash — etwa in einem Terminalfenster der grafischen Oberfläche — ist eine <strong>Nicht-Login-Shell</strong>.</p>
+<p>Anmeldungen in Textform sind die Textkonsole, <strong>SSH</strong> (Anmeldung an einem Rechner von einem anderen aus, übers Netz; Lernziel 110.3) und <code>su -</code> (<a href="#su-sudo">su und sudo</a>). Im Bild: Die Login-Shell ist der <strong>Dienstbeginn</strong> — du zeigst am Empfang deinen Ausweis und bekommst Schlüssel, Zugänge und Arbeitsplatz. Eine Nicht-Login-Shell ist ein <strong>zweiter Schreibtisch</strong> im selben Büro: Den Ausweis musst du nicht mehr zeigen. Sie erbt die exportierten Variablen ihres Elternprozesses und legt nur noch ihre eigenen Sachen zurecht. Deshalb liest die Login-Shell die großen Startdateien (<code>/etc/profile</code>, <code>~/.profile</code>), die Nicht-Login-Shell nur die kleinen (<code>~/.bashrc</code>). Du wechselst nie <em>zwischen</em> beiden, du startest eine <em>neue</em> Shell der einen oder anderen Art; mit <code>exit</code> bist du wieder in der alten.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>Login-Shell (login shell)</strong> verhält sich wie die erste Shell nach einer Anmeldung und liest deshalb die Login-Dateien. Meist startet sie nach einer Anmeldung mit Name und Passwort; ausdrücklich bestellen kannst du sie mit <code>bash -l</code>, <code>su -</code> oder <code>sudo -i</code>. Eine <strong>Nicht-Login-Shell (non-login shell)</strong> startet innerhalb einer Sitzung, in der du schon angemeldet bist. Eine <strong>interaktive Shell (interactive shell)</strong> zeigt einen Prompt und liest, was du tippst; ein Skript läuft in einer <strong>nicht interaktiven</strong> Shell ohne Login.</p>
+</blockquote>
+<h3 id="alltag">Wozu im Alltag?</h3>
+<p>Für die Prüfung zählt vor allem, <strong>welche Startdateien wann gelesen werden</strong>. Im Alltag begegnen dir die Shell-Arten in vier Fällen:</p>
+<ul>
+<li><strong>Login-Shell als anderes Konto.</strong> Das ist der häufigste Fall. Mit <code>sudo -i</code> (<a href="#su-sudo">su und sudo</a>) arbeitest du eine Weile als root, mit dessen sauberer Umgebung: Home-Verzeichnis <code>/root</code>, ein <code>PATH</code> mit den <code>sbin</code>-Verzeichnissen, in denen die Verwaltungsprogramme liegen (<a href="a104_lt_07-systemdateien-finden-und-richtig-ablegen.html#oberste-ebene">104.7 › oberste Ebene</a>). Viele Dienste haben ein eigenes Konto, etwa die Datenbank. Solche Dienstkonten haben meist kein Passwort; der Administrator wechselt deshalb als root hinein, mit <code>sudo su - postgres</code>, und arbeitet dann als dieses Konto mit dessen Einstellungen. Ohne den Strich schleppst du deine eigene Umgebung mit — deinen <code>PATH</code>, dein Arbeitsverzeichnis — und bekommst merkwürdige Fehler, etwa „command not found“ für Befehle aus <code>/usr/sbin</code>.</li>
+<li><strong>Login-Shell als du selbst</strong> (<code>bash -l</code>). Du hast <code>~/.profile</code> geändert und willst prüfen, ob es wirkt, ohne dich abzumelden. Passt etwas nicht, führt <code>exit</code> zurück.</li>
+<li><strong>Eine Bash in der Bash</strong> (<code>bash</code>). Absichtlich selten: um eine geänderte <code>~/.bashrc</code> gefahrlos zu testen oder um etwas auszuprobieren und danach mit <code>exit</code> wieder sauber dazustehen. Unabsichtlich ständig: <strong>Jedes Skript läuft in einer eigenen Kind-Bash</strong> — deshalb ist der Unterschied zwischen <code>source datei</code> und <code>bash datei</code> wichtig (<a href="#source">source</a>).</li>
+<li><strong>Textkonsole</strong> (Strg+Alt+F1 … F6). Auf Servern ohne grafische Oberfläche ist sie der Normalfall, wenn man davorsitzt; meist arbeitet man dort aber per SSH, und auch das ist eine Login-Shell. Am Desktop ist sie der <strong>Notausgang</strong>: Hängt die grafische Oberfläche oder startet sie nach einem Update nicht mehr, wechselst du auf eine Textkonsole, meldest dich an und beendest das hängende Programm oder reparierst den Fehler.</li>
+</ul>
+<h3 id="zwei-wege">Zwei Wege an den Rechner</h3>
+<p>Was beim Hochfahren über den Bildschirm läuft, ist noch keine Shell: Kernel und systemd starten das System (<a href="a101_lt_02-das-system-starten.html#gesamtbild">101.2 › Gesamtbild</a>). Auch das grafische Anmeldeformular ist keine Shell, sondern ein Anmeldeprogramm, der <strong>Display-Manager</strong> (Lernziel 106). Von da an gibt es zwei Wege:</p>
+<figure class="schema">
+<svg viewBox="0 0 680 300" role="img" aria-label="Oben der grafische Weg: Anmeldeformular des Display-Managers, keine Shell; dann die grafische Sitzung, keine Shell; dann ein Terminalfenster, darin eine Nicht-Login-Shell, echo $0 zeigt bash. Unten der Textweg: Strg+Alt+F3 zeigt eine Textkonsole mit der Abfrage login, keine Shell; nach Name und Passwort startet eine Login-Shell, echo $0 zeigt -bash. Ganz unten: Aus jeder Shell startet su - oder sudo -i eine neue Login-Shell, bash eine neue Nicht-Login-Shell; exit führt zurück.">
+<defs><marker id="pfeil1051w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" font-weight="700" fill="#E8EDF5">
+<text x="20" y="24">grafisch</text>
+<text x="20" y="134">Textkonsole oder SSH</text>
+</g>
+<g font-family="sans-serif" font-size="11" text-anchor="middle" fill="#E8EDF5">
+<rect x="20" y="36" width="170" height="56" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="105" y="58">Anmeldeformular</text><text x="105" y="76" fill="#C4CAD9">Display-Manager · keine Shell</text>
+<rect x="230" y="36" width="170" height="56" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="315" y="58">grafische Sitzung</text><text x="315" y="76" fill="#C4CAD9">Desktop · keine Shell</text>
+<rect x="440" y="36" width="220" height="56" rx="5" fill="none" stroke="#7FC8A9" stroke-width="2"/><text x="550" y="58">Terminalfenster: Nicht-Login-Shell</text><text x="550" y="76" font-family="monospace" fill="#C4CAD9">echo $0 → bash</text>
+<rect x="20" y="146" width="170" height="56" rx="5" fill="none" stroke="#5E6A80" stroke-width="1.5"/><text x="105" y="168">Strg+Alt+F3 · ssh</text><text x="105" y="186" fill="#C4CAD9">„login:“ fragt · keine Shell</text>
+<rect x="230" y="146" width="210" height="56" rx="5" fill="none" stroke="#C9A24B" stroke-width="2"/><text x="335" y="168">Login-Shell</text><text x="335" y="186" font-family="monospace" fill="#C4CAD9">echo $0 → -bash</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pfeil1051w)">
+<line x1="190" y1="64" x2="228" y2="64"/><line x1="400" y1="64" x2="438" y2="64"/><line x1="190" y1="174" x2="228" y2="174"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="196" y="56">Name,</text><text x="196" y="86">Passwort</text>
+<text x="196" y="166">Name,</text><text x="196" y="196">Passwort</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#E8EDF5">
+<text x="20" y="240">Aus jeder Shell heraus:</text>
+<text x="20" y="260"><tspan font-family="monospace" fill="#C9A24B">su - NAME</tspan>, <tspan font-family="monospace" fill="#C9A24B">sudo -i</tspan> → neue Login-Shell   ·   <tspan font-family="monospace" fill="#7FC8A9">bash</tspan>, <tspan font-family="monospace" fill="#7FC8A9">su NAME</tspan> → neue Nicht-Login-Shell   ·   <tspan font-family="monospace">exit</tspan> → zurück</text>
+</g>
+<text x="340" y="290" font-family="sans-serif" font-size="11" font-style="italic" text-anchor="middle" fill="#C4CAD9">gelb: Login-Shell · grün: Nicht-Login-Shell · grau: keine Shell</text>
+</svg>
+<figcaption>Die Login-Shell startet nach einer Anmeldung in Textform. Nach der grafischen Anmeldung startet keine Shell; die Terminalfenster kommen später, ohne neue Anmeldung.</figcaption>
+</figure>
+
+<p><strong>Grafisch.</strong> Du meldest dich im Formular an, die grafische Sitzung startet — ohne sichtbare Shell. Jedes Terminalfenster, das du danach öffnest, startet eine Bash ohne Anmeldung: eine <strong>Nicht-Login-Shell</strong>. Ihr Terminal heißt <code>pts/0</code>, <code>pts/1</code> … (pseudo terminal). Ihre Umgebung, etwa den <code>PATH</code>, erbt sie von der grafischen Sitzung; die hat ihn aus Voreinstellungen des Systems, nicht unbedingt aus deinem <code>~/.profile</code> (<a href="#path">PATH</a>). Welches Terminal du gerade benutzt, zeigt der Befehl <code>tty</code>, etwa <code>/dev/pts/0</code>.</p>
+<p><strong>In Textform.</strong> Mit Strg+Alt+F1 bis F6 erreichst du am PC sechs <strong>Textkonsolen</strong> (virtual consoles) <code>tty1</code> bis <code>tty6</code>. Dort fragt ein kleines Programm <code>login:</code> und das Passwort — das ist noch keine Shell. Erst danach startet die Bash, und sie ist eine <strong>Login-Shell</strong>. Sechs Konsolen gibt es aus der Zeit ohne grafische Oberfläche: So laufen mehrere Sitzungen nebeneinander, etwa auf einer als root, auf einer anderen als normales Konto. Dasselbe gilt für eine Anmeldung per SSH übers Netz: Das Terminal heißt dann zwar <code>pts/N</code>, die Bash ist aber eine Login-Shell, weil du dich angemeldet hast.</p>
+<p>Die dritte Art kennst du aus den Skripten: Eine Shell, die eine Datei oder einen einzelnen Befehl abarbeitet, ist <strong>nicht interaktiv</strong> und keine Login-Shell. Daraus ergeben sich drei Fälle:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Fall</th>
+<th>Beispiel</th>
+<th>liest</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>interaktive Login-Shell</td>
+<td>Textkonsole, SSH, <code>su -</code>, <code>sudo -i</code>, <code>bash -l</code></td>
+<td>Spur 1–5</td>
+<td></td>
+</tr>
+<tr>
+<td>interaktive Nicht-Login-Shell</td>
+<td>Terminalfenster der grafischen Oberfläche, <code>bash</code>, <code>su</code> ohne Strich</td>
+<td>Spur A–B</td>
+<td></td>
+</tr>
+<tr>
+<td>nicht interaktiv, kein Login</td>
+<td>ein Skript, <code>bash -c 'befehl'</code></td>
+<td>keine Startdatei</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="echo-0">Woran du es erkennst: <code>echo $0</code></h3>
+<p><code>$0</code> enthält den Namen, unter dem die Shell gestartet wurde. Das Programm, das eine Login-Shell startet (<code>login</code> auf der Textkonsole, SSH, <code>su -</code>, <code>sudo -i</code>), setzt einen <strong>Strich</strong> davor; die Bash erkennt daran, dass sie die Login-Dateien lesen soll. Bei <code>bash -l</code> sagt ihr stattdessen die Option, dass sie Login-Shell ist — darum fehlt dort der Strich.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td><code>echo $0</code></td>
+<td>Namen der laufenden Shell zeigen; <code>-bash</code> = als Login-Shell gestartet</td>
+<td><code>echo $0</code></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>bash -c 'befehl'</code></td>
+<td>neue Bash als Kind starten, die nur diesen Befehl ausführt und endet (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#umgebung">103.1 › Umgebungsvariablen</a>)</td>
+<td><code>bash -c 'echo $0'</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: Login-Shell oder nicht?</strong></p>
+<p>Wir fragen die laufende Shell und eine Kind-Shell nach ihrem Namen. Die Kästen dieses Texts laufen in einer Login-Shell, wie auf einer Textkonsole:</p>
+<!--lab unset -f command_not_found_handle-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $0</span></span>
+<span class="t-zeile t-aus">-bash</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -c 'echo $0'</span></span>
+<span class="t-zeile t-aus">bash</span></code></pre></div>
+<ul>
+<li><strong><code>-bash</code>:</strong> Die erste Shell ist eine Login-Shell.</li>
+<li><strong><code>bash</code>:</strong> Die zweite startet als Kind ohne Anmeldung.</li>
+<li><strong>In einem Terminalfenster der grafischen Oberfläche siehst du schon beim ersten <code>echo $0</code> nur <code>bash</code></strong> — dort startet ja keine Login-Shell.</li>
+</ul>
+<p>Auch nach <code>su -</code> zeigt <code>echo $0</code> <code>-bash</code>; <code>bash -l</code> macht eine Login-Shell, zeigt aber nur <code>bash</code>. Derselbe Strich steht in der Prozessliste: <code>ps aux</code> zeigt eine Login-Shell als <code>-bash</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#ps">103.5 › ps</a>).</p>
+<p><strong>Praxis 2: selbst ausprobieren</strong></p>
+<p>Diese Zeilen tippst du in einem Terminalfenster der grafischen Oberfläche; <code>exit</code> führt jeweils zurück:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span></div><pre><code class="language-bash">echo $0          # bash   – Terminalfenster: Nicht-Login-Shell
+sudo -i          # dein eigenes Passwort
+echo $0          # -bash  – Login-Shell als root
+exit
+su - BENUTZER    # Passwort von BENUTZER, also dein eigenes
+echo $0          # -bash  – Login-Shell als BENUTZER
+exit
+</code></pre></div>
+<p><code>bash -l</code> scheint dagegen nichts zu tun: Der Prompt sieht gleich aus, und <code>echo $0</code> zeigt <code>bash</code>. Trotzdem läuft jetzt eine neue Login-Shell, die <code>/etc/profile</code> und <code>~/.profile</code> gelesen hat. <code>echo $SHLVL</code> zeigt immerhin, dass eine neue Shell läuft: Die Zahl ist um eins gestiegen (<a href="#vordefiniert">Variablen, die schon da sind</a>) — das täte sie aber auch bei einem einfachen <code>bash</code>. Dass sie eine Login-Shell ist, beweist erst der Versuch mit <code>GELESEN</code> im Kapitel <a href="#startdateien">Startdateien</a>. <code>exit</code> führt zurück.</p>
+<p>Danach Strg+Alt+F3, anmelden, <code>echo $0</code>: <code>-bash</code>. Zurück zur grafischen Oberfläche geht es je nach System mit Strg+Alt+F1, F2 oder F7.</p>
+<h3 id="su-sudo">Als anderes Konto: <code>su</code> und <code>sudo</code></h3>
+<p>Zwei Befehle starten eine Shell als anderes Konto, meist als root. Sie unterscheiden sich darin, <strong>wessen Passwort</strong> sie verlangen:</p>
+<ul>
+<li><strong><code>su</code></strong> (substitute user) <strong>wechselt das Konto</strong>. Es fragt nach dem Passwort des <strong>Zielkontos</strong>: <code>su - ben</code> nach dem von ben, <code>su -</code> ohne Namen nach dem von root. Wie bei einem geliehenen Schlüssel brauchst du den Schlüssel des anderen.</li>
+<li><strong><code>sudo</code></strong> (superuser do) <strong>führt etwas im Auftrag aus</strong>. Es fragt nach <strong>deinem eigenen</strong> Passwort und prüft in einer Liste (<code>/etc/sudoers</code>), ob du das darfst; bei Debian dürfen es die Mitglieder der Gruppe <code>sudo</code>. Wie am Empfang: Du zeigst deinen eigenen Ausweis, und der Pförtner sieht nach, ob du auf der Liste stehst. Gedacht ist <code>sudo</code> für einzelne Befehle (<code>sudo apt update</code>); mit <code>-i</code> oder <code>-s</code> öffnet es eine ganze Shell.</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td><code>su - BENUTZER</code> (auch <code>su -l</code>, <code>su --login</code>)</td>
+<td>Login-Shell als BENUTZER, mit dessen Startdateien und Home-Verzeichnis; Passwort von BENUTZER</td>
+<td><code>su - ben</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>su BENUTZER</code></td>
+<td>Nicht-Login-Shell als BENUTZER; Umgebung und Arbeitsverzeichnis bleiben weitgehend die alten; Passwort von BENUTZER</td>
+<td><code>su ben</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>su -</code></td>
+<td>Login-Shell als root; Passwort von root</td>
+<td><code>su -</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sudo -i</code></td>
+<td>Login-Shell als root; dein eigenes Passwort</td>
+<td><code>sudo -i</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sudo -s</code></td>
+<td>Nicht-Login-Shell als root; dein eigenes Passwort</td>
+<td><code>sudo -s</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sudo -i befehl</code></td>
+<td>nur den Befehl in einer Login-Shell als root; diese Shell ist nicht interaktiv; dein eigenes Passwort</td>
+<td><code>sudo -i ls /root</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>sudo su -</code></td>
+<td><code>su -</code> als root aufgerufen: Login-Shell als root; dein eigenes Passwort</td>
+<td><code>sudo su -</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>bash -l</code> (lang <code>bash --login</code>)</td>
+<td>Login-Shell als du selbst, ohne Kontowechsel; kein Passwort</td>
+<td><code>bash -l</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Feinheiten von <code>su</code> und <code>sudo</code> behandelt Lernziel 110.1. Für die Startdateien zählt nur der Strich bzw. das <code>-i</code>: <strong>Login-Shell des Zielkontos, die dessen Login-Dateien liest.</strong></p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Login-Shell = Bash direkt nach einer Anmeldung in Textform (Konsole, SSH, <code>su -</code>, <code>sudo -i</code>): <code>echo $0</code> zeigt <code>-bash</code>. Terminalfenster = Nicht-Login-Shell: <code>bash</code>. <code>su</code> will das Passwort des Zielkontos, <code>sudo</code> dein eigenes.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei den Shell-Arten.</p>
+<ul>
+<li><strong>root ohne Passwort:</strong> Bleibt bei der Installation das root-Passwort leer, hat root gar kein Passwort. Dann funktioniert <code>su -</code> nie, und das erste Konto bekommt <code>sudo</code>-Rechte: Eine root-Shell holst du dir mit <code>sudo -i</code>.</li>
+<li><strong>„is not in the sudoers file“:</strong> Meldet <code>sudo</code> das, steht dein Konto nicht in der Gruppe <code>sudo</code>; dann bleibt nur <code>su -</code> mit dem root-Passwort.</li>
+<li><strong>Textkonsole in einer virtuellen Maschine:</strong> Oft fängt das Gastsystem auf dem Mac oder Windows die Tasten Strg+Alt+F… ab; dann schickst du sie über das Menü der VM-Software (in VMware Fusion: Virtuelle Maschine › Tasten senden), auf dem Mac kommt meist die Fn-Taste dazu.</li>
+</ul>
+</blockquote>
+
+<h2 id="startdateien" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Die Startdateien</span></h2>
+<p><strong>Wo wir stehen.</strong> Die Schritte 1–3, 5 und A–B im <a href="#gesamtbild">Gesamtbild</a>: welche Datei die Bash wann liest.</p>
+<p>Eine <strong>Startdatei</strong> ist ein gewöhnliches Shell-Skript — eine Textdatei mit Befehlen (<a href="a105_lt_02-einfache-skripte-schreiben.html#starten">105.2</a>) —, das die Bash beim Start selbst ausführt. Im Alltag änderst du fast nur zwei: <code>~/.profile</code> und <code>~/.bashrc</code>.</p>
+<p>Im Bild sind die Startdateien die Checklisten, nach denen die Shell deinen Arbeitsplatz einrichtet. Systemweite Dateien liegen in <code>/etc</code> und gelten für alle; persönliche liegen im Home-Verzeichnis und beginnen mit einem Punkt, sind also versteckt (<code>ls -a</code> zeigt sie, <a href="a103_lt_03-grundlegende-dateiverwaltung.html#ls">103.3 › ls</a>). Die Tilde <code>~</code> steht für dein Home-Verzeichnis: <code>~/.profile</code> ist <code>/home/BENUTZER/.profile</code>. Jedes Konto hat also seine eigenen persönlichen Startdateien, beim Anlegen aus <code>/etc/skel</code> kopiert (<a href="#skel">/etc/skel</a>).</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>Startdatei (startup file)</strong> enthält Befehle, die die Bash beim Start ausführt, bevor sie den ersten Prompt zeigt. Welche sie liest, hängt davon ab, ob sie eine Login-Shell und ob sie interaktiv ist.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/profile</code></td>
+<td><strong>Datei,</strong> systemweit; gelesen von der Login-Shell, Schritt 1; ändert nur root, besser eine Datei in <code>/etc/profile.d/</code></td>
+<td><code>sudo nano /etc/profile</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>~/.bash_profile</code>, <code>~/.bash_login</code>, <code>~/.profile</code></td>
+<td><strong>Dateien,</strong> persönlich; nur eine davon zählt; gelesen von der Login-Shell, Schritt 2; du änderst <code>~/.profile</code></td>
+<td><code>nano ~/.profile</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>~/.bashrc</code></td>
+<td><strong>Datei,</strong> persönlich; gelesen von jeder interaktiven Shell, Schritt B (und 3); für Aliase und Funktionen</td>
+<td><code>nano ~/.bashrc</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/bash.bashrc</code></td>
+<td><strong>Datei,</strong> systemweit (Debian); gelesen von jeder interaktiven Shell, Schritt A (und 1); ändert nur root</td>
+<td><code>sudo nano /etc/bash.bashrc</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>~/.bash_logout</code></td>
+<td><strong>Datei,</strong> persönlich; gelesen von der Login-Shell beim Verlassen, Schritt 5; selten geändert</td>
+<td><code>nano ~/.bash_logout</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: jede Startdatei meldet sich</strong></p>
+<p>Die Wirkung lässt sich sichtbar machen. Jede persönliche Startdatei bekommt am Ende eine Zeile, die ihren Namen an die Variable <code>GELESEN</code> hängt. Die Versuche hängen Zeilen an deine echten Startdateien. Mach vorher eine Sicherung — <code>cp ~/.profile ~/.profile.bak</code>, ebenso für <code>~/.bashrc</code> und <code>~/.bash_logout</code> — und spiele sie am Ende dieses Kapitels, nach dem Versuch zum Abmelden, mit <code>cp ~/.profile.bak ~/.profile</code> zurück. Oder probiere es mit einem Testkonto (<a href="#skel">/etc/skel</a>). Die einfachen Anführungszeichen sorgen dafür, dass die Zeile wörtlich in der Datei landet (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#quoting">103.1 › Quoting</a>); <code>&gt;&gt;</code> hängt an, statt zu überschreiben (<a href="a103_lt_04-streams-pipes-und-umleitungen.html#stdout-datei">103.4 › Umleiten</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'GELESEN=&quot;$GELESEN profile&quot;' &gt;&gt; ~/.profile</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'GELESEN=&quot;$GELESEN bashrc&quot;' &gt;&gt; ~/.bashrc</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">tail -n 1 ~/.profile ~/.bashrc</span></span>
+<span class="t-zeile t-aus">==&gt; /home/anna/.profile &lt;==</span>
+<span class="t-zeile t-aus">GELESEN=&quot;$GELESEN profile&quot;</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">==&gt; /home/anna/.bashrc &lt;==</span>
+<span class="t-zeile t-aus">GELESEN=&quot;$GELESEN bashrc&quot;</span></code></pre></div>
+<ul>
+<li><strong><code>==&gt; Datei &lt;==</code>:</strong> Mit zwei Dateien setzt <code>tail</code> vor jede Ausgabe eine solche Kopfzeile.</li>
+<li><strong>Darunter:</strong> die angehängte letzte Zeile der Datei.</li>
+</ul>
+<p><strong>Praxis 2: je eine Shell jeder Art</strong></p>
+<p>Jetzt startet je eine neue Shell jeder Art und zeigt, was sie gelesen hat. Drei Optionen der Bash steuern den Versuch:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bash -c 'befehl'</code></td>
+<td>nur diesen Befehl ausführen, dann enden</td>
+<td><code>bash -c 'echo $GELESEN'</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>bash -i</code></td>
+<td>interaktiv, auch wenn sie nur einen Befehl ausführt</td>
+<td><code>bash -i -c 'echo $GELESEN'</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>bash -l</code></td>
+<td>als Login-Shell</td>
+<td><code>bash -l -i -c 'echo $GELESEN'</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Warum <code>-i</code> beim Login-Versuch? Debians <code>~/.bashrc</code> beginnt mit einer Sperre: Ist die Shell nicht interaktiv, bricht die Datei sofort ab. Ohne <code>-i</code> käme die Bash nie bis zur angehängten letzten Zeile.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -l -i -c 'echo $GELESEN'</span></span>
+<span class="t-zeile t-aus">bashrc profile</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -i -c 'echo $GELESEN'</span></span>
+<span class="t-zeile t-aus">bashrc</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -c 'echo $GELESEN'</span></span></code></pre></div>
+<p>So liest du die Ausgabe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Shell</th>
+<th>Ausgabe</th>
+<th>warum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Login, interaktiv</td>
+<td><code>bashrc profile</code></td>
+<td>Login-Spur: <code>~/.profile</code> liest an einer Stelle <code>~/.bashrc</code> ein (Schritt 3), danach läuft ihre eigene letzte Zeile</td>
+</tr>
+<tr>
+<td>Nicht-Login, interaktiv</td>
+<td><code>bashrc</code></td>
+<td>Spur A–B: nur <code>~/.bashrc</code></td>
+</tr>
+<tr>
+<td>nicht interaktiv</td>
+<td>eine leere Zeile (im Kasten nicht zu sehen)</td>
+<td>ein Befehl wie im Skript liest keine Startdatei</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="login">Die Login-Shell: <code>/etc/profile</code> und die erste von drei Dateien</h3>
+<p>Eine Login-Shell liest zuerst <strong><code>/etc/profile</code></strong> (Schritt 1). Bei Debian setzt sie den <code>PATH</code> und liest zwei Dinge ein: jede Datei <code>/etc/profile.d/*.sh</code> und, für die Bash, <code>/etc/bash.bashrc</code>. Pakete und Administratoren legen eigene systemweite Einstellungen als Datei in <strong><code>/etc/profile.d/</code></strong> ab, statt <code>/etc/profile</code> selbst zu ändern: Ein Paket-Update kann <code>/etc/profile</code> durch eine neue Fassung ersetzen, eigene Dateien in <code>/etc/profile.d/</code> bleiben.</p>
+<p>Danach sucht sie <strong>eine</strong> persönliche Datei, in dieser Reihenfolge (Schritt 2):</p>
+<ol>
+<li><code>~/.bash_profile</code></li>
+<li><code>~/.bash_login</code></li>
+<li><code>~/.profile</code></li>
+</ol>
+<p>Sie liest die <strong>erste, die es gibt</strong>, und hört dann auf. Debian legt für neue Konten nur <code>~/.profile</code> an.</p>
+<p><strong>Praxis 3: zusätzlich <code>~/.bash_profile</code></strong></p>
+<p>Was passiert, wenn jemand zusätzlich <code>~/.bash_profile</code> anlegt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'GELESEN=&quot;$GELESEN bash_profile&quot;' &gt; ~/.bash_profile</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -l -i -c 'echo $GELESEN'</span></span>
+<span class="t-zeile t-aus">bash_profile</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">rm ~/.bash_profile</span></span></code></pre></div>
+<ul>
+<li><strong>Nur noch <code>bash_profile</code>:</strong> Die Bash fand <code>~/.bash_profile</code> zuerst und hat <code>~/.profile</code> übergangen — und damit auch <code>~/.bashrc</code>, das sonst <code>~/.profile</code> einliest. Aliase aus <code>~/.bashrc</code> fehlen dann in der Login-Shell.</li>
+<li><strong>Soll beides gelten,</strong> liest <code>~/.bash_profile</code> die andere Datei selbst ein: Zeile <code>. ~/.profile</code> (<a href="#source">source</a>). Wer <code>~/.bash_profile</code> anlegt, schaltet <code>~/.profile</code> sonst ab.</li>
+</ul>
+<p><strong>Praxis 4: wo <code>~/.profile</code> die <code>~/.bashrc</code> einliest</strong></p>
+<p>Dass Aliase aus <code>~/.bashrc</code> überhaupt in der Login-Shell gelten, liegt an Schritt 3: Debians <code>~/.profile</code> liest <code>~/.bashrc</code> ausdrücklich ein. So steht es in der Vorlage, in den Zeilen 11 bis 17 (bei dir können die Nummern abweichen; <code>grep -n bashrc ~/.profile</code> findet die Stelle, <a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html#grep">103.7 › grep</a>). <code>head -n 17</code> nimmt die ersten 17 Zeilen, <code>tail -n 7</code> davon die letzten sieben (<a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html#head-tail">103.2 › head, tail</a>, Pipe: <a href="a103_lt_04-streams-pipes-und-umleitungen.html#die-pipe">103.4 › Pipes</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">head -n 17 ~/.profile | tail -n 7</span></span>
+<span class="t-zeile t-aus"># if running bash</span>
+<span class="t-zeile t-aus">if [ -n &quot;$BASH_VERSION&quot; ]; then</span>
+<span class="t-zeile t-aus">    # include .bashrc if it exists</span>
+<span class="t-zeile t-aus">    if [ -f &quot;$HOME/.bashrc&quot; ]; then</span>
+<span class="t-zeile t-aus">    . &quot;$HOME/.bashrc&quot;</span>
+<span class="t-zeile t-aus">    fi</span>
+<span class="t-zeile t-aus">fi</span></code></pre></div>
+<ul>
+<li><strong>Gelesen:</strong> „Läuft eine Bash (<code>$BASH_VERSION</code> ist nicht leer) und gibt es <code>~/.bashrc</code>, dann lies sie ein.“ Die Zeichen <code>[ … ]</code> sind ein Test aus <a href="a105_lt_02-einfache-skripte-schreiben.html#test">105.2 › test</a>; hier genügt die Bedeutung.</li>
+</ul>
+<h3 id="nicht-login">Die Nicht-Login-Shell: <code>/etc/bash.bashrc</code> und <code>~/.bashrc</code></h3>
+<p>Eine interaktive Shell, die keine Login-Shell ist, liest zwei Dateien: zuerst <strong><code>/etc/bash.bashrc</code></strong> (Schritt A), dann <strong><code>~/.bashrc</code></strong> (Schritt B). Sie liest weder <code>/etc/profile</code> noch <code>~/.profile</code>.</p>
+<p>Warum der Unterschied? Ein Kindprozess bekommt beim Start nur die <strong>Umgebung</strong>, also die exportierten Variablen. Aliase und Funktionen gehören zur laufenden Shell selbst; jede neue Shell muss sie aus <code>~/.bashrc</code> neu lesen.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>wird an Kind-Shells vererbt?</th>
+<th>gehört nach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>exportierte Variable, etwa <code>PATH</code></td>
+<td>ja, über die Umgebung</td>
+<td><code>~/.profile</code> (einmal beim Login genügt; grafische Terminalfenster bekommen sie nur, wenn die Anmeldung <code>~/.profile</code> liest, <a href="#path">PATH</a>)</td>
+</tr>
+<tr>
+<td>Alias, Funktion, Prompt <code>PS1</code></td>
+<td>nein</td>
+<td><code>~/.bashrc</code> (jede Shell setzt sie neu)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="logout">Abmelden: <code>~/.bash_logout</code></h3>
+<p>Wenn eine Login-Shell endet, liest sie <strong><code>~/.bash_logout</code></strong> (Schritt 5). Debians Vorlage leert dort den Bildschirm der Textkonsole, damit der Nächste nichts sieht.</p>
+<p><strong>Praxis 5: der Gruß beim Verlassen</strong></p>
+<p>Mit einer eigenen Zeile wird es sichtbar:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'echo &quot;Tschüss, $USER&quot;' &gt;&gt; ~/.bash_logout</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -l -c 'exit'</span></span>
+<span class="t-zeile t-aus">Tschüss, anna</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -c 'exit'</span></span></code></pre></div>
+<ul>
+<li><strong><code>Tschüss, anna</code>:</strong> Die Login-Shell grüßt beim Verlassen, die Nicht-Login-Shell nicht.</li>
+<li><strong>Ausgelöst</strong> wird <code>~/.bash_logout</code> durch das Verlassen: am Bildschirm mit <code>exit</code> oder Strg+D in der Login-Shell. Ein Terminalfenster zu schließen, das keine Login-Shell ist, liest die Datei nicht.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Login: <code>/etc/profile</code>, dann die erste von <code>~/.bash_profile</code>, <code>~/.bash_login</code>, <code>~/.profile</code>. Jede interaktive Shell: <code>/etc/bash.bashrc</code>, <code>~/.bashrc</code>. Variablen nach <code>~/.profile</code>, Aliase und Funktionen nach <code>~/.bashrc</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei den Startdateien.</p>
+<ul>
+<li><strong>Red Hat und die Versuche:</strong> Die Versuche oben sind für Debian gebaut. Bei Red Hat gibt es <code>~/.bash_profile</code> schon, <code>~/.profile</code> wird dort nie gelesen: Häng die <code>profile</code>-Zeile dort an <code>~/.bash_profile</code> an, und lass den Versuch mit <code>~/.bash_profile</code> aus — er würde die Datei löschen.</li>
+</ul>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian und Ubuntu: systemweit <code>/etc/bash.bashrc</code> (openSUSE ebenso); die Vorlage für neue Konten enthält <code>.profile</code>, <code>.bashrc</code>, <code>.bash_logout</code>. Red Hat, Rocky, Fedora: systemweit <strong><code>/etc/bashrc</code></strong>; die Vorlage enthält <strong><code>.bash_profile</code></strong> statt <code>.profile</code>, und <code>~/.bash_profile</code> liest <code>~/.bashrc</code> ein, <code>~/.bashrc</code> wiederum <code>/etc/bashrc</code>. Die Kette ist dieselbe, nur die Namen weichen ab.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="die-startdateien-ergaenzung">Die Startdateien <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Option oder Variable</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>bash --noprofile</code></div><div class="legende-text">Login-Shell ohne <code>/etc/profile</code> und die persönlichen Login-Dateien <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>bash --norc</code></div><div class="legende-text">interaktive Shell ohne <code>~/.bashrc</code> (bei Debian auch ohne <code>/etc/bash.bashrc</code>) <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>bash --rcfile DATEI</code></div><div class="legende-text">statt <code>~/.bashrc</code> eine andere Datei lesen <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>BASH_ENV</code></div><div class="legende-text">Name einer Datei, die eine <strong>nicht interaktive</strong> Bash vor dem Skript liest <span class="merker-erg">Ergänzung</span></div></div></div>
+</section><h2 id="source" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Startdateien neu einlesen: <code>source</code> und <code>.</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt 4 im <a href="#gesamtbild">Gesamtbild</a>: Du arbeitest schon und hast eine Startdatei geändert.</p>
+<p>Eine Änderung an <code>~/.bashrc</code> wirkt erst in der <strong>nächsten</strong> Shell. Mit <strong><code>source</code></strong> liest du die Datei sofort in der laufenden Shell neu ein.</p>
+<p>Die laufende Shell hat die Datei beim Start gelesen und schaut nicht wieder hinein. Im Bild arbeitet <code>source</code> die Checkliste jetzt noch einmal ab, an deinem jetzigen Arbeitsplatz. Ein Skript dagegen läuft in einer eigenen Kind-Shell, wie ein Bote mit einem Auftrag: Was es einstellt, verschwindet mit ihm.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>source DATEI</code></strong> führt die Befehle einer Datei in der <strong>laufenden</strong> Shell aus, so als hättest du sie getippt. Der Punkt <code>. DATEI</code> ist dieselbe Anweisung in kurzer, älterer Schreibweise.</p>
+</blockquote>
+<p>Zwei Schreibweisen, ein Befehl:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source DATEI</code></td>
+<td>gut lesbar, in der Bash</td>
+<td><code>source ~/.bashrc</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>. DATEI</code></td>
+<td>kurz; geht auch in einfachen Shells ohne <code>source</code>, etwa <code>sh</code> (bei Debian <code>dash</code>), steht deshalb in den Vorlagen</td>
+<td><code>. ~/.bashrc</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: Ausführen gegen Einlesen</strong></p>
+<p>Den Unterschied zum <strong>Ausführen</strong> zeigt eine kleine Datei, die nur eine Variable setzt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'ORT=Berlin' &gt; ort.sh</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash ort.sh; echo &quot;ORT: $ORT&quot;</span></span>
+<span class="t-zeile t-aus">ORT: </span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">source ort.sh; echo &quot;ORT: $ORT&quot;</span></span>
+<span class="t-zeile t-aus">ORT: Berlin</span></code></pre></div>
+<ul>
+<li><strong><code>ORT:</code> leer nach <code>bash ort.sh</code>:</strong> <code>bash ort.sh</code> startet eine <strong>Kind-Shell</strong> (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#umgebung">103.1 › Kindprozess</a>). Sie setzt <code>ORT</code> und endet; mit ihr verschwindet die Variable.</li>
+<li><strong><code>ORT: Berlin</code> nach <code>source ort.sh</code>:</strong> <code>source ort.sh</code> liest dieselbe Zeile in <strong>dieser</strong> Shell; <code>ORT</code> bleibt.</li>
+</ul>
+<p><strong>Praxis 2: dasselbe mit dem Punkt</strong></p>
+<p>Mit dem Punkt geht es genauso. Zwischen Punkt und Dateiname steht ein Leerzeichen — <code>./ort.sh</code> wäre etwas anderes, nämlich das Ausführen einer Datei im aktuellen Verzeichnis — in einer Kind-Shell, und nur mit Ausführrecht (<a href="a104_lt_05-dateiberechtigungen-und-eigentum-verwalten.html#chmod">104.5 › chmod</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">unset ORT</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">. ort.sh; echo &quot;ORT: $ORT&quot;</span></span>
+<span class="t-zeile t-aus">ORT: Berlin</span></code></pre></div>
+<ul>
+<li><strong><code>ORT: Berlin</code>:</strong> Der Punkt wirkt genau wie <code>source</code>.</li>
+</ul>
+<p><strong>Handgriffe</strong> nach einer Änderung an einer Startdatei:</p>
+<ol>
+<li>Datei mit dem Editor ändern, etwa <code>nano ~/.bashrc</code> (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#nano">103.8 › nano</a>); Dateien unter <code>/etc</code> mit <code>sudo nano /etc/…</code>.</li>
+<li><code>source ~/.bashrc</code> tippen — die Änderung gilt sofort in dieser Shell.</li>
+<li>Andere offene Fenster bekommen sie erst nach <code>source</code> oder beim nächsten Öffnen. Eine Änderung an <code>~/.profile</code> wirkt nach der nächsten Anmeldung auf der Textkonsole oder per SSH; ob grafische Terminalfenster sie bekommen, steht im Kapitel <a href="#path">PATH</a>.</li>
+</ol>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>source datei</code> = <code>. datei</code> = in dieser Shell. <code>bash datei</code> = in einer Kind-Shell, Einstellungen danach weg.</p>
+</blockquote>
+<h2 id="variablen" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Variablen dauerhaft setzen</span></h2>
+<p><strong>Wo wir stehen.</strong> Was in den Schritten 1–3 und A–B gelesen wird: Variablen, die jede neue Shell haben soll.</p>
+<p>Eine Variable gilt <strong>dauerhaft</strong>, wenn eine Startdatei sie bei jedem Start setzt. Neu ist hier nur das: Was die Shell bei jedem Start setzen soll, schreibst du als Zeile in eine Startdatei.</p>
+<p>Wie Variablen funktionieren, steht in <a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#variablen">103.1 › Variablen</a> und <a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#umgebung">103.1 › Umgebungsvariablen</a>. Im Bild: Statt die Einstellung jeden Morgen von Hand vorzunehmen, schreibst du sie auf die Checkliste. Hier die Kurzfassung der vier Befehle aus dem Lernziel, mit ihren Begleitern:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NAME=wert</code></td>
+<td>legt eine <strong>Shell-Variable</strong> an, nur für diese Shell</td>
+<td><code>EDITOR=nano</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>export NAME</code> bzw. <code>export NAME=wert</code></td>
+<td>macht sie zur <strong>Umgebungsvariablen</strong>: Kindprozesse bekommen eine Kopie</td>
+<td><code>export EDITOR=nano</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td>zeigt die Umgebung, also nur die exportierten Variablen; <code>env NAME=wert befehl</code> startet einen Befehl mit geänderter Umgebung</td>
+<td><code>env</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>zeigt <strong>alle</strong> Variablen der Shell, auch die nicht exportierten, und die Funktionen</td>
+<td><code>set</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unset NAME</code></td>
+<td>löscht die Variable</td>
+<td><code>unset EDITOR</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>printenv NAME</code></td>
+<td>zeigt den Wert einer Umgebungsvariablen</td>
+<td><code>printenv EDITOR</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>PS1</code></td>
+<td>legt den Prompt fest, etwa <code>BENUTZER@RECHNER:~$</code>; nicht exportiert, gehört deshalb nach <code>~/.bashrc</code></td>
+<td><code>PS1='$ '</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Wohin eine Zeile gehört, hängt davon ab, für wen und wann sie gelten soll:</p>
+<div class="legende"><div class="legende-kopf"><span>Wer soll sie haben?</span><span>Datei</span></div><div class="legende-zeile"><div class="legende-ding">nur du, ab der Anmeldung (exportierte Variablen)</div><div class="legende-text"><code>~/.profile</code> (bzw. <code>~/.bash_profile</code>)</div></div><div class="legende-zeile"><div class="legende-ding">nur du, in jeder interaktiven Shell (Aliase, Funktionen, <code>PS1</code>)</div><div class="legende-text"><code>~/.bashrc</code></div></div><div class="legende-zeile"><div class="legende-ding">alle Konten</div><div class="legende-text"><code>/etc/profile</code></div></div><div class="legende-zeile plus-zeile"><div class="legende-ding">alle Konten, sauberer</div><div class="legende-text">eine eigene Datei in <code>/etc/profile.d/</code>, etwa <code>/etc/profile.d/firma.sh</code> <span class="merker-plus">Plus</span></div></div><div class="legende-zeile"><div class="legende-ding">alle Konten, jede interaktive Shell</div><div class="legende-text"><code>/etc/bash.bashrc</code> (Red Hat: <code>/etc/bashrc</code>)</div></div></div>
+<p><strong>Praxis 1: <code>EDITOR</code> dauerhaft setzen</strong></p>
+<p>Programme wie <code>crontab -e</code> fragen die Variable <code>EDITOR</code>, welchen Editor sie öffnen sollen (<a href="a103_lt_08-grundlegende-dateibearbeitung.html#andere-editoren">103.8 › Standardeditor</a>). Wir schreiben sie in <code>~/.profile</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo 'export EDITOR=nano' &gt;&gt; ~/.profile</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;jetzt: $EDITOR&quot;</span></span>
+<span class="t-zeile t-aus">jetzt: </span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -l -c 'echo &quot;neue Login-Shell: $EDITOR&quot;'</span></span>
+<span class="t-zeile t-aus">neue Login-Shell: nano</span></code></pre></div>
+<ul>
+<li><strong><code>jetzt:</code> leer:</strong> Die laufende Shell kennt <code>EDITOR</code> noch nicht; sie hat <code>~/.profile</code> vor der Änderung gelesen.</li>
+<li><strong><code>neue Login-Shell: nano</code>:</strong> Jede neue Login-Shell setzt den Wert. Weil die Variable exportiert ist, erben ihn alle Programme, die aus dieser Login-Shell starten.</li>
+<li><strong>Grafische Terminalfenster</strong> bekommen ihn nur, wenn die grafische Anmeldung <code>~/.profile</code> liest — das ist nicht überall so (<a href="#path">PATH</a>).</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Dauerhaft heißt: als Zeile in eine Startdatei. Exportierte Variablen nach <code>~/.profile</code>, für alle nach <code>/etc/profile.d/</code>. Wirksam ab der nächsten Shell oder nach <code>source</code>.</p>
+</blockquote>
+<h3 id="vordefiniert">Variablen, die schon da sind</h3>
+<p>Viele Variablen setzen das System oder die Bash selbst, beim Start oder laufend; die Startdateien ändern einige davon. Ihre Namen sind großgeschrieben. Eigene Variablen dürfen Buchstaben, Ziffern und den Unterstrich <code>_</code> enthalten, aber nicht mit einer Ziffer beginnen: <code>ziel_2</code> geht, <code>2ziel</code> nicht.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td><code>$HOME</code> · <code>$USER</code> · <code>$SHELL</code></td>
+<td>Home-Verzeichnis · Kontoname · Shell beim Anmelden (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#variablen">103.1 › Variablen</a>)</td>
+<td><code>echo $HOME</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$PWD</code></td>
+<td>das aktuelle Arbeitsverzeichnis</td>
+<td><code>echo $PWD</code></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>$PATH</code></td>
+<td>Suchpfad für Befehle (<a href="#path">PATH</a>)</td>
+<td><code>echo $PATH</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$PS1</code></td>
+<td>der Prompt (<a href="#variablen">oben</a>)</td>
+<td><code>echo $PS1</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$HOSTNAME</code> · <code>$HOSTTYPE</code> · <code>$OSTYPE</code></td>
+<td>Name des Rechners · Prozessorarchitektur · Art des Systems (<code>linux-gnu</code>)</td>
+<td><code>echo $HOSTNAME</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$SHLVL</code></td>
+<td>Verschachtelungstiefe der Shells</td>
+<td><code>echo $SHLVL</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$LANG</code></td>
+<td>Sprache und Zeichensatz, etwa <code>de_DE.UTF-8</code> (<a href="a107_lt_03-lokalisierung-und-internationalisierung.html#locale">107.3 › Locale</a>)</td>
+<td><code>echo $LANG</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$DISPLAY</code></td>
+<td>Bildschirm der grafischen Oberfläche, etwa <code>:0</code> (Lernziel 106.1)</td>
+<td><code>echo $DISPLAY</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$MAIL</code> · <code>$MAILCHECK</code></td>
+<td>Postfach des Kontos, etwa <code>/var/mail/BENUTZER</code> · wie oft die Bash dort nach neuer Post schaut, in Sekunden</td>
+<td><code>echo $MAIL</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$HISTFILE</code> · <code>$HISTSIZE</code> · <code>$HISTFILESIZE</code></td>
+<td>Verlaufsdatei · Einträge im Speicher · Zeilen in der Datei (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#bash-history">103.1 › Verlauf</a>)</td>
+<td><code>echo $HISTSIZE</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$HISTCONTROL</code></td>
+<td>was nicht in den Verlauf kommt: <code>ignorespace</code>, <code>ignoredups</code>, <code>ignoreboth</code></td>
+<td><code>echo $HISTCONTROL</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>$LD_LIBRARY_PATH</code></td>
+<td>zusätzliche Orte für Bibliotheken (<a href="a102_lt_03-shared-libraries-verwalten.html">102.3</a>)</td>
+<td><code>echo $LD_LIBRARY_PATH</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 2: Variablen, die schon da sind</strong></p>
+<p>Wir lassen uns einige davon zeigen und starten eine Kind-Shell:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;$USER auf $HOSTNAME ($HOSTTYPE, $OSTYPE)&quot;</span></span>
+<span class="t-zeile t-aus">anna auf pc (aarch64, linux-gnu)</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo &quot;Ebene $SHLVL in $PWD&quot;</span></span>
+<span class="t-zeile t-aus">Ebene 1 in /home/anna/lerntext105</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">bash -c 'echo &quot;Ebene $SHLVL&quot;'</span></span>
+<span class="t-zeile t-aus">Ebene 2</span></code></pre></div>
+<ul>
+<li><strong><code>anna auf pc (aarch64, linux-gnu)</code>:</strong> Kontoname, Rechnername, Prozessorarchitektur und Art des Systems.</li>
+<li><strong><code>Ebene 1</code> · <code>Ebene 2</code>:</strong> <code>SHLVL</code> zählt, wie tief Shells ineinander gestartet sind: Die Kind-Shell meldet eine Ebene mehr.</li>
+</ul>
+<p>Wer eine davon dauerhaft ändert, etwa <code>HISTSIZE=5000</code>, schreibt die Zeile in <code>~/.bashrc</code> — obwohl Variablen sonst nach <code>~/.profile</code> gehören. Der Grund: <code>HISTSIZE</code> wird nicht exportiert, also nicht an Kind-Shells vererbt, und Terminalfenster lesen <code>~/.profile</code> nicht — dort käme der Wert nie an. Debians <code>~/.bashrc</code> setzt außerdem selbst <code>HISTSIZE=1000</code>; dort ändert man ihn direkt. Faustregel: exportierte Variablen nach <code>~/.profile</code>, Einstellungen nur für die Bash (<code>PS1</code>, <code>HIST…</code>) nach <code>~/.bashrc</code>. Eigene Variablen schreibt man meist klein, damit sie nicht mit denen des Systems zusammenstoßen.</p>
+<h3 id="path">Den Suchpfad erweitern: <code>PATH</code></h3>
+<p><strong><code>PATH</code></strong> ist die Liste der Verzeichnisse, in denen die Shell Befehle sucht, von links nach rechts (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#path">103.1 › PATH</a>). Eigene Programme und Skripte legt man üblicherweise in <strong><code>~/bin</code></strong> ab.</p>
+<p>Damit die Shell sie ohne Pfad findet, muss <code>~/bin</code> in den <code>PATH</code>. Die Shell geht die Liste der Reihe nach durch und startet den ersten Treffer. Darum entscheidet die Stelle, an der ein Verzeichnis steht: Vorn gewinnt es gegen gleichnamige Systembefehle, hinten verliert es. Eine Zuweisung am Prompt gilt nur in dieser Shell; dauerhaft gehört sie auf die Checkliste der Login-Shell, nach <code>~/.profile</code>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PATH="$PATH:$HOME/bin"</code></td>
+<td><code>~/bin</code> <strong>hinten</strong>: wird zuletzt durchsucht; ein gleichnamiger Systembefehl gewinnt</td>
+<td><code>/usr/bin/ls</code> gewinnt vor <code>~/bin/ls</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>PATH="$HOME/bin:$PATH"</code></td>
+<td><code>~/bin</code> <strong>vorn</strong>: gewinnt vor den Systembefehlen</td>
+<td><code>~/bin/ls</code> gewinnt vor <code>/usr/bin/ls</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>PATH="$HOME/bin"</code></td>
+<td><strong>falsch</strong>: ersetzt die ganze Liste; danach findet die Shell <code>ls</code> &amp; Co. nicht mehr</td>
+<td>danach: <code>ls</code> → command not found</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: ein eigenes Programm in <code>~/bin</code></strong></p>
+<p>Im Beispiel ist <code>heute</code> eine Kopie des Programms <code>date</code> in <code>~/bin</code> (<code>cp</code>: <a href="a103_lt_03-grundlegende-dateiverwaltung.html#cp">103.3 › cp</a>):</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkdir ~/bin; cp /usr/bin/date ~/bin/heute</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">heute</span></span>
+<span class="t-zeile t-aus">-bash: heute: command not found</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">PATH=&quot;$PATH:$HOME/bin&quot;</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">heute</span></span>
+<span class="t-zeile t-aus">Tue Dec  1 18:32:24 CET 2026</span></code></pre></div>
+<ul>
+<li><strong><code>command not found</code>:</strong> Erst findet die Shell <code>heute</code> nicht: <code>~/bin</code> fehlt im <code>PATH</code>. Die Meldung beginnt mit <code>-bash</code>, dem Namen dieser Login-Shell.</li>
+<li><strong>Die Zuweisung</strong> hängt <code>:$HOME/bin</code> an den <strong>alten</strong> Wert an — <code>$PATH</code> rechts vom Gleichheitszeichen setzt die bisherige Liste ein.</li>
+<li><strong>Danach läuft <code>heute</code>.</strong> Ein <code>export</code> ist nicht nötig: <code>PATH</code> ist schon exportiert, und eine neue Zuweisung behält das bei.</li>
+</ul>
+<p><strong>Praxis 2: die Zeile in Debians <code>~/.profile</code></strong></p>
+<p>Die Zuweisung gilt nur in dieser Shell. Dauerhaft muss sie in <code>~/.profile</code>. Debians Vorlage hat das schon eingebaut:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">head -n 22 ~/.profile | tail -n 4</span></span>
+<span class="t-zeile t-aus"># set PATH so it includes user's private bin if it exists</span>
+<span class="t-zeile t-aus">if [ -d &quot;$HOME/bin&quot; ] ; then</span>
+<span class="t-zeile t-aus">    PATH=&quot;$HOME/bin:$PATH&quot;</span>
+<span class="t-zeile t-aus">fi</span></code></pre></div>
+<ul>
+<li><strong>Gelesen:</strong> „Gibt es das Verzeichnis <code>~/bin</code> (<code>-d</code>), dann setze es <strong>vorn</strong> in den <code>PATH</code>.“ Gezeigt sind die Zeilen 19 bis 22.</li>
+<li><strong>Nur beim Login:</strong> Die Zeile läuft nur beim Login. Wer <code>~/bin</code> erst nachträglich anlegt, muss sich deshalb neu anmelden — oder <code>source ~/.profile</code> tippen.</li>
+</ul>
+<p><strong>Und das Terminalfenster?</strong> Es ist eine Nicht-Login-Shell und liest nur <code>/etc/bash.bashrc</code> und <code>~/.bashrc</code>, <strong>nicht</strong> <code>~/.profile</code>. Seinen <code>PATH</code> erbt es von der grafischen Sitzung. Ob die bei der Anmeldung <code>~/.profile</code> liest, hängt von Oberfläche und Anmeldeprogramm ab; manche tun es, andere nicht. Bei Debian 13 mit der Standardoberfläche tut es die Anmeldung nicht: Dort kennt ein Terminalfenster <code>heute</code> deshalb auch nach einem Neustart nicht, eine Login-Shell (<code>bash -l</code>, Textkonsole, SSH) schon. Drei Auswege:</p>
+<ol>
+<li>In der Einstellung des Terminalprogramms „Befehl als Login-Shell ausführen“ (run command as a login shell) einschalten. Dann ist jedes Fenster eine Login-Shell und liest <code>~/.profile</code>.</li>
+<li>Die Zeile in <code>~/.bashrc</code> schreiben, mit einer Sperre gegen doppelte Einträge — sonst hängt jede Kind-Shell <code>~/bin</code> noch einmal an. Die Sperre ist ein <code>case</code> aus <a href="a105_lt_02-einfache-skripte-schreiben.html#case">105.2 › case</a>: <code>case ":$PATH:" in *":$HOME/bin:"*) ;; *) PATH="$HOME/bin:$PATH" ;; esac</code>.</li>
+<li>In einem einzelnen Fenster sofort: <code>source ~/.profile</code>.</li>
+</ol>
+<p>Am einfachsten ist der erste Weg: Er ändert keine Datei, und jedes Fenster verhält sich wie nach einer Anmeldung.</p>
+<p>Für die Prüfung bleibt die Antwort: Der Suchpfad gehört nach <code>~/.profile</code> (für alle: <code>/etc/profile</code> bzw. <code>/etc/profile.d/</code>), gelesen von Login-Shells.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>PATH="$PATH:$HOME/bin"</code> — nie ohne <code>$PATH</code>. Vorn gewinnt. Dauerhaft in <code>~/.profile</code>. Kein <code>.</code> im <code>PATH</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle beim Suchpfad.</p>
+<ul>
+<li><strong>Kein <code>.</code> im <code>PATH</code>:</strong> Das aktuelle Verzeichnis <code>.</code> gehört <strong>nicht</strong> in den <code>PATH</code>, schon gar nicht vorn. Sonst startet ein Programm, das jemand unter einem bekannten Namen wie <code>ls</code> in ein Verzeichnis legt, sobald du dort <code>ls</code> tippst. Programme im aktuellen Verzeichnis startest du ausdrücklich mit <code>./name</code>.</li>
+</ul>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p> Debian setzt den Grund-<code>PATH</code> in <code>/etc/profile</code>, für root mit den <code>sbin</code>-Verzeichnissen. Red Hat setzt ihn über <code>/etc/profile</code>; <code>~/.bashrc</code> setzt dort <code>~/.local/bin</code> und <code>~/bin</code> mit einer <code>if</code>-Abfrage <strong>vor</strong> den <code>PATH</code>.</p>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="variablen-ergaenzung">Variablen <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Befehl oder Variable</span><span>Wirkung</span></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>export -n NAME</code></div><div class="legende-text">Export zurücknehmen; die Variable bleibt als Shell-Variable <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>declare -x NAME</code></div><div class="legende-text">dasselbe wie <code>export NAME</code> <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>readonly NAME</code>, <code>readonly -p</code></div><div class="legende-text">Variable schreibschützen, geschützte auflisten <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>\u</code>, <code>\h</code>, <code>\w</code> in <code>PS1</code></div><div class="legende-text">Benutzername, Rechner, Arbeitsverzeichnis im Prompt <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>PS2</code></div><div class="legende-text">Folgeprompt <code>&gt;</code>, wenn ein Befehl über mehrere Zeilen geht <span class="merker-erg">Ergänzung</span></div></div><div class="legende-zeile erg-stoff erg-zeile"><div class="legende-ding"><code>PS3</code>, <code>PS4</code></div><div class="legende-text">Prompt von <code>select</code> bzw. für die Ablaufverfolgung <code>set -x</code> <span class="merker-erg">Ergänzung</span></div></div></div>
+</section><h2 id="alias" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Abkürzungen: <code>alias</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Was in Schritt B im <a href="#gesamtbild">Gesamtbild</a> gelesen wird: <code>~/.bashrc</code> ist der Ort für Aliase.</p>
+<p>Ein <strong>Alias</strong> ist eine Kurzwahltaste: Ein kurzes Wort steht für einen längeren Befehl.</p>
+<p>Tippst du das Wort als ersten Begriff einer Zeile, ersetzt die Shell es, bevor sie den Befehl sucht. Ein Alias gehört zur laufenden Shell, wie ein Zettel an deinem Arbeitsplatz. Eine neue Shell kennt ihn nur, wenn ihre Checkliste ihn wieder anlegt — darum stehen Aliase in <code>~/.bashrc</code>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Ein <strong>Alias (alias)</strong> ist ein Name, den die Shell durch einen Text ersetzt, wenn er als Befehl am Anfang einer Zeile steht. <strong><code>alias name='befehl'</code></strong> legt ihn an, <strong><code>unalias name</code></strong> entfernt ihn.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alias name='befehl'</code></td>
+<td>Alias anlegen; gilt nur in dieser Shell</td>
+<td><code>alias lsa='ls -a'</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>alias</code></td>
+<td>alle Aliase auflisten</td>
+<td><code>alias</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>alias name</code></td>
+<td>einen Alias zeigen</td>
+<td><code>alias lsa</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unalias name</code></td>
+<td>Alias entfernen</td>
+<td><code>unalias lsa</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>\name</code></td>
+<td>den Befehl <strong>ohne</strong> Alias aufrufen</td>
+<td><code>\uname</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>mehrere Befehle, getrennt durch <code>;</code></td>
+<td>ein Alias darf mehrere Befehle enthalten</td>
+<td><code>alias status='uptime; df -h /'</code> — Laufzeit des Systems, dann freier Platz auf <code>/</code> (<a href="a104_lt_02-die-integritaet-von-dateisystemen-sichern.html">104.2</a>)</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>Alias im Alias</td>
+<td>ein Alias darf einen anderen Alias benutzen</td>
+<td><code>alias lsa='ls -a'</code>, dann <code>alias lsal='lsa -l'</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: einen Alias anlegen</strong></p>
+<p>Wir legen <code>lsa</code> an, rufen ihn auf und fragen <code>type</code>, was das Wort jetzt ist:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">alias lsa='ls -a'</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsa</span></span>
+<span class="t-zeile t-aus">.  ..  ort.sh</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">type lsa</span></span>
+<span class="t-zeile t-aus">lsa is aliased to `ls -a'</span></code></pre></div>
+<ul>
+<li><strong><code>.  ..  ort.sh</code>:</strong> <code>lsa</code> wird zu <code>ls -a</code> und zeigt auch die versteckten Einträge.</li>
+<li><strong><code>lsa is aliased to …</code>:</strong> Was ein Wort gerade ist, verrät <code>type</code> (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#type">103.1 › type</a>).</li>
+<li><strong>Schreibweise:</strong> Um das Gleichheitszeichen stehen keine Leerzeichen; der Befehl steht in Anführungszeichen, sobald er ein Leerzeichen enthält.</li>
+</ul>
+<p><strong>Praxis 2: zeigen und entfernen</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">alias lsa</span></span>
+<span class="t-zeile t-aus">alias lsa='ls -a'</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">unalias lsa</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">lsa</span></span>
+<span class="t-zeile t-aus">-bash: lsa: command not found</span></code></pre></div>
+<ul>
+<li><strong><code>alias lsa='ls -a'</code>:</strong> <code>alias name</code> zeigt die Definition.</li>
+<li><strong>Nach <code>unalias lsa</code>:</strong> Den Alias gibt es nicht mehr; die Shell findet keinen Befehl <code>lsa</code>.</li>
+</ul>
+<p><strong>Praxis 3: ein Alias mit dem Namen des Befehls</strong></p>
+<p>Ein Alias darf den Namen des Befehls selbst tragen. Er ersetzt dann den gewohnten Aufruf — und <code>\</code> davor holt das Original zurück:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">alias uname='uname -r'</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uname</span></span>
+<span class="t-zeile t-aus">6.8.0-149-generic</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">\uname</span></span>
+<span class="t-zeile t-aus">Linux</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">unalias uname</span></span></code></pre></div>
+<ul>
+<li><strong><code>6.8.0-149-generic</code>:</strong> <code>uname</code> ruft jetzt <code>uname -r</code> auf und zeigt die Kernelversion.</li>
+<li><strong><code>Linux</code>:</strong> <code>\uname</code> umgeht den Alias und zeigt nur den Kernelnamen.</li>
+<li><strong>Kein Kreis:</strong> Dasselbe Wort ersetzt die Shell nicht ein zweites Mal; deshalb läuft <code>alias uname='uname -r'</code> nicht im Kreis.</li>
+</ul>
+<p><strong>Praxis 4: einfach oder doppelt quotiert</strong></p>
+<p>Steht im Alias eine Variable, entscheiden die Anführungszeichen, <strong>wann</strong> sie eingesetzt wird:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">alias jetzt=&quot;echo $PWD&quot;</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">alias spaeter='echo $PWD'</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd /tmp</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">jetzt; spaeter</span></span>
+<span class="t-zeile t-aus">/home/anna/lerntext105</span>
+<span class="t-zeile t-aus">/tmp</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd ~/lerntext105</span></span></code></pre></div>
+<p>So liest du die Ausgabe:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Alias</th>
+<th>gespeichert ist</th>
+<th>Ausgabe in <code>/tmp</code></th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td><code>"echo $PWD"</code></td>
+<td>der Wert beim <strong>Anlegen</strong>: <code>echo /home/anna/lerntext105</code></td>
+<td>das alte Verzeichnis</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td><code>'echo $PWD'</code></td>
+<td>der Text <code>echo $PWD</code>, ausgewertet beim <strong>Aufruf</strong></td>
+<td><code>/tmp</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Dauerhaft.</strong> Ein Alias gilt nur in der Shell, in der du ihn angelegt hast, und wird nicht an Kind-Shells vererbt. Damit jede Shell ihn hat, steht er in <strong><code>~/.bashrc</code></strong>. Debians <code>~/.bashrc</code> liest außerdem die Datei <strong><code>~/.bash_aliases</code></strong>, wenn es sie gibt — ein aufgeräumter Ort nur für eigene Aliase. Danach <code>source ~/.bashrc</code>, und der Alias gilt sofort.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>alias name='befehl'</code>, <code>alias</code> zeigt, <code>unalias name</code> löscht, <code>\name</code> umgeht. Dauerhaft in <code>~/.bashrc</code> oder <code>~/.bash_aliases</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Grenzen eines Alias.</p>
+<ul>
+<li><strong>Nichts in der Mitte:</strong> Ein Alias kann nichts in die <strong>Mitte</strong> eines Befehls einsetzen. Alles, was du hinter ihn schreibst, hängt hinten an. Braucht ein Kürzel ein Argument an anderer Stelle, ist es ein Fall für eine Funktion.</li>
+</ul>
+</blockquote>
+
+<h2 id="funktionen" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Eigene Befehle: Funktionen</span></h2>
+<p><strong>Wo wir stehen.</strong> Ebenfalls Schritt B im <a href="#gesamtbild">Gesamtbild</a>: Funktionen stehen wie Aliase in <code>~/.bashrc</code>.</p>
+<p>Eine <strong>Funktion</strong> ist ein kleines Rezept: mehrere Befehle unter einem Namen, mit Zutaten, die du beim Aufruf mitgibst.</p>
+<p>Ein Alias ist nur eine Kurzwahltaste: Er ersetzt ein Wort, und alles Weitere hängt hinten an. Eine Funktion ist ein eigener kleiner Befehl. Die Zutaten — die Argumente beim Aufruf — kann sie an jeder Stelle und auch mehrmals einsetzen. Sie läuft in der Shell, in der du sie aufrufst, und steht wie ein Alias dauerhaft in <code>~/.bashrc</code>.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p>Eine <strong>Funktion (function)</strong> ist ein Befehl, den du in der Shell selbst definierst: ein Name und ein Block aus Befehlen in geschweiften Klammern. Die Argumente beim Aufruf stehen im Block als <code>$1</code>, <code>$2</code> …</p>
+</blockquote>
+<p>Es gibt <strong>zwei Schreibweisen</strong> für dasselbe; du tippst meist die zweite:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>function name { befehle; }</code></td>
+<td>mit dem Schlüsselwort <code>function</code>, typisch für die Bash</td>
+<td><code>function gruss { echo "Hallo, $1"; }</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>name() { befehle; }</code></td>
+<td>mit Klammern, gilt in jeder Shell</td>
+<td><code>mkcd() { mkdir -p "$1" &amp;&amp; cd "$1"; }</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>$1</code>, <code>$2</code> …</td>
+<td>im Block: erstes, zweites … Argument des Aufrufs</td>
+<td><code>echo "Hallo, $1"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>type name</code></td>
+<td>zeigt den Inhalt einer Funktion</td>
+<td><code>type gruss</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>listet alle Funktionen am Ende auf (lang; mit <code>set \| less</code> blättern)</td>
+<td><code>set</code></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>unset -f name</code></td>
+<td>löscht eine Funktion</td>
+<td><code>unset -f gruss</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: eine Funktion mit Argument</strong></p>
+<p>Die Funktion <code>gruss</code> setzt ihr erstes Argument in einen Satz ein:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">function gruss { echo &quot;Hallo, $1&quot;; }</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">gruss Welt</span></span>
+<span class="t-zeile t-aus">Hallo, Welt</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">gruss Anna und Ben</span></span>
+<span class="t-zeile t-aus">Hallo, Anna</span></code></pre></div>
+<ul>
+<li><strong><code>Hallo, Welt</code>:</strong> <code>$1</code> ist das <strong>erste Argument</strong>, <code>$2</code> das zweite und so weiter (<a href="a105_lt_02-einfache-skripte-schreiben.html#argumente">105.2 › Argumente</a> zeigt alle Formen).</li>
+<li><strong><code>Hallo, Anna</code>:</strong> <code>gruss Anna und Ben</code> setzt nur <code>Anna</code> ein; <code>und</code> und <code>Ben</code> wären <code>$2</code> und <code>$3</code>.</li>
+</ul>
+<p><strong>Praxis 2: ein Argument an zwei Stellen</strong></p>
+<p>Was ein Alias nicht kann — ein Argument an zwei Stellen —, zeigt die Funktion <code>mkcd</code>. Sie legt ein Verzeichnis an und wechselt hinein:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkcd() { mkdir -p &quot;$1&quot; &amp;&amp; cd &quot;$1&quot;; }</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">mkcd projekt/neu</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">pwd</span></span>
+<span class="t-zeile t-aus">/home/anna/lerntext105/projekt/neu</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cd ~/lerntext105</span></span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-titel">Zerlegt</div><div class="legende-kopf"><span>Teil</span><span>bedeutet</span></div><div class="legende-zeile"><div class="legende-ding"><code>mkcd()</code></div><div class="legende-text">Name der Funktion, Schreibweise mit Klammern</div></div><div class="legende-zeile"><div class="legende-ding"><code>{ … ; }</code></div><div class="legende-text">der Block; Leerzeichen nach <code>{</code> und <code>;</code> vor <code>}</code> sind Pflicht</div></div><div class="legende-zeile"><div class="legende-ding"><code>mkdir -p "$1"</code></div><div class="legende-text">Verzeichnis samt Zwischenstufen anlegen (<a href="a103_lt_03-grundlegende-dateiverwaltung.html#mkdir">103.3 › mkdir</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code>"$1"</code></div><div class="legende-text">das erste Argument; die Anführungszeichen halten einen Namen mit Leerzeichen zusammen</div></div><div class="legende-zeile"><div class="legende-ding"><code>&amp;&amp; cd "$1"</code></div><div class="legende-text">nur bei Erfolg hineinwechseln (<a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html#und-oder">103.1 › &amp;&amp; und ||</a>)</div></div></div>
+<p>Die Funktion läuft <strong>in der aktuellen Shell</strong>. Darum wirkt das <code>cd</code> danach noch — ein Skript könnte das nicht, es liefe in einer Kind-Shell.</p>
+<p><strong>Praxis 3: anzeigen, Variablen, löschen</strong></p>
+<p>Wir sehen uns eine Funktion an, lassen eine zweite eine Variable setzen und löschen die erste:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">type gruss</span></span>
+<span class="t-zeile t-aus">gruss is a function</span>
+<span class="t-zeile t-aus">gruss () </span>
+<span class="t-zeile t-aus">{ </span>
+<span class="t-zeile t-aus">    echo &quot;Hallo, $1&quot;</span>
+<span class="t-zeile t-aus">}</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">zaehle() { anzahl=3; }</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">zaehle; echo &quot;anzahl: $anzahl&quot;</span></span>
+<span class="t-zeile t-aus">anzahl: 3</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">unset -f gruss; gruss Welt</span></span>
+<span class="t-zeile t-aus">-bash: gruss: command not found</span></code></pre></div>
+<ul>
+<li><strong><code>gruss is a function</code>:</strong> <code>type</code> zeigt die Funktion so, wie die Bash sie gespeichert hat, über mehrere Zeilen.</li>
+<li><strong><code>anzahl: 3</code>:</strong> Nach <code>zaehle</code> ist <code>anzahl</code> auch außerhalb der Funktion gesetzt. Variablen, die eine Funktion setzt, gelten danach in der ganzen Shell.</li>
+<li><strong><code>command not found</code>:</strong> Nach <code>unset -f</code> gibt es <code>gruss</code> nicht mehr.</li>
+</ul>
+<p><strong>Dauerhaft</strong> steht eine Funktion in <code>~/.bashrc</code>, meist mehrzeilig:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Ende von ~/.bashrc</span></div><pre><code class="language-bash"># Verzeichnis anlegen und hineinwechseln
+mkcd() {
+    mkdir -p &quot;$1&quot; &amp;&amp; cd &quot;$1&quot;
+}
+</code></pre></div>
+<p>Danach <code>source ~/.bashrc</code>. Tippst du dieselben Zeilen direkt am Prompt, zeigt die Shell nach <code>{</code> den Folgeprompt <code>&gt;</code>, bis die Funktion mit <code>}</code> geschlossen ist.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>name() { befehle; }</code> oder <code>function name { befehle; }</code>. Argumente als <code>$1</code>, <code>$2</code>. Läuft in dieser Shell. Dauerhaft in <code>~/.bashrc</code>, löschen mit <code>unset -f</code>.</p>
+</blockquote>
+<h2 id="skel" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Vorlage für neue Konten: <code>/etc/skel</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Vor allen Schritten im <a href="#gesamtbild">Gesamtbild</a>: Woher hat ein neues Konto seine persönlichen Startdateien?</p>
+<p><strong><code>/etc/skel</code></strong> (skeleton, Gerippe) ist das Vorlage-Verzeichnis für neue Home-Verzeichnisse. Du änderst es, wenn alle <strong>künftigen</strong> Konten etwas mitbekommen sollen.</p>
+<p>Legt root ein Konto mit Home-Verzeichnis an, kopiert das Werkzeug — <code>useradd -m</code> oder Debians <code>adduser</code> — den Inhalt von <strong><code>/etc/skel</code></strong> in das neue Home-Verzeichnis. So hat jedes neue Konto sofort <code>~/.profile</code>, <code>~/.bashrc</code> und <code>~/.bash_logout</code>. Im Bild ist <code>/etc/skel</code> die Willkommensmappe für Neue: Jeder bekommt am ersten Tag eine Kopie, und wer die Mappe später ändert, ändert nichts an den Kopien der anderen.</p>
+<blockquote class="box box--def" data-marke="DEFINITION"><p><strong><code>/etc/skel</code></strong> ist das Vorlage-Verzeichnis (skeleton directory) für neue Home-Verzeichnisse. Beim Anlegen eines Kontos wird sein Inhalt kopiert; bestehende Konten ändert es nicht.</p>
+</blockquote>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Was du tippst</th>
+<th>wofür</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/skel/</code></td>
+<td>Vorlage: Datei oder Verzeichnis hier anlegen, damit jedes neue Konto es bekommt</td>
+<td><code>sudo mkdir /etc/skel/bin</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>useradd -m NAME</code></td>
+<td>Konto mit Home-Verzeichnis anlegen; kopiert <code>/etc/skel</code> (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#anlegen">107.1 › Anlegen</a>)</td>
+<td><code>sudo useradd -m ben</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxis 1: was in der Vorlage liegt</strong></p>
+<p>Wir schauen in die Vorlage; <code>-a</code> zeigt auch die versteckten Dateien:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls -a /etc/skel</span></span>
+<span class="t-zeile t-aus">.  ..  .bash_logout  .bashrc  .config  .profile</span></code></pre></div>
+<ul>
+<li><strong><code>.bash_logout  .bashrc  .profile</code>:</strong> Die Dateien beginnen mit einem Punkt; ohne <code>-a</code> zeigte <code>ls</code> nichts.</li>
+<li><strong><code>.config</code>:</strong> Das Labor hat zusätzlich ein Verzeichnis <code>.config</code>; der Lehrbuch-Rechner zeigt nur die drei Startdateien.</li>
+</ul>
+<p><strong>Praxis 2: neuen Konten etwas mitgeben</strong></p>
+<p><strong>Handgriffe</strong>, wenn jedes neue Konto etwas mitbekommen soll — etwa ein Verzeichnis <code>bin</code> und einen Alias:</p>
+<ol>
+<li>Als root die Vorlage ändern: Datei oder Verzeichnis in <code>/etc/skel</code> anlegen, <code>/etc/skel/.bashrc</code> ergänzen.</li>
+<li>Konto mit Home-Verzeichnis anlegen; die Kopie geschieht von selbst.</li>
+<li>Bestehende Konten bekommen nichts — dort änderst du die Dateien im Home-Verzeichnis selbst.</li>
+</ol>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span></div><pre><code class="language-bash">sudo mkdir /etc/skel/bin
+sudo useradd -m ben
+</code></pre></div>
+<p>Diese Befehle stehen ohne Ausgabe da: Sie brauchen root, und <code>useradd</code> behandelt <a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#anlegen">107.1 › Anlegen</a>. <code>-m</code> legt das Home-Verzeichnis <code>/home/ben</code> an und kopiert dabei <code>/etc/skel</code> hinein; danach liegt dort auch <code>bin</code>. Debian hat zusätzlich das freundlichere <code>adduser ben</code>, das ebenfalls <code>/etc/skel</code> kopiert. Ob die Kopie geklappt hat, zeigt <code>sudo ls -a /home/ben</code>; anmelden kann sich <code>ben</code> erst nach <code>sudo passwd ben</code> (<a href="a107_lt_01-benutzer-und-gruppenkonten-verwalten.html#anlegen">107.1 › Anlegen</a>).</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p><code>/etc/skel</code> = Willkommensmappe: wird beim Anlegen eines Kontos (<code>useradd -m</code>, <code>adduser</code>) ins neue Home-Verzeichnis kopiert, nur für neue Konten.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfall bei der Vorlage.</p>
+<ul>
+<li><strong>Nur beim Anlegen:</strong> <code>/etc/skel</code> wirkt nur beim <strong>Anlegen</strong>. Wer die Vorlage ändert, ändert keine bestehenden Home-Verzeichnisse.</li>
+</ul>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="vorlage-fuer-neue-konten-ergaenzung">Vorlage für neue Konten <span class="merker-erg">Ergänzung</span></h3>
+<p>Debians <code>adduser</code> liest seine Einstellungen aus <code>/etc/adduser.conf</code>. Dort legt <code>SKEL=/etc/skel</code> das Vorlage-Verzeichnis fest; <code>SKEL_IGNORE_REGEX</code> nennt Dateinamen, die es nicht kopiert.</p>
+</section><h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong><code>~/.bash_profile</code> anlegen, <code>~/.profile</code> bleibt wirkungslos.</strong> — Die Login-Shell liest nur die erste vorhandene Datei.</li>
+<li><strong>Alias oder Funktion in <code>~/.profile</code>.</strong> — Gilt nur in der Login-Shell; neue Terminalfenster kennen ihn nicht. Richtig: <code>~/.bashrc</code>.</li>
+<li><strong>Startdatei ändern und sofortige Wirkung erwarten.</strong> — Erst die nächste Shell oder <code>source</code> liest sie.</li>
+<li><strong><code>bash ~/.bashrc</code> oder <code>./ort.sh</code> statt <code>source</code>.</strong> — Die Einstellungen landen in einer Kind-Shell und sind danach weg.</li>
+<li><strong><code>.datei</code> statt <code>. datei</code>.</strong> — Ohne Leerzeichen ist es ein Dateiname, kein Befehl.</li>
+<li><strong><code>PATH=~/bin</code> ohne <code>$PATH</code>.</strong> — Die Shell findet keinen anderen Befehl mehr.</li>
+<li><strong><code>.</code> in den <code>PATH</code> setzen.</strong> — Ein fremdes Programm im aktuellen Verzeichnis könnte statt eines Systembefehls starten.</li>
+<li><strong>Leerzeichen um <code>=</code> bei <code>alias</code>.</strong> — <code>alias ll = 'ls -l'</code> scheitert wie bei Variablen.</li>
+<li><strong><code>{befehl}</code> ohne Leerzeichen und <code>;</code>.</strong> — Die Bash verlangt <code>{ befehl; }</code>.</li>
+<li><strong><code>/etc/skel</code> ändern und Wirkung bei bestehenden Konten erwarten.</strong> — Kopiert wird nur beim Anlegen.</li>
+<li><strong>Unter Red Hat <code>/etc/bash.bashrc</code> suchen.</strong> — Dort heißt die Datei <code>/etc/bashrc</code>.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a> am Anfang, die Fallen unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Sätze:</p>
+<ul>
+<li><strong>Reihenfolge auswendig:</strong> <code>~/.bash_profile</code> → <code>~/.bash_login</code> → <code>~/.profile</code>, nur die erste.</li>
+<li><strong>Was wohin:</strong> Variablen nach <code>~/.profile</code>, Aliase und Funktionen nach <code>~/.bashrc</code>, für alle nach <code>/etc/profile.d/</code>, Vorlage für Neue nach <code>/etc/skel</code>.</li>
+<li><strong><code>source</code> = <code>.</code></strong>, Ausführen = Kind-Shell.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="../Bereich_105.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Bereich 105: Shells und Shell-Skripte</div></a><a class="blatt blatt--weiter" href="a105_lt_02-einfache-skripte-schreiben.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Einfache Skripte anpassen oder schreiben</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#gesamtbild">Das Gesamtbild: was eine Shell beim Start liest</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf beim Start</a><a href="#nicht-verwechseln" class="stufe3">Nicht verwechseln</a><a href="#shell-arten">Welche Shell läuft? Login und interaktiv</a><a href="#alltag" class="stufe3">Wozu im Alltag?</a><a href="#zwei-wege" class="stufe3">Zwei Wege an den Rechner</a><a href="#echo-0" class="stufe3">Woran du es erkennst: echo $0</a><a href="#su-sudo" class="stufe3">Als anderes Konto: su und sudo</a><a href="#startdateien">Die Startdateien</a><a href="#login" class="stufe3">Die Login-Shell: /etc/profile und die erste von drei Dateien</a><a href="#nicht-login" class="stufe3">Die Nicht-Login-Shell: /etc/bash.bashrc und ~/.bashrc</a><a href="#logout" class="stufe3">Abmelden: ~/.bash_logout</a><a href="#source">Startdateien neu einlesen: source und .</a><a href="#variablen">Variablen dauerhaft setzen</a><a href="#vordefiniert" class="stufe3">Variablen, die schon da sind</a><a href="#path" class="stufe3">Den Suchpfad erweitern: PATH</a><a href="#alias">Abkürzungen: alias</a><a href="#funktionen">Eigene Befehle: Funktionen</a><a href="#skel">Vorlage für neue Konten: /etc/skel</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Zwei Fragen</b><span>Login-Shell oder nicht, interaktiv oder nicht; danach richtet sich, welche Startdateien gelesen werden.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Login-Spur</b><span><code>/etc/profile</code>, dann die erste von <code>~/.bash_profile</code>, <code>~/.bash_login</code>, <code>~/.profile</code>; beim Verlassen <code>~/.bash_logout</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Jedes Fenster</b><span><code>/etc/bash.bashrc</code> (Red Hat <code>/etc/bashrc</code>), dann <code>~/.bashrc</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>Sofort wirksam</b><span><code>source datei</code> oder <code>. datei</code> liest in der laufenden Shell.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Kürzel und Rezepte</b><span><code>alias</code> ersetzt ein Wort, <code>function</code> baut einen Befehl mit <code>$1</code>; beide nach <code>~/.bashrc</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>Neue Konten</b><span>bekommen eine Kopie von <code>/etc/skel</code>.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Kommt in der Prüfung als</span></div><div class="legende-zeile"><div class="legende-ding">Login-Shell, interaktive Shell</div><div class="legende-text">„login shell", „interactive shell", „non-login shell"</div></div><div class="legende-zeile"><div class="legende-ding">Startdateien</div><div class="legende-text">„/etc/profile", „~/.bash_profile", „~/.bash_login", „~/.profile", „~/.bashrc", „/etc/bash.bashrc", „~/.bash_logout"</div></div><div class="legende-zeile"><div class="legende-ding">Datei einlesen</div><div class="legende-text">„source", „."</div></div><div class="legende-zeile"><div class="legende-ding">Variable weitergeben</div><div class="legende-text">„export", „env", „set", „unset"</div></div><div class="legende-zeile"><div class="legende-ding">Suchpfad</div><div class="legende-text">„PATH"</div></div><div class="legende-zeile"><div class="legende-ding">Alias, Funktion</div><div class="legende-text">„alias", „unalias", „function"</div></div><div class="legende-zeile"><div class="legende-ding">Vorlage für Home-Verzeichnisse</div><div class="legende-text">„/etc/skel", „skeleton directory"</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

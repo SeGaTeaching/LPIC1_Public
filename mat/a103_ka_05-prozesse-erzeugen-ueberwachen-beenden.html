@@ -1,0 +1,840 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-5)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prozesse erzeugen, überwachen und beenden · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_103.html">Bereich 103</a><span>›</span>Prozesse erzeugen, überwachen und beenden</nav><p class="auftakt-etikett">Karteikarten · Bereich 103</p><h1 class="auftakt-titel">Prozesse erzeugen, überwachen und beenden</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>103.5 Prozesse erzeugen, überwachen und beenden</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>54 Karten</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 103: GNU- und Unix-Befehle</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a><a href="../Bereich_109.html">Bereich 109: Netzwerk-Grundlagen</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 103</div><a href="../Bereich_103.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext"><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_lt_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_lt_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_lt_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_lt_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_lt_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_lt_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_lt_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten" open><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ka_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ka_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ka_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ka_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ka_05-prozesse-erzeugen-ueberwachen-beenden.html" class="hier">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ka_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ka_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ka_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="uebungen"><summary><span class="nav-gruppe-titel">Übungen</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a103_ue_01-auf-der-kommandozeile-arbeiten.html">Auf der Kommandozeile arbeiten</a><a href="a103_ue_02-textstroeme-mit-filtern-verarbeiten.html">Textströme mit Filtern verarbeiten</a><a href="a103_ue_03-grundlegende-dateiverwaltung.html">Grundlegende Dateiverwaltung</a><a href="a103_ue_04-streams-pipes-und-umleitungen.html">Streams, Pipes und Umleitungen</a><a href="a103_ue_05-prozesse-erzeugen-ueberwachen-beenden.html">Prozesse erzeugen, überwachen und beenden</a><a href="a103_ue_06-prozess-prioritaeten-aendern.html">Prozess-Prioritäten ändern</a><a href="a103_ue_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen.html">Textdateien mit regulären Ausdrücken durchsuchen</a><a href="a103_ue_08-grundlegende-dateibearbeitung.html">Grundlegende Dateibearbeitung</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">16</span></summary><div class="nav-gruppe-inhalt"><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level1.html">Auf der Kommandozeile arbeiten – Level 1</a><a href="a103_mu_01-auf-der-kommandozeile-arbeiten-level2.html">Auf der Kommandozeile arbeiten – Level 2</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level1.html">Textströme mit Filtern verarbeiten – Level 1</a><a href="a103_mu_02-textstroeme-mit-filtern-verarbeiten-level2.html">Textströme mit Filtern verarbeiten – Level 2</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level1.html">Grundlegende Dateiverwaltung – Level 1</a><a href="a103_mu_03-grundlegende-dateiverwaltung-level2.html">Grundlegende Dateiverwaltung – Level 2</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level1.html">Streams, Pipes und Umleitungen – Level 1</a><a href="a103_mu_04-streams-pipes-und-umleitungen-level2.html">Streams, Pipes und Umleitungen – Level 2</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level1.html">Prozesse erzeugen, überwachen und beenden – Level 1</a><a href="a103_mu_05-prozesse-erzeugen-ueberwachen-beenden-level2.html">Prozesse erzeugen, überwachen und beenden – Level 2</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level1.html">Prozess-Prioritäten ändern – Level 1</a><a href="a103_mu_06-prozess-prioritaeten-aendern-level2.html">Prozess-Prioritäten ändern – Level 2</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level1.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 1</a><a href="a103_mu_07-textdateien-mit-regulaeren-ausdruecken-durchsuchen-level2.html">Textdateien mit regulären Ausdrücken durchsuchen – Level 2</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level1.html">Grundlegende Dateibearbeitung – Level 1</a><a href="a103_mu_08-grundlegende-dateibearbeitung-level2.html">Grundlegende Dateibearbeitung – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><p class="filter-legende erg-hinweis">3 Karten zu <span class="merker-erg">Ergänzung</span>-Stoff (weder Lernziel noch LPI-Lernmaterial) sind hier ausgeblendet.</p><div class="kartenleiste"><span class="zaehler"></span><button class="knopf knopf--klein alle-aufdecken" type="button">Alle aufdecken</button></div>
+<div class="karte-marke"><span>Karte 1 von 54</span><span>Frage 103.5.01</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was unterscheidet ein Programm von einem Prozess?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Ein Programm ist eine Datei auf der Platte, ein Prozess ist ein laufendes Programm mit eigener Nummer (PID) und eigenem Speicher.</strong></p>
+<p>Dasselbe Programm kann gleichzeitig in vielen Prozessen laufen.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Denk an ein Rezept im Kochbuch und an das Kochen in der Küche.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Zehn angemeldete Benutzer haben zehn <code>bash</code>-Prozesse mit zehn verschiedenen PIDs — aber nur eine Datei <code>/bin/bash</code>. Der Kernel vergibt die PID beim Start und merkt sich zusätzlich die PPID, die PID des Elternprozesses, der den Prozess gestartet hat.</p>
+<table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PID</td>
+<td>eindeutige Nummer des laufenden Prozesses</td>
+</tr>
+<tr>
+<td>PPID</td>
+<td>PID des Elternprozesses</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prüfungstipp:</strong> PID = wer bin ich, PPID = wer hat mich gestartet.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 2 von 54</span><span>Frage 103.5.02</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: PID des letzten Hintergrundbefehls</h3><p>Welchen Befehl tippst du, um die PID des zuletzt im Hintergrund gestarteten Befehls auszugeben?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Du tippst: <code>echo $!</code></strong></p>
+<p><code>$!</code> enthält die PID des letzten mit <code>&amp;</code> gestarteten Befehls.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Eine Sondervariable der Shell: <code>$</code> und ein Satzzeichen, das nach „Achtung, gerade gestartet“ aussieht.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $$</span></span>
+<span class="t-zeile t-aus">2</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 600 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 7</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">echo $!</span></span>
+<span class="t-zeile t-aus">7</span></code></pre></div>
+
+<p>Die Shell meldet beim Start eines Hintergrundbefehls selbst <code>[Jobnummer] PID</code>; <code>$!</code> hält dieselbe PID für spätere Befehle fest, etwa <code>ps -p $!</code> oder <code>kill $!</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#jobsteuerung">Jobsteuerung</a>). Die erste Zeile im Kasten zeigt <code>$$</code>, die PID der Shell selbst; das ist Ergänzung.</p>
+<p><strong>Prüfungstipp:</strong> <code>$!</code> = PID meines letzten Hintergrundbefehls; die Jobnummer dazu steht in <code>[ ]</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 3 von 54</span><span>Frage 103.5.03</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Welcher Prozess hat die PID 1, und welche Rolle spielt er im Prozessbaum?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>PID 1 ist der erste Prozess, den der Kernel beim Start erzeugt — heute <code>systemd</code>, früher <code>init</code> —, und die Wurzel, von der alle anderen Prozesse abstammen.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Jeder Prozess hat einen Elternprozess. Irgendeiner muss der erste sein.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Weil jeder Prozess von einem anderen gestartet wird, bilden alle Prozesse einen Baum. Die Spalte <code>PPID</code> von <code>ps -f</code> zeigt den Elternprozess: <code>ps</code> hängt an der Shell, die Shell hängt an PID 1. Die Ausgabe stammt aus dem Labor; dort ist PID 1 ein kleines Startprogramm namens <code>/sbin/init</code>, auf dem Lehrbuch-Rechner <code>systemd</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -f</span></span>
+<span class="t-zeile t-aus">UID          PID    PPID  C STIME TTY          TIME CMD</span>
+<span class="t-zeile t-aus">anna           2       1  0 01:48 pts/0    00:00:00 bash</span>
+<span class="t-zeile t-aus">anna          10       2  0 01:48 pts/0    00:00:00 ps -f</span></code></pre></div>
+
+<p>Mehr im Lerntext unter <a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#prozesse">Prozesse und ihre Nummern</a>.</p>
+<p><strong>Prüfungstipp:</strong> <code>kill 1</code> zielt auf diesen Prozess — nicht auf Job 1. Jobs brauchen <code>%1</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 4 von 54</span><span>Frage 103.5.04</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was zeigt <code>ps</code> ohne jede Option an?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Nur die Prozesse des eigenen Terminals, mit den Spalten PID, TTY, TIME und CMD.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Welche Prozesse hängen am selben Terminal wie du?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 600 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 13</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps</span></span>
+<span class="t-zeile t-aus">    PID TTY          TIME CMD</span>
+<span class="t-zeile t-aus">      2 pts/0    00:00:00 bash</span>
+<span class="t-zeile t-aus">     13 pts/0    00:00:00 sleep</span>
+<span class="t-zeile t-aus">     14 pts/0    00:00:00 ps</span></code></pre></div>
+
+<p><code>TIME</code> ist die verbrauchte <strong>Rechenzeit</strong>, nicht die Laufzeit — ein <code>sleep</code>, das seit einer Stunde wartet, steht trotzdem auf <code>00:00:00</code>. <code>ps</code> selbst taucht in der Liste auf, weil es beim Erstellen der Liste läuft.</p>
+<p><strong>Prüfungstipp:</strong> Für <strong>alle</strong> Prozesse braucht <code>ps</code> eine Option: <code>aux</code> oder <code>-ef</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 5 von 54</span><span>Frage 103.5.05</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Worin unterscheiden sich <code>ps aux</code> und <code>ps -ef</code>?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Beide zeigen alle Prozesse; <code>ps aux</code> nutzt die BSD-Syntax ohne Bindestrich mit Spalten wie %CPU, %MEM und STAT, <code>ps -ef</code> die UNIX-Syntax mit der Spalte PPID.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Achte auf den Bindestrich — und auf die Frage, welche Spalte den Elternprozess zeigt.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>ps aux</code></th>
+<th><code>ps -ef</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stil</td>
+<td>BSD, ohne Bindestrich</td>
+<td>UNIX/POSIX, ein Bindestrich</td>
+</tr>
+<tr>
+<td>Buchstaben</td>
+<td><code>a</code> alle Benutzer, <code>u</code> Benutzerformat, <code>x</code> auch ohne Terminal</td>
+<td><code>-e</code> jeder Prozess, <code>-f</code> volle Spalten</td>
+</tr>
+<tr>
+<td>PPID</td>
+<td>nein</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>%CPU, %MEM, STAT</td>
+<td>ja</td>
+<td>nein</td>
+</tr>
+</tbody>
+</table>
+<p>Die Ausgabe stammt aus dem kleinen Labor mit wenigen Prozessen; auf dem Lehrbuch-Rechner sind beide Listen über hundert Zeilen lang:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 600 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 17</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -ef</span></span>
+<span class="t-zeile t-aus">UID          PID    PPID  C STIME TTY          TIME CMD</span>
+<span class="t-zeile t-aus">anna           1       0  0 01:48 ?        00:00:00 /sbin/init</span>
+<span class="t-zeile t-aus">anna           2       1  0 01:48 pts/0    00:00:00 bash</span>
+<span class="t-zeile t-aus">anna          17       2  0 01:48 pts/0    00:00:00 sleep 600</span>
+<span class="t-zeile t-aus">anna          18       2  0 01:48 pts/0    00:00:00 ps -ef</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps aux</span></span>
+<span class="t-zeile t-aus">USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND</span>
+<span class="t-zeile t-aus">anna           1  0.0  0.0    840   568 ?        S    01:48   0:00 /sbin/init</span>
+<span class="t-zeile t-aus">anna           2  0.0  0.0   7800  3876 pts/0    Ss   01:48   0:00 bash</span>
+<span class="t-zeile t-aus">anna          17  0.0  0.0   5624  1500 pts/0    S    01:48   0:00 sleep 600</span>
+<span class="t-zeile t-aus">anna          19  0.0  0.0   9860  2732 pts/0    R+   01:48   0:00 ps aux</span></code></pre></div>
+
+<p><strong>Prüfungstipp:</strong> Elternprozess gesucht → <code>ps -ef</code> (oder <code>-o ppid</code>). Zustand und Speicheranteil gesucht → <code>ps aux</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 6 von 54</span><span>Frage 103.5.06</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welchen Befehl tippst du, um alle Prozesse im UNIX-Stil mit vollen Spalten einschließlich PPID anzuzeigen?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Du tippst: <code>ps -ef</code></strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Ein Bindestrich, zwei Buchstaben: „every" und „full".</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p><code>-e</code> wählt jeden Prozess aus (<em>every</em>), <code>-f</code> sorgt für das volle Format (<em>full</em>) mit <code>UID</code>, <code>PID</code>, <code>PPID</code>, <code>C</code>, <code>STIME</code>, <code>TTY</code>, <code>TIME</code>, <code>CMD</code>.</p>
+<p><strong>Prüfungstipp:</strong> <code>-ef</code> = every + full.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 7 von 54</span><span>Frage 103.5.07</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welchen Befehl tippst du, um alle Prozesse im BSD-Stil mit Benutzer, CPU- und Speicheranteil anzuzeigen?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Du tippst: <code>ps aux</code></strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Drei Buchstaben, kein Bindestrich.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Buchstabe</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code></td>
+<td>Prozesse aller Benutzer (mit Terminal)</td>
+</tr>
+<tr>
+<td><code>u</code></td>
+<td>benutzerorientiertes Format: <code>USER</code>, <code>%CPU</code>, <code>%MEM</code>, <code>VSZ</code>, <code>RSS</code>, <code>STAT</code>, <code>START</code></td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>auch Prozesse ohne Terminal, also Dienste</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prüfungstipp:</strong> BSD-Optionen schreibt man ohne Bindestrich.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 8 von 54</span><span>Frage 103.5.09</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was bedeuten die Zustände <code>R</code>, <code>S</code> und <code>D</code> in der Spalte STAT?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>R</code> rechnet oder ist rechenbereit, <code>S</code> schläft und wartet auf ein Ereignis, <code>D</code> wartet unterbrechungsfrei, meist auf die Platte, und reagiert in dieser Zeit auf kein Signal.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Rechnen, Warten — und eine Art Warten, bei der der Prozess auf nichts mehr reagiert.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Zeichen</th>
+<th>Name</th>
+<th>typisch für</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R</code></td>
+<td>running</td>
+<td><code>yes</code>, Komprimieren, Rechnen</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>sleeping</td>
+<td>fast alles: Shell, Dienste, <code>sleep</code></td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>uninterruptible sleep</td>
+<td>Prozess hängt an langsamer Platte oder Netzlaufwerk</td>
+</tr>
+</tbody>
+</table>
+<p><code>S</code> ist der Normalfall. Viele <code>D</code>-Prozesse deuten auf ein Problem mit Ein-/Ausgabe hin (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#der-zustand-in-der-spalte-stat">STAT</a>).</p>
+<p><strong>Prüfungstipp:</strong> <code>R</code> rechnet, <code>S</code> schläft, <code>D</code> wartet auf die Platte und reagiert so lange auf nichts.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 9 von 54</span><span>Frage 103.5.10</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was bedeuten die Zustände <code>T</code> und <code>Z</code>?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>T</code> ist ein angehaltener Prozess (etwa durch Strg+Z oder SIGSTOP), <code>Z</code> ein Zombie: beendet, aber vom Elternprozess noch nicht abgeholt.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Einer wurde angehalten, der andere ist schon tot und wartet auf etwas.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Das Skript <code>zombie.sh</code> aus dem Labor hinterlässt einen Zombie; ein <code>sleep</code> wird mit <code>kill -STOP</code> angehalten:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./zombie.sh &amp;</span></span>
+<span class="t-zeile t-aus">[1] 29</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 600 &amp;</span></span>
+<span class="t-zeile t-aus">[2] 31</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">kill -STOP %2</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 2</span></span>
+<span class="t-zeile t-aus">[2]+  Stopped                 sleep 600</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -o pid,ppid,stat,cmd</span></span>
+<span class="t-zeile t-aus">    PID    PPID STAT CMD</span>
+<span class="t-zeile t-aus">      2       1 Ss   bash</span>
+<span class="t-zeile t-aus">     29       2 S    sleep 300</span>
+<span class="t-zeile t-aus">     30      29 Z    [sleep] &lt;defunct&gt;</span>
+<span class="t-zeile t-aus">     31       2 T    sleep 600</span>
+<span class="t-zeile t-aus">     33       2 R+   ps -o pid,ppid,stat,cmd</span></code></pre></div>
+
+<p>Ein <code>T</code>-Prozess lebt noch und läuft mit <code>bg</code>, <code>fg</code> oder <code>kill -CONT</code> weiter. Ein <code>Z</code>-Prozess ist fertig; in <code>ps</code> erscheint er mit dem Zusatz <code>&lt;defunct&gt;</code>. Normalerweise holt der Elternprozess das Ende sofort und von selbst ab. Ein Zombie bleibt nur, wenn er das versäumt, so wie <code>zombie.sh</code> absichtlich.</p>
+<p><strong>Prüfungstipp:</strong> <code>T</code> = angehalten, aber lebendig. <code>Z</code> = beendet, aber noch in der Tabelle.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 10 von 54</span><span>Frage 103.5.11</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was bedeuten die Zusätze <code>+</code>, <code>N</code> und <code>&lt;</code> in der Spalte STAT?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>+</code> = läuft im Vordergrund des Terminals, <code>N</code> = niedrige Priorität (Nice-Wert über 0), <code>&lt;</code> = hohe Priorität (Nice-Wert unter 0).</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Einer betrifft das Terminal, zwei die Priorität.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nice -n 10 sleep 900 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 36</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -o pid,stat,ni,cmd</span></span>
+<span class="t-zeile t-aus">    PID STAT  NI CMD</span>
+<span class="t-zeile t-aus">      2 Ss     0 bash</span>
+<span class="t-zeile t-aus">     36 SN    10 sleep 900</span>
+<span class="t-zeile t-aus">     37 R+     0 ps -o pid,stat,ni,cmd</span></code></pre></div>
+
+<p><code>SN</code> ist der <code>sleep</code>, den <code>nice -n 10</code> mit niedriger Priorität gestartet hat (Lernziel 103.6). <code>R+</code> ist der gerade laufende Vordergrundbefehl <code>ps</code>. Das kleine <code>s</code> bei der Shell (<code>Ss</code>) gehört nicht zum Prüfungsstoff.</p>
+<p><strong>Prüfungstipp:</strong> <code>N</code> wie <em>nice</em> — der Prozess ist nett zu anderen und bekommt weniger CPU.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 11 von 54</span><span>Frage 103.5.13</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welchen Befehl tippst du, um für den Prozess 1234 nur PID, PPID, Zustand und Befehlszeile anzuzeigen?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>ps -o pid,ppid,stat,cmd -p 1234</code></strong></p>
+<p>Die Reihenfolge der beiden Optionen ist gleichgültig.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Eine Option wählt die PID, eine andere die Spalten (<em>output format</em>).</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-p PID</code></td>
+<td>nur diese PID(s), mehrere mit Komma</td>
+</tr>
+<tr>
+<td><code>-o liste</code></td>
+<td>Spalten frei wählen, durch Kommas getrennt, ohne Leerzeichen</td>
+</tr>
+</tbody>
+</table>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 600 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 50</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -o pid,ppid,stat,cmd -p $!</span></span>
+<span class="t-zeile t-aus">    PID    PPID STAT CMD</span>
+<span class="t-zeile t-aus">     50       2 S    sleep 600</span></code></pre></div>
+
+<p><strong>Prüfungstipp:</strong> <code>-o</code> ist das Werkzeug, wenn eine Frage nach bestimmten Spalten verlangt.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 12 von 54</span><span>Frage 103.5.14</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welche Befehlszeile tippst du, um alle Prozesse absteigend nach Speicheranteil sortiert zu sehen und nur die ersten zehn Zeilen auszugeben?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>ps aux --sort=-%mem | head</code></strong></p>
+<p><code>head</code> gibt ohne Option zehn Zeilen aus. Für CPU: <code>--sort=-%cpu</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Eine GNU-Langoption sortiert; ein Minus vor dem Feldnamen dreht die Richtung um.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p><code>--sort</code> nimmt einen Spaltennamen; <code>-</code> davor heißt absteigend, nichts davor aufsteigend. Im kleinen Labor, mit <code>head -3</code>:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps aux --sort=-%mem | head -3</span></span>
+<span class="t-zeile t-aus">USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND</span>
+<span class="t-zeile t-aus">anna           2  0.1  0.0   7800  3884 pts/0    Ss   01:48   0:00 bash</span>
+<span class="t-zeile t-aus">anna          54  0.0  0.0   9860  2744 pts/0    R+   01:49   0:00 ps aux --sort=-%mem</span></code></pre></div>
+
+<p><strong>Prüfungstipp:</strong> Das Minus steht vor dem Feld, nicht vor <code>sort</code>: <code>--sort=-%mem</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 13 von 54</span><span>Frage 103.5.15</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welchen Befehl tippst du, um mit <code>ps</code> nur die Prozesse des Benutzers <code>bernd</code> anzuzeigen?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>ps -u bernd</code></strong></p>
+<p>Mit vollen Spalten: <code>ps -fu bernd</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Der Anfangsbuchstabe des englischen Worts für Benutzer.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Auswahl</th>
+<th>Option</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nach Benutzer</td>
+<td><code>-u BENUTZER</code></td>
+</tr>
+<tr>
+<td>nach PID</td>
+<td><code>-p PID</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>-u</code> zeigt alle Prozesse des Benutzers, auch solche ohne Terminal (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#auswaehlen-und-sortieren">Auswählen und sortieren</a>).</p>
+<p><strong>Prüfungstipp:</strong> <code>-u</code> steht für <em>user</em> — wie die Taste <code>u</code> in <code>top</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 14 von 54</span><span>Frage 103.5.16</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Worin unterscheidet sich <code>top</code> von <code>ps</code>, und wie beendet man <code>top</code>?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>ps</code> erstellt eine einmalige Momentaufnahme, <code>top</code> zeigt die Prozesse alle paar Sekunden neu, sortiert nach CPU-Anteil; beendet wird es mit der Taste <code>q</code>.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Foto oder Film?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p><code>top</code> hat oben den Kopfbereich mit fünf Zeilen (Last, Tasks, CPU-Aufteilung, Speicher, Swap) und darunter den Taskbereich: die Prozessliste, deren Kopfzeile die Spaltennamen <code>PID USER PR NI VIRT RES SHR S %CPU %MEM TIME+ COMMAND</code> trägt. Wer wissen will, was den Rechner <strong>jetzt</strong> bremst, startet <code>top</code>.</p>
+<p><strong>Prüfungstipp:</strong> <code>q</code> beendet <code>top</code>; <code>Esc</code> bricht nur eine Rückfrage wie die von <code>k</code> ab.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 15 von 54</span><span>Frage 103.5.17</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Welche Tasten sortieren in <code>top</code> nach CPU bzw. Speicher, und welche senden ein Signal oder ändern die Priorität?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>P</code> sortiert nach CPU, <code>M</code> nach Speicher, <code>k</code> sendet ein Signal, <code>r</code> ändert den Nice-Wert.</strong></p>
+<p>Die Buchstaben stehen für <em>memory</em>, <em>kill</em> und <em>renice</em>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Großbuchstaben für die Sortierung, kleine für Eingriffe — die Anfangsbuchstaben der englischen Wörter.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>q</code></td>
+<td>beenden</td>
+</tr>
+<tr>
+<td><code>P</code> / <code>M</code></td>
+<td>nach CPU / Speicher sortieren</td>
+</tr>
+<tr>
+<td><code>N</code> / <code>T</code></td>
+<td>nach PID / verbrauchter Rechenzeit sortieren</td>
+</tr>
+<tr>
+<td><code>R</code></td>
+<td>Sortierrichtung umkehren</td>
+</tr>
+<tr>
+<td><code>u</code></td>
+<td>nur ein Benutzer</td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td>Signal senden; fragt <code>PID to signal/kill</code>, dann nach dem Signal, Vorgabe SIGTERM</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>Nice-Wert ändern</td>
+</tr>
+<tr>
+<td><code>h</code> oder <code>?</code> · <code>c</code> · <code>V</code></td>
+<td>Hilfe · ganze Befehlszeile · Baumansicht (Plus)</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr im Lerntext unter <a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#top">top</a>.</p>
+<p><strong>Prüfungstipp:</strong> <code>k</code> und <code>r</code> in <code>top</code> entsprechen <code>kill</code> und <code>renice</code> auf der Kommandozeile.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 16 von 54</span><span>Frage 103.5.18</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: top gleich nach Speicher sortiert starten</h3><p>Welchen Befehl tippst du, um <code>top</code> so zu starten, dass es von Anfang an nach Speicheranteil sortiert?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>top -o %MEM</code></strong></p>
+<p>Im laufenden <code>top</code> erreichst du dasselbe mit der Taste <code>M</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Eine Startoption für das Sortierfeld (<em>order</em>), dahinter der Spaltenname aus der Kopfzeile von <code>top</code>.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p><code>-o</code> (<em>order</em>) ist eine Startoption; im laufenden <code>top</code> übernimmt die Taste <code>M</code> dieselbe Aufgabe (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#top">top</a>).</p>
+<p><strong>Prüfungstipp:</strong> Beim Start die Option <code>-o</code>, im laufenden <code>top</code> Tasten (<code>P</code>, <code>M</code>).</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 17 von 54</span><span>Frage 103.5.19</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was bedeuten in der <code>%Cpu(s)</code>-Zeile von <code>top</code> die Werte <code>us</code>, <code>sy</code>, <code>ni</code>, <code>id</code> und <code>wa</code>?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>us</code> = Benutzerprogramme, <code>sy</code> = Kernel, <code>ni</code> = Prozesse mit erhöhtem Nice-Wert, <code>id</code> = Leerlauf, <code>wa</code> = Warten auf Ein-/Ausgabe.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Wer verbraucht die Rechenzeit: Programme, Kernel, „nette" Programme — oder niemand?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><pre><code class="language-text">%Cpu(s):  6.2 us, 37.0 sy,  6.7 ni, 49.8 id,  0.0 wa,  0.0 hi,  0.2 si,  0.0 st</code></pre>
+
+<p>Hoher <code>id</code>-Wert: Die CPU hat Reserven. Hoher <code>wa</code>-Wert: Die CPU wartet auf die Platte — mehr Rechenleistung hilft dann nicht. <code>ni</code> war hier größer als 0, weil ein <code>dd</code> mit <code>nice -n 10</code> lief.</p>
+<p><strong>Prüfungstipp:</strong> <code>wa</code> hoch = Plattenengpass, <code>id</code> niedrig und <code>us</code> hoch = Rechenengpass.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 18 von 54</span><span>Frage 103.5.20</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was gibt <code>uptime</code> aus, und was bedeuten die drei Zahlen hinter „load average"?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>uptime</code> zeigt Uhrzeit, Laufzeit seit dem Start, Zahl der angemeldeten Benutzer und die Systemlast als Mittelwert über die letzten 1, 5 und 15 Minuten.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Drei Zeitfenster, das kürzeste zuerst.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">uptime</span></span>
+<span class="t-zeile t-aus"> 01:49:09 up  7:32,  0 users,  load average: 0.00, 0.23, 0.25</span></code></pre></div>
+
+<p>Die Last ist die mittlere Zahl der Prozesse, die rechnen oder auf einen freien Prozessorkern warten. Steigt die Last gerade, liegt der Einminutenwert über den beiden anderen; die längeren Mittel hinken hinterher. Dieselbe Zeile steht oben in <code>top</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#uptime-free-watch">uptime</a>).</p>
+<p><strong>Prüfungstipp:</strong> Reihenfolge 1 – 5 – 15 Minuten. Erster Wert über den anderen = Last steigt.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 19 von 54</span><span>Frage 103.5.22</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welchen Befehl tippst du, um die Belegung von Arbeitsspeicher und Swap anzuzeigen?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Du tippst: <code>free</code></strong></p>
+<p>Ohne Option rechnet es in KiB.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Das englische Wort für „frei“.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">free</span></span>
+<span class="t-zeile t-aus">               total        used        free      shared  buff/cache   available</span>
+<span class="t-zeile t-aus">Mem:         4000424      181680     2116128        4532     1702616     3646096</span>
+<span class="t-zeile t-aus">Swap:              0           0           0</span></code></pre></div>
+
+<p>Im Labor gibt es keinen Swap, deshalb die Nullen in der Zeile <code>Swap</code>. Die Spalten erklärt der Lerntext unter <a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#free">free</a>.</p>
+<p><strong>Prüfungstipp:</strong> <code>free</code> zeigt zwei Zeilen: <code>Mem</code> für den Arbeitsspeicher, <code>Swap</code> für den Auslagerungsspeicher.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 20 von 54</span><span>Frage 103.5.23</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Welche Spalte von <code>free</code> sagt, wie viel Speicher neue Programme noch bekommen — und warum ist <code>free</code> dafür die falsche?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Maßgeblich ist <code>available</code>; <code>free</code> zeigt nur völlig unbenutzten Speicher, während Linux freien Platz als Dateicache (<code>buff/cache</code>) nutzt und bei Bedarf sofort wieder hergibt.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Was macht Linux mit Speicher, den gerade niemand braucht?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>used</code></td>
+<td>von Programmen belegt</td>
+</tr>
+<tr>
+<td><code>free</code></td>
+<td>völlig leer</td>
+</tr>
+<tr>
+<td><code>buff/cache</code></td>
+<td>Puffer und Dateicache, freigebbar</td>
+</tr>
+<tr>
+<td><code>available</code></td>
+<td><code>free</code> plus freigebbarer Cache — die realistische Reserve</td>
+</tr>
+<tr>
+<td>Zeile <code>Swap</code></td>
+<td>Auslagerungsbereich auf der Platte</td>
+</tr>
+</tbody>
+</table>
+<p>Wenig <code>free</code> auf einem lange laufenden Server ist normal: Leerer Speicher wäre verschwendet.</p>
+<p><strong>Prüfungstipp:</strong> Speicherknappheit erkennt man an kleinem <code>available</code> und wachsendem <code>Swap used</code>, nicht an kleinem <code>free</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 21 von 54</span><span>Frage 103.5.24</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was tut <code>watch</code>, und in welchem Abstand ohne Option?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>watch</code> führt einen Befehl periodisch aus und zeigt dessen aktuelle Ausgabe bildschirmfüllend an, ohne Option alle 2 Sekunden; beendet wird es mit Strg+C.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Statt einen Befehl immer wieder selbst zu tippen …</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Der Bildschirm bei <code>watch -n 1 'ls | wc -l'</code>:</p>
+<pre><code class="language-text">Every 1.0s: ls | wc -l                                  lpic-deb: Mon Nov 23 00:56:23 2026
+
+2</code></pre>
+
+<p>Oben steht die Titelzeile mit Abstand, Befehl, Rechnername (hier der des Labors) und Uhrzeit, darunter die neueste Ausgabe.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ohne Option</td>
+<td>alle 2 Sekunden</td>
+</tr>
+<tr>
+<td><code>-n 5</code>, <code>--interval 5</code></td>
+<td>alle 5 Sekunden</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prüfungstipp:</strong> Vorgabe 2 Sekunden, Intervall mit <code>-n</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 22 von 54</span><span>Frage 103.5.25</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welche Befehlszeile tippst du, um <code>free</code> alle 5 Sekunden auszuführen?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>watch -n 5 free</code></strong></p>
+<p>Gleichwertig: <code>watch -n 5 'free'</code> oder <code>watch --interval 5 free</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Eine Option für das Intervall, dahinter der Befehl, der wiederholt werden soll.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Ohne Pipe und Umleitung braucht der Befehl keine Anführungszeichen. Sobald einer dieser Operatoren vorkommt, muss er gequotet werden — sonst wertet die eigene Shell ihn aus, nicht <code>watch</code>:</p>
+<pre><code class="language-bash">watch -n 1 'ls | wc -l'</code></pre>
+
+<p><strong>Prüfungstipp:</strong> Pipe im überwachten Befehl → Anführungszeichen drum.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 23 von 54</span><span>Frage 103.5.26</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was ist ein Signal, und was heißt es, dass ein Prozess ein Signal „abfangen" kann?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Ein Signal ist eine nummerierte Nachricht, die der Kernel einem Prozess zustellt; abfangen heißt, dass der Prozess selbst festlegt, wie er reagiert, statt die Vorgabereaktion (meist Beenden) auszuführen.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Eine Nachricht — und die Frage, ob der Empfänger selbst entscheidet, was er damit macht.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Das Skript <code>stur.sh</code> fängt SIGTERM ab:</p>
+<pre><code class="language-bash">#!/bin/bash
+trap 'echo "SIGTERM empfangen - ich mache weiter"' TERM
+while true; do sleep 1; done</code></pre>
+
+<p><code>kill</code> (SIGTERM) bringt nur die Meldung hervor, erst <code>kill -9</code> beendet es. SIGKILL und SIGSTOP kann kein Prozess abfangen — die erledigt der Kernel selbst (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#signale">Signale</a>).</p>
+<p><strong>Prüfungstipp:</strong> Nicht abfangbar sind genau zwei: SIGKILL (9) und SIGSTOP.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 24 von 54</span><span>Frage 103.5.27</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Welche Nummern haben SIGHUP, SIGINT, SIGKILL und SIGTERM?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>SIGHUP = 1, SIGINT = 2, SIGKILL = 9, SIGTERM = 15.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Eins, zwei, neun, fünfzehn — in welcher Reihenfolge?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Name</th>
+<th>Bedeutung</th>
+<th>Auslöser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SIGHUP</td>
+<td>Terminal getrennt; bei Diensten: Konfiguration neu lesen</td>
+<td>Terminalfenster schließen, SSH-Verbindung weg</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SIGINT</td>
+<td>Unterbrechen</td>
+<td>Strg+C</td>
+</tr>
+<tr>
+<td>9</td>
+<td>SIGKILL</td>
+<td>sofort beenden, nicht abfangbar</td>
+<td><code>kill -9</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>SIGTERM</td>
+<td>höflich beenden, Vorgabe von <code>kill</code></td>
+<td><code>kill</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>kill -l</code> listet alle Signale mit Nummer.</p>
+<p><strong>Prüfungstipp:</strong> Diese vier Nummern sind auf allen Linux-Systemen gleich.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 25 von 54</span><span>Frage 103.5.28</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Welche Signale halten einen Prozess an und setzen ihn fort, und welches davon löst Strg+Z aus?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>SIGSTOP und SIGTSTP halten an, SIGCONT setzt fort; Strg+Z sendet SIGTSTP.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Zwei zum Anhalten — eins davon kommt vom Terminal —, eins zum Fortsetzen.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>abfangbar</th>
+<th>Auslöser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SIGCONT</td>
+<td>ja, fortgesetzt wird trotzdem</td>
+<td><code>fg</code>, <code>bg</code>, <code>kill -CONT</code></td>
+</tr>
+<tr>
+<td>SIGSTOP</td>
+<td>nein</td>
+<td><code>kill -STOP</code></td>
+</tr>
+<tr>
+<td>SIGTSTP</td>
+<td>ja</td>
+<td>Strg+Z</td>
+</tr>
+</tbody>
+</table>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 600 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 67</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">kill -SIGSTOP %1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -o pid,stat,cmd -p $!</span></span>
+<span class="t-zeile t-aus">    PID STAT CMD</span>
+<span class="t-zeile t-aus">     67 T    sleep 600</span>
+<span class="t-zeile t-aus">[1]+  Stopped                 sleep 600</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">kill -CONT %1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ps -o pid,stat,cmd -p $!</span></span>
+<span class="t-zeile t-aus">    PID STAT CMD</span>
+<span class="t-zeile t-aus">     67 S    sleep 600</span></code></pre></div>
+
+<p>Die Nummern dieser drei Signale hängen vom Prozessortyp ab; deshalb nimmst du hier den Namen.</p>
+<p><strong>Prüfungstipp:</strong> Strg+Z = SIGTSTP, Strg+C = SIGINT.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 26 von 54</span><span>Frage 103.5.29</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Warum sendet man erst SIGTERM und greift erst danach zu SIGKILL?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>SIGTERM lässt dem Programm Zeit, Dateien zu schließen, Daten zu speichern und aufzuräumen; SIGKILL entfernt es sofort, wodurch halb geschriebene Dateien und Sperrdateien zurückbleiben können.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Was kann ein Programm noch tun, wenn man es höflich bittet?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Ablauf in der Praxis:</p>
+<pre><code class="language-bash">kill 4711
+sleep 5
+kill -9 4711</code></pre>
+
+<p>Meldet das zweite <code>kill</code> <code>No such process</code>, hat SIGTERM gereicht. Gegen SIGKILL hilft auch kein <code>trap</code> — der Prozess sieht das Signal nie.</p>
+<p><strong>Prüfungstipp:</strong> Erst 15 (Bitte), dann 9 (Gewalt).</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 27 von 54</span><span>Frage 103.5.30</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welchen Befehl tippst du, um dem Prozess 4711 das Signal SIGKILL zu senden — mit dem Signalnamen statt der Nummer?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>kill -KILL 4711</code></strong></p>
+<p>Gleichwertig: <code>kill -SIGKILL 4711</code>, <code>kill -s KILL 4711</code>, <code>kill -9 4711</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Der Name darf mit oder ohne die Vorsilbe „SIG" geschrieben werden.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Schreibweise</th>
+<th>gleichwertig</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kill -9 4711</code></td>
+<td>Nummer</td>
+</tr>
+<tr>
+<td><code>kill -KILL 4711</code></td>
+<td>Name ohne SIG</td>
+</tr>
+<tr>
+<td><code>kill -SIGKILL 4711</code></td>
+<td>voller Name</td>
+</tr>
+<tr>
+<td><code>kill -s KILL 4711</code></td>
+<td>über <code>-s</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prüfungstipp:</strong> Ohne Signalangabe sendet <code>kill</code> SIGTERM (15).</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 28 von 54</span><span>Frage 103.5.31</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welchen Befehl tippst du, um alle Signalnamen mit ihren Nummern aufzulisten?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Du tippst: <code>kill -l</code></strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Eine Option von <code>kill</code>, die für „Liste" steht.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">kill -l</span></span>
+<span class="t-zeile t-aus"> 1) SIGHUP   2) SIGINT   3) SIGQUIT  4) SIGILL   5) SIGTRAP</span>
+<span class="t-zeile t-aus"> 6) SIGABRT  7) SIGBUS   8) SIGFPE   9) SIGKILL 10) SIGUSR1</span>
+<span class="t-zeile t-aus">11) SIGSEGV 12) SIGUSR2 13) SIGPIPE 14) SIGALRM 15) SIGTERM</span>
+<span class="t-zeile t-aus">16) SIGSTKFLT   17) SIGCHLD 18) SIGCONT 19) SIGSTOP 20) SIGTSTP</span>
+<span class="t-zeile t-aus">21) SIGTTIN 22) SIGTTOU 23) SIGURG  24) SIGXCPU 25) SIGXFSZ</span>
+<span class="t-zeile t-aus">26) SIGVTALRM   27) SIGPROF 28) SIGWINCH    29) SIGIO   30) SIGPWR</span>
+<span class="t-zeile t-aus">31) SIGSYS  34) SIGRTMIN    35) SIGRTMIN+1  36) SIGRTMIN+2  37) SIGRTMIN+3</span>
+<span class="t-zeile t-aus">38) SIGRTMIN+4  39) SIGRTMIN+5  40) SIGRTMIN+6  41) SIGRTMIN+7  42) SIGRTMIN+8</span>
+<span class="t-zeile t-aus">43) SIGRTMIN+9  44) SIGRTMIN+10 45) SIGRTMIN+11 46) SIGRTMIN+12 47) SIGRTMIN+13</span>
+<span class="t-zeile t-aus">48) SIGRTMIN+14 49) SIGRTMIN+15 50) SIGRTMAX-14 51) SIGRTMAX-13 52) SIGRTMAX-12</span>
+<span class="t-zeile t-aus">53) SIGRTMAX-11 54) SIGRTMAX-10 55) SIGRTMAX-9  56) SIGRTMAX-8  57) SIGRTMAX-7</span>
+<span class="t-zeile t-aus">58) SIGRTMAX-6  59) SIGRTMAX-5  60) SIGRTMAX-4  61) SIGRTMAX-3  62) SIGRTMAX-2</span>
+<span class="t-zeile t-aus">63) SIGRTMAX-1  64) SIGRTMAX    </span></code></pre></div>
+
+<p>Für die Prüfung zählen davon 1, 2, 9 und 15 mit Nummer, dazu SIGTSTP, SIGSTOP und SIGCONT mit Namen.</p>
+<p><strong>Prüfungstipp:</strong> <code>-l</code> wie <em>list</em>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 29 von 54</span><span>Frage 103.5.32</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was tut <code>pgrep</code>, und warum findet <code>pgrep sleep</code> auch einen Prozess namens <code>sleeper</code>?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>pgrep</code> gibt die PIDs aller Prozesse aus, deren Name auf ein Muster passt. Ein Teilstück genügt, und „sleep“ steckt in „sleeper“.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Es sucht wie <code>grep</code>, aber nicht in Dateien.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p><code>sleeper</code> ist eine Kopie von <code>sleep</code> unter anderem Namen (<code>cp /bin/sleep sleeper</code>). Im Kasten zeigt <code>-l</code> den Namen mit an, <code>-a</code> die Befehlszeile; <code>-x</code> verlangt den genauen Namen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 600 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 74</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./sleeper 700 &amp;</span></span>
+<span class="t-zeile t-aus">[2] 75</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">pgrep -l sleep</span></span>
+<span class="t-zeile t-aus">74 sleep</span>
+<span class="t-zeile t-aus">75 sleeper</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">pgrep -a sleep</span></span>
+<span class="t-zeile t-aus">74 sleep 600</span>
+<span class="t-zeile t-aus">75 ./sleeper 700</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">pgrep -x sleep</span></span>
+<span class="t-zeile t-aus">74</span></code></pre></div>
+
+<p>Mehr im Lerntext unter <a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#pgrep">pgrep, pkill und killall</a>.</p>
+<p><strong>Prüfungstipp:</strong> <code>pgrep</code> und <code>pkill</code> vergleichen als Muster, <code>pidof</code> und <code>killall</code> exakt.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 30 von 54</span><span>Frage 103.5.33</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welchen Befehl tippst du, um die PIDs aller Prozesse anzuzeigen, deren Name „ssh" enthält?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>pgrep ssh</code></strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Das Werkzeug, das wie <code>grep</code> sucht, aber in der Prozessliste.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Weil <code>pgrep</code> als Muster vergleicht, trifft <code>ssh</code> auch <code>sshd</code> und <code>ssh-agent</code>. Genau das macht <code>pgrep</code> zum Vorab-Test für <code>pkill</code>: Was <code>pgrep muster</code> findet, würde <code>pkill muster</code> beenden.</p>
+<p><strong>Prüfungstipp:</strong> Erst <code>pgrep</code>, dann <code>pkill</code> mit demselben Muster.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 31 von 54</span><span>Frage 103.5.34</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Worin unterscheiden sich <code>pkill</code> und <code>killall</code>?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>pkill</code> versteht den Namen als Muster und trifft jeden Prozess, dessen Name es enthält; <code>killall</code> verlangt den exakten Namen.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Beide nehmen einen Namen. Wie genau muss er passen?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p><code>sleeper</code> ist eine Kopie von <code>sleep</code> unter anderem Namen:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 600 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 81</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">./sleeper 602 &amp;</span></span>
+<span class="t-zeile t-aus">[2] 82</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">killall sleep</span></span>
+<span class="t-zeile t-aus">[1]-  Terminated              sleep 600</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">pgrep -l sleep</span></span>
+<span class="t-zeile t-aus">82 sleeper</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">pkill sleep</span></span>
+<span class="t-zeile t-aus">[2]+  Terminated              ./sleeper 602</span></code></pre></div>
+
+<p><code>killall sleep</code> ließ <code>sleeper</code> stehen, <code>pkill sleep</code> traf es; <code>pgrep -l</code> zeigt dazwischen den Namen mit an. Beide senden ohne Angabe SIGTERM.</p>
+<p><strong>Prüfungstipp:</strong> <code>killall</code> = exakt, <code>pkill</code> = Muster wie <code>pgrep</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 32 von 54</span><span>Frage 103.5.35</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: SIGHUP über ein Muster im Namen</h3><p>Welchen Befehl tippst du, um allen Prozessen, deren Name <code>sshd</code> enthält, das Signal SIGHUP zu senden?</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>pkill -HUP sshd</code></strong></p>
+<p>Gleichwertig: <code>pkill -1 sshd</code>, <code>pkill -SIGHUP sshd</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Das Werkzeug, das wie <code>pgrep</code> über ein Muster auswählt und gleich ein Signal sendet. Das Signal gibst du an wie bei <code>kill</code>.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Ohne Signalangabe sendet <code>pkill</code> SIGTERM. Ein anderes Signal steht davor wie bei <code>kill</code>. Was ein Programm bei SIGHUP tut, legt es selbst fest: Der SSH-Dienst <code>sshd</code> fängt es ab und liest seine Konfiguration neu; <code>sleep</code> würde enden (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#pgrep">pgrep, pkill und killall</a>). Vorher mit <code>pgrep sshd</code> prüfen, was getroffen würde.</p>
+<p><strong>Prüfungstipp:</strong> Die Signalangabe funktioniert bei <code>kill</code>, <code>pkill</code> und <code>killall</code> gleich.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 33 von 54</span><span>Frage 103.5.36</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welchen Befehl tippst du, um allen Prozessen mit dem exakten Namen <code>firefox</code> das Signal SIGKILL zu senden?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>killall -9 firefox</code></strong></p>
+<p>Gleichwertig: <code>killall -KILL firefox</code>, <code>killall -s KILL firefox</code>.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Das Werkzeug mit exaktem Namensvergleich, dazu die Signalnummer wie bei <code>kill</code>.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">yes &gt; /dev/null &amp;</span></span>
+<span class="t-zeile t-aus">[1] 88</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">yes &gt; /dev/null &amp;</span></span>
+<span class="t-zeile t-aus">[2] 89</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">killall -9 yes</span></span>
+<span class="t-zeile t-aus">[1]-  Killed                  yes &gt; /dev/null</span>
+<span class="t-zeile t-aus">[2]+  Killed                  yes &gt; /dev/null</span></code></pre></div>
+
+<p><code>Killed</code> statt <code>Terminated</code> zeigt, dass SIGKILL ankam.</p>
+<p><strong>Prüfungstipp:</strong> Die Signalangabe funktioniert bei <code>kill</code>, <code>pkill</code> und <code>killall</code> gleich.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 34 von 54</span><span>Frage 103.5.37</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was ist ein Job, und warum ist <code>kill %1</code> etwas völlig anderes als <code>kill 1</code>?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Ein Job ist ein Befehl, den die aktuelle Shell gestartet hat; seine kleine Nummer gilt nur in dieser Shell und wird mit <code>%</code> angesprochen. <code>kill %1</code> trifft Job 1, <code>kill 1</code> die PID 1, also den Init-Prozess.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Wer vergibt Jobnummern, wer vergibt PIDs?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th></th>
+<th>Jobnummer</th>
+<th>PID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vergeben von</td>
+<td>der Shell</td>
+<td>dem Kernel</td>
+</tr>
+<tr>
+<td>gültig</td>
+<td>nur in dieser Shell</td>
+<td>systemweit</td>
+</tr>
+<tr>
+<td>Schreibweise</td>
+<td><code>%1</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>angezeigt von</td>
+<td><code>jobs</code></td>
+<td><code>ps</code>, <code>jobs -l</code></td>
+</tr>
+</tbody>
+</table>
+<p>Als normaler Benutzer scheitert <code>kill 1</code> an fehlenden Rechten; als root wäre es fatal.</p>
+<p><strong>Prüfungstipp:</strong> Prozentzeichen = Job, ohne = PID.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 35 von 54</span><span>Frage 103.5.38</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welche Befehlszeile tippst du, um das Skript <code>./backup.sh</code> gleich im Hintergrund zu starten?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>./backup.sh &amp;</code></strong></p>
+<p>Die Shell meldet <code>[Jobnummer] PID</code> und nimmt sofort neue Befehle an.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Ein einziges Zeichen am Ende der Zeile.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 300 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 93</span></code></pre></div>
+
+<p>Ein Hintergrundjob schreibt weiter auf den Bildschirm; wer das nicht will, leitet um: <code>./backup.sh &gt; backup.log 2&gt;&amp;1 &amp;</code>.</p>
+<p><strong>Prüfungstipp:</strong> <code>&amp;</code> startet hinten; die gemeldete Zahl in eckigen Klammern ist die Jobnummer, die zweite die PID.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 36 von 54</span><span>Frage 103.5.39</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Ein Befehl läuft im Vordergrund und blockiert das Terminal. Wie schickst du ihn in den Hintergrund, ohne ihn neu zu starten?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Mit Strg+Z anhalten und dann <code>bg</code> eingeben; der Job läuft im Hintergrund weiter.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Zwei Handgriffe: erst anhalten, dann weiterlaufen lassen.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><pre><code class="language-text">$ sleep 500
+^Z
+[3]+  Stopped                 sleep 500
+$ bg %3
+[3]+ sleep 500 &amp;</code></pre>
+
+<p>Strg+Z sendet SIGTSTP; der Job steht danach auf <code>Stopped</code> (STAT <code>T</code>). <code>bg</code> schickt SIGCONT und lässt ihn hinten weiterlaufen. Ohne Jobnummer nimmt <code>bg</code> den aktuellen Job (<code>+</code>).</p>
+<p><strong>Prüfungstipp:</strong> Strg+Z allein beendet nichts — der Job hält nur an.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 37 von 54</span><span>Frage 103.5.40</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welchen Befehl tippst du, um Job 2 in den Vordergrund zu holen?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Du tippst: <code>fg %2</code></strong></p>
+<p><code>fg</code> allein holt den aktuellen Job (<code>+</code>); <code>fg</code>, <code>fg %+</code> und <code>fg %%</code> meinen dasselbe.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><em>foreground</em>, dazu die Jobnummer mit dem Zeichen für Jobs.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><pre><code class="language-text">$ fg %1
+sleep 300
+^C</code></pre>
+
+<p><code>fg</code> gibt die Befehlszeile des Jobs aus und übergibt ihm das Terminal. Mit Strg+C (SIGINT) lässt er sich dann unterbrechen.</p>
+<p><strong>Prüfungstipp:</strong> <code>fg</code> = nach vorn, <code>bg</code> = nach hinten, beide nehmen <code>%n</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 38 von 54</span><span>Frage 103.5.41</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was bedeuten <code>+</code> und <code>-</code> in der Ausgabe von <code>jobs</code>, und wie zeigt man zusätzlich die PIDs an?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>+</code> markiert den aktuellen Job (Ziel von <code>fg</code> und <code>bg</code> ohne Angabe, ansprechbar als <code>%+</code>), <code>-</code> den vorherigen (<code>%-</code>); <code>jobs -l</code> zeigt die PIDs dazu.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Welchen Job nehmen <code>fg</code> und <code>bg</code>, wenn man keine Nummer angibt?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><pre><code class="language-text">$ jobs -l
+[1]     39 Running                 sleep 300 &amp;
+[2]-    40 Running                 sleep 400 &amp;
+[3]+    41 Stopped                 sleep 500</code></pre>
+
+<table>
+<thead>
+<tr>
+<th>Angabe</th>
+<th>meint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%2</code></td>
+<td>Job 2</td>
+</tr>
+<tr>
+<td><code>%+</code>, <code>%%</code></td>
+<td>aktueller Job</td>
+</tr>
+<tr>
+<td><code>%-</code></td>
+<td>vorheriger Job</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prüfungstipp:</strong> <code>jobs -l</code> ist die Brücke zwischen Jobnummer und PID.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 39 von 54</span><span>Frage 103.5.42</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was passiert mit Hintergrundjobs, wenn man das Terminalfenster schließt, und warum?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Die Shell erhält SIGHUP und reicht es von selbst an ihre Jobs weiter; deren Vorgabereaktion ist Beenden — die Jobs sterben mit dem Terminalfenster.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Ein Signal mit der Nummer 1 und einem Namen aus der Telefonie.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Versuch: zwei Hintergrundjobs, einer mit <code>nohup</code>. Dann bekommen beide SIGHUP, wie beim Schließen des Terminalfensters. <em>Im echten Leben</em> schließt du einfach das Terminalfenster. <em>Hier im Labor</em> schickt <code>kill -HUP %1 %2</code> das SIGHUP direkt an die Jobs, <em>weil</em> sonst die Shell weg wäre, die das Ergebnis zeigt:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sleep 1001 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 96</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nohup sleep 1002 &amp;</span></span>
+<span class="t-zeile t-aus">[2] 97</span>
+<span class="t-zeile t-aus">nohup: ignoring input and appending output to 'nohup.out'</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">kill -HUP %1 %2</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">jobs</span></span>
+<span class="t-zeile t-aus">[1]-  Hangup                  sleep 1001</span>
+<span class="t-zeile t-aus">[2]+  Running                 nohup sleep 1002 &amp;</span></code></pre></div>
+
+<p><code>sleep 1001</code> stirbt mit <code>Hangup</code>, der <code>nohup</code>-Job läuft weiter.</p>
+<p><strong>Prüfungstipp:</strong> SIGHUP = <em>hang up</em>, „aufgelegt".</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 40 von 54</span><span>Frage 103.5.43</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was tut <code>nohup</code>, wohin schreibt es die Ausgabe, und was muss man selbst ergänzen?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>nohup</code> startet einen Befehl so, dass er SIGHUP ignoriert, und leitet die Ausgabe, wenn sie ein Terminal wäre, in die Datei <code>nohup.out</code> um; das <code>&amp;</code> für den Hintergrund muss man selbst anhängen.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Der Name sagt, was ignoriert wird. Nach dem Abmelden gibt es kein Terminal mehr für die Ausgabe.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nohup sleep 1002 &amp;</span></span>
+<span class="t-zeile t-aus">[1] 100</span>
+<span class="t-zeile t-aus">nohup: ignoring input and appending output to 'nohup.out'</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ls nohup.out</span></span>
+<span class="t-zeile t-aus">nohup.out</span></code></pre></div>
+
+<p><code>nohup.out</code> entsteht im aktuellen Verzeichnis; <code>nohup</code> hängt an, statt zu überschreiben. Leitet man selbst um, legt <code>nohup</code> keine Datei an (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#nohup">nohup</a>).</p>
+<p><strong>Prüfungstipp:</strong> <code>nohup befehl &amp;</code> — ohne <code>&amp;</code> blockiert der Befehl das Terminal.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 41 von 54</span><span>Frage 103.5.44</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welche Befehlszeile tippst du, um <code>./backup.sh</code> abmeldesicher im Hintergrund zu starten und stdout und stderr in <code>backup.log</code> zu schreiben?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>nohup ./backup.sh &gt; backup.log 2&gt;&amp;1 &amp;</code></strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><code>nohup</code> vorn, die Umleitung beider Kanäle aus Lernziel 103.4, <code>&amp;</code> hinten.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Die Reihenfolge <code>&gt; datei 2&gt;&amp;1</code> schreibt beide Kanäle in die Datei. Weil die Ausgabe schon umgeleitet ist, legt <code>nohup</code> kein <code>nohup.out</code> an und meldet nur <code>nohup: ignoring input</code> — auf stderr, das hier ebenfalls in <code>backup.log</code> landet.</p>
+<p><strong>Prüfungstipp:</strong> <code>nohup … &gt; log 2&gt;&amp;1 &amp;</code> ist die saubere Standardform.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 42 von 54</span><span>Frage 103.5.45</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Was leisten <code>screen</code> und <code>tmux</code>, und mit welcher Präfix-Taste trennt man sich jeweils von der Sitzung?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Beide halten eine Terminalsitzung unabhängig vom Terminalfenster am Leben, sodass man sich trennen und später wieder verbinden kann; getrennt wird bei <code>screen</code> mit Strg+A <code>d</code>, bei <code>tmux</code> mit Strg+B <code>d</code>.</strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Beide sind Terminal-Multiplexer. Der Buchstabe nach dem Präfix steht für <em>detach</em>.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Aufgabe</th>
+<th><code>screen</code></th>
+<th><code>tmux</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>neue Sitzung</td>
+<td><code>screen -S name</code></td>
+<td><code>tmux new -s name</code></td>
+</tr>
+<tr>
+<td>trennen</td>
+<td>Strg+A, <code>d</code></td>
+<td>Strg+B, <code>d</code></td>
+</tr>
+<tr>
+<td>auflisten</td>
+<td><code>screen -ls</code></td>
+<td><code>tmux ls</code></td>
+</tr>
+<tr>
+<td>verbinden</td>
+<td><code>screen -r name</code></td>
+<td><code>tmux attach -t name</code></td>
+</tr>
+<tr>
+<td>neues screen- bzw. tmux-Fenster</td>
+<td>Strg+A, <code>c</code></td>
+<td>Strg+B, <code>c</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">[detached (from session arbeit)]
+$ tmux ls
+arbeit: 1 windows (created Wed Nov 18 10:45:46 2026)</code></pre>
+
+<p>Anders als bei <code>nohup</code> bleibt das Programm bedienbar. Bei <code>tmux</code> hält der tmux-Server die Sitzung; das Terminalfenster ist nur der Betrachter. Ein tmux-Fenster liegt in der Sitzung und ist etwas anderes als das Terminalfenster auf dem Bildschirm.</p>
+<p><strong>Prüfungstipp:</strong> <code>screen</code> = Strg+<strong>A</strong>, <code>tmux</code> = Strg+<strong>B</strong> — alphabetisch, der ältere zuerst.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 43 von 54</span><span>Frage 103.5.46</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welchen Befehl tippst du, um dich wieder mit der getrennten <code>tmux</code>-Sitzung namens <code>arbeit</code> zu verbinden?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>tmux attach -t arbeit</code></strong></p>
+<p>Vorher zeigt <code>tmux ls</code>, welche Sitzungen es gibt.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p><em>attach</em> und die Option für das Ziel (<em>target</em>).</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Bei <code>screen</code> heißt das Gegenstück <code>screen -r name</code> (<em>reattach</em>). Welche Sitzungen es gibt, zeigen <code>tmux ls</code> und <code>screen -ls</code>. <code>tmux at -t arbeit</code> und <code>tmux a -t arbeit</code> meinen dasselbe wie <code>tmux attach -t arbeit</code>; ohne <code>-t</code> nimmt <code>tmux attach</code> die zuletzt benutzte Sitzung.</p>
+<p><strong>Prüfungstipp:</strong> <code>tmux attach -t</code>, <code>screen -r</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 44 von 54</span><span>Frage 103.5.47</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Welchen Befehl tippst du, um alle <code>screen</code>-Sitzungen des eigenen Benutzers aufzulisten?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>screen -ls</code></strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Dieselbe Abkürzung wie bei <code>ls</code>, aber als Option.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><pre><code class="language-text">There is a screen on:
+    13.sitzung  (11/18/26 10:46:25) (Detached)
+1 Socket in /run/screen/S-anna.</code></pre>
+
+<p><code>screen</code> benennt Sitzungen als <code>PID.name</code>. <code>(Detached)</code> heißt: läuft, aber gerade ohne Terminalfenster.</p>
+<p><strong>Prüfungstipp:</strong> <code>screen -ls</code> listet, <code>screen -r</code> verbindet.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 45 von 54</span><span>Frage 103.5.48</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">In welcher Reihenfolge durchläuft ein <code>sleep 500</code> seinen Lebenslauf — vom Start bis <code>Terminated</code>?</h3><p>Bring in die richtige Reihenfolge: <code>kill %1</code> · <code>sleep 500</code> tippen · die Shell meldet <code>Terminated</code> · Strg+Z, dann <code>bg</code> · <code>ps -o pid,stat,cmd</code>.</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>sleep 500</code> tippen → Strg+Z, dann <code>bg</code> → <code>ps -o pid,stat,cmd</code> → <code>kill %1</code> → die Shell meldet <code>Terminated</code>.</strong></p>
+<p>Beobachten mit <code>ps</code> geht zu jedem Zeitpunkt; hier steht es vor dem Signal, das den Prozess beendet.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Anhalten kann man nur, was schon vorn läuft. Und das Ende meldet die Shell erst, nachdem jemand es ausgelöst hat.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th>Schritt</th>
+<th>Eingabe</th>
+<th>was passiert</th>
+<th>was du siehst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td><code>sleep 500</code></td>
+<td>Die Shell startet den Prozess im Vordergrund; der Kernel gibt ihm eine PID.</td>
+<td>Das Terminal ist belegt.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Strg+Z, dann <code>bg</code></td>
+<td>SIGTSTP hält den Job an, SIGCONT lässt ihn hinten weiterlaufen.</td>
+<td>erst <code>Stopped</code>, dann <code>sleep 500 &amp;</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>ps -o pid,stat,cmd</code></td>
+<td>Momentaufnahme der Prozesse</td>
+<td><code>S</code> in <code>STAT</code>: Der <code>sleep</code> schläft.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>kill %1</code></td>
+<td>SIGTERM an Job 1, die höfliche Bitte</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>—</td>
+<td>Der Prozess endet; die Shell meldet es spätestens bei <code>jobs</code>.</td>
+<td><code>Terminated</code></td>
+</tr>
+</tbody>
+</table>
+<p>Schritt 6 fehlt hier: Das Terminal bleibt offen. Die Schritte 3 bis 5 dürfen sich beliebig oft wiederholen. Mit <code>kill -9 %1</code> stünde am Ende <code>Killed</code> statt <code>Terminated</code>.</p>
+<p><strong>Prüfungstipp:</strong> Start → <code>&amp;</code> oder Strg+Z/<code>bg</code>/<code>fg</code> → <code>ps</code>/<code>top</code> → <code>kill</code> → <code>Terminated</code>. Strg+Z hält nur an, beendet nichts.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 46 von 54</span><span>Frage 103.5.49</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Ist jeder Prozess ein Job?</h3><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Nein: Jeder Job ist ein Prozess, aber ein Job ist nur ein Befehl, den die eigene Shell gestartet hat und verwaltet.</strong></p>
+<p><code>ps -ef</code> zeigt alle Prozesse des Systems, <code>jobs</code> nur die Jobs dieser Shell.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Wer führt die Liste der Jobs — und was weiß diese Liste von Prozessen, die jemand anderes gestartet hat?</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th></th>
+<th>Prozess</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nummer vergibt</td>
+<td>der Kernel: die PID</td>
+<td>die Shell: die Jobnummer</td>
+</tr>
+<tr>
+<td>Nummer gilt</td>
+<td>im ganzen System</td>
+<td>nur in dieser Shell</td>
+</tr>
+<tr>
+<td>anzeigen</td>
+<td><code>ps -ef</code>, <code>ps aux</code></td>
+<td><code>jobs</code>, <code>jobs -l</code></td>
+</tr>
+<tr>
+<td>ansprechen</td>
+<td><code>kill PID</code></td>
+<td><code>kill %1</code>, <code>fg %1</code>, <code>bg %1</code></td>
+</tr>
+<tr>
+<td>Beispiel</td>
+<td>PID 1 (<code>systemd</code>) — steht nie in <code>jobs</code></td>
+<td><code>sleep 600 &amp;</code> meldet <code>[1] 7</code>: Job 1 mit der PID 7</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr im Lerntext unter <a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#wer-ist-wer">Wer ist wer</a>.</p>
+<p><strong>Prüfungstipp:</strong> <code>ps</code> zeigt Prozesse, <code>jobs</code> zeigt Jobs. Das <code>%</code> gibt es nur für Jobs.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 47 von 54</span><span>Frage 103.5.50</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Ausgabe eines nohup-Befehls</h3><p>Du startest <code>nohup ./import.sh &amp;</code> ohne eigene Umleitung. In welche Datei im aktuellen Verzeichnis schreibt <code>nohup</code> die Ausgabe? Tippe den Dateinamen.</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>nohup.out</code></strong></p>
+<p><code>nohup</code> hängt an die Datei an, statt sie zu überschreiben.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Der Name des Befehls, ein Punkt und das englische Wort für „hinaus“.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Ist die Ausgabe ein Terminal, leitet <code>nohup</code> sie nach <code>nohup.out</code> um, denn nach dem Abmelden gäbe es kein Terminal mehr. Es meldet dabei <code>nohup: ignoring input and appending output to 'nohup.out'</code>. Leitest du selbst um (<code>nohup befehl &gt; datei 2&gt;&amp;1 &amp;</code>), entsteht keine <code>nohup.out</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#nohup">nohup</a>).</p>
+<p><strong>Prüfungstipp:</strong> <code>nohup befehl &amp;</code> → <code>nohup.out</code> im aktuellen Verzeichnis.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 48 von 54</span><span>Frage 103.5.51</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Eigene Einstellungen für tmux</h3><p>In welche Datei im Heimatverzeichnis schreibst du eigene Einstellungen für <code>tmux</code>, etwa eine andere Präfix-Taste? Tippe den Pfad mit <code>~</code>.</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>~/.tmux.conf</code></strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Eine versteckte Datei: Punkt, Programmname, Endung für Konfiguration.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p><code>tmux</code> liest beim Start die Datei für das ganze System, <code>/etc/tmux.conf</code>, und die des Benutzers, <code>~/.tmux.conf</code>. Die Präfix-Taste ändert dort <code>set -g prefix C-a</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#konfiguration">Multiplexer einstellen</a>).</p>
+<p><strong>Prüfungstipp:</strong> tmux endet auf <code>.conf</code>, screen auf <code>rc</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 49 von 54</span><span>Frage 103.5.52</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Eigene Einstellungen für screen</h3><p>In welche Datei im Heimatverzeichnis schreibst du eigene Einstellungen für <code>screen</code>? Tippe den Pfad mit <code>~</code>.</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>~/.screenrc</code></strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Eine versteckte Datei: Punkt, Programmname und die zwei Buchstaben, auf die auch <code>.bashrc</code> endet.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p><code>screen</code> liest beim Start <code>/etc/screenrc</code> für das ganze System und <code>~/.screenrc</code> des Benutzers. Die Zeile <code>escape ^Bb</code> macht dort Strg+B zur Präfix-Taste (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#konfiguration">Multiplexer einstellen</a>).</p>
+<p><strong>Prüfungstipp:</strong> screen endet auf <code>rc</code>, tmux auf <code>.conf</code>.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 50 von 54</span><span>Frage 103.5.53</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: tmux-Einstellungen für alle Benutzer</h3><p>Welche Datei liest <code>tmux</code> beim Start mit den Einstellungen für das ganze System? Tippe den vollständigen Pfad.</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>/etc/tmux.conf</code></strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Systemweite Konfiguration liegt unter <code>/etc</code>; der Dateiname ist der der Benutzerdatei, nur ohne Punkt am Anfang.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>screen</code></th>
+<th><code>tmux</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ganzes System</td>
+<td><code>/etc/screenrc</code></td>
+<td><code>/etc/tmux.conf</code></td>
+</tr>
+<tr>
+<td>Benutzer</td>
+<td><code>~/.screenrc</code></td>
+<td><code>~/.tmux.conf</code></td>
+</tr>
+</tbody>
+</table>
+<p>Mehr im Lerntext unter <a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#konfiguration">Multiplexer einstellen</a>.</p>
+<p><strong>Prüfungstipp:</strong> In <code>/etc</code> ohne Punkt, im Heimatverzeichnis mit Punkt.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 51 von 54</span><span>Frage 103.5.54</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: screen-Einstellungen für alle Benutzer</h3><p>Welche Datei liest <code>screen</code> beim Start mit den Einstellungen für das ganze System? Tippe den vollständigen Pfad.</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong><code>/etc/screenrc</code></strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Unter <code>/etc</code>, Programmname plus <code>rc</code>, ohne Punkt am Anfang.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>Die Datei des Benutzers heißt <code>~/.screenrc</code>. Bei <code>tmux</code> heißen die beiden Dateien <code>/etc/tmux.conf</code> und <code>~/.tmux.conf</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#konfiguration">Multiplexer einstellen</a>).</p>
+<p><strong>Prüfungstipp:</strong> <code>/etc/screenrc</code> ohne Punkt, <code>~/.screenrc</code> mit Punkt.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 52 von 54</span><span>Frage 103.5.55</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Wo steht avail Mem?</h3><p>Im Kopfbereich von <code>top</code> steht der Wert <code>avail Mem</code>. In welcher der fünf Zeilen steht er? Tippe das Wort, mit dem die Zeile nach <code>MiB</code> beginnt.</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Du tippst: <code>Swap</code></strong></p>
+<p>Gemeint ist trotzdem der Arbeitsspeicher, den neue Programme noch bekommen, nicht freier Swap.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Nicht in der Zeile, die nach dem Arbeitsspeicher heißt, sondern am Ende der Zeile darunter.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><pre><code class="language-text">MiB Mem :   3906.7 total,   2079.6 free,    172.0 used,   1655.1 buff/cache
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   3566.4 avail Mem</code></pre>
+
+<p><code>avail Mem</code> entspricht der Spalte <code>available</code> von <code>free</code>. Das Labor hat keinen Swap, deshalb die Nullen (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#top">top</a>).</p>
+<p><strong>Prüfungstipp:</strong> <code>avail Mem</code> steht in der Zeile <code>Swap</code>, meint aber RAM.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 53 von 54</span><span>Frage 103.5.56</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Zahl der Zombies in top</h3><p>In welcher Zeile des Kopfbereichs von <code>top</code> liest du ab, wie viele Prozesse gerade Zombies sind? Tippe das erste Wort der Zeile.</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Du tippst: <code>Tasks</code></strong></p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Die Zeile zählt alle Prozesse nach Zustand: running, sleeping, stopped, zombie.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><pre><code class="language-text">Tasks:   5 total,   2 running,   3 sleeping,   0 stopped,   0 zombie</code></pre>
+
+<p>Die Zeile zählt die Prozesse nach Zustand. Welcher Prozess ein Zombie ist, zeigt erst die Liste darunter: <code>Z</code> in der Spalte <code>S</code> (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#top">top</a>).</p>
+<p><strong>Prüfungstipp:</strong> Die Zeile <code>Tasks</code> zählt, die Spalte <code>S</code> (bei <code>ps</code>: <code>STAT</code>) zeigt den Zustand je Prozess.</p></div></details></div></article>
+<div class="karte-marke"><span>Karte 54 von 54</span><span>Frage 103.5.57</span></div><article class="karte karte--frage"><div class="karte-koerper"><h3 class="karte-frage">Lücke: Das sichtbare tmux-Fenster</h3><p>Die Statuszeile von <code>tmux</code> zeigt <code>[lpi] 0:start- 1:editor*</code>. Welches tmux-Fenster siehst du gerade? Tippe Nummer und Namen so, wie sie in der Statuszeile stehen, ohne das Zeichen dahinter.</p><button class="knopf knopf--stark karte-aufdecken" type="button">Antwort zeigen</button><div class="karte-antwort"><div class="karte-antwort-marke">Antwort</div><p><strong>Du tippst: <code>1:editor</code></strong></p>
+<p>Das Sternchen hinter dem Namen markiert das sichtbare tmux-Fenster, <code>-</code> das vorige.</p></div></div><div class="karte-fuss"><details data-rolle="tipp"><summary>Tipp</summary><div class="klappinhalt"><p>Zwei Zeichen hängen an den Fensternamen. Das Minus steht für das vorige Fenster, wie bei <code>jobs</code>.</p></div></details><details data-rolle="erklaerung" data-gesperrt><summary>Erklärung</summary><div class="klappinhalt"><p>In eckigen Klammern steht der Name der Sitzung, dann Nummer und Name jedes tmux-Fensters. Ohne eigenen Namen trägt ein tmux-Fenster den Namen des Programms, das darin läuft (<a href="a103_lt_05-prozesse-erzeugen-ueberwachen-beenden.html#multiplexer">screen und tmux</a>).</p>
+<p><strong>Prüfungstipp:</strong> <code>[Sitzung]</code>, dann <code>Nummer:Name</code>; <code>*</code> sichtbar, <code>-</code> vorig.</p></div></details></div></article><nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a103_ka_04-streams-pipes-und-umleitungen.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Streams, Pipes und Umleitungen</div></a><a class="blatt blatt--weiter" href="a103_ka_06-prozess-prioritaeten-aendern.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Prozess-Prioritäten ändern</div></a></nav></main></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>

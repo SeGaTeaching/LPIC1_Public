@@ -1,0 +1,1504 @@
+<!DOCTYPE html><html lang="de" style="--c:var(--pal-4)"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dauerhafte Netzwerkkonfiguration · LPIC-1 Linux Administrator (101-500 / 102-500) – Lernportal</title><link rel="icon" href="../assets/favicon.svg?v=ac2dd37e" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png?v=ac2dd37e" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ac2dd37e"><link rel="stylesheet" href="../assets/schriften.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/theme.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/portal.css?v=ac2dd37e"><link rel="stylesheet" href="../assets/komponenten.css?v=ac2dd37e"><script>(function(){var w=document.documentElement;w.classList.add('js');try{var t=localStorage.getItem('portal-thema');if(t==='hell'||t==='dunkel')w.setAttribute('data-thema',t);}catch(e){}})();</script></head><body><a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a><header class="kopf"><div class="kopf-innen"><button class="knopf menuknopf" aria-label="Navigation anzeigen" aria-expanded="false" aria-controls="navseite"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a class="marke" href="../index.html"><span class="marke-zeichen">LP</span><span class="marke-name">LPIC-1 Lernportal</span><span class="marke-zusatz">Linux Administrator (101-500 / 102-500)</span></a><div class="kopf-rechts"><button class="knopf tocknopf" aria-label="Auf dieser Seite anzeigen" aria-expanded="false" aria-controls="toc"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M5 8h9M5 12.5h9"/></svg></button><button class="knopf themaschalter" aria-label="Dunkle Ansicht umschalten"><svg class="sonne" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg><svg class="mond" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z"/></svg></button></div></div></header><div class="fortschritt"></div><div class="navschatten"></div><div class="auftakt"><div class="auftakt-innen"><div class="auftakt-text"><nav class="auftakt-krume" aria-label="Pfad"><a href="../index.html">Start</a><span>›</span><a href="../Bereich_109.html">Bereich 109</a><span>›</span>Dauerhafte Netzwerkkonfiguration</nav><p class="auftakt-etikett">Lerntext · Bereich 109</p><h1 class="auftakt-titel">Dauerhafte Netzwerkkonfiguration</h1><dl class="auftakt-fakten"><div class="auftakt-fakt"><dt>Syllabus</dt><dd>109.2 Dauerhafte Netzwerkkonfiguration (TCP/IP-Grundeinstellungen eines Rechners · Ethernet und WLAN mit NetworkManager · systemd-networkd (Kenntnis) · /etc/hostname · /etc/hosts · /etc/nsswitch.conf · /etc/resolv.conf · nmcli · hostnamectl · ifup · ifdown)</dd></div><div class="auftakt-fakt"><dt>Gewicht</dt><dd>4</dd></div><div class="auftakt-fakt"><dt>Quelle</dt><dd>LPI, LPIC-1 Exam 101 and 102 Objectives, Version 5.0, lpi.org</dd></div><div class="auftakt-fakt"><dt>Umfang</dt><dd>15 Abschnitte</dd></div></dl></div><div class="auftakt-bild auftakt-bild--datei" aria-hidden="true"><div class="ab-plakette"><img src="../assets/bilder/tux.svg?v=ac2dd37e" alt=""></div></div></div></div><div class="schale"><nav class="navseite" id="navseite" aria-label="Kursnavigation">
+<a class="nav-heim" href="../index.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg> Startseite</a>
+<details class="nav-wechsler"><summary>Bereich 109: Netzwerk-Grundlagen</summary><div class="nav-wechsler-liste"><a href="../Bereich_101.html">Bereich 101: Systemarchitektur</a><a href="../Bereich_102.html">Bereich 102: Installation und Paketverwaltung</a><a href="../Bereich_103.html">Bereich 103: GNU- und Unix-Befehle</a><a href="../Bereich_104.html">Bereich 104: Geraete, Dateisysteme, FHS</a><a href="../Bereich_105.html">Bereich 105: Shells und Shell-Skripte</a><a href="../Bereich_107.html">Bereich 107: Administrative Aufgaben</a><a href="../Bereich_108.html">Bereich 108: Grundlegende Systemdienste</a></div></details>
+<div class="nav-gruppe"><div class="nav-gruppe-titel">Bereich 109</div><a href="../Bereich_109.html">Übersicht und Lernweg</a></div>
+<details class="nav-gruppe" data-gruppe="lerntext" open><summary><span class="nav-gruppe-titel">Lerntext</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a109_lt_01-grundlagen-der-internetprotokolle.html">Grundlagen der Internetprotokolle</a><a href="a109_lt_02-dauerhafte-netzwerkkonfiguration.html" class="hier">Dauerhafte Netzwerkkonfiguration</a><a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html">Grundlegende Netzwerk-Fehlersuche</a><a href="a109_lt_04-clientseitiges-dns-konfigurieren.html">Client-seitiges DNS konfigurieren</a></div></details>
+<details class="nav-gruppe" data-gruppe="karteikarten"><summary><span class="nav-gruppe-titel">Karteikarten</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="a109_ka_01-grundlagen-der-internetprotokolle.html">Grundlagen der Internetprotokolle</a><a href="a109_ka_02-dauerhafte-netzwerkkonfiguration.html">Dauerhafte Netzwerkkonfiguration</a><a href="a109_ka_03-grundlegende-netzwerk-fehlersuche.html">Grundlegende Netzwerk-Fehlersuche</a><a href="a109_ka_04-clientseitiges-dns-konfigurieren.html">Client-seitiges DNS konfigurieren</a></div></details>
+<details class="nav-gruppe" data-gruppe="selbsttest"><summary><span class="nav-gruppe-titel">Selbsttest</span><span class="nav-gruppe-anzahl">8</span></summary><div class="nav-gruppe-inhalt"><a href="a109_mu_01-grundlagen-der-internetprotokolle-level1.html">Grundlagen der Internetprotokolle – Level 1</a><a href="a109_mu_01-grundlagen-der-internetprotokolle-level2.html">Grundlagen der Internetprotokolle – Level 2</a><a href="a109_mu_02-dauerhafte-netzwerkkonfiguration-level1.html">Dauerhafte Netzwerkkonfiguration – Level 1</a><a href="a109_mu_02-dauerhafte-netzwerkkonfiguration-level2.html">Dauerhafte Netzwerkkonfiguration – Level 2</a><a href="a109_mu_03-grundlegende-netzwerk-fehlersuche-level1.html">Grundlegende Netzwerk-Fehlersuche – Level 1</a><a href="a109_mu_03-grundlegende-netzwerk-fehlersuche-level2.html">Grundlegende Netzwerk-Fehlersuche – Level 2</a><a href="a109_mu_04-clientseitiges-dns-konfigurieren-level1.html">Client-seitiges DNS konfigurieren – Level 1</a><a href="a109_mu_04-clientseitiges-dns-konfigurieren-level2.html">Client-seitiges DNS konfigurieren – Level 2</a></div></details>
+<details class="nav-gruppe" data-gruppe="nachschlagen-und-pruefen"><summary><span class="nav-gruppe-titel">Nachschlagen und Prüfen</span><span class="nav-gruppe-anzahl">4</span></summary><div class="nav-gruppe-inhalt"><a href="glob_befehle-pruefung-101.html">Befehle für Prüfung 101</a><a href="glob_paketverwaltung-im-vergleich.html">Paketverwaltung im Vergleich</a><a href="glob_wichtige-dateien-pruefung-101.html">Wichtige Dateien für Prüfung 101</a><a href="glob_wichtige-dateien-pruefung-102.html">Wichtige Dateien für Prüfung 102</a></div></details>
+</nav><main class="inhalt" id="inhalt"><nav class="toc-kasten" aria-label="Inhalt dieser Seite"><p class="toc-kasten-titel">Inhalt</p><ol><li><a href="#worum-geht-es">Worum geht es?</a></li><li><a href="#gesamtbild">Das Gesamtbild: woher der Rechner beim Start seine Netzeinstellungen nimmt</a></li><li><a href="#schnittstellen">Schnittstellen und ihre Namen</a></li><li><a href="#welcher-dienst">Welcher Dienst verwaltet welche Karte?</a></li><li><a href="#dhcp">Die Grundeinstellungen: statisch oder per DHCP</a></li><li><a href="#ifupdown">Dienst A: ifupdown auf dem Debian-Server — /etc/network/interfaces, ifup, ifdown</a></li><li><a href="#networkmanager">Dienst B: NetworkManager auf dem Laptop — nmcli</a></li><li><a href="#networkd">Dienst C: systemd-networkd auf dem Cloud-Server — .network-Dateien</a></li><li><a href="#hostname">Für alle Dienste gleich: der Rechnername</a></li><li><a href="#namen">Für alle Dienste gleich: Namen anderer Rechner — /etc/hosts, /etc/nsswitch.conf, /etc/resolv.conf</a></li><li><a href="#nicht-verwechseln">Nicht verwechseln</a></li><li><a href="#pruefungsspur">Die Prüfungsspur</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#pruefungstipps">Prüfungstipps</a></li><li><a href="#zusammenfassung">Zusammenfassung</a></li></ol></nav><div class="erg-schalter"><button type="button" class="filter-chip erg-umschalter" aria-pressed="false">Ergänzung ausblenden</button><span class="filter-legende"><span class="merker-plus">Plus</span> = nicht im Lernziel, aber im LPI-Lernmaterial · <span class="merker-erg">Ergänzung</span> = weder noch, eigene Vertiefung. Ohne Markierung: Kern.</span></div><h2 id="worum-geht-es" class="kapitel"><span class="tag" aria-hidden="true">01</span><span class="kapitel-text">Worum geht es?</span></h2>
+<p>Ein Rechner, der ins Netz soll, braucht vier Angaben: seine <strong>Adresse</strong> mit Netzmaske, das <strong>Gateway</strong>, einen <strong>DNS-Server</strong> und einen <strong>Namen</strong> (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#gesamtbild">109.1</a> erklärt, wozu). Von Hand mit <code>ip</code> eingestellt, sind sie nach dem nächsten Neustart weg. <strong>Dauerhaft</strong> (persistent) werden sie erst, wenn sie in Dateien stehen, die ein Netzwerkdienst beim Start liest.</p>
+<p>Ein <strong>Netzwerkdienst</strong> ist hier kein Programm, das an einem Port auf Besucher wartet wie in 109.1, sondern ein Hintergrundprogramm (daemon), das beim Hochfahren startet und die Netzwerkkarten einrichtet. Gestartet werden solche Hintergrundprogramme von <strong>systemd</strong>, dem ersten Programm nach dem Kernel (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#dienste">101.3</a>).</p>
+<p>Dieser Lerntext zeigt diese Dateien und die drei Dienste, die sie lesen: das klassische <strong>ifupdown</strong> mit <code>ifup</code> und <code>ifdown</code>, den <strong>NetworkManager</strong> mit <code>nmcli</code> und <strong>systemd-networkd</strong>.</p>
+<p><strong>Danach kannst du:</strong></p>
+<ul>
+<li>sagen, welche Einstellungen ein Rechner braucht und woher er sie beim Start nimmt — <a href="#gesamtbild">Gesamtbild</a></li>
+<li>Netzwerkschnittstellen auflisten und ihre Namen lesen — <a href="#schnittstellen">Schnittstellen</a></li>
+<li>erkennen, welcher der drei Netzwerkdienste deine Karte verwaltet, und wissen, wofür man welchen nimmt — <a href="#welcher-dienst">Welcher Dienst</a></li>
+<li>eine Schnittstelle in <code>/etc/network/interfaces</code> fest oder per DHCP einrichten und mit <code>ifup</code>/<code>ifdown</code> schalten — <a href="#ifupdown">ifupdown</a></li>
+<li>mit <code>nmcli</code> Kabel- und WLAN-Verbindungen anzeigen, aufbauen, trennen und fest einstellen — <a href="#networkmanager">NetworkManager</a></li>
+<li>eine <code>.network</code>-Datei für systemd-networkd lesen — <a href="#networkd">systemd-networkd</a></li>
+<li>den Rechnernamen mit <code>/etc/hostname</code>, <code>hostnamectl</code> und <code>hostname</code> ansehen und ändern — <a href="#hostname">Rechnername</a></li>
+<li><code>/etc/hosts</code>, <code>/etc/nsswitch.conf</code> und <code>/etc/resolv.conf</code> lesen — <a href="#namen">Namen</a></li>
+</ul>
+<p>Nur für die Prüfung? Dann die <a href="#pruefungsspur">Prüfungsspur</a>.</p>
+<p>Die Beispiele spielen im <strong>Lehrbuch-Netz</strong> aus <a href="a109_lt_01-grundlagen-der-internetprotokolle.html#ipv4">109.1</a> mit dem Router <code>192.168.1.1</code>. <strong><code>pc1</code></strong> ist ein Laptop mit Debian 13 und Oberfläche: NetworkManager verwaltet die Kabelkarte <code>enp0s3</code> (Adresse per DHCP, also vom Router zugeteilt, <code>192.168.1.20</code>; mehr in <a href="#dhcp">statisch oder DHCP</a>) und die WLAN-Karte <code>wlp2s0</code>; in <code>/etc/network/interfaces</code> steht nur die Loopback-Schnittstelle — so wie auf jedem Debian-Desktop.</p>
+<p><strong><code>nas</code></strong> ist ein Debian-Server ohne Oberfläche: Seine Karte <code>enp0s3</code> hat der Admin mit der festen Adresse <code>192.168.1.30/24</code> in <code>/etc/network/interfaces</code> eingetragen, zuständig ist ifupdown. <strong><code>vm1</code></strong> ist ein Cloud-Server, auf dem systemd-networkd die Karte <code>ens3</code> verwaltet. <strong><code>rocky1</code></strong> ist ein Server mit Rocky Linux; dort verwaltet NetworkManager auch das Kabel.</p>
+<p>Das Konto auf <code>pc1</code> heißt <code>anna</code>. <code>sudo</code> vor einem Befehl führt ihn als root aus, dem Verwalterkonto. Versionen, Namen, Zeiten und Zahlen weichen bei dir ab; Aufbau und Bedeutung sind gleich.</p>
+<h2 id="gesamtbild" class="kapitel"><span class="tag" aria-hidden="true">02</span><span class="kapitel-text">Das Gesamtbild: woher der Rechner beim Start seine Netzeinstellungen nimmt</span></h2>
+<p><strong>Wozu dieser Abschnitt.</strong> Der Überblick zeigt vorab, was beim Start passiert, bis ein Rechner im Netz ist, und welche Datei dabei wer liest; jedes Kapitel sagt, welche der Schritte ①–⑤ aus der Grafik unten es zeigt.</p>
+<p>Der Vergleich durch den ganzen Text ist wieder die <strong>Briefpost</strong> aus <a href="a109_lt_01-grundlagen-der-internetprotokolle.html#gesamtbild">109.1</a>, hier mit fünf Rollen. Ein Rechner ist ein Haus. Über seinen <strong>Hausanschluss</strong> (die Netzwerkkarte) hängt er am Netz. Er braucht eine <strong>Anschrift</strong> (Adresse und Maske), muss wissen, wo das <strong>Postamt</strong> ist (Gateway), und trägt ein <strong>Namensschild</strong> (Rechnername). Dazu kommt ein DNS-Server, der Namen anderer Rechner in Adressen übersetzt.</p>
+<p>Den Anschluss richtet ein <strong>Hausverwalter</strong> ein, der Netzwerkdienst — je Hausanschluss, also je Karte, genau einer. Es gibt drei solche Hausverwalter, und jeder liest seine eigene Datei: <strong>ifupdown</strong> <code>/etc/network/interfaces</code>, <strong>NetworkManager</strong> seine Profile, <strong>systemd-networkd</strong> <code>.network</code>-Dateien.</p>
+<p>Welcher in einem Haus arbeitet, hängt von der Art des Hauses ab: auf dem Laptop <code>pc1</code> NetworkManager, auf dem Debian-Server <code>nas</code> ifupdown, auf einem Cloud-Server wie <code>vm1</code> oft systemd-networkd. Das Namensschild und die Namensauflösung (Schritte ④ und ⑤) sind dagegen bei allen gleich, egal welcher Verwalter das Netz einrichtet.</p>
+<p>Der Vergleich endet bei der Namensauflösung (⑤): Für sie hat <a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#gesamtbild">109.4</a> eigene Rollen.</p>
+<figure class="schema">
+<svg viewBox="0 0 760 350" role="img" aria-label="Woher ein Rechner beim Start seine Netzeinstellungen nimmt. Schritt 1: Der Kernel erkennt die Netzwerkkarten, udev gibt ihnen Namen. Schritt 2: Je Karte ist genau ein Netzwerkdienst zuständig, je nach Rechner ein anderer: Auf dem Laptop pc1 verwaltet NetworkManager Kabel enp0s3 und WLAN wlp2s0 nach seinen Profilen; auf dem Debian-Server nas verwaltet ifupdown die Karte enp0s3 nach /etc/network/interfaces; auf einem Cloud-Server vm1 verwaltet systemd-networkd die Karte ens3 nach einer .network-Datei. Schritt 3: Der zuständige Dienst setzt Adresse, Maske, Gateway und DNS-Server, fest oder per DHCP. Unabhängig vom Dienst: Schritt 4, systemd setzt beim Start den Rechnernamen aus /etc/hostname; Schritt 5, wer später einen Namen sucht, folgt /etc/nsswitch.conf zu /etc/hosts und zum DNS-Server aus /etc/resolv.conf, die oft der Netzwerkdienst schreibt.">
+<defs><marker id="pf1092" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="10.5" fill="#C4CAD9"><text x="50" y="22">Karten (Kernel, udev)</text><text x="270" y="22">je Karte genau ein Dienst</text><text x="560" y="22">Einstellungen</text></g>
+<g font-family="sans-serif" font-size="12" font-weight="700" fill="#E8EDF5">
+<text x="35" y="24" font-size="18" text-anchor="middle" fill="#C4CAD9">①</text>
+<text x="255" y="24" font-size="18" text-anchor="middle" fill="#7FC8A9">②</text>
+<text x="545" y="24" font-size="18" text-anchor="middle" fill="#C9A24B">③</text>
+<text x="35" y="256" font-size="18" text-anchor="middle" fill="#C9A24B">④</text>
+<text x="285" y="256" font-size="18" text-anchor="middle" fill="#E9AE93">⑤</text>
+</g>
+<g font-family="monospace" font-size="11" fill="#E8EDF5" text-anchor="middle">
+<rect x="20" y="34" width="180" height="50" rx="6" fill="#1B2330" stroke="#5E6A80" stroke-width="1.5"/><text x="110" y="54" font-family="sans-serif" font-weight="700">pc1 · Laptop</text><text x="110" y="72">enp0s3, wlp2s0</text>
+<rect x="20" y="96" width="180" height="50" rx="6" fill="#1B2330" stroke="#5E6A80" stroke-width="1.5"/><text x="110" y="116" font-family="sans-serif" font-weight="700">nas · Debian-Server</text><text x="110" y="134">enp0s3</text>
+<rect x="20" y="158" width="180" height="50" rx="6" fill="#1B2330" stroke="#5E6A80" stroke-width="1.5"/><text x="110" y="178" font-family="sans-serif" font-weight="700">vm1 · Cloud-Server</text><text x="110" y="196">ens3</text>
+<rect x="240" y="34" width="250" height="50" rx="6" fill="#1B2330" stroke="#7FC8A9" stroke-width="2"/><text x="365" y="54" font-family="sans-serif" font-weight="700">NetworkManager</text><text x="365" y="72">Profile · nmcli</text>
+<rect x="240" y="96" width="250" height="50" rx="6" fill="#1B2330" stroke="#7FC8A9" stroke-width="2"/><text x="365" y="116" font-family="sans-serif" font-weight="700">ifupdown</text><text x="365" y="134">/etc/network/interfaces</text>
+<rect x="240" y="158" width="250" height="50" rx="6" fill="#1B2330" stroke="#7FC8A9" stroke-width="2"/><text x="365" y="178" font-family="sans-serif" font-weight="700">systemd-networkd</text><text x="365" y="196">/etc/systemd/network/*.network</text>
+<rect x="540" y="82" width="200" height="70" rx="6" fill="#1B2330" stroke="#C9A24B" stroke-width="2"/><text x="640" y="104" font-family="sans-serif" font-weight="700">Adresse, Maske,</text><text x="640" y="120" font-family="sans-serif" font-weight="700">Gateway, DNS-Server</text><text x="640" y="140">fest oder per DHCP</text>
+<rect x="20" y="264" width="230" height="56" rx="6" fill="#1B2330" stroke="#C9A24B" stroke-width="2"/><text x="135" y="284" font-family="sans-serif" font-weight="700">Rechnername</text><text x="135" y="302">/etc/hostname → pc1</text><text x="135" y="315" font-family="sans-serif" font-size="9.5" fill="#C4CAD9">systemd setzt ihn früh beim Start</text>
+<rect x="270" y="264" width="470" height="56" rx="6" fill="#1B2330" stroke="#E9AE93" stroke-width="2"/><text x="505" y="284" font-family="sans-serif" font-weight="700">Namen anderer Rechner (109.4)</text><text x="505" y="304">nsswitch.conf → /etc/hosts → resolv.conf</text>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none">
+<line x1="490" y1="59" x2="510" y2="59"/><line x1="490" y1="121" x2="510" y2="121"/><line x1="490" y1="183" x2="510" y2="183"/><line x1="510" y1="59" x2="510" y2="183"/>
+<line x1="20" y1="232" x2="740" y2="232" stroke="#5E6A80" stroke-dasharray="2 4"/>
+</g>
+<g stroke="#C4CAD9" stroke-width="1.5" fill="none" marker-end="url(#pf1092)">
+<line x1="200" y1="59" x2="238" y2="59"/><line x1="200" y1="121" x2="238" y2="121"/><line x1="200" y1="183" x2="238" y2="183"/>
+<line x1="510" y1="117" x2="538" y2="117"/>
+<path d="M640 152 V262" stroke-dasharray="4 3"/>
+</g>
+<g font-family="sans-serif" font-size="10" fill="#C4CAD9">
+<text x="648" y="190">der Dienst schreibt</text><text x="648" y="203">den DNS-Server oft</text><text x="648" y="216">nach resolv.conf</text>
+<text x="52" y="248">unabhängig vom Dienst</text>
+<text x="20" y="342" font-size="10.5">grau: Rechner, Karten und Programme · grün: zuständiger Dienst · gelb: was eingestellt wird · orange: wo Programme Namen nachschlagen</text></g>
+</svg>
+<figcaption>Vom Einschalten bis zum fertigen Netzzugang: ① benennt der Kernel mit udev die Karten, ② und ③ erledigt je Karte genau ein Dienst, ④ und ⑤ sind für alle gleich. Die Kapitel danach verwenden diese Zeichen ①–⑤.</figcaption>
+</figure>
+
+<h3 id="wer-ist-wer">Wer ist wer</h3>
+<p>Manche Begriffe bezeichnen ein <strong>Gerät</strong>, andere einen <strong>Dienst</strong>, eine <strong>Datei</strong>, einen <strong>Befehl</strong> oder eine <strong>Technik</strong>. Die Übersicht ordnet sie.</p>
+<div class="steckbriefe"><section class="steckbrief"><p class="steckbrief-titel">Netzwerkschnittstelle (network interface)<span class="steckbrief-art">Gerät</span></p><p class="steckbrief-text">Name, unter dem der Kernel einen Netzzugang führt</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>der Hausanschluss</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">DHCP (Dynamic Host Configuration Protocol)<span class="steckbrief-art">Technik</span></p><p class="steckbrief-text">Ein Server im Netz verteilt Adresse, Maske, Gateway, DNS; im Lehrbuch-Netz der Router <code>192.168.1.1</code></p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>das Postamt teilt die Anschrift zu (im Lehrbuch-Netz ist der Router auch DHCP-Server)</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">ifupdown</p><p class="steckbrief-text"><strong>Programmpaket</strong> (Debian): <code>ifup</code>, <code>ifdown</code>, liest <code>/etc/network/interfaces</code></p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>Hausverwalter, der einmal beim Start nach seiner Datei arbeitet</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">NetworkManager<span class="steckbrief-art">Dienst</span></p><p class="steckbrief-text">Hält den Rechner online, verwaltet Profile; Client <code>nmcli</code></p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>Hausverwalter, der wach bleibt und neue Netze sofort anschließt</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel">Verbindung, Profil (connection)</p><p class="steckbrief-text"><strong>Einstellung</strong> von NetworkManager: alle Angaben für einen Netzzugang</p></section><section class="steckbrief"><p class="steckbrief-titel">systemd-networkd</p><p class="steckbrief-text"><strong>Dienst</strong> von systemd: liest <code>*.network</code>-Dateien</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>schlanker Hausverwalter für Server</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/hostname</code></p><p class="steckbrief-text"><strong>Datei</strong> mit dem festen Rechnernamen</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>das Namensschild am Haus</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>hostnamectl</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Namen zeigen und dauerhaft setzen</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>das Namensschild dauerhaft tauschen</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>hostname</code><span class="steckbrief-art">Befehl</span></p><p class="steckbrief-text">Namen zeigen, bis zum Neustart setzen</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>das Namensschild nur bis zum Neustart ändern</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>nmcli</code> · <code>nmtui</code><span class="steckbrief-art">Befehle</span></p><p class="steckbrief-text">Clients von NetworkManager, Befehlszeile · Textmenü</p><dl class="steckbrief-fakten"><div><dt>Im Vergleich</dt><dd>mit dem Hausverwalter reden</dd></div></dl></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/hosts</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Eigene Liste Name ↔ Adresse</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/nsswitch.conf</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">In welcher Reihenfolge Namen gesucht werden</p></section><section class="steckbrief"><p class="steckbrief-titel"><code>/etc/resolv.conf</code><span class="steckbrief-art">Datei</span></p><p class="steckbrief-text">Welcher DNS-Server gefragt wird</p></section></div>
+<p>Zwei Paare setzt man leicht gleich: <strong><code>hostname</code></strong> (bis zum Neustart) und <strong><code>hostnamectl set-hostname</code></strong> (dauerhaft). Und <strong><code>nmcli device</code></strong> (die Hardware) und <strong><code>nmcli connection</code></strong> (das gespeicherte Profil, das auf der Hardware läuft).</p>
+<h3 id="ablauf">Der Ablauf: Einschalten bis online</h3>
+<p>Die Übersicht ordnet die fünf Schritte aus der Grafik. Schritte sind die Stationen vom Einschalten bis online (①–⑤ wie in der Grafik), Kapitel sind die Abschnitte dieses Textes.</p>
+<p>①–③ laufen nacheinander. ④ geschieht schon früh beim Start, ⑤ erst, wenn ein Programm einen Namen sucht.</p>
+<ol class="staffel"><li class="staffel-schritt"><span class="staffel-nr">①</span><div class="staffel-inhalt"><p class="staffel-wer">Kernel und udev</p><p class="staffel-text">Der Kernel erkennt die Netzwerkkarten, udev (ein Teil von systemd) gibt ihnen Namen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>enp0s3</code>, <code>wlp2s0</code></dd></div><div><dt>Mehr in</dt><dd><a href="#schnittstellen">Schnittstellen</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">②</span><div class="staffel-inhalt"><p class="staffel-wer">genau ein Netzwerkdienst je Karte</p><p class="staffel-text">Übernimmt die Karte nach seiner Datei oder seinen Profilen</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>pc1</code>: NetworkManager · <code>nas</code>: ifupdown · <code>vm1</code>: systemd-networkd</dd></div><div><dt>Mehr in</dt><dd><a href="#welcher-dienst">Welcher Dienst</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">③</span><div class="staffel-inhalt"><p class="staffel-wer">derselbe Dienst</p><p class="staffel-text">Setzt Adresse, Maske, Gateway und DNS-Server — fest oder per DHCP</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>pc1</code> per DHCP <code>192.168.1.20/24</code>, <code>nas</code> fest <code>192.168.1.30/24</code></dd></div><div><dt>Mehr in</dt><dd><a href="#dhcp">statisch oder DHCP</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">④</span><div class="staffel-inhalt"><p class="staffel-wer">systemd beim Start, unabhängig vom Netzwerkdienst</p><p class="staffel-text">Setzt den Rechnernamen aus <code>/etc/hostname</code> — schon früh</p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>pc1</code></dd></div><div><dt>Mehr in</dt><dd><a href="#hostname">Rechnername</a></dd></div></dl></div></li><li class="staffel-schritt"><span class="staffel-nr">⑤</span><div class="staffel-inhalt"><p class="staffel-wer">jedes Programm, das einen Namen sucht, unabhängig vom Netzwerkdienst</p><p class="staffel-text">Fragt nach <code>/etc/nsswitch.conf</code> erst <code>/etc/hosts</code>, dann den DNS-Server aus <code>/etc/resolv.conf</code></p><dl class="steckbrief-fakten"><div><dt>Beispiel</dt><dd><code>nas</code> → <code>192.168.1.30</code></dd></div><div><dt>Mehr in</dt><dd><a href="#namen">Namen</a>, <a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#gesamtbild">109.4</a></dd></div></dl></div></li></ol>
+<p>Was du mit <code>ip</code> von Hand einstellst (<a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html#gesamtbild">109.3</a>), wirkt sofort, aber nur bis zum Neustart. Dauerhaft ist nur, was in den Dateien und Profilen der Schritte ②–④ steht.</p>
+<p>Wer bei deiner Karte zuständig ist und wie du das erkennst, zeigt das Kapitel <a href="#welcher-dienst">Welcher Dienst verwaltet welche Karte?</a>.</p>
+<p>Die Kapitel folgen den Schritten: ① die Schnittstellen, ② welcher Dienst zuständig ist, ③ statisch oder per DHCP. Danach zeigt je ein Kapitel einen der drei Dienste A, B und C mit seiner Datei; dort geschehen ② und ③ zusammen. Zuletzt kommen ④ der Rechnername und ⑤ die Namen anderer Rechner.</p>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Kernel erkennt, udev benennt die Karte → genau ein Dienst (ifupdown, NetworkManager oder networkd) liest seine Datei → Adresse fest oder per DHCP. Für alle gleich: Name aus <code>/etc/hostname</code>, Namen suchen nach <code>nsswitch.conf</code>: <code>/etc/hosts</code>, dann <code>resolv.conf</code>.</p>
+</blockquote>
+<h2 id="schnittstellen" class="kapitel"><span class="tag" aria-hidden="true">03</span><span class="kapitel-text">Schnittstellen und ihre Namen</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ① im <a href="#gesamtbild">Gesamtbild</a>: Welche Netzzugänge hat der Rechner, und wie heißen sie?</p>
+<p>Du willst eine Karte einstellen, aber wie heißt sie? Auf dem einen Rechner steht <code>enp0s3</code>, auf dem anderen <code>ens33</code>, in alten Anleitungen <code>eth0</code>.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 255" role="img" aria-label="Die Schnittstellen von pc1 in Schritt 1. udev gibt jeder Karte einen Namen: enp0s3 ist die Kabelkarte, wlp2s0 die WLAN-Karte, lo die Loopback-Schnittstelle, die es immer gibt. Der Name zerfällt in Teile: en heißt Ethernet, p0 Bus 0, s3 Steckplatz 3; bei wlp2s0 heißt wl WLAN, p2 Bus 2, s0 Steckplatz 0. ip link show und nmcli device listen die Schnittstellen auf; früher hießen sie eth0 und wlan0.">
+<defs><marker id="pf1092a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">① udev gibt jeder Karte einen Namen, der sagt, was sie ist und wo sie steckt</text>
+<rect x="20" y="36" width="200" height="175" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="120" y="58" font-weight="700">pc1 · Laptop</text>
+<rect x="40" y="72" width="160" height="36" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="120" y="95" font-family="monospace" font-size="11">enp0s3 · Kabel</text>
+<rect x="40" y="118" width="160" height="36" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="120" y="141" font-family="monospace" font-size="11">wlp2s0 · WLAN</text>
+<rect x="40" y="164" width="160" height="36" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="120" y="187" font-family="monospace" font-size="11">lo · immer da</text>
+<rect x="300" y="66" width="110" height="48" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="355" y="87" font-family="monospace" font-weight="700">en</text>
+<text x="355" y="105" font-size="11" fill="#C4CAD9">Ethernet</text>
+<rect x="420" y="66" width="110" height="48" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="475" y="87" font-family="monospace" font-weight="700">p0</text>
+<text x="475" y="105" font-size="11" fill="#C4CAD9">Bus 0</text>
+<rect x="540" y="66" width="110" height="48" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="595" y="87" font-family="monospace" font-weight="700">s3</text>
+<text x="595" y="105" font-size="11" fill="#C4CAD9">Steckplatz 3</text>
+<rect x="300" y="136" width="110" height="48" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="355" y="157" font-family="monospace" font-weight="700">wl</text>
+<text x="355" y="175" font-size="11" fill="#C4CAD9">WLAN</text>
+<rect x="420" y="136" width="110" height="48" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="475" y="157" font-family="monospace" font-weight="700">p2</text>
+<text x="475" y="175" font-size="11" fill="#C4CAD9">Bus 2</text>
+<rect x="540" y="136" width="110" height="48" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="595" y="157" font-family="monospace" font-weight="700">s0</text>
+<text x="595" y="175" font-size="11" fill="#C4CAD9">Steckplatz 0</text>
+<text x="340" y="236" font-size="10.5" fill="#C4CAD9">ip link show und nmcli device listen sie auf · früher hießen sie eth0, wlan0</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="200" y1="90" x2="296" y2="90" stroke="#C4CAD9" marker-end="url(#pf1092a)"/>
+<line x1="200" y1="136" x2="296" y2="158" stroke="#C4CAD9" marker-end="url(#pf1092a)"/>
+</g>
+</svg>
+<figcaption>Die Schnittstellen von <code>pc1</code> (Schritt ①): Der Name sagt die Art der Karte und wo sie steckt. Grau wie im Gesamtbild: Rechner und Karten.</figcaption>
+</figure>
+
+<p>Eine <strong>Netzwerkschnittstelle</strong> (network interface) ist der Name, unter dem Linux einen Netzzugang führt — eine Ethernet-Karte, eine WLAN-Karte oder etwas Virtuelles. Eine gibt es immer: <strong><code>lo</code></strong>, die Loopback-Schnittstelle, über die der Rechner mit sich selbst spricht (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#loopback">109.1 › Loopback</a>).</p>
+<p>Früher hießen Ethernet-Karten <code>eth0</code>, <code>eth1</code> und WLAN-Karten <code>wlan0</code>. Gezählt wurde in der Reihenfolge, in der der Kernel sie fand. Das konnte sich nach einem Neustart ändern, und aus <code>eth0</code> wurde <code>eth1</code>. Heute vergibt udev, ein Teil von systemd, <strong>vorhersagbare Namen</strong> (predictable interface names), die zur Hardware passen. Die ersten zwei Buchstaben sagen die Art der Karte, der Rest, wo sie steckt.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Wie setzt sich ein Name zusammen? — <a href="#schnittstellen-namen">Namen lesen</a></li>
+<li>Welche Schnittstellen hat der Rechner? — <a href="#schnittstellen-auflisten">auflisten</a></li>
+</ul>
+<h3 id="schnittstellen-namen">Wie setzt sich ein Name zusammen?</h3>
+<p>In der Grafik oben ist das die Zerlegung rechts: <code>en</code>, <code>p0</code>, <code>s3</code>.</p>
+<p>So setzen sich die Namen zusammen:</p>
+<div class="legende"><div class="legende-kopf"><span>Vorsilbe</span><span>Art</span></div><div class="legende-zeile"><div class="legende-ding"><code>en</code></div><div class="legende-text">Ethernet (Kabel)</div></div><div class="legende-zeile"><div class="legende-ding"><code>wl</code></div><div class="legende-text">WLAN (wireless LAN)</div></div><div class="legende-zeile"><div class="legende-ding"><code>ww</code></div><div class="legende-text">Mobilfunk (wireless WAN)</div></div></div>
+<p>Dahinter steht, <strong>wo</strong> die Karte steckt. Gewählt wird die erste Regel, die passt:</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="plus-zeile">
+<td>1</td>
+<td>Index, den die Firmware für eine eingebaute Karte meldet (onboard)</td>
+<td><code>eno1</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>2</td>
+<td>Nummer des PCI-Express-Steckplatzes laut Firmware (slot)</td>
+<td><code>ens1</code>; in VMware-Maschinen oft <code>ens33</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>3</td>
+<td>Ort am Bus: Bus und Steckplatz (PCI)</td>
+<td><code>enp3s5</code> = Bus 3, Steckplatz 5</td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>4</td>
+<td>die MAC-Adresse — nur, wenn eingeschaltet</td>
+<td><code>enx525400123456</code></td>
+<td>Plus</td>
+</tr>
+<tr class="plus-zeile">
+<td>5</td>
+<td>alte Zählweise</td>
+<td><code>eth0</code></td>
+<td>Plus</td>
+</tr>
+</tbody>
+</table></div>
+<p>So liest du <code>enp0s3</code>: <code>en</code> heißt Ethernet, dahinter Regel 3 — <code>p0</code> ist Bus 0, <code>s3</code> Steckplatz 3. Bei <code>wlp2s0</code> steht <code>wl</code> für WLAN, die Karte steckt an Bus 2, Steckplatz 0.</p>
+<h3 id="schnittstellen-auflisten">Welche Schnittstellen hat der Rechner?</h3>
+<p>In der Grafik oben ist das die Liste der Karten im Kasten <code>pc1</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip link show</code></span></div><div class="befehl-text">Schnittstellen auflisten, darf jeder (<a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html#ip-link">109.3 › ip link</a>)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli device</code></span></div><div class="befehl-text">dasselbe aus Sicht von NetworkManager, mit Typ und Profil; Beispiel in <a href="#nmcli">nmcli</a></div></div></div>
+<p><code>ip link show</code> listet alle Schnittstellen des Rechners; dafür braucht es kein <code>sudo</code>.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip link show</span></span>
+<span class="t-zeile t-aus">1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000</span>
+<span class="t-zeile t-aus">    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00</span>
+<span class="t-zeile t-aus">2: enp0s3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000</span>
+<span class="t-zeile t-aus">    link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff</span></code></pre></div>
+<ul>
+<li><strong>Je Schnittstelle zwei Zeilen:</strong> Nummer, Name, Zustand (<code>UP</code> heißt eingeschaltet); darunter die Hardwareadresse hinter <code>link/ether</code>.</li>
+<li><strong><code>lo</code> mit <code>state UNKNOWN</code>:</strong> Das ist dort normal (mehr in <a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html#ip-link">109.3</a>).</li>
+<li><strong><code>enp0s3</code>:</strong> eine Ethernet-Karte an Bus 0, Steckplatz 3.</li>
+<li><strong>Kein <code>wlp2s0</code>:</strong> Der Kasten zeigt nur die Kabelkarte. Mit WLAN-Karte, wie auf dem Laptop <code>pc1</code>, stünde darunter noch <code>wlp2s0</code> — eine WLAN-Karte an Bus 2, Steckplatz 0.</li>
+<li><strong><code>qdisc noqueue</code>:</strong> die Art der Warteschlange (queueing discipline) der Karte. Sie hängt von Karte und Distribution ab; viele Ethernet-Karten zeigen hier etwa <code>qdisc fq_codel</code>. Für dieses Lernziel unwichtig.</li>
+</ul>
+<section class="erg-stoff erg-abschnitt"><h3 id="weitere-vorsilben-ergaenzung">Weitere Vorsilben <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Vorsilbe / Aufruf</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>ib</code></div><div class="legende-text">InfiniBand</div></div><div class="legende-zeile"><div class="legende-ding"><code>sl</code></div><div class="legende-text">serielle Leitung (SLIP)</div></div><div class="legende-zeile"><div class="legende-ding"><code>lspci</code></div><div class="legende-text">zeigt, welches Gerät hinter <code>enp3s5</code> steckt — an der Adresse <code>03:05.0</code> (<a href="a101_lt_01-hardware-ermitteln-und-konfigurieren.html">101.1</a>)</div></div></div>
+</section><h2 id="welcher-dienst" class="kapitel"><span class="tag" aria-hidden="true">04</span><span class="kapitel-text">Welcher Dienst verwaltet welche Karte?</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ② im <a href="#gesamtbild">Gesamtbild</a>: Bevor du etwas dauerhaft einstellst, musst du wissen, wer bei deiner Karte zuständig ist.</p>
+<p>Du trägst eine feste Adresse in eine Datei ein, startest neu — und nichts ändert sich. Oder die Verbindung bricht ständig ab. Oft verwaltet ein anderer Dienst die Karte als der, bei dem du eingestellt hast.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 275" role="img" aria-label="Je Karte genau ein Netzwerkdienst, Schritt 2. NetworkManager setzt die Einstellungen der Karte enp0s3 von pc1, ifupdown die Karte enp0s3 von nas, systemd-networkd die Karte ens3 von vm1. Rechts steht, woran du den Dienst erkennst: nmcli device zeigt connected oder disconnected, /etc/network/interfaces enthält die Karte mit iface, networkctl zeigt configured. Ein zweiter Dienst an derselben Karte ist durchgestrichen: Zwei Dienste stören sich.">
+<defs><marker id="pf1092b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">② Je Karte genau ein Dienst, und woran du ihn erkennst</text>
+<rect x="20" y="40" width="150" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="95" y="70" font-family="monospace" font-size="11">pc1 · enp0s3</text>
+<rect x="240" y="40" width="180" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="330" y="70" font-weight="700">NetworkManager</text>
+<rect x="460" y="45" width="200" height="40" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="560" y="70" font-family="monospace" font-size="10.5">nmcli device: connected</text>
+<rect x="20" y="110" width="150" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="95" y="140" font-family="monospace" font-size="11">nas · enp0s3</text>
+<rect x="240" y="110" width="180" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="330" y="140" font-weight="700">ifupdown</text>
+<rect x="460" y="115" width="200" height="40" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="560" y="140" font-family="monospace" font-size="10.5">interfaces: iface enp0s3</text>
+<rect x="20" y="180" width="150" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="95" y="210" font-family="monospace" font-size="11">vm1 · ens3</text>
+<rect x="240" y="180" width="180" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="330" y="210" font-weight="700">systemd-networkd</text>
+<rect x="460" y="185" width="200" height="40" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="560" y="210" font-family="monospace" font-size="10.5">networkctl: configured</text>
+<text x="560" y="30" font-size="10.5" fill="#C4CAD9">so erkennst du ihn</text>
+<text x="340" y="256" font-size="10.5" fill="#C4CAD9">Zwei Dienste an einer Karte setzen abwechselnd Adresse und Routen: Die Verbindung bricht ab</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="240" y1="65" x2="174" y2="65" stroke="#C9A24B" marker-end="url(#pf1092b)"/>
+<line x1="420" y1="65" x2="456" y2="65" stroke="#C4CAD9"/>
+<line x1="240" y1="135" x2="174" y2="135" stroke="#C9A24B" marker-end="url(#pf1092b)"/>
+<line x1="420" y1="135" x2="456" y2="135" stroke="#C4CAD9"/>
+<line x1="240" y1="205" x2="174" y2="205" stroke="#C9A24B" marker-end="url(#pf1092b)"/>
+<line x1="420" y1="205" x2="456" y2="205" stroke="#C4CAD9"/>
+<line x1="240" y1="128" x2="174" y2="72" stroke="#C4CAD9" stroke-dasharray="5 4"/>
+<path d="M202 95 L212 105 M212 95 L202 105" stroke="#C4CAD9"/>
+</g>
+</svg>
+<figcaption>Wer verwaltet welche Karte (Schritt ②): grün der zuständige Dienst, gelb der Pfeil, über den er die Karte einstellt; der durchgestrichene Pfeil zeigt, was nicht sein darf.</figcaption>
+</figure>
+
+<p><strong>ifupdown</strong>, <strong>NetworkManager</strong> und <strong>systemd-networkd</strong> sind drei verschiedene Dienste, die dasselbe erledigen: Sie richten beim Start die Netzwerkkarten ein. Für eine Karte ist immer <strong>genau einer</strong> zuständig.</p>
+<p>Jeder Dienst liest dafür seine eigene Datei. Arbeiten zwei an derselben Karte, setzt jeder seine Adresse und seine Routen, und die Verbindung bricht immer wieder ab. Welcher Dienst es ist, hat in der Regel deine Distribution bei der Installation entschieden. Deine Aufgabe ist meist nur, ihn zu erkennen — und dann bei ihm einzustellen, nicht an einer anderen Stelle.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Welche drei Dienste gibt es, und wofür nimmt man welchen? — <a href="#dienste-vergleich">drei Dienste</a></li>
+<li>Wie erkenne ich, wer zuständig ist? — <a href="#dienst-erkennen">zuständig</a></li>
+<li>Wie stelle ich ein Netz dauerhaft ein? — <a href="#dauerhaft-einstellen">Handgriffe</a></li>
+</ul>
+<h3 id="dienste-vergleich">Welche drei Dienste gibt es, und wofür nimmt man welchen?</h3>
+<p>In der Grafik oben sind das die drei grünen Kästen in der Mitte.</p>
+<p>Im Lehrbuch-Netz gibt es dazu den Server <strong><code>rocky1</code></strong> mit Rocky Linux, auf dem NetworkManager auch das Kabel verwaltet.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>ifupdown</th>
+<th>NetworkManager</th>
+<th>systemd-networkd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Einstellungen in</td>
+<td><code>/etc/network/interfaces</code></td>
+<td>Profilen, eingestellt mit <code>nmcli</code></td>
+<td><code>/etc/systemd/network/*.network</code></td>
+</tr>
+<tr>
+<td>arbeitet</td>
+<td>einmal beim Start, dann fertig</td>
+<td>bleibt wach, reagiert auf Kabel und WLAN</td>
+<td>bleibt wach, ohne Oberfläche</td>
+</tr>
+<tr>
+<td>typisch auf</td>
+<td>Debian-Server ohne Oberfläche</td>
+<td>Desktop und Laptop jeder Distribution, Red Hat und Rocky auch auf Servern</td>
+<td>Cloud-Servern, Containern</td>
+</tr>
+<tr>
+<td>Befehle</td>
+<td><code>ifup</code>, <code>ifdown</code></td>
+<td><code>nmcli</code>, <code>nmtui</code></td>
+<td><code>networkctl</code></td>
+</tr>
+<tr>
+<td>Unit für <code>systemctl status</code></td>
+<td><code>networking.service</code></td>
+<td><code>NetworkManager.service</code></td>
+<td><code>systemd-networkd.service</code></td>
+</tr>
+<tr>
+<td>läuft, wenn <code>Active:</code> zeigt</td>
+<td><code>active (exited)</code></td>
+<td><code>active (running)</code></td>
+<td><code>active (running)</code></td>
+</tr>
+<tr>
+<td>im Lehrbuch</td>
+<td><code>nas</code></td>
+<td><code>pc1</code>, <code>rocky1</code></td>
+<td><code>vm1</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><code>active (exited)</code> bei ifupdown</strong> ist kein Fehler: <code>networking.service</code> ruft beim Start einmal <code>ifup -a</code> auf (<a href="#ifupdown-aendern">ifupdown</a>) und ist dann fertig.</li>
+</ul>
+<p><strong>Welchen nimmt man wofür?</strong> Für einen Laptop, der zwischen Zuhause, Büro und Hotel wechselt und WLAN braucht, NetworkManager: Er merkt sich jeden Ort und verbindet sich allein. Für einen Debian-Server, der immer am selben Kabel hängt, reicht ifupdown: eine Textdatei, beim Start gelesen, fertig. systemd-networkd ist die schlanke Wahl, wenn ohnehin alles über systemd läuft, etwa in Cloud-Abbildern.</p>
+<h3 id="dienst-erkennen">Wie erkenne ich, wer zuständig ist?</h3>
+<p>In der Grafik oben ist das die rechte Spalte: woran du den zuständigen Dienst erkennst.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>cat /etc/network/interfaces</code></span></div><div class="befehl-text">erster Blick: Steht die Karte dort in einer <code>iface</code>-Zeile (dem Block für eine Schnittstelle, mehr in <a href="#ifupdown-datei">Datei</a>), verwaltet sie ifupdown</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli device</code></span></div><div class="befehl-text">zweiter Blick: Zustand der Karte bei NetworkManager; Beispiel in <a href="#nmcli">nmcli</a></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>networkctl</code></span></div><div class="befehl-text">dritter Blick, falls systemd-networkd installiert ist</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl status NAME</code></span></div><div class="befehl-text">läuft der Dienst? <code>NAME</code> ist die Unit aus der Tabelle oben, etwa <code>systemctl status NetworkManager</code> (zum Nachschlagen)</div></div></div>
+<p>Drei Blicke genügen. Der erste geht in <code>/etc/network/interfaces</code>: Steht dort eine Karte mit <code>iface</code>, verwaltet sie ifupdown. Auf <code>pc1</code>, dem Laptop:</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/network/interfaces</span></span>
+<span class="t-zeile t-aus"># This file describes the network interfaces available on your system</span>
+<span class="t-zeile t-aus"># and how to activate them. For more information, see interfaces(5).</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus">source /etc/network/interfaces.d/*</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus"># The loopback network interface</span>
+<span class="t-zeile t-aus">auto lo</span>
+<span class="t-zeile t-aus">iface lo inet loopback</span></code></pre></div>
+<ul>
+<li><strong>Nur <code>lo</code> steht dort.</strong> ifupdown verwaltet auf <code>pc1</code> also keine echte Karte.</li>
+<li><strong>Debian-Installer:</strong> Installierst du Debian mit Oberfläche, richtet er NetworkManager ein, und diese Datei enthält nur <code>lo</code> — wie hier. Installierst du Debian als Server ohne Oberfläche, trägt er die Karte hier ein, und ifupdown ist zuständig.</li>
+</ul>
+<p>Der zweite Blick ist <code>nmcli device</code>: Steht die Karte dort auf <code>unmanaged</code>, fasst NetworkManager sie nicht an, weil ein anderer Dienst zuständig ist — Karten aus <code>/etc/network/interfaces</code> lässt er von sich aus in Ruhe. Die übrigen Zustände erklärt der Kasten in <a href="#nmcli">nmcli</a>.</p>
+<p>Der dritte Blick ist <code>networkctl</code>, falls systemd-networkd installiert ist: Steht bei der Karte in der Spalte <code>SETUP</code> der Wert <code>configured</code>, gehört sie systemd-networkd.</p>
+<p>Ob ein Dienst überhaupt läuft, zeigt <code>systemctl status NAME</code> mit der Unit aus der Tabelle (<a href="a101_lt_03-runlevel-und-ziele-wechseln.html#dienste">101.3 › Dienste</a>).</p>
+<h3 id="dauerhaft-einstellen">Wie stelle ich ein Netz dauerhaft ein?</h3>
+<p>In der Grafik oben ist das der gelbe Pfeil vom Dienst zur Karte: Du stellst beim Dienst ein, er setzt die Karte.</p>
+<p>Die Handgriffe:</p>
+<ol>
+<li>Mit <code>ip link show</code> den Namen der Karte ablesen.</li>
+<li>Mit den drei Blicken den zuständigen Dienst finden.</li>
+<li>Bei ihm einstellen: ifupdown in <code>/etc/network/interfaces</code>, NetworkManager mit <code>nmcli connection modify</code> (<a href="#fest-einstellen">fest einstellen</a>), systemd-networkd in einer <code>.network</code>-Datei.</li>
+<li>Übernehmen: <code>ifdown</code>/<code>ifup</code>, <code>nmcli connection up</code> oder <code>networkctl reload</code> (<a href="#networkd-uebernehmen">systemd-networkd</a>).</li>
+<li>Prüfen: <code>ip address show NAME</code> und <code>ip route</code> (die Zeile <code>default via …</code>).</li>
+<li>Nach einem Neustart noch einmal prüfen. Ist die Adresse noch da, ist sie dauerhaft.</li>
+</ol>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>Drei Dienste, je Karte genau einer. ifupdown: Karte steht in <code>/etc/network/interfaces</code>. NetworkManager: <code>nmcli device</code> zeigt sie nicht als <code>unmanaged</code>. systemd-networkd: <code>networkctl</code> zeigt <code>configured</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p><strong>Den Dienst wechseln:</strong> Die Karte beim alten herausnehmen und ihn abschalten (<code>sudo systemctl disable --now NAME</code>), <strong>bevor</strong> du sie beim neuen einträgst.</p>
+</blockquote>
+
+<h2 id="dhcp" class="kapitel"><span class="tag" aria-hidden="true">05</span><span class="kapitel-text">Die Grundeinstellungen: statisch oder per DHCP</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ③ im <a href="#gesamtbild">Gesamtbild</a>: Woher kommen Adresse, Maske, Gateway und DNS-Server?</p>
+<p>Dein Laptop bekommt zu Hause eine Adresse, ohne dass du sie je eingetragen hast. Der Drucker dagegen soll seine nie wechseln. Zwei Wege führen zu den Grundeinstellungen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 255" role="img" aria-label="Zwei Wege zu den Grundeinstellungen, Schritt 3. Links statisch: In /etc/network/interfaces steht address 192.168.1.30/24; der Dienst setzt sie an der Karte enp0s3 von nas; ip address show zeigt valid_lft forever. Rechts per DHCP: Der Router 192.168.1.1 ist DHCP-Server und teilt pc1 beim Verbinden 192.168.1.20/24 auf Zeit zu; ip address show zeigt dynamic und eine Restzeit wie 86137sec.">
+<defs><marker id="pf1092c" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="170" y="20" font-size="11" fill="#C4CAD9">③ statisch: aus der Datei</text>
+<text x="510" y="20" font-size="11" fill="#C4CAD9">③ per DHCP: vom Server</text>
+<rect x="20" y="32" width="300" height="54" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="170" y="54" font-family="monospace" font-size="11.5" font-weight="700">/etc/network/interfaces</text>
+<text x="170" y="74" font-family="monospace" font-size="11">address 192.168.1.30/24</text>
+<rect x="360" y="32" width="300" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="510" y="54" font-weight="700">Router 192.168.1.1</text>
+<text x="510" y="74" font-size="11" fill="#C4CAD9">DHCP-Server</text>
+<text x="260" y="112" font-size="11" fill="#C4CAD9">beim Start gesetzt</text>
+<text x="590" y="112" font-size="11" fill="#C4CAD9">teilt auf Zeit zu</text>
+<rect x="20" y="134" width="300" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="170" y="156" font-weight="700">nas · enp0s3</text>
+<text x="170" y="176" font-family="monospace" font-size="10.5" fill="#C9A24B">192.168.1.30/24  valid_lft forever</text>
+<rect x="360" y="134" width="300" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="510" y="156" font-weight="700">pc1 · enp0s3</text>
+<text x="510" y="176" font-family="monospace" font-size="10.5" fill="#C9A24B">192.168.1.20/24 dynamic  86137sec</text>
+<text x="340" y="216" font-size="10.5" fill="#C4CAD9">ip address show zeigt es: forever = fest · dynamic mit Restzeit = per DHCP</text>
+<text x="340" y="238" font-size="10.5" fill="#C4CAD9">Feste Adressen außerhalb des Bereichs, den der DHCP-Server verteilt</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="170" y1="86" x2="170" y2="130" stroke="#C9A24B" marker-end="url(#pf1092c)"/>
+<line x1="510" y1="86" x2="510" y2="130" stroke="#C9A24B" marker-end="url(#pf1092c)"/>
+</g>
+</svg>
+<figcaption>Statisch oder per DHCP (Schritt ③): Gelb wie im Gesamtbild ist, was eingestellt wird; die gelbe Zeile in jedem Kartenkasten zeigt, woran du den Weg erkennst.</figcaption>
+</figure>
+
+<p>Die Grundeinstellungen kommen auf zwei Wegen: <strong>statisch</strong> (static) aus einer Datei oder <strong>per DHCP</strong> (Dynamic Host Configuration Protocol) von einem DHCP-Server.</p>
+<p>Statisch heißt: Die Angaben stehen fest in einer Datei; du hast sie selbst eingetragen. So macht man es bei Servern und Druckern, deren Adresse sich nie ändern soll.</p>
+<p>Per DHCP heißt: Sobald die Verbindung steht, fragt der Rechner ins Netz „Wer gibt mir Einstellungen?“. Ein <strong>DHCP-Server</strong> — zu Hause meist der Router — antwortet mit Adresse, Maske, Gateway und DNS-Server, gültig für eine bestimmte Zeit. So macht man es bei Laptops und PCs.</p>
+<p>Im Vergleich: Statisch steht die Anschrift fest in der Datei des Hausverwalters, bei DHCP teilt das Postamt sie beim Anschluss zu — im Lehrbuch-Netz ist der Router auch der DHCP-Server. In anderen Netzen kann das ein eigener Rechner sein.</p>
+<p>Das Kapitel beantwortet zwei Fragen:</p>
+<ul>
+<li>Worin unterscheiden sich die beiden Wege? — <a href="#statisch-dhcp">Vergleich</a></li>
+<li>Woher kommt meine Adresse? — <a href="#dhcp-erkennen">erkennen</a></li>
+</ul>
+<h3 id="statisch-dhcp">Worin unterscheiden sich die beiden Wege?</h3>
+<p>In der Grafik oben sind das die beiden Wege links und rechts.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th></th>
+<th>statisch</th>
+<th>per DHCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>woher</td>
+<td>aus der Datei; du hast sie selbst eingetragen</td>
+<td>vom DHCP-Server, zu Hause meist der Router</td>
+</tr>
+<tr>
+<td>wann üblich</td>
+<td>Server, Router, Drucker — die Adresse soll sich nie ändern</td>
+<td>Laptops, PCs</td>
+</tr>
+<tr>
+<td>ändert sich</td>
+<td>nur, wenn du die Datei änderst</td>
+<td>kann bei jedem Start anders sein</td>
+</tr>
+<tr>
+<td>erkennbar in <code>ip address show</code></td>
+<td><code>valid_lft forever</code>, kein <code>dynamic</code></td>
+<td><code>dynamic</code>, bei <code>valid_lft</code> eine Zahl wie <code>86137sec</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Umgestellt wird beim zuständigen Dienst: bei ifupdown mit <code>inet dhcp</code> (<a href="#ifupdown-dhcp">DHCP</a>), bei NetworkManager mit <code>ipv4.method auto</code> (<a href="#fest-einstellen">fest einstellen</a>), bei systemd-networkd mit <code>DHCP=yes</code> (<a href="#networkd-datei">Datei</a>).</p>
+<h3 id="dhcp-erkennen">Woher kommt meine Adresse?</h3>
+<p>In der Grafik oben ist das die gelbe Zeile in jedem Kartenkasten.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ip address show NAME</code></span></div><div class="befehl-text">Adressen einer Schnittstelle zeigen, etwa <code>ip address show enp0s3</code></div></div></div>
+<p><code>ip address show enp0s3</code> verrät es (<a href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html#ip-address">109.3 › Adressen</a>). Auf <code>pc1</code> hat die Kabelkarte ihre Adresse vom Router:</p>
+<p><strong>Praxis: woher hat <code>pc1</code> seine Adresse?</strong> (erwartete Ausgabe)</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip address show enp0s3</span></span>
+<span class="t-zeile t-aus">2: enp0s3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc fq_codel state UP group default qlen 1000</span>
+<span class="t-zeile t-aus">    link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff</span>
+<span class="t-zeile t-aus">    inet 192.168.1.20/24 brd 192.168.1.255 scope global dynamic noprefixroute enp0s3</span>
+<span class="t-zeile t-aus">       valid_lft 86137sec preferred_lft 86137sec</span></code></pre></div>
+<ul>
+<li><strong><code>dynamic</code> hinter der Adresse und bei <code>valid_lft</code> eine Zahl wie <code>86137sec</code>:</strong> Die Adresse kam per DHCP. Die Zahl ist die Restzeit, bis der Rechner beim Postamt verlängern muss.</li>
+<li><strong><code>valid_lft forever</code> und kein <code>dynamic</code>:</strong> Die Adresse ist fest eingetragen.</li>
+</ul>
+<p>Einen Kasten mit fester Adresse (<code>valid_lft forever</code>) zeigt das Kapitel <a href="#ifupdown-aendern">ifupdown</a>.</p>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Eine feste Adresse nimmst du <strong>außerhalb</strong> des Bereichs, aus dem der DHCP-Server verteilt. Sonst bekommen zwei Geräte dieselbe.</p>
+</blockquote>
+<h2 id="ifupdown" class="kapitel"><span class="tag" aria-hidden="true">06</span><span class="kapitel-text">Dienst A: ifupdown auf dem Debian-Server — <code>/etc/network/interfaces</code>, <code>ifup</code>, <code>ifdown</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ② und ③ im <a href="#gesamtbild">Gesamtbild</a>, mit dem ältesten der drei Dienste — am Debian-Server <code>nas</code>.</p>
+<p>Auf dem Server <code>nas</code> soll die Karte nach jedem Neustart dieselbe feste Adresse haben. Niemand sitzt davor, keine Oberfläche läuft.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 270" role="img" aria-label="ifupdown auf nas, Schritte 2 und 3. Links die Befehle sudo ifup enp0s3, sudo ifdown enp0s3 und beim Start ifup -a. Sie lesen die Datei /etc/network/interfaces mit auto enp0s3, iface enp0s3 inet static, address 192.168.1.30/24 und gateway 192.168.1.1. ifupdown setzt diese Angaben an der Karte enp0s3 von nas. Zum Ändern erst ifdown, dann die Datei ändern, dann ifup. Den DNS-Server trägst du bei ifupdown in /etc/resolv.conf ein.">
+<defs><marker id="pf1092d" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">②③ ifupdown auf nas: Befehl liest die Datei, setzt die Karte</text>
+<rect x="20" y="50" width="170" height="100" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="105" y="78" font-family="monospace" font-size="11">sudo ifup enp0s3</text>
+<text x="105" y="100" font-family="monospace" font-size="11">sudo ifdown enp0s3</text>
+<text x="105" y="128" font-size="11" fill="#C4CAD9">beim Start: ifup -a</text>
+<rect x="225" y="36" width="250" height="130" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="350" y="58" font-family="monospace" font-size="11.5" font-weight="700">/etc/network/interfaces</text>
+<text x="350" y="82" font-family="monospace" font-size="11">auto enp0s3</text>
+<text x="350" y="102" font-family="monospace" font-size="11">iface enp0s3 inet static</text>
+<text x="350" y="122" font-family="monospace" font-size="11">address 192.168.1.30/24</text>
+<text x="350" y="142" font-family="monospace" font-size="11">gateway 192.168.1.1</text>
+<rect x="510" y="66" width="150" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="585" y="90" font-weight="700">nas · enp0s3</text>
+<text x="585" y="110" font-family="monospace" font-size="11" fill="#C9A24B">192.168.1.30/24</text>
+<text x="206" y="90" font-size="10" fill="#C4CAD9">liest</text>
+<text x="492" y="86" font-size="10" fill="#C4CAD9">setzt</text>
+<rect x="20" y="190" width="640" height="60" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="340" y="214" font-size="11">ändern: erst ifdown, dann die Datei ändern, dann ifup</text>
+<text x="340" y="236" font-size="11" fill="#C4CAD9">den DNS-Server trägst du bei ifupdown in /etc/resolv.conf ein</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="190" y1="100" x2="221" y2="100" stroke="#C4CAD9" marker-end="url(#pf1092d)"/>
+<line x1="475" y1="96" x2="506" y2="96" stroke="#C9A24B" marker-end="url(#pf1092d)"/>
+</g>
+</svg>
+<figcaption>ifupdown (Schritte ② und ③): grün die Datei des Dienstes, gelb der Pfeil, über den <code>ifup</code> die Karte einstellt.</figcaption>
+</figure>
+
+<p>Debian kennt seit jeher das Paket <strong>ifupdown</strong>. Es richtet die Schnittstellen nach der Datei <strong><code>/etc/network/interfaces</code></strong> ein; <strong><code>ifup</code></strong> (interface up) und <strong><code>ifdown</code></strong> schalten sie danach ein und aus.</p>
+<p>In der Datei steht je Schnittstelle ein Block, der sagt, wie sie eingerichtet wird: fest oder per DHCP, mit welcher Adresse, über welches Gateway. Beim Start ruft das System <code>ifup -a</code> auf; das schaltet alle Schnittstellen ein, die mit <code>auto</code> markiert sind.</p>
+<p>Du bearbeitest die Datei als root mit einem Editor, etwa <code>sudo vi /etc/network/interfaces</code> (<a href="a103_lt_08-grundlegende-dateibearbeitung.html">103.8</a>), und tippst <code>ifup</code> oder <code>ifdown</code>. Alles andere passiert von selbst. Den DNS-Server trägst du bei ifupdown in <code>/etc/resolv.conf</code> ein (<a href="#namen">Namen</a>).</p>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Wie sieht die Datei aus? — <a href="#ifupdown-datei">Datei</a></li>
+<li>Wie stelle ich auf DHCP um? — <a href="#ifupdown-dhcp">DHCP</a></li>
+<li>Wie übernehme ich eine Änderung? — <a href="#ifupdown-aendern">übernehmen</a></li>
+<li>Wie nehme ich IPv6 dazu? — <a href="#ifupdown-ipv6">IPv6</a></li>
+</ul>
+<h3 id="ifupdown-datei">Wie sieht die Datei aus?</h3>
+<p>In der Grafik oben ist das die grüne Datei in der Mitte.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/network/interfaces</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>auto NAME</code></span></div><div class="befehl-text">beim Start (<code>ifup -a</code>) einschalten</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>allow-hotplug NAME</code></span></div><div class="befehl-text">einschalten, sobald der Kernel die Karte meldet, etwa <code>allow-hotplug enp0s3</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>iface NAME FAMILIE METHODE</code></span></div><div class="befehl-text">Block für eine Schnittstelle; immer vier Teile</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>address ADRESSE/PRÄFIX</code></span></div><div class="befehl-text">Adresse mit Präfixlänge</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>gateway ADRESSE</code></span></div><div class="befehl-text">Gateway; daraus wird die Default-Route</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>source VERZEICHNIS/*</code></span></div><div class="befehl-text">weitere Dateien aus diesem Verzeichnis mitlesen</div></div></div>
+<p>Auf <code>nas</code> sieht die Datei so aus:</p>
+<!--maschine nas-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/network/interfaces</span></span>
+<span class="t-zeile t-aus"># /etc/network/interfaces auf nas</span>
+<span class="t-zeile t-aus">source /etc/network/interfaces.d/*</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus"># Loopback</span>
+<span class="t-zeile t-aus">auto lo</span>
+<span class="t-zeile t-aus">iface lo inet loopback</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus"># Ethernet, feste Adresse</span>
+<span class="t-zeile t-aus">auto enp0s3</span>
+<span class="t-zeile t-aus">iface enp0s3 inet static</span>
+<span class="t-zeile t-aus">    address 192.168.1.30/24</span>
+<span class="t-zeile t-aus">    gateway 192.168.1.1</span></code></pre></div>
+<ul>
+<li><strong><code>source /etc/network/interfaces.d/*</code>:</strong> weitere Dateien aus diesem Verzeichnis mitlesen.</li>
+<li><strong><code>auto lo</code> · <code>auto enp0s3</code>:</strong> beim Start einschalten.</li>
+<li><strong><code>iface enp0s3 inet static</code>:</strong> eine <code>iface</code>-Zeile hat immer vier Teile — <code>iface</code>, den Namen, die Adressfamilie (<code>inet</code> für IPv4) und die Methode (<code>static</code>, fest).</li>
+<li><strong><code>address</code> und <code>gateway</code>:</strong> die festen Angaben, eingerückt darunter. Aus <code>gateway</code> wird die Default-Route.</li>
+<li><strong><code>iface lo inet loopback</code>:</strong> <code>lo</code> ist die Loopback-Schnittstelle.</li>
+<li><strong><code># …</code>:</strong> Kommentare, je auf einer eigenen Zeile.</li>
+</ul>
+<h3 id="ifupdown-dhcp">Wie stelle ich auf DHCP um?</h3>
+<p>In der Grafik oben ist das die Zeile <code>iface</code>: Statt <code>static</code> steht dort <code>dhcp</code>.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/network/interfaces</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>static</code> · <code>dhcp</code> · <code>loopback</code></span></div><div class="befehl-text">Methode: feste Angaben darunter · per DHCP · Loopback</div></div></div>
+<p>Für DHCP reicht die Methode <code>dhcp</code>; weitere Zeilen braucht es nicht.</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/network/interfaces — enp0s3 per DHCP</span></div><pre><code class="language-text">auto enp0s3
+iface enp0s3 inet dhcp
+</code></pre></div>
+<h3 id="ifupdown-aendern">Wie übernehme ich eine Änderung?</h3>
+<p>In der Grafik oben sind das die Befehle links und der gelbe Pfeil zur Karte.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ifup NAME</code> · <code>ifdown NAME</code></span></div><div class="befehl-text">Schnittstelle nach der Datei ein- bzw. ausschalten</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>ifup -a</code></span></div><div class="befehl-text">alle <code>auto</code>-Schnittstellen einschalten; läuft beim Start, etwa <code>sudo ifup -a</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl restart networking</code></span></div><div class="befehl-text">alle Schnittstellen auf einmal neu starten, etwa <code>sudo systemctl restart networking</code></div></div></div>
+<p>Zum Ändern schaltest du die Schnittstelle <strong>erst</strong> mit <code>ifdown</code> aus, <strong>dann</strong> änderst du die Datei, <strong>dann</strong> schaltest du sie mit <code>ifup</code> ein. <code>ifdown</code> räumt dabei nach den alten Angaben auf. Ist die Schnittstelle schon an, ändert ein zweites <code>ifup</code> nichts.</p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ifdown enp0s3</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip address show enp0s3</span></span>
+<span class="t-zeile t-aus">2: enp0s3: &lt;BROADCAST,MULTICAST&gt; mtu 1500 qdisc noqueue state DOWN group default qlen 1000</span>
+<span class="t-zeile t-aus">    link/ether 52:54:00:12:34:78 brd ff:ff:ff:ff:ff:ff</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo ifup enp0s3</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">ip address show enp0s3</span></span>
+<span class="t-zeile t-aus">2: enp0s3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP group default qlen 1000</span>
+<span class="t-zeile t-aus">    link/ether 52:54:00:12:34:78 brd ff:ff:ff:ff:ff:ff</span>
+<span class="t-zeile t-aus">    inet 192.168.1.30/24 brd 192.168.1.255 scope global enp0s3</span>
+<span class="t-zeile t-aus">       valid_lft forever preferred_lft forever</span></code></pre></div>
+<!--maschine-->
+
+<ul>
+<li><strong>Nach <code>ifdown</code>:</strong> <code>state DOWN</code>, keine <code>inet</code>-Zeile mehr.</li>
+<li><strong>Nach <code>ifup</code>:</strong> <code>ifup</code> liest die Datei und richtet die Schnittstelle wieder ein. Bei <code>static</code> meldet es dabei nichts.</li>
+<li><strong>Bei <code>dhcp</code></strong> startet <code>ifup</code> ein DHCP-Programm, das die Anfrage stellt und die Antwort des Servers ausgibt. Erfolg erkennst du daran, dass danach <code>ip address show</code> eine <code>inet</code>-Zeile mit <code>dynamic</code> zeigt.</li>
+<li><strong>Alle Schnittstellen auf einmal</strong> startet <code>sudo systemctl restart networking</code> neu.</li>
+</ul>
+<h3 id="ifupdown-ipv6">Wie nehme ich IPv6 dazu?</h3>
+<p>In der Grafik oben käme in die grüne Datei ein zweiter <code>iface</code>-Block mit <code>inet6</code>.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/network/interfaces</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>inet</code> · <code>inet6</code></span></div><div class="befehl-text">Adressfamilie: IPv4 · IPv6</div></div></div>
+<p>Für IPv6 schreibst du einen zweiten Block mit <code>inet6</code>. Mehrere <code>iface</code>-Blöcke für dieselbe Schnittstelle werden zusammen angewendet — so bekommt sie IPv4 und IPv6 oder mehrere Adressen.</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/network/interfaces — zusätzlich IPv6</span></div><pre><code class="language-text">iface enp0s3 inet6 static
+    address 2001:db8:0:1::30/64
+</code></pre></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei ifupdown.</p>
+<ul>
+<li><strong>Fehlt <code>auto enp0s3</code> (oder <code>allow-hotplug enp0s3</code>),</strong> schaltet der Start die Schnittstelle nicht ein — auch nicht bei <code>static</code>. Von Hand geht <code>sudo ifup enp0s3</code> trotzdem.</li>
+<li><strong><code>ifdown</code> über SSH</strong> (Fernanmeldung über das Netz) auf die Karte, über die du angemeldet bist, trennt dich selbst.</li>
+<li><strong><code>ifup</code> und <code>ifdown</code> nur als root</strong> (<code>sudo</code>).</li>
+<li><strong>Kommentare nur als eigene Zeile,</strong> nicht hinter einem Eintrag.</li>
+</ul>
+</blockquote>
+<blockquote class="umsetzung" data-marke="DISTRIBUTIONEN"><p></p>
+<ul>
+<li><strong>Debian ohne Oberfläche</strong> nutzt ifupdown. Der Installer schreibt für die Hauptkarte oft <code>allow-hotplug enp0s3</code> und <code>iface enp0s3 inet dhcp</code>. Die Karte startet dann, sobald der Kernel sie meldet — praktisch bei Karten, die später erscheinen (USB). Für eine fest eingebaute Karte sind <code>auto</code> und <code>allow-hotplug</code> beide richtig.</li>
+<li><strong>Debian mit Oberfläche:</strong> NetworkManager übernimmt alle Schnittstellen, die <strong>nicht</strong> in dieser Datei stehen.</li>
+<li><strong>Red Hat und Rocky</strong> kennen keine <code>interfaces</code>-Datei. Dort ist seit Langem NetworkManager zuständig; man arbeitet mit <code>nmcli</code>.</li>
+<li><strong>Bis RHEL 8</strong> speicherte NetworkManager seine Profile als <code>/etc/sysconfig/network-scripts/ifcfg-NAME</code>, mit Zeilen wie <code>IPADDR=…</code>.</li>
+<li><strong>Seit RHEL 9</strong> legt er neue Profile als <code>NAME.nmconnection</code> in <code>/etc/NetworkManager/system-connections/</code> an. Alte <code>ifcfg</code>-Dateien liest er nur noch.</li>
+</ul>
+</blockquote>
+
+<h2 id="networkmanager" class="kapitel"><span class="tag" aria-hidden="true">07</span><span class="kapitel-text">Dienst B: NetworkManager auf dem Laptop — <code>nmcli</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ② und ③ im <a href="#gesamtbild">Gesamtbild</a>, mit dem Dienst, den die meisten Distributionen heute nutzen. Auf dem Laptop <code>pc1</code> verwaltet er beide Karten, das Kabel <code>enp0s3</code> und das WLAN <code>wlp2s0</code>.</p>
+<p><code>pc1</code> wechselt zwischen Zuhause, Büro und Hotel, mal am Kabel, mal im WLAN. Niemand will dafür jedes Mal eine Datei ändern.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 290" role="img" aria-label="NetworkManager auf pc1, Schritte 2 und 3. Links die Clients nmcli, nmtui und das Symbol in der Leiste; sie reden mit NetworkManager. NetworkManager führt Profile: Wired connection 1, ZuhauseWLAN, Buero und Hotel-Gast. Ein aktives Profil setzt die Einstellungen der Kabelkarte enp0s3 oder der WLAN-Karte wlp2s0; Kabel geht vor WLAN. Den DNS-Server schreibt NetworkManager nach /etc/resolv.conf.">
+<defs><marker id="pf1092e" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">②③ NetworkManager auf pc1: Profile je Netz, wach im Hintergrund</text>
+<rect x="20" y="60" width="150" height="110" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="95" y="84" font-family="monospace" font-weight="700">nmcli</text>
+<text x="95" y="106" font-family="monospace">nmtui</text>
+<text x="95" y="128" font-size="11">Symbol in der Leiste</text>
+<text x="95" y="154" font-size="11" fill="#C4CAD9">Clients</text>
+<rect x="210" y="36" width="240" height="160" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="330" y="58" font-weight="700">NetworkManager</text>
+<text x="330" y="80" font-size="11" fill="#C4CAD9">Profile (connections)</text>
+<text x="330" y="104" font-family="monospace" font-size="11">Wired connection 1</text>
+<text x="330" y="126" font-family="monospace" font-size="11">ZuhauseWLAN</text>
+<text x="330" y="148" font-family="monospace" font-size="11">Buero</text>
+<text x="330" y="170" font-family="monospace" font-size="11" fill="#C4CAD9">Hotel-Gast</text>
+<rect x="490" y="50" width="170" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="575" y="72" font-family="monospace" font-weight="700">enp0s3</text>
+<text x="575" y="90" font-size="10.5" fill="#C4CAD9">Kabel, geht vor</text>
+<rect x="490" y="120" width="170" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="575" y="142" font-family="monospace" font-weight="700">wlp2s0</text>
+<text x="575" y="160" font-size="10.5" fill="#C4CAD9">WLAN</text>
+<text x="188" y="105" font-size="10" fill="#C4CAD9">reden</text>
+<text x="468" y="112" font-size="10" fill="#C4CAD9">aktiv</text>
+<rect x="210" y="240" width="240" height="36" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="330" y="263" font-family="monospace" font-size="11">/etc/resolv.conf</text>
+<text x="400" y="222" font-size="10" fill="#C4CAD9">schreibt DNS-Server</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="170" y1="115" x2="206" y2="115" stroke="#C4CAD9" marker-end="url(#pf1092e)"/>
+<line x1="450" y1="75" x2="486" y2="75" stroke="#C9A24B" marker-end="url(#pf1092e)"/>
+<line x1="450" y1="145" x2="486" y2="145" stroke="#C9A24B" marker-end="url(#pf1092e)"/>
+<line x1="330" y1="196" x2="330" y2="236" stroke="#C9A24B" stroke-dasharray="5 4" marker-end="url(#pf1092e)"/>
+</g>
+</svg>
+<figcaption>NetworkManager (Schritte ② und ③): Clients links reden mit dem Dienst, grün seine Profile, gelb die aktive Verbindung zur Karte; orange die Datei, in der Programme den DNS-Server finden.</figcaption>
+</figure>
+
+<p><strong>NetworkManager</strong> ist ein Dienst, der mit root-Rechten im Hintergrund läuft und den Rechner <strong>online hält</strong>. Jede Verbindung speichert er als <strong>Profil</strong> (connection) und verbindet sich beim nächsten Mal von selbst.</p>
+<p>NetworkManager holt per DHCP Adresse und DNS-Server, setzt die Routen und schreibt <code>/etc/resolv.conf</code>. Er baut Verbindungen wieder auf, wenn ein Kabel eingesteckt wird oder ein bekanntes WLAN in Reichweite kommt. Stehen Kabel und WLAN zur Verfügung, schickt er den Verkehr übers Kabel.</p>
+<p>Im Vergleich ist er ein Hausverwalter, der wach bleibt: Für jedes Netz, in dem <code>pc1</code> schon war, hat er ein Profil. Du sprichst mit ihm über einen <strong>Client</strong>: auf der Befehlszeile <code>nmcli</code>, im Textmenü <code>nmtui</code>, in der Oberfläche über ein Symbol in der Leiste.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Aufruf / Begriff</th>
+<th>was ist das?</th>
+<th>Rolle</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NetworkManager</td>
+<td><strong>Dienst</strong>, läuft mit root-Rechten</td>
+<td>verwaltet Schnittstellen und Profile</td>
+<td></td>
+</tr>
+<tr>
+<td>Profil (connection)</td>
+<td><strong>Einstellung</strong>, gespeichert als Datei</td>
+<td>alle Angaben für einen Netzzugang; änderst du mit <code>nmcli</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/NetworkManager/system-connections/</code></td>
+<td><strong>Verzeichnis</strong></td>
+<td>dort liegen die Profile, lesbar nur für root</td>
+<td></td>
+</tr>
+<tr>
+<td><code>nmcli</code></td>
+<td><strong>Befehl</strong> (Client)</td>
+<td>alles auf der Befehlszeile, auch in Skripten</td>
+<td></td>
+</tr>
+<tr>
+<td><code>nmtui</code></td>
+<td><strong>Befehl</strong> (Client)</td>
+<td>Textmenü mit Pfeiltasten: Verbindung bearbeiten, aktivieren, Rechnername setzen; <code>Esc</code> oder „Quit“ beendet</td>
+<td></td>
+</tr>
+<tr>
+<td>Symbol in der Leiste</td>
+<td><strong>Client</strong> in der Oberfläche</td>
+<td>dasselbe mit der Maus</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>Wie zeigt <code>nmcli</code> Zustand, Geräte und Profile? — <a href="#nmcli">nmcli</a></li>
+<li>Wie verbinde ich ein WLAN? — <a href="#wlan">WLAN</a></li>
+<li>Wie schalte ich Verbindungen? — <a href="#verbindungen">Verbindungen</a></li>
+<li>Wie stelle ich Ethernet fest ein? — <a href="#fest-einstellen">Ethernet fest einstellen</a></li>
+</ul>
+<h3 id="nmcli">Wie zeigt <code>nmcli</code> Zustand, Geräte und Profile?</h3>
+<p>In der Grafik oben sind das die Clients links, die mit NetworkManager reden, und die Profile im grünen Kasten.</p>
+<p><strong><code>nmcli</code></strong> hat die Form <strong><code>nmcli OBJEKT BEFEHL</code></strong>. Das Objekt sagt, worum es geht; ohne Befehl zeigt <code>nmcli</code> den Zustand.</p>
+<p>Drei Fragen beantwortet <code>nmcli</code> am häufigsten: Ist der Rechner online? Welche Geräte gibt es? Welche Profile sind gespeichert? Dafür gibt es die Objekte <code>general</code>, <code>device</code> und <code>connection</code>. Objekte darfst du abkürzen, etwa <code>nmcli dev</code> oder <code>nmcli con</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli general</code></span></div><div class="befehl-text">Gesamtzustand von NetworkManager; kurz für <code>nmcli general status</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli device</code></span></div><div class="befehl-text">Geräte (Schnittstellen)</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli connection show</code></span></div><div class="befehl-text">gespeicherte Profile</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli radio wifi off</code></span></div><div class="befehl-text">Funk ein und aus (WLAN, Mobilfunk); mehr in <a href="#wlan">WLAN</a></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli dev</code> · <code>nmcli con</code></span></div><div class="befehl-text">Objekte dürfen abgekürzt werden</div></div></div>
+<p><strong>Praxis 1: der Gesamtzustand</strong> (erwartete Ausgabe)</p>
+<p><code>nmcli general</code> zeigt in einer Zeile, ob <code>pc1</code> verbunden ist und das Internet erreicht — der schnellste erste Blick.</p>
+<p>⚠️ vor Einsatz verifizieren: Spaltenköpfe von <code>nmcli general</code> und die Zeile <code>lo</code> in <code>nmcli device</code> (NetworkManager 1.52, Debian 13), Stand 02.12.2026.</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nmcli general</span></span>
+<span class="t-zeile t-aus">STATE      CONNECTIVITY  WIFI-HW  WIFI     WWAN-HW  WWAN     METERED</span>
+<span class="t-zeile t-aus">connected  full          enabled  enabled  missing  enabled  no (guessed)</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Spalte</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>STATE</code></div><div class="legende-text"><code>connected</code>: mindestens eine Verbindung steht</div></div><div class="legende-zeile"><div class="legende-ding"><code>CONNECTIVITY</code></div><div class="legende-text"><code>full</code>: Internet erreichbar · <code>limited</code>: nur das lokale Netz · <code>portal</code>: eine Anmeldeseite im Browser fehlt noch (Hotel, Zug) · <code>none</code>: kein Netz</div></div><div class="legende-zeile"><div class="legende-ding"><code>WIFI-HW</code> · <code>WIFI</code></div><div class="legende-text">WLAN-Hardware vorhanden und eingeschaltet · WLAN in NetworkManager erlaubt</div></div><div class="legende-zeile"><div class="legende-ding"><code>WWAN-HW</code> · <code>WWAN</code></div><div class="legende-text">dasselbe für Mobilfunk; <code>missing</code> heißt: keine Hardware</div></div><div class="legende-zeile"><div class="legende-ding"><code>METERED</code></div><div class="legende-text">ob die Verbindung nach Datenmenge abgerechnet wird; für die Prüfung unwichtig</div></div></div>
+<ul>
+<li><strong><code>connected</code> und <code>full</code>:</strong> <code>pc1</code> ist online und erreicht das Internet.</li>
+</ul>
+<p><strong>Praxis 2: die Geräte</strong> (erwartete Ausgabe)</p>
+<p><code>nmcli device</code> listet jede Karte mit ihrem Zustand und dem Profil, das gerade auf ihr liegt.</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nmcli device</span></span>
+<span class="t-zeile t-aus">DEVICE          TYPE      STATE                   CONNECTION</span>
+<span class="t-zeile t-aus">enp0s3          ethernet  connected               Wired connection 1</span>
+<span class="t-zeile t-aus">wlp2s0          wifi      connected               ZuhauseWLAN</span>
+<span class="t-zeile t-aus">lo              loopback  connected (externally)  lo</span>
+<span class="t-zeile t-aus">p2p-dev-wlp2s0  wifi-p2p  disconnected            --</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zustand</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>connected</code></div><div class="legende-text">NetworkManager hat das Gerät mit einem Profil verbunden</div></div><div class="legende-zeile"><div class="legende-ding"><code>connected (externally)</code></div><div class="legende-text">Gerät läuft, eingerichtet hat es aber jemand anders (bei <code>lo</code> der Kernel)</div></div><div class="legende-zeile"><div class="legende-ding"><code>disconnected</code></div><div class="legende-text">NetworkManager verwaltet es, gerade ohne Verbindung</div></div><div class="legende-zeile"><div class="legende-ding"><code>unmanaged</code></div><div class="legende-text">NetworkManager fasst es nicht an</div></div><div class="legende-zeile"><div class="legende-ding"><code>--</code> in <code>CONNECTION</code></div><div class="legende-text">kein Profil aktiv</div></div></div>
+<ul>
+<li><strong>Beide Karten von <code>pc1</code> stehen auf <code>connected</code>:</strong> NetworkManager verwaltet sie.</li>
+<li><strong>Auf dem Server <code>nas</code> stünde <code>enp0s3</code> auf <code>unmanaged</code>,</strong> weil die Karte dort in <code>/etc/network/interfaces</code> steht. So erkennst du, dass ein anderer Dienst zuständig ist (<a href="#welcher-dienst">Welcher Dienst</a>).</li>
+<li><strong><code>p2p-dev-wlp2s0</code>:</strong> gehört zur WLAN-Karte (WLAN-Direktverbindung zu Geräten); hier unwichtig.</li>
+</ul>
+<p><strong>Praxis 3: die Profile</strong> (erwartete Ausgabe)</p>
+<p><code>nmcli connection show</code> zeigt alle gespeicherten Profile, auch die, die gerade nicht aktiv sind.</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nmcli connection show</span></span>
+<span class="t-zeile t-aus">NAME                UUID                                  TYPE      DEVICE</span>
+<span class="t-zeile t-aus">Wired connection 1  2d8f6b1a-5c3e-4f7d-9a2b-8e1c0d4f6a3b  ethernet  enp0s3</span>
+<span class="t-zeile t-aus">ZuhauseWLAN         e7a1c3d5-2b4f-4a6c-9e8d-1f0a2b3c4d5e  wifi      wlp2s0</span>
+<span class="t-zeile t-aus">lo                  6c1b9a2e-4f3d-4c5b-8a7e-0d1f2e3c4b5a  loopback  lo</span>
+<span class="t-zeile t-aus">Hotel-Gast          91e4d0a2-7c6b-4b3a-8f1e-2d3c4b5a6f7e  wifi      --</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Spalte</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>NAME</code></div><div class="legende-text">Name des Profils; WLAN-Profile heißen wie das Netz, Kabelprofile etwa <code>Wired connection 1</code> (deutsch „Kabelgebundene Verbindung 1“) oder wie die Karte</div></div><div class="legende-zeile"><div class="legende-ding"><code>UUID</code></div><div class="legende-text">feste Kennung des Profils (Universally Unique Identifier)</div></div><div class="legende-zeile"><div class="legende-ding"><code>TYPE</code></div><div class="legende-text"><code>ethernet</code>, <code>wifi</code>, <code>loopback</code>, <code>gsm</code> (Mobilfunk), <code>bridge</code> …</div></div><div class="legende-zeile"><div class="legende-ding"><code>DEVICE</code></div><div class="legende-text">Gerät, auf dem es gerade läuft; <code>--</code> = gespeichert, aber nicht aktiv</div></div></div>
+<ul>
+<li><strong><code>Hotel-Gast</code> mit <code>--</code>:</strong> gespeichert, aber gerade nicht aktiv.</li>
+</ul>
+<p>Zum Nachschlagen, ohne eigenes Beispiel:</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli networking off</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Netz ganz ein und aus</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli agent</code> · <code>nmcli monitor</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Kennwortabfrage · Änderungen live verfolgen, etwa <code>nmcli monitor</code></div></div></div>
+<h3 id="wlan">Wie verbinde ich ein WLAN?</h3>
+<p>In der Grafik oben ist das ein neues Profil wie <code>Buero</code> für die WLAN-Karte <code>wlp2s0</code>.</p>
+<p>Mit <strong><code>nmcli device wifi</code></strong> suchst du <strong>Funknetze</strong> und verbindest dich mit einem davon. Dabei legt <code>nmcli</code> ein <strong>Profil</strong> an.</p>
+<p><code>pc1</code> ist unterwegs im Büro. Zuerst siehst du nach, welche Funknetze in Reichweite sind. Dann verbindest du dich mit einem davon und gibst das Kennwort mit an. Beim nächsten Besuch verbindet NetworkManager von selbst. Den Funk ganz abschalten — etwa im Flugzeug — geht mit <code>nmcli radio</code>.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli device wifi list</code></span></div><div class="befehl-text">Funknetze in Reichweite zeigen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli device wifi connect SSID password KENNWORT</code></span></div><div class="befehl-text">verbinden und Profil anlegen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli radio wifi off</code> · <code>nmcli radio wifi on</code></span></div><div class="befehl-text">Funk aus- bzw. einschalten, etwa im Flugzeug</div></div></div>
+<p><strong>Praxis: <code>pc1</code> im Büro</strong> (erwartete Ausgabe)</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nmcli device wifi list</span></span>
+<span class="t-zeile t-aus">IN-USE  BSSID              SSID        MODE   CHAN  RATE        SIGNAL  BARS  SECURITY</span>
+<span class="t-zeile t-aus">        A4:2B:B0:11:22:33  Buero       Infra  36    540 Mbit/s  82      ▂▄▆█  WPA2 WPA3</span>
+<span class="t-zeile t-aus">        C8:0E:14:44:55:66  Buero-Gast  Infra  44    270 Mbit/s  41      ▂▄__  WPA2</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nmcli device wifi connect Buero password 'Sonne-Mond-17'</span></span>
+<span class="t-zeile t-aus">Device 'wlp2s0' successfully activated with 'a3f09c21-6d7e-4b58-9c1d-2e3f4a5b6c7d'.</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Spalte</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>IN-USE</code></div><div class="legende-text"><code>*</code> beim Netz, mit dem du gerade verbunden bist</div></div><div class="legende-zeile"><div class="legende-ding"><code>BSSID</code> · <code>SSID</code></div><div class="legende-text">Hardwareadresse des Funkgeräts · Name des Netzes</div></div><div class="legende-zeile"><div class="legende-ding"><code>CHAN</code>, <code>RATE</code>, <code>SIGNAL</code>, <code>BARS</code></div><div class="legende-text">Kanal, Geschwindigkeit, Empfangsstärke in Prozent und als Balken</div></div><div class="legende-zeile"><div class="legende-ding"><code>SECURITY</code></div><div class="legende-text">Verschlüsselung</div></div></div>
+<ul>
+<li><strong><code>connect</code></strong> legt das Profil <code>Buero</code> an und aktiviert es.</li>
+<li><strong><code>successfully activated with '…'</code>:</strong> Die Zeichenkette ist die UUID des neuen Profils.</li>
+<li><strong>Das Kennwort steht in einfachen Anführungszeichen,</strong> damit die Shell nichts daran ändert.</li>
+<li><strong>Lässt du <code>password …</code> weg,</strong> fragt in der Oberfläche ein Fenster danach. In einer reinen Textkonsole gibst du es deshalb mit an.</li>
+<li><strong><code>nmcli radio wifi off</code> und <code>on</code></strong> melden bei Erfolg nichts.</li>
+</ul>
+<p>Zum Nachschlagen, ohne eigenes Beispiel:</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli device wifi connect SSID password KENNWORT hidden yes</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">Netz, das seinen Namen nicht aussendet</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli device wifi connect SSID password KENNWORT ifname wlp2s0</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">eine bestimmte WLAN-Karte nehmen, wenn es mehrere gibt</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli device wifi rescan</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">sofort neu suchen statt die letzte Liste zu zeigen</div></div></div>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Ein Kennwort auf der Befehlszeile landet in der <strong>Befehlsgeschichte</strong>.</p>
+</blockquote>
+<h3 id="verbindungen">Wie schalte ich Verbindungen?</h3>
+<p>In der Grafik oben ist das der gelbe Pfeil vom Profil zur Karte: <code>connection</code> schaltet das Profil, <code>device</code> die Karte.</p>
+<p>Ein gespeichertes <strong>Profil</strong> schaltest du mit seinem Namen, ein <strong>Gerät</strong> mit seinem Gerätenamen.</p>
+<p>Der Unterschied ist wichtig. <code>connection down</code> legt nur das eine Profil still; NetworkManager darf sich gleich mit einem anderen wieder verbinden. <code>device disconnect</code> klemmt dagegen den Hausanschluss ab: Diese Karte verbindet NetworkManager nicht mehr von selbst, bis du <code>nmcli device connect</code> tippst.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli connection up\|down NAME</code></span></div><div class="befehl-text">ein Profil: aktivieren oder trennen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli device connect\|disconnect GERÄT</code></span></div><div class="befehl-text">ein Gerät: mit dem passenden Profil verbinden oder trennen</div></div><div class="befehl-eintrag plus-zeile"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli connection delete NAME</code></span><span class="merker-plus">Plus</span></div><div class="befehl-text">ein Profil löschen, etwa <code>nmcli connection delete Hotel-Gast</code></div></div></div>
+<p><strong>Praxis: Profil und Gerät schalten</strong> (erwartete Ausgabe)</p>
+<p><code>pc1</code> trennt das Profil <code>Buero</code> und baut es wieder auf; danach wird die WLAN-Karte als Gerät getrennt.</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nmcli connection down Buero</span></span>
+<span class="t-zeile t-aus">Connection 'Buero' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nmcli connection up Buero</span></span>
+<span class="t-zeile t-aus">Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/5)</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nmcli device disconnect wlp2s0</span></span>
+<span class="t-zeile t-aus">Device 'wlp2s0' successfully disconnected.</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">nmcli device connect wlp2s0</span></span>
+<span class="t-zeile t-aus">Device 'wlp2s0' successfully activated with 'a3f09c21-6d7e-4b58-9c1d-2e3f4a5b6c7d'.</span></code></pre></div>
+<ul>
+<li><strong><code>successfully deactivated</code> · <code>activated</code> · <code>disconnected</code>:</strong> Jeder Schritt hat geklappt.</li>
+<li><strong><code>D-Bus active path …</code>:</strong> kannst du übergehen; er zählt nur die Aufbauten mit.</li>
+<li><strong>Dieselbe UUID wie bei <code>wifi connect</code>:</strong> Sie bleibt für ein Profil immer gleich. Statt des Namens geht auch sie.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Ein Name mit Leerzeichen gehört in Anführungszeichen: <code>nmcli connection down "Wired connection 1"</code>.</p>
+</blockquote>
+<h3 id="fest-einstellen">Wie stelle ich Ethernet fest ein?</h3>
+<p>In der Grafik oben ist das ein Profil im grünen Kasten, dessen feste Angaben über den gelben Pfeil an die Karte gehen; im Beispiel ist es das Profil <code>enp0s3</code> auf <code>rocky1</code>.</p>
+<p>Ein neues Kabelprofil holt seine Angaben per <strong>DHCP</strong>. Für eine feste Adresse änderst du das Profil mit <strong><code>nmcli connection modify</code></strong> und aktivierst es neu.</p>
+<p>Die Einstellungen eines Profils heißen <strong>Eigenschaften</strong>; die für IPv4 heißen nach dem Muster <code>ipv4.…</code>. <code>modify</code> ändert nur das gespeicherte Profil — am laufenden Netz ändert sich dabei nichts. Wirksam wird es erst, wenn du das Profil mit <code>up</code> neu aktivierst. Ab dann gilt es dauerhaft, auch nach dem Neustart.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli connection modify NAME EIGENSCHAFT WERT …</code></span></div><div class="befehl-text">gespeichertes Profil ändern</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>nmcli connection up NAME</code></span></div><div class="befehl-text">geändertes Profil übernehmen</div></div></div>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag im Profil</div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>ipv4.method manual</code></span></div><div class="befehl-text">feste Angaben statt DHCP</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>ipv4.method auto</code></span></div><div class="befehl-text">zurück zu DHCP</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>ipv4.addresses</code></span></div><div class="befehl-text">Adresse mit Präfixlänge; <strong>Mehrzahl</strong>, mehrere mit Komma erlaubt</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>ipv4.gateway</code></span></div><div class="befehl-text">Gateway; <strong>Einzahl</strong>, es gibt nur eines</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>ipv4.dns</code></span></div><div class="befehl-text">DNS-Server; mehrere mit Komma getrennt</div></div></div>
+<p><strong>Praxis: <code>rocky1</code> bekommt eine feste Adresse</strong> (erwartete Ausgabe)</p>
+<p>Der Lehrbuch-Server <code>rocky1</code> (Rocky Linux) mit dem Kabelprofil <code>enp0s3</code> soll fest <code>192.168.1.40</code> bekommen. Den Profilnamen liest du vorher in der Spalte <code>NAME</code> von <code>nmcli connection show</code> ab.</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo nmcli connection modify enp0s3 ipv4.method manual ipv4.addresses 192.168.1.40/24 ipv4.gateway 192.168.1.1 ipv4.dns 192.168.1.1</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo nmcli connection up enp0s3</span></span>
+<span class="t-zeile t-aus">Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/2)</span></code></pre></div>
+<ul>
+<li><strong><code>modify</code></strong> meldet nichts.</li>
+<li><strong><code>up</code></strong> meldet <code>Connection successfully activated</code>. Ab jetzt gilt das Profil.</li>
+<li><strong>Prüfen:</strong> <code>ip address show enp0s3</code> zeigt jetzt <code>192.168.1.40/24</code>.</li>
+<li><strong>Zurück zu DHCP:</strong> <code>ipv4.method auto</code>. Die festen Angaben leerst du dabei mit <code>ipv4.addresses "" ipv4.gateway ""</code> — sonst bleibt die feste Adresse zusätzlich bestehen.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle beim festen Einstellen.</p>
+<ul>
+<li><strong>Nach <code>modify</code> erwartest du die neue Adresse — sie kommt aber erst mit <code>nmcli connection up NAME</code>.</strong></li>
+<li><strong>Über SSH</strong> verlierst du die Verbindung, wenn du das Profil der Karte umstellst, über die du gerade arbeitest. Solche Änderungen am besten an der Konsole oder in einer VM üben.</li>
+</ul>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Wer darf was?</p>
+<ul>
+<li><strong>Am eigenen Laptop</strong> darfst du als angemeldeter Benutzer meist ohne <code>sudo</code> Verbindungen schalten und WLANs verbinden. Die Arbeit mit root-Rechten erledigt der Dienst.</li>
+<li><strong>Profile für alle ändern</strong> oder <strong>über SSH</strong> (die Fernanmeldung über das Netz, Lernziel 110.3) arbeiten braucht in der Regel <code>sudo</code>. Sonst lehnt <code>nmcli</code> mit einer Meldung über fehlende Rechte ab.</li>
+</ul>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="grafische-clients-ergaenzung">Grafische Clients <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Client</span><span>Desktop</span></div><div class="legende-zeile"><div class="legende-ding"><code>nm-applet</code></div><div class="legende-text">GNOME, Xfce</div></div><div class="legende-zeile"><div class="legende-ding"><code>plasma-nm</code></div><div class="legende-text">KDE</div></div></div>
+<p>Beide sitzen als Symbol in der Leiste.</p>
+</section><h2 id="networkd" class="kapitel"><span class="tag" aria-hidden="true">08</span><span class="kapitel-text">Dienst C: systemd-networkd auf dem Cloud-Server — <code>.network</code>-Dateien</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritte ② und ③ im <a href="#gesamtbild">Gesamtbild</a>, mit dem Netzwerkdienst von systemd. Das Lernziel verlangt hier nur <strong>Kenntnis</strong>: wissen, was er ist und wo seine Dateien liegen.</p>
+<p>Ein Cloud-Server startet aus einem fertigen Abbild, ohne Oberfläche und ohne Menschen davor. Seine Karte soll trotzdem beim Start ihre Adresse bekommen.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 280" role="img" aria-label="systemd-networkd auf vm1, Schritte 2 und 3. Links die Datei 20-kabel.network mit [Match] Name=ens3 und [Network] Address=192.168.1.50/24 und Gateway=192.168.1.1. systemd-networkd liest sie, bleibt wach und setzt die Angaben an der Karte ens3 von vm1. Unten die Rangfolge der Verzeichnisse: /etc/systemd/network vor /run/systemd/network vor /usr/lib/systemd/network; nach Änderungen sudo networkctl reload, prüfen mit networkctl.">
+<defs><marker id="pf1092f" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">②③ systemd-networkd auf vm1: eine Datei je Karte</text>
+<rect x="20" y="34" width="250" height="148" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="145" y="56" font-family="monospace" font-weight="700">20-kabel.network</text>
+<text x="145" y="80" font-family="monospace" font-size="11">[Match]</text>
+<text x="145" y="100" font-family="monospace" font-size="11">Name=ens3</text>
+<text x="145" y="120" font-family="monospace" font-size="11">[Network]</text>
+<text x="145" y="140" font-family="monospace" font-size="11">Address=192.168.1.50/24</text>
+<text x="145" y="160" font-family="monospace" font-size="11">Gateway=192.168.1.1</text>
+<rect x="305" y="80" width="175" height="50" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5"/>
+<text x="392" y="102" font-weight="700">systemd-networkd</text>
+<text x="392" y="120" font-size="10.5" fill="#C4CAD9">liest, bleibt wach</text>
+<rect x="515" y="80" width="145" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="587" y="102" font-weight="700">vm1 · ens3</text>
+<text x="587" y="120" font-family="monospace" font-size="11" fill="#C9A24B">192.168.1.50/24</text>
+<rect x="20" y="200" width="640" height="62" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="340" y="224" font-family="monospace" font-size="10.5">/etc/systemd/network/  vor  /run/systemd/network/  vor  /usr/lib/systemd/network/</text>
+<text x="340" y="248" font-size="11" fill="#C4CAD9">nach jeder Änderung: sudo networkctl reload · prüfen: networkctl zeigt configured</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="270" y1="105" x2="301" y2="105" stroke="#C4CAD9" marker-end="url(#pf1092f)"/>
+<line x1="480" y1="105" x2="511" y2="105" stroke="#C9A24B" marker-end="url(#pf1092f)"/>
+</g>
+</svg>
+<figcaption>systemd-networkd (Schritte ② und ③): grün Datei und Dienst, gelb der Pfeil zur Karte; unten, welches Verzeichnis gewinnt.</figcaption>
+</figure>
+
+<p><strong>systemd-networkd</strong> ist der schlanke Netzwerkdienst von systemd, ohne Oberfläche. Er richtet Schnittstellen nach Dateien mit der Endung <strong><code>.network</code></strong> ein — vor allem auf Servern, in Containern und Cloud-Systemen.</p>
+<p>Eine <code>.network</code>-Datei hat zwei Abschnitte: <strong><code>[Match]</code></strong> sagt, für welche Schnittstelle sie gilt, <strong><code>[Network]</code></strong>, was eingestellt wird. Du legst die Datei als root an. Den Rest erledigt der Dienst, sobald er läuft. Liegen mehrere Dateien bereit, entscheiden Verzeichnis und Dateiname, welche gilt. Der verwandte Dienst <strong>systemd-resolved</strong> kümmert sich um Namen (<a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#resolved">109.4</a>).</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wie sieht eine <code>.network</code>-Datei aus? — <a href="#networkd-datei">Datei</a></li>
+<li>Wie übernehme ich die Datei? — <a href="#networkd-uebernehmen">übernehmen</a></li>
+<li>Welche Datei gilt, wenn es mehrere gibt? — <a href="#networkd-verzeichnisse">Verzeichnisse</a></li>
+</ul>
+<h3 id="networkd-datei">Wie sieht eine <code>.network</code>-Datei aus?</h3>
+<p>In der Grafik oben ist das die grüne Datei links. Die Dateien enden auf <code>.network</code>, etwa <code>20-kabel.network</code>.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/systemd/network/*.network</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>[Match]</code></span></div><div class="befehl-text">Abschnitt: für welche Schnittstelle die Datei gilt</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>Name=</code></span></div><div class="befehl-text">Name der Schnittstelle</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>[Network]</code></span></div><div class="befehl-text">Abschnitt: was eingestellt wird</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>Address=</code></span></div><div class="befehl-text">feste Adresse mit Präfixlänge</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>Gateway=</code></span></div><div class="befehl-text">Gateway</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>DNS=</code></span></div><div class="befehl-text">DNS-Server, etwa <code>DNS=192.168.1.1</code></div></div></div>
+<p><strong>Praxis 1: feste Adresse</strong></p>
+<p>Auf dem Cloud-Server <code>vm1</code> heißt die Karte <code>ens3</code>. So sähe seine Datei aus:</p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/systemd/network/20-kabel.network — feste Adresse</span></div><pre><code class="language-ini">[Match]
+Name=ens3
+
+[Network]
+Address=192.168.1.50/24
+Gateway=192.168.1.1
+</code></pre></div>
+<ul>
+<li><strong><code>[Match]</code> mit <code>Name=ens3</code>:</strong> Die Datei gilt für <code>ens3</code>.</li>
+<li><strong><code>[Network]</code> mit <code>Address=</code> und <code>Gateway=</code>:</strong> die festen Angaben.</li>
+</ul>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/systemd/network/*.network</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>DHCP=yes</code></span></div><div class="befehl-text">Adresse per DHCP holen, für IPv4 und IPv6</div></div></div>
+<p><strong>Praxis 2: dieselbe Karte per DHCP</strong></p>
+<div class="codewrap"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">/etc/systemd/network/20-kabel.network — per DHCP</span></div><pre><code class="language-ini">[Match]
+Name=ens3
+
+[Network]
+DHCP=yes
+</code></pre></div>
+<ul>
+<li><strong><code>DHCP=yes</code></strong> ersetzt die festen Angaben.</li>
+</ul>
+<h3 id="networkd-uebernehmen">Wie übernehme ich die Datei?</h3>
+<p>In der Grafik oben ist das der Weg von der Datei über den Dienst zur Karte.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>systemctl enable --now systemd-networkd</code></span></div><div class="befehl-text">Dienst einschalten und gleich starten</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>networkctl reload</code></span></div><div class="befehl-text">geänderte Dateien neu lesen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>networkctl</code></span></div><div class="befehl-text">Karten zeigen; <code>configured</code> in der Spalte <code>SETUP</code> heißt: gehört ihm</div></div></div>
+<p>Die Handgriffe:</p>
+<ol>
+<li>Die Datei als root in <code>/etc/systemd/network/</code> anlegen.</li>
+<li>Läuft der Dienst noch nicht: <code>sudo systemctl enable --now systemd-networkd</code>.</li>
+<li>Nach jeder Änderung: <code>sudo networkctl reload</code>.</li>
+<li>Prüfen: <code>networkctl</code> zeigt bei der Karte in der Spalte <code>SETUP</code> den Wert <code>configured</code>.</li>
+</ol>
+<h3 id="networkd-verzeichnisse">Welche Datei gilt, wenn es mehrere gibt?</h3>
+<p>In der Grafik oben ist das die Rangfolge im gestrichelten Kasten unten.</p>
+<p><strong>Wo die Dateien liegen:</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Verzeichnis</th>
+<th>wer schreibt dorthin</th>
+<th>Rang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/systemd/network/</code></td>
+<td>du, der Admin</td>
+<td>1 — gewinnt</td>
+</tr>
+<tr>
+<td><code>/run/systemd/network/</code></td>
+<td>Programme zur Laufzeit, weg nach dem Neustart</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>/usr/lib/systemd/network/</code></td>
+<td>Pakete der Distribution</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Gleicher Dateiname in mehreren Verzeichnissen:</strong> Es gilt die aus <code>/etc</code>. Fehlt sie dort, die aus <code>/run</code>, sonst die aus <code>/usr/lib</code>.</li>
+<li><strong>Eine Vorgabe aus einem Paket überschreiben:</strong> In <code>/etc/systemd/network/</code> eine Datei mit demselben Namen anlegen. Die Vorgabe selbst bleibt unverändert.</li>
+<li><strong>Reihenfolge:</strong> Alle Dateien werden nach dem Namen sortiert gelesen. Deshalb beginnen die Namen oft mit einer Zahl.</li>
+</ul>
+<blockquote class="box box--merksatz" data-marke="MERKSATZ"><p>systemd-networkd: <code>*.network</code> in <code>/etc/systemd/network/</code> (gewinnt vor <code>/run/…</code> und <code>/usr/lib/…</code>), <code>[Match] Name=</code>, <code>[Network] Address=</code>/<code>Gateway=</code> oder <code>DHCP=yes</code>.</p>
+</blockquote>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei systemd-networkd.</p>
+<ul>
+<li><strong>Passen mehrere Dateien auf eine Schnittstelle, gilt nur die erste</strong> in der Sortierung.</li>
+<li><strong>Auf Debian ist der Dienst meist abgeschaltet.</strong></li>
+<li><strong>Steht die Karte schon bei einem anderen Dienst</strong> — in <code>/etc/network/interfaces</code> oder bei NetworkManager —, nimmst du sie dort heraus. Sonst streiten zwei Hausverwalter um einen Hausanschluss.</li>
+<li><strong>Dateien anlegen und Dienst starten nur als root</strong> (<code>sudo</code>).</li>
+</ul>
+</blockquote>
+
+<section class="erg-stoff erg-abschnitt"><h3 id="mehr-in-network-dateien-ergaenzung">Mehr in <code>.network</code>-Dateien <span class="merker-erg">Ergänzung</span></h3>
+<div class="legende"><div class="legende-kopf"><span>Eintrag / Aufruf</span><span>Bedeutung</span></div><div class="legende-zeile"><div class="legende-ding"><code>MACAddress=52:54:00:12:34:56</code></div><div class="legende-text">in <code>[Match]</code>: Karte an der MAC-Adresse erkennen</div></div><div class="legende-zeile"><div class="legende-ding"><code>Name=en*</code></div><div class="legende-text">Muster: alle Ethernet-Karten</div></div><div class="legende-zeile"><div class="legende-ding"><code>DHCP=ipv4</code> · <code>DHCP=ipv6</code></div><div class="legende-text">nur eine Version per DHCP</div></div><div class="legende-zeile"><div class="legende-ding"><code>*.netdev</code></div><div class="legende-text">legt virtuelle Geräte an, etwa eine Brücke</div></div><div class="legende-zeile"><div class="legende-ding"><code>*.link</code></div><div class="legende-text">setzt Eigenschaften der Hardware</div></div><div class="legende-zeile"><div class="legende-ding"><code>wpa_passphrase ZuhauseWLAN \| sudo tee /etc/wpa_supplicant/wpa_supplicant-wlp2s0.conf</code></div><div class="legende-text">WLAN mit Kennwort: fragt das Kennwort ab und speichert es für <code>wpa_supplicant</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>sudo systemctl enable --now wpa_supplicant@wlp2s0.service</code></div><div class="legende-text">startet <code>wpa_supplicant</code> für diese Karte; die Unit ist eine Vorlage, der Teil hinter <code>@</code> wählt Karte und Datei</div></div></div>
+</section><h2 id="hostname" class="kapitel"><span class="tag" aria-hidden="true">09</span><span class="kapitel-text">Für alle Dienste gleich: der Rechnername</span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ④ im <a href="#gesamtbild">Gesamtbild</a>: das Namensschild am Haus. Es hängt nicht vom Netzwerkdienst ab — ob ifupdown, NetworkManager oder systemd-networkd, der Name kommt immer aus <code>/etc/hostname</code>.</p>
+<p>Du arbeitest in drei Terminals auf drei Rechnern und tippst im falschen. Oder du hast den Rechner umbenannt, und nach dem Neustart heißt er wieder wie vorher.</p>
+<figure class="schema">
+<svg viewBox="0 0 680 275" role="img" aria-label="Der Rechnername, Schritt 4. Die Datei /etc/hostname enthält pc1. systemd liest sie beim Start und setzt den laufenden Namen, den etwa der Prompt anna@pc1 zeigt. sudo hostnamectl set-hostname pc2 setzt beides: die Datei und den laufenden Namen, sofort und dauerhaft. sudo hostname testrechner setzt nur den laufenden Namen, bis zum Neustart. Nach dem Neustart gilt wieder die Datei.">
+<defs><marker id="pf1092g" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">④ Der Rechnername: eine Datei und ein laufender Name</text>
+<rect x="20" y="40" width="180" height="54" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="110" y="62" font-family="monospace" font-weight="700">/etc/hostname</text>
+<text x="110" y="82" font-family="monospace" font-size="11">pc1</text>
+<rect x="250" y="40" width="170" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="335" y="62" font-weight="700">systemd</text>
+<text x="335" y="82" font-size="11" fill="#C4CAD9">beim Start</text>
+<rect x="470" y="40" width="190" height="54" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+<text x="565" y="62" font-weight="700">laufender Name</text>
+<text x="565" y="82" font-family="monospace" font-size="11">Prompt anna@pc1</text>
+<text x="223" y="58" font-size="10" fill="#C4CAD9">liest</text>
+<text x="443" y="58" font-size="10" fill="#C4CAD9">setzt</text>
+<rect x="20" y="145" width="320" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="180" y="167" font-family="monospace" font-size="10.5">sudo hostnamectl set-hostname pc2</text>
+<text x="180" y="187" font-size="11" fill="#C4CAD9">sofort und dauerhaft</text>
+<rect x="470" y="145" width="190" height="54" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="565" y="167" font-family="monospace" font-size="10">sudo hostname testrechner</text>
+<text x="565" y="187" font-size="11" fill="#C4CAD9">nur bis zum Neustart</text>
+<text x="340" y="232" font-size="10.5" fill="#C4CAD9">Nach dem Neustart gilt wieder /etc/hostname · die Zeile 127.0.1.1 in /etc/hosts mit anpassen</text>
+<text x="340" y="254" font-size="10.5" fill="#C4CAD9">Arten: static (die Datei) · pretty (frei, für Menschen) · transient (zur Laufzeit)</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="200" y1="67" x2="246" y2="67" stroke="#C4CAD9" marker-end="url(#pf1092g)"/>
+<line x1="420" y1="67" x2="466" y2="67" stroke="#C9A24B" marker-end="url(#pf1092g)"/>
+<line x1="110" y1="145" x2="110" y2="98" stroke="#C9A24B" marker-end="url(#pf1092g)"/>
+<path d="M340 172 L445 172 L445 85 L466 85" stroke="#C9A24B" marker-end="url(#pf1092g)"/>
+<line x1="565" y1="145" x2="565" y2="98" stroke="#C9A24B" stroke-dasharray="5 4" marker-end="url(#pf1092g)"/>
+</g>
+</svg>
+<figcaption>Der Rechnername (Schritt ④): Gelb wie im Gesamtbild ist, was eingestellt wird. <code>hostnamectl set-hostname</code> setzt Datei und laufenden Namen, <code>hostname NAME</code> nur den laufenden.</figcaption>
+</figure>
+
+<p>Der <strong>Rechnername</strong> ist das Namensschild am Haus. Er steht im Prompt (<code>anna@pc1</code>), in jeder Zeile der Protokolle und in der Geräteliste vieler Router — so weißt du, auf welchem Rechner du tippst.</p>
+<p>Der feste Name steht in <strong><code>/etc/hostname</code></strong>; beim Start setzt systemd ihn als Rechnernamen. Ansehen und dauerhaft ändern kannst du ihn mit <strong><code>hostnamectl</code></strong>. Der alte Befehl <strong><code>hostname</code></strong> zeigt den Namen und setzt ihn nur bis zum Neustart. <code>hostnamectl</code> kennt außerdem drei Arten von Namen: den festen, einen hübschen für Menschen und einen vorläufigen zur Laufzeit.</p>
+<p>Das Kapitel beantwortet drei Fragen:</p>
+<ul>
+<li>Wie sehe ich den Namen? — <a href="#hostname-ansehen">ansehen</a></li>
+<li>Wie ändere ich ihn dauerhaft? — <a href="#hostname-aendern">dauerhaft</a></li>
+<li>Wie ändere ich ihn nur bis zum Neustart? — <a href="#hostname-fluechtig">bis zum Neustart</a></li>
+</ul>
+<h3 id="hostname-ansehen">Wie sehe ich den Namen?</h3>
+<p>In der Grafik oben sind das die Datei links und der laufende Name rechts.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>cat /etc/hostname</code></span></div><div class="befehl-text">die Datei zeigen: eine Zeile, der feste Name; systemd setzt ihn beim Start</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>hostname</code></span></div><div class="befehl-text">den aktuellen Namen zeigen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>hostnamectl</code></span></div><div class="befehl-text">Zustand zeigen; dasselbe wie <code>hostnamectl status</code></div></div></div>
+<p><strong>Praxis 1: den Namen ansehen</strong></p>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/hostname</span></span>
+<span class="t-zeile t-aus">pc1</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">hostname</span></span>
+<span class="t-zeile t-aus">pc1</span></code></pre></div>
+<ul>
+<li><strong><code>/etc/hostname</code></strong> enthält nur den Namen.</li>
+<li><strong><code>hostname</code></strong> zeigt den Namen, den der Rechner gerade hat.</li>
+</ul>
+<p><strong>Praxis 2: den Zustand mit <code>hostnamectl</code></strong> (erwartete Ausgabe, gekürzt; das Sinnbild hinter <code>laptop</code> ist weggelassen).</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">hostnamectl</span></span>
+<span class="t-zeile t-aus"> Static hostname: pc1</span>
+<span class="t-zeile t-aus">       Icon name: computer-laptop</span>
+<span class="t-zeile t-aus">         Chassis: laptop</span>
+<span class="t-zeile t-aus">      Machine ID: 4c2f8e1a9b7d4e6f8a1b2c3d4e5f6a7b</span>
+<span class="t-zeile t-aus">         Boot ID: 9e8d7c6b5a4f4e3d8c2b1a0f9e8d7c6b</span>
+<span class="t-zeile t-aus">Operating System: Debian GNU/Linux 13 (trixie)</span>
+<span class="t-zeile t-aus">          Kernel: Linux 6.12.57+deb13-amd64</span>
+<span class="t-zeile t-aus">    Architecture: x86-64</span>
+<span class="t-zeile t-aus">…</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>Static hostname</code></div><div class="legende-text">der feste Name aus <code>/etc/hostname</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>Icon name</code>, <code>Chassis</code></div><div class="legende-text">Art des Geräts (Laptop, Desktop, Server, VM)</div></div><div class="legende-zeile"><div class="legende-ding"><code>Machine ID</code> · <code>Boot ID</code></div><div class="legende-text">Kennung der Installation · Kennung dieses Starts</div></div><div class="legende-zeile"><div class="legende-ding"><code>Operating System</code>, <code>Kernel</code>, <code>Architecture</code></div><div class="legende-text">System, Kernelversion, Prozessorart</div></div></div>
+<ul>
+<li><strong>Nur <code>Static hostname</code>:</strong> Pretty- und Laufzeit-Name weichen nicht ab. Sonst stünden sie als eigene Zeilen darunter.</li>
+</ul>
+<h3 id="hostname-aendern">Wie ändere ich ihn dauerhaft?</h3>
+<p>In der Grafik oben ist das <code>hostnamectl set-hostname</code> mit seinen zwei gelben Pfeilen: Datei und laufender Name.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>hostnamectl set-hostname NAME</code></span></div><div class="befehl-text">Namen sofort <strong>und</strong> dauerhaft setzen; schreibt <code>/etc/hostname</code></div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>hostnamectl --static\|--pretty\|--transient set-hostname NAME</code></span></div><div class="befehl-text">nur diese eine Art von Namen setzen</div></div></div>
+<p><code>hostnamectl</code> kennt drei Arten von Namen:</p>
+<div class="legende"><div class="legende-kopf"><span>Art</span><span>was ist das?</span></div><div class="legende-zeile"><div class="legende-ding"><strong>static</strong></div><div class="legende-text">der feste Name; nur Kleinbuchstaben, Ziffern und <code>-</code> empfohlen, höchstens 64 Zeichen; steht in <code>/etc/hostname</code>, etwa <code>pc1</code></div></div><div class="legende-zeile"><div class="legende-ding"><strong>pretty</strong></div><div class="legende-text">frei formuliert, mit Leerzeichen und Sonderzeichen, für Menschen; steht in <code>/etc/machine-info</code>, etwa <code>Annas Laptop</code></div></div><div class="legende-zeile"><div class="legende-ding"><strong>transient</strong></div><div class="legende-text">Name zur Laufzeit, etwa von DHCP, wenn kein fester gesetzt ist; nur im laufenden Kernel, bis zum Neustart, etwa <code>testrechner</code></div></div></div>
+<p><strong>Praxis: den Namen dauerhaft ändern</strong> (erwartete Ausgabe)</p>
+<p><code>pc1</code> bekommt den festen Namen <code>pc2</code> und dazu einen frei formulierten Namen für Menschen.</p>
+<!--erwartet-->
+
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo hostnamectl set-hostname pc2</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/hostname</span></span>
+<span class="t-zeile t-aus">pc2</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo hostnamectl --pretty set-hostname &quot;Annas Laptop&quot;</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">hostnamectl | head -n 2</span></span>
+<span class="t-zeile t-aus"> Static hostname: pc2</span>
+<span class="t-zeile t-aus"> Pretty hostname: Annas Laptop</span></code></pre></div>
+<ul>
+<li><strong><code>set-hostname</code> meldet bei Erfolg nichts.</strong></li>
+<li><strong><code>/etc/hostname</code> zeigt jetzt <code>pc2</code>.</strong></li>
+<li><strong><code>Pretty hostname: Annas Laptop</code>:</strong> in Anführungszeichen, weil der Name ein Leerzeichen enthält. <code>/etc/hostname</code> bleibt davon unberührt.</li>
+<li><strong>Prüfen:</strong> <code>hostname</code> und <code>cat /etc/hostname</code>.</li>
+</ul>
+<p>Danach passt du die Zeile <code>127.0.1.1 pc1</code> in <code>/etc/hosts</code> an (<a href="#namen">Namen</a>):</p>
+<ol>
+<li><code>sudo vi /etc/hosts</code> öffnen.</li>
+<li>In dieser Zeile <code>pc1</code> durch den neuen Namen ersetzen und speichern.</li>
+<li>Prüfen: <code>grep 127.0.1.1 /etc/hosts</code>.</li>
+</ol>
+<h3 id="hostname-fluechtig">Wie ändere ich ihn nur bis zum Neustart?</h3>
+<p>In der Grafik oben ist das <code>hostname NAME</code> rechts unten: Es ändert nur den laufenden Namen.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>hostname NAME</code></span></div><div class="befehl-text">Namen setzen, nur bis zum Neustart</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">sudo hostname testrechner</span></span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">hostname</span></span>
+<span class="t-zeile t-aus">testrechner</span>
+<span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/hostname</span></span>
+<span class="t-zeile t-aus">pc1</span></code></pre></div>
+<!--lab sudo hostname pc1 2>/dev/null-->
+
+<ul>
+<li><strong><code>hostname</code> meldet <code>testrechner</code>, <code>/etc/hostname</code> noch <code>pc1</code>:</strong> Nur der laufende Name hat sich geändert.</li>
+<li><strong>Das ist der transient-Name.</strong> <code>hostnamectl</code> zeigt ihn jetzt als Zeile <code>Transient hostname</code>.</li>
+<li><strong>Zurück:</strong> Nach einem Neustart gilt wieder die Datei. Vorher stellt <code>sudo hostname pc1</code> den alten Namen zurück.</li>
+</ul>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle beim Rechnernamen.</p>
+<ul>
+<li><strong>Dauerhaft ändert den Namen nur <code>hostnamectl set-hostname</code></strong> (oder du bearbeitest <code>/etc/hostname</code> selbst). <code>hostname NAME</code> ist nach dem Neustart vergessen.</li>
+<li><strong><code>set-hostname</code> ohne Option</strong> setzt alle drei Arten. Ein bisher gesetzter pretty-Name verschwindet dabei.</li>
+<li><strong>Der Prompt zeigt weiter <code>anna@pc1</code>.</strong> Die Shell hat sich den Namen beim Start gemerkt. Erst ein neues Terminal zeigt den neuen.</li>
+<li><strong><code>/etc/hosts</code> nicht angepasst:</strong> Dann meldet etwa <code>sudo</code>, es finde den eigenen Namen nicht.</li>
+<li><strong>Setzen nur als root</strong> (<code>sudo</code>).</li>
+</ul>
+</blockquote>
+<h2 id="namen" class="kapitel"><span class="tag" aria-hidden="true">10</span><span class="kapitel-text">Für alle Dienste gleich: Namen anderer Rechner — <code>/etc/hosts</code>, <code>/etc/nsswitch.conf</code>, <code>/etc/resolv.conf</code></span></h2>
+<p><strong>Wo wir stehen.</strong> Schritt ⑤ im <a href="#gesamtbild">Gesamtbild</a>: Wie findet <code>pc1</code> zu einem Namen wie <code>nas</code> die Adresse? Hier stehen die drei Dateien im Überblick; alle Feinheiten und die Werkzeuge zum Prüfen bringt <a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#gesamtbild">109.4</a>.</p>
+<p><code>ping nas</code> meldet, der Name sei unbekannt, obwohl <code>ping 192.168.1.30</code> geht. Wo sucht der Rechner eigentlich nach Namen?</p>
+<figure class="schema">
+<svg viewBox="0 0 680 275" role="img" aria-label="Namen anderer Rechner, Schritt 5. Ein Programm auf pc1, etwa ping nas, liest zuerst /etc/nsswitch.conf mit der Zeile hosts: files dns. Erst sucht es in /etc/hosts, wo 192.168.1.30 nas.zuhause.lan nas steht. Findet es dort nichts, liest es in /etc/resolv.conf den DNS-Server, nameserver 192.168.1.1, und fragt ihn. Die Datei resolv.conf schreibt oft der Netzwerkdienst.">
+<defs><marker id="pf1092h" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C4CAD9"/></marker></defs>
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#E8EDF5">
+<text x="340" y="20" font-size="11" fill="#C4CAD9">⑤ Wo ein Programm auf pc1 die Adresse zu einem Namen findet</text>
+<rect x="20" y="90" width="130" height="50" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="85" y="112" font-weight="700">Programm</text>
+<text x="85" y="130" font-family="monospace" font-size="10.5">etwa ping nas</text>
+<rect x="180" y="90" width="175" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="267" y="112" font-family="monospace" font-size="11" font-weight="700">/etc/nsswitch.conf</text>
+<text x="267" y="130" font-family="monospace" font-size="11">hosts: files dns</text>
+<rect x="400" y="36" width="260" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="530" y="58" font-family="monospace" font-weight="700">/etc/hosts</text>
+<text x="530" y="76" font-family="monospace" font-size="10">192.168.1.30 nas.zuhause.lan nas</text>
+<rect x="400" y="136" width="260" height="50" rx="6" fill="none" stroke="#E9AE93" stroke-width="1.5"/>
+<text x="530" y="158" font-family="monospace" font-weight="700">/etc/resolv.conf</text>
+<text x="530" y="176" font-family="monospace" font-size="11">nameserver 192.168.1.1</text>
+<rect x="400" y="216" width="260" height="40" rx="6" fill="none" stroke="#C4CAD9" stroke-width="1.5"/>
+<text x="530" y="241" font-size="11">DNS-Server · Router 192.168.1.1</text>
+<text x="366" y="52" font-size="10" fill="#C4CAD9">erst</text>
+<text x="392" y="118" font-size="10" fill="#C4CAD9">dann</text>
+<text x="570" y="204" font-size="10" fill="#C4CAD9">fragt</text>
+<rect x="20" y="205" width="330" height="46" rx="6" fill="none" stroke="#7FC8A9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="185" y="225" font-size="11" font-weight="700">Netzwerkdienst</text>
+<text x="185" y="242" font-size="10.5" fill="#C4CAD9">schreibt den DNS-Server oft nach resolv.conf</text>
+</g>
+<g stroke-width="2" fill="none">
+<line x1="150" y1="115" x2="176" y2="115" stroke="#C4CAD9" marker-end="url(#pf1092h)"/>
+<path d="M355 105 L378 105 L378 61 L396 61" stroke="#C4CAD9" marker-end="url(#pf1092h)"/>
+<path d="M355 125 L378 125 L378 161 L396 161" stroke="#C4CAD9" marker-end="url(#pf1092h)"/>
+<line x1="530" y1="186" x2="530" y2="212" stroke="#C4CAD9" marker-end="url(#pf1092h)"/>
+<line x1="350" y1="215" x2="396" y2="180" stroke="#C9A24B" stroke-dasharray="5 4" marker-end="url(#pf1092h)"/>
+</g>
+</svg>
+<figcaption>Namen anderer Rechner (Schritt ⑤): Orange wie im Gesamtbild sind die Dateien, in denen Programme Namen nachschlagen; erst die eigene Liste, dann der DNS-Server. Alle Feinheiten in 109.4.</figcaption>
+</figure>
+
+<p>Drei Dateien bestimmen, wie ein Programm zu einem Namen die Adresse findet. <strong><code>/etc/nsswitch.conf</code></strong> sagt, wo gesucht wird; <strong><code>/etc/hosts</code></strong> ist die eigene Liste; <strong><code>/etc/resolv.conf</code></strong> nennt den DNS-Server.</p>
+<p>Ein Programm, das einen Namen sucht, schaut zuerst in <code>/etc/nsswitch.conf</code>, wo es suchen soll. Steht dort <code>files</code>, liest es <code>/etc/hosts</code>, die eigene Liste. Steht dort <code>dns</code>, fragt es den DNS-Server aus <code>/etc/resolv.conf</code>. Eine eigene Liste neben DNS braucht man, weil kein DNS-Server im Internet deinen <code>nas</code> kennt. Und die eigene Liste geht auch ohne Netz.</p>
+<p>Das Kapitel beantwortet vier Fragen:</p>
+<ul>
+<li>In welcher Reihenfolge wird gesucht? — <a href="#namen-reihenfolge">Reihenfolge</a></li>
+<li>Was steht in der eigenen Liste? — <a href="#namen-hosts">eigene Liste</a></li>
+<li>Welcher DNS-Server wird gefragt? — <a href="#namen-resolv">DNS-Server</a></li>
+<li>Wie trage ich einen Namen ein? — <a href="#namen-eintragen">eintragen</a></li>
+</ul>
+<h3 id="namen-reihenfolge">In welcher Reihenfolge wird gesucht?</h3>
+<p>In der Grafik oben ist das die Datei <code>/etc/nsswitch.conf</code> mit den Pfeilen „erst“ und „dann“.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/nsswitch.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>hosts: QUELLE QUELLE …</code></span></div><div class="befehl-text">Reihenfolge der Quellen für Rechnernamen; die Datei änderst du selten</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">grep '^hosts' /etc/nsswitch.conf</span></span>
+<span class="t-zeile t-aus">hosts:          files dns</span></code></pre></div>
+<ul>
+<li><strong><code>hosts: files dns</code>:</strong> erst die Datei <code>/etc/hosts</code>, dann DNS.</li>
+<li><strong>Andere Zeilen</strong> der Datei regeln dasselbe für Benutzer, Gruppen und mehr.</li>
+</ul>
+<h3 id="namen-hosts">Was steht in der eigenen Liste?</h3>
+<p>In der Grafik oben ist das die Liste <code>/etc/hosts</code> rechts oben.</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/hosts</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>ADRESSE NAME ALIAS …</code></span></div><div class="befehl-text">feste Liste Name ↔ Adresse; für eigene Namen</div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/hosts</span></span>
+<span class="t-zeile t-aus">127.0.0.1   localhost</span>
+<span class="t-zeile t-aus">127.0.1.1   pc1</span>
+<span class="t-zeile t-aus">192.168.1.30    nas.zuhause.lan nas</span>
+<span class="t-zeile t-aus"></span>
+<span class="t-zeile t-aus"># IPv6</span>
+<span class="t-zeile t-aus">::1 localhost ip6-localhost ip6-loopback</span>
+<span class="t-zeile t-aus">ff02::1 ip6-allnodes</span>
+<span class="t-zeile t-aus">ff02::2 ip6-allrouters</span></code></pre></div><div class="legende legende--angehaengt"><div class="legende-kopf"><span>Zeile</span><span>heißt</span></div><div class="legende-zeile"><div class="legende-ding"><code>127.0.0.1 localhost</code></div><div class="legende-text">die Loopback-Adresse heißt <code>localhost</code></div></div><div class="legende-zeile"><div class="legende-ding"><code>127.0.1.1 pc1</code></div><div class="legende-text">der eigene Name zeigt auf eine Loopback-Adresse (Debian) — so findet der Rechner seinen Namen auch ohne Netz</div></div><div class="legende-zeile"><div class="legende-ding"><code>192.168.1.30 nas.zuhause.lan nas</code></div><div class="legende-text">Adresse, voller Name, dann Aliase — kürzere Namen für dasselbe Gerät</div></div><div class="legende-zeile"><div class="legende-ding"><code>::1 localhost ip6-localhost …</code></div><div class="legende-text">IPv6-Loopback mit Namen</div></div><div class="legende-zeile"><div class="legende-ding"><code>ff02::1 ip6-allnodes</code>, <code>ff02::2 ip6-allrouters</code></div><div class="legende-text">IPv6-Gruppenadressen (<a href="a109_lt_01-grundlagen-der-internetprotokolle.html#ipv6-arten">109.1</a>)</div></div><div class="legende-zeile"><div class="legende-ding"><code># …</code></div><div class="legende-text">Kommentar bis zum Zeilenende</div></div></div>
+<h3 id="namen-resolv">Welcher DNS-Server wird gefragt?</h3>
+<p>In der Grafik oben ist das <code>/etc/resolv.conf</code> mit dem Pfeil zum DNS-Server. Die Datei schreibt oft der Netzwerkdienst (siehe die Stolperstelle unten).</p>
+<div class="befehle befehle--datei"><div class="befehle-titel"><tr>
+<th>Eintrag in <code>/etc/resolv.conf</code></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>nameserver ADRESSE</code></span></div><div class="befehl-text">diesen DNS-Server fragen; bis zu drei Zeilen, der Reihe nach als Ersatz</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>search DOMÄNE</code></span></div><div class="befehl-text">Kurznamen ohne Punkt um diese Domäne ergänzen</div></div><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><code>domain DOMÄNE</code></span></div><div class="befehl-text">lokale Domäne; alte Form von <code>search</code> mit nur einer Domäne (<a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#resolv-conf">109.4 › resolv.conf</a>), etwa <code>domain zuhause.lan</code></div></div></div>
+<div class="codewrap terminal"><div class="filebar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="filename">Terminal</span><button type="button" class="t-kopieren" hidden>Befehle kopieren</button></div><pre class="terminal"><code><span class="t-zeile t-befehl"><span class="t-prompt" aria-hidden="true">$ </span><span class="t-cmd">cat /etc/resolv.conf</span></span>
+<span class="t-zeile t-aus">nameserver 192.168.1.1</span>
+<span class="t-zeile t-aus">search zuhause.lan</span></code></pre></div>
+<ul>
+<li><strong><code>nameserver 192.168.1.1</code>:</strong> Der Router ist der DNS-Server.</li>
+<li><strong><code>search zuhause.lan</code>:</strong> Aus <code>nas</code> wird <code>nas.zuhause.lan</code>.</li>
+</ul>
+<h3 id="namen-eintragen">Wie trage ich einen Namen ein?</h3>
+<p>In der Grafik oben käme das als neue Zeile in <code>/etc/hosts</code> dazu.</p>
+<div class="befehle befehle--shell"><div class="befehl-eintrag"><div class="befehl-zeile"><span class="befehl-cmd"><span class="t-prompt" aria-hidden="true">$ </span><code>getent hosts NAME</code></span></div><div class="befehl-text">einen Namen so nachschlagen, wie Programme es tun (<a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#getent">109.4 › getent</a>), etwa <code>getent hosts rocky1</code></div></div></div>
+<p>Die Handgriffe:</p>
+<ol>
+<li><code>sudo vi /etc/hosts</code> öffnen.</li>
+<li>Eine Zeile anhängen, etwa <code>192.168.1.40 rocky1</code>, und speichern.</li>
+<li>Prüfen: <code>getent hosts rocky1</code>.</li>
+</ol>
+<blockquote class="box box--warn" data-marke="STOLPERSTELLE"><p>Sonderfälle bei den drei Dateien.</p>
+<ul>
+<li><strong>In <code>/etc/hosts</code> ist die erste Spalte immer die Adresse.</strong> Dahinter stehen die Namen, getrennt durch Leerzeichen oder Tabulatoren.</li>
+<li><strong>Die <code>ff02</code>-Zeilen nicht anfassen.</strong></li>
+<li><strong><code># Generated by NetworkManager</code> oben in <code>resolv.conf</code>:</strong> Der Netzwerkdienst schreibt die Datei, etwa mit den DNS-Servern aus DHCP.</li>
+<li><strong><code>nameserver 127.0.0.53</code>:</strong> Ein lokaler Dienst fragt weiter (<a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#resolved">109.4 › systemd-resolved</a>).</li>
+</ul>
+</blockquote>
+<section class="erg-stoff erg-abschnitt"><h3 id="namensregeln-in-etc-hosts-ergaenzung">Namensregeln in <code>/etc/hosts</code> <span class="merker-erg">Ergänzung</span></h3>
+<p>Ein Rechnername in <code>/etc/hosts</code> beginnt mit einem Buchstaben. Er endet mit einem Buchstaben oder einer Ziffer. Dazwischen stehen nur Buchstaben, Ziffern, <code>-</code> und <code>.</code>.</p>
+</section><h2 id="nicht-verwechseln" class="kapitel"><span class="tag" aria-hidden="true">11</span><span class="kapitel-text">Nicht verwechseln</span></h2>
+<p>Diese Paare aus den Kapiteln verwechselt man leicht. Die zwei wichtigsten — <code>hostname</code> und <code>hostnamectl set-hostname</code>, <code>nmcli device</code> und <code>nmcli connection</code> — stehen schon im <a href="#wer-ist-wer">Gesamtbild</a>.</p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Paar</th>
+<th>das eine</th>
+<th>das andere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dauerhaft und flüchtig</td>
+<td>Dateien und Profile (Schritte ②–④): gelten nach dem Neustart</td>
+<td><code>ip …</code>, <code>hostname NAME</code>: gelten bis zum Neustart</td>
+</tr>
+<tr>
+<td><code>ifup</code> und <code>nmcli connection up</code></td>
+<td>ifupdown, liest <code>/etc/network/interfaces</code></td>
+<td>NetworkManager, nimmt ein gespeichertes Profil</td>
+</tr>
+<tr>
+<td><code>/etc/hosts</code> und <code>/etc/resolv.conf</code></td>
+<td>Liste Name ↔ Adresse</td>
+<td>welcher DNS-Server gefragt wird</td>
+</tr>
+<tr>
+<td>statisch und DHCP</td>
+<td>Angaben stehen in der Datei</td>
+<td>ein Server teilt sie beim Start zu</td>
+</tr>
+<tr>
+<td>ifupdown, NetworkManager, systemd-networkd</td>
+<td>drei verschiedene Dienste mit eigener Datei</td>
+<td>je Karte ist genau einer zuständig</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pruefungsspur" class="kapitel"><span class="tag" aria-hidden="true">12</span><span class="kapitel-text">Die Prüfungsspur</span></h2>
+<p><strong>Wozu.</strong> Hier steht gebündelt, was du für die Prüfung können musst, mit den genauen Wörtern: für Auswahlfragen und für Lücken, in die du einen Befehl, Pfad oder Eintrag tippst. Kern verlangt das Lernziel, Plus gehört zum Alltag und wird ebenso gelernt; Plus-Zeilen sind farbig hinterlegt. Jede Zeile verlinkt auf ihr Kapitel. Abfragen: <a href="a109_ka_02-dauerhafte-netzwerkkonfiguration.html">Karteikarten</a>.</p>
+<details>
+<summary>Prüfungsspur aufklappen: Was steht wo · Welcher Befehl wofür · Zahlen und Regeln · Fallen</summary>
+<p><strong>Was steht wo?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Datei oder Ort</th>
+<th>was dort steht</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/network/interfaces</code></td>
+<td>Debian, ifupdown: <code>auto NAME</code> oder <code>allow-hotplug NAME</code>, <code>iface NAME inet dhcp\|static\|loopback</code>, <code>address</code>, <code>gateway</code></td>
+<td><a href="#ifupdown">ifupdown</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>iface NAME inet6 static</code></td>
+<td>IPv6-Block, auch mehrere Blöcke je Schnittstelle</td>
+<td><a href="#ifupdown">ifupdown</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>/etc/sysconfig/network-scripts/ifcfg-NAME</code></td>
+<td>Red Hat, alte Form je Schnittstelle</td>
+<td><a href="#ifupdown">ifupdown</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/NetworkManager/system-connections/</code></td>
+<td>Profile von NetworkManager, je Profil eine Datei (nur root); Red Hat legt seit RHEL 9 neue Profile so an (<code>ifcfg-*</code> wird noch gelesen)</td>
+<td><a href="#networkmanager">NetworkManager</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/hostname</code></td>
+<td>eine Zeile: der feste (statische) Rechnername</td>
+<td><a href="#hostname">Rechnername</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/hosts</code></td>
+<td><code>Adresse Name Aliase</code>, je Zeile eine Adresse</td>
+<td><a href="#namen">Namen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/nsswitch.conf</code></td>
+<td>Reihenfolge der Quellen, etwa <code>hosts: files dns</code></td>
+<td><a href="#namen">Namen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/resolv.conf</code></td>
+<td><code>nameserver</code> (bis zu drei), <code>search</code>, <code>domain</code></td>
+<td><a href="#namen">Namen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>/etc/systemd/network/*.network</code></td>
+<td>systemd-networkd: <code>[Match] Name=…</code>, <code>[Network] Address=</code>, <code>Gateway=</code>, <code>DHCP=yes</code>; gewinnt vor <code>/run/systemd/network</code> und <code>/usr/lib/systemd/network</code>; nach Namen sortiert, die erste passende Datei gilt</td>
+<td><a href="#networkd">systemd-networkd</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welcher Befehl wofür?</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>wofür</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ifup NAME</code> · <code>ifdown NAME</code> · <code>ifup -a</code></td>
+<td>Schnittstelle nach <code>/etc/network/interfaces</code> einschalten · ausschalten · alle mit <code>auto</code></td>
+<td><a href="#ifupdown">ifupdown</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hostnamectl</code></td>
+<td>Rechnername und Systemangaben zeigen (<code>status</code>)</td>
+<td><a href="#hostname">Rechnername</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hostnamectl set-hostname NAME</code></td>
+<td>Namen sofort und dauerhaft setzen (schreibt <code>/etc/hostname</code>)</td>
+<td><a href="#hostname">Rechnername</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>hostnamectl --static\|--pretty\|--transient set-hostname …</code></td>
+<td>nur diese Art von Namen setzen</td>
+<td><a href="#hostname">Rechnername</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>hostname</code> · <code>hostname NAME</code></td>
+<td>Namen zeigen · bis zum Neustart setzen</td>
+<td><a href="#hostname">Rechnername</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nmcli general</code></td>
+<td>Gesamtzustand: <code>STATE</code>, <code>CONNECTIVITY</code> (<code>full</code>, <code>portal</code> …)</td>
+<td><a href="#nmcli">nmcli</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nmcli device</code></td>
+<td>Geräte, Typ, Zustand, Profil</td>
+<td><a href="#nmcli">nmcli</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nmcli connection show</code></td>
+<td>gespeicherte Profile: <code>NAME UUID TYPE DEVICE</code></td>
+<td><a href="#nmcli">nmcli</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nmcli device wifi list</code> · <code>nmcli device wifi connect SSID password KENNWORT</code></td>
+<td>WLANs suchen · verbinden</td>
+<td><a href="#wlan">WLAN</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>… hidden yes</code> · <code>… ifname GERÄT</code> · <code>nmcli device wifi rescan</code></td>
+<td>verstecktes Netz · bestimmte Karte · neu suchen</td>
+<td><a href="#wlan">WLAN</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>nmcli radio wifi on\|off</code></td>
+<td>WLAN-Funk ein- und ausschalten</td>
+<td><a href="#wlan">WLAN</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nmcli connection up\|down NAME</code> · <code>nmcli device connect\|disconnect GERÄT</code></td>
+<td>Profil aktivieren · trennen · Gerät verbinden · trennen</td>
+<td><a href="#verbindungen">Verbindungen</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>nmcli connection modify NAME ipv4.method manual ipv4.addresses … ipv4.gateway … ipv4.dns …</code></td>
+<td>Profil auf feste Adresse umstellen</td>
+<td><a href="#fest-einstellen">Fest einstellen</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>nmcli connection delete NAME</code></td>
+<td>Profil löschen</td>
+<td><a href="#verbindungen">Verbindungen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td><code>nmtui</code></td>
+<td>NetworkManager im Textmenü</td>
+<td><a href="#networkmanager">NetworkManager</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zahlen und Regeln</strong></p>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+<th>mehr in</th>
+<th>Stufe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grundeinstellungen: Adresse/Maske, Gateway, DNS-Server, Name — statisch oder per DHCP</td>
+<td><code>192.168.1.20/24</code>, <code>192.168.1.1</code></td>
+<td><a href="#gesamtbild">Gesamtbild</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Schnittstellennamen: <code>en</code> Ethernet, <code>wl</code> WLAN, <code>ww</code> Mobilfunk; alt <code>eth0</code>, <code>wlan0</code></td>
+<td><code>enp0s3</code>, <code>wlp2s0</code></td>
+<td><a href="#schnittstellen">Schnittstellen</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td>Rangfolge der Namen: <code>eno1</code> Firmware-Index · <code>ens1</code> Steckplatz · <code>enp3s5</code> Bus und Steckplatz · <code>enx…</code> MAC · <code>eth0</code></td>
+<td><code>enp0s3</code> = Bus 0, Steckplatz 3</td>
+<td><a href="#schnittstellen">Schnittstellen</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>drei Hostnamen: static (in <code>/etc/hostname</code>), pretty (frei), transient (zur Laufzeit)</td>
+<td><code>pc1</code>, „Annas Laptop“</td>
+<td><a href="#hostname">Rechnername</a></td>
+<td></td>
+</tr>
+<tr class="plus-zeile">
+<td><code>nmcli OBJEKT BEFEHL</code>; ohne Befehl gilt <code>status</code> bzw. <code>show</code>; Objekte <code>general</code>, <code>networking</code>, <code>radio</code>, <code>connection</code>, <code>device</code>, <code>agent</code>, <code>monitor</code></td>
+<td><code>nmcli general</code> = <code>nmcli general status</code></td>
+<td><a href="#nmcli">nmcli</a></td>
+<td>Plus</td>
+</tr>
+<tr>
+<td>NetworkManager bevorzugt Kabel vor WLAN und lässt Schnittstellen aus <code>/etc/network/interfaces</code> in Ruhe</td>
+<td>—</td>
+<td><a href="#networkmanager">NetworkManager</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Einstellungen mit <code>ip</code> gelten bis zum Neustart; Dateien und Profile dauerhaft</td>
+<td>—</td>
+<td><a href="#gesamtbild">Gesamtbild</a></td>
+<td></td>
+</tr>
+<tr>
+<td>drei verschiedene Dienste, je Karte genau einer: ifupdown (<code>/etc/network/interfaces</code>), NetworkManager (Profile, <code>nmcli</code>), systemd-networkd (<code>.network</code>)</td>
+<td>Desktop: NetworkManager · Debian-Server: ifupdown</td>
+<td><a href="#welcher-dienst">Welcher Dienst</a></td>
+<td></td>
+</tr>
+<tr>
+<td>wer zuständig ist: Karte in <code>/etc/network/interfaces</code> → ifupdown; <code>nmcli device</code> nicht <code>unmanaged</code> → NetworkManager</td>
+<td><code>enp0s3 ethernet unmanaged</code></td>
+<td><a href="#welcher-dienst">Welcher Dienst</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fallen</strong></p>
+<ul>
+<li><strong><code>ifup</code> auf Debian für ein Programm von NetworkManager halten</strong> — dort lesen <code>ifup</code>/<code>ifdown</code> <code>/etc/network/interfaces</code> (ifupdown). Auf Rocky ist <code>ifup</code>, wenn es überhaupt da ist, nur ein Umschlag (wrapper), der deinen Auftrag an <code>nmcli</code> weitergibt (<a href="#ifupdown">ifupdown</a>).</li>
+<li><strong><code>hostname NAME</code> für dauerhaft halten</strong> — nach dem Neustart gilt wieder <code>/etc/hostname</code>; dauerhaft setzt <code>hostnamectl set-hostname</code> (<a href="#hostname-fluechtig">bis zum Neustart</a>).</li>
+<li><strong><code>ipv4.address</code> tippen</strong> — die Eigenschaft heißt <code>ipv4.addresses</code> (Mehrzahl), aber <code>ipv4.gateway</code> (Einzahl) (<a href="#fest-einstellen">fest einstellen</a>).</li>
+<li><strong>Nach dem Profilwechsel nichts merken</strong> — <code>nmcli connection modify</code> ändert nur das Profil; wirksam wird es mit <code>nmcli connection up NAME</code> (<a href="#fest-einstellen">fest einstellen</a>).</li>
+<li><strong>Andere Darstellungen</strong>, die dir in Lehrbüchern und Fragen begegnen können:</li>
+</ul>
+<div class="tabellenhuelle"><table>
+<thead>
+<tr>
+<th>So steht es manchmal da</th>
+<th>Richtig ist</th>
+<th>mehr in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eine Schnittstelle mit <code>inet static</code> braucht kein <code>auto</code>; sie kommt hoch, sobald die Hardware erkannt ist</td>
+<td>ohne <code>auto</code> (oder <code>allow-hotplug</code>) schaltet ifupdown sie beim Start nicht ein</td>
+<td><a href="#ifupdown">ifupdown</a></td>
+</tr>
+<tr>
+<td>Die UUID einer NetworkManager-Verbindung ändert sich bei jedem Aufbau</td>
+<td>die UUID gehört zum Profil und bleibt; Name oder UUID sind gleichwertig</td>
+<td><a href="#verbindungen">Verbindungen</a></td>
+</tr>
+<tr>
+<td><code>domain</code> und <code>search</code> stehen beide in <code>/etc/resolv.conf</code> und wirken zusammen</td>
+<td><code>domain</code> ist die alte Form von <code>search</code> mit einer Domäne; stehen beide da, gilt nur die letzte</td>
+<td><a href="a109_lt_04-clientseitiges-dns-konfigurieren.html#resolv-conf">109.4 › resolv.conf</a></td>
+</tr>
+<tr>
+<td>Die Dateien von systemd-networkd liegen in <code>/lib/systemd/network</code></td>
+<td><code>/lib/systemd/network</code> und <code>/usr/lib/systemd/network</code> sind dasselbe Verzeichnis (<code>/lib</code> verweist auf <code>/usr/lib</code>); eigene Dateien gehören aber nach <code>/etc/systemd/network</code></td>
+<td><a href="#networkd">systemd-networkd</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="typische-fehler" class="kapitel"><span class="tag" aria-hidden="true">13</span><span class="kapitel-text">Typische Fehler</span></h2>
+<ul>
+<li><strong>Mit <code>ip</code> einstellen und Dauer erwarten.</strong> — Nach dem Neustart ist alles weg; dauerhaft wird es nur in Datei oder Profil.</li>
+<li><strong><code>auto</code> (oder <code>allow-hotplug</code>) in <code>/etc/network/interfaces</code> vergessen.</strong> — Die Schnittstelle startet nicht von selbst.</li>
+<li><strong>Auf einem Debian-Desktop die Kabelkarte in <code>/etc/network/interfaces</code> suchen.</strong> — Dort steht nur <code>lo</code>; die Karten verwaltet NetworkManager (<code>nmcli device</code>).</li>
+<li><strong><code>/etc/network/interfaces</code> auf Red Hat suchen.</strong> — Red Hat und Rocky nutzen NetworkManager und <code>nmcli</code>; ein vorhandenes <code>ifup</code> ruft dort intern <code>nmcli</code> auf.</li>
+<li><strong><code>hostname NAME</code> für dauerhaft halten.</strong> — Dauerhaft: <code>hostnamectl set-hostname NAME</code>.</li>
+<li><strong><code>/etc/resolv.conf</code> von Hand ändern, obwohl NetworkManager sie schreibt.</strong> — Beim nächsten Aufbau ist die Änderung weg; DNS-Server im Profil setzen (<code>ipv4.dns</code>).</li>
+<li><strong><code>nmcli connection modify</code> ohne <code>up</code>.</strong> — Das Profil ist geändert, das Netz noch nicht.</li>
+<li><strong>Profilnamen mit Leerzeichen ohne Anführungszeichen.</strong> — <code>nmcli connection up Wired connection 1</code> findet kein Profil <code>Wired</code>.</li>
+<li><strong><code>nmcli device</code> und <code>nmcli connection</code> verwechseln.</strong> — Geräte gegen gespeicherte Profile.</li>
+<li><strong><code>.network</code>-Datei unter <code>/usr/lib/systemd/network/</code> ändern.</strong> — Ein Paket-Update überschreibt sie; eigene Dateien gehören nach <code>/etc/systemd/network/</code>.</li>
+</ul>
+<h2 id="pruefungstipps" class="kapitel"><span class="tag" aria-hidden="true">14</span><span class="kapitel-text">Prüfungstipps</span></h2>
+<p>Alles Prüfungswissen samt Fallen steht gebündelt in der <a href="#pruefungsspur">Prüfungsspur</a>, Irrtümer aus dem Alltag unter <a href="#typische-fehler">Typische Fehler</a>. Dazu drei Merkpunkte:</p>
+<ul>
+<li><strong>Dateien:</strong> <code>/etc/hostname</code> (Name), <code>/etc/hosts</code> (Liste), <code>/etc/nsswitch.conf</code> (Reihenfolge), <code>/etc/resolv.conf</code> (DNS-Server), <code>/etc/network/interfaces</code> (ifupdown).</li>
+<li><strong>nmcli:</strong> <code>general</code>, <code>device</code>, <code>connection show|up|down|modify</code>, <code>device wifi list|connect … password …</code>, <code>radio wifi on|off</code>.</li>
+<li><strong>systemd-networkd:</strong> <code>/etc/systemd/network/*.network</code> mit <code>[Match]</code> und <code>[Network]</code>.</li>
+</ul>
+<nav class="weiterblaettern" aria-label="Blättern"><a class="blatt blatt--zurueck" href="a109_lt_01-grundlagen-der-internetprotokolle.html"><div class="blatt-marke">‹ Zurück</div><div class="blatt-titel">Grundlagen der Internetprotokolle</div></a><a class="blatt blatt--weiter" href="a109_lt_03-grundlegende-netzwerk-fehlersuche.html"><div class="blatt-marke">Weiter ›</div><div class="blatt-titel">Grundlegende Netzwerk-Fehlersuche</div></a></nav></main><aside class="toc" id="toc" aria-label="Auf dieser Seite"><div class="toc-titel">Auf dieser Seite</div><a href="#worum-geht-es">Worum geht es?</a><a href="#gesamtbild">Das Gesamtbild: woher der Rechner beim Start seine Netzeinstellungen nimmt</a><a href="#wer-ist-wer" class="stufe3">Wer ist wer</a><a href="#ablauf" class="stufe3">Der Ablauf: Einschalten bis online</a><a href="#schnittstellen">Schnittstellen und ihre Namen</a><a href="#schnittstellen-namen" class="stufe3">Wie setzt sich ein Name zusammen?</a><a href="#schnittstellen-auflisten" class="stufe3">Welche Schnittstellen hat der Rechner?</a><a href="#welcher-dienst">Welcher Dienst verwaltet welche Karte?</a><a href="#dienste-vergleich" class="stufe3">Welche drei Dienste gibt es, und wofür nimmt man welchen?</a><a href="#dienst-erkennen" class="stufe3">Wie erkenne ich, wer zuständig ist?</a><a href="#dauerhaft-einstellen" class="stufe3">Wie stelle ich ein Netz dauerhaft ein?</a><a href="#dhcp">Die Grundeinstellungen: statisch oder per DHCP</a><a href="#statisch-dhcp" class="stufe3">Worin unterscheiden sich die beiden Wege?</a><a href="#dhcp-erkennen" class="stufe3">Woher kommt meine Adresse?</a><a href="#ifupdown">Dienst A: ifupdown auf dem Debian-Server — /etc/network/interfaces, ifup, ifdown</a><a href="#ifupdown-datei" class="stufe3">Wie sieht die Datei aus?</a><a href="#ifupdown-dhcp" class="stufe3">Wie stelle ich auf DHCP um?</a><a href="#ifupdown-aendern" class="stufe3">Wie übernehme ich eine Änderung?</a><a href="#ifupdown-ipv6" class="stufe3">Wie nehme ich IPv6 dazu?</a><a href="#networkmanager">Dienst B: NetworkManager auf dem Laptop — nmcli</a><a href="#nmcli" class="stufe3">Wie zeigt nmcli Zustand, Geräte und Profile?</a><a href="#wlan" class="stufe3">Wie verbinde ich ein WLAN?</a><a href="#verbindungen" class="stufe3">Wie schalte ich Verbindungen?</a><a href="#fest-einstellen" class="stufe3">Wie stelle ich Ethernet fest ein?</a><a href="#networkd">Dienst C: systemd-networkd auf dem Cloud-Server — .network-Dateien</a><a href="#networkd-datei" class="stufe3">Wie sieht eine .network-Datei aus?</a><a href="#networkd-uebernehmen" class="stufe3">Wie übernehme ich die Datei?</a><a href="#networkd-verzeichnisse" class="stufe3">Welche Datei gilt, wenn es mehrere gibt?</a><a href="#hostname">Für alle Dienste gleich: der Rechnername</a><a href="#hostname-ansehen" class="stufe3">Wie sehe ich den Namen?</a><a href="#hostname-aendern" class="stufe3">Wie ändere ich ihn dauerhaft?</a><a href="#hostname-fluechtig" class="stufe3">Wie ändere ich ihn nur bis zum Neustart?</a><a href="#namen">Für alle Dienste gleich: Namen anderer Rechner — /etc/hosts, /etc/nsswitch.conf, /etc/resolv.conf</a><a href="#namen-reihenfolge" class="stufe3">In welcher Reihenfolge wird gesucht?</a><a href="#namen-hosts" class="stufe3">Was steht in der eigenen Liste?</a><a href="#namen-resolv" class="stufe3">Welcher DNS-Server wird gefragt?</a><a href="#namen-eintragen" class="stufe3">Wie trage ich einen Namen ein?</a><a href="#nicht-verwechseln">Nicht verwechseln</a><a href="#pruefungsspur">Die Prüfungsspur</a><a href="#typische-fehler">Typische Fehler</a><a href="#pruefungstipps">Prüfungstipps</a><a href="#zusammenfassung">Zusammenfassung</a></aside></div><footer class="abschluss"><div class="abschluss-innen"><p class="abschluss-etikett">Zum Mitnehmen</p><h2 class="abschluss-titel" id="zusammenfassung">Zusammenfassung</h2><div class="abschluss-karten"><div class="abschluss-karte" style="--c:var(--pal-1)"><b>Dauerhaft</b><span>Adresse, Gateway, DNS, Name stehen in Dateien oder Profilen; <code>ip</code> wirkt nur bis zum Neustart.</span></div><div class="abschluss-karte" style="--c:var(--pal-2)"><b>Welcher Dienst</b><span>drei verschiedene Dienste, je Karte genau einer; Desktop und Laptop: NetworkManager, Debian-Server: ifupdown, Cloud: systemd-networkd mit <code>.network</code>-Dateien in <code>/etc/systemd/network/</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-3)"><b>Schnittstellen</b><span><code>en</code> Ethernet, <code>wl</code> WLAN, <code>ww</code> Mobilfunk; <code>lo</code> immer da; alte Namen <code>eth0</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-4)"><b>ifupdown</b><span><code>/etc/network/interfaces</code> mit <code>auto</code> und <code>iface NAME inet static|dhcp|loopback</code>; <code>ifup</code>, <code>ifdown</code>.</span></div><div class="abschluss-karte" style="--c:var(--pal-5)"><b>Name</b><span><code>/etc/hostname</code>, <code>hostnamectl set-hostname</code> dauerhaft, <code>hostname NAME</code> bis zum Neustart; static, pretty, transient.</span></div><div class="abschluss-karte" style="--c:var(--pal-6)"><b>NetworkManager</b><span>Profile, <code>nmcli</code> und <code>nmtui</code>; Kabel vor WLAN; <code>modify</code> braucht <code>up</code>.</span></div></div>
+
+<div class="legende"><div class="legende-kopf"><span>Begriff</span><span>Schreibweise in der Prüfung</span></div><div class="legende-zeile"><div class="legende-ding">Dateien</div><div class="legende-text">„/etc/hostname“, „/etc/hosts“, „/etc/nsswitch.conf“, „/etc/resolv.conf“, „/etc/network/interfaces“</div></div><div class="legende-zeile"><div class="legende-ding">ifupdown</div><div class="legende-text">„ifup“, „ifdown“, „auto“, „iface … inet static“</div></div><div class="legende-zeile"><div class="legende-ding">Name</div><div class="legende-text">„hostnamectl set-hostname“, „--static“, „--pretty“, „--transient“</div></div><div class="legende-zeile"><div class="legende-ding">NetworkManager</div><div class="legende-text">„nmcli“, „nmtui“, „nmcli connection up“, „nmcli device wifi connect“</div></div><div class="legende-zeile"><div class="legende-ding">systemd-networkd</div><div class="legende-text">„/etc/systemd/network“, „.network“, „[Match]“, „[Network]“</div></div></div><p class="abschluss-fuss"><span>LPIC-1 Linux Administrator (101-500 / 102-500)</span><span class="abschluss-bildquelle">Tux: Larry Ewing mit The GIMP · SVG: Simon Budig, Anja Gerwinski (Wikimedia Commons)</span><span class="abschluss-cc">© 2026 Philipp Enders</span></p></div></footer><script src="../assets/portal.js?v=ac2dd37e" defer></script><!-- Erzeugt aus der Markdown-SSOT unter Bibliothek/. HTML nicht von Hand bearbeiten. --></body></html>
