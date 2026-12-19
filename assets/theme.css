@@ -1,0 +1,242 @@
+/* Erzeugt aus theme.json – nicht von Hand aendern.
+   Theme: tango · Linux-Theme auf Basis der Tango-Palette (Farben des GNOME-Desktops und des Terminals 'Tango dunkel', gemeinfrei): Graphit statt Marineblau fuer Kopf, Fusszeile und Schemata, Tux-Gelb (Butter) als Merk-Akzent, Himmelblau fuer Verweise, Chamaeleon-Gruen im Terminal-Prompt. Space Grotesk fuer Ueberschriften, IBM Plex Sans fuer Fliesstext, IBM Plex Mono fuer Code und Etiketten.
+   Aendern heisst: theme.json aendern und neu bauen. */
+
+:root {
+  /* Schriften */
+  --schrift: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --schrift-titel: "Space Grotesk", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --schrift-fest: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --grundgroesse: 1.0625rem;
+  --zeilenhoehe: 1.7;
+  --titel-sperrung: -0.01em;
+  --etikett-sperrung: 0.08em;
+
+  /* Abstandsleiter */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  /* Masse des Geruests */
+  --mass: 80ch;
+  --kopf-hoehe: 56px;
+  --nav-breite: 18.75rem;
+  --toc-breite: 15rem;
+  --spalten-abstand: 3rem;
+  --rahmen-max: none;
+  --rand: 24px;
+  --schlicht-breite: 62.5rem;
+  --rund-s: 5px;
+  --rund-m: 10px;
+  --rund-l: 14px;
+  --raster: 26px;
+  --karte-min: 300px;
+
+  /* Flaeche der SVG-Schemata (theme.json: schema_grund) */
+  --schema-flaeche:
+    linear-gradient(var(--blaupause-linie) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blaupause-linie) 1px, transparent 1px),
+    var(--blaupause);
+  --schema-groesse: var(--raster) var(--raster), var(--raster) var(--raster), auto;
+  --schema-rahmen: var(--blaupause-linie);
+  --schema-text: var(--blaupause-text);
+
+  /* Farben – helle Grundfassung */
+  --grund: #F6F6F4;
+  --flaeche: #FFFFFF;
+  --flaeche-2: #EEEEEC;
+  --text: #2E3436;
+  --text-2: #555753;
+  --text-3: #686B66;
+  --linie: #DFE0DC;
+  --linie-2: #BABDB6;
+  --ok: #3D7A0E;
+  --ok-weich: rgba(78,154,6,.10);
+  --fehler: #C00000;
+  --fehler-weich: rgba(204,0,0,.07);
+  --warn: #A04A00;
+  --warn-weich: rgba(206,92,0,.09);
+  --erg: #75507B;
+  --erg-weich: rgba(117,80,123,.10);
+  --plus: #14706A;
+  --plus-weich: rgba(28,151,134,.09);
+  --plus-auf-block: #4FD0BC;
+  --erg-auf-block: #C9A3C4;
+  --code-grund: #EEEEEC;
+  --code-text: #8F5902;
+  --block-grund: #2E3436;
+  --block-text: #EEEEEC;
+  --leiste-grund: #232829;
+  --leiste-text: #A3A69F;
+  --terminal-prompt: #8AE234;
+  --terminal-befehl: #FFFFFF;
+  --terminal-ausgabe: #C4C8C0;
+  --blaupause: #1F2324;
+  --blaupause-linie: rgba(255,255,255,.065);
+  --blaupause-text: #CDD1C9;
+  --blaupause-titel: #FFFFFF;
+  --blaupause-flaeche: rgba(255,255,255,.05);
+  --gold: #EDD400;
+  --gold-kante: #C4A000;
+  --gold-text: #7A5200;
+  --gold-weich: rgba(237,212,0,.14);
+  --gold-linie: rgba(196,160,0,.55);
+  --auf-palette: #FFFFFF;
+  --schleier: rgba(46,52,54,.5);
+  --schleier-warm: rgba(245,121,0,.20);
+  --schleier-kalt: rgba(78,154,6,.16);
+  --schatten-1: 0 1px 2px rgba(46,52,54,.07);
+  --schatten-2: 0 1px 2px rgba(46,52,54,.07), 0 6px 16px rgba(46,52,54,.08);
+  --schatten-3: 0 2px 4px rgba(46,52,54,.08), 0 12px 28px rgba(46,52,54,.13);
+  --pal-1: #3465A4;
+  --pal-2: #4E7F0A;
+  --pal-3: #C35500;
+  --pal-4: #75507B;
+  --pal-5: #06777A;
+  --pal-6: #CC0000;
+  --pal-7: #8F5902;
+  --akzent: #3465A4;
+  --akzent-weich: rgba(52,101,164,.10);
+  --auf-akzent: #FFFFFF;
+}
+
+/* Systemvorgabe dunkel, solange nicht ausdruecklich hell gewaehlt ist. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-thema="hell"]) {
+    --grund: #1A1D1E;
+    --flaeche: #222627;
+    --flaeche-2: #2A2F30;
+    --text: #EEEEEC;
+    --text-2: #BABDB6;
+    --text-3: #8F928C;
+    --linie: #323738;
+    --linie-2: #454B4C;
+    --ok: #8AE234;
+    --ok-weich: rgba(138,226,52,.12);
+    --fehler: #FF6B6B;
+    --fehler-weich: rgba(239,41,41,.14);
+    --warn: #FCAF3E;
+    --warn-weich: rgba(252,175,62,.13);
+    --erg: #C9A3C4;
+    --erg-weich: rgba(173,127,168,.16);
+    --plus: #4FD0BC;
+    --plus-weich: rgba(79,208,188,.12);
+    --plus-auf-block: #4FD0BC;
+    --erg-auf-block: #C9A3C4;
+    --code-grund: #2C3133;
+    --code-text: #E9B96E;
+    --block-grund: #141617;
+    --block-text: #EEEEEC;
+    --leiste-grund: #0D0F10;
+    --leiste-text: #9A9D97;
+    --terminal-prompt: #8AE234;
+    --terminal-befehl: #FFFFFF;
+    --terminal-ausgabe: #BABDB6;
+    --blaupause: #121415;
+    --blaupause-linie: rgba(255,255,255,.055);
+    --blaupause-text: #BFC3BB;
+    --blaupause-titel: #FFFFFF;
+    --blaupause-flaeche: rgba(255,255,255,.045);
+    --gold: #FCE94F;
+    --gold-kante: #EDD400;
+    --gold-text: #EDD400;
+    --gold-weich: rgba(237,212,0,.11);
+    --gold-linie: rgba(237,212,0,.38);
+    --auf-palette: #141617;
+    --schleier: rgba(0,0,0,.6);
+    --schleier-warm: rgba(245,121,0,.14);
+    --schleier-kalt: rgba(78,154,6,.11);
+    --schatten-1: 0 1px 2px rgba(0,0,0,.45);
+    --schatten-2: 0 1px 2px rgba(0,0,0,.45), 0 6px 16px rgba(0,0,0,.38);
+    --schatten-3: 0 2px 4px rgba(0,0,0,.5), 0 12px 28px rgba(0,0,0,.48);
+    --pal-1: #729FCF;
+    --pal-2: #8AE234;
+    --pal-3: #FCAF3E;
+    --pal-4: #AD7FA8;
+    --pal-5: #34C9CB;
+    --pal-6: #EF5B5B;
+    --pal-7: #E9B96E;
+    --akzent: #8DB3E2;
+    --akzent-weich: rgba(141,179,226,.16);
+    --auf-akzent: #141617;
+  }
+}
+
+/* Ausdruecklich dunkel per Schalter – gewinnt in beide Richtungen. */
+:root[data-thema="dunkel"] {
+  --grund: #1A1D1E;
+  --flaeche: #222627;
+  --flaeche-2: #2A2F30;
+  --text: #EEEEEC;
+  --text-2: #BABDB6;
+  --text-3: #8F928C;
+  --linie: #323738;
+  --linie-2: #454B4C;
+  --ok: #8AE234;
+  --ok-weich: rgba(138,226,52,.12);
+  --fehler: #FF6B6B;
+  --fehler-weich: rgba(239,41,41,.14);
+  --warn: #FCAF3E;
+  --warn-weich: rgba(252,175,62,.13);
+  --erg: #C9A3C4;
+  --erg-weich: rgba(173,127,168,.16);
+  --plus: #4FD0BC;
+  --plus-weich: rgba(79,208,188,.12);
+  --plus-auf-block: #4FD0BC;
+  --erg-auf-block: #C9A3C4;
+  --code-grund: #2C3133;
+  --code-text: #E9B96E;
+  --block-grund: #141617;
+  --block-text: #EEEEEC;
+  --leiste-grund: #0D0F10;
+  --leiste-text: #9A9D97;
+  --terminal-prompt: #8AE234;
+  --terminal-befehl: #FFFFFF;
+  --terminal-ausgabe: #BABDB6;
+  --blaupause: #121415;
+  --blaupause-linie: rgba(255,255,255,.055);
+  --blaupause-text: #BFC3BB;
+  --blaupause-titel: #FFFFFF;
+  --blaupause-flaeche: rgba(255,255,255,.045);
+  --gold: #FCE94F;
+  --gold-kante: #EDD400;
+  --gold-text: #EDD400;
+  --gold-weich: rgba(237,212,0,.11);
+  --gold-linie: rgba(237,212,0,.38);
+  --auf-palette: #141617;
+  --schleier: rgba(0,0,0,.6);
+  --schleier-warm: rgba(245,121,0,.14);
+  --schleier-kalt: rgba(78,154,6,.11);
+  --schatten-1: 0 1px 2px rgba(0,0,0,.45);
+  --schatten-2: 0 1px 2px rgba(0,0,0,.45), 0 6px 16px rgba(0,0,0,.38);
+  --schatten-3: 0 2px 4px rgba(0,0,0,.5), 0 12px 28px rgba(0,0,0,.48);
+  --pal-1: #729FCF;
+  --pal-2: #8AE234;
+  --pal-3: #FCAF3E;
+  --pal-4: #AD7FA8;
+  --pal-5: #34C9CB;
+  --pal-6: #EF5B5B;
+  --pal-7: #E9B96E;
+  --akzent: #8DB3E2;
+  --akzent-weich: rgba(141,179,226,.16);
+  --auf-akzent: #141617;
+}
+
+/* Dichte 'kompakt' – Nachschlage-Material, ueberflogen und gedruckt statt am Stueck gelesen. */
+:root[data-dichte="kompakt"] {
+  --grundgroesse: 0.875rem;
+  --zeilenhoehe: 1.45;
+  --mass: 1240px;
+  --spalten-abstand: 32px;
+  --karte-min: 390px;
+}
+
+/* Mitwachsen auf grossen Bildschirmen (theme.json: mitwachsen) */
+@media (min-width: 1600px) {
+  html { font-size: clamp(100%, calc(100% + (100vw - 1600px) * 0.003167), 119%); }
+}
